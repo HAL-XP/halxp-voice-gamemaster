@@ -51,3 +51,5 @@ data/tables/
 data/characters/
 data/campaigns/
 data/tables/
+# the text of the books a person owns, for their own table only
+data/livres/

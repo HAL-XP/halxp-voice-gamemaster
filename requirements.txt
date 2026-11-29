@@ -1,9 +1,19 @@
+# The web server: the table's page, its live connection (WebSocket) and its API.
 fastapi>=0.115
+# Runs the server; [standard] adds the WebSocket support the screens use to follow the game live.
 uvicorn[standard]>=0.30
+# HTTP calls out of the server: ElevenLabs voices (server/tts.py) and the Google sign-in of the accounts mode.
 httpx>=0.27
+# Makes the self-signed HTTPS certificate at first start (runtime/tls/): browsers give the microphone only to HTTPS pages
+# away from the PC, so the players' phones on the wifi need it. Its only use.
 cryptography>=42
+# Draws the QR code a phone scans to join the table or an invitation, on the machine (nothing is sent anywhere).
 qrcode>=7.4
+# Free voices (Microsoft Edge text to speech): the default voices of the GM and the characters.
 edge-tts>=7.0
+# Speech recognition on the machine (Whisper): the players speak instead of typing. Fast with an NVIDIA GPU.
 faster-whisper>=1.0
+# The game master through the Anthropic API (pay-per-use), when "moteur" is "anthropic-api" in data/config.json.
 anthropic>=0.40
+# Lets the server receive the players' voice recordings (file upload) for Whisper.
 python-multipart>=0.0.9
