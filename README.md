@@ -41,6 +41,10 @@ premium voices are paid; the rest is free or runs locally.
 
 ## Install
 
+> **With a coding agent** (Claude Code, Codex…): point it at [`AGENTS.md`](AGENTS.md). It holds the install steps with a
+> check for each, how to extend the free rules with your own 2024 books for private use, and how to write or import adventures,
+> campaigns and maps.
+
 1. **Python 3.11 or newer**, then in this folder: `pip install -r requirements.txt`
 2. **The game master**, one of:
    - **Claude Code** (the `claude` command-line program) signed in with **your own** Claude account: the default engine.
