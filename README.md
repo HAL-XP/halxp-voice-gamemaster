@@ -14,6 +14,10 @@ table, so French is complete too.
 Compatible with the fifth edition rules (2024 revision), **free part only**: the System Reference Document 5.2.1 (see `NOTICE.md`).
 Independent project, not affiliated with Wizards of the Coast.
 
+[![Watch the one-minute demo, sound on: the game master's voice, a d20 thrown on the map, a Fire Bolt](docs/screenshots/demo_poster.jpg)](docs/screenshots/demo.mp4)
+
+**▶ [Watch the one-minute demo](docs/screenshots/demo.mp4)** (sound on: voices, music, dice).
+
 ![The first scene of the one-shot: the quay of Mistsalt at dusk, the party's figurines, the game master's narration](docs/screenshots/first_map.jpg)
 
 ![A player's screen: her character sheet on the left, and the d20 the game master asked for, ready to throw on the map](docs/screenshots/roll.jpg)
@@ -98,6 +102,7 @@ changes, test on a scripted table first).
 - Rules content: SRD 5.2.1, Creative Commons Attribution 4.0 (`NOTICE.md`).
 - Pictures, maps and figurines were generated for this project (FLUX and TRELLIS through fal.ai); the adventures, the world and the
   characters are original.
+- The demo video is a screen recording of the table (scripted game master); its voices are ElevenLabs voices, its music ACE-Step (MIT).
 - Sounds were generated for this project; a few were made with models for **non-commercial** use only, marked NC in `audio/LICENSES.md`.
 - Fonts Sofia Sans Condensed and Spectral: SIL Open Font License. three.js: MIT.
 
