@@ -30,6 +30,13 @@ Independent project, not affiliated with Wizards of the Coast.
 - Fights on a grid: initiative and turns, actions, bonus actions and reactions held by the screen, 3D dice, concentration and death
   saving throws kept by the table itself (the GM narrates, the code keeps the rules).
 - Conditions drawn on the figurines, spell and weapon effects, figurines left on the ground.
+- **The room's lights follow the story**: the game master drives the real lamps of the room (WiZ smart bulbs on the home wifi,
+  `data/lights.json`) with 13 moods (night outside, fog, tavern, campfire, torch, cave, tension, combat, ghost, lighthouse,
+  dawn, darkness, and a lightning flash that comes back to the scene's light). The lamps are put back as they were when the game
+  ends, and a switch in Settings leaves them alone. *Google Home support is coming.*
+- Settings per device: language, voice and music volumes, narration pace, microphone test, 3D dice, room lamp.
+
+![Settings of a device: screen language, sound, narration pace, microphone, map, room lamp](docs/screenshots/settings.jpg)
 
 ## Services used and what they cost
 

@@ -4101,7 +4101,7 @@ async function init() {
   });
   for (const [id, key] of [["vol-voice", "voice"], ["vol-music", "music"], ["vol-amb", "amb"], ["vol-sfx", "sfx"]])
     $("#" + id).oninput = e => audio.setVol(key, e.target.value / 100);
-  fetch("/api/health").then(r => r.json()).then(h => { $("#lamp-row").hidden = !h.lampe?.dispo; $("#lamp-on").checked = h.lampe?.active !== false; }).catch(() => {});
+  fetch("/api/health").then(r => r.json()).then(h => { const lamp = h.lamp || { available: h.lampe?.dispo, active: h.lampe?.active }; $("#lamp-row").hidden = !lamp.available; $("#lamp-on").checked = lamp.active !== false; }).catch(() => {});
   $("#lamp-on").onchange = e => send({ type: "lamp", on: e.target.checked });          // the room's lamp: given to the game or taken back, for everybody
   for (const key of ["narrator", "fight"]) {
     const box = $("#pace-" + key);
