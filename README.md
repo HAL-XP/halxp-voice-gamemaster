@@ -66,6 +66,11 @@ computers at home. The certificate is made on the spot: the browser warns the fi
 
 On the first screen: create the characters, pick an adventure, tick who plays on which screen, then « Commencer ».
 
+## Contributing
+
+Pull requests and issues are welcome: see [`CONTRIBUTING.md`](CONTRIBUTING.md) (SRD content only, small focused
+changes, test on a scripted table first).
+
 ## Licences
 
 - Code: MIT (`LICENSE`).
