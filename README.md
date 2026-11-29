@@ -8,8 +8,9 @@ push-to-talk.
 Compatible with the fifth edition rules (2024 revision), **free part only**: the System Reference Document 5.2.1 (see `NOTICE.md`).
 Independent project, not affiliated with Wizards of the Coast.
 
-> **Language.** The game was developed for a French family table: the screens, the game master and the adventures are in **French**.
-> Everything works as is for French speakers. Translating the interface and the GM instructions is welcome.
+> **Language.** The game was developed for a French family table: the screens, the game master and the adventures are in **French**
+> today. **An English version is being made right now**, French kept, with a language choice for every table: first the game master's
+> narration, voices and speech recognition, then the interface, the rules names and the adventures. Watch the repository for updates.
 
 ![A scene, the game master's narration on screen](docs/screenshots/scene_narration.jpg)
 
