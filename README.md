@@ -29,6 +29,22 @@ Independent project, not affiliated with Wizards of the Coast.
   saving throws kept by the table itself (the GM narrates, the code keeps the rules).
 - Status effects drawn on the figurines, spell and weapon effects, figurines left on the ground.
 
+## Services used and what they cost
+
+Everything runs on one PC at home (we use Windows with an NVIDIA card). Only the game master's brain and, if you want them, the
+premium voices are paid; the rest is free or runs locally.
+
+| Part | Service or model | Where it runs | Cost |
+|---|---|---|---|
+| Game master | Claude (Opus), through the Claude Code CLI or the Anthropic API | cloud | about **$3.5 to $6 per hour of play** at API prices (measured on 3 real family sessions; long fights cost more, the context grows). With the CLI on a Claude subscription it counts against your plan's usage instead of being billed. |
+| GM and NPC voices | ElevenLabs (Flash v2.5), a different voice per character | cloud | about 27,000 characters per hour of play, **roughly $1 per hour** depending on your ElevenLabs plan |
+| Voices, free option | Edge TTS | cloud | free |
+| Players speaking | Whisper (faster-whisper) | your PC (GPU recommended) | free |
+| Maps, portraits, props, 3D figurines | FLUX dev and TRELLIS through fal.ai | cloud | already made and included; making new ones costs about $0.03 to $0.05 per picture |
+| Music, ambience, sound effects | ACE-Step, MusicGen, Stable Audio Open, AudioLDM2, ElevenLabs sound effects | made once | included |
+
+**All in, with API keys: roughly $5 to $7 per hour of play**, almost all of it the language model.
+
 ## Install
 
 1. **Python 3.11 or newer**, then in this folder: `pip install -r requirements.txt`
