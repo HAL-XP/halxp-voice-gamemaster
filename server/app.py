@@ -195,7 +195,7 @@ class Table:
                 self.campaign["aventure"] = adventure_id = wanted
                 self.campaigns.save(self.campaign)
             if self.campaign.get("en_cours"):          # the last session stopped without being closed: write its journal entry first
-                await self.send({"type": "closing", "text": "La dernière séance n'avait pas été clôturée : le maître du jeu écrit son journal."}, log=False)
+                await self.send({"type": "closing", "key": "server.journal_unclosed", "text": "La dernière séance n'avait pas été clôturée : le maître du jeu écrit son journal."}, log=False)
                 await self.campaigns.close(self.campaign, model=cfg.get("archivist", "sonnet"))
         self.world.open(adventure_id, (self.campaign or {}).get("monde"))
         self.brain = Brain(self.system_prompt(adventure_id), model=cfg.get("model", "opus"), engine=cfg.get("engine"))
@@ -465,14 +465,14 @@ class Table:
         played = set(self.state.get("pv") or {})          # a character who had hit points in the game played, even if its screen left before the end
         end["joueurs"] = [s.get("nom") for s in self.party() if s.get("nom") and (not seated or s.get("nom") in seated or s.get("nom") in played)]
         if campaign:
-            await self.send({"type": "closing", "text": "Le maître du jeu écrit le journal de la séance. Une minute environ."}, log=False)
+            await self.send({"type": "closing", "key": "server.journal_writing", "text": "Le maître du jeu écrit le journal de la séance. Une minute environ."}, log=False)
             async with self.busy:                      # let a reply in progress finish, so the log is complete
                 pass
             cfg = self.config()
             try:
                 await self.campaigns.close(campaign, end, model=cfg.get("archivist", "sonnet"))
             except Exception as exc:                   # the session stays marked as open: it is summarised next time
-                await self.send({"type": "error", "text": f"Le journal n'a pas pu être écrit ({type(exc).__name__}). Il le sera à la prochaine ouverture de la campagne."})
+                await self.send({"type": "error", "key": "server.journal_failed", "params": {"why": type(exc).__name__}, "text": f"Le journal n'a pas pu être écrit ({type(exc).__name__}). Il le sera à la prochaine ouverture de la campagne."})
         await self.reset()
 
     async def reset(self) -> None:
@@ -495,7 +495,7 @@ class Table:
     async def play(self, text: str, who: str | None, roll: dict | None = None) -> None:
         """One table message in, the GM's lines and cues out. Speech is generated in order, line by line."""
         if not self.brain:
-            await self.send({"type": "error", "text": "La partie n'est pas commencée."})
+            await self.send({"type": "error", "key": "server.not_started", "text": "La partie n'est pas commencée."})
             return
         async with self.busy:
             self.turn_no += 1
@@ -639,7 +639,7 @@ class Table:
                     self.seq += 1
                     await self.send({"type": "state", "state": self.state, "seq": self.seq})
                 elif kind == "error":
-                    await self.send({"type": "error", "text": ev["text"]})
+                    await self.send({"type": "error", "text": ev["text"], **({"key": ev["key"]} if ev.get("key") else {})})
                 elif kind == "end" and ev.get("cost_usd") is not None:
                     await self.send({"type": "meter", "cost_usd": ev["cost_usd"]})
             await self.send({"type": "thinking", "on": False})

@@ -1037,5 +1037,11 @@
  "page.index.vitesse_m": "Speed (m)",
  "page.index.int": "INT",
  "page.index.sag": "WIS",
- "page.index.cha": "CHA"
+ "page.index.cha": "CHA",
+ "server.journal_unclosed": "The last session was not closed: the game master is writing its journal.",
+ "server.journal_writing": "The game master is writing the session's journal. About a minute.",
+ "server.journal_failed": "The journal could not be written ({why}). It will be when the campaign is next opened.",
+ "server.not_started": "The game has not started.",
+ "server.gm_stopped": "The game master's session stopped.",
+ "dice.who_rolls": "{name}: {label}"
 }

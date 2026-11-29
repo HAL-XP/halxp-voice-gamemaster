@@ -120,7 +120,7 @@ class Brain:
                     yield {"kind": "end", "cost_usd": data.get("cost_usd"), "usage": data.get("usage")}
                     return
                 else:
-                    yield {"kind": "error", "text": "La session du MJ s'est arrêtée."}
+                    yield {"kind": "error", "key": "server.gm_stopped", "text": "La session du MJ s'est arrêtée."}
                     return
 
 

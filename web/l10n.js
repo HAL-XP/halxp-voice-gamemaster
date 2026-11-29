@@ -98,7 +98,7 @@ data-l10n-title / -placeholder / -aria-label for the attributes; they are filled
   window.tn = tn;
   window.rn = rn;
   window.L10N = {
-    lang, tableLang, t, tn, rn, pn, proto, canon, rspell, num, len, apply,
+    lang, tableLang, t, tn, rn, pn, proto, canon, rspell, num, len, apply, has: k => table()[k] != null,
     set(next) { try { localStorage.setItem(KEY, next); } catch { /* not kept */ } location.reload(); },
   };
   // the table of the language, before the rest of the page runs (a script written while the page is being read runs in order)

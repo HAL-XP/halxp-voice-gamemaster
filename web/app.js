@@ -470,6 +470,7 @@ function dieIcon(label, value, colour) {
 /* A natural 20 or a natural 1 on a d20: the whole table sees it and hears it. A big figure stamps the middle of the screen,
    gold with sparks for a 20, red and falling for a 1; the card of the roll keeps the colour while it stays in the pile. */
 const natural = r => /^1?d20$/i.test(String(r.de || "d20").trim()) ? (Number(r.resultat) === 20 ? "nat20" : Number(r.resultat) === 1 ? "nat1" : "") : "";
+const serverText = m => m.key && L10N.has(m.key) ? t(m.key, m.params) : m.text;          // a message of the server: its key in this screen's language
 const isAttack = label => /attaque|je lance|morsure|griffe/.test(fold(L10N.canon(label || "")));
 function flourish(nat, r) {
   audio.cue("sfx", nat === "nat20" ? "critique" : "echec_critique");
@@ -1187,7 +1188,7 @@ function throwDice(name, label, dice, finish) {     // dice: [{d}]. Thrown by ha
   audio.unlock();                                  // finish(values) then says what was rolled: shown here, on the other screens, and told to the GM
   const by = device.mine().find(c => c.nom === name)?.nom || who, drawn = () => dice.map(x => d(x.d));
   const tell = (values, tumble) => { const { roll, text } = finish(values); rollCard(roll, true, tumble); audio.hush(); send({ type: "say", text, who: by, roll }); settleAsks(by, roll.jet); };
-  if (window.dice3d?.able() && dice.length && state.carte) return void dice3d.ask(dice, by, `${name} : ${label}`).then(v => tell(v, false), () => tell(drawn(), true));
+  if (window.dice3d?.able() && dice.length && state.carte) return void dice3d.ask(dice, by, t("dice.who_rolls", {name, label})).then(v => tell(v, false), () => tell(drawn(), true));
   tell(drawn(), true);
 }
 function rollFor(c, label, bonus, sides = 20) {
@@ -2056,7 +2057,7 @@ function renderSheet() {
         btn(t("sheet.long_rest"), t("sheet.long_rest_desc"), () => say(L10N.proto("sheet.long_rest_msg"))));
     })()] : []),
     el("div", { className: "abils" }, ...ABILITIES.map(([k, label]) => {
-      const b = el("button", { type: "button", title: t("sheet.ability_test", {ability: rn(label)}) }, el("small", { textContent: k }), el("b", { textContent: signed(m[k] || 0) }));
+      const b = el("button", { type: "button", title: t("sheet.ability_test", {ability: rn(label)}) }, el("small", { textContent: rn(k) }), el("b", { textContent: signed(m[k] || 0) }));
       b.onclick = () => rollFor(c, `Test de ${label}`, m[k] || 0);
       return b;
     })),
@@ -2171,7 +2172,7 @@ function connect() {
         if (h.type === "player") addLine("player", h.who === "Table" ? t("world.the_table") : h.who, h.text, 0, h.ts);
         else if (h.type === "say") addLine(h.speaker === "MJ" ? "gm" : "npc", h.speaker === "MJ" ? t("world.the_gm") : h.speaker, h.text, 0, h.ts);
         else if (h.type === "dice") { addDice(0, h.roll, h.ts); $("#log").lastElementChild.hidden = false; }
-        else if (h.type === "error") addLine("error", t("misc.problem"), h.text, 0, h.ts);
+        else if (h.type === "error") addLine("error", t("misc.problem"), serverText(h), 0, h.ts);
       }
     }
     else if (m.type === "characters") { if ($("#view-sheets").hidden) loadCharacters(); }      // a sheet was saved on another screen
@@ -2212,7 +2213,7 @@ function connect() {
     else if (m.type === "audio") audio.push(m.seq, { type: "say", url: m.url, speaker: m.speaker });
     else if (m.type === "dice") { addDice(m.seq, m.roll, m.ts); audio.push(m.seq, { type: "dice" }); }
     else if (m.type === "cue") audio.push(m.seq, { type: "cue", cue: m.cue, id: m.id });
-    else if (m.type === "closing") { $("#closing p").textContent = m.text; $("#closing").hidden = false; $("#settings").hidden = true; }
+    else if (m.type === "closing") { $("#closing p").textContent = serverText(m); $("#closing").hidden = false; $("#settings").hidden = true; }
     else if (m.type === "reset") {
       $("#closing").hidden = true;
       loadCampaigns();
@@ -2222,7 +2223,7 @@ function connect() {
       $("#log").replaceChildren(); $("#start").disabled = false; $("#voice").hidden = true; $("#roll").replaceChildren(); $("#roll").hidden = true;
     }
     else if (m.type === "thinking") $("#thinking").hidden = !m.on;
-    else if (m.type === "error") { addLine("error", t("misc.problem"), m.text, 0, m.ts); $("#mic-status").textContent = m.text; }
+    else if (m.type === "error") { addLine("error", t("misc.problem"), serverText(m), 0, m.ts); $("#mic-status").textContent = serverText(m); }
   };
 }
 function send(obj) { if (ws?.readyState === 1) ws.send(JSON.stringify(obj)); }

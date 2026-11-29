@@ -1050,5 +1050,11 @@
  "proto.damage_result": "{head}{crit} : les dés font {dice}{note}{flat}, total {total}{kind}.",
  "proto.savage": " (Sauvagerie martiale : {a} ou {b}, {kept} est gardé)",
  "proto.first": "le premier",
- "proto.second": "le second"
+ "proto.second": "le second",
+ "server.journal_unclosed": "La dernière séance n'avait pas été clôturée : le maître du jeu écrit son journal.",
+ "server.journal_writing": "Le maître du jeu écrit le journal de la séance. Une minute environ.",
+ "server.journal_failed": "Le journal n'a pas pu être écrit ({why}). Il le sera à la prochaine ouverture de la campagne.",
+ "server.not_started": "La partie n'est pas commencée.",
+ "server.gm_stopped": "La session du MJ s'est arrêtée.",
+ "dice.who_rolls": "{name} : {label}"
 }

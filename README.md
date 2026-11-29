@@ -3,7 +3,8 @@
 **A voiced AI game master for tabletop RPG nights at home.** A language model (Claude) runs the game and **speaks** it: narration,
 a distinct voice for every non-player character, music, ambience and sound effects. A shared screen shows a **tactical map** with 3D
 figurines, spell areas and conditions; every player uses their own phone or laptop on the home wifi for their sheet, dice and
-push-to-talk.
+push-to-talk. Any number of players and characters, on any number of devices: one player can run several characters, several
+players can share one screen, and the shared screen can be a TV that only shows the map.
 
 **English and French.** Each table plays in one language (the game master's narration, the voices, speech recognition and the
 adventures follow it), and each player picks the language of their own screen in Settings. Rules terms are the official English
@@ -14,6 +15,8 @@ Compatible with the fifth edition rules (2024 revision), **free part only**: the
 Independent project, not affiliated with Wizards of the Coast.
 
 ![The first scene of the one-shot: the quay of Mistsalt at dusk, the party's figurines, the game master's narration](docs/screenshots/first_map.jpg)
+
+![A player's screen: her character sheet on the left, and the d20 the game master asked for, ready to throw on the map](docs/screenshots/roll.jpg)
 
 ![Every condition of the rules, as the table draws it on a figurine](docs/screenshots/conditions.jpg)
 
@@ -96,7 +99,8 @@ changes, test on a scripted table first).
 ## En français
 
 Un maître du jeu tenu par une IA, qui **parle** la partie (narration, une voix par personnage, musique, ambiances, bruitages), avec une
-**carte tactique** à figurines 3D sur l'écran commun et un téléphone par joueur sur le wifi de la maison. Règles de la 5e édition
+**carte tactique** à figurines 3D sur l'écran commun et un téléphone par joueur sur le wifi de la maison (autant de joueurs, de
+personnages et d'appareils que l'on veut : un joueur peut mener plusieurs personnages, plusieurs joueurs peuvent partager un écran). Règles de la 5e édition
 (2024), partie libre seulement (SRD 5.2.1). Français et anglais : chaque table joue dans sa langue (`"language": "fr"` dans
 `data/config.json`, le défaut), et chaque joueur choisit la langue de son écran dans les Réglages.
 
