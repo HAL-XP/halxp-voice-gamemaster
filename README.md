@@ -56,6 +56,8 @@ premium voices are paid; the rest is free or runs locally.
    Measured on our games with the Opus model: about 3 to 6 US dollars per hour of play at API prices.
 3. **Voices**: Edge voices by default (free, online). For ElevenLabs voices, add `ELEVENLABS_API_KEY=...` to `.credentials`.
 4. **Players speaking** instead of typing: Whisper runs on the machine, much faster with an NVIDIA graphics card.
+5. **Playing in English**: put `"language": "en"` in `data/config.json`. The game master then narrates and voices everyone in English
+   (English voices from `data/voices_en.json`) and understands players speaking English. The screens are still in French for now.
 
 ## Run
 

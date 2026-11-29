@@ -1,0 +1,52 @@
+{
+ "note": "Voices of a table that plays in English (data/config.json \"language\": \"en\"). ElevenLabs: premade voices every account has. Edge: free English neural voices.",
+ "engine": "eleven",
+ "edge": {
+  "speakers": {
+   "MJ": {"voice": "en-GB-RyanNeural", "rate": "-4%", "pitch": "-4Hz"},
+   "Maëlle": {"voice": "en-GB-SoniaNeural", "rate": "+0%", "pitch": "-2Hz"},
+   "Corentin": {"voice": "en-US-GuyNeural", "rate": "+6%", "pitch": "+6Hz"},
+   "Ysolde": {"voice": "en-GB-LibbyNeural", "rate": "-8%", "pitch": "-8Hz"},
+   "Gwenaël": {"voice": "en-GB-ThomasNeural", "rate": "-12%", "pitch": "-18Hz"},
+   "Le Gardien": {"voice": "en-US-ChristopherNeural", "rate": "-18%", "pitch": "-26Hz"}
+  },
+  "pool": [
+   {"voice": "en-US-JennyNeural", "rate": "+0%", "pitch": "+0Hz"},
+   {"voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "-4Hz"},
+   {"voice": "en-GB-MaisieNeural", "rate": "+0%", "pitch": "+0Hz"},
+   {"voice": "en-IE-ConnorNeural", "rate": "+0%", "pitch": "-6Hz"},
+   {"voice": "en-IE-EmilyNeural", "rate": "+0%", "pitch": "+0Hz"},
+   {"voice": "en-US-EricNeural", "rate": "+0%", "pitch": "-8Hz"},
+   {"voice": "en-AU-NatashaNeural", "rate": "+0%", "pitch": "+0Hz"}
+  ]
+ },
+ "eleven": {
+  "model": "eleven_flash_v2_5",
+  "combat": {"stability": 0.45},
+  "speakers": {
+   "MJ": {"voice": "JBFqnCBsd6RMkjVDRZzb", "name": "George", "genre": "man", "age": "adult", "ton": "warm storyteller"},
+   "Maëlle": {"voice": "pFZP5JQG7iQjIQuC4Bku", "name": "Lily", "genre": "woman", "age": "adult", "ton": "calm, assured"},
+   "Corentin": {"voice": "TX3LPaxmHKxFdv7VOQHJ", "name": "Liam", "genre": "man", "age": "young", "ton": "young, eager"},
+   "Ysolde": {"voice": "Xb7hH8MSUJpSbSDYk0k2", "name": "Alice", "genre": "woman", "age": "adult", "ton": "clear, cool"},
+   "Gwenaël": {"voice": "pqHfZKP75CvOlQylNhV4", "name": "Bill", "genre": "man", "age": "old", "ton": "wise, worn"},
+   "Le Gardien": {"voice": "nPczCjzI2devNBz1zQrb", "name": "Brian", "genre": "man", "age": "adult", "ton": "deep, resonant"}
+  },
+  "pool": [
+   {"voice": "CwhRBWXzGAHq8TQ4Fs17", "name": "Roger", "genre": "man", "age": "adult", "ton": "laid-back, resonant"},
+   {"voice": "EXAVITQu4vr4xnSDxMaL", "name": "Sarah", "genre": "woman", "age": "young", "ton": "mature, reassuring"},
+   {"voice": "FGY2WhTYpPnrIDTdsKH5", "name": "Laura", "genre": "woman", "age": "young", "ton": "quirky, lively"},
+   {"voice": "IKne3meq5aSn9XLyUdCD", "name": "Charlie", "genre": "man", "age": "young", "ton": "deep, energetic"},
+   {"voice": "N2lVS1w4EtoT3dr4eOWO", "name": "Callum", "genre": "man", "age": "adult", "ton": "husky trickster"},
+   {"voice": "SOYHLrjzK2X1ezoPC6cr", "name": "Harry", "genre": "man", "age": "young", "ton": "fierce warrior"},
+   {"voice": "XrExE9yKIg1WjnnlVkGX", "name": "Matilda", "genre": "woman", "age": "adult", "ton": "knowledgeable, upbeat"},
+   {"voice": "bIHbv24MWmeRgasZH58o", "name": "Will", "genre": "man", "age": "young", "ton": "relaxed, friendly"},
+   {"voice": "cgSgspJ2msm6clMCkdW9", "name": "Jessica", "genre": "woman", "age": "young", "ton": "playful, bright"},
+   {"voice": "cjVigY5qzO86Huf0OWal", "name": "Eric", "genre": "man", "age": "adult", "ton": "smooth, trustworthy"},
+   {"voice": "hpp4J3VqNfWAUOO0d1Us", "name": "Bella", "genre": "woman", "age": "adult", "ton": "bright, warm"},
+   {"voice": "iP95p4xoKVk53GoZ742B", "name": "Chris", "genre": "man", "age": "adult", "ton": "charming, down-to-earth"},
+   {"voice": "onwK4e9ZLuTAKqWW03F9", "name": "Daniel", "genre": "man", "age": "adult", "ton": "steady, formal"},
+   {"voice": "pNInz6obpgDQGcFmaJgB", "name": "Adam", "genre": "man", "age": "adult", "ton": "dominant, firm"},
+   {"voice": "SAz9YHcvj6GT2YYXdXww", "name": "River", "genre": "neutral", "age": "adult", "ton": "relaxed, neutral"}
+  ]
+ }
+}

@@ -31,8 +31,10 @@ def credential(name: str) -> str | None:
     return None
 
 
-def load_voices() -> dict:
-    return json.loads(VOICES_FILE.read_text(encoding="utf-8"))
+def load_voices(lang: str = "fr") -> dict:
+    """The voice table of the table's language: data/voices.json (French), data/voices_<lang>.json for another one."""
+    other = VOICES_FILE.with_name(f"voices_{lang}.json")
+    return json.loads((other if lang != "fr" and other.exists() else VOICES_FILE).read_text(encoding="utf-8"))
 
 
 def voice_for(speaker: str, voices: dict, chosen: str | None = None) -> dict:
@@ -52,9 +54,9 @@ def voice_for(speaker: str, voices: dict, chosen: str | None = None) -> dict:
     return usual[idx]
 
 
-def casting_section() -> str:
+def casting_section(lang: str = "fr") -> str:
     """For the GM's instructions: the voices a passing character can be given, by name."""
-    voices = load_voices()
+    voices = load_voices(lang)
     pool = [v for v in voices[voices["engine"]]["pool"] if v.get("name") and v.get("genre")]
     if not pool:
         return ""
@@ -76,13 +78,13 @@ async def _edge(text: str, voice: dict, out: Path) -> None:
     await com.save(str(out))
 
 
-async def _eleven(text: str, voice: dict, out: Path, model: str) -> None:
+async def _eleven(text: str, voice: dict, out: Path, model: str, lang: str = "fr") -> None:
     key = credential("ELEVENLABS_API_KEY")
     if not key:
         raise RuntimeError("ELEVENLABS_API_KEY absent de .credentials")
     body = {"text": text, "model_id": model}
     if "v2_5" in model:
-        body["language_code"] = "fr"
+        body["language_code"] = lang
     if voice.get("settings"):
         body["voice_settings"] = voice["settings"]
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice['voice']}?output_format=mp3_44100_128"
@@ -118,12 +120,12 @@ def level(path: Path, target: float = -16.0) -> bool:
     return False
 
 
-async def synth(text: str, speaker: str = "MJ", voice: dict | None = None, chosen: str | None = None, mood: str | None = None) -> Path:
+async def synth(text: str, speaker: str = "MJ", voice: dict | None = None, chosen: str | None = None, mood: str | None = None, lang: str = "fr") -> Path:
     """Return the audio file for this line, generating it if it is not cached. Falls back to Edge TTS.
 
     `voice` forces one voice of the table (the page that auditions them); otherwise the speaker's own."""
     text = clean(text)
-    voices = load_voices()
+    voices = load_voices(lang)
     engine = voices["engine"]
     forced = voice is not None
     voice = voice or voice_for(speaker, voices, chosen)
@@ -140,7 +142,7 @@ async def synth(text: str, speaker: str = "MJ", voice: dict | None = None, chose
     tmp = out.with_suffix(".part")
     try:
         if engine == "eleven":
-            await _eleven(text, voice, tmp, voices["eleven"].get("model", "eleven_flash_v2_5"))
+            await _eleven(text, voice, tmp, voices["eleven"].get("model", "eleven_flash_v2_5"), lang)
         else:
             await _edge(text, voice, tmp)
     except Exception:

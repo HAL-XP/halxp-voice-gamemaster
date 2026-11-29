@@ -83,7 +83,12 @@ class Table:
             cfg = json.loads((DATA / "config.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             cfg = {}
-        return {**cfg, **{k: v for k, v in self.settings.items() if k in ("model", "moteur", "effort", "archivist") and v}}
+        return {**cfg, **{k: v for k, v in self.settings.items() if k in ("model", "moteur", "effort", "archivist", "language") and v}}
+
+    @property
+    def lang(self) -> str:
+        """The language the table plays in: "fr" (the default) or "en"."""
+        return "en" if str(self.config().get("language") or "fr").lower().startswith("en") else "fr"
 
     def note(self, msg: dict) -> None:
         """A line for the session's log only, sent to nobody."""
@@ -146,8 +151,8 @@ class Table:
         audio = json.loads((DATA / "audio_cues.json").read_text(encoding="utf-8"))
         parts.append("# REPÈRES AUDIO DISPONIBLES\n\n" + "\n".join(
             f"- {kind} : {', '.join(sorted(audio[kind]))}" for kind in ("ambience", "music", "sfx")))
-        if tts.casting_section():
-            parts.append(tts.casting_section())
+        if tts.casting_section(self.lang):
+            parts.append(tts.casting_section(self.lang))
         chars = self.party()
         parts.append(balance.prompt_section(chars))
         parts.append(treasure.prompt_section(chars))
@@ -156,6 +161,10 @@ class Table:
             parts.append(self.world.prompt_section())
         if self.lights.enabled:
             parts.append(self.lights.prompt_section())
+        if self.lang != "fr":                 # a table that plays in another language: the GM speaks it, what the screens read stays as written
+            extra = ROOT / "prompts" / f"language_{self.lang}.md"
+            if extra.exists():
+                parts.append(extra.read_text(encoding="utf-8"))
         life = WEB / "lifestyles.json"
         if life.exists():                     # what each way of living means at the table (the players read the same cards on their sheet)
             d = json.loads(life.read_text(encoding="utf-8"))
@@ -636,7 +645,7 @@ class Table:
             await self.send({"type": "audio", "seq": seq, "speaker": speaker, "url": None})
             return
         try:
-            path = await tts.synth(text, speaker, chosen=self.voice_cast.get(speaker), mood=mood)
+            path = await tts.synth(text, speaker, chosen=self.voice_cast.get(speaker), mood=mood, lang=self.lang)
             await self.send({"type": "audio", "seq": seq, "speaker": speaker, "url": f"/tts/{path.name}"})
         except Exception as e:
             await self.send({"type": "audio", "seq": seq, "speaker": speaker, "url": None, "error": str(e)[:200]})
@@ -667,10 +676,10 @@ def load_whisper():
     return _whisper
 
 
-def transcribe(path: str) -> str:
-    """French speech to text on the GPU; the model is loaded once at startup and kept."""
-    segments, _ = load_whisper().transcribe(path, language="fr", beam_size=3, vad_filter=True,
-                                            initial_prompt="Partie de Donjons et Dragons autour d'une table.")
+def transcribe(path: str, lang: str = "fr") -> str:
+    """Speech to text on the GPU, in the table's language; the model is loaded once at startup and kept."""
+    segments, _ = load_whisper().transcribe(path, language=lang, beam_size=3, vad_filter=True,
+                                            initial_prompt="Partie de Donjons et Dragons autour d'une table." if lang == "fr" else "A tabletop role-playing game around a table.")
     return " ".join(s.text.strip() for s in segments).strip()
 
 
@@ -1419,7 +1428,7 @@ async def stt(audio: UploadFile):
         f.write(data)
         tmp = f.name
     try:
-        text = await asyncio.to_thread(transcribe, tmp)
+        text = await asyncio.to_thread(transcribe, tmp, table.lang)
     finally:
         Path(tmp).unlink(missing_ok=True)
     return {"text": text}
