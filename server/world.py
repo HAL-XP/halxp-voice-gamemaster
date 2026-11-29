@@ -1,0 +1,218 @@
+"""The world map of a campaign: a painted region, its places, the roads between them, and journeys played by stages.
+
+No grid here. The party is one piece that stands in a place or moves along a road, a day at a time; when something matters on the way
+the GM switches to a tactical map as usual. The players only see what they know: the maps they carry are objects of the game, each
+showing some places and roads (a map can be wrong), and what they have been to is added as they go.
+
+Data: data/monde/<id>.json
+  {"nom", "image", "aventures": [adventure ids this world serves],
+   "lieux": {id: {"nom", "x", "y", "genre", "note"}},                 x, y: 0..1 on the picture
+   "routes": [{"id", "de", "a", "jours", "genre": "route|sentier|mer", "trace": [[x, y], ...]}],
+   "cartes": {id: {"nom", "aspect", "lieux": [...], "routes": [...], "faux": "what is wrong with it, for the GM", "note": "what the players read on it"}},
+   "depart": {"lieu": id, "cartes": [ids]}}
+The GM drives it with [MONDE] {json} lines (see prompt_section). What the party knows and where it is are kept in the campaign."""
+from __future__ import annotations
+
+import json
+import unicodedata
+from pathlib import Path
+
+
+def _key(text) -> str:
+    text = unicodedata.normalize("NFD", str(text or "")).encode("ascii", "ignore").decode().lower()
+    return " ".join(text.replace("-", " ").replace("_", " ").replace("'", " ").split())
+
+
+class World:
+    def __init__(self, root: Path):
+        self.root = root
+        self.data: dict | None = None
+        self.id: str | None = None
+        self.known: dict = {"lieux": [], "routes": [], "cartes": []}
+        self.party: dict = {}                 # {"lieu": id} or {"route": id, "de": id, "a": id, "jour": n, "jours": n}
+        self.shown = False                    # the GM has put the world map on every screen
+
+    # ---- setup ---------------------------------------------------------------------------------------------------
+    def open(self, adventure_id: str, saved: dict | None = None) -> bool:
+        """The world this adventure is played in, if any, taken up where the campaign left it."""
+        self.data, self.id, self.shown = None, None, False
+        for path in sorted(self.root.glob("*.json")) if self.root.exists() else []:
+            d = json.loads(path.read_text(encoding="utf-8"))
+            if adventure_id in d.get("aventures", []):
+                self.data, self.id = d, path.stem
+                break
+        if not self.data:
+            return False
+        self.known = {"lieux": [], "routes": [], "cartes": []}
+        self.party = {}
+        if saved and saved.get("monde") == self.id:
+            self.known = {k: list(saved.get("connu", {}).get(k, [])) for k in ("lieux", "routes", "cartes")}
+            self.party = dict(saved.get("groupe") or {})
+        else:
+            start = self.data.get("depart", {})
+            self.party = {"lieu": start.get("lieu") or next(iter(self.data["lieux"]), None)}
+            for card in start.get("cartes", []):
+                self.give(card)
+        if self.party.get("lieu"):
+            self._learn([self.party["lieu"]], [])
+        return True
+
+    def saved(self) -> dict | None:
+        return {"monde": self.id, "connu": self.known, "groupe": self.party} if self.data else None
+
+    # ---- names -----------------------------------------------------------------------------------------------------
+    def place(self, ref) -> str | None:
+        wanted = _key(ref)
+        for pid, p in self.data["lieux"].items():
+            if wanted in (_key(pid), _key(p["nom"])):
+                return pid
+        for pid, p in self.data["lieux"].items():          # tolerant: the model may shorten a name
+            if wanted and (wanted in _key(p["nom"]) or _key(p["nom"]) in wanted):
+                return pid
+        return None
+
+    def road(self, a: str, b: str) -> dict | None:
+        return next((r for r in self.data["routes"] if {r["de"], r["a"]} == {a, b}), None)
+
+    def _card(self, ref) -> str | None:
+        wanted = _key(ref)
+        return next((cid for cid, c in self.data.get("cartes", {}).items() if wanted in (_key(cid), _key(c["nom"]))), None)
+
+    def _learn(self, places, roads) -> None:
+        for p in places:
+            if p in self.data["lieux"] and p not in self.known["lieux"]:
+                self.known["lieux"].append(p)
+        for r in roads:
+            if any(x["id"] == r for x in self.data["routes"]) and r not in self.known["routes"]:
+                self.known["routes"].append(r)
+
+    def give(self, ref) -> str | None:
+        """A map comes into the party's hands: what it shows is now known to them, true or not."""
+        cid = self._card(ref)
+        if not cid:
+            return None
+        if cid not in self.known["cartes"]:
+            self.known["cartes"].append(cid)
+        card = self.data["cartes"][cid]
+        self._learn(card.get("lieux", []), card.get("routes", []))
+        return cid
+
+    # ---- the GM's moves -------------------------------------------------------------------------------------------
+    def apply(self, patch: dict) -> list[str]:
+        """One [MONDE] line. Returns notes for the GM (what could not be done)."""
+        notes = []
+        if "montre" in patch:
+            self.shown = bool(patch["montre"])
+        for ref in patch.get("cartes") or ([patch["carte"]] if patch.get("carte") else []):
+            if not self.give(ref):
+                notes.append(f"carte « {ref} » inconnue : vérifie son nom dans la liste des cartes.")
+        reveal = patch.get("revele") or {}
+        if isinstance(reveal, dict):
+            self._learn([p for p in (self.place(x) for x in reveal.get("lieux", [])) if p],
+                        [r["id"] for r in self.data["routes"] if _key(r["id"]) in {_key(x) for x in reveal.get("routes", [])}])
+        if patch.get("lieu"):                                  # put down somewhere, no journey told
+            pid = self.place(patch["lieu"])
+            if pid:
+                self.party = {"lieu": pid}
+                self._learn([pid], [])
+            else:
+                notes.append(f"lieu « {patch['lieu']} » inconnu sur la carte du monde.")
+        if patch.get("voyage"):                                # setting out along one road
+            goal = self.place(patch["voyage"].get("vers") if isinstance(patch["voyage"], dict) else patch["voyage"])
+            here = self.party.get("lieu") or self.party.get("de")
+            road = self.road(here, goal) if goal and here else None
+            if road:
+                self.party = {"route": road["id"], "de": here, "a": goal, "jour": 0, "jours": road["jours"]}
+                self._learn([], [road["id"]])
+                self.shown = True
+            else:
+                near = [self.data["lieux"][r["a"] if r["de"] == here else r["de"]]["nom"] for r in self.data["routes"] if here in (r["de"], r["a"])]
+                notes.append(f"aucune route directe d'ici vers « {patch['voyage']} ». D'ici on rejoint : {', '.join(near) or 'rien'}. Voyage d'un lieu voisin à l'autre.")
+        if "jour" in patch and self.party.get("route"):        # a day of travel done
+            try:
+                self.party["jour"] = max(0, min(self.party["jours"], float(patch["jour"])))
+            except (TypeError, ValueError):
+                pass
+            if self.party["jour"] >= self.party["jours"]:
+                patch = {**patch, "arrive": True}
+        if patch.get("arrive") and self.party.get("route"):
+            self.party = {"lieu": self.party["a"]}
+            self._learn([self.party["lieu"]], [])
+        return notes
+
+    # ---- views ---------------------------------------------------------------------------------------------------
+    def where(self) -> list[float] | None:
+        """The party's point on the picture."""
+        places = self.data["lieux"]
+        if self.party.get("lieu") in places:
+            p = places[self.party["lieu"]]
+            return [p["x"], p["y"]]
+        road = next((r for r in self.data["routes"] if r["id"] == self.party.get("route")), None)
+        if not road:
+            return None
+        line = [[places[road["de"]]["x"], places[road["de"]]["y"]], *road.get("trace", []), [places[road["a"]]["x"], places[road["a"]]["y"]]]
+        if self.party.get("de") == road["a"]:
+            line = line[::-1]
+        spans = [((b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2) ** .5 for a, b in zip(line, line[1:])]
+        left = sum(spans) * (self.party.get("jour", 0) / (self.party.get("jours") or 1))
+        for (a, b), span in zip(zip(line, line[1:]), spans):
+            if left <= span or (a, b) == (line[-2], line[-1]):
+                k = min(1.0, left / span) if span else 0
+                return [round(a[0] + (b[0] - a[0]) * k, 4), round(a[1] + (b[1] - a[1]) * k, 4)]
+            left -= span
+        return line[-1]
+
+    def public(self) -> dict | None:
+        """What the screens draw: only the places and roads the party knows."""
+        if not self.data:
+            return None
+        places, cards = self.data["lieux"], self.data.get("cartes", {})
+        return {"nom": self.data["nom"], "image": self.data["image"], "montre": self.shown,
+                "lieux": [{"id": p, "nom": places[p]["nom"], "x": places[p]["x"], "y": places[p]["y"], "genre": places[p].get("genre", "lieu")} for p in self.known["lieux"]],
+                "routes": [{"id": r["id"], "genre": r.get("genre", "route"), "jours": r["jours"],
+                            "trace": [[places[r["de"]]["x"], places[r["de"]]["y"]], *r.get("trace", []), [places[r["a"]]["x"], places[r["a"]]["y"]]]}
+                           for r in self.data["routes"] if r["id"] in self.known["routes"]],
+                "cartes": [{"id": c, "nom": cards[c]["nom"], "aspect": cards[c].get("aspect", ""), "note": cards[c].get("note", ""),
+                            "lieux": cards[c].get("lieux", []), "routes": cards[c].get("routes", [])} for c in self.known["cartes"] if c in cards],
+                "groupe": {**self.party, "point": self.where(),
+                           "nom": places[self.party["lieu"]]["nom"] if self.party.get("lieu") in places else
+                           f"en route vers {places[self.party['a']]['nom']}" if self.party.get("a") in places else ""}}
+
+    def note(self) -> str:
+        """Where the party is, in a line for the GM."""
+        if not self.data:
+            return ""
+        places = self.data["lieux"]
+        if self.party.get("route"):
+            return (f"(monde : le groupe voyage de {places[self.party['de']]['nom']} vers {places[self.party['a']]['nom']}, "
+                    f"jour {self.party['jour']:g} sur {self.party['jours']:g}.)")
+        if self.party.get("lieu") in places:
+            return f"(monde : le groupe est à {places[self.party['lieu']]['nom']}.)"
+        return ""
+
+    def prompt_section(self) -> str:
+        if not self.data:
+            return ""
+        places, roads, cards = self.data["lieux"], self.data["routes"], self.data.get("cartes", {})
+        lines = [f"# LE MONDE : {self.data['nom']} (secret du MJ)", "",
+                 "Les joueurs ont une carte du monde à l'écran. Ils n'y voient que les lieux et les routes qu'ils connaissent : ceux de leurs cartes "
+                 "(des objets du jeu, qu'on trouve, achète ou vole) et ceux où ils sont passés. Toi, tu connais tout.", "", "Lieux :"]
+        lines += [f"- {p['nom']} ({p.get('genre', 'lieu')})" + (f" : {p['note']}" if p.get("note") else "") for p in places.values()]
+        lines += ["", "Routes (jours à pied) :"]
+        lines += [f"- {places[r['de']]['nom']} ↔ {places[r['a']]['nom']} : {r['jours']:g} jour{'s' if r['jours'] > 1 else ''}, {r.get('genre', 'route')}" + (f" ; {r['note']}" if r.get("note") else "") for r in roads]
+        if cards:
+            lines += ["", "Cartes que le groupe peut obtenir (nom exact à écrire) :"]
+            lines += [f"- {c['nom']} : montre " + ", ".join([places[p]["nom"] for p in c.get("lieux", []) if p in places] or ["rien de nouveau"])
+                      + (f". ATTENTION, elle ment : {c['faux']}" if c.get("faux") else "") for c in cards.values()]
+        lines += ["", "Tu tiens la carte du monde avec des lignes `[MONDE]`, comme `[CARTE]` pour les lieux :",
+                  '- `[MONDE] {"voyage": {"vers": "Nom du lieu"}}` : le groupe prend la route vers un lieu voisin (une seule route à la fois). La carte du monde s\'affiche chez tous.',
+                  '- `[MONDE] {"jour": 1}` : une journée de marche est faite (le pion avance sur la route). Écris-la avant de raconter cette journée.',
+                  '- `[MONDE] {"arrive": true}` : le groupe arrive ; enchaîne avec `[CARTE] {"lieu": ...}` pour le lieu.',
+                  '- `[MONDE] {"carte": "Nom de la carte"}` : le groupe obtient cette carte ; ce qu\'elle montre apparaît. `[MONDE] {"revele": {"lieux": ["Nom"]}}` : on leur indique un lieu sans carte.',
+                  '- `[MONDE] {"montre": true}` ou `false` : affiche ou range la carte du monde sur tous les écrans.', "",
+                  "Un voyage se joue par journées, pas case par case. Pour chaque journée : une ou deux phrases de route (le temps, le paysage, l'humeur), "
+                  "puis ce qui arrive ce jour-là s'il arrive quelque chose (rencontre, découverte, bivouac), puis demande ce que fait le groupe. "
+                  "Quand il faut jouer une scène sur le terrain, passe sur une carte de lieu avec `[CARTE]` et range la carte du monde ; reviens-y ensuite. "
+                  "Une journée sans rien se raconte en deux phrases : ne remplis pas la route de combats.", "",
+                  self.note()]
+        return "\n".join(lines)

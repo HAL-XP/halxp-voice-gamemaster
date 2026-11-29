@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vos tables</title>
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  html, body { overflow: auto; height: auto; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 16px 90px; }
+  h1 { font-size: 2.3rem; line-height: 1.1; margin: 0 0 8px; }
+  .lead { color: var(--fog); margin: 0 0 28px; max-width: 56ch; }
+  h2 { font-size: 1.15rem; margin: 34px 0 10px; color: var(--bone); font-family: var(--ui); font-weight: 700; }
+  #who { display: flex; gap: 12px; align-items: baseline; justify-content: space-between; flex-wrap: wrap; padding: 0 0 14px; border-bottom: 1px solid var(--line); margin-bottom: 8px; }
+  #who span { color: var(--fog); }
+  #who button { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--fog); padding: 5px 13px; border-radius: 99px; }
+  .door { display: inline-block; padding: 13px 22px; border-radius: 12px; background: var(--lamp); color: #17242a; font-weight: 700; text-decoration: none; font-family: var(--ui); }
+  .door:focus-visible, a.table:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--lamp); outline-offset: 2px; }
+  #error { color: var(--rust); margin: 0 0 18px; }
+  a.table { display: flex; gap: 14px; align-items: baseline; justify-content: space-between; padding: 14px 16px; margin-bottom: 8px; background: var(--deep); border-radius: 12px;
+            color: var(--bone); text-decoration: none; border-left: 4px solid var(--kelp); }
+  a.table:hover { background: var(--raise); }
+  a.table b { font-size: 1.15rem; }
+  a.table small { color: var(--fog); white-space: nowrap; }
+  #none { color: var(--fog); font-family: var(--tale); font-style: italic; }
+  form { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 10px; align-items: end; }
+  label { display: grid; gap: 4px; color: var(--fog); font-size: .9rem; }
+  input, select { font: inherit; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--line); background: var(--deep); color: var(--bone); }
+  form button { padding: 10px 18px; border-radius: 9px; }
+  #made { color: var(--fog); margin-top: 10px; min-height: 1.4em; }
+  .row { margin-bottom: 8px; }
+  .row a.table { margin-bottom: 0; }
+  .row.master { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .row .more { background: var(--deep); color: var(--fog); border-radius: 12px; padding: 0 16px; }
+  .row .more[aria-expanded="true"] { color: var(--bone); box-shadow: inset 0 0 0 1px var(--lamp); }
+  .panel { grid-column: 1 / -1; background: var(--deep); border-radius: 12px; padding: 4px 16px 16px; }
+  .panel h3 { font-family: var(--ui); font-size: 1rem; margin: 16px 0 6px; }
+  .panel p { color: var(--fog); margin: 0 0 8px; max-width: 60ch; }
+  .panel .line { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+  .panel .line input { flex: 1 1 240px; min-width: 0; background: var(--raise); }
+  .panel button { padding: 8px 14px; border-radius: 9px; }
+  .panel img { display: block; width: 190px; height: 190px; background: #fff; border-radius: 10px; padding: 6px; margin: 4px 0 8px; }
+  .panel .code { font-size: 2.4rem; letter-spacing: .18em; font-weight: 700; color: var(--lamp); font-variant-numeric: tabular-nums; margin: 0; }
+  .panel ul { list-style: none; padding: 0; margin: 0; }
+  .panel li { display: flex; gap: 10px; justify-content: space-between; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
+  .panel li small { color: var(--fog); }
+  .panel li button { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--fog); padding: 4px 11px; }
+  #offer { background: var(--deep); border-left: 4px solid var(--lamp); border-radius: 12px; padding: 16px 18px; margin: 0 0 26px; }
+  #offer p { margin: 0 0 12px; font-size: 1.1rem; }
+  #offer button { padding: 11px 20px; border-radius: 10px; }
+  #screen { margin-top: 44px; padding-top: 18px; border-top: 1px solid var(--line); }
+  #screen p { color: var(--fog); margin: 0 0 10px; max-width: 56ch; }
+  #pair { grid-template-columns: minmax(0, 12ch) auto; justify-content: start; }
+  #pair input { font-size: 1.3rem; letter-spacing: .14em; text-align: center; font-variant-numeric: tabular-nums; }
+  #paired { color: var(--rust); min-height: 1.4em; margin-top: 8px; }
+  @media (max-width: 560px) { form { grid-template-columns: 1fr; } h1 { font-size: 1.8rem; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Vos tables</h1>
+  <p class="lead" id="lead">Chaque table a ses joueurs, ses personnages, ses règles et son histoire.</p>
+  <p id="error" role="alert" hidden></p>
+
+  <section id="offer" hidden>
+    <p id="offer-text"></p>
+    <button type="button" class="primary" id="accept" hidden>Rejoindre la table</button>
+  </section>
+
+  <section id="out" hidden>
+    <p><a class="door" id="door" href="/auth/google/login">Continuer avec Google</a></p>
+    <p class="lead" id="unset" hidden>La connexion Google n'est pas encore réglée sur ce serveur.</p>
+  </section>
+
+  <section id="in" hidden>
+    <div id="who"><span id="name"></span><button type="button" id="leave">Se déconnecter</button></div>
+    <h2>Où vous jouez</h2>
+    <div id="tables"></div>
+    <p id="none" hidden>Aucune table pour l'instant. Créez la vôtre, ou ouvrez le lien d'invitation qu'on vous a envoyé.</p>
+    <h2>Ouvrir une nouvelle table</h2>
+    <form id="new">
+      <label>Nom de la table<input id="nom" maxlength="60" required autocomplete="off" placeholder="Les Brumes de Brémesel"></label>
+      <label>Règles<select id="regles"><option value="srd">Règles libres</option></select></label>
+      <button type="submit" class="primary">Créer la table</button>
+    </form>
+    <p id="made" role="status"></p>
+  </section>
+
+  <section id="screen" hidden>
+    <h2>Écran commun</h2>
+    <p>Cet appareil est l'écran que toute la table regarde ? Tapez le code à six chiffres que le maître de table affiche depuis sa liste de tables.</p>
+    <form id="pair">
+      <label>Code<input id="code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="off" placeholder="000000"></label>
+      <button type="submit">Relier cet écran</button>
+    </form>
+    <p id="paired" role="alert"></p>
+  </section>
+</main>
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const ROLES = { maitre: "maître de table", joueur: "joueur", spectateur: "spectateur", super_admin: "administrateur" };
+const RULES = { srd: "règles libres", livres: "livres 5.5" };
+const params = new URLSearchParams(location.search), invite = params.get("invitation") || "";
+const next = params.get("suite") || (invite ? "/?invitation=" + encodeURIComponent(invite) : "");
+const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const call = (path, method = "GET", body) => fetch(path, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
+if (params.get("erreur")) { $("#error").textContent = "Connexion impossible : " + params.get("erreur") + "."; $("#error").hidden = false; }
+
+async function tables() {
+  const list = await (await fetch("/api/tables")).json();
+  $("#tables").replaceChildren(...list.map(t => {
+    const a = el("a", { className: "table", href: `/t/${t.id}/` }, el("b", { textContent: t.nom }), el("small", { textContent: `${ROLES[t.role] || t.role}, ${RULES[t.regles] || t.regles}` }));
+    const row = el("div", { className: "row" }, a);
+    if (t.role === "maitre" || t.role === "super_admin") {          // the master lets people in: a link for friends, a code for the shared screen
+      const more = el("button", { type: "button", className: "more", textContent: "Inviter" });
+      more.setAttribute("aria-expanded", "false");
+      more.onclick = async () => {
+        const open = row.querySelector(".panel");
+        if (open) { open.remove(); more.setAttribute("aria-expanded", "false"); return; }
+        more.setAttribute("aria-expanded", "true");
+        row.append(await panel(t));
+      };
+      row.classList.add("master");
+      row.append(more);
+    }
+    return row;
+  }));
+  $("#none").hidden = list.length > 0;
+}
+
+async function panel(t) {
+  const api = `/t/${t.id}/api`;
+  const role = el("select", {}, new Option("Joueur", "joueur"), new Option("Spectateur", "spectateur"));
+  role.setAttribute("aria-label", "Rôle donné par le lien");
+  const link = el("div"), code = el("div"), people = el("ul");
+  const make = el("button", { type: "button", className: "primary", textContent: "Créer un lien" });
+  make.onclick = async () => {
+    const r = await call(api + "/invitations", "POST", { role: role.value });
+    if (!r.ok) return void link.replaceChildren(el("p", { textContent: "Le lien n'a pas pu être créé." }));
+    const url = (await r.json()).lien, field = el("input", { value: url, readOnly: true }), copy = el("button", { type: "button", textContent: "Copier" });
+    field.setAttribute("aria-label", "Lien d'invitation");
+    copy.onclick = async () => { try { await navigator.clipboard.writeText(url); copy.textContent = "Copié"; } catch { field.select(); } };
+    link.replaceChildren(el("div", { className: "line" }, field, copy), el("img", { src: api + "/qr?texte=" + encodeURIComponent(url), alt: "Code QR du lien d'invitation" }),
+      el("p", { textContent: "Valable sept jours, pour six personnes. Il n'est affiché qu'une fois : copiez-le maintenant." }));
+  };
+  const show = el("button", { type: "button", textContent: "Afficher un code" });
+  show.onclick = async () => {
+    const r = await call(api + "/ecran/code", "POST");
+    if (!r.ok) return void code.replaceChildren(el("p", { textContent: "Le code n'a pas pu être créé." }));
+    const got = await r.json();
+    code.replaceChildren(el("p", { className: "code", textContent: got.code }),
+      el("p", { textContent: `Sur l'écran commun, ouvrez ${location.host} et tapez ce code dans « Écran commun ». Valable ${got.minutes} minutes.` }));
+  };
+  const seated = async () => {
+    const r = await call(api + "/membres"), list = r.ok ? await r.json() : [];
+    people.replaceChildren(...list.map(m => {
+      const out = el("button", { type: "button", textContent: "Retirer" });
+      out.onclick = async () => { await call(`${api}/membres/${m.id}`, "DELETE"); await seated(); };
+      return el("li", {}, el("span", {}, m.nom + " ", el("small", { textContent: ROLES[m.role] || m.role })), ...(m.role === "maitre" ? [] : [out]));
+    }));
+  };
+  await seated();
+  return el("div", { className: "panel" },
+    el("h3", { textContent: "Inviter des amis" }), el("p", { textContent: "Envoyez-leur ce lien : ils se connectent avec Google et entrent à la table." }),
+    el("div", { className: "line" }, role, make), link,
+    el("h3", { textContent: "Écran commun" }), el("p", { textContent: "L'écran que toute la table regarde n'a pas de compte : il se relie avec un code." }),
+    el("div", { className: "line" }, show), code,
+    el("h3", { textContent: "À cette table" }), people);
+}
+
+async function offered(me) {
+  const r = await fetch("/api/invitation/" + encodeURIComponent(invite));
+  if (!r.ok) { $("#error").textContent = "Cette invitation n'est plus valable. Demandez-en une nouvelle au maître de table."; $("#error").hidden = false; return; }
+  const o = await r.json();
+  $("#offer-text").textContent = `${o.par} vous invite à la table « ${o.table} » comme ${ROLES[o.role] || o.role}.` + (me.compte ? "" : " Connectez-vous pour la rejoindre.");
+  $("#offer").hidden = false;
+  $("#accept").hidden = !me.compte;
+  $("#accept").onclick = async () => {
+    const got = await call("/api/invitation/" + encodeURIComponent(invite), "POST");
+    if (got.ok) return void location.replace(`/t/${(await got.json()).table}/`);
+    $("#offer").hidden = true; $("#error").textContent = "Cette invitation n'est plus valable. Demandez-en une nouvelle au maître de table."; $("#error").hidden = false;
+  };
+}
+
+async function start() {
+  const me = await (await fetch("/api/me")).json();
+  $("#screen").hidden = false;
+  if (invite) await offered(me);
+  if (!me.compte) {
+    $("#out").hidden = false;
+    $("#door").hidden = !me.google; $("#unset").hidden = me.google;
+    $("#door").href = "/auth/google/login" + (next ? "?suite=" + encodeURIComponent(next) : "");
+    if (next && !invite) $("#lead").textContent = "Connectez-vous pour rejoindre cette table.";
+    return;
+  }
+  if (!invite && next && /^\/t\/[a-z0-9-]+\/$/.test(next) && !params.get("refus")) {          // came from a table's address: go back to it once signed in, unless it just turned us away
+    const role = (await (await fetch(next + "api/me")).json()).role;
+    if (role) return void location.replace(next);
+    $("#error").textContent = "Vous n'êtes pas à cette table. Demandez un lien d'invitation à son maître de table."; $("#error").hidden = false;
+  }
+  $("#in").hidden = false;
+  $("#name").textContent = me.compte.nom;
+  if (me.compte.packs.includes("livres")) $("#regles").add(new Option("Livres 5.5", "livres"));
+  await tables();
+}
+
+$("#new").onsubmit = async e => {
+  e.preventDefault();
+  const r = await fetch("/api/tables", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nom: $("#nom").value, regles: $("#regles").value }) });
+  const body = await r.json();
+  $("#made").textContent = r.ok ? `La table « ${body.nom} » est ouverte.` : (body.detail || "La table n'a pas pu être créée.");
+  if (r.ok) { $("#nom").value = ""; await tables(); }
+};
+$("#pair").onsubmit = async e => {
+  e.preventDefault();
+  const r = await call("/api/ecran", "POST", { code: $("#code").value });
+  if (r.ok) return void location.replace(`/t/${(await r.json()).table}/`);
+  $("#paired").textContent = "Ce code n'est pas reconnu, ou il a expiré. Demandez-en un nouveau au maître de table.";
+};
+$("#leave").onclick = async () => { await fetch("/auth/logout", { method: "POST" }); location.replace("/"); };
+start();
+</script>
+</body>
+</html>

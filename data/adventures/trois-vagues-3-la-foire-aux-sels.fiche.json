@@ -1,0 +1,21 @@
+{
+ "accroche": "Au milieu de la place, il y a un puits dont personne ne dit le nom.",
+ "resume": "Troisième chapitre de la campagne des Trois Vagues. La route du sel s'enfonce dans les Mares-Grises, un pays d'eau dormante et de roseaux où des lumières dansent la nuit. Au bout, un bourg sur pilotis, sa grande foire annuelle, des sauniers qui doivent tous de l'argent à la même personne, et sous la place un labyrinthe de galeries taillées dans le sel.",
+ "duree": "Deux séances d'une heure et demie",
+ "joueurs": [
+  2,
+  5
+ ],
+ "niveaux": [
+  4,
+  7
+ ],
+ "ambiance": [
+  "Mystère",
+  "Marais",
+  "Labyrinthe",
+  "Campagne"
+ ],
+ "image": "aventure_trois-vagues-3-la-foire-aux-sels.jpg",
+ "cadrage": "50% 45%"
+}

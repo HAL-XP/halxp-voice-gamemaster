@@ -1,0 +1,1 @@
+The bench is tipped over on its side: we see its underside and legs from above. Keep the same object, same materials, same colours, same size, same top-down view from directly above, same plain white background.

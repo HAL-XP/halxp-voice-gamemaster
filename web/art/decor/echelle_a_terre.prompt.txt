@@ -1,0 +1,1 @@
+Keep the ladder exactly the same but turn it so it lies horizontal in the frame. Keep the same object, same materials, same colours, same size, same top-down view from directly above, same plain white background.

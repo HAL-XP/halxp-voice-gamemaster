@@ -1,0 +1,21 @@
+{
+ "accroche": "Là-haut, tout le monde fredonne le même air, et personne n'en chante les paroles.",
+ "resume": "Quatrième chapitre de la campagne des Trois Vagues. La route quitte les marais et monte dans les Monts-Chauves : un pont de corde gardé, un village de bergers qui prépare sa fête d'hiver, trois chœurs d'enfants, et au col une falaise de basalte où le vent joue comme dans un orgue.",
+ "duree": "Deux séances d'une heure et demie",
+ "joueurs": [
+  2,
+  5
+ ],
+ "niveaux": [
+  5,
+  8
+ ],
+ "ambiance": [
+  "Mystère",
+  "Montagne",
+  "Fête d'hiver",
+  "Campagne"
+ ],
+ "image": "aventure_trois-vagues-4-le-chant-des-monts-chauves.jpg",
+ "cadrage": "50% 45%"
+}

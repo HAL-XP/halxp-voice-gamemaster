@@ -1,0 +1,639 @@
+{
+ "note": "Things laid on a painted map that change during the game. Each kind has states; a state may block the way (bloque), hide what is behind (opaque), slow (lent), give cover (abri) or light (lumiere, in squares). 'gestes' are what a player may say by touching the thing in that state. Pictures: web/art/decor/<img>, seen from straight above, transparent around. A kind marked 'mur' (door, gate) stands in a line of wall, between two squares one can walk on: its direction is worked out from the walls beside it, and it draws its own doorway under it.",
+ "genres": {
+  "coffre": {
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "fermé",
+   "etats": {
+    "fermé": {
+     "img": "coffre_ferme.png",
+     "lent": true,
+     "gestes": [
+      "J'ouvre",
+      "Je cherche un piège sur",
+      "Je force la serrure de"
+     ]
+    },
+    "verrouillé": {
+     "img": "coffre_ferme.png",
+     "lent": true,
+     "gestes": [
+      "Je crochète",
+      "Je force",
+      "Je cherche un piège sur"
+     ]
+    },
+    "ouvert": {
+     "img": "coffre_ouvert.png",
+     "lent": true,
+     "gestes": [
+      "Je fouille",
+      "Je referme"
+     ]
+    }
+   }
+  },
+  "porte": {
+   "mur": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "fermée",
+   "etats": {
+    "fermée": {
+     "img": "porte_fermee.png",
+     "bloque": true,
+     "opaque": true,
+     "gestes": [
+      "J'ouvre",
+      "J'écoute à",
+      "Je bloque"
+     ]
+    },
+    "verrouillée": {
+     "img": "porte_fermee.png",
+     "bloque": true,
+     "opaque": true,
+     "gestes": [
+      "Je crochète",
+      "J'enfonce",
+      "J'écoute à"
+     ]
+    },
+    "ouverte": {
+     "img": "porte_fermee.png",
+     "pivot": -78,
+     "gestes": [
+      "Je referme",
+      "Je passe"
+     ]
+    },
+    "brisée": {
+     "img": "porte_brisee.png",
+     "lent": true,
+     "gestes": [
+      "Je passe"
+     ]
+    }
+   }
+  },
+  "grille": {
+   "mur": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "fermée",
+   "etats": {
+    "fermée": {
+     "img": "grille_fermee.png",
+     "bloque": true,
+     "gestes": [
+      "J'ouvre",
+      "Je soulève",
+      "Je regarde à travers"
+     ]
+    },
+    "verrouillée": {
+     "img": "grille_fermee.png",
+     "bloque": true,
+     "gestes": [
+      "Je crochète",
+      "Je tords les barreaux de",
+      "Je regarde à travers"
+     ]
+    },
+    "ouverte": {
+     "img": "grille_fermee.png",
+     "pivot": -78,
+     "gestes": [
+      "Je referme",
+      "Je passe"
+     ]
+    }
+   }
+  },
+  "trappe": {
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "fermée",
+   "etats": {
+    "fermée": {
+     "img": "trappe_fermee.png",
+     "gestes": [
+      "J'ouvre",
+      "J'écoute à",
+      "Je me poste sur"
+     ]
+    },
+    "verrouillée": {
+     "img": "trappe_fermee.png",
+     "gestes": [
+      "Je crochète",
+      "Je force",
+      "J'écoute à"
+     ]
+    },
+    "ouverte": {
+     "img": "trappe_ouverte.png",
+     "lent": true,
+     "gestes": [
+      "Je descends par",
+      "Je regarde dans",
+      "Je referme"
+     ]
+    }
+   }
+  },
+  "levier": {
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "levé",
+   "etats": {
+    "levé": {
+     "img": "levier_leve.png",
+     "gestes": [
+      "J'abaisse",
+      "J'examine"
+     ]
+    },
+    "baissé": {
+     "img": "levier_baisse.png",
+     "gestes": [
+      "Je relève",
+      "J'examine"
+     ]
+    }
+   }
+  },
+  "brasier": {
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "allumé",
+   "etats": {
+    "allumé": {
+     "img": "brasier_allume.png",
+     "lent": true,
+     "lumiere": 3,
+     "gestes": [
+      "Je renverse",
+      "J'éteins",
+      "J'allume une torche à"
+     ]
+    },
+    "éteint": {
+     "img": "brasier_eteint.png",
+     "lent": true,
+     "gestes": [
+      "J'allume",
+      "Je renverse"
+     ]
+    },
+    "renversé": {
+     "img": "brasier_renverse.png",
+     "lent": true,
+     "lumiere": 2,
+     "gestes": [
+      "J'étouffe les braises de"
+     ]
+    }
+   }
+  },
+  "feu": {
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "allumé",
+   "etats": {
+    "allumé": {
+     "img": "feu_allume.png",
+     "lent": true,
+     "lumiere": 3,
+     "gestes": [
+      "J'éteins",
+      "Je prends un brandon dans"
+     ]
+    },
+    "éteint": {
+     "img": "feu_eteint.png",
+     "gestes": [
+      "J'allume",
+      "Je fouille les cendres de"
+     ]
+    }
+   }
+  },
+  "torche": {
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "allumée",
+   "etats": {
+    "allumée": {
+     "img": "torche_allumee.png",
+     "lumiere": 2,
+     "gestes": [
+      "Je prends",
+      "J'éteins"
+     ]
+    },
+    "éteinte": {
+     "img": "torche_eteinte.png",
+     "gestes": [
+      "J'allume",
+      "Je prends"
+     ]
+    }
+   }
+  },
+  "lanterne": {
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "allumée",
+   "etats": {
+    "allumée": {
+     "img": "lanterne_allumee.png",
+     "lumiere": 2,
+     "gestes": [
+      "Je prends",
+      "J'éteins",
+      "Je brise"
+     ]
+    },
+    "éteinte": {
+     "img": "lanterne_eteinte.png",
+     "gestes": [
+      "J'allume",
+      "Je prends"
+     ]
+    },
+    "brisée": {
+     "img": "lanterne_brisee.png",
+     "gestes": []
+    }
+   }
+  },
+  "tonneau": {
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "intact",
+   "etats": {
+    "intact": {
+     "img": "tonneau.png",
+     "lent": true,
+     "abri": true,
+     "gestes": [
+      "J'ouvre",
+      "Je fais rouler",
+      "Je me cache derrière"
+     ]
+    },
+    "brisé": {
+     "img": "tonneau_brise.png",
+     "gestes": [
+      "Je fouille les débris de"
+     ]
+    }
+   }
+  },
+  "caisse": {
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "intacte",
+   "etats": {
+    "intacte": {
+     "img": "caisse.png",
+     "lent": true,
+     "abri": true,
+     "gestes": [
+      "J'ouvre",
+      "Je pousse",
+      "Je monte sur"
+     ]
+    },
+    "ouverte": {
+     "img": "caisse_ouverte.png",
+     "lent": true,
+     "abri": true,
+     "gestes": [
+      "Je fouille",
+      "Je pousse"
+     ]
+    },
+    "brisée": {
+     "img": "caisse_brisee.png",
+     "gestes": [
+      "Je fouille les débris de"
+     ]
+    }
+   }
+  },
+  "table": {
+   "taille": [
+    2,
+    1
+   ],
+   "defaut": "debout",
+   "etats": {
+    "debout": {
+     "img": "table_longue.png",
+     "lent": true,
+     "gestes": [
+      "Je monte sur",
+      "Je renverse",
+      "Je regarde sous"
+     ]
+    },
+    "renversée": {
+     "img": "table_longue_renversee.png",
+     "lent": true,
+     "abri": true,
+     "gestes": [
+      "Je m'abrite derrière",
+      "Je redresse"
+     ]
+    }
+   }
+  },
+  "table ronde": {
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "debout",
+   "etats": {
+    "debout": {
+     "img": "table_ronde.png",
+     "lent": true,
+     "gestes": [
+      "Je monte sur",
+      "Je renverse",
+      "Je regarde sous"
+     ]
+    },
+    "renversée": {
+     "img": "table_ronde_renversee.png",
+     "lent": true,
+     "abri": true,
+     "gestes": [
+      "Je m'abrite derrière",
+      "Je redresse"
+     ]
+    }
+   }
+  },
+  "bureau": {
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "rangé",
+   "etats": {
+    "rangé": {
+     "img": "bureau.png",
+     "lent": true,
+     "gestes": [
+      "Je fouille",
+      "Je lis les papiers de"
+     ]
+    },
+    "fouillé": {
+     "img": "bureau_fouille.png",
+     "lent": true,
+     "gestes": [
+      "Je fouille encore"
+     ]
+    }
+   }
+  },
+  "chaise": {
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "debout",
+   "etats": {
+    "debout": {
+     "img": "chaise.png",
+     "gestes": [
+      "Je m'assieds sur",
+      "Je lance",
+      "Je bloque la porte avec"
+     ]
+    },
+    "brisée": {
+     "img": "chaise_brisee.png",
+     "gestes": [
+      "Je ramasse un pied de"
+     ]
+    }
+   }
+  },
+  "banc": {
+   "taille": [
+    2,
+    1
+   ],
+   "defaut": "debout",
+   "etats": {
+    "debout": {
+     "img": "banc.png",
+     "gestes": [
+      "Je m'assieds sur",
+      "Je renverse",
+      "Je pousse"
+     ]
+    },
+    "renversé": {
+     "img": "banc_renverse.png",
+     "lent": true,
+     "gestes": [
+      "Je redresse"
+     ]
+    }
+   }
+  },
+  "echelle": {
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "en place",
+   "etats": {
+    "en place": {
+     "img": "echelle.png",
+     "gestes": [
+      "Je monte par",
+      "Je retire"
+     ]
+    },
+    "à terre": {
+     "img": "echelle_a_terre.png",
+     "gestes": [
+      "Je dresse"
+     ]
+    }
+   }
+  },
+  "corde": {
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "tendue",
+   "etats": {
+    "tendue": {
+     "img": "corde.png",
+     "gestes": [
+      "Je tire sur",
+      "Je coupe",
+      "Je grimpe à"
+     ]
+    },
+    "coupée": {
+     "img": "corde_coupee.png",
+     "gestes": [
+      "Je ramasse"
+     ]
+    }
+   }
+  },
+  "sac": {
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "posé",
+   "etats": {
+    "posé": {
+     "img": "sac.png",
+     "gestes": [
+      "Je fouille",
+      "Je prends"
+     ]
+    },
+    "vidé": {
+     "img": "sac_vide.png",
+     "gestes": []
+    }
+   }
+  },
+  "livre": {
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "fermé",
+   "etats": {
+    "fermé": {
+     "img": "livre_ferme.png",
+     "gestes": [
+      "J'ouvre",
+      "Je prends"
+     ]
+    },
+    "ouvert": {
+     "img": "livre_ouvert.png",
+     "gestes": [
+      "Je lis",
+      "Je referme",
+      "Je prends"
+     ]
+    }
+   }
+  },
+  "statue": {
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "debout",
+   "etats": {
+    "debout": {
+     "img": "statue.png",
+     "bloque": true,
+     "gestes": [
+      "J'examine",
+      "Je pousse"
+     ]
+    },
+    "renversée": {
+     "img": "statue_renversee.png",
+     "lent": true,
+     "abri": true,
+     "gestes": [
+      "J'examine"
+     ]
+    }
+   }
+  },
+  "lit": {
+   "taille": [
+    1,
+    2
+   ],
+   "defaut": "fait",
+   "etats": {
+    "fait": {
+     "img": "lit_fait.png",
+     "lent": true,
+     "gestes": [
+      "Je me couche dans",
+      "Je regarde sous",
+      "Je fouille"
+     ]
+    },
+    "défait": {
+     "img": "lit_defait.png",
+     "lent": true,
+     "gestes": [
+      "Je me couche dans",
+      "Je regarde sous",
+      "Je fouille"
+     ]
+    }
+   }
+  },
+  "couchage": {
+   "taille": [
+    1,
+    2
+   ],
+   "defaut": "déplié",
+   "etats": {
+    "déplié": {
+     "img": "couchage_deplie.png",
+     "gestes": [
+      "Je me couche sur",
+      "Je roule"
+     ]
+    },
+    "roulé": {
+     "img": "couchage_roule.png",
+     "gestes": [
+      "Je déplie",
+      "Je prends"
+     ]
+    }
+   }
+  }
+ }
+}

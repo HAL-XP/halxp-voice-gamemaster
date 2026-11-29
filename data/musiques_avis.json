@@ -1,0 +1,134 @@
+{
+ "combat": {
+  "nom": "Musique d'origine",
+  "ambiance": "combat",
+  "avis": "oui",
+  "commentaire": ""
+ },
+ "combat_b_ace": {
+  "nom": "B bis",
+  "ambiance": "combat",
+  "avis": "oui",
+  "commentaire": ""
+ },
+ "combat_epic": {
+  "nom": "Épique",
+  "ambiance": "combat",
+  "avis": "oui",
+  "commentaire": "genial"
+ },
+ "combat_epic3": {
+  "nom": "Épique 3",
+  "ambiance": "combat",
+  "avis": "oui",
+  "commentaire": ""
+ },
+ "boss": {
+  "nom": "Combat contre un grand adversaire",
+  "ambiance": "boss",
+  "avis": "non",
+  "commentaire": "j'aime pas les samples utilises, et avec la repatition c'est aggressant avec ces samples"
+ },
+ "boss_a": {
+  "nom": "A",
+  "ambiance": "boss",
+  "avis": "oui",
+  "commentaire": ""
+ },
+ "boss_b": {
+  "nom": "B",
+  "ambiance": "boss",
+  "avis": "oui",
+  "commentaire": ""
+ },
+ "boss_epic": {
+  "nom": "Épique",
+  "ambiance": "boss",
+  "avis": "oui",
+  "commentaire": ""
+ },
+ "boss_epic2": {
+  "nom": "Épique 2",
+  "ambiance": "boss",
+  "avis": "oui",
+  "commentaire": ""
+ },
+ "boss_epic3": {
+  "nom": "Épique 3",
+  "ambiance": "boss",
+  "avis": "oui",
+  "commentaire": "parfait"
+ },
+ "tension": {
+  "nom": "Tension",
+  "ambiance": "tension",
+  "avis": "non",
+  "commentaire": "on n'entend a peine des basses"
+ },
+ "tension_a": {
+  "nom": "A",
+  "ambiance": "tension",
+  "avis": "oui",
+  "commentaire": ""
+ },
+ "tension_b": {
+  "nom": "B",
+  "ambiance": "tension",
+  "avis": "oui",
+  "commentaire": ""
+ },
+ "tension_epic": {
+  "nom": "Épique",
+  "ambiance": "tension",
+  "avis": "oui",
+  "commentaire": ""
+ },
+ "mystere": {
+  "nom": "Musique d'origine",
+  "ambiance": "mystere",
+  "avis": "non",
+  "commentaire": ""
+ },
+ "mystere_epic": {
+  "nom": "Épique",
+  "ambiance": "mystere",
+  "avis": "oui",
+  "commentaire": ""
+ },
+ "mystere_epic3": {
+  "nom": "Épique 3",
+  "ambiance": "mystere",
+  "avis": "oui",
+  "commentaire": ""
+ },
+ "triste": {
+  "nom": "Musique d'origine",
+  "ambiance": "triste",
+  "avis": "non",
+  "commentaire": ""
+ },
+ "triste_epic": {
+  "nom": "Épique",
+  "ambiance": "triste",
+  "avis": "oui",
+  "commentaire": ""
+ },
+ "triste_epic2": {
+  "nom": "Épique 2",
+  "ambiance": "triste",
+  "avis": "oui",
+  "commentaire": ""
+ },
+ "triste_epic3": {
+  "nom": "Épique 3",
+  "ambiance": "triste",
+  "avis": "oui",
+  "commentaire": ""
+ },
+ "victoire": {
+  "nom": "Victoire",
+  "ambiance": "victoire",
+  "avis": "oui",
+  "commentaire": ""
+ }
+}

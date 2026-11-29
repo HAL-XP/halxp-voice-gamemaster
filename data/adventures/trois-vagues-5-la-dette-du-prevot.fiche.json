@@ -1,0 +1,21 @@
+{
+ "accroche": "Ce soir, à Port-Lumineux, les allumeurs de lanternes éteignent.",
+ "resume": "Cinquième et dernier chapitre de la campagne des Trois Vagues. La grande ville de la côte, ses cent lanternes le long du quai, l'hôtel de l'officier qui commande à tous les phares, et au bout d'une chaussée le plus grand d'entre eux, noir, la nuit de la grande marée. Tout ce que le groupe a gardé ou perdu en route pèse sur ce final.",
+ "duree": "Deux séances d'une heure et demie",
+ "joueurs": [
+  2,
+  5
+ ],
+ "niveaux": [
+  6,
+  9
+ ],
+ "ambiance": [
+  "Mystère",
+  "Grande ville",
+  "Tempête",
+  "Final de campagne"
+ ],
+ "image": "aventure_trois-vagues-5-la-dette-du-prevot.jpg",
+ "cadrage": "50% 45%"
+}

@@ -1,0 +1,275 @@
+{
+  "3BZLNrQEzQVYs6kPOW4S": {
+    "nom": "Justin Doré",
+    "role": "MJ",
+    "avis": "oui"
+  },
+  "lK6PpegaM7aOOTuvRyqU": {
+    "nom": "Chloé",
+    "role": "Maëlle",
+    "avis": "oui"
+  },
+  "Ayvd8fDj52DfUWXZeAFe": {
+    "nom": "Nathan Doré",
+    "role": "Corentin",
+    "genre": "homme",
+    "age": "jeune",
+    "avis": "oui",
+    "commentaire": "pas voix de jene, plutot genre homme 20-40 ans"
+  },
+  "FZo4J4ksP3rihj4k77bi": {
+    "nom": "Sabrina",
+    "role": "Ysolde",
+    "genre": "femme",
+    "age": "adulte",
+    "avis": "oui",
+    "commentaire": "voix feutrée, pas assez forte"
+  },
+  "OnAVVmObDih9VLFfY0Y8": {
+    "nom": "Christophe",
+    "role": "Gwenaël",
+    "genre": "homme",
+    "age": "adulte",
+    "avis": "oui",
+    "commentaire": "voix un peu bof, sans expression"
+  },
+  "CbCVr0nso2tHXdUrOh4e": {
+    "nom": "Henry",
+    "role": "Le Gardien",
+    "avis": "oui"
+  },
+  "HvO2LE2Dr2f7xw0c4X9X": {
+    "nom": "Florian",
+    "role": "reserve",
+    "genre": "homme",
+    "age": "adulte",
+    "avis": "non",
+    "commentaire": "non voix de robot"
+  },
+  "sPMRpyUXHVZo5cFhkrBL": {
+    "nom": "Baptiste",
+    "role": "reserve",
+    "genre": "homme",
+    "age": "adulte",
+    "avis": "non",
+    "commentaire": "son pas top, un peu distortion/echo de fond de boite"
+  },
+  "OCSReEsKi1h7oqlTe8e3": {
+    "nom": "Agnès",
+    "role": "réserve",
+    "avis": "oui"
+  },
+  "62qGOOI927DEYwOVyfbC": {
+    "nom": "Michelle",
+    "role": "reserve",
+    "genre": "femme",
+    "age": "âgée",
+    "avis": "non",
+    "commentaire": "voix radio tres distortionnee, comme un vieil enregistrement de radio, je ne crois pas qu'on ait ce cas d'usage"
+  },
+  "FmOMKTYDTzzmpxukR0kC": {
+    "nom": "Emilio",
+    "role": "réserve",
+    "avis": "oui"
+  },
+  "vZhmEYy2hljVJfMqA9x7": {
+    "nom": "Dédé",
+    "role": "reserve",
+    "genre": "homme",
+    "age": "jeune",
+    "avis": "oui",
+    "commentaire": "pour un presonnage stupide, oui"
+  },
+  "GFj5Qf6cNQ3Lgp8VKBwc": {
+    "nom": "Olivier",
+    "role": "essai",
+    "genre": "homme",
+    "age": "âgé",
+    "avis": "oui",
+    "commentaire": "super! bonne intonation"
+  },
+  "59dhv4BKONM60oDSKECM": {
+    "nom": "Henry D",
+    "role": "essai",
+    "genre": "homme",
+    "age": "âgé",
+    "avis": "oui",
+    "commentaire": ""
+  },
+  "t2969wgUwHbBoVCZNHRU": {
+    "nom": "Zion",
+    "role": "essai",
+    "genre": "homme",
+    "age": "âgé",
+    "avis": "oui",
+    "commentaire": ""
+  },
+  "fEtpdogpDkBrq53KdupV": {
+    "nom": "David",
+    "role": "essai",
+    "genre": "homme",
+    "age": "âgé",
+    "avis": "oui",
+    "commentaire": ""
+  },
+  "4TfTGcPwoefWe878B0rm": {
+    "nom": "Troy",
+    "role": "essai",
+    "genre": "homme",
+    "age": "adulte",
+    "avis": "oui",
+    "commentaire": ""
+  },
+  "wyZnrAs18zdIj8UgFSV8": {
+    "nom": "Martin",
+    "role": "essai",
+    "genre": "homme",
+    "age": "adulte",
+    "avis": "oui",
+    "commentaire": "super pour une voix tonitruante qui fait peur"
+  },
+  "cEw6Vx4RDAldKYxwALFW": {
+    "nom": "Clément",
+    "role": "essai",
+    "genre": "homme",
+    "age": "adulte",
+    "avis": "oui",
+    "commentaire": ""
+  },
+  "wQjKP9DkO6pDLKdaqFn6": {
+    "nom": "Bass",
+    "role": "essai",
+    "genre": "homme",
+    "age": "adulte",
+    "avis": "oui",
+    "commentaire": ""
+  },
+  "ecxPjiGTvAfpGEams6ec": {
+    "nom": "Paul K",
+    "role": "essai",
+    "genre": "homme",
+    "age": "adulte",
+    "avis": "oui",
+    "commentaire": ""
+  },
+  "1EmYoP3UnnnwhlJKovEy": {
+    "nom": "Anthony",
+    "role": "essai",
+    "genre": "homme",
+    "age": "adulte",
+    "avis": "non",
+    "commentaire": "voxi de radio"
+  },
+  "Xgb3SR8idOHy8scGICeJ": {
+    "nom": "Kevin",
+    "role": "essai",
+    "genre": "homme",
+    "age": "jeune",
+    "avis": "non",
+    "commentaire": "dommage, un peu de distortion, sinon le ton est bon"
+  },
+  "GPAQQPp9dazaB2bl4zg9": {
+    "nom": "Victor",
+    "role": "essai",
+    "genre": "homme",
+    "age": "jeune",
+    "avis": "oui",
+    "commentaire": ""
+  },
+  "0bKGtCCpdKSI5NjGhU3z": {
+    "nom": "Tenko",
+    "role": "essai",
+    "genre": "homme",
+    "age": "jeune",
+    "avis": "oui",
+    "commentaire": ""
+  },
+  "EMuO6fFLrXKOryHzij6K": {
+    "nom": "Mamie Clo",
+    "role": "essai",
+    "genre": "femme",
+    "age": "âgée",
+    "avis": "oui",
+    "commentaire": ""
+  },
+  "JgQlYGzpXIS8wtMbmdFv": {
+    "nom": "Valy",
+    "role": "essai",
+    "genre": "femme",
+    "age": "âgée",
+    "avis": "non",
+    "commentaire": "mauvaise prononciation de \"mentent\""
+  },
+  "1T2MOlQA0Xp3hNv1dBxp": {
+    "nom": "Loulou",
+    "role": "essai",
+    "genre": "femme",
+    "age": "âgée",
+    "avis": "oui",
+    "commentaire": ""
+  },
+  "tKaoyJLW05zqV0tIH9FD": {
+    "nom": "Gaëlle",
+    "role": "essai",
+    "genre": "femme",
+    "age": "adulte",
+    "avis": "oui",
+    "commentaire": ""
+  },
+  "uFA9UGUhpwqGjVhz3lA2": {
+    "nom": "Christine",
+    "role": "essai",
+    "genre": "femme",
+    "age": "adulte",
+    "avis": "oui",
+    "commentaire": "jolie voix de femme, dynamique"
+  },
+  "3EkZsEff6fKDaatADyt6": {
+    "nom": "Marishnou",
+    "role": "essai",
+    "genre": "femme",
+    "age": "adulte",
+    "avis": "oui",
+    "commentaire": ""
+  },
+  "m5U7XCsc8v988k2RJAqN": {
+    "nom": "Manon",
+    "role": "essai",
+    "genre": "femme",
+    "age": "jeune",
+    "avis": "oui",
+    "commentaire": ""
+  },
+  "ZYOBieLaunTiQrTrvNQq": {
+    "nom": "Morgane",
+    "role": "essai",
+    "genre": "femme",
+    "age": "jeune",
+    "avis": "oui",
+    "commentaire": "voix lente et expressive"
+  },
+  "i6ke7jvmGEVUyV4zjSaT": {
+    "nom": "Émilie",
+    "role": "essai",
+    "genre": "femme",
+    "age": "jeune",
+    "avis": "oui",
+    "commentaire": "voix de jeune femme douce et posee"
+  },
+  "x10MLxaAmShMYt7vs7pl": {
+    "nom": "Maevys",
+    "role": "essai",
+    "genre": "femme",
+    "age": "jeune",
+    "avis": "non",
+    "commentaire": "mauvaise prononciation de \"chat\" (chat-e)"
+  },
+  "tMyQcCxfGDdIt7wJ2RQw": {
+    "nom": "Marie Alice",
+    "role": "essai",
+    "genre": "femme",
+    "age": "jeune",
+    "avis": "oui",
+    "commentaire": ""
+  }
+}

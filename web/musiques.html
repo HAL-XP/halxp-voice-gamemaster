@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Essai des musiques</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  html, body { overflow: auto; height: auto; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 16px 90px; }
+  h1 { font-size: 2rem; }
+  .lead { color: var(--fog); margin: 6px 0 14px; max-width: 64ch; }
+  #count { position: sticky; top: 0; z-index: 5; margin: 0; padding: 10px 0; color: var(--lamp); background: var(--abyss); box-shadow: 0 10px 14px -10px #000; }
+  h2 { font-size: 1.15rem; margin: 28px 0 2px; color: var(--bone); font-family: var(--ui); font-weight: 700; }
+  h2 + p { margin: 0 0 10px; color: var(--fog); font-size: .95rem; }
+  .track { display: grid; grid-template-columns: 54px minmax(0, 1.3fr) minmax(0, 1fr) auto; gap: 10px 14px; align-items: center; padding: 12px 14px; margin-bottom: 8px;
+    background: var(--deep); border-radius: 12px; border-left: 4px solid transparent; }
+  .track.oui { border-left-color: var(--kelp); }
+  .track.non { border-left-color: var(--rust); }
+  .track.non .what, .track.non .play { opacity: .6; }
+  .track.playing { background: var(--raise); }
+  .track.live { box-shadow: inset 0 0 0 1px var(--lamp); }
+  .play { width: 54px; height: 54px; border-radius: 50%; padding: 0; font-size: 1.3rem; background: var(--raise); }
+  .track.playing .play { background: var(--lamp); color: #17242a; }
+  .what b { font-size: 1.15rem; }
+  .what .on-air { margin-left: 8px; padding: 1px 9px 2px; border-radius: 99px; background: var(--lamp); color: #17242a; font: 700 .72rem/1.5 var(--ui); vertical-align: 2px; }
+  .what p { margin: 3px 0 0; color: var(--fog); font-size: .92rem; }
+  .seek { grid-column: 2 / -1; display: flex; align-items: center; gap: 10px; color: var(--fog); font-size: .82rem; font-variant-numeric: tabular-nums; }
+  .seek input { flex: 1; accent-color: var(--lamp); padding: 0; height: 18px; box-shadow: none; background: none; }
+  .note { resize: none; height: 54px; font-size: .95rem; line-height: 1.25; }
+  .note.kept { border-color: rgba(75, 154, 127, .7); }
+  .say { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+  .say button { min-width: 62px; padding: 10px 14px; font-weight: 700; }
+  .say button[aria-pressed="true"].yes { background: var(--kelp); color: #08130f; }
+  .say button[aria-pressed="true"].no { background: var(--rust); color: #fff; }
+  .say .use { flex-basis: 100%; background: none; box-shadow: inset 0 0 0 1px var(--lamp); color: var(--lamp); }
+  .say .use:disabled { box-shadow: none; color: var(--fog); opacity: 1; cursor: default; font-weight: 400; }
+  .err { color: #ff9c85; }
+  @media (max-width: 760px) { .track { grid-template-columns: 48px 1fr; } .note, .say { grid-column: 1 / -1; } .say button { flex: 1; } .play { width: 48px; height: 48px; } .seek { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Essai des musiques</h1>
+  <p class="lead">Écoutez chaque musique, dites oui ou non, ajoutez un mot si vous voulez : tout est gardé tout de suite. Les musiques notées « oui » sont celles du jeu : s'il y en a plusieurs pour une ambiance, la table les joue à tour de rôle. Une ambiance sans aucun « oui » garde sa musique d'origine.</p>
+  <p id="count" aria-live="polite"></p>
+  <div id="list"></div>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const player = new Audio();
+let tracks = [], current = null;
+
+function el(tag, props = {}, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
+const clock = t => isFinite(t) ? `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}` : "0:00";
+
+function count() {
+  const yes = tracks.filter(t => t.avis === "oui").length, no = tracks.filter(t => t.avis === "non").length;
+  $("#count").textContent = `${tracks.length} musiques : ${yes} gardée${yes > 1 ? "s" : ""}, ${no} refusée${no > 1 ? "s" : ""}, ${tracks.length - yes - no} à écouter`;
+}
+
+function stop() {
+  player.pause();
+  document.querySelectorAll(".track.playing").forEach(r => { r.classList.remove("playing"); r.querySelector(".play").textContent = "▶"; });
+  current = null;
+}
+
+function play(t) {
+  const again = current === t.id;
+  stop();
+  if (again) return;
+  current = t.id;
+  t.row.classList.add("playing");
+  t.row.querySelector(".play").textContent = "■";
+  const at = Number(t.row.querySelector(".seek input").value) || 0;
+  player.src = t.src + ".ogg";
+  player.currentTime = at;
+  player.play().catch(() => {});
+}
+
+player.ontimeupdate = () => {
+  const t = tracks.find(x => x.id === current);
+  if (!t) return;
+  const bar = t.row.querySelector(".seek input");
+  if (isFinite(player.duration)) bar.max = player.duration;
+  if (!bar.matches(":active")) bar.value = player.currentTime;
+  t.row.querySelector(".seek span").textContent = `${clock(player.currentTime)} / ${clock(player.duration)}`;
+};
+player.onended = () => { const t = tracks.find(x => x.id === current); if (t) t.row.querySelector(".seek input").value = 0; stop(); };
+player.onerror = () => {
+  const t = tracks.find(x => x.id === current);
+  if (t && !t.row.querySelector(".err")) t.row.querySelector(".what").append(el("small", { className: "err", textContent: " Musique indisponible" }));
+  stop();
+};
+
+async function post(path, what) {
+  const r = await fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(what || {}) }).catch(() => null);
+  if (!r || !r.ok) $("#count").textContent = "Non enregistré : la table ne répond pas.";
+  return !!(r && r.ok);
+}
+
+function say(t, avis) {
+  t.avis = t.avis === avis ? null : avis;
+  const mood = tracks.filter(x => x.ambiance === t.ambiance), kept = mood.filter(x => x.avis === "oui");      // what the game plays: the yeses, or the first piece when there is none
+  for (const x of mood) { x.en_jeu = kept.length ? kept.includes(x) : x.id === x.ambiance; paint(x); }
+  count();
+  post(`/api/musics/${t.id}/avis`, { avis: t.avis });
+}
+
+function paint(t) {
+  t.row.classList.toggle("oui", t.avis === "oui");
+  t.row.classList.toggle("non", t.avis === "non");
+  t.row.classList.toggle("live", !!t.en_jeu);
+  t.row.querySelector(".yes").setAttribute("aria-pressed", t.avis === "oui");
+  t.row.querySelector(".no").setAttribute("aria-pressed", t.avis === "non");
+  t.row.querySelector(".on-air").hidden = !t.en_jeu;
+}
+
+function row(t) {
+  const go = el("button", { type: "button", className: "play", textContent: "▶", title: `Écouter ${t.nom}` });
+  go.setAttribute("aria-label", `Écouter ${t.titre}, ${t.nom}`);
+  go.onclick = () => play(t);
+  const yes = el("button", { type: "button", className: "yes", textContent: "Oui" }), no = el("button", { type: "button", className: "no", textContent: "Non" });
+  yes.onclick = () => say(t, "oui"); no.onclick = () => say(t, "non");
+  const note = el("textarea", { className: "note", placeholder: "Commentaire : ce qui plaît, ce qui gêne…", value: t.commentaire || "", maxLength: 500 });
+  note.setAttribute("aria-label", `Commentaire sur ${t.titre}, ${t.nom}`);
+  let timer = null;
+  const keep = async () => { clearTimeout(timer); if (note.value === t.commentaire) return; const text = note.value; if (await post(`/api/musics/${t.id}/avis`, { commentaire: text })) { t.commentaire = text; note.classList.add("kept"); setTimeout(() => note.classList.remove("kept"), 1200); } };
+  note.oninput = () => { clearTimeout(timer); timer = setTimeout(keep, 900); };
+  note.onblur = keep;
+  const bar = el("input", { type: "range", min: 0, max: 125, step: 1, value: 0 });
+  bar.setAttribute("aria-label", `Avancer dans ${t.titre}, ${t.nom}`);
+  bar.oninput = () => { if (current === t.id) player.currentTime = Number(bar.value); };
+  t.row = el("div", { className: "track" }, go,
+    el("div", { className: "what" }, el("b", { textContent: t.nom }), el("span", { className: "on-air", textContent: "en jeu", hidden: true }), el("p", { textContent: t.detail })),
+    note, el("div", { className: "say" }, yes, no), el("div", { className: "seek" }, bar, el("span", { textContent: "0:00" })));
+  t.row.dataset.id = t.id;
+  paint(t);
+  return t.row;
+}
+
+(async () => {
+  try { tracks = await (await fetch("/api/musics")).json(); }
+  catch { $("#list").append(el("p", { className: "err", textContent: "La table ne répond pas. Rechargez la page." })); return; }
+  const choices = [...new Set(tracks.filter(t => t.choix).map(t => t.ambiance))];
+  for (const mood of choices) {
+    const these = tracks.filter(t => t.ambiance === mood);
+    $("#list").append(el("section", {}, el("h2", { textContent: `${these[0].titre} (${these.length})` }), el("p", { textContent: "Toutes celles notées « oui » sont jouées en jeu, à tour de rôle." }), ...these.map(row)));
+  }
+  const rest = tracks.filter(t => !t.choix);
+  if (rest.length) $("#list").append(el("section", {}, el("h2", { textContent: `Les autres musiques de la table (${rest.length})` }), el("p", { textContent: "Un « non » ici, et une nouvelle musique sera composée pour cette ambiance." }), ...rest.map(row)));
+  count();
+})();
+</script>
+</body>
+</html>

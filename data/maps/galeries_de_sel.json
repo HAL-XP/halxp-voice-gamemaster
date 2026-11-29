@@ -1,0 +1,203 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_galeries_de_sel.jpg",
+ "sombre": true,
+ "arrivee": "entrée",
+ "labyrinthe": true,
+ "description": "Les galeries de sel, vu de haut : des galeries taillées dans le sel, un labyrinthe de couloirs larges d'une case, trois salles, des culs-de-sac. Il fait noir : les joueurs ne voient que ce que leur lumière a touché, et ils déplacent eux-mêmes leurs pions. Ne leur décris jamais le plan : dis seulement ce qu'ils voient d'où ils sont. Le chemin de l'entrée au fond passe par les cases [1,7] → [1,13] → [5,13] → [5,7] → [11,7] → [11,1] → [15,1] → [15,3] → [17,3] → [17,5] → [15,5] → [15,11] → [17,11] → [17,13] → [21,13] → [21,11] (57 cases).",
+ "zones": {
+  "entrée": [
+   0,
+   7
+  ],
+  "fond des galeries": [
+   21,
+   11
+  ],
+  "salle 1": [
+   10,
+   9
+  ],
+  "salle 2": [
+   18,
+   9
+  ],
+  "salle 3": [
+   16,
+   3
+  ],
+  "cul-de-sac 1": [
+   7,
+   13
+  ],
+  "cul-de-sac 2": [
+   7,
+   5
+  ],
+  "cul-de-sac 3": [
+   3,
+   11
+  ],
+  "devant la grille": [
+   11,
+   1
+  ]
+ },
+ "grille": [
+  "########################",
+  "#.....................##",
+  "#.#.#######.###...###.##",
+  "#...#.....#.#.........##",
+  "#.#.#.###.#.#.###.######",
+  "#.....#...#.#.#...#...##",
+  "###.#######.#.#.###.#.##",
+  "..#.#.......#.#.#...#.##",
+  "#.#.#.###...#.#.#...#.##",
+  "#.#...#.....#.#.......##",
+  "#.#.#.#.###.#.#.###.####",
+  "#.#.#.......#.#...#.#.##",
+  "#.###.#######.#.#.#.#.##",
+  "#.....#.........#.....##",
+  "########################",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "sol de sel blanc craquelé des couloirs et des salles",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     15
+    ]
+   ]
+  },
+  {
+   "nom": "parois de sel gris, froides et humides",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     15
+    ]
+   ],
+   "note": "on ne passe pas, on ne voit pas à travers"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "grille des galeries",
+   "genre": "grille",
+   "case": [
+    12,
+    1
+   ],
+   "etat": "verrouillée",
+   "note": "elle ne s'ouvre que par le levier du cul-de-sac ; la forcer : Force difficulté 20",
+   "angle": 90
+  },
+  {
+   "nom": "levier rouillé",
+   "genre": "levier",
+   "case": [
+    7,
+    5
+   ],
+   "note": "l'abaisser ouvre la grille des galeries : écris les deux changements d'état ensemble"
+  },
+  {
+   "nom": "porte de la salle 1",
+   "genre": "porte",
+   "case": [
+    8,
+    7
+   ],
+   "angle": 90
+  },
+  {
+   "nom": "porte de la salle 2",
+   "genre": "porte",
+   "case": [
+    19,
+    10
+   ],
+   "etat": "verrouillée",
+   "note": "serrure difficulté 13"
+  },
+  {
+   "nom": "porte de la salle 3",
+   "genre": "porte",
+   "case": [
+    17,
+    4
+   ]
+  },
+  {
+   "nom": "coffre du fond",
+   "genre": "coffre",
+   "case": [
+    7,
+    13
+   ],
+   "etat": "verrouillé",
+   "note": "le butin du lieu : à remplir selon l'aventure"
+  },
+  {
+   "nom": "vieux coffre",
+   "genre": "coffre",
+   "case": [
+    3,
+    11
+   ],
+   "note": "le butin du lieu : à remplir selon l'aventure"
+  },
+  {
+   "nom": "trappe dissimulée",
+   "genre": "trappe",
+   "case": [
+    11,
+    6
+   ],
+   "cache": true,
+   "note": "un piège : qui marche dessus sans l'avoir vue fait un jet de sauvegarde de Dextérité difficulté 13 ou tombe de trois mètres (un dé six, À terre) ; Perception passive 14 ou une fouille la découvre"
+  },
+  {
+   "nom": "brasier de la salle 1",
+   "genre": "brasier",
+   "case": [
+    10,
+    8
+   ],
+   "etat": "allumé"
+  },
+  {
+   "nom": "brasier de la salle 2",
+   "genre": "brasier",
+   "case": [
+    18,
+    8
+   ],
+   "etat": "éteint"
+  },
+  {
+   "nom": "brasier de la salle 3",
+   "genre": "brasier",
+   "case": [
+    16,
+    2
+   ],
+   "etat": "éteint"
+  },
+  {
+   "nom": "torche de l'entrée",
+   "genre": "torche",
+   "case": [
+    1,
+    7
+   ]
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_chaussee_noyee.jpg",
+ "sombre": true,
+ "arrivee": "chaussée ouest",
+ "description": "La chaussée noyée, vue de haut, au crépuscule : une vieille route de pierre traverse le marais d'ouest en est, bordée de roseaux, coupée en son milieu par une brèche où l'eau passe ; un sentier dallé part vers le sud entre deux étangs ; deux torches plantées de part et d'autre de la brèche ; une charrette de sel abandonnée ; des îlots dans l'eau.",
+ "zones": {
+  "chaussée ouest": [
+   0,
+   8
+  ],
+  "près de la charrette": [
+   9,
+   8
+  ],
+  "bord de la brèche": [
+   10,
+   7
+  ],
+  "passage de la brèche": [
+   11,
+   8
+  ],
+  "chaussée est": [
+   23,
+   8
+  ],
+  "sentier du sud": [
+   11,
+   12
+  ],
+  "bout du sentier": [
+   11,
+   15
+  ],
+  "radeau": [
+   4,
+   12
+  ],
+  "îlot de l'arbre mort": [
+   19,
+   12
+  ],
+  "îlot de la hutte": [
+   19,
+   3
+  ],
+  "roselière": [
+   2,
+   3
+  ],
+  "eau du nord": [
+   10,
+   3
+  ],
+  "étang de l'est": [
+   16,
+   11
+  ]
+ },
+ "grille": [
+  "ooooooo~~~~~~~~ooooooooo",
+  "o#ooo~~~~~~~~~~~..#...oo",
+  "ooooo~~~~~~~~~~~.o#...oo",
+  "ooooo~~~~~~~~~~~......oo",
+  "oooooo~~~~~~~~~~~~~~oooo",
+  "oo#ooo~~~~~~~~~~~~~~oooo",
+  "ooooo#oooo#~~#oooooooooo",
+  "......ooo..~~...........",
+  "......ooo...............",
+  "ooooooooooo..ooooooooooo",
+  "o~~~~~~~~~o..o~~~~~~~~~o",
+  "o~~~~~~~~~o..o~~~~~~~~~o",
+  "o#~....~~~o..o~~~....~~o",
+  "o~~....~~~o..o~~~.#..~~o",
+  "o~~~~~~~~~o..o~~~....~~o",
+  "o~~~~~~~~~o..o~~~~~~~~~o"
+ ],
+ "decor": [
+  {
+   "nom": "chaussée de grosses pierres claires, d'ouest en est",
+   "cases": [
+    [
+     0,
+     7,
+     23,
+     8
+    ]
+   ],
+   "note": "la vieille route du sel ; trois mètres de large"
+  },
+  {
+   "nom": "brèche dans la chaussée, l'eau passe au travers",
+   "cases": [
+    [
+     11,
+     7,
+     12,
+     7
+    ]
+   ],
+   "note": "il ne reste que la moitié sud de la route : on y passe un par un"
+  },
+  {
+   "nom": "deux torches plantées de part et d'autre de la brèche",
+   "cases": [
+    [
+     10,
+     6,
+     10,
+     6
+    ],
+    [
+     13,
+     6,
+     13,
+     6
+    ]
+   ],
+   "note": "allumées par quelqu'un : personne n'habite ici"
+  },
+  {
+   "nom": "charrette de sel abandonnée, quatre sacs blancs dessus",
+   "cases": [
+    [
+     6,
+     7,
+     8,
+     8
+    ]
+   ],
+   "note": "abri ; les sacs sont lourds ; les brancards sont vides, pas de bête"
+  },
+  {
+   "nom": "panneau de bois noirci au bord de la route",
+   "cases": [
+    [
+     5,
+     6,
+     5,
+     6
+    ]
+   ],
+   "note": "on y lisait un nom : il a été gratté au couteau"
+  },
+  {
+   "nom": "sentier dallé qui part vers le sud entre deux étangs",
+   "cases": [
+    [
+     11,
+     9,
+     12,
+     15
+    ]
+   ],
+   "note": "vers les salines"
+  },
+  {
+   "nom": "radeau de planches amarré à un pieu",
+   "cases": [
+    [
+     3,
+     12,
+     6,
+     13
+    ]
+   ],
+   "note": "on peut le détacher et le pousser à la perche"
+  },
+  {
+   "nom": "îlot de sable, une hutte de branches, des planches",
+   "cases": [
+    [
+     16,
+     1,
+     21,
+     3
+    ]
+   ],
+   "note": "un abri de saunier, vide ; on y voit la chaussée"
+  },
+  {
+   "nom": "îlot de vase, un arbre mort",
+   "cases": [
+    [
+     17,
+     12,
+     20,
+     14
+    ]
+   ]
+  },
+  {
+   "nom": "roseaux hauts comme un homme",
+   "cases": [
+    [
+     0,
+     0,
+     6,
+     6
+    ],
+    [
+     14,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     9,
+     10,
+     9
+    ],
+    [
+     13,
+     9,
+     23,
+     9
+    ],
+    [
+     10,
+     10,
+     10,
+     15
+    ],
+    [
+     13,
+     10,
+     13,
+     15
+    ]
+   ],
+   "note": "on s'y cache ; on y avance à demi-vitesse"
+  },
+  {
+   "nom": "eau immobile et noire du marais",
+   "cases": [
+    [
+     5,
+     0,
+     19,
+     5
+    ],
+    [
+     1,
+     10,
+     9,
+     15
+    ],
+    [
+     14,
+     10,
+     22,
+     15
+    ]
+   ],
+   "note": "un mètre de fond et de la vase : on y marche à demi-vitesse"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "torche de l'ouest",
+   "genre": "torche",
+   "case": [
+    10,
+    6
+   ],
+   "note": "allumée par ceux qui guettent la brèche",
+   "peint": true
+  },
+  {
+   "nom": "torche de l'est",
+   "genre": "torche",
+   "case": [
+    13,
+    6
+   ],
+   "peint": true
+  },
+  {
+   "nom": "charrette de sel",
+   "genre": "caisse",
+   "case": [
+    6,
+    7
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "note": "quatre sacs de sel gris ; sous les sacs, rien : la bête a été dételée",
+   "peint": true
+  },
+  {
+   "nom": "planche de la brèche",
+   "genre": "banc",
+   "case": [
+    11,
+    7
+   ],
+   "note": "une planche jetée sur la brèche : la renverser coupe le passage du nord de la route"
+  },
+  {
+   "nom": "sac du saunier",
+   "genre": "sac",
+   "case": [
+    19,
+    13
+   ],
+   "note": "sur l'îlot de l'arbre mort : une reconnaissance de dette au sceau de la Peseuse, déchirée en deux",
+   "cache": true
+  }
+ ]
+}

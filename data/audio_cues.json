@@ -1,0 +1,47 @@
+{
+  "ambience": {
+    "mer_tempete": "Mer agitée, vent, pluie sur les rochers",
+    "village_nuit": "Village côtier la nuit, vent léger, volets, mouettes lointaines",
+    "taverne": "Taverne peu remplie, feu, murmures, chopes",
+    "phare_interieur": "Intérieur de tour en pierre, vent qui siffle, gouttes, bois qui craque",
+    "grotte_marine": "Grotte marine, ressac, gouttes, écho",
+    "silence": "Coupe l'ambiance"
+  },
+  "music": {
+    "mystere": "Enquête, calme et inquiétant",
+    "tension": "Danger proche, montée lente",
+    "combat": "Combat",
+    "boss": "Affrontement final",
+    "triste": "Révélation douloureuse, apaisement",
+    "victoire": "Fin heureuse",
+    "silence": "Coupe la musique"
+  },
+  "sfx": {
+    "porte_grince": "Porte lourde qui grince",
+    "pas_escalier": "Pas dans un escalier de pierre",
+    "epee": "Lame tirée du fourreau",
+    "coup": "Coup porté, impact",
+    "tonnerre": "Coup de tonnerre",
+    "cri_monstre": "Râle de créature",
+    "eclaboussure": "Chute dans l'eau",
+    "cloche": "Cloche de brume",
+    "verre_brise": "Verre qui se brise",
+    "feu": "Flamme qui s'embrase",
+    "sort_magie": "Sort lancé",
+    "des": "Dés qui roulent",
+    "fleche": "Flèche décochée",
+    "fleche_impact": "Flèche qui se plante",
+    "lame": "Coup de lame qui porte",
+    "rate": "Coup dans le vide",
+    "bouclier": "Coup paré, métal contre métal",
+    "masse": "Coup de masse, choc sourd",
+    "griffe": "Griffes ou morsure d'une créature",
+    "blesse": "Grognement de douleur",
+    "chute": "Corps qui s'effondre",
+    "magie_impact": "Sort qui frappe",
+    "soin": "Soin magique",
+    "arbalete": "Carreau d'arbalète tiré",
+    "critique": "Vingt naturel, coup critique (joué tout seul par les écrans)",
+    "echec_critique": "Un naturel, échec critique (joué tout seul par les écrans)"
+  }
+}

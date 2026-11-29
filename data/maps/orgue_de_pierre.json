@@ -1,0 +1,353 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_orgue_de_pierre.jpg",
+ "sombre": true,
+ "arrivee": "sentier du col",
+ "description": "L'Orgue de pierre, vu de haut, de nuit, sous la neige : au col, un cirque de colonnes de basalte hautes comme des tours, serrées comme des tuyaux d'orgue ; entre elles, cinq niches en ogive fermées de portes de bois, des marches devant chacune ; trois veilleuses brûlent devant les bouches de l'ouest, du milieu et de l'est ; au centre d'un sol de dalles à six côtés, une pierre levée gravée ; près de l'entrée, le chevalet du grand cor.",
+ "zones": {
+  "sentier du col": [
+   8,
+   15
+  ],
+  "pied de la pierre levée": [
+   11,
+   13
+  ],
+  "devant la pierre levée": [
+   12,
+   9
+  ],
+  "bouche de l'ouest": [
+   5,
+   8
+  ],
+  "bouche du milieu": [
+   11,
+   6
+  ],
+  "bouche de l'est": [
+   17,
+   9
+  ],
+  "niche du nord-ouest": [
+   8,
+   6
+  ],
+  "niche du nord-est": [
+   15,
+   6
+  ],
+  "marches de l'ouest": [
+   8,
+   8
+  ],
+  "marches de l'est": [
+   14,
+   8
+  ],
+  "chevalet du cor": [
+   10,
+   13
+  ],
+  "névé": [
+   15,
+   14
+  ],
+  "dalles de l'ouest": [
+   6,
+   12
+  ],
+  "dalles de l'est": [
+   16,
+   12
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "########.##..##.########",
+  "########o##oo##o########",
+  "#####..#oo....oo########",
+  "#####.o..........o######",
+  "#####......##.....######",
+  "#####......##.....######",
+  "#####.............######",
+  "#####.............######",
+  "######....o...oooo######",
+  "######........oooo######"
+ ],
+ "decor": [
+  {
+   "nom": "colonnes de basalte, hautes de vingt mètres",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     4,
+     15
+    ],
+    [
+     18,
+     6,
+     23,
+     15
+    ],
+    [
+     7,
+     6,
+     7,
+     8
+    ],
+    [
+     9,
+     6,
+     10,
+     7
+    ],
+    [
+     13,
+     6,
+     14,
+     7
+    ],
+    [
+     16,
+     6,
+     16,
+     8
+    ]
+   ],
+   "note": "les tuyaux de l'orgue : le vent y passe par les bouches et en sort en notes graves ; on y grimpe (Athlétisme difficulté 15)"
+  },
+  {
+   "nom": "bouche de l'ouest, une veilleuse devant",
+   "cases": [
+    [
+     5,
+     8,
+     6,
+     9
+    ]
+   ],
+   "note": "une niche profonde ; son conduit monte dans la falaise ; le chœur des bergers s'y tient"
+  },
+  {
+   "nom": "bouche du milieu, une veilleuse sur les marches",
+   "cases": [
+    [
+     11,
+     6,
+     12,
+     7
+    ]
+   ],
+   "note": "la plus haute ; le chœur de la chapelle s'y tient"
+  },
+  {
+   "nom": "bouche de l'est, une veilleuse devant",
+   "cases": [
+    [
+     17,
+     9,
+     17,
+     10
+    ]
+   ],
+   "note": "la plus étroite ; le chœur des carriers s'y tient"
+  },
+  {
+   "nom": "niches du nord-ouest et du nord-est, portes closes",
+   "cases": [
+    [
+     8,
+     6,
+     8,
+     7
+    ],
+    [
+     15,
+     6,
+     15,
+     7
+    ]
+   ],
+   "note": "muettes depuis toujours : leurs conduits sont éboulés ; on peut s'y abriter du vent"
+  },
+  {
+   "nom": "marches de pierre devant les niches",
+   "cases": [
+    [
+     8,
+     7,
+     9,
+     8
+    ],
+    [
+     11,
+     7,
+     12,
+     7
+    ],
+    [
+     14,
+     8,
+     15,
+     8
+    ],
+    [
+     6,
+     9,
+     6,
+     9
+    ],
+    [
+     17,
+     9,
+     17,
+     9
+    ]
+   ],
+   "note": "terrain difficile"
+  },
+  {
+   "nom": "pierre levée gravée, sur un socle rond",
+   "cases": [
+    [
+     11,
+     9,
+     12,
+     12
+    ]
+   ],
+   "note": "trois strophes martelées, illisibles à l'œil ; abri total ; c'est d'ici que le Chantre bat la mesure"
+  },
+  {
+   "nom": "chevalet de bois du grand cor",
+   "cases": [
+    [
+     10,
+     13,
+     10,
+     15
+    ]
+   ],
+   "note": "le cor des bergers, long de trois mètres, y est posé pour la fête ; souffler dedans est une action"
+  },
+  {
+   "nom": "tronc couché sous la neige",
+   "cases": [
+    [
+     15,
+     15,
+     16,
+     15
+    ]
+   ],
+   "note": "abri bas"
+  },
+  {
+   "nom": "névé, neige fraîche",
+   "cases": [
+    [
+     14,
+     14,
+     17,
+     15
+    ]
+   ],
+   "note": "terrain difficile"
+  },
+  {
+   "nom": "sol de dalles de basalte à six côtés",
+   "cases": [
+    [
+     5,
+     8,
+     17,
+     15
+    ]
+   ],
+   "note": "verglacé par endroits"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "veilleuse de l'ouest",
+   "genre": "torche",
+   "case": [
+    5,
+    9
+   ],
+   "peint": true
+  },
+  {
+   "nom": "veilleuse du milieu",
+   "genre": "torche",
+   "case": [
+    12,
+    7
+   ],
+   "peint": true
+  },
+  {
+   "nom": "veilleuse de l'est",
+   "genre": "torche",
+   "case": [
+    17,
+    9
+   ],
+   "peint": true
+  },
+  {
+   "nom": "vanne de l'ouest",
+   "genre": "levier",
+   "case": [
+    6,
+    8
+   ],
+   "note": "une barre de fer scellée au pied de la bouche de l'ouest : l'abaisser fait tomber la dalle qui ferme son conduit (une action et un test de Force (Athlétisme) difficulté 13, contre le vent)",
+   "echelle": 0.8
+  },
+  {
+   "nom": "vanne du milieu",
+   "genre": "levier",
+   "case": [
+    11,
+    6
+   ],
+   "note": "la barre de fer de la bouche du milieu : même geste, même difficulté",
+   "echelle": 0.8
+  },
+  {
+   "nom": "vanne de l'est",
+   "genre": "levier",
+   "case": [
+    17,
+    10
+   ],
+   "note": "la barre de fer de la bouche de l'est : même geste, même difficulté",
+   "echelle": 0.8
+  },
+  {
+   "nom": "coffre du sonneur",
+   "genre": "coffre",
+   "case": [
+    15,
+    6
+   ],
+   "note": "au fond de la niche du nord-est, sous la neige : ce que les sonneurs de cor gardaient là-haut pour les nuits de tempête",
+   "cache": true
+  }
+ ]
+}

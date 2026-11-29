@@ -1,0 +1,182 @@
+{
+ "nom": "Le Bois-Muet",
+ "image": "/static/art/monde_bois_muet.jpg",
+ "aventures": [
+  "trois-vagues-2-le-silence-de-l-abbaye"
+ ],
+ "lieux": {
+  "lisiere": {
+   "nom": "La Lisière",
+   "x": 0.06,
+   "y": 0.4,
+   "genre": "village",
+   "note": "là où la lande de la côte s'arrête et où les hêtres commencent ; une borne, un abri de bûcherons"
+  },
+  "abbaye": {
+   "nom": "Abbaye du Silence",
+   "x": 0.5,
+   "y": 0.43,
+   "genre": "abbaye",
+   "note": "moines copistes sous vœu de silence, hospice pour les voyageurs ; son clocher n'a jamais eu de cloche"
+  },
+  "viviers": {
+   "nom": "Les Viviers",
+   "x": 0.665,
+   "y": 0.575,
+   "genre": "village",
+   "note": "les étangs à carpes de l'abbaye, tenus par deux frères convers"
+  },
+  "charbonniers": {
+   "nom": "Les Charbonnières",
+   "x": 0.17,
+   "y": 0.17,
+   "genre": "village",
+   "note": "une clairière de charbonniers sous les arbres ; ils vendent leur charbon à l'abbaye et n'y entrent jamais"
+  },
+  "pont": {
+   "nom": "Pont-aux-Pierres",
+   "x": 0.8,
+   "y": 0.665,
+   "genre": "ruine",
+   "note": "une arche de pierre sur la rivière, plus vieille que l'abbaye"
+  },
+  "mares": {
+   "nom": "Les Mares-Grises",
+   "x": 0.74,
+   "y": 0.115,
+   "genre": "danger",
+   "note": "au nord-est la forêt s'ouvre sur un pays d'eau morte et de roseaux ; la route de la Foire aux Sels y passe"
+  }
+ },
+ "routes": [
+  {
+   "id": "lisiere-abbaye",
+   "de": "lisiere",
+   "a": "abbaye",
+   "jours": 1,
+   "genre": "route",
+   "trace": [
+    [
+     0.14,
+     0.44
+    ],
+    [
+     0.24,
+     0.47
+    ],
+    [
+     0.31,
+     0.44
+    ],
+    [
+     0.4,
+     0.4
+    ]
+   ],
+   "note": "la route de la côte, par le gué"
+  },
+  {
+   "id": "abbaye-viviers",
+   "de": "abbaye",
+   "a": "viviers",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [
+    [
+     0.58,
+     0.53
+    ]
+   ],
+   "note": "une heure de marche par les prés"
+  },
+  {
+   "id": "abbaye-charbonniers",
+   "de": "abbaye",
+   "a": "charbonniers",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [
+    [
+     0.38,
+     0.36
+    ],
+    [
+     0.27,
+     0.27
+    ]
+   ],
+   "note": "un sentier de mulets sous les hêtres"
+  },
+  {
+   "id": "viviers-pont",
+   "de": "viviers",
+   "a": "pont",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [
+    [
+     0.74,
+     0.63
+    ]
+   ]
+  },
+  {
+   "id": "pont-mares",
+   "de": "pont",
+   "a": "mares",
+   "jours": 2,
+   "genre": "route",
+   "trace": [
+    [
+     0.9,
+     0.55
+    ],
+    [
+     0.93,
+     0.33
+    ],
+    [
+     0.84,
+     0.18
+    ]
+   ],
+   "note": "la vieille route du sel, vers le nord-est"
+  }
+ ],
+ "cartes": {
+  "hotelier": {
+   "nom": "Plan du frère hôtelier",
+   "aspect": "une ardoise où frère Malo a tracé à la craie les chemins autour de l'abbaye",
+   "lieux": [
+    "lisiere",
+    "abbaye",
+    "viviers",
+    "charbonniers"
+   ],
+   "routes": [
+    "lisiere-abbaye",
+    "abbaye-viviers",
+    "abbaye-charbonniers"
+   ],
+   "note": "Les chemins sûrs autour de l'abbaye, et l'heure des offices notée dans un coin."
+  },
+  "silences": {
+   "nom": "Rouleau des trois silences",
+   "aspect": "un rouleau de parchemin très ancien, trois cercles peints : une cloche, un puits, une bouche close",
+   "lieux": [
+    "pont",
+    "mares"
+   ],
+   "routes": [
+    "viviers-pont",
+    "pont-mares"
+   ],
+   "note": "Trois silences tiennent la Dormeuse : la cloche qui ne sonne pas, le puits qu'on ne nomme pas, le chant qu'on ne chante pas. Le deuxième est au bout de la route du sel.",
+   "faux": "le rouleau compte deux jours jusqu'aux Mares-Grises ; depuis qu'il a été peint, la route s'est noyée par endroits et il en faut trois"
+  }
+ },
+ "depart": {
+  "lieu": "lisiere",
+  "cartes": []
+ }
+}

@@ -1,0 +1,53 @@
+# secrets
+.env
+.env.*
+*.key
+*.pem
+.credentials
+.credentials*
+*secret*
+*token*
+# runtime / generated
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+audio_cache/
+*.log
+
+# Beads / Dolt files (added by bd init)
+.dolt/
+*.db
+.beads-credential-key
+.beads/proxieddb/
+*.gate.lock*
+
+# local runtime (TLS key, sessions, venvs)
+runtime/
+
+# generated sound files: large and still being regenerated (licences in audio/LICENSES.md)
+
+audio/**/*.ogg
+audio/**/*.wav
+
+# the map token catalogue is not a secret (the *token* rule above is for API tokens)
+!data/tokens.json
+
+# a table's campaign journals are its own play data
+data/campaigns/
+
+
+# portraits and figurines made on request for the players of this table
+web/art/brouillon/
+web/art/pj_perso_*
+web/art/fig_perso_*
+web/art/fig/perso_*
+
+# the other tables of a multi-table server: their sheets, campaigns and journals are theirs (server/tables.py)
+data/tables/
+
+# the players' own data
+data/characters/
+data/campaigns/
+data/tables/

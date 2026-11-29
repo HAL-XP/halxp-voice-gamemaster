@@ -1,0 +1,310 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_gue_du_bois.jpg",
+ "sombre": false,
+ "arrivee": "route ouest",
+ "description": "Le gué du Bois-Muet, vu de haut, un après-midi gris : une rivière claire coule du nord au sud entre des berges de gros galets, une chaussée de pierres plates la traverse d'ouest en est, un chemin de terre y mène des deux côtés, de grands hêtres ferment le haut et le bas de l'image.",
+ "zones": {
+  "route ouest": [
+   0,
+   7
+  ],
+  "près de la caisse": [
+   6,
+   6
+  ],
+  "croix du gué": [
+   8,
+   5
+  ],
+  "entrée du gué": [
+   9,
+   7
+  ],
+  "milieu du gué": [
+   12,
+   7
+  ],
+  "rive est": [
+   17,
+   7
+  ],
+  "sous le vieux chêne": [
+   18,
+   5
+  ],
+  "souche": [
+   19,
+   9
+  ],
+  "tronc couché": [
+   5,
+   8
+  ],
+  "route est": [
+   23,
+   7
+  ],
+  "amont": [
+   12,
+   2
+  ],
+  "aval": [
+   12,
+   11
+  ],
+  "sous-bois ouest": [
+   3,
+   3
+  ],
+  "îlot du sud": [
+   10,
+   14
+  ]
+ },
+ "grille": [
+  "####.##.#.oo~~~oo#######",
+  "###..##...oo~~~oo#######",
+  ".##...#...oo~~~oo.#####.",
+  ".##......oo~~~~oo..###..",
+  ".#.......o~~~~~oo..###..",
+  "....oo...o~~~~ooo..###..",
+  "....oo...o~~~~ooo.......",
+  "........................",
+  "....ooo.............##..",
+  "#...oo..~~~~~~~~~...##..",
+  "##.oooooo~~~~~~~oo..##..",
+  "###ooooo~~~~~~~~~oo..###",
+  "###~~~~~~~~~~~~~~oo.####",
+  "####~~~oooooo~~~~~oo####",
+  "####oo..##...~~~~~o#####",
+  "####oo..##..o~~~~~######"
+ ],
+ "decor": [
+  {
+   "nom": "chaussée de pierres plates et de galets qui traverse la rivière",
+   "cases": [
+    [
+     8,
+     7,
+     16,
+     8
+    ]
+   ],
+   "note": "le gué : on y passe à pied sec ; de part et d'autre l'eau monte à la taille"
+  },
+  {
+   "nom": "chemin de terre, de l'ouest vers le gué puis vers l'est",
+   "cases": [
+    [
+     0,
+     6,
+     8,
+     8
+    ],
+    [
+     16,
+     7,
+     23,
+     8
+    ]
+   ],
+   "note": "la route de la côte à l'abbaye"
+  },
+  {
+   "nom": "caisse de bois cerclée, tombée du bât, des paquets ficelés autour",
+   "cases": [
+    [
+     4,
+     5,
+     5,
+     6
+    ]
+   ],
+   "note": "la charge du mulet de l'abbaye : des cierges ; on peut s'abriter derrière"
+  },
+  {
+   "nom": "petite croix de bois plantée au bord du chemin",
+   "cases": [
+    [
+     8,
+     4,
+     8,
+     4
+    ]
+   ],
+   "note": "une croix de voyageurs ; un bout d'étoffe y est noué"
+  },
+  {
+   "nom": "tronc couché ficelé d'une corde, au bord de la route",
+   "cases": [
+    [
+     4,
+     8,
+     6,
+     9
+    ]
+   ],
+   "note": "abri bas ; on peut l'enjamber"
+  },
+  {
+   "nom": "vieux chêne aux racines énormes, sur la rive est",
+   "cases": [
+    [
+     19,
+     2,
+     21,
+     5
+    ]
+   ],
+   "note": "on peut y grimper (Athlétisme, difficulté 10) : c'est là que se cache le frère Josse"
+  },
+  {
+   "nom": "souche large comme une table, une cognée plantée dedans",
+   "cases": [
+    [
+     20,
+     8,
+     21,
+     10
+    ]
+   ],
+   "note": "abri pour une personne"
+  },
+  {
+   "nom": "gros galets gris des berges",
+   "cases": [
+    [
+     9,
+     0,
+     11,
+     6
+    ],
+    [
+     14,
+     0,
+     16,
+     6
+    ],
+    [
+     3,
+     10,
+     8,
+     11
+    ],
+    [
+     16,
+     10,
+     19,
+     13
+    ]
+   ],
+   "note": "terrain difficile, glissant"
+  },
+  {
+   "nom": "la rivière, claire et froide",
+   "cases": [
+    [
+     10,
+     0,
+     14,
+     6
+    ],
+    [
+     8,
+     9,
+     16,
+     12
+    ],
+    [
+     4,
+     13,
+     6,
+     13
+    ],
+    [
+     13,
+     13,
+     17,
+     15
+    ]
+   ],
+   "note": "peu profonde : on y marche à demi-vitesse, on n'y nage pas"
+  },
+  {
+   "nom": "îlot de galets et d'herbe, au sud",
+   "cases": [
+    [
+     6,
+     13,
+     12,
+     15
+    ]
+   ]
+  },
+  {
+   "nom": "grands hêtres, troncs et racines",
+   "cases": [
+    [
+     0,
+     0,
+     8,
+     4
+    ],
+    [
+     17,
+     0,
+     23,
+     2
+    ],
+    [
+     0,
+     9,
+     3,
+     15
+    ],
+    [
+     19,
+     11,
+     23,
+     15
+    ]
+   ],
+   "note": "on ne passe pas entre les troncs serrés"
+  },
+  {
+   "nom": "herbe et fougères des deux rives",
+   "cases": [
+    [
+     2,
+     2,
+     9,
+     9
+    ],
+    [
+     16,
+     3,
+     23,
+     10
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "caisse de cierges",
+   "genre": "caisse",
+   "case": [
+    4,
+    5
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "deux rangs de cierges blonds, et dessous un rang de cierges noirs à mèche bleue",
+   "peint": true
+  }
+ ]
+}

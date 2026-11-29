@@ -1,0 +1,142 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_sentier.jpg",
+ "sombre": true,
+ "arrivee": "sentier sud",
+ "description": "Le sentier de la falaise, vu de haut : un chemin dallé qui serpente du sud au nord dans l'herbe, des rochers épars, et à l'ouest le bord de la falaise, des rochers noirs battus par l'écume six mètres plus bas.",
+ "zones": {
+  "sentier sud": [
+   18,
+   14
+  ],
+  "milieu du sentier": [
+   18,
+   7
+  ],
+  "sentier nord": [
+   19,
+   1
+  ],
+  "bord de la falaise": [
+   15,
+   7
+  ],
+  "herbe côté falaise": [
+   15,
+   3
+  ],
+  "rochers côté terre": [
+   22,
+   7
+  ]
+ },
+ "grille": [
+  "xxxxxxxxxxxx.o..o.....o.",
+  "xxxxxxxxxxxx............",
+  "xxxxxxxxxxxxxxx.........",
+  "xxxxxxxxxxxxxxx......oo.",
+  "xxxxxxxxxxxxxxxx........",
+  "xxxxxxxxxxxxxxxx......o.",
+  "xxxxxxxxxxxxxxx.......o.",
+  "xxxxxxxxxxxxxxx.........",
+  "xxxxxxxxxxxxxx.......ooo",
+  "xxxxxxxxxxxxx.oo....o.oo",
+  "xxxxxxxxxxxxxx..........",
+  "xxxxxxxxxxxxxx.......oo.",
+  "xxxxxxxxxxxxxxxxx....oo.",
+  "xxxxxxxxxxxxxxxxx.....oo",
+  "xxxxxxxxxxxxxxxxx......o",
+  "xxxxxxxxxxxxxxxxx......."
+ ],
+ "decor": [
+  {
+   "nom": "chemin de dalles bordé de pierres, qui serpente du sud au nord",
+   "cases": [
+    [
+     17,
+     0,
+     20,
+     15
+    ]
+   ],
+   "note": "mène au phare par le nord"
+  },
+  {
+   "nom": "herbe rase entre le chemin et le bord de la falaise",
+   "cases": [
+    [
+     12,
+     0,
+     17,
+     11
+    ]
+   ],
+   "note": "aucun abri"
+  },
+  {
+   "nom": "bord de la falaise, plaques de terre nue qui s'effritent",
+   "cases": [
+    [
+     13,
+     2,
+     16,
+     11
+    ]
+   ],
+   "note": "une chute de six mètres sur les rochers"
+  },
+  {
+   "nom": "gros rochers gris dans l'herbe, côté terre",
+   "cases": [
+    [
+     21,
+     3,
+     23,
+     13
+    ]
+   ],
+   "note": "abri possible, on peut grimper dessus"
+  },
+  {
+   "nom": "rochers épars près du bord",
+   "cases": [
+    [
+     13,
+     0,
+     16,
+     0
+    ],
+    [
+     14,
+     9,
+     15,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "rochers noirs et écume au pied de la falaise",
+   "cases": [
+    [
+     5,
+     0,
+     13,
+     15
+    ]
+   ],
+   "note": "inaccessible sans corde"
+  },
+  {
+   "nom": "la mer",
+   "cases": [
+    [
+     0,
+     0,
+     6,
+     15
+    ]
+   ]
+  }
+ ]
+}

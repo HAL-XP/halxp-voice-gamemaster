@@ -1,0 +1,20 @@
+{
+ "accroche": "Des lettres, un même sceau, et une route qui longe la falaise.",
+ "resume": "Premier chapitre de la campagne des Trois Vagues, à jouer après une aventure à Brumesel. Ce que le groupe a trouvé au village mène plus loin sur la côte, vers Baie-Sacrée : une journée de marche sur la lande, un bourg où l'on parle bas, et de vieilles pierres dressées sur un promontoire.",
+ "duree": "Une à deux séances d'une heure et demie",
+ "joueurs": [
+  2,
+  5
+ ],
+ "niveaux": [
+  2,
+  3
+ ],
+ "ambiance": [
+  "Mystère",
+  "Voyage",
+  "Campagne"
+ ],
+ "image": "aventure_trois-vagues-1-les-cendres-de-la-baie.jpg",
+ "cadrage": "56% 60%"
+}

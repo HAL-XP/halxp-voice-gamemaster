@@ -1,0 +1,150 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_phare_haut.jpg",
+ "sombre": true,
+ "arrivee": "haut de l'escalier",
+ "description": "Le sommet du phare, vu de dessus : une plate-forme ronde de pierre cerclée d'une rambarde de fer, le mécanisme de cuivre de la lampe au centre, le vide et la brume tout autour.",
+ "zones": {
+  "haut de l'escalier": [
+   9,
+   5
+  ],
+  "devant la lampe": [
+   12,
+   10
+  ],
+  "galerie nord": [
+   12,
+   3
+  ],
+  "galerie est": [
+   16,
+   8
+  ],
+  "galerie sud": [
+   12,
+   12
+  ],
+  "galerie ouest": [
+   8,
+   8
+  ],
+  "rambarde brisée": [
+   15,
+   4
+  ]
+ },
+ "grille": [
+  "xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxx......xxxxxxxxx",
+  "xxxxxxxxo...ooo.xxxxxxxx",
+  "xxxxxxx.o.....oo.xxxxxxx",
+  "xxxxxxx........o.xxxxxxx",
+  "xxxxxxx....oo..o..xxxxxx",
+  "xxxxxxx....oo.....xxxxxx",
+  "xxxxxxx..........xxxxxxx",
+  "xxxxxxx..........xxxxxxx",
+  "xxxxxxxx........xxxxxxxx",
+  "xxxxxxxxx......xxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "decor": [
+  {
+   "nom": "mécanisme de la lampe : un gros moyeu de cuivre à huit bras, éteint",
+   "cases": [
+    [
+     11,
+     7,
+     12,
+     8
+    ]
+   ],
+   "note": "c'est lui qu'il faut rallumer ; on peut grimper dessus"
+  },
+  {
+   "nom": "trappe et haut de l'échelle, cadre de bois",
+   "cases": [
+    [
+     8,
+     4,
+     9,
+     5
+    ]
+   ],
+   "note": "seul accès"
+  },
+  {
+   "nom": "muret courbe de pierre, à hauteur de genou, au nord-est",
+   "cases": [
+    [
+     12,
+     4,
+     15,
+     7
+    ]
+   ],
+   "note": "abri partiel ; on l'enjambe"
+  },
+  {
+   "nom": "rambarde de fer et ses montants, tout le tour de la plate-forme",
+   "cases": [
+    [
+     6,
+     2,
+     17,
+     13
+    ]
+   ],
+   "note": "l'image ne montre pas de brèche : si l'histoire en demande une, décris des montants descellés au nord-est"
+  },
+  {
+   "nom": "le vide, vingt mètres de chute",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     15
+    ]
+   ],
+   "note": "au-delà de la rambarde"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "lampe du phare",
+   "genre": "brasier",
+   "case": [
+    11,
+    7
+   ],
+   "etat": "éteint",
+   "taille": [
+    2,
+    2
+   ],
+   "note": "le feu du phare : il faut de l'huile et ôter la barre de fer qui bloque la lentille",
+   "peint": true
+  },
+  {
+   "nom": "trappe de l'échelle",
+   "genre": "trappe",
+   "case": [
+    8,
+    4
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    2
+   ],
+   "note": "seul accès ; refermée et chargée, on ne monte plus",
+   "peint": true
+  }
+ ]
+}

@@ -1,0 +1,339 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_hotel_de_la_prevote.jpg",
+ "sombre": true,
+ "arrivee": "double porte",
+ "description": "Le grand cabinet du Prévôt des Lumières, vu de haut, de nuit : un parquet sombre, un grand tapis bleu marqué d'une rose des vents, des boiseries, une cheminée de pierre au nord où le feu est bas, de hautes fenêtres où la pluie ruisselle, la double porte à l'ouest, une petite porte au sud. Les meubles sont les objets posés dans la pièce : la maquette de la côte, le bureau, le lutrin, le coffre.",
+ "zones": {
+  "double porte": [
+   3,
+   9
+  ],
+  "rose des vents": [
+   11,
+   9
+  ],
+  "devant la cheminée": [
+   9,
+   7
+  ],
+  "maquette de la côte": [
+   6,
+   7
+  ],
+  "bureau du Prévôt": [
+   15,
+   8
+  ],
+  "lutrin": [
+   7,
+   11
+  ],
+  "coffre": [
+   17,
+   12
+  ],
+  "fenêtres de l'est": [
+   19,
+   8
+  ],
+  "petite porte": [
+   11,
+   13
+  ],
+  "réduit": [
+   11,
+   15
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "###....#####o.......####",
+  "###....#####........####",
+  "###.................####",
+  "###.................####",
+  "###.................####",
+  "###..................###",
+  "###..................###",
+  "###..................###",
+  "###..................###",
+  "###########.############",
+  "##########...###########"
+ ],
+ "decor": [
+  {
+   "nom": "cheminée de pierre, feu bas",
+   "cases": [
+    [
+     7,
+     2,
+     11,
+     6
+    ]
+   ],
+   "note": "une urne de cuivre sur le manteau : les cendres du premier Prévôt"
+  },
+  {
+   "nom": "grand tapis bleu, une rose des vents en son centre",
+   "cases": [
+    [
+     5,
+     7,
+     18,
+     12
+    ]
+   ],
+   "note": "le nord de la rose montre la cheminée ; son ouest, la mer"
+  },
+  {
+   "nom": "hautes fenêtres à petits carreaux",
+   "cases": [
+    [
+     2,
+     0,
+     6,
+     4
+    ],
+    [
+     12,
+     0,
+     19,
+     4
+    ],
+    [
+     20,
+     3,
+     21,
+     10
+    ]
+   ],
+   "note": "on y voit le quai et, au loin, le Fanal-Roi noir"
+  },
+  {
+   "nom": "boiseries sombres",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     2,
+     15
+    ],
+    [
+     21,
+     5,
+     23,
+     15
+    ]
+   ],
+   "note": "une armure d'apparat dans chaque panneau"
+  },
+  {
+   "nom": "double porte de l'ouest",
+   "cases": [
+    [
+     1,
+     8,
+     2,
+     9
+    ]
+   ],
+   "note": "donne sur l'escalier et la cour"
+  },
+  {
+   "nom": "petite porte du sud",
+   "cases": [
+    [
+     11,
+     14,
+     11,
+     14
+    ]
+   ],
+   "note": "celle du réduit où Azenor est enfermée"
+  },
+  {
+   "nom": "réduit sans fenêtre",
+   "cases": [
+    [
+     10,
+     15,
+     12,
+     15
+    ]
+   ],
+   "note": "un lit de camp, une cruche"
+  },
+  {
+   "nom": "tabouret près de la cheminée",
+   "cases": [
+    [
+     12,
+     5,
+     12,
+     5
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "maquette de la côte",
+   "genre": "table ronde",
+   "case": [
+    5,
+    6
+   ],
+   "note": "la côte en relief, un petit phare de cuivre pour chaque feu ; presque tous sont couchés, une date sous chacun",
+   "dx": 0.4,
+   "dy": 0.3,
+   "echelle": 2.2,
+   "variante": "c"
+  },
+  {
+   "nom": "bureau du Prévôt",
+   "genre": "bureau",
+   "case": [
+    15,
+    7
+   ],
+   "note": "à fouiller : le journal de bord de la Lumineuse, gonflé d'eau de mer",
+   "dx": 0.3,
+   "echelle": 1.7,
+   "variante": ""
+  },
+  {
+   "nom": "fauteuil du Prévôt",
+   "genre": "chaise",
+   "case": [
+    16,
+    6
+   ],
+   "dx": -0.4,
+   "dy": 0.1,
+   "echelle": 1.2,
+   "variante": "c"
+  },
+  {
+   "nom": "chaise des visiteurs",
+   "genre": "chaise",
+   "case": [
+    14,
+    9
+   ],
+   "angle": 350,
+   "dx": 0.2,
+   "variante": "",
+   "face": "s"
+  },
+  {
+   "nom": "chandelles du bureau",
+   "genre": "lanterne",
+   "case": [
+    14,
+    7
+   ],
+   "dx": 0.5,
+   "dy": -0.2,
+   "echelle": 0.5,
+   "variante": "c"
+  },
+  {
+   "nom": "registre des feux",
+   "genre": "livre",
+   "case": [
+    6,
+    11
+   ],
+   "etat": "ouvert",
+   "note": "sur son lutrin : les comptes de la Prévôté ; dernière ligne, « Reste dû : rien. Reste en caisse : rien. »",
+   "echelle": 1.1
+  },
+  {
+   "nom": "coffre de la Prévôté",
+   "genre": "coffre",
+   "case": [
+    18,
+    12
+   ],
+   "etat": "verrouillé",
+   "note": "serrure difficulté 15, la clef est au cou du Prévôt : le Plan des feux, deux potions, une gemme dans un écrin",
+   "dx": -0.2,
+   "echelle": 1.4,
+   "variante": "c"
+  },
+  {
+   "nom": "gardien de bouclier",
+   "genre": "statue",
+   "case": [
+    18,
+    6
+   ],
+   "note": "une armure d'apparat entre les fenêtres : il s'éveille si on force le coffre, le bureau ou la petite porte ; retire-le alors de la carte et pose son pion",
+   "echelle": 1.3,
+   "variante": "b"
+  },
+  {
+   "nom": "porte du réduit",
+   "genre": "porte",
+   "case": [
+    11,
+    14
+   ],
+   "etat": "verrouillée",
+   "note": "serrure difficulté 13 ; on entend frapper derrière : Azenor"
+  },
+  {
+   "nom": "lit de camp",
+   "genre": "lit",
+   "case": [
+    10,
+    15
+   ],
+   "etat": "défait",
+   "taille": [
+    1,
+    1
+   ],
+   "note": "dans le réduit",
+   "angle": 90,
+   "echelle": 1.3
+  },
+  {
+   "nom": "banc des solliciteurs",
+   "genre": "banc",
+   "case": [
+    4,
+    11
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "angle": 90,
+   "dx": -0.2,
+   "variante": "c"
+  },
+  {
+   "nom": "tabouret de la cheminée",
+   "genre": "chaise",
+   "case": [
+    12,
+    5
+   ],
+   "peint": true,
+   "echelle": 0.9,
+   "variante": "b"
+  }
+ ]
+}

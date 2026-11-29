@@ -1,0 +1,255 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_ruines_temple.jpg",
+ "sombre": true,
+ "arrivee": "entrée sud",
+ "description": "Les pierres du promontoire, vues de haut, de nuit : un mur rond à demi écroulé ferme un cercle de dix pierres levées, une pierre d'autel au centre sur des dalles fendues, un brasier à son pied, une porte de pierre scellée dans le mur au nord-ouest, une brèche au sud, et à l'est le bord de la falaise.",
+ "zones": {
+  "entrée sud": [
+   11,
+   14
+  ],
+  "brèche": [
+   11,
+   13
+  ],
+  "pied de l'autel": [
+   9,
+   9
+  ],
+  "près du brasier": [
+   11,
+   9
+  ],
+  "centre du cercle": [
+   8,
+   7
+  ],
+  "devant la porte scellée": [
+   7,
+   5
+  ],
+  "derrière la porte scellée": [
+   7,
+   3
+  ],
+  "bord de la falaise": [
+   17,
+   6
+  ],
+  "lande à l'ouest": [
+   1,
+   8
+  ],
+  "sentier des chèvres": [
+   1,
+   14
+  ],
+  "derrière le mur nord": [
+   10,
+   0
+  ]
+ },
+ "grille": [
+  "oo...........xxxxxxxxxxx",
+  "...............xxxxxxxxx",
+  "..oo..#######....xxxxxxx",
+  ".....##.#...##........xx",
+  "....###.#.#...#...oo..xx",
+  "...##.......#.##.....xxx",
+  "...#..#.....#..#....xxxx",
+  "...#.....oo....##.xxxxxx",
+  "..##.#..oo...#.##xxxxxxx",
+  "...#..#...o....#xxxxxxxx",
+  "...##......#...xxxxxxxxx",
+  "....#..#.#....xxxxxxxxxx",
+  ".....##.....##xxxxxxxxxx",
+  "......####...xxxxxxxxxxx",
+  ".............xxxxxxxxxxx",
+  ".............xxxxxxxxxxx"
+ ],
+ "decor": [
+  {
+   "nom": "mur d'enceinte rond, en gros blocs, haut de deux mètres",
+   "cases": [
+    [
+     3,
+     2,
+     16,
+     14
+    ]
+   ],
+   "note": "arrête le regard et le passage ; on l'escalade avec un test d'Athlétisme difficulté 12"
+  },
+  {
+   "nom": "brèche dans le mur, au sud",
+   "cases": [
+    [
+     10,
+     12,
+     12,
+     14
+    ]
+   ],
+   "note": "la seule entrée"
+  },
+  {
+   "nom": "pierre d'autel dressée au centre, gravée de trois vagues",
+   "cases": [
+    [
+     9,
+     7,
+     9,
+     8
+    ]
+   ],
+   "note": "le douzième noyé est couché à son pied ; on peut grimper dessus"
+  },
+  {
+   "nom": "éboulis de pierres autour de l'autel",
+   "cases": [
+    [
+     8,
+     8,
+     8,
+     8
+    ],
+    [
+     10,
+     7,
+     10,
+     7
+    ]
+   ],
+   "note": "terrain difficile"
+  },
+  {
+   "nom": "brasier sur les dalles",
+   "cases": [
+    [
+     10,
+     9,
+     10,
+     9
+    ]
+   ],
+   "note": "un dé six de feu à qui y entre ou y est poussé ; il peut être renversé"
+  },
+  {
+   "nom": "pierres levées en cercle, plus hautes qu'un homme",
+   "cases": [
+    [
+     5,
+     4,
+     13,
+     11
+    ]
+   ],
+   "note": "abri contre les tirs"
+  },
+  {
+   "nom": "porte de pierre scellée, dans le mur au nord-ouest, une lueur derrière",
+   "cases": [
+    [
+     6,
+     3,
+     7,
+     4
+    ]
+   ],
+   "note": "un creux rond de la taille d'un anneau : l'anneau aux trois vagues l'ouvre ; derrière, un escalier descend dans la falaise"
+  },
+  {
+   "nom": "dalles fendues couvertes de mousse",
+   "cases": [
+    [
+     6,
+     5,
+     12,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "lande et rochers hors du mur",
+   "cases": [
+    [
+     0,
+     0,
+     12,
+     15
+    ]
+   ]
+  },
+  {
+   "nom": "herbe entre le mur et le vide, à l'est",
+   "cases": [
+    [
+     15,
+     2,
+     21,
+     8
+    ]
+   ],
+   "note": "étroit ; le bord s'effrite"
+  },
+  {
+   "nom": "bord de la falaise",
+   "cases": [
+    [
+     13,
+     0,
+     22,
+     15
+    ]
+   ],
+   "note": "une chute de neuf mètres sur les rochers"
+  },
+  {
+   "nom": "la mer",
+   "cases": [
+    [
+     17,
+     0,
+     23,
+     15
+    ]
+   ],
+   "note": "inaccessible"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "brasier du rite",
+   "genre": "brasier",
+   "case": [
+    10,
+    9
+   ],
+   "note": "le renverser demande une action et un test de Force difficulté 12 ; le feu se répand sur deux cases autour",
+   "peint": true
+  },
+  {
+   "nom": "porte scellée",
+   "genre": "porte",
+   "case": [
+    7,
+    4
+   ],
+   "etat": "verrouillée",
+   "note": "pas de serrure : un creux rond où l'anneau aux trois vagues s'enfonce et tourne ; derrière, l'escalier de la crique (lieu crique_promontoire)",
+   "peint": true
+  },
+  {
+   "nom": "offrandes sous la dalle",
+   "genre": "coffre",
+   "case": [
+    9,
+    9
+   ],
+   "note": "sous une dalle descellée au pied de l'autel : une potion de soins et une perle ; à montrer quand on fouille l'autel",
+   "cache": true
+  }
+ ]
+}

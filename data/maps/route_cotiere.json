@@ -1,0 +1,211 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_route_cotiere.jpg",
+ "sombre": false,
+ "arrivee": "route nord",
+ "description": "La route de la côte, vue de haut, de jour sous un ciel gris : un chemin de terre qui descend du nord-ouest vers le sud dans la lande, des blocs de granit, un oratoire de pierre, une charrette renversée, et à l'est le bord de la falaise, la mer loin en dessous.",
+ "zones": {
+  "route nord": [
+   2,
+   0
+  ],
+  "milieu de la route": [
+   5,
+   7
+  ],
+  "route sud": [
+   9,
+   15
+  ],
+  "charrette renversée": [
+   9,
+   10
+  ],
+  "oratoire": [
+   9,
+   5
+  ],
+  "bord de la falaise": [
+   13,
+   9
+  ],
+  "lande côté terre": [
+   0,
+   6
+  ],
+  "pierre levée": [
+   12,
+   7
+  ]
+ },
+ "grille": [
+  "o.............xxxxxxxxxx",
+  ".......o..o...xxxxxxxxxx",
+  ".....o..oo....xxxxxxxxxx",
+  ".....o..oo.xxxxxxxxxxxxx",
+  "............xxxxxxxxxxxx",
+  ".......##.....xxxxxxxxxx",
+  ".......##....#.xxxxxxxxx",
+  ".............#.xxxxxxxxx",
+  "...............xxxxxxxxx",
+  "..........ooo..xxxxxxxxx",
+  ".ooo......ooo..xxxxxxxxx",
+  ".ooo......ooo...xxxxxxxx",
+  "..oo.......oo..xxxxxxxxx",
+  "..o............xxxxxxxxx",
+  ".o...........xxxxxxxxxxx",
+  ".o...........xxxxxxxxxxx"
+ ],
+ "decor": [
+  {
+   "nom": "chemin de terre creusé d'ornières et de traces de pas, du nord-ouest au sud",
+   "cases": [
+    [
+     1,
+     0,
+     10,
+     15
+    ]
+   ],
+   "note": "la route de Brumesel à Baie-Sacrée"
+  },
+  {
+   "nom": "charrette à bras renversée, une roue en l'air",
+   "cases": [
+    [
+     10,
+     9,
+     12,
+     12
+    ]
+   ],
+   "note": "celle de Jos le colporteur ; on peut grimper dessus ou s'abriter derrière"
+  },
+  {
+   "nom": "oratoire : une pierre dressée creusée d'une niche, sur un socle de dalles",
+   "cases": [
+    [
+     7,
+     5,
+     8,
+     6
+    ]
+   ],
+   "note": "une vieille pierre des marins, la niche est vide"
+  },
+  {
+   "nom": "pierre levée, seule près du bord",
+   "cases": [
+    [
+     13,
+     6,
+     13,
+     7
+    ]
+   ],
+   "note": "abri pour une personne"
+  },
+  {
+   "nom": "cairn de pierres empilées en rond",
+   "cases": [
+    [
+     8,
+     2,
+     9,
+     3
+    ]
+   ],
+   "note": "on peut grimper dessus"
+  },
+  {
+   "nom": "blocs de granit dans la lande",
+   "cases": [
+    [
+     5,
+     2,
+     5,
+     3
+    ],
+    [
+     7,
+     1,
+     7,
+     1
+    ],
+    [
+     1,
+     10,
+     3,
+     12
+    ],
+    [
+     1,
+     14,
+     1,
+     15
+    ]
+   ],
+   "note": "abri possible"
+  },
+  {
+   "nom": "poteau de bois penché",
+   "cases": [
+    [
+     10,
+     1,
+     10,
+     1
+    ]
+   ]
+  },
+  {
+   "nom": "lande d'herbe rase",
+   "cases": [
+    [
+     0,
+     0,
+     14,
+     15
+    ]
+   ],
+   "note": "aucun abri hors des pierres"
+  },
+  {
+   "nom": "bord de la falaise, roche noire à pic",
+   "cases": [
+    [
+     11,
+     0,
+     15,
+     15
+    ]
+   ],
+   "note": "une chute de douze mètres sur les rochers"
+  },
+  {
+   "nom": "la mer et l'écume, loin en bas",
+   "cases": [
+    [
+     15,
+     0,
+     23,
+     15
+    ]
+   ],
+   "note": "inaccessible"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "lanterne scellée",
+   "genre": "lanterne",
+   "case": [
+    11,
+    10
+   ],
+   "note": "sous les casseroles de la charrette de Jos : une lueur bleue qui ne chauffe pas ; à montrer quand un personnage la trouve",
+   "cache": true
+  }
+ ]
+}

@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Table</title>
+<link rel="stylesheet" href="/static/fonts/fonts.css">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- The table itself: the map of the place, the tokens, the light -->
+<button type="button" id="reveal" hidden><img alt=""><span></span></button>
+<div id="stage">
+  <div id="board" hidden>
+    <canvas id="map" width="1536" height="1024"></canvas>
+    <div id="things"></div>
+    <canvas id="light" width="1536" height="1024"></canvas>
+    <svg id="preview" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div id="tokens"></div>
+    <svg id="trails" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <svg id="preview-top" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <svg id="vfx" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <svg id="path" preserveAspectRatio="none" hidden><line></line></svg>
+    <button id="ghost" class="token ghost" aria-label="Déplacement prévu" hidden><span class="face"><img alt=""></span></button>
+    <div id="effect" hidden></div>
+    <div id="plan" hidden>
+      <b id="plan-dist"></b>
+      <button id="plan-ok" class="primary">Confirmer</button>
+      <button id="plan-cancel">Annuler</button>
+    </div>
+  </div>
+  <div id="backdrop"><h1 id="backdrop-title">La Table</h1></div>
+</div>
+
+<header id="scene"><i id="scene-moment" hidden></i><b id="scene-title"></b><small id="scene-place"></small></header>
+<nav id="order" aria-label="Ordre d'initiative" hidden></nav>
+
+<section id="world" aria-label="Carte du monde" hidden>
+  <header><div><h2 id="world-name"></h2><p id="world-where"></p></div><button id="world-close">Revenir à la table</button></header>
+  <div id="world-body">
+    <div id="world-stage"><div id="world-frame"><img id="world-fog" alt=""><svg id="world-art" preserveAspectRatio="none" aria-hidden="true"></svg><div id="world-pins"></div></div></div>
+    <aside id="world-side"></aside>
+  </div>
+</section>
+
+<div id="topbar">
+  <button id="open-world" hidden>Carte du monde</button>
+  <button id="open-history">Historique</button>
+  <button id="open-sheets">Fiches</button>
+  <button id="end-top" hidden>Terminer la partie</button>
+  <button id="open-settings">Réglages</button>
+  <span id="conn" class="conn off" title="Connexion au serveur">hors ligne</span>
+</div>
+
+<!-- The GM's voice, as subtitles over the map -->
+<div id="act-dock" aria-live="polite" hidden></div>
+<div id="aim" role="group" aria-label="Zone du sort" hidden>
+  <b id="aim-text"></b>
+  <button id="aim-ok" class="primary">Lancer</button>
+  <button id="aim-cancel">Annuler</button>
+</div>
+<div id="voice" aria-live="polite" hidden>
+  <span class="who" id="voice-who"></span>
+  <p id="voice-prev" hidden></p>
+  <p id="voice-text"></p>
+</div>
+<button id="sound-wake" class="primary" hidden>Toucher ici pour remettre le son sur ce poste</button>
+<div id="turn-banner" role="status" hidden></div>
+<div id="your-turn" role="status" hidden></div>
+<div id="thinking" hidden>Le maître du jeu réfléchit</div>
+
+<aside id="sheet" aria-label="Votre personnage" hidden></aside>
+
+<div id="talk" hidden>
+  <div id="who" role="radiogroup" aria-label="Qui parle"></div>
+  <div id="ask" aria-live="polite" hidden></div>
+  <div id="tray" aria-label="Dés" hidden></div>
+  <div class="talk-row">
+    <button id="mic"><i></i><span class="mic-label">Maintenir pour parler</span></button>
+    <form id="text-form">
+      <input id="text" type="text" autocomplete="off" placeholder="ou écrire ici" aria-label="Écrire au maître du jeu">
+      <button id="send">Envoyer</button>
+    </form>
+    <button id="hush" title="Arrête tout de suite la voix du maître du jeu, pour reprendre la parole" hidden>Couper la voix</button>
+  </div>
+  <div id="turn-box" hidden></div>
+  <div id="mic-status"></div>
+</div>
+
+<div id="roll" aria-label="Jet du maître du jeu" hidden></div>
+
+<!-- Before the game: who sits here, which device has the speaker -->
+<div id="closing" class="panel" role="status" hidden><p></p></div>
+<section id="start-panel" class="panel">
+  <h1 id="start-title">Qui s'assoit à la table ce soir ?</h1>
+  <p id="start-chars" class="muted"></p>
+  <button type="button" id="start-sheets">Créer ou modifier les personnages</button>
+  <fieldset id="seat-box">
+    <legend>Les personnages de ce poste</legend>
+    <div id="seat" class="seat"></div>
+    <p class="muted small">Cochez le personnage joué sur cet appareil, ou les deux si deux joueurs partagent l'écran : eux seuls pourront y être joués et déplacés. Rien de coché : ce poste regarde la partie, sans déplacer de pion.</p>
+  </fieldset>
+  <label class="check"><input type="checkbox" id="sound-on"> Ce poste est branché à l'enceinte : il joue la voix du maître du jeu, la musique et les bruitages</label>
+  <p id="sound-warn" class="warn small" hidden></p>
+  <div class="row">
+    <div class="field grow"><span id="campaign-label">Quelle partie ?</span><select id="campaign" hidden></select>
+      <div id="campaign-list" role="radiogroup" aria-labelledby="campaign-label"></div></div>
+  </div>
+  <label id="campaign-name-box" hidden>Nom de la campagne <input id="campaign-name" maxlength="60" autocomplete="off"></label>
+  <p id="campaign-note" class="muted small"></p>
+  <details id="journal" hidden><summary>Journal de la campagne</summary><div id="journal-body"></div></details>
+  <div class="field" id="adventure-box"><span id="adventure-label">Quelle aventure ?</span><select id="adventure" hidden></select>
+    <div id="adventure-list" role="radiogroup" aria-labelledby="adventure-label"></div></div>
+  <div id="start-row">
+    <p id="party-note" class="muted small" role="status"></p>
+    <button id="start" class="primary big">Commencer la partie</button>
+  </div>
+  <button id="close-start" class="quiet" hidden>Revenir à la partie</button>
+</section>
+
+<aside id="history" class="drawer" hidden>
+  <header><h2>Ce qui s'est dit</h2><button class="close" data-close="history">Fermer</button></header>
+  <ol id="log"></ol>
+</aside>
+
+<aside id="settings" class="drawer" hidden>
+  <header><h2>Réglages de ce poste</h2><button class="close" data-close="settings">Fermer</button></header>
+  <h3>Son</h3>
+  <label class="check"><input type="checkbox" id="sound-on-2"> Ce poste joue le son</label>
+  <p id="sound-warn-2" class="warn small" hidden></p>
+  <label class="slider">Voix <input type="range" id="vol-voice" min="0" max="100" value="100"></label>
+  <label class="slider">Débit du récit <input type="range" id="pace-narrator" min="85" max="140" step="5" value="105"><output id="pace-narrator-value">105 %</output></label>
+  <label class="slider">Débit en combat <input type="range" id="pace-fight" min="85" max="160" step="5" value="115"><output id="pace-fight-value">115 %</output></label>
+  <label class="slider">Musique <input type="range" id="vol-music" min="0" max="100" value="35"></label>
+  <label class="slider">Ambiance <input type="range" id="vol-amb" min="0" max="100" value="45"></label>
+  <label class="slider">Bruitages <input type="range" id="vol-sfx" min="0" max="100" value="70"></label>
+  <div id="now-playing" class="muted small"></div>
+  <h3>Micro</h3>
+  <label class="field">Micro utilisé <select id="mic-device"><option value="">Micro par défaut de cet appareil</option></select></label>
+  <label class="slider">Sensibilité <input type="range" id="mic-gain" min="50" max="400" step="10" value="100"><output id="mic-gain-value">100 %</output></label>
+  <div id="mic-meter" role="img" aria-label="Niveau du micro"><i></i></div>
+  <div class="mic-row"><button type="button" id="mic-listen">Voir le niveau</button><button type="button" id="mic-test" class="primary">Tester : parler 4 secondes</button></div>
+  <p id="mic-test-result" class="small muted">Le test vous fait réécouter votre voix et montre ce que la table a compris.</p>
+  <h3>Carte</h3>
+  <label class="check"><input type="checkbox" id="dice3d-on"> Dés en relief, lancés à la main sur la carte</label>
+  <label class="check" id="lamp-row" hidden><input type="checkbox" id="lamp-on" checked> Lampe de la pièce pilotée par le jeu (pour toute la table)</label>
+  <label class="check"><input type="checkbox" id="figs-on"> Figurines en relief sur la carte (essai)</label>
+  <h3>Dés de secours</h3>
+  <div id="dice">
+    <button data-d="20">d20</button><button data-d="12">d12</button><button data-d="10">d10</button>
+    <button data-d="8">d8</button><button data-d="6">d6</button><button data-d="4">d4</button>
+  </div>
+  <div id="dice-result" class="muted small">Vos vrais dés font foi. Ceux-ci dépannent.</div>
+  <h3>Ce poste</h3>
+  <button id="change-seat">Changer les personnages de ce poste</button>
+  <a class="button" href="/?vue=projecteur" target="_blank" rel="noopener">Ouvrir la vue projecteur</a>
+  <button id="end-game" class="danger" hidden>Terminer la partie</button>
+</aside>
+
+<dialog id="save-game">
+  <form id="save-form" method="dialog">
+    <h2>Terminer la partie</h2>
+    <p>Sauvegardée, la partie devient une campagne : le maître du jeu écrit son journal (une minute environ) et vous la reprendrez là où vous êtes.</p>
+    <label class="field">Nom de la sauvegarde <input id="save-name" maxlength="60"></label>
+    <div class="row">
+      <button class="primary" value="save">Sauvegarder et fermer</button>
+      <button value="keep">Continuer à jouer</button>
+      <button class="danger" value="drop">Fermer sans sauvegarder</button>
+    </div>
+  </form>
+</dialog>
+
+<main id="view-sheets" hidden>
+  <aside id="sheet-list">
+    <button class="close" data-close="view-sheets">Revenir à la table</button>
+    <h2>Personnages</h2>
+    <ul id="chars"></ul>
+    <button id="quick-open" class="primary">Personnage rapide</button>
+    <button id="new-char">Nouveau personnage, fiche vide</button>
+    <button type="button" id="open-homebrew" data-open-homebrew>Contenu maison</button>
+    <p class="muted small">Le maître du jeu lit ces fiches au début de la partie. Modifiez-les avant de commencer.</p>
+  </aside>
+  <form id="sheet-form" autocomplete="off" hidden>
+    <div class="sheet-head">
+      <label class="field grow">Nom du personnage <input name="nom" required></label>
+      <label class="field">Joueur <input name="joueur"></label>
+      <label class="field narrow">Niveau <input name="niveau" type="number" min="1" max="20" value="1"></label>
+    </div>
+    <nav id="sheet-tabs" role="tablist" aria-label="Parties de la fiche">
+      <button type="button" role="tab" id="tabbtn-perso" data-tab="perso" aria-controls="tab-perso" aria-selected="true">Personnage</button>
+      <button type="button" role="tab" id="tabbtn-combat" data-tab="combat" aria-controls="tab-combat" aria-selected="false">Combat et magie</button>
+      <button type="button" role="tab" id="tabbtn-capacites" data-tab="capacites" aria-controls="tab-capacites" aria-selected="false">Capacités</button>
+      <button type="button" role="tab" id="tabbtn-progression" data-tab="progression" aria-controls="tab-progression" aria-selected="false">Progression</button>
+      <button type="button" role="tab" id="tabbtn-inventaire" data-tab="inventaire" aria-controls="tab-inventaire" aria-selected="false">Inventaire</button>
+      <button type="button" role="tab" id="tabbtn-histoire" data-tab="histoire" aria-controls="tab-histoire" aria-selected="false">Histoire</button>
+    </nav>
+    <section class="tab-page" id="tab-perso" data-tab="perso" role="tabpanel" aria-labelledby="tabbtn-perso">
+    <fieldset>
+      <legend>Portrait</legend>
+      <div class="portrait-now">
+        <img id="portrait-big" alt="Portrait choisi">
+        <figure id="fig-view" hidden><canvas aria-label="La figurine de ce portrait, telle qu'elle est posée sur la carte"></canvas><figcaption>Sa figurine</figcaption></figure>
+        <div class="portrait-ways">
+          <button type="button" id="portrait-edit" aria-expanded="false" aria-controls="portraits">Choisir un portrait</button>
+          <button type="button" id="studio-open" aria-expanded="false" aria-controls="studio">Créer mon portrait</button>
+          <button type="button" id="fig-redo" aria-controls="studio">Refaire la figurine</button>
+        </div>
+      </div>
+      <div id="portraits" class="portraits" hidden></div>
+      <div id="studio" class="studio" hidden>
+        <p class="muted small" id="studio-from"></p>
+        <div class="studio-ask">
+          <div class="studio-sex" role="radiogroup" aria-label="Sexe du personnage">
+            <label><input type="radio" name="studio_sexe" value="homme" checked> Homme</label>
+            <label><input type="radio" name="studio_sexe" value="femme"> Femme</label>
+          </div>
+          <label class="field">À quoi ressemble-t-il ? <textarea id="studio-details" rows="2" maxlength="300" placeholder="Cheveux roux tressés, la quarantaine, une cicatrice sur la joue, cape bleue, une hache…"></textarea></label>
+        </div>
+        <div class="studio-out" hidden>
+          <img id="studio-face" alt="Portrait proposé">
+          <img id="studio-body" alt="Figurine proposée" hidden>
+        </div>
+        <div id="studio-tries" class="studio-tries" role="radiogroup" aria-label="Les essais" hidden></div>
+        <p id="studio-status" class="small" role="status"></p>
+        <div class="studio-go">
+          <button type="button" id="studio-make" class="primary">Créer le portrait</button>
+          <button type="button" id="studio-keep" hidden>Garder ce portrait</button>
+          <button type="button" id="studio-close" class="quiet">Fermer</button>
+        </div>
+      </div>
+    </fieldset>
+    <div class="row">
+      <label class="field">Classe <input name="classe" list="classes"></label>
+      <label class="field">Sous-classe <input name="sous_classe" list="sous-classes"></label>
+      <label class="field">Espèce <input name="espece" list="especes"></label>
+      <label class="field">Historique <input name="historique" list="historiques"></label>
+    </div>
+    <p class="path-row"><button type="button" id="path-open">Voir la progression de la classe</button>
+      <button type="button" id="levelup-open">Monter de niveau</button>
+      <span class="muted small">Ce que chaque niveau apporte, de 1 à 20, et les sous-classes côte à côte.</span></p>
+    <p id="class-hint" class="hint" hidden><span></span> <button type="button" id="class-apply">Appliquer</button></p>
+    <fieldset>
+      <legend>Caractéristiques</legend>
+      <div id="abilities" class="abilities"></div>
+      <p class="muted small">Cochez les jets de sauvegarde maîtrisés. Le modificateur se calcule tout seul.</p>
+    </fieldset>
+    <div class="row">
+      <label class="field narrow">Classe d'armure <input name="ca" type="number" min="1" value="10"></label>
+      <label class="field narrow">Points de vie max <input name="pv_max" type="number" min="1" value="10"></label>
+      <label class="field narrow">Vitesse (m) <input name="vitesse" type="number" min="0" step="1.5" value="9"></label>
+      <label class="field narrow">Bonus de maîtrise <input name="maitrise" type="number" min="2" max="6" value="2"></label>
+      <label class="field narrow">Initiative <input name="initiative" type="number" value="0"></label>
+      <label class="field narrow">Perception passive <input name="perception_passive" type="number" value="10"></label>
+    </div>
+    <p id="calc-hint" class="hint" hidden><span></span> <button type="button" id="calc-apply">Appliquer</button></p>
+    <p class="muted small">Initiative, perception passive, points de vie, vitesse et attaques des armes se calculent tout seuls. Un chiffre que vous changez à la main est gardé.</p>
+    <fieldset>
+      <legend>Compétences maîtrisées</legend>
+      <div id="skills" class="skills"></div>
+      <p class="muted small">Un clic : maîtrise. Deux clics : expertise. Trois : rien.</p>
+    </fieldset>
+    </section>
+    <section class="tab-page" id="tab-combat" data-tab="combat" hidden role="tabpanel" aria-labelledby="tabbtn-combat">
+    <fieldset>
+      <legend>Attaques</legend>
+      <p class="muted small">Une arme choisie dans l'équipement ajoute sa ligne ici toute seule. Vous pouvez la corriger.</p>
+      <div id="attacks"></div>
+      <button type="button" id="add-attack">Ajouter une attaque</button>
+    </fieldset>
+    <fieldset>
+      <legend>Magie</legend>
+      <div class="row">
+        <label class="field narrow">Caractéristique <select name="sort_carac"><option value="">Aucune</option><option>INT</option><option>SAG</option><option>CHA</option></select></label>
+        <label class="field narrow">DD des sorts <input name="sort_dd" type="number"></label>
+        <label class="field narrow">Bonus d'attaque <input name="sort_attaque" type="number"></label>
+      </div>
+      <div id="slots" class="slots"></div>
+      <div class="row">
+        <label class="field grow">Ajouter un sort officiel
+          <input id="spell-search" type="search" placeholder="Boule de feu, soins, bouclier…" autocomplete="off" role="combobox" aria-controls="spell-results" aria-expanded="false"></label>
+        <label class="field narrow">Niveau <select id="spell-level"><option value="">Tous</option><option value="0">Sorts mineurs</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
+      </div>
+      <label class="check"><input type="checkbox" id="spell-mine" checked> Seulement les sorts de ma classe</label>
+      <p id="spell-note" class="hint" hidden></p>
+      <ul id="spell-results" class="results" hidden></ul>
+      <div id="spells"></div>
+      <label class="field">Autres sorts <textarea name="sorts" rows="2" placeholder="Ce qui n'est pas dans la liste, un par ligne avec le niveau"></textarea></label>
+      <button type="button" class="link" data-open-homebrew="sort">Créer ou modifier les sorts maison</button>
+    </fieldset>
+    </section>
+    <section class="tab-page" id="tab-capacites" data-tab="capacites" hidden role="tabpanel" aria-labelledby="tabbtn-capacites">
+    <div class="row">
+      <label class="field grow">Ajouter un don, un style de combat ou une option de classe <input id="feat-pick" list="dons" placeholder="Sentinelle, Défense, Vigueur fiélonne, Sort accéléré…" autocomplete="off"></label>
+      <button type="button" id="feat-add">Ajouter</button>
+    </div>
+    <datalist id="dons"></datalist>
+    <div id="feature-cards" class="feature-cards"></div>
+    <div class="row" id="feature-own">
+      <label class="field">Capacité ou trait à ajouter à la main <input id="own-name" maxlength="80" placeholder="Vision dans le noir"></label>
+      <label class="field grow">Ce que ça fait <input id="own-effect" maxlength="300" placeholder="voit dans le noir à 18 m"></label>
+      <button type="button" id="own-add">Ajouter</button>
+    </div>
+    <p class="muted small">Les capacités de la classe et de la sous-classe suivent le niveau toutes seules. Les dons et vos propres lignes se retirent ou se modifient sur leur carte.</p>
+    <label class="field raw-caps" hidden>Capacités, traits et dons, une par ligne <textarea name="capacites" rows="4" placeholder="Second souffle, Attaque sournoise 1d6, Vision dans le noir…"></textarea></label>
+    </section>
+    <section class="tab-page" id="tab-progression" data-tab="progression" hidden role="tabpanel" aria-labelledby="tabbtn-progression">
+      <p id="progression-head" class="muted"></p>
+      <ol id="progression" class="progression"></ol>
+    </section>
+    <section class="tab-page" id="tab-inventaire" data-tab="inventaire" hidden role="tabpanel" aria-labelledby="tabbtn-inventaire">
+    <fieldset id="gear">
+      <legend>Équipement</legend>
+      <label class="field">Ajouter un objet officiel
+        <input id="item-search" type="search" placeholder="Épée longue, corde, potion de soins…" autocomplete="off" role="combobox" aria-controls="item-results" aria-expanded="false"></label>
+      <ul id="item-results" hidden></ul>
+      <div id="items"></div>
+      <p id="ac-hint" class="hint" hidden><span></span> <button type="button" id="ac-apply">Appliquer</button></p>
+      <div class="row purse">
+        <label class="field narrow">Pièces d'or <input name="po" type="number" min="0" value="0"></label>
+        <label class="field narrow">Pièces d'argent <input name="pa" type="number" min="0" value="0"></label>
+        <label class="field narrow">Pièces de cuivre <input name="pc" type="number" min="0" value="0"></label>
+        <label class="field" hidden>Train de vie <select name="train_de_vie">
+          <option value="">Non précisé</option><option>Misérable (gratuit)</option><option>Sordide (1 pa par jour)</option><option>Pauvre (2 pa par jour)</option>
+          <option>Modeste (1 po par jour)</option><option>Confortable (2 po par jour)</option><option>Riche (4 po par jour)</option><option>Aristocratique (10 po par jour et plus)</option>
+        </select></label>
+      </div>
+      <p class="muted small">La bourse est tenue par le maître du jeu pendant la partie et gardée d'une séance à l'autre.</p>
+      <fieldset id="lifestyle-box">
+        <legend>Train de vie</legend>
+        <p id="lifestyle-rule" class="muted small"></p>
+        <div id="lifestyles" role="radiogroup" aria-label="Train de vie"></div>
+      </fieldset>
+      <label class="field">Autres objets <textarea name="equipement" rows="2" placeholder="Tout ce qui n'est pas dans la liste : la bague de ma grand-mère, 15 pièces d'or…"></textarea></label>
+      <button type="button" class="link" data-open-homebrew>Créer ou modifier les objets maison</button>
+    </fieldset>
+    </section>
+    <section class="tab-page" id="tab-histoire" data-tab="histoire" hidden role="tabpanel" aria-labelledby="tabbtn-histoire">
+    <div class="row">
+      <label class="field narrow">Âge <input name="age" placeholder="34 ans"></label>
+      <label class="field narrow">Taille <input name="taille" placeholder="1,80 m"></label>
+      <label class="field narrow">Poids <input name="poids" placeholder="80 kg"></label>
+      <label class="field grow">Apparence <input name="apparence" placeholder="Cheveux, yeux, signes distinctifs"></label>
+    </div>
+    <label class="field">Personnalité et notes pour le maître du jeu <textarea name="notes" rows="3" placeholder="Ce que le MJ doit savoir pour bien jouer avec ce personnage"></textarea></label>
+    <label class="field">Son histoire <textarea name="histoire" rows="6" maxlength="3000" placeholder="D'où il vient, ce qui l'a mis sur les routes, ceux qui comptent pour lui. Le maître du jeu la lit et s'en sert."></textarea></label>
+    <p class="story-open"><button type="button" id="story-open" aria-expanded="false" aria-controls="story">Écrire son histoire avec l'assistant</button>
+      <span class="muted small">Quelques questions, des réponses toutes prêtes si l'on veut, puis l'histoire.</span></p>
+    <div id="story" class="story" hidden>
+      <ol id="story-log" aria-live="polite"></ol>
+      <div id="story-picks"></div>
+      <div class="story-say"><input id="story-input" maxlength="600" placeholder="Votre réponse, ou « invente »" aria-label="Votre réponse à l'assistant"><button type="button" id="story-send" class="primary">Répondre</button></div>
+      <p id="story-status" class="small muted" role="status"></p>
+    </div>
+    </section>
+    <div class="sheet-actions">
+      <button class="primary">Enregistrer la fiche</button>
+      <button type="button" id="delete-char" class="danger">Supprimer</button>
+      <span id="sheet-status" class="muted small"></span>
+    </div>
+  </form>
+  <div id="sheet-empty" class="muted">Choisissez un personnage, ou créez-en un.</div>
+  <datalist id="classes"><option>Barbare<option>Barde<option>Clerc<option>Druide<option>Ensorceleur<option>Guerrier<option>Magicien<option>Moine<option>Occultiste<option>Paladin<option>Rôdeur<option>Roublard</datalist>
+  <datalist id="sous-classes"></datalist><datalist id="historiques"></datalist>
+  <datalist id="especes"><option>Humain<option>Elfe<option>Nain<option>Halfelin<option>Gnome<option>Drakéide<option>Orc<option>Tieffelin<option>Goliath</datalist>
+</main>
+<dialog id="quick">
+  <form id="quick-form" method="dialog">
+    <h2>Personnage rapide</h2>
+    <p class="muted">Un nom, une classe, une espèce : la fiche est remplie avec les choix habituels de la classe, prête à jouer. Tout reste modifiable ensuite.</p>
+    <div class="row">
+      <label class="field grow">Nom du personnage <input name="nom" maxlength="40" placeholder="Laisser vide pour un nom au hasard"></label>
+      <button type="button" id="quick-random">Nom au hasard</button>
+    </div>
+    <div class="row">
+      <label class="field">Joueur <input name="joueur" maxlength="40"></label>
+      <label class="field">Classe <select name="classe"></select></label>
+      <label class="field">Espèce <select name="espece"></select></label>
+      <label class="field narrow">Niveau <input name="niveau" type="number" min="1" max="20" value="1"></label>
+    </div>
+    <div class="row">
+      <button class="primary" value="make">Créer et enregistrer</button>
+      <button value="cancel">Annuler</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="way" aria-labelledby="way-title">
+  <header>
+    <img id="way-face" alt="" hidden>
+    <div><h2 id="way-title">Progression</h2><p id="way-sub" class="muted"></p></div>
+    <label class="check" id="way-compare-box" hidden><input type="checkbox" id="way-compare"> Comparer les sous-classes</label>
+    <button type="button" id="way-close">Fermer</button>
+  </header>
+  <p id="way-note" class="muted small"></p>
+  <ol id="way-levels"></ol>
+</dialog>
+
+<dialog id="levelup" aria-labelledby="levelup-title">
+  <form id="levelup-form" autocomplete="off">
+    <header>
+      <img id="levelup-face" alt="" hidden>
+      <div><h2 id="levelup-title">Monter de niveau</h2><p id="levelup-sub" class="muted"></p></div>
+      <button type="button" id="levelup-close">Plus tard</button>
+    </header>
+    <div id="levelup-body"></div>
+    <footer>
+      <p id="levelup-status" class="warn" role="status"></p>
+      <button class="primary big" id="levelup-ok">Monter de niveau</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="look" aria-labelledby="look-name">
+  <figure id="look-art"><img id="look-img" alt=""></figure>
+  <div id="look-text">
+    <h2 id="look-name"></h2>
+    <p id="look-kind" class="muted"></p>
+    <div id="look-facts"></div>
+    <p id="look-detail"></p>
+    <button type="button" id="look-aim" class="primary" hidden>Viser</button>
+    <button type="button" id="look-close">Fermer</button>
+  </div>
+</dialog>
+
+<dialog id="homebrew">
+  <form id="homebrew-form" autocomplete="off" data-genre="arme">
+    <header><h2>Contenu maison</h2><button type="button" id="homebrew-close">Fermer</button></header>
+    <p class="muted small">Vos propres armes, objets et sorts, ou ceux de vos livres. Ils apparaissent dans les recherches de toutes les fiches.</p>
+    <div class="row">
+      <label class="field grow">Nom <input name="nom" required maxlength="80" placeholder="Lame de Brumesel"></label>
+      <label class="field narrow">Genre <select name="genre"><option value="arme">Arme</option><option value="armure">Armure</option><option value="bouclier">Bouclier</option><option value="objet">Objet</option><option value="sort">Sort</option></select></label>
+    </div>
+    <div class="row for-arme">
+      <label class="field narrow">Dégâts <input name="degats" placeholder="1d8"></label>
+      <label class="field narrow">Type <input name="type" placeholder="tranchant" list="damage-types"></label>
+      <label class="field narrow">Caractéristique <select name="carac"><option value="FOR">Force</option><option value="DEX">Dextérité</option><option value="finesse">La meilleure des deux</option></select></label>
+    </div>
+    <label class="field for-arme">Propriétés <input name="proprietes" placeholder="polyvalente (1d10), allonge"></label>
+    <div class="row for-armure for-bouclier">
+      <label class="field narrow">Classe d'armure <input name="ca" type="number" min="0" max="30" placeholder="14"></label>
+      <label class="field for-armure">Dextérité <select name="dex"><option value="oui">S'ajoute en entier</option><option value="max2">S'ajoute, 2 au plus</option><option value="non">Ne s'ajoute pas</option></select></label>
+    </div>
+    <div class="row for-sort">
+      <label class="field narrow">Niveau <input name="niveau" type="number" min="0" max="9" value="1"></label>
+      <label class="field narrow">Zone d'effet <select name="zone_forme"><option value="">Aucune</option><option value="sphere">Sphère</option><option value="cone">Cône</option><option value="ligne">Ligne</option><option value="cube">Cube</option></select></label>
+      <label class="field narrow">Taille en mètres <input name="zone_taille" type="number" min="0" step="0.5" placeholder="6"></label>
+    </div>
+    <label class="field">Ce que le maître du jeu doit savoir <input name="detail" maxlength="200" placeholder="+1 aux jets d'attaque, brille près des morts-vivants"></label>
+    <div class="sheet-actions"><button class="primary">Enregistrer</button><span id="homebrew-status" class="muted small"></span></div>
+    <ul id="homebrew-list"></ul>
+    <datalist id="damage-types"><option>contondant</option><option>perforant</option><option>tranchant</option><option>feu</option><option>froid</option><option>foudre</option><option>acide</option><option>poison</option><option>nécrotique</option><option>radiant</option><option>force</option><option>psychique</option><option>tonnerre</option></datalist>
+  </form>
+</dialog>
+
+<script src="/static/fx.js"></script>
+<script src="/static/world.js"></script>
+<script src="/static/app.js"></script>
+<script type="importmap">{ "imports": { "three": "/static/vendor/three.module.min.js" } }</script>
+<script type="module" src="/static/figs.js"></script>
+<script type="module" src="/static/figview.js"></script>
+<script type="module" src="/static/dice3d.js"></script>
+</body>
+</html>

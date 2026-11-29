@@ -1,0 +1,517 @@
+{
+ "pj_guerrier.jpg": {
+  "file": "guerrier_peint.glb",
+  "h": 1.8,
+  "turn": 0.0
+ },
+ "tok_zombie.jpg": {
+  "file": "noye_peint.glb",
+  "h": 1.7,
+  "turn": 0.0
+ },
+ "livre/dire_wolf.png": {
+  "file": "loup_peint.glb",
+  "h": 1.25,
+  "turn": 0.0
+ },
+ "livre/wolf.png": {
+  "file": "loup_peint.glb",
+  "h": 1.0,
+  "turn": 0.0
+ },
+ "pj_clerc.jpg": {
+  "file": "clerc_peint.glb",
+  "h": 1.45,
+  "turn": 0.0
+ },
+ "pj_roublarde.jpg": {
+  "file": "roublarde_peint.glb",
+  "h": 1.7,
+  "turn": 0.0
+ },
+ "pj_occultiste_tieffelin.jpg": {
+  "file": "occultiste_tieffelin_peint.glb",
+  "h": 1.8,
+  "turn": 0.0
+ },
+ "pj_paladin.jpg": {
+  "file": "paladin_peint.glb",
+  "h": 1.8,
+  "turn": 0.0
+ },
+ "pj_magicien.jpg": {
+  "file": "magicien_peint.glb",
+  "h": 1.75,
+  "turn": 0.0
+ },
+ "pj_artificier.jpg": {
+  "file": "artificier_peint.glb",
+  "h": 1.7,
+  "turn": 0.0
+ },
+ "pj_barde.jpg": {
+  "file": "barde_peint.glb",
+  "h": 1.75,
+  "turn": 0.0
+ },
+ "pj_roublard.jpg": {
+  "file": "roublard_peint.glb",
+  "h": 1.7,
+  "turn": 0.0
+ },
+ "pj_ensorceleuse.jpg": {
+  "file": "ensorceleuse_peint.glb",
+  "h": 1.75,
+  "turn": 0.0
+ },
+ "pj_barbare.jpg": {
+  "file": "barbare_peint.glb",
+  "h": 2.2,
+  "turn": 0.0
+ },
+ "pj_moine.jpg": {
+  "file": "moine_peint.glb",
+  "h": 1.65,
+  "turn": 0.0
+ },
+ "pj_druide.jpg": {
+  "file": "druide_peint.glb",
+  "h": 1.7,
+  "turn": 0.0
+ },
+ "pj_rodeur.jpg": {
+  "file": "rodeur_peint.glb",
+  "h": 1.8,
+  "turn": 0.0
+ },
+ "pj_occultiste.jpg": {
+  "file": "occultiste_peint.glb",
+  "h": 1.8,
+  "turn": 0.0
+ },
+ "tok_bandit.jpg": {
+  "file": "bandit_peint.glb",
+  "h": 1.75,
+  "turn": 0.0
+ },
+ "tok_goule.jpg": {
+  "file": "goule_peint.glb",
+  "h": 1.7,
+  "turn": 0.0
+ },
+ "tok_malfrat.jpg": {
+  "file": "malfrat_peint.glb",
+  "h": 1.9,
+  "turn": 0.0
+ },
+ "tok_corentin.jpg": {
+  "file": "corentin_peint.glb",
+  "h": 1.6,
+  "turn": 0.0
+ },
+ "tok_gwenael.jpg": {
+  "file": "gwenael_peint.glb",
+  "h": 1.8,
+  "turn": 0.0
+ },
+ "tok_maelle.jpg": {
+  "file": "maelle_peint.glb",
+  "h": 1.7,
+  "turn": 0.0
+ },
+ "tok_ysolde.jpg": {
+  "file": "ysolde_peint.glb",
+  "h": 1.7,
+  "turn": 0.0
+ },
+ "tok_pnj_villageois.jpg": {
+  "file": "pnj_villageois_peint.glb",
+  "h": 1.75,
+  "turn": 0.0
+ },
+ "tok_pnj_villageoise.jpg": {
+  "file": "pnj_villageoise_peint.glb",
+  "h": 1.65,
+  "turn": 0.0
+ },
+ "tok_pnj_vieil_homme.jpg": {
+  "file": "pnj_vieil_homme_peint.glb",
+  "h": 1.65,
+  "turn": 0.0
+ },
+ "tok_pnj_vieille_femme.jpg": {
+  "file": "pnj_vieille_femme_peint.glb",
+  "h": 1.55,
+  "turn": 0.0
+ },
+ "tok_pnj_enfant.jpg": {
+  "file": "pnj_enfant_peint.glb",
+  "h": 1.3,
+  "turn": 0.0
+ },
+ "tok_pnj_pecheur.jpg": {
+  "file": "pnj_pecheur_peint.glb",
+  "h": 1.75,
+  "turn": 0.0
+ },
+ "tok_pnj_marchand.jpg": {
+  "file": "pnj_marchand_peint.glb",
+  "h": 1.75,
+  "turn": 0.0
+ },
+ "tok_pnj_marchande.jpg": {
+  "file": "pnj_marchande_peint.glb",
+  "h": 1.65,
+  "turn": 0.0
+ },
+ "tok_pnj_aubergiste.jpg": {
+  "file": "pnj_aubergiste_peint.glb",
+  "h": 1.8,
+  "turn": 0.0
+ },
+ "tok_pnj_forgeron.jpg": {
+  "file": "pnj_forgeron_peint.glb",
+  "h": 1.85,
+  "turn": 0.0
+ },
+ "tok_pnj_garde.jpg": {
+  "file": "pnj_garde_peint.glb",
+  "h": 1.8,
+  "turn": 0.0
+ },
+ "tok_pnj_garde_femme.jpg": {
+  "file": "pnj_garde_femme_peint.glb",
+  "h": 1.75,
+  "turn": 0.0
+ },
+ "tok_pnj_capitaine.jpg": {
+  "file": "pnj_capitaine_peint.glb",
+  "h": 1.85,
+  "turn": 0.0
+ },
+ "tok_pnj_soldat.jpg": {
+  "file": "pnj_soldat_peint.glb",
+  "h": 1.8,
+  "turn": 0.0
+ },
+ "tok_pnj_noble.jpg": {
+  "file": "pnj_noble_peint.glb",
+  "h": 1.8,
+  "turn": 0.0
+ },
+ "tok_pnj_dame_noble.jpg": {
+  "file": "pnj_dame_noble_peint.glb",
+  "h": 1.7,
+  "turn": 0.0
+ },
+ "tok_pnj_pretre.jpg": {
+  "file": "pnj_pretre_peint.glb",
+  "h": 1.75,
+  "turn": 0.0
+ },
+ "tok_pnj_pretresse.jpg": {
+  "file": "pnj_pretresse_peint.glb",
+  "h": 1.7,
+  "turn": 0.0
+ },
+ "tok_pnj_erudit.jpg": {
+  "file": "pnj_erudit_peint.glb",
+  "h": 1.7,
+  "turn": 0.0
+ },
+ "tok_pnj_mage.jpg": {
+  "file": "pnj_mage_peint.glb",
+  "h": 1.75,
+  "turn": 0.0
+ },
+ "tok_pnj_guerisseuse.jpg": {
+  "file": "pnj_guerisseuse_peint.glb",
+  "h": 1.65,
+  "turn": 0.0
+ },
+ "tok_pnj_mendiant.jpg": {
+  "file": "pnj_mendiant_peint.glb",
+  "h": 1.7,
+  "turn": 0.0
+ },
+ "tok_pnj_voleur.jpg": {
+  "file": "pnj_voleur_peint.glb",
+  "h": 1.7,
+  "turn": 0.0
+ },
+ "tok_pnj_mercenaire.jpg": {
+  "file": "pnj_mercenaire_peint.glb",
+  "h": 1.85,
+  "turn": 0.0
+ },
+ "tok_pnj_chasseur.jpg": {
+  "file": "pnj_chasseur_peint.glb",
+  "h": 1.8,
+  "turn": 0.0
+ },
+ "tok_pnj_menestrel.jpg": {
+  "file": "pnj_menestrel_peint.glb",
+  "h": 1.7,
+  "turn": 0.0
+ },
+ "tok_pnj_cultiste.jpg": {
+  "file": "pnj_cultiste_peint.glb",
+  "h": 1.75,
+  "turn": 0.0
+ },
+ "tok_inconnu.jpg": {
+  "file": "pnj_inconnu_peint.glb",
+  "h": 1.8,
+  "turn": 0.0
+ },
+ "tok_pnj_fillette.jpg": {
+  "file": "pnj_fillette_peint.glb",
+  "h": 1.3,
+  "turn": 0.0
+ },
+ "tok_pnj_pecheuse.jpg": {
+  "file": "pnj_pecheuse_peint.glb",
+  "h": 1.65,
+  "turn": 0.0
+ },
+ "tok_pnj_aubergiste_f.jpg": {
+  "file": "pnj_aubergiste_f_peint.glb",
+  "h": 1.65,
+  "turn": 0.0
+ },
+ "tok_pnj_forgeron_h.jpg": {
+  "file": "pnj_forgeron_h_peint.glb",
+  "h": 1.85,
+  "turn": 0.0
+ },
+ "tok_pnj_capitaine_f.jpg": {
+  "file": "pnj_capitaine_f_peint.glb",
+  "h": 1.75,
+  "turn": 0.0
+ },
+ "tok_pnj_soldate.jpg": {
+  "file": "pnj_soldate_peint.glb",
+  "h": 1.72,
+  "turn": 0.0
+ },
+ "tok_pnj_erudite.jpg": {
+  "file": "pnj_erudite_peint.glb",
+  "h": 1.65,
+  "turn": 0.0
+ },
+ "tok_pnj_mage_h.jpg": {
+  "file": "pnj_mage_h_peint.glb",
+  "h": 1.8,
+  "turn": 0.0
+ },
+ "tok_pnj_guerisseur.jpg": {
+  "file": "pnj_guerisseur_peint.glb",
+  "h": 1.75,
+  "turn": 0.0
+ },
+ "tok_pnj_mendiante.jpg": {
+  "file": "pnj_mendiante_peint.glb",
+  "h": 1.6,
+  "turn": 0.0
+ },
+ "tok_pnj_voleuse.jpg": {
+  "file": "pnj_voleuse_peint.glb",
+  "h": 1.65,
+  "turn": 0.0
+ },
+ "tok_pnj_mercenaire_h.jpg": {
+  "file": "pnj_mercenaire_h_peint.glb",
+  "h": 1.9,
+  "turn": 0.0
+ },
+ "tok_pnj_chasseuse.jpg": {
+  "file": "pnj_chasseuse_peint.glb",
+  "h": 1.7,
+  "turn": 0.0
+ },
+ "tok_pnj_menestrel_h.jpg": {
+  "file": "pnj_menestrel_h_peint.glb",
+  "h": 1.75,
+  "turn": 0.0
+ },
+ "tok_pnj_cultiste_f.jpg": {
+  "file": "pnj_cultiste_f_peint.glb",
+  "h": 1.68,
+  "turn": 0.0
+ },
+ "pj_artificier_gnome.jpg": {
+  "file": "artificier_gnome_peint.glb",
+  "h": 1.25,
+  "turn": 0.0
+ },
+ "pj_gnome.jpg": {
+  "file": "gnome_peint.glb",
+  "h": 1.25,
+  "turn": 0.0
+ },
+ "pj_drakeide.jpg": {
+  "file": "drakeide_peint.glb",
+  "h": 1.95,
+  "turn": 0.0
+ },
+ "pj_guerrier_chevalier.jpg": {
+  "file": "guerrier_chevalier_peint.glb",
+  "h": 1.82,
+  "turn": 0.0
+ },
+ "pj_guerrier_elfe.jpg": {
+  "file": "guerrier_elfe_peint.glb",
+  "h": 1.8,
+  "turn": 0.0
+ },
+ "pj_guerrier_orc.jpg": {
+  "file": "guerrier_orc_peint.glb",
+  "h": 1.95,
+  "turn": 0.0
+ },
+ "pj_guerriere.jpg": {
+  "file": "guerriere_peint.glb",
+  "h": 1.72,
+  "turn": 0.0
+ },
+ "pj_guerriere_archere.jpg": {
+  "file": "guerriere_archere_peint.glb",
+  "h": 1.7,
+  "turn": 0.0
+ },
+ "pj_guerriere_naine.jpg": {
+  "file": "guerriere_naine_peint.glb",
+  "h": 1.4,
+  "turn": 0.0
+ },
+ "pj_guerriere_veterane.jpg": {
+  "file": "guerriere_veterane_peint.glb",
+  "h": 1.72,
+  "turn": 0.0
+ },
+ "pj_nain_guerrier.jpg": {
+  "file": "nain_guerrier_peint.glb",
+  "h": 1.45,
+  "turn": 0.0
+ },
+ "pj_magicien_gnome.jpg": {
+  "file": "magicien_gnome_peint.glb",
+  "h": 1.25,
+  "turn": 0.0
+ },
+ "pj_magicien_jeune.jpg": {
+  "file": "magicien_jeune_peint.glb",
+  "h": 1.78,
+  "turn": 0.0
+ },
+ "pj_magicien_noir.jpg": {
+  "file": "magicien_noir_peint.glb",
+  "h": 1.8,
+  "turn": 0.0
+ },
+ "pj_magicienne.jpg": {
+  "file": "magicienne_peint.glb",
+  "h": 1.7,
+  "turn": 0.0
+ },
+ "pj_magicienne_agee.jpg": {
+  "file": "magicienne_agee_peint.glb",
+  "h": 1.6,
+  "turn": 0.0
+ },
+ "pj_magicienne_elfe.jpg": {
+  "file": "magicienne_elfe_peint.glb",
+  "h": 1.75,
+  "turn": 0.0
+ },
+ "pj_magicienne_tieffeline.jpg": {
+  "file": "magicienne_tieffeline_peint.glb",
+  "h": 1.72,
+  "turn": 0.0
+ },
+ "pj_occultiste_age.jpg": {
+  "file": "occultiste_age_peint.glb",
+  "h": 1.75,
+  "turn": 0.0
+ },
+ "pj_occultiste_elfe.jpg": {
+  "file": "occultiste_elfe_peint.glb",
+  "h": 1.7,
+  "turn": 0.0
+ },
+ "pj_occultiste_feerique.jpg": {
+  "file": "occultiste_feerique_peint.glb",
+  "h": 1.8,
+  "turn": 0.0
+ },
+ "pj_occultiste_femme.jpg": {
+  "file": "occultiste_femme_peint.glb",
+  "h": 1.7,
+  "turn": 0.0
+ },
+ "pj_occultiste_jeune.jpg": {
+  "file": "occultiste_jeune_peint.glb",
+  "h": 1.68,
+  "turn": 0.0
+ },
+ "pj_barbare_femme.jpg": {
+  "file": "barbare_femme_peint.glb",
+  "h": 1.9,
+  "turn": 0.0
+ },
+ "pj_barde_femme.jpg": {
+  "file": "barde_femme_peint.glb",
+  "h": 1.68,
+  "turn": 0.0
+ },
+ "pj_clerc_femme.jpg": {
+  "file": "clerc_femme_peint.glb",
+  "h": 1.68,
+  "turn": 0.0
+ },
+ "pj_druide_homme.jpg": {
+  "file": "druide_homme_peint.glb",
+  "h": 1.78,
+  "turn": 0.0
+ },
+ "pj_ensorceleur.jpg": {
+  "file": "ensorceleur_peint.glb",
+  "h": 1.78,
+  "turn": 0.0
+ },
+ "pj_moine_homme.jpg": {
+  "file": "moine_homme_peint.glb",
+  "h": 1.75,
+  "turn": 0.0
+ },
+ "pj_paladin_homme.jpg": {
+  "file": "paladin_homme_peint.glb",
+  "h": 1.85,
+  "turn": 0.0
+ },
+ "pj_rodeuse.jpg": {
+  "file": "rodeuse_peint.glb",
+  "h": 1.7,
+  "turn": 0.0
+ },
+ "tok_morvan.jpg": {
+  "file": "morvan_peint.glb",
+  "h": 1.75,
+  "turn": 0.0
+ },
+ "pj_perso_60b6a2ce.jpg": {
+  "file": "perso_60b6a2ce_1_peint.glb",
+  "h": 1.8,
+  "turn": 0.0
+ },
+ "pj_perso_f631b698.jpg": {
+  "file": "perso_f631b698_6cd9_peint.glb",
+  "h": 1.8,
+  "turn": 0.0
+ },
+ "pj_perso_b49b8aef.jpg": {
+  "file": "perso_b49b8aef_9cd9_peint.glb",
+  "h": 1.8,
+  "turn": 0.0
+ }
+}

@@ -1,0 +1,341 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_quai_des_fanaux.jpg",
+ "sombre": true,
+ "arrivee": "bout du quai, côté ville",
+ "description": "Le quai des Fanaux, vu de haut, à la nuit, sous la pluie : un large quai de dalles mouillées, les façades de pierre de la ville au nord avec, au milieu, le porche de la Prévôté et ses deux lanternes, une fontaine ronde à l'ouest, une voiture noire dételée à l'est, trois petits mâts de lanterne le long du bord ; au sud la mer, et deux jetées de pierre : la large est la chaussée du Fanal-Roi.",
+ "zones": {
+  "bout du quai, côté ville": [
+   0,
+   7
+  ],
+  "porche de la Prévôté": [
+   11,
+   5
+  ],
+  "sous le porche": [
+   11,
+   3
+  ],
+  "fontaine": [
+   6,
+   8
+  ],
+  "milieu du quai": [
+   13,
+   7
+  ],
+  "devant la voiture": [
+   20,
+   7
+  ],
+  "tête de la chaussée": [
+   10,
+   9
+  ],
+  "sur la chaussée": [
+   10,
+   12
+  ],
+  "bout de la chaussée": [
+   11,
+   15
+  ],
+  "petite jetée": [
+   20,
+   12
+  ],
+  "bord du quai": [
+   15,
+   9
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "########################",
+  "###########.############",
+  "###########.############",
+  "........o.....o......ooo",
+  ".....................ooo",
+  ".....................ooo",
+  "....oo..................",
+  "....oo..................",
+  "~~~~~~~~~~..~~~~~~~~..~~",
+  "~~~~~~~~~~..~~~~~~~~..~~",
+  "~~~~~~~~~~..~~~~~~~~..~~",
+  "~~~~~~~~~~..~~~~~~~~..~~",
+  "~~~~~~~~~~..~~~~~~~~..~~",
+  "~~~~~~~~~~..~~~~~~~~..~~"
+ ],
+ "decor": [
+  {
+   "nom": "porche de la Prévôté, une arche de pierre entre deux lanternes",
+   "cases": [
+    [
+     10,
+     2,
+     12,
+     4
+    ]
+   ],
+   "note": "la grille est verrouillée de l'intérieur ; derrière, la cour et l'escalier du cabinet"
+  },
+  {
+   "nom": "façades de pierre, toits d'ardoise, portes closes",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     4
+    ]
+   ],
+   "note": "personne aux fenêtres : on regarde le large de derrière les volets"
+  },
+  {
+   "nom": "socles des deux lanternes du porche",
+   "cases": [
+    [
+     8,
+     5,
+     8,
+     5
+    ],
+    [
+     14,
+     5,
+     14,
+     5
+    ]
+   ]
+  },
+  {
+   "nom": "fontaine ronde à margelle de pierre",
+   "cases": [
+    [
+     4,
+     8,
+     5,
+     9
+    ]
+   ],
+   "note": "abri ; pleine d'eau de pluie, et d'un peu d'eau de mer"
+  },
+  {
+   "nom": "voiture noire dételée, lanternes éteintes",
+   "cases": [
+    [
+     21,
+     5,
+     23,
+     7
+    ]
+   ],
+   "note": "celle qui devait ramener le Chantre ; abri total ; on peut monter dessus"
+  },
+  {
+   "nom": "trois petits mâts de lanterne au bord du quai",
+   "cases": [
+    [
+     8,
+     9,
+     8,
+     9
+    ],
+    [
+     15,
+     9,
+     15,
+     9
+    ],
+    [
+     22,
+     9,
+     22,
+     9
+    ]
+   ],
+   "note": "les allumeurs viennent de les éteindre"
+  },
+  {
+   "nom": "chaussée du Fanal-Roi, une large jetée de pierre",
+   "cases": [
+    [
+     10,
+     10,
+     11,
+     15
+    ]
+   ],
+   "note": "elle va jusqu'au rocher du phare ; la mer la couvre déjà au bout"
+  },
+  {
+   "nom": "petite jetée de l'est",
+   "cases": [
+    [
+     20,
+     10,
+     21,
+     15
+    ]
+   ],
+   "note": "des barques s'y amarrent d'ordinaire ; ce soir, aucune"
+  },
+  {
+   "nom": "mur du quai, anneaux de fer",
+   "cases": [
+    [
+     0,
+     10,
+     23,
+     10
+    ]
+   ],
+   "note": "deux mètres au-dessus de l'eau"
+  },
+  {
+   "nom": "la mer, noire et haute",
+   "cases": [
+    [
+     0,
+     10,
+     23,
+     15
+    ]
+   ],
+   "note": "on y nage ; remonter demande une jetée ou un test"
+  },
+  {
+   "nom": "dalles mouillées du quai",
+   "cases": [
+    [
+     0,
+     5,
+     23,
+     9
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "lanterne du porche, à l'ouest",
+   "genre": "lanterne",
+   "case": [
+    8,
+    4
+   ],
+   "note": "une des trois qui brûlent encore",
+   "peint": true
+  },
+  {
+   "nom": "lanterne du porche, à l'est",
+   "genre": "lanterne",
+   "case": [
+    14,
+    4
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lanterne du coin",
+   "genre": "lanterne",
+   "case": [
+    1,
+    8
+   ],
+   "note": "posée par un passant sur une borne : la troisième qui brûle",
+   "echelle": 0.9,
+   "variante": "b"
+  },
+  {
+   "nom": "lanterne de la fontaine",
+   "genre": "lanterne",
+   "case": [
+    8,
+    9
+   ],
+   "etat": "éteinte",
+   "note": "sur son mât : les allumeurs viennent de l'éteindre",
+   "echelle": 0.9,
+   "variante": ""
+  },
+  {
+   "nom": "lanterne du milieu",
+   "genre": "lanterne",
+   "case": [
+    15,
+    9
+   ],
+   "etat": "éteinte",
+   "echelle": 0.9,
+   "variante": ""
+  },
+  {
+   "nom": "lanterne de la voiture",
+   "genre": "lanterne",
+   "case": [
+    22,
+    9
+   ],
+   "etat": "éteinte",
+   "echelle": 0.9,
+   "variante": ""
+  },
+  {
+   "nom": "grille de la Prévôté",
+   "genre": "grille",
+   "case": [
+    11,
+    4
+   ],
+   "etat": "verrouillée",
+   "note": "serrure difficulté 15, ou la clef du capitaine Brieg"
+  },
+  {
+   "nom": "perches d'allumeur",
+   "genre": "echelle",
+   "case": [
+    17,
+    5
+   ],
+   "etat": "à terre",
+   "note": "trois perches à éteignoir posées contre le mur : l'éteignoir est neuf",
+   "echelle": 0.9
+  },
+  {
+   "nom": "tonneau d'eau de pluie",
+   "genre": "tonneau",
+   "case": [
+    2,
+    5
+   ],
+   "echelle": 1.1,
+   "variante": "c"
+  },
+  {
+   "nom": "banc de pierre du quai",
+   "genre": "banc",
+   "case": [
+    17,
+    8
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "variante": "b"
+  },
+  {
+   "nom": "cordages de la jetée",
+   "genre": "corde",
+   "case": [
+    19,
+    9
+   ],
+   "echelle": 0.9
+  }
+ ]
+}

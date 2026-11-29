@@ -1,0 +1,1 @@
+The door is smashed: the beam is broken in two splintered halves lying slightly apart, with wood splinters around. Keep the same object, same materials, same colours, same size, same top-down view from directly above, same plain white background.

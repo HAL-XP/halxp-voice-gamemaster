@@ -1,0 +1,483 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_taverne.jpg",
+ "sombre": false,
+ "arrivee": "entrée",
+ "description": "La salle de la taverne du Fanal, vue de dessus : murs de grosses pierres, plancher, une grande cheminée allumée au nord-est, la porte de l'arrière-salle au nord, l'entrée au sud. Les meubles ne sont pas peints : ce sont les objets posés dans la salle (longue table commune à l'ouest, tables rondes, chaises, tonneaux), que l'on peut déplacer, renverser ou briser.",
+ "zones": {
+  "entrée": [
+   10,
+   13
+  ],
+  "longue table": [
+   5,
+   9
+  ],
+  "cheminée": [
+   17,
+   8
+  ],
+  "coin près de l'âtre": [
+   19,
+   10
+  ],
+  "table du centre": [
+   9,
+   9
+  ],
+  "table du fond": [
+   15,
+   9
+  ],
+  "porte de l'arrière-salle": [
+   11,
+   5
+  ],
+  "tonneaux": [
+   19,
+   9
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "###..............#######",
+  "###.............o#######",
+  "###..............o##.###",
+  "###..................###",
+  "###..................###",
+  "###..................###",
+  "###..................###",
+  "###..................###",
+  "###..................###",
+  "###########..###########",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "grande cheminée de pierre, feu vif, pierres d'âtre au sol",
+   "cases": [
+    [
+     16,
+     5,
+     20,
+     7
+    ]
+   ],
+   "note": "seule vraie source de chaleur ; le feu brûle qui y tombe"
+  },
+  {
+   "nom": "porte de l'arrière-salle, en bois cintré, dans le mur nord",
+   "cases": [
+    [
+     11,
+     3,
+     12,
+     4
+    ]
+   ],
+   "note": "fermée"
+  },
+  {
+   "nom": "porte d'entrée, dans le mur sud",
+   "cases": [
+    [
+     11,
+     14,
+     12,
+     14
+    ]
+   ],
+   "note": "seule sortie vers le quai"
+  },
+  {
+   "nom": "lanternes accrochées aux murs",
+   "cases": [
+    [
+     2,
+     7,
+     2,
+     7
+    ],
+    [
+     7,
+     3,
+     7,
+     3
+    ],
+    [
+     14,
+     3,
+     14,
+     3
+    ],
+    [
+     21,
+     10,
+     21,
+     10
+    ]
+   ],
+   "note": "éteintes, la salle n'est éclairée que par le feu et les chandelles"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "longue table",
+   "genre": "table",
+   "case": [
+    3,
+    8
+   ],
+   "taille": [
+    1,
+    3
+   ],
+   "note": "la table commune, il n'y a pas de comptoir : c'est ici qu'on sert ; on peut monter dessus ou la renverser à trois",
+   "angle": 90,
+   "dx": 0.55,
+   "variante": "b"
+  },
+  {
+   "nom": "banc de la longue table",
+   "genre": "banc",
+   "case": [
+    5,
+    8
+   ],
+   "taille": [
+    1,
+    3
+   ],
+   "angle": 90,
+   "dx": 0.15,
+   "variante": ""
+  },
+  {
+   "nom": "chandelles de la longue table",
+   "genre": "lanterne",
+   "case": [
+    3,
+    10
+   ],
+   "dx": 0.55,
+   "dy": -0.2,
+   "echelle": 0.56,
+   "variante": "c"
+  },
+  {
+   "nom": "table du centre",
+   "genre": "table ronde",
+   "case": [
+    8,
+    8
+   ],
+   "dx": 0.5,
+   "dy": 0.1,
+   "echelle": 1.88,
+   "variante": ""
+  },
+  {
+   "nom": "chaise bancale",
+   "genre": "chaise",
+   "case": [
+    7,
+    8
+   ],
+   "angle": 348,
+   "dx": 0.25,
+   "dy": -0.2,
+   "echelle": 0.94,
+   "variante": "",
+   "face": "o"
+  },
+  {
+   "nom": "chaise du centre",
+   "genre": "chaise",
+   "case": [
+    10,
+    8
+   ],
+   "angle": 10,
+   "dx": -0.05,
+   "dy": 0.35,
+   "variante": "",
+   "face": "e"
+  },
+  {
+   "nom": "tabouret",
+   "genre": "chaise",
+   "case": [
+    9,
+    9
+   ],
+   "dx": -0.3,
+   "dy": 0.5,
+   "echelle": 0.88,
+   "variante": "b"
+  },
+  {
+   "nom": "table du fond",
+   "genre": "table ronde",
+   "case": [
+    14,
+    8
+   ],
+   "note": "une vieille carte de la côte y est clouée d'un coup de dague",
+   "dx": 0.5,
+   "echelle": 1.88,
+   "variante": "c"
+  },
+  {
+   "nom": "fauteuil de la patronne",
+   "genre": "chaise",
+   "case": [
+    16,
+    8
+   ],
+   "dx": -0.05,
+   "dy": 0.1,
+   "echelle": 1.12,
+   "variante": "c",
+   "face": "e"
+  },
+  {
+   "nom": "chaise du fond",
+   "genre": "chaise",
+   "case": [
+    13,
+    8
+   ],
+   "angle": 8,
+   "dx": 0.15,
+   "dy": -0.1,
+   "variante": "",
+   "face": "o"
+  },
+  {
+   "nom": "table des dés",
+   "genre": "table ronde",
+   "case": [
+    12,
+    11
+   ],
+   "note": "un damier, des pions : une partie arrêtée en plein milieu",
+   "dx": 0.3,
+   "dy": 0.2,
+   "echelle": 1.75,
+   "variante": "b"
+  },
+  {
+   "nom": "chaise repoussée",
+   "genre": "chaise",
+   "case": [
+    13,
+    12
+   ],
+   "angle": 12,
+   "dx": 0.1,
+   "variante": "",
+   "face": "s"
+  },
+  {
+   "nom": "table des pêcheurs",
+   "genre": "table ronde",
+   "case": [
+    17,
+    11
+   ],
+   "dx": 0.3,
+   "dy": 0.1,
+   "echelle": 1.75,
+   "variante": ""
+  },
+  {
+   "nom": "tabouret des pêcheurs",
+   "genre": "chaise",
+   "case": [
+    16,
+    11
+   ],
+   "dx": -0.15,
+   "dy": 0.3,
+   "echelle": 0.88,
+   "variante": "b"
+  },
+  {
+   "nom": "table du coin",
+   "genre": "table ronde",
+   "case": [
+    7,
+    11
+   ],
+   "dx": 0.4,
+   "dy": 0.2,
+   "echelle": 1.75,
+   "variante": ""
+  },
+  {
+   "nom": "chaise du coin",
+   "genre": "chaise",
+   "case": [
+    8,
+    12
+   ],
+   "angle": 352,
+   "dx": 0.3,
+   "dy": 0.1,
+   "variante": "",
+   "face": "s"
+  },
+  {
+   "nom": "banc du mur nord",
+   "genre": "banc",
+   "case": [
+    8,
+    5
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "dy": -0.1,
+   "variante": "c"
+  },
+  {
+   "nom": "tonnelet de rhum",
+   "genre": "tonneau",
+   "case": [
+    3,
+    5
+   ],
+   "dx": 0.1,
+   "echelle": 1.06,
+   "variante": "b"
+  },
+  {
+   "nom": "tonnelet de vinaigre",
+   "genre": "tonneau",
+   "case": [
+    4,
+    5
+   ],
+   "dx": 0.15,
+   "dy": 0.2,
+   "variante": ""
+  },
+  {
+   "nom": "caisse de harengs",
+   "genre": "caisse",
+   "case": [
+    5,
+    5
+   ],
+   "angle": 12,
+   "dx": 0.3,
+   "echelle": 1.12,
+   "variante": ""
+  },
+  {
+   "nom": "sacs de farine",
+   "genre": "sac",
+   "case": [
+    6,
+    5
+   ],
+   "dx": 0.3,
+   "dy": 0.1,
+   "echelle": 1.25,
+   "variante": "b"
+  },
+  {
+   "nom": "coffre de la patronne",
+   "genre": "coffre",
+   "case": [
+    14,
+    5
+   ],
+   "etat": "verrouillé",
+   "note": "serrure difficulté 13 : le linge, la recette de la semaine (douze pièces d'argent) et un trousseau de clés",
+   "dx": 0.3,
+   "dy": -0.1,
+   "echelle": 1.06,
+   "variante": "b"
+  },
+  {
+   "nom": "feu de la cheminée",
+   "genre": "feu",
+   "case": [
+    17,
+    6
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "le feu brûle qui y tombe",
+   "peint": true
+  },
+  {
+   "nom": "trappe de la cave",
+   "genre": "trappe",
+   "case": [
+    6,
+    7
+   ],
+   "note": "au pied de la longue table, sous une natte : elle ne sert que dans « La Cave du Fanal », où on la montre dès l'entrée dans la salle",
+   "cache": true
+  },
+  {
+   "nom": "grand tonneau",
+   "genre": "tonneau",
+   "case": [
+    20,
+    9
+   ],
+   "note": "bière ; percé, il inonde le coin de l'âtre",
+   "dx": -0.1,
+   "echelle": 1.56,
+   "variante": ""
+  },
+  {
+   "nom": "tonneau de cidre",
+   "genre": "tonneau",
+   "case": [
+    20,
+    10
+   ],
+   "dx": -0.05,
+   "dy": 0.2,
+   "echelle": 1.25,
+   "variante": "b"
+  },
+  {
+   "nom": "tonneau d'eau",
+   "genre": "tonneau",
+   "case": [
+    20,
+    11
+   ],
+   "dx": -0.1,
+   "dy": 0.35,
+   "echelle": 1.19,
+   "variante": "c"
+  },
+  {
+   "nom": "sac à dos oublié",
+   "genre": "sac",
+   "case": [
+    19,
+    12
+   ],
+   "note": "sous le banc : celui d'un voyageur parti sans payer ; une corde, un briquet, une lettre d'amour",
+   "angle": 30,
+   "dx": 0.3,
+   "dy": 0.3,
+   "variante": "c"
+  }
+ ]
+}

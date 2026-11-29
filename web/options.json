@@ -1,0 +1,509 @@
+{
+ "note": "Names and game numbers of the 2024 rules. 'srd' marks what was checked against the System Reference Document 5.2.1 (Wizards of the Coast LLC, CC-BY-4.0); the rest is to be checked against the table's own books.",
+ "classes": [
+  {
+   "nom": "Barbare",
+   "de_vie": 12,
+   "sauvegardes": [
+    "FOR",
+    "CON"
+   ],
+   "incantation": "",
+   "sous_classes": [
+    {
+     "nom": "Voie du Berserker",
+     "srd": true
+    }
+   ]
+  },
+  {
+   "nom": "Barde",
+   "de_vie": 8,
+   "sauvegardes": [
+    "DEX",
+    "CHA"
+   ],
+   "incantation": "CHA",
+   "sous_classes": [
+    {
+     "nom": "Collège du Savoir",
+     "srd": true
+    }
+   ]
+  },
+  {
+   "nom": "Clerc",
+   "de_vie": 8,
+   "sauvegardes": [
+    "SAG",
+    "CHA"
+   ],
+   "incantation": "SAG",
+   "sous_classes": [
+    {
+     "nom": "Domaine de la Vie",
+     "srd": true
+    }
+   ]
+  },
+  {
+   "nom": "Druide",
+   "de_vie": 8,
+   "sauvegardes": [
+    "INT",
+    "SAG"
+   ],
+   "incantation": "SAG",
+   "sous_classes": [
+    {
+     "nom": "Cercle de la Terre",
+     "srd": true
+    }
+   ]
+  },
+  {
+   "nom": "Ensorceleur",
+   "de_vie": 6,
+   "sauvegardes": [
+    "CON",
+    "CHA"
+   ],
+   "incantation": "CHA",
+   "sous_classes": [
+    {
+     "nom": "Sorcellerie draconique",
+     "srd": true
+    }
+   ]
+  },
+  {
+   "nom": "Guerrier",
+   "de_vie": 10,
+   "sauvegardes": [
+    "FOR",
+    "CON"
+   ],
+   "incantation": "",
+   "sous_classes": [
+    {
+     "nom": "Champion",
+     "srd": true
+    }
+   ]
+  },
+  {
+   "nom": "Magicien",
+   "de_vie": 6,
+   "sauvegardes": [
+    "INT",
+    "SAG"
+   ],
+   "incantation": "INT",
+   "sous_classes": [
+    {
+     "nom": "Évocateur",
+     "srd": true
+    }
+   ]
+  },
+  {
+   "nom": "Moine",
+   "de_vie": 8,
+   "sauvegardes": [
+    "FOR",
+    "DEX"
+   ],
+   "incantation": "",
+   "sous_classes": [
+    {
+     "nom": "Crédo de la Paume",
+     "srd": true
+    }
+   ]
+  },
+  {
+   "nom": "Occultiste",
+   "de_vie": 8,
+   "sauvegardes": [
+    "SAG",
+    "CHA"
+   ],
+   "incantation": "CHA",
+   "sous_classes": [
+    {
+     "nom": "Protecteur Fiélon",
+     "srd": true
+    }
+   ]
+  },
+  {
+   "nom": "Paladin",
+   "de_vie": 10,
+   "sauvegardes": [
+    "SAG",
+    "CHA"
+   ],
+   "incantation": "CHA",
+   "sous_classes": [
+    {
+     "nom": "Serment de Dévotion",
+     "srd": true
+    }
+   ]
+  },
+  {
+   "nom": "Rôdeur",
+   "de_vie": 10,
+   "sauvegardes": [
+    "FOR",
+    "DEX"
+   ],
+   "incantation": "SAG",
+   "sous_classes": [
+    {
+     "nom": "Chasseur",
+     "srd": true
+    }
+   ]
+  },
+  {
+   "nom": "Roublard",
+   "de_vie": 8,
+   "sauvegardes": [
+    "DEX",
+    "INT"
+   ],
+   "incantation": "",
+   "sous_classes": [
+    {
+     "nom": "Voleur",
+     "srd": true
+    }
+   ]
+  }
+ ],
+ "especes": [
+  {
+   "nom": "Drakéide",
+   "srd": true,
+   "vitesse": 9
+  },
+  {
+   "nom": "Elfe",
+   "srd": true,
+   "vitesse": 9
+  },
+  {
+   "nom": "Gnome",
+   "srd": true,
+   "vitesse": 9
+  },
+  {
+   "nom": "Goliath",
+   "srd": true,
+   "vitesse": 10.5
+  },
+  {
+   "nom": "Halfelin",
+   "srd": true,
+   "vitesse": 9
+  },
+  {
+   "nom": "Humain",
+   "srd": true,
+   "vitesse": 9
+  },
+  {
+   "nom": "Nain",
+   "srd": true,
+   "vitesse": 9
+  },
+  {
+   "nom": "Orc",
+   "srd": true,
+   "vitesse": 9
+  },
+  {
+   "nom": "Tieffelin",
+   "srd": true,
+   "vitesse": 9
+  }
+ ],
+ "dons": [
+  {
+   "groupe": "Don d'origine",
+   "noms": [
+    "Doué",
+    "Initié à la magie",
+    "Sauvagerie martiale",
+    "Vigilant"
+   ]
+  },
+  {
+   "groupe": "Don général",
+   "noms": [
+    "Amélioration de caractéristique",
+    "Lutteur"
+   ]
+  },
+  {
+   "groupe": "Style de combat",
+   "noms": [
+    "Archerie",
+    "Combat à deux armes",
+    "Combat aux armes à deux mains",
+    "Défense"
+   ]
+  }
+ ],
+ "historiques": [
+  {
+   "nom": "Acolyte",
+   "srd": true
+  },
+  {
+   "nom": "Criminel",
+   "srd": true
+  },
+  {
+   "nom": "Sage",
+   "srd": true
+  },
+  {
+   "nom": "Soldat",
+   "srd": true
+  }
+ ],
+ "options_classe": [
+  {
+   "groupe": "Manifestation occulte",
+   "classe": "Occultiste",
+   "options": [
+    [
+     "Armure d'ombres",
+     "lance Armure de mage sur soi sans emplacement"
+    ],
+    [
+     "Bond d'outre-monde",
+     "niveau 2 ; lance Saut sur soi sans emplacement"
+    ],
+    [
+     "Buveuse de vie",
+     "niveau 9, Pacte de la lame ; une fois par tour, 1d6 nécrotique, psychique ou radiant en plus, et un dé de vie dépensé rend des points de vie"
+    ],
+    [
+     "Châtiment occulte",
+     "niveau 5, Pacte de la lame ; une fois par tour, un emplacement dépensé ajoute 1d8 force plus 1d8 par niveau de l'emplacement, et met à terre"
+    ],
+    [
+     "Décharge déchirante",
+     "niveau 2 ; ajoute le modificateur de Charisme aux dégâts d'un sort mineur d'occultiste"
+    ],
+    [
+     "Décharge répulsive",
+     "niveau 2 ; un sort mineur à jet d'attaque repousse la cible de 3 m"
+    ],
+    [
+     "Don des profondeurs",
+     "niveau 5 ; respire sous l'eau, vitesse de nage, Respiration aquatique une fois par repos long"
+    ],
+    [
+     "Don des protecteurs",
+     "niveau 9, Pacte du grimoire ; une créature inscrite dans le livre tombe à 1 point de vie au lieu de 0, une fois par repos long"
+    ],
+    [
+     "Esprit occulte",
+     "avantage aux sauvegardes de Constitution pour garder la concentration"
+    ],
+    [
+     "Investiture du maître des chaînes",
+     "niveau 5, Pacte de la chaîne ; familier renforcé : vol ou nage, attaque en action bonus, votre DD de sauvegarde"
+    ],
+    [
+     "Lame assoiffée",
+     "niveau 5, Pacte de la lame ; attaque supplémentaire avec l'arme de pacte"
+    ],
+    [
+     "Lame dévorante",
+     "niveau 12, Lame assoiffée ; deux attaques supplémentaires au lieu d'une"
+    ],
+    [
+     "Lance occulte",
+     "niveau 2 ; la portée d'un sort mineur augmente de 9 m par niveau d'occultiste"
+    ],
+    [
+     "Leçons des Premiers",
+     "niveau 2 ; donne un don d'origine au choix"
+    ],
+    [
+     "Maître des mille formes",
+     "niveau 5 ; lance Modification d'apparence sans emplacement"
+    ],
+    [
+     "Masque aux mille visages",
+     "niveau 2 ; lance Déguisement sans emplacement"
+    ],
+    [
+     "Murmures de la tombe",
+     "niveau 7 ; lance Communication avec les morts sans emplacement"
+    ],
+    [
+     "Ne faire qu'un avec les ombres",
+     "niveau 5 ; dans la pénombre ou l'obscurité, lance Invisibilité sur soi sans emplacement"
+    ],
+    [
+     "Pacte de la chaîne",
+     "apprend Appel de familier, lancé sans emplacement, avec des formes spéciales ; le familier peut attaquer à la place d'une de vos attaques"
+    ],
+    [
+     "Pacte de la lame",
+     "action bonus : arme de pacte, Charisme pour l'attaque et les dégâts, dégâts nécrotiques, psychiques ou radiants au choix"
+    ],
+    [
+     "Pacte du grimoire",
+     "Livre des ombres : trois sorts mineurs et deux rituels de niveau 1 de n'importe quelle liste"
+    ],
+    [
+     "Pas ascendant",
+     "niveau 5 ; lance Lévitation sur soi sans emplacement"
+    ],
+    [
+     "Regard de deux esprits",
+     "niveau 5 ; action bonus : perçoit par les sens d'une créature consentante touchée"
+    ],
+    [
+     "Vigueur fiélonne",
+     "niveau 2 ; lance Simulacre de vie sur soi sans emplacement, avec le maximum de points de vie temporaires"
+    ],
+    [
+     "Vision de sorcière",
+     "niveau 15 ; vision véritable à 9 m"
+    ],
+    [
+     "Vision du diable",
+     "niveau 2 ; voit normalement dans la pénombre et les ténèbres, même magiques, à 36 m"
+    ],
+    [
+     "Visions brumeuses",
+     "niveau 2 ; lance Image silencieuse sans emplacement"
+    ],
+    [
+     "Visions des royaumes lointains",
+     "niveau 9 ; lance Œil magique sans emplacement"
+    ]
+   ]
+  },
+  {
+   "groupe": "Métamagie",
+   "classe": "Ensorceleur",
+   "options": [
+    [
+     "Sort accéléré",
+     "2 points ; un sort d'une action se lance en action bonus"
+    ],
+    [
+     "Sort distant",
+     "1 point ; double la portée, ou porte un sort de contact à 9 m"
+    ],
+    [
+     "Sort étendu",
+     "1 point ; double la durée (24 heures au plus), avantage pour garder la concentration"
+    ],
+    [
+     "Sort infaillible",
+     "1 point ; relance le d20 d'une attaque de sort ratée"
+    ],
+    [
+     "Sort intensifié",
+     "2 points ; une cible a un désavantage à sa sauvegarde contre le sort"
+    ],
+    [
+     "Sort jumelé",
+     "1 point ; un sort qui gagne une cible par niveau d'emplacement compte comme lancé un niveau au-dessus"
+    ],
+    [
+     "Sort prudent",
+     "1 point ; des créatures choisies (jusqu'au modificateur de Charisme) réussissent leur sauvegarde et ne prennent aucun dégât"
+    ],
+    [
+     "Sort renforcé",
+     "1 point ; relance des dés de dégâts (jusqu'au modificateur de Charisme)"
+    ],
+    [
+     "Sort subtil",
+     "1 point ; lance le sort sans composantes verbales, somatiques ni matérielles sans coût"
+    ],
+    [
+     "Sort transmuté",
+     "1 point ; change le type de dégâts entre acide, froid, feu, foudre, poison et tonnerre"
+    ]
+   ]
+  },
+  {
+   "groupe": "Ordre divin",
+   "classe": "Clerc",
+   "options": [
+    [
+     "Protecteur",
+     "formation aux armes de guerre et aux armures lourdes"
+    ],
+    [
+     "Thaumaturge",
+     "un sort mineur de clerc en plus ; ajoute le modificateur de Sagesse aux tests d'Arcanes et de Religion"
+    ]
+   ]
+  },
+  {
+   "groupe": "Ordre primitif",
+   "classe": "Druide",
+   "options": [
+    [
+     "Gardien",
+     "formation aux armes de guerre et aux armures intermédiaires"
+    ],
+    [
+     "Mage",
+     "un sort mineur de druide en plus ; ajoute le modificateur de Sagesse aux tests d'Arcanes et de Nature"
+    ]
+   ]
+  },
+  {
+   "groupe": "Botte d'arme",
+   "classe": "",
+   "options": [
+    [
+     "Coup double",
+     "l'attaque supplémentaire de la propriété légère se fait dans l'action Attaque, une fois par tour"
+    ],
+    [
+     "Écorchure",
+     "une attaque ratée inflige quand même le modificateur de caractéristique en dégâts"
+    ],
+    [
+     "Enchaînement",
+     "après un coup au but, une attaque contre une seconde créature à 1,5 m, sans modificateur aux dégâts, une fois par tour"
+    ],
+    [
+     "Ouverture",
+     "après un coup au but, avantage à la prochaine attaque contre la même cible"
+    ],
+    [
+     "Poussée",
+     "après un coup au but, repousse la cible de 3 m si elle est de taille Grande ou moins"
+    ],
+    [
+     "Ralentissement",
+     "après un coup au but, la vitesse de la cible baisse de 3 m jusqu'à votre prochain tour"
+    ],
+    [
+     "Renversement",
+     "après un coup au but, sauvegarde de Constitution ou la cible tombe à terre"
+    ],
+    [
+     "Sape",
+     "après un coup au but, désavantage à la prochaine attaque de la cible"
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,335 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_pont_de_corde.jpg",
+ "sombre": false,
+ "arrivee": "sentier de l'ouest",
+ "description": "Le pont de corde, vu de haut, par un jour froid : une gorge profonde coupe l'image du nord au sud, un torrent blanc très loin en bas ; un seul pont de planches et de cordes la traverse d'ouest en est, amarré à quatre poteaux ; à l'ouest un sentier muletier entre des névés ; à l'est une cabane de péage en pierre au toit d'ardoise, un tas de bûches, un feu de camp, le sentier qui repart vers le nord-est.",
+ "zones": {
+  "sentier de l'ouest": [
+   0,
+   7
+  ],
+  "tête de pont ouest": [
+   5,
+   7
+  ],
+  "milieu du pont": [
+   11,
+   8
+  ],
+  "tête de pont est": [
+   17,
+   8
+  ],
+  "devant la cabane": [
+   19,
+   9
+  ],
+  "feu des péagers": [
+   20,
+   12
+  ],
+  "sentier du nord-est": [
+   20,
+   0
+  ],
+  "replat de l'ouest": [
+   1,
+   1
+  ],
+  "névé du sud-ouest": [
+   1,
+   13
+  ],
+  "rocher de l'est": [
+   19,
+   4
+  ],
+  "bord de la gorge, côté est": [
+   17,
+   5
+  ]
+ },
+ "grille": [
+  ".#.#xxxxxxxxxxxxxxx..#..",
+  "....xxxxxxxxxxxxxxx....#",
+  "....xxxxxxxxxxxxxxx....#",
+  "..xxxxxxxxxxxxxxxxx....#",
+  "..oxxxxxxxxxxxxxx.#....#",
+  "......xxxxxxxxxxx.......",
+  "......xxxxxxxxxxx...####",
+  "....................####",
+  "....................####",
+  "......xxxxxxxxxxx...####",
+  "......xxxxxxxxxxxx...#o.",
+  ".....xxxxxxxxxxxxxx.....",
+  "....xxxxxxxxxxxxxxxx....",
+  "....xxxxxxxxxxxxxxxxx...",
+  "....xxxxxxxxxxxxxxxxxx..",
+  "...xxxxxxxxxxxxxxxxxxxx."
+ ],
+ "decor": [
+  {
+   "nom": "pont de planches et de cordes, d'une rive à l'autre",
+   "cases": [
+    [
+     6,
+     7,
+     16,
+     8
+    ]
+   ],
+   "note": "dix-huit mètres de long, deux de front ; il bouge : courir dessus demande un test de Dextérité (Acrobaties) difficulté 10 ou l'on tombe À terre ; ses quatre cordes porteuses peuvent être coupées (deux de chaque côté, classe d'armure 11, 8 points de vie chacune)"
+  },
+  {
+   "nom": "gorge, un torrent blanc très loin en bas",
+   "cases": [
+    [
+     6,
+     0,
+     16,
+     6
+    ],
+    [
+     6,
+     9,
+     16,
+     15
+    ],
+    [
+     4,
+     0,
+     5,
+     3
+    ],
+    [
+     17,
+     0,
+     18,
+     3
+    ],
+    [
+     4,
+     12,
+     5,
+     15
+    ],
+    [
+     17,
+     11,
+     20,
+     15
+    ]
+   ],
+   "note": "le vide : trente mètres de chute dans l'eau glacée (dix dés six) ; qui tombe du pont se rattrape aux cordes avec un jet de sauvegarde de Dextérité difficulté 13"
+  },
+  {
+   "nom": "quatre poteaux d'amarrage cerclés de fer",
+   "cases": [
+    [
+     5,
+     7,
+     5,
+     8
+    ],
+    [
+     17,
+     7,
+     17,
+     8
+    ]
+   ],
+   "note": "là où tiennent les cordes porteuses"
+  },
+  {
+   "nom": "cabane de péage en pierre, toit d'ardoise",
+   "cases": [
+    [
+     20,
+     6,
+     23,
+     9
+    ]
+   ],
+   "note": "une seule pièce, deux paillasses, une porte côté pont ; on peut monter sur le toit (Athlétisme difficulté 10)"
+  },
+  {
+   "nom": "tas de bûches contre la cabane",
+   "cases": [
+    [
+     22,
+     10,
+     22,
+     10
+    ]
+   ],
+   "note": "abri bas"
+  },
+  {
+   "nom": "feu de camp dans un cercle de pierres",
+   "cases": [
+    [
+     21,
+     11,
+     21,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "gros rochers ronds",
+   "cases": [
+    [
+     18,
+     4,
+     18,
+     4
+    ],
+    [
+     21,
+     0,
+     21,
+     0
+    ],
+    [
+     3,
+     0,
+     3,
+     0
+    ]
+   ],
+   "note": "abri total"
+  },
+  {
+   "nom": "sapin",
+   "cases": [
+    [
+     23,
+     1,
+     23,
+     4
+    ]
+   ]
+  },
+  {
+   "nom": "arbre mort",
+   "cases": [
+    [
+     1,
+     0,
+     1,
+     0
+    ]
+   ]
+  },
+  {
+   "nom": "sentier muletier, terre et herbe jaune",
+   "cases": [
+    [
+     0,
+     5,
+     5,
+     9
+    ],
+    [
+     17,
+     4,
+     20,
+     9
+    ],
+    [
+     19,
+     0,
+     22,
+     3
+    ]
+   ]
+  },
+  {
+   "nom": "névés, vieille neige dure",
+   "cases": [
+    [
+     0,
+     0,
+     3,
+     4
+    ],
+    [
+     0,
+     10,
+     5,
+     15
+    ],
+    [
+     17,
+     9,
+     23,
+     15
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "cordes du pont, côté ouest",
+   "genre": "corde",
+   "case": [
+    5,
+    8
+   ],
+   "note": "les deux cordes porteuses de la rive ouest, nouées aux poteaux : classe d'armure 11, 8 points de vie chacune ; coupées toutes les deux, le pont tombe de ce côté",
+   "echelle": 0.7
+  },
+  {
+   "nom": "cordes du pont, côté est",
+   "genre": "corde",
+   "case": [
+    17,
+    7
+   ],
+   "note": "les deux cordes porteuses de la rive est : les péagers menacent de les couper si on force le passage",
+   "echelle": 0.7
+  },
+  {
+   "nom": "feu des péagers",
+   "genre": "feu",
+   "case": [
+    21,
+    11
+   ],
+   "peint": true
+  },
+  {
+   "nom": "tas de bûches",
+   "genre": "caisse",
+   "case": [
+    22,
+    10
+   ],
+   "note": "abri bas",
+   "peint": true
+  },
+  {
+   "nom": "coffre du péage",
+   "genre": "coffre",
+   "case": [
+    20,
+    10
+   ],
+   "etat": "verrouillé",
+   "note": "serrure difficulté 13 : la recette de l'automne, et un billet signé « P.-L. » : « Nul ne monte avant le solstice. Après, laissez passer qui voudra. »",
+   "echelle": 0.8
+  },
+  {
+   "nom": "barrière du péage",
+   "genre": "banc",
+   "case": [
+    18,
+    8
+   ],
+   "note": "une perche en travers du sentier, à la sortie du pont : la renverser ouvre le passage",
+   "angle": 90
+  }
+ ]
+}

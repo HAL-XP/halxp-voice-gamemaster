@@ -1,0 +1,2539 @@
+{
+ "source": "System Reference Document 5.2.1, Wizards of the Coast LLC, CC-BY-4.0",
+ "classes": {
+  "Barbare": {
+   "1": {
+    "capacites": [
+     "Rage",
+     "Défense sans armure",
+     "Bottes d'arme"
+    ],
+    "ressources": "rages : 2, dégâts de rage : +2, bottes d'arme : 2",
+    "emplacements": {}
+   },
+   "2": {
+    "capacites": [
+     "Sens du danger",
+     "Attaque téméraire"
+    ],
+    "ressources": "rages : 2, dégâts de rage : +2, bottes d'arme : 2",
+    "emplacements": {}
+   },
+   "3": {
+    "capacites": [
+     "Sous-classe",
+     "Savoir primitif"
+    ],
+    "ressources": "rages : 3, dégâts de rage : +2, bottes d'arme : 2",
+    "emplacements": {}
+   },
+   "4": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "rages : 3, dégâts de rage : +2, bottes d'arme : 3",
+    "emplacements": {}
+   },
+   "5": {
+    "capacites": [
+     "Attaque supplémentaire",
+     "Déplacement rapide"
+    ],
+    "ressources": "rages : 3, dégâts de rage : +2, bottes d'arme : 3",
+    "emplacements": {}
+   },
+   "6": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "rages : 4, dégâts de rage : +2, bottes d'arme : 3",
+    "emplacements": {}
+   },
+   "7": {
+    "capacites": [
+     "Instinct sauvage",
+     "Bond instinctif"
+    ],
+    "ressources": "rages : 4, dégâts de rage : +2, bottes d'arme : 3",
+    "emplacements": {}
+   },
+   "8": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "rages : 4, dégâts de rage : +2, bottes d'arme : 3",
+    "emplacements": {}
+   },
+   "9": {
+    "capacites": [
+     "Frappe brutale"
+    ],
+    "ressources": "rages : 4, dégâts de rage : +3, bottes d'arme : 3",
+    "emplacements": {}
+   },
+   "10": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "rages : 4, dégâts de rage : +3, bottes d'arme : 4",
+    "emplacements": {}
+   },
+   "11": {
+    "capacites": [
+     "Rage implacable"
+    ],
+    "ressources": "rages : 4, dégâts de rage : +3, bottes d'arme : 4",
+    "emplacements": {}
+   },
+   "12": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "rages : 5, dégâts de rage : +3, bottes d'arme : 4",
+    "emplacements": {}
+   },
+   "13": {
+    "capacites": [
+     "Frappe brutale améliorée"
+    ],
+    "ressources": "rages : 5, dégâts de rage : +3, bottes d'arme : 4",
+    "emplacements": {}
+   },
+   "14": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "rages : 5, dégâts de rage : +3, bottes d'arme : 4",
+    "emplacements": {}
+   },
+   "15": {
+    "capacites": [
+     "Rage persistante"
+    ],
+    "ressources": "rages : 5, dégâts de rage : +3, bottes d'arme : 4",
+    "emplacements": {}
+   },
+   "16": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "rages : 5, dégâts de rage : +4, bottes d'arme : 4",
+    "emplacements": {}
+   },
+   "17": {
+    "capacites": [
+     "Frappe brutale améliorée"
+    ],
+    "ressources": "rages : 6, dégâts de rage : +4, bottes d'arme : 4",
+    "emplacements": {}
+   },
+   "18": {
+    "capacites": [
+     "Puissance indomptable"
+    ],
+    "ressources": "rages : 6, dégâts de rage : +4, bottes d'arme : 4",
+    "emplacements": {}
+   },
+   "19": {
+    "capacites": [
+     "Faveur épique"
+    ],
+    "ressources": "rages : 6, dégâts de rage : +4, bottes d'arme : 4",
+    "emplacements": {}
+   },
+   "20": {
+    "capacites": [
+     "Champion primitif"
+    ],
+    "ressources": "rages : 6, dégâts de rage : +4, bottes d'arme : 4",
+    "emplacements": {}
+   }
+  },
+  "Barde": {
+   "1": {
+    "capacites": [
+     "Inspiration bardique",
+     "Incantation"
+    ],
+    "ressources": "dé d'inspiration bardique : d6, sorts mineurs : 2, sorts préparés : 4",
+    "emplacements": {
+     "1": 2
+    }
+   },
+   "2": {
+    "capacites": [
+     "Expertise",
+     "Touche-à-tout"
+    ],
+    "ressources": "dé d'inspiration bardique : d6, sorts mineurs : 2, sorts préparés : 5",
+    "emplacements": {
+     "1": 3
+    }
+   },
+   "3": {
+    "capacites": [
+     "Sous-classe"
+    ],
+    "ressources": "dé d'inspiration bardique : d6, sorts mineurs : 2, sorts préparés : 6",
+    "emplacements": {
+     "1": 4,
+     "2": 2
+    }
+   },
+   "4": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "dé d'inspiration bardique : d6, sorts mineurs : 3, sorts préparés : 7",
+    "emplacements": {
+     "1": 4,
+     "2": 3
+    }
+   },
+   "5": {
+    "capacites": [
+     "Source d'inspiration"
+    ],
+    "ressources": "dé d'inspiration bardique : d8, sorts mineurs : 3, sorts préparés : 9",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 2
+    }
+   },
+   "6": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "dé d'inspiration bardique : d8, sorts mineurs : 3, sorts préparés : 10",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3
+    }
+   },
+   "7": {
+    "capacites": [
+     "Contre-charme"
+    ],
+    "ressources": "dé d'inspiration bardique : d8, sorts mineurs : 3, sorts préparés : 11",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 1
+    }
+   },
+   "8": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "dé d'inspiration bardique : d8, sorts mineurs : 3, sorts préparés : 12",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 2
+    }
+   },
+   "9": {
+    "capacites": [
+     "Expertise"
+    ],
+    "ressources": "dé d'inspiration bardique : d8, sorts mineurs : 3, sorts préparés : 14",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 1
+    }
+   },
+   "10": {
+    "capacites": [
+     "Secrets magiques"
+    ],
+    "ressources": "dé d'inspiration bardique : d10, sorts mineurs : 4, sorts préparés : 15",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2
+    }
+   },
+   "11": {
+    "capacites": [],
+    "ressources": "dé d'inspiration bardique : d10, sorts mineurs : 4, sorts préparés : 16",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1
+    }
+   },
+   "12": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "dé d'inspiration bardique : d10, sorts mineurs : 4, sorts préparés : 16",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1
+    }
+   },
+   "13": {
+    "capacites": [],
+    "ressources": "dé d'inspiration bardique : d10, sorts mineurs : 4, sorts préparés : 17",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1
+    }
+   },
+   "14": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "dé d'inspiration bardique : d10, sorts mineurs : 4, sorts préparés : 17",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1
+    }
+   },
+   "15": {
+    "capacites": [],
+    "ressources": "dé d'inspiration bardique : d12, sorts mineurs : 4, sorts préparés : 18",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1,
+     "8": 1
+    }
+   },
+   "16": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "dé d'inspiration bardique : d12, sorts mineurs : 4, sorts préparés : 18",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1,
+     "8": 1
+    }
+   },
+   "17": {
+    "capacites": [],
+    "ressources": "dé d'inspiration bardique : d12, sorts mineurs : 4, sorts préparés : 19",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1,
+     "8": 1,
+     "9": 1
+    }
+   },
+   "18": {
+    "capacites": [
+     "Inspiration supérieure"
+    ],
+    "ressources": "dé d'inspiration bardique : d12, sorts mineurs : 4, sorts préparés : 20",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 3,
+     "6": 1,
+     "7": 1,
+     "8": 1,
+     "9": 1
+    }
+   },
+   "19": {
+    "capacites": [
+     "Faveur épique"
+    ],
+    "ressources": "dé d'inspiration bardique : d12, sorts mineurs : 4, sorts préparés : 21",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 3,
+     "6": 2,
+     "7": 1,
+     "8": 1,
+     "9": 1
+    }
+   },
+   "20": {
+    "capacites": [
+     "Mots de création"
+    ],
+    "ressources": "dé d'inspiration bardique : d12, sorts mineurs : 4, sorts préparés : 22",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 3,
+     "6": 2,
+     "7": 2,
+     "8": 1,
+     "9": 1
+    }
+   }
+  },
+  "Clerc": {
+   "1": {
+    "capacites": [
+     "Incantation",
+     "Ordre divin"
+    ],
+    "ressources": "sorts mineurs : 3, sorts préparés : 4",
+    "emplacements": {
+     "1": 2
+    }
+   },
+   "2": {
+    "capacites": [
+     "Conduit divin"
+    ],
+    "ressources": "conduit divin : 2, sorts mineurs : 3, sorts préparés : 5",
+    "emplacements": {
+     "1": 3
+    }
+   },
+   "3": {
+    "capacites": [
+     "Sous-classe"
+    ],
+    "ressources": "conduit divin : 2, sorts mineurs : 3, sorts préparés : 6",
+    "emplacements": {
+     "1": 4,
+     "2": 2
+    }
+   },
+   "4": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "conduit divin : 2, sorts mineurs : 4, sorts préparés : 7",
+    "emplacements": {
+     "1": 4,
+     "2": 3
+    }
+   },
+   "5": {
+    "capacites": [
+     "Brûlure des morts-vivants"
+    ],
+    "ressources": "conduit divin : 2, sorts mineurs : 4, sorts préparés : 9",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 2
+    }
+   },
+   "6": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "conduit divin : 3, sorts mineurs : 4, sorts préparés : 10",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3
+    }
+   },
+   "7": {
+    "capacites": [
+     "Frappes bénies"
+    ],
+    "ressources": "conduit divin : 3, sorts mineurs : 4, sorts préparés : 11",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 1
+    }
+   },
+   "8": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "conduit divin : 3, sorts mineurs : 4, sorts préparés : 12",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 2
+    }
+   },
+   "9": {
+    "capacites": [],
+    "ressources": "conduit divin : 3, sorts mineurs : 4, sorts préparés : 14",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 1
+    }
+   },
+   "10": {
+    "capacites": [
+     "Intervention divine"
+    ],
+    "ressources": "conduit divin : 3, sorts mineurs : 5, sorts préparés : 15",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2
+    }
+   },
+   "11": {
+    "capacites": [],
+    "ressources": "conduit divin : 3, sorts mineurs : 5, sorts préparés : 16",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1
+    }
+   },
+   "12": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "conduit divin : 3, sorts mineurs : 5, sorts préparés : 16",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1
+    }
+   },
+   "13": {
+    "capacites": [],
+    "ressources": "conduit divin : 3, sorts mineurs : 5, sorts préparés : 17",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1
+    }
+   },
+   "14": {
+    "capacites": [
+     "Frappes bénies améliorées"
+    ],
+    "ressources": "conduit divin : 3, sorts mineurs : 5, sorts préparés : 17",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1
+    }
+   },
+   "15": {
+    "capacites": [],
+    "ressources": "conduit divin : 3, sorts mineurs : 5, sorts préparés : 18",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1,
+     "8": 1
+    }
+   },
+   "16": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "conduit divin : 3, sorts mineurs : 5, sorts préparés : 18",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1,
+     "8": 1
+    }
+   },
+   "17": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "conduit divin : 3, sorts mineurs : 5, sorts préparés : 19",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1,
+     "8": 1,
+     "9": 1
+    }
+   },
+   "18": {
+    "capacites": [],
+    "ressources": "conduit divin : 4, sorts mineurs : 5, sorts préparés : 20",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 3,
+     "6": 1,
+     "7": 1,
+     "8": 1,
+     "9": 1
+    }
+   },
+   "19": {
+    "capacites": [
+     "Faveur épique"
+    ],
+    "ressources": "conduit divin : 4, sorts mineurs : 5, sorts préparés : 21",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 3,
+     "6": 2,
+     "7": 1,
+     "8": 1,
+     "9": 1
+    }
+   },
+   "20": {
+    "capacites": [
+     "Intervention divine supérieure"
+    ],
+    "ressources": "conduit divin : 4, sorts mineurs : 5, sorts préparés : 22",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 3,
+     "6": 2,
+     "7": 2,
+     "8": 1,
+     "9": 1
+    }
+   }
+  },
+  "Druide": {
+   "1": {
+    "capacites": [
+     "Incantation",
+     "Druidique",
+     "Ordre primitif"
+    ],
+    "ressources": "sorts mineurs : 2, sorts préparés : 4",
+    "emplacements": {
+     "1": 2
+    }
+   },
+   "2": {
+    "capacites": [
+     "Forme sauvage",
+     "Compagnon sauvage"
+    ],
+    "ressources": "forme sauvage : 2, sorts mineurs : 2, sorts préparés : 5",
+    "emplacements": {
+     "1": 3
+    }
+   },
+   "3": {
+    "capacites": [
+     "Sous-classe"
+    ],
+    "ressources": "forme sauvage : 2, sorts mineurs : 2, sorts préparés : 6",
+    "emplacements": {
+     "1": 4,
+     "2": 2
+    }
+   },
+   "4": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "forme sauvage : 2, sorts mineurs : 3, sorts préparés : 7",
+    "emplacements": {
+     "1": 4,
+     "2": 3
+    }
+   },
+   "5": {
+    "capacites": [
+     "Résurgence sauvage"
+    ],
+    "ressources": "forme sauvage : 2, sorts mineurs : 3, sorts préparés : 9",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 2
+    }
+   },
+   "6": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "forme sauvage : 3, sorts mineurs : 3, sorts préparés : 10",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3
+    }
+   },
+   "7": {
+    "capacites": [
+     "Furie élémentaire"
+    ],
+    "ressources": "forme sauvage : 3, sorts mineurs : 3, sorts préparés : 11",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 1
+    }
+   },
+   "8": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "forme sauvage : 3, sorts mineurs : 3, sorts préparés : 12",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 2
+    }
+   },
+   "9": {
+    "capacites": [],
+    "ressources": "forme sauvage : 3, sorts mineurs : 3, sorts préparés : 14",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 1
+    }
+   },
+   "10": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "forme sauvage : 3, sorts mineurs : 4, sorts préparés : 15",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2
+    }
+   },
+   "11": {
+    "capacites": [],
+    "ressources": "forme sauvage : 3, sorts mineurs : 4, sorts préparés : 16",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1
+    }
+   },
+   "12": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "forme sauvage : 3, sorts mineurs : 4, sorts préparés : 16",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1
+    }
+   },
+   "13": {
+    "capacites": [],
+    "ressources": "forme sauvage : 3, sorts mineurs : 4, sorts préparés : 17",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1
+    }
+   },
+   "14": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "forme sauvage : 3, sorts mineurs : 4, sorts préparés : 17",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1
+    }
+   },
+   "15": {
+    "capacites": [
+     "Furie élémentaire améliorée"
+    ],
+    "ressources": "forme sauvage : 3, sorts mineurs : 4, sorts préparés : 18",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1,
+     "8": 1
+    }
+   },
+   "16": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "forme sauvage : 3, sorts mineurs : 4, sorts préparés : 18",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1,
+     "8": 1
+    }
+   },
+   "17": {
+    "capacites": [],
+    "ressources": "forme sauvage : 4, sorts mineurs : 4, sorts préparés : 19",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1,
+     "8": 1,
+     "9": 1
+    }
+   },
+   "18": {
+    "capacites": [
+     "Sorts bestiaux"
+    ],
+    "ressources": "forme sauvage : 4, sorts mineurs : 4, sorts préparés : 20",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 3,
+     "6": 1,
+     "7": 1,
+     "8": 1,
+     "9": 1
+    }
+   },
+   "19": {
+    "capacites": [
+     "Faveur épique"
+    ],
+    "ressources": "forme sauvage : 4, sorts mineurs : 4, sorts préparés : 21",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 3,
+     "6": 2,
+     "7": 1,
+     "8": 1,
+     "9": 1
+    }
+   },
+   "20": {
+    "capacites": [
+     "Archidruide"
+    ],
+    "ressources": "forme sauvage : 4, sorts mineurs : 4, sorts préparés : 22",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 3,
+     "6": 2,
+     "7": 2,
+     "8": 1,
+     "9": 1
+    }
+   }
+  },
+  "Guerrier": {
+   "1": {
+    "capacites": [
+     "Style de combat",
+     "Second souffle",
+     "Bottes d'arme"
+    ],
+    "ressources": "second souffle : 2, bottes d'arme : 3",
+    "emplacements": {}
+   },
+   "2": {
+    "capacites": [
+     "Fougue (une utilisation)",
+     "Esprit tactique"
+    ],
+    "ressources": "second souffle : 2, bottes d'arme : 3",
+    "emplacements": {}
+   },
+   "3": {
+    "capacites": [
+     "Sous-classe"
+    ],
+    "ressources": "second souffle : 2, bottes d'arme : 3",
+    "emplacements": {}
+   },
+   "4": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "second souffle : 3, bottes d'arme : 4",
+    "emplacements": {}
+   },
+   "5": {
+    "capacites": [
+     "Attaque supplémentaire",
+     "Repli tactique"
+    ],
+    "ressources": "second souffle : 3, bottes d'arme : 4",
+    "emplacements": {}
+   },
+   "6": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "second souffle : 3, bottes d'arme : 4",
+    "emplacements": {}
+   },
+   "7": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "second souffle : 3, bottes d'arme : 4",
+    "emplacements": {}
+   },
+   "8": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "second souffle : 3, bottes d'arme : 4",
+    "emplacements": {}
+   },
+   "9": {
+    "capacites": [
+     "Inflexible (une utilisation)",
+     "Maître tacticien"
+    ],
+    "ressources": "second souffle : 3, bottes d'arme : 4",
+    "emplacements": {}
+   },
+   "10": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "second souffle : 4, bottes d'arme : 5",
+    "emplacements": {}
+   },
+   "11": {
+    "capacites": [
+     "Deux attaques supplémentaires"
+    ],
+    "ressources": "second souffle : 4, bottes d'arme : 5",
+    "emplacements": {}
+   },
+   "12": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "second souffle : 4, bottes d'arme : 5",
+    "emplacements": {}
+   },
+   "13": {
+    "capacites": [
+     "Inflexible (deux utilisations)",
+     "Attaques étudiées"
+    ],
+    "ressources": "second souffle : 4, bottes d'arme : 5",
+    "emplacements": {}
+   },
+   "14": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "second souffle : 4, bottes d'arme : 5",
+    "emplacements": {}
+   },
+   "15": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "second souffle : 4, bottes d'arme : 5",
+    "emplacements": {}
+   },
+   "16": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "second souffle : 4, bottes d'arme : 6",
+    "emplacements": {}
+   },
+   "17": {
+    "capacites": [
+     "Fougue (deux utilisations)",
+     "Inflexible (trois utilisations)"
+    ],
+    "ressources": "second souffle : 4, bottes d'arme : 6",
+    "emplacements": {}
+   },
+   "18": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "second souffle : 4, bottes d'arme : 6",
+    "emplacements": {}
+   },
+   "19": {
+    "capacites": [
+     "Faveur épique"
+    ],
+    "ressources": "second souffle : 4, bottes d'arme : 6",
+    "emplacements": {}
+   },
+   "20": {
+    "capacites": [
+     "Trois attaques supplémentaires"
+    ],
+    "ressources": "second souffle : 4, bottes d'arme : 6",
+    "emplacements": {}
+   }
+  },
+  "Moine": {
+   "1": {
+    "capacites": [
+     "Arts martiaux",
+     "Défense sans armure"
+    ],
+    "ressources": "arts martiaux : 1d6",
+    "emplacements": {}
+   },
+   "2": {
+    "capacites": [
+     "Crédo du moine",
+     "Déplacement sans armure",
+     "Métabolisme surnaturel"
+    ],
+    "ressources": "arts martiaux : 1d6, points de crédo : 2, déplacement sans armure : +3 m",
+    "emplacements": {}
+   },
+   "3": {
+    "capacites": [
+     "Parade d'attaques",
+     "Sous-classe"
+    ],
+    "ressources": "arts martiaux : 1d6, points de crédo : 3, déplacement sans armure : +3 m",
+    "emplacements": {}
+   },
+   "4": {
+    "capacites": [
+     "Amélioration de caractéristique",
+     "Chute ralentie"
+    ],
+    "ressources": "arts martiaux : 1d6, points de crédo : 4, déplacement sans armure : +3 m",
+    "emplacements": {}
+   },
+   "5": {
+    "capacites": [
+     "Attaque supplémentaire",
+     "Frappe étourdissante"
+    ],
+    "ressources": "arts martiaux : 1d8, points de crédo : 5, déplacement sans armure : +3 m",
+    "emplacements": {}
+   },
+   "6": {
+    "capacites": [
+     "Frappes renforcées",
+     "Capacité de sous-classe"
+    ],
+    "ressources": "arts martiaux : 1d8, points de crédo : 6, déplacement sans armure : +4,5 m",
+    "emplacements": {}
+   },
+   "7": {
+    "capacites": [
+     "Dérobade"
+    ],
+    "ressources": "arts martiaux : 1d8, points de crédo : 7, déplacement sans armure : +4,5 m",
+    "emplacements": {}
+   },
+   "8": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "arts martiaux : 1d8, points de crédo : 8, déplacement sans armure : +4,5 m",
+    "emplacements": {}
+   },
+   "9": {
+    "capacites": [
+     "Déplacement acrobatique"
+    ],
+    "ressources": "arts martiaux : 1d8, points de crédo : 9, déplacement sans armure : +4,5 m",
+    "emplacements": {}
+   },
+   "10": {
+    "capacites": [
+     "Concentration accrue",
+     "Autoguérison"
+    ],
+    "ressources": "arts martiaux : 1d8, points de crédo : 10, déplacement sans armure : +6 m",
+    "emplacements": {}
+   },
+   "11": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "arts martiaux : 1d10, points de crédo : 11, déplacement sans armure : +6 m",
+    "emplacements": {}
+   },
+   "12": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "arts martiaux : 1d10, points de crédo : 12, déplacement sans armure : +6 m",
+    "emplacements": {}
+   },
+   "13": {
+    "capacites": [
+     "Parade d'énergie"
+    ],
+    "ressources": "arts martiaux : 1d10, points de crédo : 13, déplacement sans armure : +6 m",
+    "emplacements": {}
+   },
+   "14": {
+    "capacites": [
+     "Survivant discipliné"
+    ],
+    "ressources": "arts martiaux : 1d10, points de crédo : 14, déplacement sans armure : +7,5 m",
+    "emplacements": {}
+   },
+   "15": {
+    "capacites": [
+     "Concentration parfaite"
+    ],
+    "ressources": "arts martiaux : 1d10, points de crédo : 15, déplacement sans armure : +7,5 m",
+    "emplacements": {}
+   },
+   "16": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "arts martiaux : 1d10, points de crédo : 16, déplacement sans armure : +7,5 m",
+    "emplacements": {}
+   },
+   "17": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "arts martiaux : 1d12, points de crédo : 17, déplacement sans armure : +7,5 m",
+    "emplacements": {}
+   },
+   "18": {
+    "capacites": [
+     "Défense supérieure"
+    ],
+    "ressources": "arts martiaux : 1d12, points de crédo : 18, déplacement sans armure : +9 m",
+    "emplacements": {}
+   },
+   "19": {
+    "capacites": [
+     "Faveur épique"
+    ],
+    "ressources": "arts martiaux : 1d12, points de crédo : 19, déplacement sans armure : +9 m",
+    "emplacements": {}
+   },
+   "20": {
+    "capacites": [
+     "Corps et esprit"
+    ],
+    "ressources": "arts martiaux : 1d12, points de crédo : 20, déplacement sans armure : +9 m",
+    "emplacements": {}
+   }
+  },
+  "Paladin": {
+   "1": {
+    "capacites": [
+     "Imposition des mains",
+     "Incantation",
+     "Bottes d'arme"
+    ],
+    "ressources": "sorts préparés : 2",
+    "emplacements": {
+     "1": 2
+    }
+   },
+   "2": {
+    "capacites": [
+     "Style de combat",
+     "Châtiment du paladin"
+    ],
+    "ressources": "sorts préparés : 3",
+    "emplacements": {
+     "1": 2
+    }
+   },
+   "3": {
+    "capacites": [
+     "Conduit divin",
+     "Sous-classe"
+    ],
+    "ressources": "conduit divin : 2, sorts préparés : 4",
+    "emplacements": {
+     "1": 3
+    }
+   },
+   "4": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "conduit divin : 2, sorts préparés : 5",
+    "emplacements": {
+     "1": 3
+    }
+   },
+   "5": {
+    "capacites": [
+     "Attaque supplémentaire",
+     "Destrier fidèle"
+    ],
+    "ressources": "conduit divin : 2, sorts préparés : 6",
+    "emplacements": {
+     "1": 4,
+     "2": 2
+    }
+   },
+   "6": {
+    "capacites": [
+     "Aura de protection"
+    ],
+    "ressources": "conduit divin : 2, sorts préparés : 6",
+    "emplacements": {
+     "1": 4,
+     "2": 2
+    }
+   },
+   "7": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "conduit divin : 2, sorts préparés : 7",
+    "emplacements": {
+     "1": 4,
+     "2": 3
+    }
+   },
+   "8": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "conduit divin : 2, sorts préparés : 7",
+    "emplacements": {
+     "1": 4,
+     "2": 3
+    }
+   },
+   "9": {
+    "capacites": [
+     "Abjuration des ennemis"
+    ],
+    "ressources": "conduit divin : 2, sorts préparés : 9",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 2
+    }
+   },
+   "10": {
+    "capacites": [
+     "Aura de courage"
+    ],
+    "ressources": "conduit divin : 2, sorts préparés : 9",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 2
+    }
+   },
+   "11": {
+    "capacites": [
+     "Frappes radiantes"
+    ],
+    "ressources": "conduit divin : 3, sorts préparés : 10",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3
+    }
+   },
+   "12": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "conduit divin : 3, sorts préparés : 10",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3
+    }
+   },
+   "13": {
+    "capacites": [],
+    "ressources": "conduit divin : 3, sorts préparés : 11",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 1
+    }
+   },
+   "14": {
+    "capacites": [
+     "Toucher réparateur"
+    ],
+    "ressources": "conduit divin : 3, sorts préparés : 11",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 1
+    }
+   },
+   "15": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "conduit divin : 3, sorts préparés : 12",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 2
+    }
+   },
+   "16": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "conduit divin : 3, sorts préparés : 12",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 2
+    }
+   },
+   "17": {
+    "capacites": [],
+    "ressources": "conduit divin : 3, sorts préparés : 14",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 1
+    }
+   },
+   "18": {
+    "capacites": [
+     "Extension d'aura"
+    ],
+    "ressources": "conduit divin : 3, sorts préparés : 14",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 1
+    }
+   },
+   "19": {
+    "capacites": [
+     "Faveur épique"
+    ],
+    "ressources": "conduit divin : 3, sorts préparés : 15",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2
+    }
+   },
+   "20": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "conduit divin : 3, sorts préparés : 15",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2
+    }
+   }
+  },
+  "Rôdeur": {
+   "1": {
+    "capacites": [
+     "Incantation",
+     "Ennemi juré",
+     "Bottes d'arme"
+    ],
+    "ressources": "ennemi juré : 2, sorts préparés : 2",
+    "emplacements": {
+     "1": 2
+    }
+   },
+   "2": {
+    "capacites": [
+     "Explorateur habile",
+     "Style de combat"
+    ],
+    "ressources": "ennemi juré : 2, sorts préparés : 3",
+    "emplacements": {
+     "1": 2
+    }
+   },
+   "3": {
+    "capacites": [
+     "Sous-classe"
+    ],
+    "ressources": "ennemi juré : 2, sorts préparés : 4",
+    "emplacements": {
+     "1": 3
+    }
+   },
+   "4": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "ennemi juré : 2, sorts préparés : 5",
+    "emplacements": {
+     "1": 3
+    }
+   },
+   "5": {
+    "capacites": [
+     "Attaque supplémentaire"
+    ],
+    "ressources": "ennemi juré : 3, sorts préparés : 6",
+    "emplacements": {
+     "1": 4,
+     "2": 2
+    }
+   },
+   "6": {
+    "capacites": [
+     "Vagabondage"
+    ],
+    "ressources": "ennemi juré : 3, sorts préparés : 6",
+    "emplacements": {
+     "1": 4,
+     "2": 2
+    }
+   },
+   "7": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "ennemi juré : 3, sorts préparés : 7",
+    "emplacements": {
+     "1": 4,
+     "2": 3
+    }
+   },
+   "8": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "ennemi juré : 3, sorts préparés : 7",
+    "emplacements": {
+     "1": 4,
+     "2": 3
+    }
+   },
+   "9": {
+    "capacites": [
+     "Expertise"
+    ],
+    "ressources": "ennemi juré : 4, sorts préparés : 9",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 2
+    }
+   },
+   "10": {
+    "capacites": [
+     "Infatigable"
+    ],
+    "ressources": "ennemi juré : 4, sorts préparés : 9",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 2
+    }
+   },
+   "11": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "ennemi juré : 4, sorts préparés : 10",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3
+    }
+   },
+   "12": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "ennemi juré : 4, sorts préparés : 10",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3
+    }
+   },
+   "13": {
+    "capacites": [
+     "Chasseur implacable"
+    ],
+    "ressources": "ennemi juré : 5, sorts préparés : 11",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 1
+    }
+   },
+   "14": {
+    "capacites": [
+     "Voile de la nature"
+    ],
+    "ressources": "ennemi juré : 5, sorts préparés : 11",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 1
+    }
+   },
+   "15": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "ennemi juré : 5, sorts préparés : 12",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 2
+    }
+   },
+   "16": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "ennemi juré : 5, sorts préparés : 12",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 2
+    }
+   },
+   "17": {
+    "capacites": [
+     "Chasseur précis"
+    ],
+    "ressources": "ennemi juré : 6, sorts préparés : 14",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 1
+    }
+   },
+   "18": {
+    "capacites": [
+     "Sens sauvages"
+    ],
+    "ressources": "ennemi juré : 6, sorts préparés : 14",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 1
+    }
+   },
+   "19": {
+    "capacites": [
+     "Faveur épique"
+    ],
+    "ressources": "ennemi juré : 6, sorts préparés : 15",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2
+    }
+   },
+   "20": {
+    "capacites": [
+     "Tueur d'ennemis"
+    ],
+    "ressources": "ennemi juré : 6, sorts préparés : 15",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2
+    }
+   }
+  },
+  "Roublard": {
+   "1": {
+    "capacites": [
+     "Expertise",
+     "Attaque sournoise",
+     "Jargon des voleurs",
+     "Bottes d'arme"
+    ],
+    "ressources": "attaque sournoise : 1d6",
+    "emplacements": {}
+   },
+   "2": {
+    "capacites": [
+     "Ruse"
+    ],
+    "ressources": "attaque sournoise : 1d6",
+    "emplacements": {}
+   },
+   "3": {
+    "capacites": [
+     "Sous-classe",
+     "Visée stable"
+    ],
+    "ressources": "attaque sournoise : 2d6",
+    "emplacements": {}
+   },
+   "4": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "attaque sournoise : 2d6",
+    "emplacements": {}
+   },
+   "5": {
+    "capacites": [
+     "Frappe rusée",
+     "Esquive instinctive"
+    ],
+    "ressources": "attaque sournoise : 3d6",
+    "emplacements": {}
+   },
+   "6": {
+    "capacites": [
+     "Expertise"
+    ],
+    "ressources": "attaque sournoise : 3d6",
+    "emplacements": {}
+   },
+   "7": {
+    "capacites": [
+     "Dérobade",
+     "Talent fiable"
+    ],
+    "ressources": "attaque sournoise : 4d6",
+    "emplacements": {}
+   },
+   "8": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "attaque sournoise : 4d6",
+    "emplacements": {}
+   },
+   "9": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "attaque sournoise : 5d6",
+    "emplacements": {}
+   },
+   "10": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "attaque sournoise : 5d6",
+    "emplacements": {}
+   },
+   "11": {
+    "capacites": [
+     "Frappe rusée améliorée"
+    ],
+    "ressources": "attaque sournoise : 6d6",
+    "emplacements": {}
+   },
+   "12": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "attaque sournoise : 6d6",
+    "emplacements": {}
+   },
+   "13": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "attaque sournoise : 7d6",
+    "emplacements": {}
+   },
+   "14": {
+    "capacites": [
+     "Frappes perfides"
+    ],
+    "ressources": "attaque sournoise : 7d6",
+    "emplacements": {}
+   },
+   "15": {
+    "capacites": [
+     "Esprit fuyant"
+    ],
+    "ressources": "attaque sournoise : 8d6",
+    "emplacements": {}
+   },
+   "16": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "attaque sournoise : 8d6",
+    "emplacements": {}
+   },
+   "17": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "attaque sournoise : 9d6",
+    "emplacements": {}
+   },
+   "18": {
+    "capacites": [
+     "Insaisissable"
+    ],
+    "ressources": "attaque sournoise : 9d6",
+    "emplacements": {}
+   },
+   "19": {
+    "capacites": [
+     "Faveur épique"
+    ],
+    "ressources": "attaque sournoise : 10d6",
+    "emplacements": {}
+   },
+   "20": {
+    "capacites": [
+     "Coup de chance"
+    ],
+    "ressources": "attaque sournoise : 10d6",
+    "emplacements": {}
+   }
+  },
+  "Ensorceleur": {
+   "1": {
+    "capacites": [
+     "Incantation",
+     "Sorcellerie innée"
+    ],
+    "ressources": "sorts mineurs : 4, sorts préparés : 2",
+    "emplacements": {
+     "1": 2
+    }
+   },
+   "2": {
+    "capacites": [
+     "Source de magie",
+     "Métamagie"
+    ],
+    "ressources": "points de sorcellerie : 2, sorts mineurs : 4, sorts préparés : 4",
+    "emplacements": {
+     "1": 3
+    }
+   },
+   "3": {
+    "capacites": [
+     "Sous-classe"
+    ],
+    "ressources": "points de sorcellerie : 3, sorts mineurs : 4, sorts préparés : 6",
+    "emplacements": {
+     "1": 4,
+     "2": 2
+    }
+   },
+   "4": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "points de sorcellerie : 4, sorts mineurs : 5, sorts préparés : 7",
+    "emplacements": {
+     "1": 4,
+     "2": 3
+    }
+   },
+   "5": {
+    "capacites": [
+     "Restauration ensorcelée"
+    ],
+    "ressources": "points de sorcellerie : 5, sorts mineurs : 5, sorts préparés : 9",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 2
+    }
+   },
+   "6": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "points de sorcellerie : 6, sorts mineurs : 5, sorts préparés : 10",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3
+    }
+   },
+   "7": {
+    "capacites": [
+     "Sorcellerie incarnée"
+    ],
+    "ressources": "points de sorcellerie : 7, sorts mineurs : 5, sorts préparés : 11",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 1
+    }
+   },
+   "8": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "points de sorcellerie : 8, sorts mineurs : 5, sorts préparés : 12",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 2
+    }
+   },
+   "9": {
+    "capacites": [],
+    "ressources": "points de sorcellerie : 9, sorts mineurs : 5, sorts préparés : 14",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 1
+    }
+   },
+   "10": {
+    "capacites": [
+     "Métamagie"
+    ],
+    "ressources": "points de sorcellerie : 10, sorts mineurs : 6, sorts préparés : 15",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2
+    }
+   },
+   "11": {
+    "capacites": [],
+    "ressources": "points de sorcellerie : 11, sorts mineurs : 6, sorts préparés : 16",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1
+    }
+   },
+   "12": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "points de sorcellerie : 12, sorts mineurs : 6, sorts préparés : 16",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1
+    }
+   },
+   "13": {
+    "capacites": [],
+    "ressources": "points de sorcellerie : 13, sorts mineurs : 6, sorts préparés : 17",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1
+    }
+   },
+   "14": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "points de sorcellerie : 14, sorts mineurs : 6, sorts préparés : 17",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1
+    }
+   },
+   "15": {
+    "capacites": [],
+    "ressources": "points de sorcellerie : 15, sorts mineurs : 6, sorts préparés : 18",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1,
+     "8": 1
+    }
+   },
+   "16": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "points de sorcellerie : 16, sorts mineurs : 6, sorts préparés : 18",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1,
+     "8": 1
+    }
+   },
+   "17": {
+    "capacites": [
+     "Métamagie"
+    ],
+    "ressources": "points de sorcellerie : 17, sorts mineurs : 6, sorts préparés : 19",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1,
+     "8": 1,
+     "9": 1
+    }
+   },
+   "18": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "points de sorcellerie : 18, sorts mineurs : 6, sorts préparés : 20",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 3,
+     "6": 1,
+     "7": 1,
+     "8": 1,
+     "9": 1
+    }
+   },
+   "19": {
+    "capacites": [
+     "Faveur épique"
+    ],
+    "ressources": "points de sorcellerie : 19, sorts mineurs : 6, sorts préparés : 21",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 3,
+     "6": 2,
+     "7": 1,
+     "8": 1,
+     "9": 1
+    }
+   },
+   "20": {
+    "capacites": [
+     "Apothéose arcanique"
+    ],
+    "ressources": "points de sorcellerie : 20, sorts mineurs : 6, sorts préparés : 22",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 3,
+     "6": 2,
+     "7": 2,
+     "8": 1,
+     "9": 1
+    }
+   }
+  },
+  "Occultiste": {
+   "1": {
+    "capacites": [
+     "Manifestations occultes",
+     "Magie de pacte"
+    ],
+    "ressources": "manifestations occultes : 1, sorts mineurs : 2, sorts préparés : 2",
+    "emplacements": {
+     "1": 1
+    }
+   },
+   "2": {
+    "capacites": [
+     "Ruse magique"
+    ],
+    "ressources": "manifestations occultes : 3, sorts mineurs : 2, sorts préparés : 3",
+    "emplacements": {
+     "1": 2
+    }
+   },
+   "3": {
+    "capacites": [
+     "Sous-classe"
+    ],
+    "ressources": "manifestations occultes : 3, sorts mineurs : 2, sorts préparés : 4",
+    "emplacements": {
+     "2": 2
+    }
+   },
+   "4": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "manifestations occultes : 3, sorts mineurs : 3, sorts préparés : 5",
+    "emplacements": {
+     "2": 2
+    }
+   },
+   "5": {
+    "capacites": [],
+    "ressources": "manifestations occultes : 5, sorts mineurs : 3, sorts préparés : 6",
+    "emplacements": {
+     "3": 2
+    }
+   },
+   "6": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "manifestations occultes : 5, sorts mineurs : 3, sorts préparés : 7",
+    "emplacements": {
+     "3": 2
+    }
+   },
+   "7": {
+    "capacites": [],
+    "ressources": "manifestations occultes : 6, sorts mineurs : 3, sorts préparés : 8",
+    "emplacements": {
+     "4": 2
+    }
+   },
+   "8": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "manifestations occultes : 6, sorts mineurs : 3, sorts préparés : 9",
+    "emplacements": {
+     "4": 2
+    }
+   },
+   "9": {
+    "capacites": [
+     "Contact avec le protecteur"
+    ],
+    "ressources": "manifestations occultes : 7, sorts mineurs : 3, sorts préparés : 10",
+    "emplacements": {
+     "5": 2
+    }
+   },
+   "10": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "manifestations occultes : 7, sorts mineurs : 4, sorts préparés : 10",
+    "emplacements": {
+     "5": 2
+    }
+   },
+   "11": {
+    "capacites": [
+     "Arcanum mystique (sort de niveau 6)"
+    ],
+    "ressources": "manifestations occultes : 7, sorts mineurs : 4, sorts préparés : 11",
+    "emplacements": {
+     "5": 3
+    }
+   },
+   "12": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "manifestations occultes : 8, sorts mineurs : 4, sorts préparés : 11",
+    "emplacements": {
+     "5": 3
+    }
+   },
+   "13": {
+    "capacites": [
+     "Arcanum mystique (sort de niveau 7)"
+    ],
+    "ressources": "manifestations occultes : 8, sorts mineurs : 4, sorts préparés : 12",
+    "emplacements": {
+     "5": 3
+    }
+   },
+   "14": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "manifestations occultes : 8, sorts mineurs : 4, sorts préparés : 12",
+    "emplacements": {
+     "5": 3
+    }
+   },
+   "15": {
+    "capacites": [
+     "Arcanum mystique (sort de niveau 8)"
+    ],
+    "ressources": "manifestations occultes : 9, sorts mineurs : 4, sorts préparés : 13",
+    "emplacements": {
+     "5": 3
+    }
+   },
+   "16": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "manifestations occultes : 9, sorts mineurs : 4, sorts préparés : 13",
+    "emplacements": {
+     "5": 3
+    }
+   },
+   "17": {
+    "capacites": [
+     "Arcanum mystique (sort de niveau 9)"
+    ],
+    "ressources": "manifestations occultes : 9, sorts mineurs : 4, sorts préparés : 14",
+    "emplacements": {
+     "5": 4
+    }
+   },
+   "18": {
+    "capacites": [],
+    "ressources": "manifestations occultes : 10, sorts mineurs : 4, sorts préparés : 14",
+    "emplacements": {
+     "5": 4
+    }
+   },
+   "19": {
+    "capacites": [
+     "Faveur épique"
+    ],
+    "ressources": "manifestations occultes : 10, sorts mineurs : 4, sorts préparés : 15",
+    "emplacements": {
+     "5": 4
+    }
+   },
+   "20": {
+    "capacites": [
+     "Maître de l'occulte"
+    ],
+    "ressources": "manifestations occultes : 10, sorts mineurs : 4, sorts préparés : 15",
+    "emplacements": {
+     "5": 4
+    }
+   }
+  },
+  "Magicien": {
+   "1": {
+    "capacites": [
+     "Incantation",
+     "Adepte des rituels",
+     "Restauration arcanique"
+    ],
+    "ressources": "sorts mineurs : 3, sorts préparés : 4",
+    "emplacements": {
+     "1": 2
+    }
+   },
+   "2": {
+    "capacites": [
+     "Érudit"
+    ],
+    "ressources": "sorts mineurs : 3, sorts préparés : 5",
+    "emplacements": {
+     "1": 3
+    }
+   },
+   "3": {
+    "capacites": [
+     "Sous-classe"
+    ],
+    "ressources": "sorts mineurs : 3, sorts préparés : 6",
+    "emplacements": {
+     "1": 4,
+     "2": 2
+    }
+   },
+   "4": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "sorts mineurs : 4, sorts préparés : 7",
+    "emplacements": {
+     "1": 4,
+     "2": 3
+    }
+   },
+   "5": {
+    "capacites": [
+     "Mémorisation de sort"
+    ],
+    "ressources": "sorts mineurs : 4, sorts préparés : 9",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 2
+    }
+   },
+   "6": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "sorts mineurs : 4, sorts préparés : 10",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3
+    }
+   },
+   "7": {
+    "capacites": [],
+    "ressources": "sorts mineurs : 4, sorts préparés : 11",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 1
+    }
+   },
+   "8": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "sorts mineurs : 4, sorts préparés : 12",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 2
+    }
+   },
+   "9": {
+    "capacites": [],
+    "ressources": "sorts mineurs : 4, sorts préparés : 14",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 1
+    }
+   },
+   "10": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "sorts mineurs : 5, sorts préparés : 15",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2
+    }
+   },
+   "11": {
+    "capacites": [],
+    "ressources": "sorts mineurs : 5, sorts préparés : 16",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1
+    }
+   },
+   "12": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "sorts mineurs : 5, sorts préparés : 16",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1
+    }
+   },
+   "13": {
+    "capacites": [],
+    "ressources": "sorts mineurs : 5, sorts préparés : 17",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1
+    }
+   },
+   "14": {
+    "capacites": [
+     "Capacité de sous-classe"
+    ],
+    "ressources": "sorts mineurs : 5, sorts préparés : 18",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1
+    }
+   },
+   "15": {
+    "capacites": [],
+    "ressources": "sorts mineurs : 5, sorts préparés : 19",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1,
+     "8": 1
+    }
+   },
+   "16": {
+    "capacites": [
+     "Amélioration de caractéristique"
+    ],
+    "ressources": "sorts mineurs : 5, sorts préparés : 21",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1,
+     "8": 1
+    }
+   },
+   "17": {
+    "capacites": [],
+    "ressources": "sorts mineurs : 5, sorts préparés : 22",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 2,
+     "6": 1,
+     "7": 1,
+     "8": 1,
+     "9": 1
+    }
+   },
+   "18": {
+    "capacites": [
+     "Maîtrise des sorts"
+    ],
+    "ressources": "sorts mineurs : 5, sorts préparés : 23",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 3,
+     "6": 1,
+     "7": 1,
+     "8": 1,
+     "9": 1
+    }
+   },
+   "19": {
+    "capacites": [
+     "Faveur épique"
+    ],
+    "ressources": "sorts mineurs : 5, sorts préparés : 24",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 3,
+     "6": 2,
+     "7": 1,
+     "8": 1,
+     "9": 1
+    }
+   },
+   "20": {
+    "capacites": [
+     "Sorts de prédilection"
+    ],
+    "ressources": "sorts mineurs : 5, sorts préparés : 25",
+    "emplacements": {
+     "1": 4,
+     "2": 3,
+     "3": 3,
+     "4": 3,
+     "5": 3,
+     "6": 2,
+     "7": 2,
+     "8": 1,
+     "9": 1
+    }
+   }
+  }
+ }
+}

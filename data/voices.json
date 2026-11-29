@@ -1,0 +1,278 @@
+{
+ "engine": "eleven",
+ "edge": {
+  "speakers": {
+   "MJ": {
+    "voice": "fr-FR-HenriNeural",
+    "rate": "-4%",
+    "pitch": "-6Hz"
+   },
+   "Maëlle": {
+    "voice": "fr-FR-DeniseNeural",
+    "rate": "+0%",
+    "pitch": "-4Hz"
+   },
+   "Corentin": {
+    "voice": "fr-CA-ThierryNeural",
+    "rate": "+6%",
+    "pitch": "+8Hz"
+   },
+   "Ysolde": {
+    "voice": "fr-FR-EloiseNeural",
+    "rate": "-8%",
+    "pitch": "-10Hz"
+   },
+   "Gwenaël": {
+    "voice": "fr-BE-GerardNeural",
+    "rate": "-12%",
+    "pitch": "-22Hz"
+   },
+   "Le Gardien": {
+    "voice": "fr-CH-FabriceNeural",
+    "rate": "-18%",
+    "pitch": "-30Hz"
+   }
+  },
+  "pool": [
+   {
+    "voice": "fr-CA-AntoineNeural",
+    "rate": "+0%",
+    "pitch": "-8Hz"
+   },
+   {
+    "voice": "fr-CA-SylvieNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz"
+   },
+   {
+    "voice": "fr-BE-CharlineNeural",
+    "rate": "+4%",
+    "pitch": "+6Hz"
+   },
+   {
+    "voice": "fr-CA-JeanNeural",
+    "rate": "-6%",
+    "pitch": "-14Hz"
+   },
+   {
+    "voice": "fr-CH-ArianeNeural",
+    "rate": "-4%",
+    "pitch": "-6Hz"
+   }
+  ]
+ },
+ "eleven": {
+  "model": "eleven_flash_v2_5",
+  "combat": {
+   "stability": 0.45
+  },
+  "speakers": {
+   "MJ": {
+    "voice": "3BZLNrQEzQVYs6kPOW4S",
+    "name": "Justin Doré",
+    "genre": "homme",
+    "age": "adulte",
+    "ton": "grave, voix de documentaire"
+   },
+   "Maëlle": {
+    "voice": "lK6PpegaM7aOOTuvRyqU",
+    "name": "Chloé",
+    "genre": "femme",
+    "age": "adulte",
+    "ton": "calme, naturelle"
+   },
+   "Corentin": {
+    "voice": "GPAQQPp9dazaB2bl4zg9",
+    "name": "Victor",
+    "genre": "homme",
+    "age": "jeune",
+    "ton": "jeune, inquiet"
+   },
+   "Ysolde": {
+    "voice": "FZo4J4ksP3rihj4k77bi",
+    "name": "Sabrina",
+    "genre": "femme",
+    "age": "adulte",
+    "ton": "élégante, feutrée, voix basse"
+   },
+   "Gwenaël": {
+    "voice": "t2969wgUwHbBoVCZNHRU",
+    "name": "Zion",
+    "genre": "homme",
+    "age": "âgé",
+    "ton": "grave, chaleureux, un sage"
+   },
+   "Le Gardien": {
+    "voice": "CbCVr0nso2tHXdUrOh4e",
+    "name": "Henry",
+    "genre": "homme",
+    "age": "adulte",
+    "ton": "ténébreux"
+   }
+  },
+  "pool": [
+   {
+    "voice": "OCSReEsKi1h7oqlTe8e3",
+    "name": "Agnès",
+    "genre": "femme",
+    "age": "adulte",
+    "ton": "posée, sérieuse"
+   },
+   {
+    "voice": "vZhmEYy2hljVJfMqA9x7",
+    "name": "Dédé",
+    "genre": "homme",
+    "age": "jeune",
+    "ton": "personnage simplet uniquement",
+    "sur_demande": true
+   },
+   {
+    "voice": "FmOMKTYDTzzmpxukR0kC",
+    "name": "Emilio",
+    "genre": "homme",
+    "age": "jeune",
+    "ton": "grave, parisien"
+   },
+   {
+    "voice": "Ayvd8fDj52DfUWXZeAFe",
+    "name": "Nathan Doré",
+    "genre": "homme",
+    "age": "adulte",
+    "ton": "décontracté, homme de vingt à quarante ans"
+   },
+   {
+    "voice": "OnAVVmObDih9VLFfY0Y8",
+    "name": "Christophe",
+    "genre": "homme",
+    "age": "adulte",
+    "ton": "chaleureux, mûr, peu expressif"
+   },
+   {
+    "voice": "GFj5Qf6cNQ3Lgp8VKBwc",
+    "name": "Olivier",
+    "genre": "homme",
+    "age": "âgé",
+    "ton": "vieil excentrique, très bonne intonation"
+   },
+   {
+    "voice": "59dhv4BKONM60oDSKECM",
+    "name": "Henry D",
+    "genre": "homme",
+    "age": "âgé",
+    "ton": "vieil homme calme"
+   },
+   {
+    "voice": "fEtpdogpDkBrq53KdupV",
+    "name": "David",
+    "genre": "homme",
+    "age": "âgé",
+    "ton": "bourru, posé"
+   },
+   {
+    "voice": "4TfTGcPwoefWe878B0rm",
+    "name": "Troy",
+    "genre": "homme",
+    "age": "adulte",
+    "ton": "héros tonitruant"
+   },
+   {
+    "voice": "wyZnrAs18zdIj8UgFSV8",
+    "name": "Martin",
+    "genre": "homme",
+    "age": "adulte",
+    "ton": "sombre, puissante, fait peur"
+   },
+   {
+    "voice": "cEw6Vx4RDAldKYxwALFW",
+    "name": "Clément",
+    "genre": "homme",
+    "age": "adulte",
+    "ton": "chuchoté, grave"
+   },
+   {
+    "voice": "wQjKP9DkO6pDLKdaqFn6",
+    "name": "Bass",
+    "genre": "homme",
+    "age": "adulte",
+    "ton": "très grave, conteur"
+   },
+   {
+    "voice": "ecxPjiGTvAfpGEams6ec",
+    "name": "Paul K",
+    "genre": "homme",
+    "age": "adulte",
+    "ton": "puissant, voix de bande-annonce"
+   },
+   {
+    "voice": "0bKGtCCpdKSI5NjGhU3z",
+    "name": "Tenko",
+    "genre": "homme",
+    "age": "jeune",
+    "ton": "jeune conteur posé"
+   },
+   {
+    "voice": "EMuO6fFLrXKOryHzij6K",
+    "name": "Mamie Clo",
+    "genre": "femme",
+    "age": "âgée",
+    "ton": "grand-mère douce"
+   },
+   {
+    "voice": "1T2MOlQA0Xp3hNv1dBxp",
+    "name": "Loulou",
+    "genre": "femme",
+    "age": "âgée",
+    "ton": "soixante ans, enjouée"
+   },
+   {
+    "voice": "tKaoyJLW05zqV0tIH9FD",
+    "name": "Gaëlle",
+    "genre": "femme",
+    "age": "adulte",
+    "ton": "conteuse chaleureuse"
+   },
+   {
+    "voice": "uFA9UGUhpwqGjVhz3lA2",
+    "name": "Christine",
+    "genre": "femme",
+    "age": "adulte",
+    "ton": "voix à grain, dynamique"
+   },
+   {
+    "voice": "3EkZsEff6fKDaatADyt6",
+    "name": "Marishnou",
+    "genre": "femme",
+    "age": "adulte",
+    "ton": "feutrée, intime"
+   },
+   {
+    "voice": "m5U7XCsc8v988k2RJAqN",
+    "name": "Manon",
+    "genre": "femme",
+    "age": "jeune",
+    "ton": "sérieuse, spontanée"
+   },
+   {
+    "voice": "ZYOBieLaunTiQrTrvNQq",
+    "name": "Morgane",
+    "genre": "femme",
+    "age": "jeune",
+    "ton": "lente, très expressive, sensible"
+   },
+   {
+    "voice": "i6ke7jvmGEVUyV4zjSaT",
+    "name": "Émilie",
+    "genre": "femme",
+    "age": "jeune",
+    "ton": "douce et posée"
+   },
+   {
+    "voice": "tMyQcCxfGDdIt7wJ2RQw",
+    "name": "Marie Alice",
+    "genre": "femme",
+    "age": "jeune",
+    "ton": "douce, calme"
+   }
+  ]
+ }
+}

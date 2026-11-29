@@ -1,0 +1,409 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_foire_aux_sels.jpg",
+ "sombre": true,
+ "arrivee": "ponton sud",
+ "description": "La place de la Foire aux Sels, vue de haut, de nuit : un grand plancher sur pilotis éclairé de lanternes, un puits rond à margelle de pierre en son centre, la maison du poids au nord sous son auvent, des tas de sel, des paniers et des barriques, des canaux d'eau sombre de chaque côté, une passerelle vers le quai de l'est, un petit ponton au sud.",
+ "zones": {
+  "ponton sud": [
+   11,
+   14
+  ],
+  "place, côté sud": [
+   11,
+   12
+  ],
+  "devant le puits": [
+   12,
+   6
+  ],
+  "margelle du puits": [
+   12,
+   10
+  ],
+  "seuil de la maison du poids": [
+   11,
+   5
+  ],
+  "sous l'auvent": [
+   12,
+   4
+  ],
+  "place, côté ouest": [
+   8,
+   8
+  ],
+  "place, côté est": [
+   16,
+   8
+  ],
+  "estrade des enchères": [
+   9,
+   11
+  ],
+  "passerelle": [
+   18,
+   9
+  ],
+  "quai de l'est": [
+   20,
+   11
+  ],
+  "quai de l'ouest": [
+   2,
+   11
+  ],
+  "tas de sel": [
+   15,
+   12
+  ],
+  "paniers du nord": [
+   8,
+   4
+  ],
+  "canal de l'ouest": [
+   5,
+   10
+  ],
+  "canal de l'est": [
+   18,
+   12
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "########################",
+  "######oo.o####oo.~~~####",
+  "#######..o#..#oo.~~~####",
+  "#.##~~~..........~~~..##",
+  "#.##~~~..o....o..~~~.###",
+  "####~~~...ooooo..~~~.###",
+  "##..~~~...oxxxo..~~~..##",
+  "##..~~~...oxxxo.......##",
+  "##o.~~~...ooooo...~~.o##",
+  "#...~~~...........~~..##",
+  "#oo.~~~.........o.~~..##",
+  "#...~~~~~~~..~~~~~~~..##",
+  "#...~~~~~~~..~~~~~~~..##",
+  "#...~~~~~~~~~~~~~~~~..##"
+ ],
+ "decor": [
+  {
+   "nom": "puits rond à margelle de pierre, au centre de la place",
+   "cases": [
+    [
+     10,
+     7,
+     14,
+     10
+    ]
+   ],
+   "note": "personne n'y puise et personne ne dit son nom ; la margelle porte une inscription martelée ; qui y tombe descend de douze mètres dans la saumure"
+  },
+  {
+   "nom": "gueule du puits, de l'eau très loin en bas",
+   "cases": [
+    [
+     11,
+     8,
+     13,
+     9
+    ]
+   ],
+   "note": "le vide : une chute de douze mètres dans l'eau (deux dés six)"
+  },
+  {
+   "nom": "maison du poids : une halle de bois à auvent, un banc sous le porche",
+   "cases": [
+    [
+     10,
+     0,
+     13,
+     4
+    ]
+   ],
+   "note": "là où la Peseuse tient ses registres ; sa cave donne sur les vieilles galeries de sel"
+  },
+  {
+   "nom": "deux lanternes posées de part et d'autre du puits",
+   "cases": [
+    [
+     9,
+     6,
+     9,
+     6
+    ],
+    [
+     14,
+     6,
+     14,
+     6
+    ]
+   ]
+  },
+  {
+   "nom": "paniers de sel gris et barriques, au nord de la place",
+   "cases": [
+    [
+     6,
+     3,
+     7,
+     3
+    ],
+    [
+     9,
+     3,
+     9,
+     4
+    ],
+    [
+     14,
+     3,
+     15,
+     4
+    ]
+   ],
+   "note": "on peut s'y cacher ou grimper dessus"
+  },
+  {
+   "nom": "sacs de sel blancs, au sud-est de la place",
+   "cases": [
+    [
+     16,
+     12,
+     16,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "grand plancher de la place, planches mouillées",
+   "cases": [
+    [
+     7,
+     5,
+     17,
+     12
+    ]
+   ],
+   "note": "là où se tient la foire : étals démontés le soir, on y vend aux enchères"
+  },
+  {
+   "nom": "passerelle de bois vers le quai de l'est",
+   "cases": [
+    [
+     17,
+     9,
+     19,
+     9
+    ]
+   ],
+   "note": "étroite : un seul de front"
+  },
+  {
+   "nom": "petit ponton au sud, deux marches",
+   "cases": [
+    [
+     11,
+     13,
+     12,
+     14
+    ]
+   ],
+   "note": "là où accostent les barques des sauniers"
+  },
+  {
+   "nom": "quais de planches à l'ouest et à l'est, caisses et paniers",
+   "cases": [
+    [
+     1,
+     5,
+     3,
+     15
+    ],
+    [
+     20,
+     5,
+     21,
+     15
+    ]
+   ]
+  },
+  {
+   "nom": "grandes meules de sel blanc ficelées",
+   "cases": [
+    [
+     0,
+     3,
+     3,
+     7
+    ],
+    [
+     17,
+     0,
+     18,
+     2
+    ],
+    [
+     21,
+     6,
+     21,
+     7
+    ]
+   ],
+   "note": "hautes comme deux hommes : on ne passe pas, on peut y grimper (Athlétisme difficulté 12)"
+  },
+  {
+   "nom": "canaux d'eau sombre",
+   "cases": [
+    [
+     4,
+     5,
+     6,
+     15
+    ],
+    [
+     17,
+     3,
+     19,
+     8
+    ],
+    [
+     18,
+     10,
+     19,
+     15
+    ],
+    [
+     4,
+     13,
+     19,
+     15
+    ]
+   ],
+   "note": "deux mètres de fond : on y nage"
+  },
+  {
+   "nom": "maisons de bois sur pilotis, toits d'ardoise",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     2
+    ],
+    [
+     0,
+     7,
+     1,
+     15
+    ],
+    [
+     22,
+     3,
+     23,
+     15
+    ]
+   ],
+   "note": "fermées pour la nuit"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "lanterne de l'ouest",
+   "genre": "lanterne",
+   "case": [
+    9,
+    6
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lanterne de l'est",
+   "genre": "lanterne",
+   "case": [
+    14,
+    6
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table des enchères",
+   "genre": "table",
+   "case": [
+    8,
+    11
+   ],
+   "note": "là où le crieur pose les lots ; un marteau de bois, une sonnette"
+  },
+  {
+   "nom": "registre des dettes",
+   "genre": "bureau",
+   "case": [
+    12,
+    4
+   ],
+   "note": "sous l'auvent : le nom de chaque saunier et ce qu'il doit ; le dernier lot de ce soir y est écrit d'une autre encre",
+   "echelle": 0.85
+  },
+  {
+   "nom": "coffre de la Peseuse",
+   "genre": "coffre",
+   "case": [
+    11,
+    4
+   ],
+   "etat": "verrouillé",
+   "note": "serrure difficulté 15 : les reconnaissances de dette des sauniers, et une lettre au sceau des trois vagues",
+   "echelle": 0.8
+  },
+  {
+   "nom": "barriques de saumure",
+   "genre": "tonneau",
+   "case": [
+    15,
+    11
+   ],
+   "note": "on peut en faire rouler une : elle renverse qui est sur son chemin (Dextérité difficulté 12)"
+  },
+  {
+   "nom": "caisse de poids de bronze",
+   "genre": "caisse",
+   "case": [
+    8,
+    6
+   ],
+   "echelle": 0.8
+  },
+  {
+   "nom": "banc des sauniers",
+   "genre": "banc",
+   "case": [
+    15,
+    6
+   ]
+  },
+  {
+   "nom": "corde du puits",
+   "genre": "corde",
+   "case": [
+    13,
+    7
+   ],
+   "note": "enroulée sur la margelle : douze mètres, de quoi descendre",
+   "echelle": 0.8
+  },
+  {
+   "nom": "trappe de la cave",
+   "genre": "trappe",
+   "case": [
+    10,
+    5
+   ],
+   "note": "sous une natte, au seuil de la maison du poids : l'escalier de la cave, qui donne sur les vieilles galeries de sel",
+   "cache": true
+  }
+ ]
+}

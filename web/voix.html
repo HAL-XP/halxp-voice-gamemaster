@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Essai des voix</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+  html, body { overflow: auto; height: auto; }
+  main { max-width: 980px; margin: 0 auto; padding: 28px 16px 90px; }
+  h1 { font-size: 2rem; }
+  .lead { color: var(--fog); margin: 6px 0 14px; max-width: 64ch; }
+  #bar { position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 0; background: var(--abyss); box-shadow: 0 10px 14px -10px #000; }
+  #count { color: var(--lamp); margin: 0 auto 0 0; }
+  #show { display: flex; gap: 4px; flex-wrap: wrap; }
+  #show button { border-radius: 99px; padding: 5px 13px; background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--fog); }
+  #show button[aria-pressed="true"] { background: var(--bone); color: #17242a; font-weight: 700; box-shadow: none; }
+  h2 { font-size: 1.15rem; margin: 28px 0 2px; color: var(--bone); font-family: var(--ui); font-weight: 700; }
+  h2 + p { margin: 0 0 10px; color: var(--fog); font-size: .95rem; }
+  .voice { display: grid; grid-template-columns: 54px minmax(0, 1.25fr) minmax(0, 1fr) auto; gap: 14px; align-items: center; padding: 12px 14px; margin-bottom: 8px;
+    background: var(--deep); border-radius: 12px; border-left: 4px solid transparent; }
+  .voice.oui { border-left-color: var(--kelp); }
+  .voice.non { border-left-color: var(--rust); }
+  .voice.non .who, .voice.non .play { opacity: .6; }
+  .voice.playing { background: var(--raise); }
+  .play { width: 54px; height: 54px; border-radius: 50%; padding: 0; font-size: 1.3rem; background: var(--raise); }
+  .voice.playing .play { background: var(--lamp); color: #17242a; }
+  .who b { font-size: 1.15rem; }
+  .who small { color: var(--fog); margin-left: 8px; }
+  .who p { margin: 3px 0 0; font-family: var(--tale); font-style: italic; color: var(--bone); }
+  .note { resize: none; height: 54px; font-size: .95rem; line-height: 1.25; }
+  .note.kept { border-color: rgba(75, 154, 127, .7); }
+  .say { display: flex; gap: 6px; }
+  .say button { min-width: 62px; padding: 10px 14px; font-weight: 700; }
+  .say button[aria-pressed="true"].yes { background: var(--kelp); color: #08130f; }
+  .say button[aria-pressed="true"].no { background: var(--rust); color: #fff; }
+  .err { color: #ff9c85; }
+  #none { color: var(--fog); margin-top: 24px; }
+  @media (max-width: 760px) { .voice { grid-template-columns: 48px 1fr; } .note, .say { grid-column: 1 / -1; } .say button { flex: 1; } .play { width: 48px; height: 48px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Essai des voix</h1>
+  <p class="lead">Une phrase par voix. Écoutez, dites oui ou non, ajoutez un mot si vous voulez : tout est gardé tout de suite. Les voix gardées serviront aussi aux prochaines campagnes.</p>
+  <div id="bar">
+    <p id="count" aria-live="polite"></p>
+    <div id="show" role="group" aria-label="Voix affichées"></div>
+    <button id="all" type="button">Tout écouter à la suite</button>
+  </div>
+  <div id="list"></div>
+  <p id="none" hidden>Aucune voix dans cette liste.</p>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const player = new Audio();
+let voices = [], current = null, chain = false, show = "toutes";
+const GROUPS = [
+  ["histoire", "Le maître du jeu et les personnages de l'histoire en cours", "Leurs voix actuelles."],
+  ["reserve", "Voix de réserve actuelles", "Données aujourd'hui aux personnages de passage."],
+  ["essai-homme", "Nouvelles voix à l'essai : hommes", "Pas encore utilisées en jeu."],
+  ["essai-femme", "Nouvelles voix à l'essai : femmes", "Pas encore utilisées en jeu."],
+];
+const SHOWS = [["toutes", "Toutes", () => true], ["reste", "À écouter", v => !v.avis], ["oui", "Gardées", v => v.avis === "oui"], ["non", "Refusées", v => v.avis === "non"]];
+
+function el(tag, props = {}, ...kids) { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; }
+const groupOf = v => v.groupe === "essai" ? "essai-" + (v.genre === "femme" ? "femme" : "homme") : v.groupe;
+const visible = () => voices.filter(v => !v.row.hidden);
+
+function count() {
+  const yes = voices.filter(v => v.avis === "oui").length, no = voices.filter(v => v.avis === "non").length, left = voices.length - yes - no;
+  $("#count").textContent = `${voices.length} voix : ${yes} gardée${yes > 1 ? "s" : ""}, ${no} refusée${no > 1 ? "s" : ""}, ${left} à écouter`;
+}
+
+function filter() {
+  const keep = SHOWS.find(s => s[0] === show)[2];
+  for (const v of voices) v.row.hidden = !keep(v);
+  for (const sec of document.querySelectorAll("#list section")) sec.hidden = !sec.querySelector(".voice:not([hidden])");
+  $("#none").hidden = visible().length > 0;
+  for (const b of document.querySelectorAll("#show button")) b.setAttribute("aria-pressed", b.dataset.show === show);
+}
+
+function stop() {
+  player.pause();
+  document.querySelectorAll(".voice.playing").forEach(r => { r.classList.remove("playing"); r.querySelector(".play").textContent = "▶"; });
+  current = null;
+}
+
+function play(v) {
+  const again = current === v.id;
+  stop();
+  if (again) { chain = false; return; }
+  current = v.id;
+  v.row.classList.add("playing");
+  v.row.querySelector(".play").textContent = "■";
+  player.src = `/api/voices/${v.id}/sample`;
+  player.play().catch(() => {});
+}
+
+player.onended = () => {
+  const list = visible(), i = list.findIndex(v => v.id === current);
+  stop();
+  if (chain && i >= 0 && list[i + 1]) { list[i + 1].row.scrollIntoView({ block: "center", behavior: "smooth" }); setTimeout(() => play(list[i + 1]), 600); } else chain = false;
+};
+player.onerror = () => {
+  const v = voices.find(x => x.id === current);
+  if (v && !v.row.querySelector(".err")) v.row.querySelector(".who").append(el("small", { className: "err", textContent: "Voix indisponible" }));
+  stop(); chain = false;
+};
+
+async function save(v, what) {
+  const r = await fetch(`/api/voices/${v.id}/avis`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(what) }).catch(() => null);
+  if (!r || !r.ok) $("#count").textContent = "Non enregistré : la table ne répond pas.";
+  return !!(r && r.ok);
+}
+
+function say(v, avis) {
+  v.avis = v.avis === avis ? null : avis;
+  paint(v); count();
+  save(v, { avis: v.avis });
+}
+
+function paint(v) {
+  v.row.classList.toggle("oui", v.avis === "oui");
+  v.row.classList.toggle("non", v.avis === "non");
+  v.row.querySelector(".yes").setAttribute("aria-pressed", v.avis === "oui");
+  v.row.querySelector(".no").setAttribute("aria-pressed", v.avis === "non");
+}
+
+function row(v) {
+  const go = el("button", { type: "button", className: "play", textContent: "▶", title: `Écouter ${v.nom}` });
+  go.setAttribute("aria-label", `Écouter ${v.nom}`);
+  go.onclick = () => { chain = false; play(v); };
+  const yes = el("button", { type: "button", className: "yes", textContent: "Oui" }), no = el("button", { type: "button", className: "no", textContent: "Non" });
+  yes.onclick = () => say(v, "oui"); no.onclick = () => say(v, "non");
+  const note = el("textarea", { className: "note", placeholder: "Commentaire : pour quel genre de personnage, ce qui gêne…", value: v.commentaire || "", maxLength: 500 });
+  note.setAttribute("aria-label", `Commentaire sur la voix ${v.nom}`);
+  let timer = null;
+  const keep = async () => { clearTimeout(timer); if (note.value === v.commentaire) return; const text = note.value; if (await save(v, { commentaire: text })) { v.commentaire = text; note.classList.add("kept"); setTimeout(() => note.classList.remove("kept"), 1200); } };
+  note.oninput = () => { clearTimeout(timer); timer = setTimeout(keep, 900); };
+  note.onblur = keep;
+  const traits = [v.role ? `voix ${v.nom}` : "", v.genre, v.age, v.ton].filter(Boolean).join(", ");
+  v.row = el("div", { className: "voice" }, go,
+    el("div", { className: "who" }, el("b", { textContent: v.role || v.nom }), el("small", { textContent: traits }), el("p", { textContent: `« ${v.phrase} »` })),
+    note, el("div", { className: "say" }, yes, no));
+  v.row.dataset.id = v.id;
+  paint(v);
+  return v.row;
+}
+
+(async () => {
+  try { voices = await (await fetch("/api/voices")).json(); }
+  catch { $("#list").append(el("p", { className: "err", textContent: "La table ne répond pas. Rechargez la page." })); return; }
+  const sorted = [];
+  for (const [key, title, hint] of GROUPS) {
+    const these = voices.filter(v => groupOf(v) === key);
+    if (!these.length) continue;
+    sorted.push(...these);
+    $("#list").append(el("section", {}, el("h2", { textContent: `${title} (${these.length})` }), el("p", { textContent: hint }), ...these.map(row)));
+  }
+  voices = sorted;
+  $("#show").append(...SHOWS.map(([key, label]) => { const b = el("button", { type: "button", textContent: label }); b.dataset.show = key; b.onclick = () => { show = key; filter(); }; return b; }));
+  count(); filter();
+  $("#all").onclick = () => { const list = visible(); if (!list.length) return; chain = true; stop(); play(list[0]); };
+})();
+</script>
+</body>
+</html>

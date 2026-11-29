@@ -1,0 +1,133 @@
+{
+ "engine": "wiz",
+ "enabled": false,
+ "bulbs": [
+  {
+   "name": "Lampe",
+   "room": "salon",
+   "ip": "",
+   "mac": ""
+  }
+ ],
+ "presets": {
+  "nuit": {
+   "desc": "nuit dehors, bleu profond et faible",
+   "pilot": {
+    "state": true,
+    "r": 10,
+    "g": 40,
+    "b": 160,
+    "dimming": 22
+   }
+  },
+  "brume": {
+   "desc": "brume froide, blanc bleuté pâle",
+   "pilot": {
+    "state": true,
+    "r": 120,
+    "g": 170,
+    "b": 220,
+    "dimming": 30
+   }
+  },
+  "taverne": {
+   "desc": "intérieur chaleureux, feu de cheminée qui vacille",
+   "pilot": {
+    "state": true,
+    "sceneId": 5,
+    "dimming": 55,
+    "speed": 70
+   }
+  },
+  "feu": {
+   "desc": "flammes qui dansent, lueur vacillante",
+   "pilot": {
+    "state": true,
+    "sceneId": 5,
+    "dimming": 70
+   }
+  },
+  "torche": {
+   "desc": "lueur de torche ou de bougie dans le noir, faible et tremblante",
+   "pilot": {
+    "state": true,
+    "sceneId": 29,
+    "dimming": 30,
+    "speed": 60
+   }
+  },
+  "grotte": {
+   "desc": "grotte marine, bleu-vert sombre",
+   "pilot": {
+    "state": true,
+    "r": 0,
+    "g": 140,
+    "b": 130,
+    "dimming": 25
+   }
+  },
+  "tension": {
+   "desc": "danger proche, rouge sombre et faible",
+   "pilot": {
+    "state": true,
+    "r": 150,
+    "g": 10,
+    "b": 10,
+    "dimming": 22
+   }
+  },
+  "combat": {
+   "desc": "combat, rouge vif",
+   "pilot": {
+    "state": true,
+    "r": 255,
+    "g": 20,
+    "b": 10,
+    "dimming": 65
+   }
+  },
+  "spectre": {
+   "desc": "présence surnaturelle, vert-bleu blafard",
+   "pilot": {
+    "state": true,
+    "r": 60,
+    "g": 255,
+    "b": 190,
+    "dimming": 22
+   }
+  },
+  "phare": {
+   "desc": "le feu du phare rallumé, blanc chaud éclatant",
+   "pilot": {
+    "state": true,
+    "temp": 3000,
+    "dimming": 100
+   }
+  },
+  "aube": {
+   "desc": "fin heureuse, lumière dorée du matin",
+   "pilot": {
+    "state": true,
+    "r": 255,
+    "g": 190,
+    "b": 90,
+    "dimming": 80
+   }
+  },
+  "noir": {
+   "desc": "obscurité totale, lampes éteintes",
+   "pilot": {
+    "state": false
+   }
+  },
+  "eclair": {
+   "desc": "éclair bref, blanc aveuglant puis retour",
+   "pilot": {
+    "state": true,
+    "temp": 6500,
+    "dimming": 100
+   },
+   "flash_ms": 350
+  }
+ }
+}

@@ -1,0 +1,235 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_crypte_cloche.jpg",
+ "sombre": true,
+ "arrivee": "bas de l'escalier",
+ "description": "La crypte de la Cloche Noyée, vue de haut : une salle ronde aux murs épais, percés de niches, un bassin d'eau noire au centre dans une margelle de pierre, et, pendue juste au-dessus de l'eau, une énorme cloche de bronze verdie ; des tombeaux dressés en cercle, des cierges au sol, des gargouilles de pierre accrochées aux murs, la porte et ses marches au nord.",
+ "zones": {
+  "bas de l'escalier": [
+   12,
+   2
+  ],
+  "porte de la crypte": [
+   12,
+   0
+  ],
+  "devant la cloche": [
+   12,
+   4
+  ],
+  "margelle nord": [
+   12,
+   5
+  ],
+  "margelle sud": [
+   11,
+   12
+  ],
+  "margelle ouest": [
+   7,
+   8
+  ],
+  "margelle est": [
+   16,
+   8
+  ],
+  "dans le bassin": [
+   10,
+   10
+  ],
+  "anneau de la corde": [
+   10,
+   4
+  ],
+  "tombeaux de l'ouest": [
+   5,
+   7
+  ],
+  "tombeaux de l'est": [
+   19,
+   6
+  ],
+  "fond de la crypte": [
+   12,
+   14
+  ],
+  "niche du nord-ouest": [
+   5,
+   3
+  ],
+  "niche de l'est": [
+   20,
+   6
+  ],
+  "pied de l'abbé enchaîné": [
+   6,
+   12
+  ]
+ },
+ "grille": [
+  "###########...##########",
+  "########..#....#########",
+  "######.#..#....#..######",
+  "#####..#.........#######",
+  "####.............#..####",
+  "###.##...oooooo......###",
+  "###.....oo~##~oo.....###",
+  "###....oo~~##~~oo....###",
+  "##.#...oo~~##~~oo...#.##",
+  "###....oo~~##~~oo...####",
+  "###.....o~~~~~~o.....###",
+  "#####....oooooo.....####",
+  "#####.....oooo......####",
+  "######............######",
+  "#######.#........#######",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "énorme cloche de bronze verdie, couverte de coquillages, pendue au-dessus du bassin",
+   "cases": [
+    [
+     11,
+     8,
+     12,
+     9
+    ]
+   ],
+   "note": "la Cloche Noyée ; sa corde monte à un anneau de fer ; classe d'armure 17, on ne la brise pas d'un coup"
+  },
+  {
+   "nom": "corde de la cloche, grosse comme le poignet",
+   "cases": [
+    [
+     11,
+     5,
+     12,
+     7
+    ]
+   ],
+   "note": "la couper : une attaque contre une classe d'armure 11, 8 points de vie"
+  },
+  {
+   "nom": "bassin d'eau noire, immobile",
+   "cases": [
+    [
+     8,
+     6,
+     15,
+     11
+    ]
+   ],
+   "note": "un mètre de fond ; l'eau est salée, à vingt lieues de la mer"
+  },
+  {
+   "nom": "margelle de pierre du bassin, haute comme le genou",
+   "cases": [
+    [
+     7,
+     5,
+     16,
+     12
+    ]
+   ],
+   "note": "on monte dessus sans effort ; terrain difficile"
+  },
+  {
+   "nom": "tombeaux de pierre dressés en cercle, gravés de visages",
+   "cases": [
+    [
+     4,
+     2,
+     20,
+     14
+    ]
+   ],
+   "note": "les premiers abbés ; abri contre les tirs"
+  },
+  {
+   "nom": "gargouilles de pierre accrochées au mur, sept, la gueule ouverte",
+   "cases": [
+    [
+     2,
+     0,
+     22,
+     11
+    ]
+   ],
+   "note": "elles ne bougent pas tant que la cloche se tait"
+  },
+  {
+   "nom": "niches vides dans le mur",
+   "cases": [
+    [
+     3,
+     1,
+     21,
+     10
+    ]
+   ],
+   "note": "on peut s'y cacher, une personne par niche"
+  },
+  {
+   "nom": "cierges de cire noire posés au sol, flamme bleue",
+   "cases": [
+    [
+     5,
+     3,
+     19,
+     14
+    ]
+   ],
+   "note": "ils ne chauffent pas ; les souffler ne change rien au rite"
+  },
+  {
+   "nom": "porte ferrée et marches, au nord",
+   "cases": [
+    [
+     11,
+     0,
+     13,
+     1
+    ]
+   ],
+   "note": "l'escalier remonte sous la tour de l'abbatiale"
+  },
+  {
+   "nom": "dalles mouillées, flaques",
+   "cases": [
+    [
+     2,
+     1,
+     21,
+     14
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "corde de la cloche",
+   "genre": "corde",
+   "case": [
+    11,
+    3
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "la couper : une attaque contre une classe d'armure 11, 8 points de vie ; coupée, la cloche ne sonne plus",
+   "peint": true
+  },
+  {
+   "nom": "lanterne d'Anselme",
+   "genre": "lanterne",
+   "case": [
+    14,
+    3
+   ],
+   "note": "posée au sol près de la corde",
+   "echelle": 0.8
+  }
+ ]
+}

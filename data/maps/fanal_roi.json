@@ -1,0 +1,222 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_fanal_roi.jpg",
+ "sombre": true,
+ "arrivee": "haut de l'escalier",
+ "description": "Le sommet du Fanal-Roi, vu de haut, de nuit, dans la tempête : une grande plate-forme ronde de dalles pâles à ciel ouvert, ceinte d'un mur large comme un chemin de ronde et d'un garde-fou de fer ; au centre, la grande lampe de cuivre et de verre, éteinte, une barre de fer en travers de sa lentille ; au nord, l'escalier qui débouche par une brèche du mur ; tout autour, très loin en bas, la mer.",
+ "zones": {
+  "haut de l'escalier": [
+   11,
+   4
+  ],
+  "pied de la lampe": [
+   11,
+   10
+  ],
+  "devant la lampe": [
+   12,
+   5
+  ],
+  "dalles de l'ouest": [
+   8,
+   9
+  ],
+  "dalles de l'est": [
+   16,
+   9
+  ],
+  "dalles du sud": [
+   12,
+   12
+  ],
+  "chemin de ronde, à l'ouest": [
+   5,
+   9
+  ],
+  "chemin de ronde, à l'est": [
+   18,
+   9
+  ],
+  "chemin de ronde, au sud": [
+   12,
+   13
+  ],
+  "près du treuil": [
+   7,
+   4
+  ]
+ },
+ "grille": [
+  "xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxx##xxxxxxxxxxxxxxxxx",
+  "xxxxx##xxxx..xxxxxxxxxxx",
+  "xxxxx#xxooo..oooxxxxxxxx",
+  "xxxxxxoooo....ooooxxxxxx",
+  "xxxxxooo........ooxxxxxx",
+  "xxxxxoo....##....ooxxxxx",
+  "xxxxxo.....##....ooxxxxx",
+  "xxxxxo.....##.....oxxxxx",
+  "xxxxxo...........ooxxxxx",
+  "xxxxxoo..........ooxxxxx",
+  "xxxxxxoo........ooxxxxxx",
+  "xxxxxxxooo...ooooxxxxxxx",
+  "xxxxxxxxxooooooxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "decor": [
+  {
+   "nom": "grande lampe de cuivre et de verre, éteinte, une barre de fer en travers",
+   "cases": [
+    [
+     10,
+     5,
+     13,
+     9
+    ]
+   ],
+   "note": "le Fanal-Roi : sa lentille est haute comme un homme ; abri total"
+  },
+  {
+   "nom": "escalier des gardiens, par une brèche du mur",
+   "cases": [
+    [
+     11,
+     2,
+     12,
+     5
+    ]
+   ],
+   "note": "trois cents marches jusqu'au rocher ; une trappe de fer le ferme"
+  },
+  {
+   "nom": "mur d'enceinte, large comme un chemin de ronde",
+   "cases": [
+    [
+     4,
+     3,
+     19,
+     14
+    ]
+   ],
+   "note": "on y monte en une enjambée ; terrain difficile, glissant ; c'est là que les vagues prennent pied"
+  },
+  {
+   "nom": "garde-fou de fer, tout autour",
+   "cases": [
+    [
+     4,
+     3,
+     19,
+     14
+    ]
+   ],
+   "note": "il tient : une créature poussée contre lui s'y arrête"
+  },
+  {
+   "nom": "coffre du treuil à huile, sur le mur au nord-ouest",
+   "cases": [
+    [
+     5,
+     1,
+     6,
+     3
+    ]
+   ],
+   "note": "le treuil qui monte les tonneaux depuis le rocher : sa chaîne a été décrochée"
+  },
+  {
+   "nom": "le vide, la mer très loin en bas",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     15
+    ]
+   ],
+   "note": "soixante mètres : on ne tombe pas par hasard"
+  },
+  {
+   "nom": "dalles pâles de la plate-forme",
+   "cases": [
+    [
+     6,
+     5,
+     17,
+     12
+    ]
+   ],
+   "note": "mouillées"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "lampe du Fanal-Roi",
+   "genre": "brasier",
+   "case": [
+    11,
+    6
+   ],
+   "etat": "éteint",
+   "taille": [
+    2,
+    2
+   ],
+   "note": "le plus grand feu de la côte, froid ; il faut ôter la barre, verser l'huile et allumer",
+   "peint": true
+  },
+  {
+   "nom": "barre de la lentille",
+   "genre": "levier",
+   "case": [
+    13,
+    8
+   ],
+   "note": "la barre de fer que le Prévôt a coincée dans la lentille : Force (Athlétisme) difficulté 15, ou deux ensemble difficulté 12",
+   "echelle": 0.9
+  },
+  {
+   "nom": "trappe de l'escalier",
+   "genre": "trappe",
+   "case": [
+    12,
+    3
+   ],
+   "etat": "ouverte",
+   "note": "une trappe de fer : fermée, plus personne ne monte ni ne descend"
+  },
+  {
+   "nom": "tonneau d'huile",
+   "genre": "tonneau",
+   "case": [
+    12,
+    4
+   ],
+   "note": "celui que le groupe a monté : montre-le quand il arrive en haut de l'escalier",
+   "cache": true,
+   "echelle": 1.1,
+   "variante": "b"
+  },
+  {
+   "nom": "briquet du gardien",
+   "genre": "sac",
+   "case": [
+    9,
+    7
+   ],
+   "note": "une sacoche tombée près de la lampe : un briquet, de l'amadou sec dans une boîte de fer",
+   "echelle": 0.6
+  },
+  {
+   "nom": "caisse de mèches",
+   "genre": "caisse",
+   "case": [
+    15,
+    11
+   ],
+   "variante": "b"
+  }
+ ]
+}

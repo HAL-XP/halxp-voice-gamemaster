@@ -1,0 +1,321 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_village.jpg",
+ "sombre": true,
+ "arrivee": "quai",
+ "description": "Le quai de Brumesel, vu de haut, de nuit : un quai pavé mouillé bordé de maisons à toits d'ardoise au nord, l'eau sombre du port au sud et à l'est. Les caisses, tonneaux, cordages et lanternes ne sont pas peints : ce sont les objets posés sur le quai.",
+ "zones": {
+  "quai": [
+   8,
+   7
+  ],
+  "devant la maison éclairée": [
+   7,
+   5
+  ],
+  "barques échouées": [
+   12,
+   9
+  ],
+  "ponton": [
+   14,
+   11
+  ],
+  "caisses": [
+   14,
+   6
+  ],
+  "escalier du quai": [
+   4,
+   9
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "##########..##########~~",
+  "######.....#oo##.....~~~",
+  "######..............~~~~",
+  "#####........ooooo.~~~~~",
+  "###......o...ooooo~~~~~~",
+  "~....o...ooo.....~~~~~~~",
+  "~~~~~~~~..ooo...~~~~~~~~",
+  "~~~~~~~~~.......~~~~~~~~",
+  "~~~~~~~~~~~.....~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~"
+ ],
+ "decor": [
+  {
+   "nom": "maison à la porte ouverte, lumière chaude qui déborde sur les pavés",
+   "cases": [
+    [
+     5,
+     3,
+     7,
+     5
+    ]
+   ],
+   "note": "seule porte ouverte du quai"
+  },
+  {
+   "nom": "maisons aux fenêtres éclairées, volets clos, toits d'ardoise",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     3
+    ]
+   ],
+   "note": "portes fermées ; une porte rouge tout au nord-est"
+  },
+  {
+   "nom": "entrepôt à double porte de bois et petit perron de trois marches",
+   "cases": [
+    [
+     11,
+     2,
+     15,
+     5
+    ]
+   ],
+   "note": "fermé"
+  },
+  {
+   "nom": "barque tirée au sec, rames posées à côté",
+   "cases": [
+    [
+     13,
+     7,
+     17,
+     8
+    ]
+   ],
+   "note": "coque retournable, abri possible"
+  },
+  {
+   "nom": "seconde barque tirée au sec, avec ses rames",
+   "cases": [
+    [
+     9,
+     8,
+     12,
+     10
+    ]
+   ]
+  },
+  {
+   "nom": "petit ponton de planches qui avance sur l'eau",
+   "cases": [
+    [
+     13,
+     10,
+     15,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "escaliers de pierre qui descendent du quai jusqu'à l'eau",
+   "cases": [
+    [
+     5,
+     9,
+     5,
+     9
+    ],
+    [
+     3,
+     10,
+     4,
+     10
+    ]
+   ],
+   "note": "seuls accès faciles pour sortir de l'eau"
+  },
+  {
+   "nom": "pieux d'amarrage le long du bord du quai",
+   "cases": [
+    [
+     6,
+     9,
+     17,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "eau du port, noire et froide, deux mètres en contrebas du quai",
+   "cases": [
+    [
+     0,
+     10,
+     23,
+     15
+    ],
+    [
+     18,
+     4,
+     23,
+     9
+    ]
+   ],
+   "note": "on y nage ; remonter demande un escalier ou un test"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "caisses de l'entrepôt",
+   "genre": "caisse",
+   "case": [
+    14,
+    6
+   ],
+   "note": "on peut grimper dessus ou s'abriter derrière",
+   "dx": 0.1,
+   "dy": -0.3,
+   "echelle": 1.3,
+   "variante": ""
+  },
+  {
+   "nom": "cages à homards",
+   "genre": "caisse",
+   "case": [
+    15,
+    6
+   ],
+   "angle": 18,
+   "dx": 0.3,
+   "dy": -0.2,
+   "echelle": 1.15,
+   "variante": "c"
+  },
+  {
+   "nom": "caisse de sel",
+   "genre": "caisse",
+   "case": [
+    11,
+    6
+   ],
+   "dx": -0.2,
+   "dy": -0.3,
+   "echelle": 1.1,
+   "variante": "b"
+  },
+  {
+   "nom": "tonneau de saumure",
+   "genre": "tonneau",
+   "case": [
+    16,
+    6
+   ],
+   "dx": 0.35,
+   "dy": -0.1,
+   "echelle": 1.15,
+   "variante": "b"
+  },
+  {
+   "nom": "tonneau d'eau de pluie",
+   "genre": "tonneau",
+   "case": [
+    10,
+    5
+   ],
+   "note": "sous la gouttière",
+   "dx": 0.3,
+   "dy": -0.2,
+   "echelle": 1.1,
+   "variante": "c"
+  },
+  {
+   "nom": "sacs de grain",
+   "genre": "sac",
+   "case": [
+    17,
+    5
+   ],
+   "dx": 0.1,
+   "echelle": 1.05,
+   "variante": "b"
+  },
+  {
+   "nom": "cordages lovés",
+   "genre": "corde",
+   "case": [
+    16,
+    9
+   ],
+   "dx": -0.2,
+   "echelle": 0.9
+  },
+  {
+   "nom": "filets en tas",
+   "genre": "corde",
+   "case": [
+    3,
+    9
+   ],
+   "etat": "coupée",
+   "note": "des filets à ravauder",
+   "dx": -0.2,
+   "dy": -0.2
+  },
+  {
+   "nom": "caisse du coin ouest",
+   "genre": "caisse",
+   "case": [
+    2,
+    9
+   ],
+   "dx": -0.1,
+   "dy": -0.3,
+   "echelle": 1.05,
+   "variante": ""
+  },
+  {
+   "nom": "banc des vieux",
+   "genre": "banc",
+   "case": [
+    8,
+    5
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "devant la maison éclairée",
+   "dx": -0.3,
+   "dy": -0.2,
+   "variante": "c"
+  },
+  {
+   "nom": "lanterne du quai",
+   "genre": "lanterne",
+   "case": [
+    12,
+    7
+   ],
+   "note": "posée par terre près des barques",
+   "dx": -0.3,
+   "echelle": 0.8,
+   "variante": "b"
+  },
+  {
+   "nom": "sac à dos de pêcheur",
+   "genre": "sac",
+   "case": [
+    18,
+    6
+   ],
+   "dx": -0.2,
+   "dy": 0.2,
+   "echelle": 0.85,
+   "variante": "c"
+  }
+ ]
+}

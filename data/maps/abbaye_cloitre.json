@@ -1,0 +1,602 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_abbaye_cloitre.jpg",
+ "sombre": true,
+ "arrivee": "porterie",
+ "description": "L'Abbaye du Silence, vue de haut, toits ôtés, au crépuscule : un cloître carré dallé autour de deux carrés d'herbe et d'un puits rond, de gros murs gris tout autour, des salles éclairées aux chandelles à l'ouest et à l'est, le porche de l'abbatiale au nord sous la tour, la porterie au sud.",
+ "zones": {
+  "porterie": [
+   11,
+   15
+  ],
+  "porche sud": [
+   11,
+   12
+  ],
+  "puits du cloître": [
+   10,
+   8
+  ],
+  "galerie ouest": [
+   7,
+   8
+  ],
+  "galerie est": [
+   16,
+   8
+  ],
+  "galerie nord": [
+   9,
+   3
+  ],
+  "scriptorium": [
+   4,
+   4
+  ],
+  "porte du scriptorium": [
+   6,
+   4
+  ],
+  "salle du chapitre": [
+   4,
+   8
+  ],
+  "bibliothèque": [
+   4,
+   11
+  ],
+  "devant le grand livre": [
+   6,
+   12
+  ],
+  "réfectoire": [
+   19,
+   8
+  ],
+  "salle des hôtes": [
+   18,
+   11
+  ],
+  "comptoir du cellérier": [
+   19,
+   4
+  ],
+  "porte du comptoir": [
+   17,
+   4
+  ],
+  "porche de l'abbatiale": [
+   11,
+   3
+  ],
+  "carré d'herbe ouest": [
+   9,
+   6
+  ],
+  "carré d'herbe est": [
+   14,
+   10
+  ],
+  "dehors, mur ouest": [
+   0,
+   8
+  ]
+ },
+ "grille": [
+  "..........####..........",
+  ".##########..##########.",
+  ".##########..##########.",
+  ".##...#..........#...##.",
+  ".##..................##.",
+  ".##...#..........#...##.",
+  ".######..........######.",
+  ".##........##........##.",
+  ".##...#....##....#...##.",
+  ".##...#..........#...##.",
+  ".######..........######.",
+  ".##..................##.",
+  ".##................#.##.",
+  ".##########..##########.",
+  ".##########..##########.",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "puits rond à margelle de pierre, deux cierges allumés de part et d'autre",
+   "cases": [
+    [
+     11,
+     7,
+     12,
+     8
+    ]
+   ],
+   "note": "profond ; on y entend, très bas, un bourdon de bronze quand la cloche d'en bas vibre"
+  },
+  {
+   "nom": "deux carrés d'herbe du cloître, des touffes de fleurs aux coins",
+   "cases": [
+    [
+     8,
+     5,
+     10,
+     12
+    ],
+    [
+     13,
+     5,
+     15,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "galeries dallées qui font le tour du cloître",
+   "cases": [
+    [
+     7,
+     3,
+     16,
+     4
+    ],
+    [
+     7,
+     13,
+     16,
+     13
+    ],
+    [
+     7,
+     3,
+     7,
+     13
+    ],
+    [
+     16,
+     3,
+     16,
+     13
+    ],
+    [
+     11,
+     3,
+     12,
+     13
+    ]
+   ],
+   "note": "les moines y marchent sans un mot, les mains dans les manches"
+  },
+  {
+   "nom": "scriptorium, pièce fermée au nord-ouest, éclairée de chandelles",
+   "cases": [
+    [
+     3,
+     3,
+     5,
+     5
+    ]
+   ],
+   "note": "les copistes y travaillent jusqu'à complies ; les registres du cellérier n'y sont pas"
+  },
+  {
+   "nom": "salle du chapitre, à l'ouest : un banc le long du mur",
+   "cases": [
+    [
+     3,
+     7,
+     5,
+     9
+    ]
+   ],
+   "note": "les moines s'y réunissent après l'office, sans un mot, chacun son ardoise"
+  },
+  {
+   "nom": "bibliothèque, au sud-ouest, ouverte sur la galerie",
+   "cases": [
+    [
+     3,
+     11,
+     5,
+     12
+    ]
+   ],
+   "note": "la chronique de l'abbaye y est ouverte sur un lutrin ; elle parle de la Cloche Noyée à qui la lit vraiment"
+  },
+  {
+   "nom": "comptoir du cellérier, petite pièce fermée au nord-est",
+   "cases": [
+    [
+     18,
+     3,
+     20,
+     5
+    ]
+   ],
+   "note": "fermée à clé ; frère Anselme en porte la clé au cou"
+  },
+  {
+   "nom": "réfectoire, à l'est",
+   "cases": [
+    [
+     18,
+     7,
+     20,
+     9
+    ]
+   ],
+   "note": "on y mange en silence pendant qu'un frère lit"
+  },
+  {
+   "nom": "salle des hôtes, au sud-est, ouverte sur la galerie",
+   "cases": [
+    [
+     18,
+     11,
+     20,
+     12
+    ]
+   ],
+   "note": "là où dorment les voyageurs ; un vieux placard dans le coin"
+  },
+  {
+   "nom": "porche de l'abbatiale, sous la tour : des marches et une porte de chêne",
+   "cases": [
+    [
+     11,
+     0,
+     12,
+     2
+    ]
+   ],
+   "note": "l'église est au-delà ; l'escalier de la crypte s'ouvre sous la tour, derrière une grille"
+  },
+  {
+   "nom": "tour du clocher, sans cloche",
+   "cases": [
+    [
+     10,
+     0,
+     13,
+     3
+    ]
+   ],
+   "note": "le clocher est vide depuis toujours : l'abbaye n'a jamais sonné"
+  },
+  {
+   "nom": "porterie : la grande porte du sud et ses marches",
+   "cases": [
+    [
+     11,
+     13,
+     12,
+     15
+    ]
+   ],
+   "note": "frère Malo y accueille les voyageurs"
+  },
+  {
+   "nom": "gros murs gris de l'abbaye",
+   "cases": [
+    [
+     1,
+     1,
+     22,
+     2
+    ],
+    [
+     1,
+     14,
+     22,
+     14
+    ],
+    [
+     1,
+     1,
+     2,
+     14
+    ],
+    [
+     21,
+     1,
+     22,
+     14
+    ]
+   ],
+   "note": "trois mètres de haut ; on les escalade avec un test d'Athlétisme difficulté 15"
+  },
+  {
+   "nom": "l'herbe sombre autour de l'abbaye",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     15,
+     23,
+     15
+    ],
+    [
+     0,
+     0,
+     0,
+     15
+    ],
+    [
+     23,
+     0,
+     23,
+     15
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "grille de la crypte",
+   "genre": "grille",
+   "case": [
+    11,
+    2
+   ],
+   "etat": "verrouillée",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "sous la tour : l'escalier de la crypte est derrière ; la clé d'Anselme, l'anneau de cuivre, ou serrure difficulté 15"
+  },
+  {
+   "nom": "porte du scriptorium",
+   "genre": "porte",
+   "case": [
+    6,
+    4
+   ]
+  },
+  {
+   "nom": "pupitre du copiste",
+   "genre": "bureau",
+   "case": [
+    3,
+    3
+   ],
+   "dx": 0.2,
+   "dy": 0.2,
+   "echelle": 1.1,
+   "variante": ""
+  },
+  {
+   "nom": "second pupitre",
+   "genre": "bureau",
+   "case": [
+    5,
+    3
+   ],
+   "dx": -0.1,
+   "dy": 0.2,
+   "echelle": 1.1,
+   "variante": "b"
+  },
+  {
+   "nom": "tabouret du copiste",
+   "genre": "chaise",
+   "case": [
+    4,
+    4
+   ],
+   "dx": -0.3,
+   "dy": -0.1,
+   "echelle": 0.85,
+   "variante": "b"
+  },
+  {
+   "nom": "chandelles du scriptorium",
+   "genre": "lanterne",
+   "case": [
+    5,
+    5
+   ],
+   "dx": -0.1,
+   "echelle": 0.6,
+   "variante": "c"
+  },
+  {
+   "nom": "banc du chapitre",
+   "genre": "banc",
+   "case": [
+    3,
+    7
+   ],
+   "taille": [
+    1,
+    3
+   ],
+   "angle": 90,
+   "dx": 0.1,
+   "variante": ""
+  },
+  {
+   "nom": "lutrin du chapitre",
+   "genre": "livre",
+   "case": [
+    5,
+    8
+   ],
+   "etat": "fermé",
+   "note": "la règle de l'abbaye ; on n'y parle que par ardoise",
+   "echelle": 0.9
+  },
+  {
+   "nom": "grand livre",
+   "genre": "livre",
+   "case": [
+    4,
+    11
+   ],
+   "etat": "ouvert",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "la chronique de l'abbaye : la première règle est le silence de la cloche d'en bas",
+   "echelle": 1.1
+  },
+  {
+   "nom": "rayonnage de la bibliothèque",
+   "genre": "caisse",
+   "case": [
+    3,
+    12
+   ],
+   "note": "des chroniques plus anciennes, illisibles d'humidité",
+   "echelle": 0.9,
+   "variante": "c"
+  },
+  {
+   "nom": "coffre du trésor",
+   "genre": "coffre",
+   "case": [
+    5,
+    12
+   ],
+   "note": "le trésor de l'abbaye, que Dom Aubin ouvre à la fin : la lanterne de révélation, deux potions de soins, l'or",
+   "cache": true
+  },
+  {
+   "nom": "porte du comptoir",
+   "genre": "porte",
+   "case": [
+    17,
+    4
+   ],
+   "etat": "verrouillée",
+   "note": "serrure difficulté 15, ou la clé qu'Anselme porte au cou"
+  },
+  {
+   "nom": "registres du cellérier",
+   "genre": "bureau",
+   "case": [
+    19,
+    4
+   ],
+   "note": "des dons d'un bienfaiteur de Port-Lumineux, des envois de cire de mer vers la Lisière, la Foire aux Sels et le puits",
+   "dx": 0.3,
+   "echelle": 1.2,
+   "variante": "c"
+  },
+  {
+   "nom": "coffret du cellérier",
+   "genre": "coffre",
+   "case": [
+    20,
+    3
+   ],
+   "etat": "verrouillé",
+   "note": "la lettre au sceau des trois vagues arrivée ce matin : « Sonnez cette nuit. Trois coups. »",
+   "echelle": 0.8
+  },
+  {
+   "nom": "table du réfectoire",
+   "genre": "table",
+   "case": [
+    19,
+    7
+   ],
+   "taille": [
+    1,
+    3
+   ],
+   "angle": 90,
+   "dx": 0.5,
+   "variante": "b"
+  },
+  {
+   "nom": "banc du réfectoire",
+   "genre": "banc",
+   "case": [
+    18,
+    7
+   ],
+   "taille": [
+    1,
+    3
+   ],
+   "angle": 90,
+   "dx": 0.4,
+   "variante": ""
+  },
+  {
+   "nom": "second banc du réfectoire",
+   "genre": "banc",
+   "case": [
+    20,
+    7
+   ],
+   "taille": [
+    1,
+    3
+   ],
+   "angle": 90,
+   "dx": 0.15,
+   "variante": ""
+  },
+  {
+   "nom": "tonneau du réfectoire",
+   "genre": "tonneau",
+   "case": [
+    18,
+    9
+   ],
+   "note": "de la petite bière",
+   "dx": -0.3,
+   "echelle": 0.9
+  },
+  {
+   "nom": "paillasse des hôtes",
+   "genre": "couchage",
+   "case": [
+    18,
+    11
+   ],
+   "etat": "déplié",
+   "dx": 0.2,
+   "echelle": 1.1
+  },
+  {
+   "nom": "seconde paillasse",
+   "genre": "couchage",
+   "case": [
+    20,
+    11
+   ],
+   "etat": "déplié",
+   "dx": -0.1,
+   "echelle": 1.1
+  },
+  {
+   "nom": "coffre des hôtes",
+   "genre": "coffre",
+   "case": [
+    20,
+    12
+   ],
+   "echelle": 0.8,
+   "variante": "b"
+  },
+  {
+   "nom": "lanterne de la porterie",
+   "genre": "lanterne",
+   "case": [
+    10,
+    12
+   ],
+   "dx": 0.3,
+   "echelle": 0.8
+  }
+ ]
+}

@@ -1,0 +1,18 @@
+{
+ "accroche": "Depuis la grande marée, quelque chose gratte sous la trappe de la cave.",
+ "resume": "Une aventure très courte pour essayer la table : une discussion, un jet de compétence, un combat sur la carte, un butin et un passage de niveau. Elle se passe sous la taverne du Fanal, à Brumesel.",
+ "duree": "Quinze à vingt minutes",
+ "joueurs": [
+  1,
+  4
+ ],
+ "niveaux": [
+  1,
+  2
+ ],
+ "ambiance": [
+  "Essai",
+  "Combat court"
+ ],
+ "image": "aventure_essai-la-cave-du-fanal.jpg"
+}

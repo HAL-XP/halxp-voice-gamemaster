@@ -1,0 +1,5745 @@
+[
+ {
+  "en": "Acid Arrow",
+  "niveau": 2,
+  "ecole": "Evocation",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "90 feet",
+  "composantes": "V, S, M (powdered rhubarb leaf)",
+  "duree": "Instantaneous",
+  "attaque": "distance",
+  "degats": "4d4",
+  "type": "Acid",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Acid Splash",
+  "niveau": 0,
+  "ecole": "Evocation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "sauvegarde": "Dexterity",
+  "degats": "1d6",
+  "type": "Acid",
+  "zone": "Sphere",
+  "taille_pieds": 5,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Aid",
+  "niveau": 2,
+  "ecole": "Abjuration",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Druid",
+   "Paladin",
+   "Ranger"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a strip of white cloth)",
+  "duree": "8 hours",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Alarm",
+  "niveau": 1,
+  "ecole": "Abjuration",
+  "classes": [
+   "Ranger",
+   "Wizard"
+  ],
+  "incantation": "1 minute or Ritual",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a bell and silver wire)",
+  "duree": "8 hours",
+  "zone": "Cube",
+  "taille_pieds": 20,
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Alter Self",
+  "niveau": 2,
+  "ecole": "Transmutation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 hour",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Animal Friendship",
+  "niveau": 1,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Druid",
+   "Ranger"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a morsel of food)",
+  "duree": "24 hours",
+  "sauvegarde": "Wisdom",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Animal Messenger",
+  "niveau": 2,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Druid",
+   "Ranger"
+  ],
+  "incantation": "Action or Ritual",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a morsel of food)",
+  "duree": "24 hours",
+  "sauvegarde": "Charisma",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Animal Shapes",
+  "niveau": 8,
+  "ecole": "Transmutation",
+  "classes": [
+   "Druid"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S",
+  "duree": "24 hours",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Animate Dead",
+  "niveau": 3,
+  "ecole": "Necromancy",
+  "classes": [
+   "Cleric",
+   "Wizard"
+  ],
+  "incantation": "1 minute",
+  "portee": "10 feet",
+  "composantes": "V, S, M (a drop of blood, a piece of flesh, and a pinch of bone dust)",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Animate Objects",
+  "niveau": 5,
+  "ecole": "Transmutation",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Antimagic Field",
+  "niveau": 8,
+  "ecole": "Abjuration",
+  "classes": [
+   "Cleric",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S, M (iron filings)",
+  "duree": "Concentration, up to 1 hour",
+  "zone": "Emanation",
+  "taille_pieds": 10,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Antipathy/Sympathy",
+  "niveau": 8,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Druid",
+   "Wizard"
+  ],
+  "incantation": "1 hour",
+  "portee": "60 feet",
+  "composantes": "V, S, M (a mix of vinegar and honey)",
+  "duree": "10 days",
+  "sauvegarde": "Wisdom",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Antilife Shell",
+  "niveau": 5,
+  "ecole": "Abjuration",
+  "classes": [
+   "Druid"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 hour",
+  "sauvegarde": "Wisdom",
+  "zone": "Emanation",
+  "taille_pieds": 10,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Arcane Eye",
+  "niveau": 4,
+  "ecole": "Divination",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a bit of bat fur)",
+  "duree": "Concentration, up to 1 hour",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Arcane Hand",
+  "niveau": 5,
+  "ecole": "Evocation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S, M (an eggshell and a glove)",
+  "duree": "Concentration, up to 1 minute",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Arcane Lock",
+  "niveau": 2,
+  "ecole": "Abjuration",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (gold dust worth 25+ GP, which the spell consumes)",
+  "duree": "Until dispelled",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Arcane Sword",
+  "niveau": 7,
+  "ecole": "Evocation",
+  "classes": [
+   "Bard",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "90 feet",
+  "composantes": "V, S, M (a miniature sword worth 250+ GP)",
+  "duree": "Concentration, up to 1 minute",
+  "attaque": "corps à corps",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Arcanist’s Magic Aura",
+  "niveau": 2,
+  "ecole": "Illusion",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (a small square of silk)",
+  "duree": "24 hours",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Astral Projection",
+  "niveau": 9,
+  "ecole": "Necromancy",
+  "classes": [
+   "Cleric",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "1 hour",
+  "portee": "10 feet",
+  "composantes": "V, S, M (for each of the spell’s targets, one jacinth worth 1,000+ GP and one silver bar worth 100+ GP, all of which the spell consumes)",
+  "duree": "Until dispelled",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Augury",
+  "niveau": 2,
+  "ecole": "Divination",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Wizard"
+  ],
+  "incantation": "1 minute or Ritual",
+  "portee": "Self",
+  "composantes": "V, S, M (specially marked sticks, bones, cards, or other divinatory tokens worth 25+ GP)",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Aura of Life",
+  "niveau": 4,
+  "ecole": "Abjuration",
+  "classes": [
+   "Cleric",
+   "Paladin"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V",
+  "duree": "Concentration, up to 10 minutes",
+  "zone": "Emanation",
+  "taille_pieds": 30,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Awaken",
+  "niveau": 5,
+  "ecole": "Transmutation",
+  "classes": [
+   "Bard",
+   "Druid"
+  ],
+  "incantation": "8 hours",
+  "portee": "Touch",
+  "composantes": "V, S, M (an agate worth 1,000+ GP, which the spell consumes)",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Bane",
+  "niveau": 1,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Warlock"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a drop of blood)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Charisma",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Banishment",
+  "niveau": 4,
+  "ecole": "Abjuration",
+  "classes": [
+   "Cleric",
+   "Paladin",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a pentacle)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Charisma",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Barkskin",
+  "niveau": 2,
+  "ecole": "Transmutation",
+  "classes": [
+   "Druid",
+   "Ranger"
+  ],
+  "incantation": "Bonus Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (a handful of bark)",
+  "duree": "1 hour",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Beacon of Hope",
+  "niveau": 3,
+  "ecole": "Abjuration",
+  "classes": [
+   "Cleric"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Wisdom",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Befuddlement",
+  "niveau": 8,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Druid",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "150 feet",
+  "composantes": "V, S, M (a key ring with no keys)",
+  "duree": "Instantaneous",
+  "sauvegarde": "Intelligence",
+  "degats": "10d12",
+  "type": "Psychic",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Bestow Curse",
+  "niveau": 3,
+  "ecole": "Necromancy",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Wisdom",
+  "degats": "1d8",
+  "type": "Necrotic",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Black Tentacles",
+  "niveau": 4,
+  "ecole": "Conjuration",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "90 feet",
+  "composantes": "V, S, M (a tentacle)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Strength",
+  "degats": "3d6",
+  "type": "Bludgeoning",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Blade Barrier",
+  "niveau": 6,
+  "ecole": "Evocation",
+  "classes": [
+   "Cleric"
+  ],
+  "incantation": "Action",
+  "portee": "90 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 10 minutes",
+  "sauvegarde": "Dexterity",
+  "degats": "6d10",
+  "type": "Force",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Bless",
+  "niveau": 1,
+  "ecole": "Enchantment",
+  "classes": [
+   "Cleric",
+   "Paladin"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a Holy Symbol worth 5+ GP)",
+  "duree": "Concentration, up to 1 minute",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Blight",
+  "niveau": 4,
+  "ecole": "Necromancy",
+  "classes": [
+   "Druid",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "sauvegarde": "Constitution",
+  "degats": "8d8",
+  "type": "Necrotic",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Blindness/Deafness",
+  "niveau": 2,
+  "ecole": "Transmutation",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V",
+  "duree": "1 minute",
+  "sauvegarde": "Constitution",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Blink",
+  "niveau": 3,
+  "ecole": "Transmutation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "1 minute",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Blur",
+  "niveau": 2,
+  "ecole": "Illusion",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V",
+  "duree": "Concentration, up to 1 minute",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Burning Hands",
+  "niveau": 1,
+  "ecole": "Evocation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "sauvegarde": "Dexterity",
+  "degats": "3d6",
+  "type": "Fire",
+  "zone": "Cone",
+  "taille_pieds": 15,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Call Lightning",
+  "niveau": 3,
+  "ecole": "Conjuration",
+  "classes": [
+   "Druid"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 10 minutes",
+  "sauvegarde": "Dexterity",
+  "degats": "3d10",
+  "type": "Lightning",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Calm Emotions",
+  "niveau": 2,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Cleric"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Charisma",
+  "zone": "Sphere",
+  "taille_pieds": 20,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Chain Lightning",
+  "niveau": 6,
+  "ecole": "Evocation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "150 feet",
+  "composantes": "V, S, M (three silver pins)",
+  "duree": "Instantaneous",
+  "sauvegarde": "Dexterity",
+  "degats": "10d8",
+  "type": "Lightning",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Charm Monster",
+  "niveau": 4,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Druid",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S",
+  "duree": "1 hour",
+  "sauvegarde": "Wisdom",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Charm Person",
+  "niveau": 1,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Druid",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S",
+  "duree": "1 hour",
+  "sauvegarde": "Wisdom",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Chill Touch",
+  "niveau": 0,
+  "ecole": "Necromancy",
+  "classes": [
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "attaque": "corps à corps",
+  "degats": "1d10",
+  "type": "Necrotic",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Chromatic Orb",
+  "niveau": 1,
+  "ecole": "Evocation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "90 feet",
+  "composantes": "V, S, M (a diamond worth 50+ GP)",
+  "duree": "Instantaneous",
+  "attaque": "distance",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Circle of Death",
+  "niveau": 6,
+  "ecole": "Necromancy",
+  "classes": [
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "150 feet",
+  "composantes": "V, S, M (the powder of a crushed black pearl worth 500+ GP)",
+  "duree": "Instantaneous",
+  "sauvegarde": "Constitution",
+  "degats": "8d8",
+  "type": "Necrotic",
+  "zone": "Sphere",
+  "taille_pieds": 60,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Clairvoyance",
+  "niveau": 3,
+  "ecole": "Divination",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "10 minutes",
+  "portee": "1 mile",
+  "composantes": "V, S, M (a focus worth 100+ GP, either a jeweled horn for hearing or a glass eye for seeing)",
+  "duree": "Concentration, up to 10 minutes",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Clone",
+  "niveau": 8,
+  "ecole": "Necromancy",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "1 hour",
+  "portee": "Touch",
+  "composantes": "V, S, M (a diamond worth 1,000+ GP, which the spell consumes, and a sealable vessel worth 2,000+ GP that is large enough to hold the creature being cloned)",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Cloudkill",
+  "niveau": 5,
+  "ecole": "Conjuration",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 10 minutes",
+  "sauvegarde": "Constitution",
+  "degats": "5d8",
+  "type": "Poison",
+  "zone": "Sphere",
+  "taille_pieds": 20,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Color Spray",
+  "niveau": 1,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S, M (a pinch of colorful sand)",
+  "duree": "Instantaneous",
+  "sauvegarde": "Constitution",
+  "zone": "Cone",
+  "taille_pieds": 15,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Command",
+  "niveau": 1,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Paladin"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V",
+  "duree": "Instantaneous",
+  "sauvegarde": "Wisdom",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Commune",
+  "niveau": 5,
+  "ecole": "Divination",
+  "classes": [
+   "Cleric"
+  ],
+  "incantation": "1 minute or Ritual",
+  "portee": "Self",
+  "composantes": "V, S, M (incense)",
+  "duree": "1 minute",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Commune with Nature",
+  "niveau": 5,
+  "ecole": "Divination",
+  "classes": [
+   "Druid",
+   "Ranger"
+  ],
+  "incantation": "1 minute or Ritual",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Comprehend Languages",
+  "niveau": 1,
+  "ecole": "Divination",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action or Ritual",
+  "portee": "Self",
+  "composantes": "V, S, M (a pinch of soot and salt)",
+  "duree": "1 hour",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Compulsion",
+  "niveau": 4,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Wisdom",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Cone of Cold",
+  "niveau": 5,
+  "ecole": "Evocation",
+  "classes": [
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S, M (a small crystal or glass cone)",
+  "duree": "Instantaneous",
+  "sauvegarde": "Constitution",
+  "degats": "8d8",
+  "type": "Cold",
+  "zone": "Cone",
+  "taille_pieds": 60,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Confusion",
+  "niveau": 4,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "90 feet",
+  "composantes": "V, S, M (three nut shells)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Wisdom",
+  "zone": "Sphere",
+  "taille_pieds": 10,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Conjure Animals",
+  "niveau": 3,
+  "ecole": "Conjuration",
+  "classes": [
+   "Druid",
+   "Ranger"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 10 minutes",
+  "sauvegarde": "Strength",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Conjure Celestial",
+  "niveau": 7,
+  "ecole": "Conjuration",
+  "classes": [
+   "Cleric"
+  ],
+  "incantation": "Action",
+  "portee": "90 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 10 minutes",
+  "sauvegarde": "Dexterity",
+  "degats": "6d12",
+  "type": "Radiant",
+  "zone": "Cylinder",
+  "taille_pieds": 10,
+  "soins": "4d12",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Conjure Elemental",
+  "niveau": 5,
+  "ecole": "Conjuration",
+  "classes": [
+   "Druid",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 10 minutes",
+  "sauvegarde": "Dexterity",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Conjure Fey",
+  "niveau": 6,
+  "ecole": "Conjuration",
+  "classes": [
+   "Druid"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 10 minutes",
+  "attaque": "corps à corps",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Conjure Minor Elementals",
+  "niveau": 4,
+  "ecole": "Conjuration",
+  "classes": [
+   "Druid",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 10 minutes",
+  "zone": "Emanation",
+  "taille_pieds": 15,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Conjure Woodland Beings",
+  "niveau": 4,
+  "ecole": "Conjuration",
+  "classes": [
+   "Druid",
+   "Ranger"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 10 minutes",
+  "sauvegarde": "Wisdom",
+  "degats": "5d8",
+  "type": "Force",
+  "zone": "Emanation",
+  "taille_pieds": 10,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Contact Other Plane",
+  "niveau": 5,
+  "ecole": "Divination",
+  "classes": [
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "1 minute or Ritual",
+  "portee": "Self",
+  "composantes": "V",
+  "duree": "1 minute",
+  "sauvegarde": "Intelligence",
+  "degats": "6d6",
+  "type": "Psychic",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Contagion",
+  "niveau": 5,
+  "ecole": "Necromancy",
+  "classes": [
+   "Cleric",
+   "Druid"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S",
+  "duree": "7 days",
+  "sauvegarde": "Constitution",
+  "degats": "11d8",
+  "type": "Necrotic",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Contingency",
+  "niveau": 6,
+  "ecole": "Abjuration",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "10 minutes",
+  "portee": "Self",
+  "composantes": "V, S, M (a gem-encrusted statuette of yourself worth 1,500+ GP)",
+  "duree": "10 days",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Continual Flame",
+  "niveau": 2,
+  "ecole": "Evocation",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (ruby dust worth 50+ GP, which the spell consumes)",
+  "duree": "Until dispelled",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Control Water",
+  "niveau": 4,
+  "ecole": "Transmutation",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "300 feet",
+  "composantes": "V, S, M (a mixture of water and dust)",
+  "duree": "Concentration, up to 10 minutes",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Control Weather",
+  "niveau": 8,
+  "ecole": "Transmutation",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Wizard"
+  ],
+  "incantation": "10 minutes",
+  "portee": "Self",
+  "composantes": "V, S, M (burning incense)",
+  "duree": "Concentration, up to 8 hours",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Counterspell",
+  "niveau": 3,
+  "ecole": "Abjuration",
+  "classes": [
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Reaction, which you take when you see a creature within 60 feet of yourself casting a spell with Verbal, Somatic, or Material components",
+  "portee": "60 feet",
+  "composantes": "S",
+  "duree": "Instantaneous",
+  "sauvegarde": "Constitution",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Create Food and Water",
+  "niveau": 3,
+  "ecole": "Conjuration",
+  "classes": [
+   "Cleric",
+   "Paladin"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Create or Destroy Water",
+  "niveau": 1,
+  "ecole": "Transmutation",
+  "classes": [
+   "Cleric",
+   "Druid"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a mix of water and sand)",
+  "duree": "Instantaneous",
+  "zone": "Cube",
+  "taille_pieds": 30,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Create Undead",
+  "niveau": 6,
+  "ecole": "Necromancy",
+  "classes": [
+   "Cleric",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "1 minute",
+  "portee": "10 feet",
+  "composantes": "V, S, M (one 150+ GP black onyx stone for each corpse)",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Creation",
+  "niveau": 5,
+  "ecole": "Illusion",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "1 minute",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a paintbrush)",
+  "duree": "Special",
+  "zone": "Cube",
+  "taille_pieds": 5,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Cure Wounds",
+  "niveau": 1,
+  "ecole": "Abjuration",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Druid",
+   "Paladin",
+   "Ranger"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "soins": "2d8",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Dancing Lights",
+  "niveau": 0,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S, M (a bit of phosphorus)",
+  "duree": "Concentration, up to 1 minute",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Darkness",
+  "niveau": 2,
+  "ecole": "Evocation",
+  "classes": [
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, M (bat fur and a piece of coal)",
+  "duree": "Concentration, up to 10 minutes",
+  "zone": "Sphere",
+  "taille_pieds": 15,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Darkvision",
+  "niveau": 2,
+  "ecole": "Transmutation",
+  "classes": [
+   "Druid",
+   "Ranger",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (a dried carrot)",
+  "duree": "8 hours",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Daylight",
+  "niveau": 3,
+  "ecole": "Evocation",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Paladin",
+   "Ranger",
+   "Sorcerer"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "1 hour",
+  "zone": "Sphere",
+  "taille_pieds": 60,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Death Ward",
+  "niveau": 4,
+  "ecole": "Abjuration",
+  "classes": [
+   "Cleric",
+   "Paladin"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S",
+  "duree": "8 hours",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Delayed Blast Fireball",
+  "niveau": 7,
+  "ecole": "Evocation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "150 feet",
+  "composantes": "V, S, M (a ball of bat guano and sulfur)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Dexterity",
+  "zone": "Sphere",
+  "taille_pieds": 20,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Demiplane",
+  "niveau": 8,
+  "ecole": "Conjuration",
+  "classes": [
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "S",
+  "duree": "1 hour",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Detect Evil and Good",
+  "niveau": 1,
+  "ecole": "Divination",
+  "classes": [
+   "Cleric",
+   "Paladin"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 10 minutes",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Detect Magic",
+  "niveau": 1,
+  "ecole": "Divination",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Druid",
+   "Paladin",
+   "Ranger",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action or Ritual",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 10 minutes",
+  "concentration": true,
+  "rituel": true
+ },
+ {
+  "en": "Detect Poison and Disease",
+  "niveau": 1,
+  "ecole": "Divination",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Paladin",
+   "Ranger"
+  ],
+  "incantation": "Action or Ritual",
+  "portee": "Self",
+  "composantes": "V, S, M (a yew leaf)",
+  "duree": "Concentration, up to 10 minutes",
+  "concentration": true,
+  "rituel": true
+ },
+ {
+  "en": "Detect Thoughts",
+  "niveau": 2,
+  "ecole": "Divination",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S, M (1 Copper Piece)",
+  "duree": "Concentration, up to 1 minute",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Dimension Door",
+  "niveau": 4,
+  "ecole": "Conjuration",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "500 feet",
+  "composantes": "V",
+  "duree": "Instantaneous",
+  "degats": "4d6",
+  "type": "Force",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Disguise Self",
+  "niveau": 1,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "1 hour",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Disintegrate",
+  "niveau": 6,
+  "ecole": "Transmutation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S, M (a lodestone and dust)",
+  "duree": "Instantaneous",
+  "sauvegarde": "Dexterity",
+  "degats": "10d6+40",
+  "type": "Force",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Dispel Evil and Good",
+  "niveau": 5,
+  "ecole": "Abjuration",
+  "classes": [
+   "Cleric",
+   "Paladin"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S, M (powdered silver and iron)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Charisma",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Dispel Magic",
+  "niveau": 3,
+  "ecole": "Abjuration",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Druid",
+   "Paladin",
+   "Ranger",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Dissonant Whispers",
+  "niveau": 1,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V",
+  "duree": "Instantaneous",
+  "sauvegarde": "Wisdom",
+  "degats": "3d6",
+  "type": "Psychic",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Divination",
+  "niveau": 4,
+  "ecole": "Divination",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Wizard"
+  ],
+  "incantation": "Action or Ritual",
+  "portee": "Self",
+  "composantes": "V, S, M (incense worth 25+ GP, which the spell consumes)",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Divine Favor",
+  "niveau": 1,
+  "ecole": "Transmutation",
+  "classes": [
+   "Paladin"
+  ],
+  "incantation": "Bonus Action",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "1 minute",
+  "degats": "1d4",
+  "type": "Radiant",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Divine Smite",
+  "niveau": 1,
+  "ecole": "Evocation",
+  "classes": [
+   "Paladin"
+  ],
+  "incantation": "Bonus Action, which you take immediately after hitting a target with a Melee weapon or an Unarmed Strike",
+  "portee": "Self",
+  "composantes": "V",
+  "duree": "Instantaneous",
+  "degats": "2d8",
+  "type": "Radiant",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Divine Word",
+  "niveau": 7,
+  "ecole": "Evocation",
+  "classes": [
+   "Cleric"
+  ],
+  "incantation": "Bonus Action",
+  "portee": "30 feet",
+  "composantes": "V",
+  "duree": "Instantaneous",
+  "sauvegarde": "Charisma",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Dominate Beast",
+  "niveau": 4,
+  "ecole": "Enchantment",
+  "classes": [
+   "Druid",
+   "Ranger",
+   "Sorcerer"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Wisdom",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Dominate Monster",
+  "niveau": 8,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 hour",
+  "sauvegarde": "Wisdom",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Dominate Person",
+  "niveau": 5,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Wisdom",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Dragon’s Breath",
+  "niveau": 2,
+  "ecole": "Transmutation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Bonus Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (a hot pepper)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Dexterity",
+  "zone": "Cone",
+  "taille_pieds": 15,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Dream",
+  "niveau": 5,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "1 minute",
+  "portee": "Special",
+  "composantes": "V, S, M (a handful of sand)",
+  "duree": "8 hours",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Druidcraft",
+  "niveau": 0,
+  "ecole": "Transmutation",
+  "classes": [
+   "Druid"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "zone": "Cube",
+  "taille_pieds": 5,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Earthquake",
+  "niveau": 8,
+  "ecole": "Transmutation",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Sorcerer"
+  ],
+  "incantation": "Action",
+  "portee": "500 feet",
+  "composantes": "V, S, M (a fractured rock)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Dexterity",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Eldritch Blast",
+  "niveau": 0,
+  "ecole": "Evocation",
+  "classes": [
+   "Warlock"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "attaque": "distance",
+  "degats": "1d10",
+  "type": "Force",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Elementalism",
+  "niveau": 0,
+  "ecole": "Transmutation",
+  "classes": [
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "zone": "Cube",
+  "taille_pieds": 5,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Enhance Ability",
+  "niveau": 2,
+  "ecole": "Transmutation",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Druid",
+   "Ranger",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (fur or a feather)",
+  "duree": "Concentration, up to 1 hour",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Enlarge/Reduce",
+  "niveau": 2,
+  "ecole": "Transmutation",
+  "classes": [
+   "Bard",
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a pinch of powdered iron)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Constitution",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Ensnaring Strike",
+  "niveau": 1,
+  "ecole": "Conjuration",
+  "classes": [
+   "Ranger"
+  ],
+  "incantation": "Bonus Action, which you take immediately after hitting a creature with a weapon",
+  "portee": "Self",
+  "composantes": "V",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Strength",
+  "degats": "1d6",
+  "type": "Piercing",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Entangle",
+  "niveau": 1,
+  "ecole": "Conjuration",
+  "classes": [
+   "Druid",
+   "Ranger"
+  ],
+  "incantation": "Action",
+  "portee": "90 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Strength",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Enthrall",
+  "niveau": 2,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Warlock"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Wisdom",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Etherealness",
+  "niveau": 7,
+  "ecole": "Conjuration",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "Up to 8 hours",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Expeditious Retreat",
+  "niveau": 1,
+  "ecole": "Transmutation",
+  "classes": [
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Bonus Action",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 10 minutes",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Eyebite",
+  "niveau": 6,
+  "ecole": "Necromancy",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Wisdom",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Fabricate",
+  "niveau": 4,
+  "ecole": "Transmutation",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "10 minutes",
+  "portee": "120 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "zone": "Cube",
+  "taille_pieds": 10,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Faerie Fire",
+  "niveau": 1,
+  "ecole": "Evocation",
+  "classes": [
+   "Bard",
+   "Druid"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Dexterity",
+  "zone": "Cube",
+  "taille_pieds": 20,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Faithful Hound",
+  "niveau": 4,
+  "ecole": "Conjuration",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a silver whistle)",
+  "duree": "8 hours",
+  "sauvegarde": "Dexterity",
+  "degats": "4d8",
+  "type": "Force",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "False Life",
+  "niveau": 1,
+  "ecole": "Necromancy",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S, M (a drop of alcohol)",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Fear",
+  "niveau": 3,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S, M (a white feather)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Wisdom",
+  "zone": "Cone",
+  "taille_pieds": 30,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Feather Fall",
+  "niveau": 1,
+  "ecole": "Transmutation",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Reaction, which you take when you or a creature you can see within 60 feet of you falls",
+  "portee": "60 feet",
+  "composantes": "V, M (a small feather or piece of down)",
+  "duree": "1 minute",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Find Familiar",
+  "niveau": 1,
+  "ecole": "Conjuration",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "1 hour or Ritual",
+  "portee": "10 feet",
+  "composantes": "V, S, M (burning incense worth 10+ GP, which the spell consumes)",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Find Steed",
+  "niveau": 2,
+  "ecole": "Conjuration",
+  "classes": [
+   "Paladin"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Find Traps",
+  "niveau": 2,
+  "ecole": "Divination",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Ranger"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Finger of Death",
+  "niveau": 7,
+  "ecole": "Necromancy",
+  "classes": [
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "sauvegarde": "Constitution",
+  "degats": "7d8+30",
+  "type": "Necrotic",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Fireball",
+  "niveau": 3,
+  "ecole": "Evocation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "150 feet",
+  "composantes": "V, S, M (a ball of bat guano and sulfur)",
+  "duree": "Instantaneous",
+  "sauvegarde": "Dexterity",
+  "degats": "8d6",
+  "type": "Fire",
+  "zone": "Sphere",
+  "taille_pieds": 20,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Find the Path",
+  "niveau": 6,
+  "ecole": "Divination",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Druid"
+  ],
+  "incantation": "1 minute",
+  "portee": "Self",
+  "composantes": "V, S, M (a set of divination tools—such as cards or runes—worth 100+ GP)",
+  "duree": "Concentration, up to 1 day",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Fire Bolt",
+  "niveau": 0,
+  "ecole": "Evocation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "attaque": "distance",
+  "degats": "1d10",
+  "type": "Fire",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Fire Shield",
+  "niveau": 4,
+  "ecole": "Evocation",
+  "classes": [
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S, M (a bit of phosphorus or a firefly)",
+  "duree": "10 minutes",
+  "degats": "2d8",
+  "type": "Fire",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Fire Storm",
+  "niveau": 7,
+  "ecole": "Evocation",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Sorcerer"
+  ],
+  "incantation": "Action",
+  "portee": "150 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "sauvegarde": "Dexterity",
+  "degats": "7d10",
+  "type": "Fire",
+  "zone": "Cube",
+  "taille_pieds": 10,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Flame Blade",
+  "niveau": 2,
+  "ecole": "Evocation",
+  "classes": [
+   "Druid",
+   "Sorcerer"
+  ],
+  "incantation": "Bonus Action",
+  "portee": "Self",
+  "composantes": "V, S, M (a sumac leaf)",
+  "duree": "Concentration, up to 10 minutes",
+  "attaque": "corps à corps",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Flame Strike",
+  "niveau": 5,
+  "ecole": "Evocation",
+  "classes": [
+   "Cleric"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S, M (a pinch of sulfur)",
+  "duree": "Instantaneous",
+  "sauvegarde": "Dexterity",
+  "degats": "5d6",
+  "type": "Fire",
+  "zone": "Cylinder",
+  "taille_pieds": 10,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Flaming Sphere",
+  "niveau": 2,
+  "ecole": "Conjuration",
+  "classes": [
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S, M (a ball of wax)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Dexterity",
+  "degats": "2d6",
+  "type": "Fire",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Flesh to Stone",
+  "niveau": 6,
+  "ecole": "Transmutation",
+  "classes": [
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S, M (a cockatrice feather)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Constitution",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Floating Disk",
+  "niveau": 1,
+  "ecole": "Conjuration",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "Action or Ritual",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a drop of mercury)",
+  "duree": "1 hour",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Fly",
+  "niveau": 3,
+  "ecole": "Transmutation",
+  "classes": [
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (a feather)",
+  "duree": "Concentration, up to 10 minutes",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Fog Cloud",
+  "niveau": 1,
+  "ecole": "Conjuration",
+  "classes": [
+   "Druid",
+   "Ranger",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 hour",
+  "zone": "Sphere",
+  "taille_pieds": 20,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Forbiddance",
+  "niveau": 6,
+  "ecole": "Abjuration",
+  "classes": [
+   "Cleric"
+  ],
+  "incantation": "10 minutes or Ritual",
+  "portee": "Touch",
+  "composantes": "V, S, M (ruby dust worth 1,000+ GP)",
+  "duree": "1 day",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Forcecage",
+  "niveau": 7,
+  "ecole": "Evocation",
+  "classes": [
+   "Bard",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "100 feet",
+  "composantes": "V, S, M (ruby dust worth 1,500+ GP, which the spell consumes)",
+  "duree": "Concentration, up to 1 hour",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Foresight",
+  "niveau": 9,
+  "ecole": "Divination",
+  "classes": [
+   "Bard",
+   "Druid",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "1 minute",
+  "portee": "Touch",
+  "composantes": "V, S, M (a hummingbird feather)",
+  "duree": "8 hours",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Freedom of Movement",
+  "niveau": 4,
+  "ecole": "Abjuration",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Druid",
+   "Ranger"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (a leather strap)",
+  "duree": "1 hour",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Freezing Sphere",
+  "niveau": 6,
+  "ecole": "Evocation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "300 feet",
+  "composantes": "V, S, M (a miniature crystal sphere)",
+  "duree": "Instantaneous",
+  "sauvegarde": "Constitution",
+  "degats": "10d6",
+  "type": "Cold",
+  "zone": "Sphere",
+  "taille_pieds": 60,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Gaseous Form",
+  "niveau": 3,
+  "ecole": "Transmutation",
+  "classes": [
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (a bit of gauze)",
+  "duree": "Concentration, up to 1 hour",
+  "sauvegarde": "Constitution",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Gate",
+  "niveau": 9,
+  "ecole": "Conjuration",
+  "classes": [
+   "Cleric",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S, M (a diamond worth 5,000+ GP)",
+  "duree": "Concentration, up to 1 minute",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Geas",
+  "niveau": 5,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Druid",
+   "Paladin",
+   "Wizard"
+  ],
+  "incantation": "1 minute",
+  "portee": "60 feet",
+  "composantes": "V",
+  "duree": "30 days",
+  "sauvegarde": "Wisdom",
+  "degats": "5d10",
+  "type": "Psychic",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Gentle Repose",
+  "niveau": 2,
+  "ecole": "Necromancy",
+  "classes": [
+   "Cleric",
+   "Paladin",
+   "Wizard"
+  ],
+  "incantation": "Action or Ritual",
+  "portee": "Touch",
+  "composantes": "V, S, M (2 Copper Pieces, which the spell consumes)",
+  "duree": "10 days",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Giant Insect",
+  "niveau": 4,
+  "ecole": "Conjuration",
+  "classes": [
+   "Druid"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 10 minutes",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Glibness",
+  "niveau": 8,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Warlock"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V",
+  "duree": "1 hour",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Globe of Invulnerability",
+  "niveau": 6,
+  "ecole": "Abjuration",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S, M (a glass bead)",
+  "duree": "Concentration, up to 1 minute",
+  "zone": "Emanation",
+  "taille_pieds": 10,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Glyph of Warding",
+  "niveau": 3,
+  "ecole": "Abjuration",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Wizard"
+  ],
+  "incantation": "1 hour",
+  "portee": "Touch",
+  "composantes": "V, S, M (powdered diamond worth 200+ GP, which the spell consumes)",
+  "duree": "Until dispelled or triggered",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Goodberry",
+  "niveau": 1,
+  "ecole": "Conjuration",
+  "classes": [
+   "Druid",
+   "Ranger"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S, M (a sprig of mistletoe)",
+  "duree": "24 hours",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Grease",
+  "niveau": 1,
+  "ecole": "Conjuration",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S, M (a bit of pork rind or butter)",
+  "duree": "1 minute",
+  "sauvegarde": "Dexterity",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Greater Invisibility",
+  "niveau": 4,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Greater Restoration",
+  "niveau": 5,
+  "ecole": "Abjuration",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Druid",
+   "Paladin",
+   "Ranger"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (diamond dust worth 100+ GP, which the spell consumes)",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Guardian of Faith",
+  "niveau": 4,
+  "ecole": "Conjuration",
+  "classes": [
+   "Cleric"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V",
+  "duree": "8 hours",
+  "sauvegarde": "Dexterity",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Guards and Wards",
+  "niveau": 6,
+  "ecole": "Abjuration",
+  "classes": [
+   "Bard",
+   "Wizard"
+  ],
+  "incantation": "1 hour",
+  "portee": "Touch",
+  "composantes": "V, S, M (a silver rod worth 10+ GP)",
+  "duree": "24 hours",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Guidance",
+  "niveau": 0,
+  "ecole": "Divination",
+  "classes": [
+   "Cleric",
+   "Druid"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Guiding Bolt",
+  "niveau": 1,
+  "ecole": "Evocation",
+  "classes": [
+   "Cleric"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S",
+  "duree": "1 round",
+  "attaque": "distance",
+  "degats": "4d6",
+  "type": "Radiant",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Gust of Wind",
+  "niveau": 2,
+  "ecole": "Evocation",
+  "classes": [
+   "Druid",
+   "Ranger",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S, M (a legume seed)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Strength",
+  "zone": "Line",
+  "taille_pieds": 60,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Hallow",
+  "niveau": 5,
+  "ecole": "Abjuration",
+  "classes": [
+   "Cleric"
+  ],
+  "incantation": "24 hours",
+  "portee": "Touch",
+  "composantes": "V, S, M (incense worth 1,000+ GP, which the spell consumes)",
+  "duree": "Until dispelled",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Hallucinatory Terrain",
+  "niveau": 4,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Druid",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "10 minutes",
+  "portee": "300 feet",
+  "composantes": "V, S, M (a mushroom)",
+  "duree": "24 hours",
+  "zone": "Cube",
+  "taille_pieds": 150,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Harm",
+  "niveau": 6,
+  "ecole": "Necromancy",
+  "classes": [
+   "Cleric"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "sauvegarde": "Constitution",
+  "degats": "14d6",
+  "type": "Necrotic",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Haste",
+  "niveau": 3,
+  "ecole": "Transmutation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a shaving of licorice root)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Dexterity",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Heal",
+  "niveau": 6,
+  "ecole": "Abjuration",
+  "classes": [
+   "Cleric",
+   "Druid"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Healing Word",
+  "niveau": 1,
+  "ecole": "Abjuration",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Druid"
+  ],
+  "incantation": "Bonus Action",
+  "portee": "60 feet",
+  "composantes": "V",
+  "duree": "Instantaneous",
+  "soins": "2d4",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Heat Metal",
+  "niveau": 2,
+  "ecole": "Transmutation",
+  "classes": [
+   "Bard",
+   "Druid"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S, M (a piece of iron and a flame)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Constitution",
+  "degats": "2d8",
+  "type": "Fire",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Hellish Rebuke",
+  "niveau": 1,
+  "ecole": "Evocation",
+  "classes": [
+   "Warlock"
+  ],
+  "incantation": "Reaction, which you take in response to taking damage from a creature that you can see within 60 feet of yourself",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "sauvegarde": "Dexterity",
+  "degats": "2d10",
+  "type": "Fire",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Heroes’ Feast",
+  "niveau": 6,
+  "ecole": "Conjuration",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Druid"
+  ],
+  "incantation": "10 minutes",
+  "portee": "Self",
+  "composantes": "V, S, M (a gem-encrusted bowl worth 1,000+ GP, which the spell consumes)",
+  "duree": "Instantaneous",
+  "zone": "Cube",
+  "taille_pieds": 10,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Heroism",
+  "niveau": 1,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Paladin"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Hex",
+  "niveau": 1,
+  "ecole": "Enchantment",
+  "classes": [
+   "Warlock"
+  ],
+  "incantation": "Bonus Action",
+  "portee": "90 feet",
+  "composantes": "V, S, M (the petrified eye of a newt)",
+  "duree": "Concentration, up to 1 hour",
+  "degats": "1d6",
+  "type": "Necrotic",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Hideous Laughter",
+  "niveau": 1,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a tart and a feather)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Wisdom",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Hold Monster",
+  "niveau": 5,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "90 feet",
+  "composantes": "V, S, M (a straight piece of iron)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Wisdom",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Hold Person",
+  "niveau": 2,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Druid",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S, M (a straight piece of iron)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Wisdom",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Holy Aura",
+  "niveau": 8,
+  "ecole": "Abjuration",
+  "classes": [
+   "Cleric"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S, M (a reliquary worth 1,000+ GP)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Constitution",
+  "zone": "Emanation",
+  "taille_pieds": 30,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Hunter’s Mark",
+  "niveau": 1,
+  "ecole": "Divination",
+  "classes": [
+   "Ranger"
+  ],
+  "incantation": "Bonus Action",
+  "portee": "90 feet",
+  "composantes": "V",
+  "duree": "Concentration, up to 1 hour",
+  "degats": "1d6",
+  "type": "Force",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Hypnotic Pattern",
+  "niveau": 3,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "S, M (a pinch of confetti)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Wisdom",
+  "zone": "Cube",
+  "taille_pieds": 30,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Ice Knife",
+  "niveau": 1,
+  "ecole": "Conjuration",
+  "classes": [
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "S, M (a drop of water or a piece of ice)",
+  "duree": "Instantaneous",
+  "sauvegarde": "Dexterity",
+  "attaque": "distance",
+  "degats": "1d10",
+  "type": "Piercing",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Ice Storm",
+  "niveau": 4,
+  "ecole": "Evocation",
+  "classes": [
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "300 feet",
+  "composantes": "V, S, M (a mitten)",
+  "duree": "Instantaneous",
+  "sauvegarde": "Dexterity",
+  "degats": "2d10",
+  "type": "Bludgeoning",
+  "zone": "Cylinder",
+  "taille_pieds": 20,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Identify",
+  "niveau": 1,
+  "ecole": "Divination",
+  "classes": [
+   "Bard",
+   "Wizard"
+  ],
+  "incantation": "1 minute or Ritual",
+  "portee": "Touch",
+  "composantes": "V, S, M (a pearl worth 100+ GP)",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Illusory Script",
+  "niveau": 1,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "1 minute or Ritual",
+  "portee": "Touch",
+  "composantes": "S, M (ink worth 10+ GP, which the spell consumes)",
+  "duree": "10 days",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Imprisonment",
+  "niveau": 9,
+  "ecole": "Abjuration",
+  "classes": [
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "1 minute",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a statuette of the target worth 5,000+ GP)",
+  "duree": "Until dispelled",
+  "sauvegarde": "Wisdom",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Incendiary Cloud",
+  "niveau": 8,
+  "ecole": "Conjuration",
+  "classes": [
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "150 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Dexterity",
+  "degats": "10d8",
+  "type": "Fire",
+  "zone": "Sphere",
+  "taille_pieds": 20,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Inflict Wounds",
+  "niveau": 1,
+  "ecole": "Necromancy",
+  "classes": [
+   "Cleric"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "sauvegarde": "Constitution",
+  "degats": "2d10",
+  "type": "Necrotic",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Insect Plague",
+  "niveau": 5,
+  "ecole": "Conjuration",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Sorcerer"
+  ],
+  "incantation": "Action",
+  "portee": "300 feet",
+  "composantes": "V, S, M (a locust)",
+  "duree": "Concentration, up to 10 minutes",
+  "sauvegarde": "Constitution",
+  "degats": "4d10",
+  "type": "Piercing",
+  "zone": "Sphere",
+  "taille_pieds": 20,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Instant Summons",
+  "niveau": 6,
+  "ecole": "Conjuration",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "1 minute or Ritual",
+  "portee": "Touch",
+  "composantes": "V, S, M (a sapphire worth 1,000+ GP)",
+  "duree": "Until dispelled",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Irresistible Dance",
+  "niveau": 6,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Wisdom",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Invisibility",
+  "niveau": 2,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (an eyelash in gum arabic)",
+  "duree": "Concentration, up to 1 hour",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Jump",
+  "niveau": 1,
+  "ecole": "Transmutation",
+  "classes": [
+   "Druid",
+   "Ranger",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Bonus Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (a grasshopper’s hind leg)",
+  "duree": "1 minute",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Knock",
+  "niveau": 2,
+  "ecole": "Transmutation",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Legend Lore",
+  "niveau": 5,
+  "ecole": "Divination",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Wizard"
+  ],
+  "incantation": "10 minutes",
+  "portee": "Self",
+  "composantes": "V, S, M (incense worth 250+ GP, which the spell consumes, and four ivory strips worth 50+ GP each)",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Lesser Restoration",
+  "niveau": 2,
+  "ecole": "Abjuration",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Druid",
+   "Paladin",
+   "Ranger"
+  ],
+  "incantation": "Bonus Action",
+  "portee": "Touch",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Levitate",
+  "niveau": 2,
+  "ecole": "Transmutation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S, M (a metal spring)",
+  "duree": "Concentration, up to 10 minutes",
+  "sauvegarde": "Constitution",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Light",
+  "niveau": 0,
+  "ecole": "Evocation",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, M (a firefly or phosphorescent moss)",
+  "duree": "1 hour",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Lightning Bolt",
+  "niveau": 3,
+  "ecole": "Evocation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S, M (a bit of fur and a crystal rod)",
+  "duree": "Instantaneous",
+  "sauvegarde": "Dexterity",
+  "degats": "8d6",
+  "type": "Lightning",
+  "zone": "Line",
+  "taille_pieds": 100,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Locate Animals or Plants",
+  "niveau": 2,
+  "ecole": "Divination",
+  "classes": [
+   "Bard",
+   "Druid",
+   "Ranger"
+  ],
+  "incantation": "Action or Ritual",
+  "portee": "Self",
+  "composantes": "V, S, M (fur from a bloodhound)",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Locate Creature",
+  "niveau": 4,
+  "ecole": "Divination",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Druid",
+   "Paladin",
+   "Ranger",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S, M (fur from a bloodhound)",
+  "duree": "Concentration, up to 1 hour",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Locate Object",
+  "niveau": 2,
+  "ecole": "Divination",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Druid",
+   "Paladin",
+   "Ranger",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S, M (a forked twig)",
+  "duree": "Concentration, up to 10 minutes",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Longstrider",
+  "niveau": 1,
+  "ecole": "Transmutation",
+  "classes": [
+   "Bard",
+   "Druid",
+   "Ranger",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (a pinch of dirt)",
+  "duree": "1 hour",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Mage Armor",
+  "niveau": 1,
+  "ecole": "Abjuration",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (a piece of cured leather)",
+  "duree": "8 hours",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Mage Hand",
+  "niveau": 0,
+  "ecole": "Conjuration",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S",
+  "duree": "1 minute",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Magic Circle",
+  "niveau": 3,
+  "ecole": "Abjuration",
+  "classes": [
+   "Cleric",
+   "Paladin",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "1 minute",
+  "portee": "10 feet",
+  "composantes": "V, S, M (salt and powdered silver worth 100+ GP, which the spell consumes)",
+  "duree": "1 hour",
+  "sauvegarde": "Charisma",
+  "zone": "Cylinder",
+  "taille_pieds": 10,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Magic Jar",
+  "niveau": 6,
+  "ecole": "Necromancy",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "1 minute",
+  "portee": "Self",
+  "composantes": "V, S, M (a gem, crystal, or reliquary worth 500+ GP)",
+  "duree": "Until dispelled",
+  "sauvegarde": "Charisma",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Magic Missile",
+  "niveau": 1,
+  "ecole": "Evocation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "degats": "1d4+1",
+  "type": "Force",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Magic Mouth",
+  "niveau": 2,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Wizard"
+  ],
+  "incantation": "1 minute or Ritual",
+  "portee": "30 feet",
+  "composantes": "V, S, M (jade dust worth 10+ GP, which the spell consumes)",
+  "duree": "Until dispelled",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Magic Weapon",
+  "niveau": 2,
+  "ecole": "Transmutation",
+  "classes": [
+   "Paladin",
+   "Ranger",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Bonus Action",
+  "portee": "Touch",
+  "composantes": "V, S",
+  "duree": "1 hour",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Magnificent Mansion",
+  "niveau": 7,
+  "ecole": "Conjuration",
+  "classes": [
+   "Bard",
+   "Wizard"
+  ],
+  "incantation": "1 minute",
+  "portee": "300 feet",
+  "composantes": "V, S, M (a miniature door worth 15+ GP)",
+  "duree": "24 hours",
+  "zone": "Cube",
+  "taille_pieds": 10,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Major Image",
+  "niveau": 3,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S, M (a bit of fleece)",
+  "duree": "Concentration, up to 10 minutes",
+  "zone": "Cube",
+  "taille_pieds": 20,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Mass Cure Wounds",
+  "niveau": 5,
+  "ecole": "Abjuration",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Druid"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "zone": "Sphere",
+  "taille_pieds": 30,
+  "soins": "5d8",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Mass Heal",
+  "niveau": 9,
+  "ecole": "Abjuration",
+  "classes": [
+   "Cleric"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Mass Healing Word",
+  "niveau": 3,
+  "ecole": "Abjuration",
+  "classes": [
+   "Bard",
+   "Cleric"
+  ],
+  "incantation": "Bonus Action",
+  "portee": "60 feet",
+  "composantes": "V",
+  "duree": "Instantaneous",
+  "soins": "2d4",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Mass Suggestion",
+  "niveau": 6,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, M (a snake’s tongue)",
+  "duree": "24 hours",
+  "sauvegarde": "Wisdom",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Maze",
+  "niveau": 8,
+  "ecole": "Conjuration",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 10 minutes",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Meld into Stone",
+  "niveau": 3,
+  "ecole": "Transmutation",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Ranger"
+  ],
+  "incantation": "Action or Ritual",
+  "portee": "Touch",
+  "composantes": "V, S",
+  "duree": "8 hours",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Mending",
+  "niveau": 0,
+  "ecole": "Transmutation",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "1 minute",
+  "portee": "Touch",
+  "composantes": "V, S, M (two lodestones)",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Message",
+  "niveau": 0,
+  "ecole": "Transmutation",
+  "classes": [
+   "Bard",
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "S, M (a copper wire)",
+  "duree": "1 round",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Meteor Swarm",
+  "niveau": 9,
+  "ecole": "Evocation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "1 mile",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "sauvegarde": "Dexterity",
+  "degats": "20d6",
+  "type": "Fire",
+  "zone": "Sphere",
+  "taille_pieds": 40,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Mind Blank",
+  "niveau": 8,
+  "ecole": "Abjuration",
+  "classes": [
+   "Bard",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S",
+  "duree": "24 hours",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Mind Spike",
+  "niveau": 2,
+  "ecole": "Divination",
+  "classes": [
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "S",
+  "duree": "Concentration, up to 1 hour",
+  "sauvegarde": "Wisdom",
+  "degats": "3d8",
+  "type": "Psychic",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Minor Illusion",
+  "niveau": 0,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "S, M (a bit of fleece)",
+  "duree": "1 minute",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Mirage Arcane",
+  "niveau": 7,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Druid",
+   "Wizard"
+  ],
+  "incantation": "10 minutes",
+  "portee": "Sight",
+  "composantes": "V, S",
+  "duree": "10 days",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Mirror Image",
+  "niveau": 2,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "1 minute",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Mislead",
+  "niveau": 5,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "S",
+  "duree": "Concentration, up to 1 hour",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Misty Step",
+  "niveau": 2,
+  "ecole": "Conjuration",
+  "classes": [
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Bonus Action",
+  "portee": "Self",
+  "composantes": "V",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Modify Memory",
+  "niveau": 5,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Wisdom",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Moonbeam",
+  "niveau": 2,
+  "ecole": "Evocation",
+  "classes": [
+   "Druid"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S, M (a moonseed leaf)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Constitution",
+  "degats": "2d10",
+  "type": "Radiant",
+  "zone": "Cylinder",
+  "taille_pieds": 5,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Move Earth",
+  "niveau": 6,
+  "ecole": "Transmutation",
+  "classes": [
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S, M (a miniature shovel)",
+  "duree": "Concentration, up to 2 hours",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Nondetection",
+  "niveau": 3,
+  "ecole": "Abjuration",
+  "classes": [
+   "Bard",
+   "Ranger",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (a pinch of diamond dust worth 25+ GP, which the spell consumes)",
+  "duree": "8 hours",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Passwall",
+  "niveau": 5,
+  "ecole": "Transmutation",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a pinch of sesame seeds)",
+  "duree": "1 hour",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Pass without Trace",
+  "niveau": 2,
+  "ecole": "Abjuration",
+  "classes": [
+   "Druid",
+   "Ranger"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S, M (ashes from burned mistletoe)",
+  "duree": "Concentration, up to 1 hour",
+  "zone": "Emanation",
+  "taille_pieds": 30,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Phantasmal Force",
+  "niveau": 2,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S, M (a bit of fleece)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Intelligence",
+  "zone": "Cube",
+  "taille_pieds": 10,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Phantasmal Killer",
+  "niveau": 4,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Wisdom",
+  "degats": "4d10",
+  "type": "Psychic",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Phantom Steed",
+  "niveau": 3,
+  "ecole": "Illusion",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "1 minute or Ritual",
+  "portee": "30 feet",
+  "composantes": "V, S",
+  "duree": "1 hour",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Planar Ally",
+  "niveau": 6,
+  "ecole": "Conjuration",
+  "classes": [
+   "Cleric"
+  ],
+  "incantation": "10 minutes",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Planar Binding",
+  "niveau": 5,
+  "ecole": "Abjuration",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Druid",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "1 hour",
+  "portee": "60 feet",
+  "composantes": "V, S, M (a jewel worth 1,000+ GP, which the spell consumes)",
+  "duree": "24 hours",
+  "sauvegarde": "Charisma",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Plane Shift",
+  "niveau": 7,
+  "ecole": "Conjuration",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (a forked, metal rod worth 250+ GP and attuned to a plane of existence)",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Plant Growth",
+  "niveau": 3,
+  "ecole": "Transmutation",
+  "classes": [
+   "Bard",
+   "Druid",
+   "Ranger"
+  ],
+  "incantation": "Action (Overgrowth) or 8 hours (Enrichment)",
+  "portee": "150 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "zone": "Sphere",
+  "taille_pieds": 100,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Poison Spray",
+  "niveau": 0,
+  "ecole": "Necromancy",
+  "classes": [
+   "Druid",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "attaque": "distance",
+  "degats": "1d12",
+  "type": "Poison",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Polymorph",
+  "niveau": 4,
+  "ecole": "Transmutation",
+  "classes": [
+   "Bard",
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S, M (a caterpillar cocoon)",
+  "duree": "Concentration, up to 1 hour",
+  "sauvegarde": "Wisdom",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Power Word Heal",
+  "niveau": 9,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Cleric"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Power Word Kill",
+  "niveau": 9,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V",
+  "duree": "Instantaneous",
+  "degats": "12d12",
+  "type": "Psychic",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Power Word Stun",
+  "niveau": 8,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V",
+  "duree": "Instantaneous",
+  "sauvegarde": "Constitution",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Prayer of Healing",
+  "niveau": 2,
+  "ecole": "Abjuration",
+  "classes": [
+   "Cleric",
+   "Paladin"
+  ],
+  "incantation": "10 minutes",
+  "portee": "30 feet",
+  "composantes": "V",
+  "duree": "Instantaneous",
+  "soins": "2d8",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Prestidigitation",
+  "niveau": 0,
+  "ecole": "Transmutation",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "10 feet",
+  "composantes": "V, S",
+  "duree": "Up to 1 hour",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Prismatic Spray",
+  "niveau": 7,
+  "ecole": "Evocation",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "sauvegarde": "Dexterity",
+  "degats": "12d6",
+  "type": "Fire",
+  "zone": "Cone",
+  "taille_pieds": 60,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Prismatic Wall",
+  "niveau": 9,
+  "ecole": "Abjuration",
+  "classes": [
+   "Bard",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "10 minutes",
+  "sauvegarde": "Constitution",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Private Sanctum",
+  "niveau": 4,
+  "ecole": "Abjuration",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "10 minutes",
+  "portee": "120 feet",
+  "composantes": "V, S, M (a thin sheet of lead)",
+  "duree": "24 hours",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Produce Flame",
+  "niveau": 0,
+  "ecole": "Conjuration",
+  "classes": [
+   "Druid"
+  ],
+  "incantation": "Bonus Action",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "10 minutes",
+  "attaque": "distance",
+  "degats": "1d8",
+  "type": "Fire",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Programmed Illusion",
+  "niveau": 6,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S, M (jade dust worth 25+ GP)",
+  "duree": "Until dispelled",
+  "zone": "Cube",
+  "taille_pieds": 30,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Project Image",
+  "niveau": 7,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "500 miles",
+  "composantes": "V, S, M (a statuette of yourself worth 5+ GP)",
+  "duree": "Concentration, up to 1 day",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Protection from Energy",
+  "niveau": 3,
+  "ecole": "Abjuration",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Ranger",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 hour",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Protection from Evil and Good",
+  "niveau": 1,
+  "ecole": "Abjuration",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Paladin",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (a flask of Holy Water worth 25+ GP, which the spell consumes)",
+  "duree": "Concentration up to 10 minutes",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Protection from Poison",
+  "niveau": 2,
+  "ecole": "Abjuration",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Paladin",
+   "Ranger"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S",
+  "duree": "1 hour",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Purify Food and Drink",
+  "niveau": 1,
+  "ecole": "Transmutation",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Paladin"
+  ],
+  "incantation": "Action or Ritual",
+  "portee": "10 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "zone": "Sphere",
+  "taille_pieds": 5,
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Raise Dead",
+  "niveau": 5,
+  "ecole": "Necromancy",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Paladin"
+  ],
+  "incantation": "1 hour",
+  "portee": "Touch",
+  "composantes": "V, S, M (a diamond worth 500+ GP, which the spell consumes)",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Ray of Enfeeblement",
+  "niveau": 2,
+  "ecole": "Necromancy",
+  "classes": [
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Constitution",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Ray of Frost",
+  "niveau": 0,
+  "ecole": "Evocation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "attaque": "distance",
+  "degats": "1d8",
+  "type": "Cold",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Regenerate",
+  "niveau": 7,
+  "ecole": "Transmutation",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Druid"
+  ],
+  "incantation": "1 minute",
+  "portee": "Touch",
+  "composantes": "V, S, M (a prayer wheel)",
+  "duree": "1 hour",
+  "soins": "4d8 + 15",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Ray of Sickness",
+  "niveau": 1,
+  "ecole": "Necromancy",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "attaque": "distance",
+  "degats": "2d8",
+  "type": "Poison",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Reincarnate",
+  "niveau": 5,
+  "ecole": "Necromancy",
+  "classes": [
+   "Druid"
+  ],
+  "incantation": "1 hour",
+  "portee": "Touch",
+  "composantes": "V, S, M (rare oils worth 1,000+ GP, which the spell consumes)",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Remove Curse",
+  "niveau": 3,
+  "ecole": "Abjuration",
+  "classes": [
+   "Cleric",
+   "Paladin",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Resilient Sphere",
+  "niveau": 4,
+  "ecole": "Abjuration",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a glass sphere)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Dexterity",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Resistance",
+  "niveau": 0,
+  "ecole": "Abjuration",
+  "classes": [
+   "Cleric",
+   "Druid"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Resurrection",
+  "niveau": 7,
+  "ecole": "Necromancy",
+  "classes": [
+   "Bard",
+   "Cleric"
+  ],
+  "incantation": "1 hour",
+  "portee": "Touch",
+  "composantes": "V, S, M (a diamond worth 1,000+ GP, which the spell consumes)",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Reverse Gravity",
+  "niveau": 7,
+  "ecole": "Transmutation",
+  "classes": [
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "100 feet",
+  "composantes": "V, S, M (a lodestone and iron filings)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Dexterity",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Revivify",
+  "niveau": 3,
+  "ecole": "Necromancy",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Paladin",
+   "Ranger"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (a diamond worth 300+ GP, which the spell consumes)",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Rope Trick",
+  "niveau": 2,
+  "ecole": "Transmutation",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (a segment of rope)",
+  "duree": "1 hour",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Sacred Flame",
+  "niveau": 0,
+  "ecole": "Evocation",
+  "classes": [
+   "Cleric"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "sauvegarde": "Dexterity",
+  "degats": "1d8",
+  "type": "Radiant",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Sanctuary",
+  "niveau": 1,
+  "ecole": "Abjuration",
+  "classes": [
+   "Cleric"
+  ],
+  "incantation": "Bonus Action",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a shard of glass from a mirror)",
+  "duree": "1 minute",
+  "sauvegarde": "Wisdom",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Scorching Ray",
+  "niveau": 2,
+  "ecole": "Evocation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "attaque": "distance",
+  "degats": "2d6",
+  "type": "Fire",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Scrying",
+  "niveau": 5,
+  "ecole": "Divination",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Druid",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "10 minutes",
+  "portee": "Self",
+  "composantes": "V, S, M (a focus worth 1,000+ GP, such as a crystal ball, mirror, or water-filled font)",
+  "duree": "Concentration, up to 10 minutes",
+  "sauvegarde": "Wisdom",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Searing Smite",
+  "niveau": 1,
+  "ecole": "Evocation",
+  "classes": [
+   "Paladin"
+  ],
+  "incantation": "Bonus Action, which you take immediately after hitting a target with a Melee weapon or an Unarmed Strike",
+  "portee": "Self",
+  "composantes": "V",
+  "duree": "1 minute",
+  "sauvegarde": "Constitution",
+  "degats": "1d6",
+  "type": "Fire",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Secret Chest",
+  "niveau": 4,
+  "ecole": "Conjuration",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (a chest, 3 feet by 2 feet by 2 feet, constructed from rare materials worth 5,000+ GP, and a Tiny replica of the chest made from the same materials worth 50+ GP)",
+  "duree": "Until dispelled",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "See Invisibility",
+  "niveau": 2,
+  "ecole": "Divination",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S, M (a pinch of talc)",
+  "duree": "1 hour",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Seeming",
+  "niveau": 5,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S",
+  "duree": "8 hours",
+  "sauvegarde": "Charisma",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Sending",
+  "niveau": 3,
+  "ecole": "Divination",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Unlimited",
+  "composantes": "V, S, M (a copper wire)",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Sequester",
+  "niveau": 7,
+  "ecole": "Transmutation",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (gem dust worth 5,000+ GP, which the spell consumes)",
+  "duree": "Until dispelled",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Shapechange",
+  "niveau": 9,
+  "ecole": "Transmutation",
+  "classes": [
+   "Druid",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S, M (a jade circlet worth 1,500+ GP)",
+  "duree": "Concentration, up to 1 hour",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Shatter",
+  "niveau": 2,
+  "ecole": "Evocation",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S, M (a chip of mica)",
+  "duree": "Instantaneous",
+  "sauvegarde": "Constitution",
+  "degats": "3d8",
+  "type": "Thunder",
+  "zone": "Sphere",
+  "taille_pieds": 10,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Shield",
+  "niveau": 1,
+  "ecole": "Abjuration",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Reaction, which you take when you are hit by an attack roll or targeted by the Magic Missile spell",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "1 round",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Shield of Faith",
+  "niveau": 1,
+  "ecole": "Abjuration",
+  "classes": [
+   "Cleric",
+   "Paladin"
+  ],
+  "incantation": "Bonus Action",
+  "portee": "60 feet",
+  "composantes": "V, S, M (a prayer scroll)",
+  "duree": "Concentration, up to 10 minutes",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Shillelagh",
+  "niveau": 0,
+  "ecole": "Transmutation",
+  "classes": [
+   "Druid"
+  ],
+  "incantation": "Bonus Action",
+  "portee": "Self",
+  "composantes": "V, S, M (mistletoe)",
+  "duree": "1 minute",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Shining Smite",
+  "niveau": 2,
+  "ecole": "Transmutation",
+  "classes": [
+   "Paladin"
+  ],
+  "incantation": "Bonus Action, which you take immediately after hitting a creature with a Melee weapon or an Unarmed Strike",
+  "portee": "Self",
+  "composantes": "V",
+  "duree": "Concentration, up to 1 minute",
+  "degats": "2d6",
+  "type": "Radiant",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Shocking Grasp",
+  "niveau": 0,
+  "ecole": "Evocation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "attaque": "corps à corps",
+  "degats": "1d8",
+  "type": "Lightning",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Silence",
+  "niveau": 2,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Ranger"
+  ],
+  "incantation": "Action or Ritual",
+  "portee": "120 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 10 minutes",
+  "zone": "Sphere",
+  "taille_pieds": 20,
+  "concentration": true,
+  "rituel": true
+ },
+ {
+  "en": "Silent Image",
+  "niveau": 1,
+  "ecole": "Illusion",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S, M (a bit of fleece)",
+  "duree": "Concentration, up to 10 minutes",
+  "zone": "Cube",
+  "taille_pieds": 15,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Simulacrum",
+  "niveau": 7,
+  "ecole": "Illusion",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "12 hours",
+  "portee": "Touch",
+  "composantes": "V, S, M (powdered ruby worth 1,500+ GP, which the spell consumes)",
+  "duree": "Until dispelled",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Sleep",
+  "niveau": 1,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S, M (a pinch of sand or rose petals)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Wisdom",
+  "zone": "Sphere",
+  "taille_pieds": 5,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Sleet Storm",
+  "niveau": 3,
+  "ecole": "Conjuration",
+  "classes": [
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "150 feet",
+  "composantes": "V, S, M (a miniature umbrella)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Dexterity",
+  "zone": "Cylinder",
+  "taille_pieds": 20,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Slow",
+  "niveau": 3,
+  "ecole": "Transmutation",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S, M (a drop of molasses)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Wisdom",
+  "zone": "Cube",
+  "taille_pieds": 40,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Sorcerous Burst",
+  "niveau": 0,
+  "ecole": "Evocation",
+  "classes": [
+   "Sorcerer"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "attaque": "distance",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Spare the Dying",
+  "niveau": 0,
+  "ecole": "Necromancy",
+  "classes": [
+   "Cleric",
+   "Druid"
+  ],
+  "incantation": "Action",
+  "portee": "15 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Speak with Animals",
+  "niveau": 1,
+  "ecole": "Divination",
+  "classes": [
+   "Bard",
+   "Druid",
+   "Ranger",
+   "Warlock"
+  ],
+  "incantation": "Action or Ritual",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "10 minutes",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Speak with Dead",
+  "niveau": 3,
+  "ecole": "Necromancy",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "10 feet",
+  "composantes": "V, S, M (burning incense)",
+  "duree": "10 minutes",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Speak with Plants",
+  "niveau": 3,
+  "ecole": "Transmutation",
+  "classes": [
+   "Bard",
+   "Druid",
+   "Ranger"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "10 minutes",
+  "zone": "Emanation",
+  "taille_pieds": 30,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Spider Climb",
+  "niveau": 2,
+  "ecole": "Transmutation",
+  "classes": [
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (a drop of bitumen and a spider)",
+  "duree": "Concentration, up to 1 hour",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Spike Growth",
+  "niveau": 2,
+  "ecole": "Transmutation",
+  "classes": [
+   "Druid",
+   "Ranger"
+  ],
+  "incantation": "Action",
+  "portee": "150 feet",
+  "composantes": "V, S, M (seven thorns)",
+  "duree": "Concentration, up to 10 minutes",
+  "degats": "2d4",
+  "type": "Piercing",
+  "zone": "Sphere",
+  "taille_pieds": 20,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Spirit Guardians",
+  "niveau": 3,
+  "ecole": "Conjuration",
+  "classes": [
+   "Cleric"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S, M (a prayer scroll)",
+  "duree": "Concentration, up to 10 minutes",
+  "sauvegarde": "Wisdom",
+  "degats": "3d8",
+  "type": "Radiant",
+  "zone": "Emanation",
+  "taille_pieds": 15,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Spiritual Weapon",
+  "niveau": 2,
+  "ecole": "Evocation",
+  "classes": [
+   "Cleric"
+  ],
+  "incantation": "Bonus Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "attaque": "corps à corps",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Starry Wisp",
+  "niveau": 0,
+  "ecole": "Evocation",
+  "classes": [
+   "Bard",
+   "Druid"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "attaque": "distance",
+  "degats": "1d8",
+  "type": "Radiant",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Stinking Cloud",
+  "niveau": 3,
+  "ecole": "Conjuration",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "90 feet",
+  "composantes": "V, S, M (a rotten egg)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Constitution",
+  "zone": "Sphere",
+  "taille_pieds": 20,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Stone Shape",
+  "niveau": 4,
+  "ecole": "Transmutation",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (soft clay)",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Stoneskin",
+  "niveau": 4,
+  "ecole": "Transmutation",
+  "classes": [
+   "Druid",
+   "Ranger",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (diamond dust worth 100+ GP, which the spell consumes)",
+  "duree": "Concentration, up to 1 hour",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Storm of Vengeance",
+  "niveau": 9,
+  "ecole": "Conjuration",
+  "classes": [
+   "Druid"
+  ],
+  "incantation": "Action",
+  "portee": "1 mile",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Constitution",
+  "degats": "2d6",
+  "type": "Thunder",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Suggestion",
+  "niveau": 2,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, M (a drop of honey)",
+  "duree": "Concentration, up to 8 hours",
+  "sauvegarde": "Wisdom",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Summon Dragon",
+  "niveau": 5,
+  "ecole": "Conjuration",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S, M (an object with the image of a dragon engraved on it worth 500+ GP)",
+  "duree": "Concentration, up to 1 hour",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Sunbeam",
+  "niveau": 6,
+  "ecole": "Evocation",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S, M (a magnifying glass)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Constitution",
+  "degats": "6d8",
+  "type": "Radiant",
+  "zone": "Line",
+  "taille_pieds": 60,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Sunburst",
+  "niveau": 8,
+  "ecole": "Evocation",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "150 feet",
+  "composantes": "V, S, M (a piece of sunstone)",
+  "duree": "Instantaneous",
+  "sauvegarde": "Constitution",
+  "degats": "12d6",
+  "type": "Radiant",
+  "zone": "Sphere",
+  "taille_pieds": 60,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Symbol",
+  "niveau": 7,
+  "ecole": "Abjuration",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Druid",
+   "Wizard"
+  ],
+  "incantation": "1 minute",
+  "portee": "Touch",
+  "composantes": "V, S, M (powdered diamond worth 1,000+ GP, which the spell consumes)",
+  "duree": "Until dispelled or triggered",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Telekinesis",
+  "niveau": 5,
+  "ecole": "Transmutation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 10 minutes",
+  "sauvegarde": "Strength",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Telepathic Bond",
+  "niveau": 5,
+  "ecole": "Divination",
+  "classes": [
+   "Bard",
+   "Wizard"
+  ],
+  "incantation": "Action or Ritual",
+  "portee": "30 feet",
+  "composantes": "V, S, M (two eggs)",
+  "duree": "1 hour",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Teleport",
+  "niveau": 7,
+  "ecole": "Conjuration",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "10 feet",
+  "composantes": "V",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Teleportation Circle",
+  "niveau": 5,
+  "ecole": "Conjuration",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "1 minute",
+  "portee": "10 feet",
+  "composantes": "V, M (rare inks worth 50+ GP, which the spell consumes)",
+  "duree": "1 round",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Thaumaturgy",
+  "niveau": 0,
+  "ecole": "Transmutation",
+  "classes": [
+   "Cleric"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V",
+  "duree": "Up to 1 minute",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Thunderwave",
+  "niveau": 1,
+  "ecole": "Evocation",
+  "classes": [
+   "Bard",
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "Instantaneous",
+  "sauvegarde": "Constitution",
+  "degats": "2d8",
+  "type": "Thunder",
+  "zone": "Cube",
+  "taille_pieds": 15,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Time Stop",
+  "niveau": 9,
+  "ecole": "Transmutation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Tiny Hut",
+  "niveau": 3,
+  "ecole": "Evocation",
+  "classes": [
+   "Bard",
+   "Wizard"
+  ],
+  "incantation": "1 minute or Ritual",
+  "portee": "Self",
+  "composantes": "V, S, M (a crystal bead)",
+  "duree": "8 hours",
+  "zone": "Emanation",
+  "taille_pieds": 10,
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Tongues",
+  "niveau": 3,
+  "ecole": "Divination",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, M (a miniature ziggurat)",
+  "duree": "1 hour",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Transport via Plants",
+  "niveau": 6,
+  "ecole": "Conjuration",
+  "classes": [
+   "Druid"
+  ],
+  "incantation": "Action",
+  "portee": "10 feet",
+  "composantes": "V, S",
+  "duree": "1 minute",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Tree Stride",
+  "niveau": 5,
+  "ecole": "Conjuration",
+  "classes": [
+   "Druid",
+   "Ranger"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "True Polymorph",
+  "niveau": 9,
+  "ecole": "Transmutation",
+  "classes": [
+   "Bard",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a drop of mercury, a dollop of gum arabic, and a wisp of smoke)",
+  "duree": "Concentration, up to 1 hour",
+  "sauvegarde": "Wisdom",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "True Resurrection",
+  "niveau": 9,
+  "ecole": "Necromancy",
+  "classes": [
+   "Cleric",
+   "Druid"
+  ],
+  "incantation": "1 hour",
+  "portee": "Touch",
+  "composantes": "V, S, M (diamonds worth 25,000+ GP, which the spell consumes)",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "True Seeing",
+  "niveau": 6,
+  "ecole": "Divination",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (mushroom powder worth 25+ GP, which the spell consumes)",
+  "duree": "1 hour",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "True Strike",
+  "niveau": 0,
+  "ecole": "Divination",
+  "classes": [
+   "Bard",
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "S, M (a weapon with which you have proficiency and that is worth 1+ CP)",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Tsunami",
+  "niveau": 8,
+  "ecole": "Conjuration",
+  "classes": [
+   "Druid"
+  ],
+  "incantation": "1 minute",
+  "portee": "1 mile",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 6 rounds",
+  "sauvegarde": "Strength",
+  "degats": "6d10",
+  "type": "Bludgeoning",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Unseen Servant",
+  "niveau": 1,
+  "ecole": "Conjuration",
+  "classes": [
+   "Bard",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action or Ritual",
+  "portee": "60 feet",
+  "composantes": "V, S, M (a bit of string and of wood)",
+  "duree": "1 hour",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Vampiric Touch",
+  "niveau": 3,
+  "ecole": "Necromancy",
+  "classes": [
+   "Sorcerer",
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "attaque": "corps à corps",
+  "degats": "3d6",
+  "type": "Necrotic",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Vicious Mockery",
+  "niveau": 0,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V",
+  "duree": "Instantaneous",
+  "sauvegarde": "Wisdom",
+  "degats": "1d6",
+  "type": "Psychic",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Vitriolic Sphere",
+  "niveau": 4,
+  "ecole": "Evocation",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "150 feet",
+  "composantes": "V, S, M (a drop of bile)",
+  "duree": "Instantaneous",
+  "sauvegarde": "Dexterity",
+  "degats": "10d4",
+  "type": "Acid",
+  "zone": "Sphere",
+  "taille_pieds": 20,
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Wall of Fire",
+  "niveau": 4,
+  "ecole": "Evocation",
+  "classes": [
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S, M (a piece of charcoal)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Dexterity",
+  "degats": "5d8",
+  "type": "Fire",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Wall of Force",
+  "niveau": 5,
+  "ecole": "Evocation",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S, M (a shard of glass)",
+  "duree": "Concentration, up to 10 minutes",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Wall of Ice",
+  "niveau": 6,
+  "ecole": "Evocation",
+  "classes": [
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S, M (a piece of quartz)",
+  "duree": "Concentration, up to 10 minutes",
+  "sauvegarde": "Dexterity",
+  "degats": "10d6",
+  "type": "Cold",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Wall of Stone",
+  "niveau": 5,
+  "ecole": "Evocation",
+  "classes": [
+   "Druid",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S, M (a cube of granite)",
+  "duree": "Concentration, up to 10 minutes",
+  "sauvegarde": "Dexterity",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Wall of Thorns",
+  "niveau": 6,
+  "ecole": "Conjuration",
+  "classes": [
+   "Druid"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S, M (a handful of thorns)",
+  "duree": "Concentration, up to 10 minutes",
+  "sauvegarde": "Dexterity",
+  "degats": "7d8",
+  "type": "Piercing",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Warding Bond",
+  "niveau": 2,
+  "ecole": "Abjuration",
+  "classes": [
+   "Cleric",
+   "Paladin"
+  ],
+  "incantation": "Action",
+  "portee": "Touch",
+  "composantes": "V, S, M (a pair of platinum rings worth 50+ GP each, which you and the target must wear for the duration)",
+  "duree": "1 hour",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Water Breathing",
+  "niveau": 3,
+  "ecole": "Transmutation",
+  "classes": [
+   "Druid",
+   "Ranger",
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action or Ritual",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a short reed)",
+  "duree": "24 hours",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Water Walk",
+  "niveau": 3,
+  "ecole": "Transmutation",
+  "classes": [
+   "Cleric",
+   "Druid",
+   "Ranger",
+   "Sorcerer"
+  ],
+  "incantation": "Action or Ritual",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a piece of cork)",
+  "duree": "1 hour",
+  "concentration": false,
+  "rituel": true
+ },
+ {
+  "en": "Web",
+  "niveau": 2,
+  "ecole": "Conjuration",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S, M (a bit of spiderweb)",
+  "duree": "Concentration, up to 1 hour",
+  "sauvegarde": "Dexterity",
+  "zone": "Cube",
+  "taille_pieds": 20,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Weird",
+  "niveau": 9,
+  "ecole": "Illusion",
+  "classes": [
+   "Warlock",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Wisdom",
+  "degats": "10d10",
+  "type": "Psychic",
+  "zone": "Sphere",
+  "taille_pieds": 30,
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Wind Walk",
+  "niveau": 6,
+  "ecole": "Transmutation",
+  "classes": [
+   "Druid"
+  ],
+  "incantation": "1 minute",
+  "portee": "30 feet",
+  "composantes": "V, S, M (a candle)",
+  "duree": "8 hours",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Wind Wall",
+  "niveau": 3,
+  "ecole": "Evocation",
+  "classes": [
+   "Druid",
+   "Ranger"
+  ],
+  "incantation": "Action",
+  "portee": "120 feet",
+  "composantes": "V, S, M (a fan and a feather)",
+  "duree": "Concentration, up to 1 minute",
+  "sauvegarde": "Strength",
+  "degats": "4d8",
+  "type": "Bludgeoning",
+  "concentration": true,
+  "rituel": false
+ },
+ {
+  "en": "Wish",
+  "niveau": 9,
+  "ecole": "Conjuration",
+  "classes": [
+   "Sorcerer",
+   "Wizard"
+  ],
+  "incantation": "Action",
+  "portee": "Self",
+  "composantes": "V",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Word of Recall",
+  "niveau": 6,
+  "ecole": "Conjuration",
+  "classes": [
+   "Cleric"
+  ],
+  "incantation": "Action",
+  "portee": "5 feet",
+  "composantes": "V",
+  "duree": "Instantaneous",
+  "concentration": false,
+  "rituel": false
+ },
+ {
+  "en": "Zone of Truth",
+  "niveau": 2,
+  "ecole": "Enchantment",
+  "classes": [
+   "Bard",
+   "Cleric",
+   "Paladin"
+  ],
+  "incantation": "Action",
+  "portee": "60 feet",
+  "composantes": "V, S",
+  "duree": "10 minutes",
+  "sauvegarde": "Charisma",
+  "zone": "Sphere",
+  "taille_pieds": 15,
+  "concentration": false,
+  "rituel": false
+ }
+]

@@ -1,0 +1,316 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_phare_bas.jpg",
+ "sombre": true,
+ "arrivee": "porte",
+ "description": "Le rez-de-chaussée du phare, vu de haut : une pièce ronde aux murs de pierre épais, sol dallé fissuré, une trappe ronde au centre, la porte et ses trois marches au nord-ouest, l'échelle de l'étage au nord-est. La chambre du gardien a été mise à sac : le lit, les bureaux, le coffre, les caisses et les chaises sont les objets posés dans la pièce.",
+ "zones": {
+  "porte": [
+   9,
+   6
+  ],
+  "lit renversé": [
+   8,
+   8
+  ],
+  "bureau": [
+   8,
+   10
+  ],
+  "trappe": [
+   11,
+   9
+  ],
+  "échelle": [
+   15,
+   6
+  ],
+  "centre de la pièce": [
+   12,
+   10
+  ],
+  "coffre": [
+   11,
+   11
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "##########...###########",
+  "########ooo.....########",
+  "#######..........#######",
+  "######............######",
+  "######............######",
+  "######............######",
+  "#######..........#######",
+  "#######..........#######",
+  "########........########",
+  "########################",
+  "########################",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "porte d'entrée, lumière orange, trois marches qui descendent dans la pièce",
+   "cases": [
+    [
+     8,
+     3,
+     10,
+     5
+    ]
+   ],
+   "note": "seule sortie vers le sentier"
+  },
+  {
+   "nom": "échelle de bois dressée contre le mur, vers l'étage",
+   "cases": [
+    [
+     15,
+     3,
+     16,
+     6
+    ]
+   ],
+   "note": "c'est une échelle, pas un escalier : on y monte un par un"
+  },
+  {
+   "nom": "trappe ronde à croisillons de bois, au centre du sol",
+   "cases": [
+    [
+     11,
+     7,
+     12,
+     8
+    ]
+   ],
+   "note": "descend vers la grotte"
+  },
+  {
+   "nom": "deux veilleuses dans le mur, de part et d'autre de la porte",
+   "cases": [
+    [
+     7,
+     4,
+     7,
+     4
+    ],
+    [
+     10,
+     3,
+     10,
+     3
+    ]
+   ]
+  },
+  {
+   "nom": "dalles fissurées",
+   "cases": [
+    [
+     6,
+     5,
+     17,
+     12
+    ]
+   ],
+   "note": "trace de lutte ou de fouille : des éclats de bois partout"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "trappe de la grotte",
+   "genre": "trappe",
+   "case": [
+    11,
+    7
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "descend vers la grotte par une échelle de fer ; les naufrageurs la tiennent fermée d'en bas",
+   "peint": true
+  },
+  {
+   "nom": "échelle de l'étage",
+   "genre": "echelle",
+   "case": [
+    15,
+    4
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "on y monte un par un ; retirée, on ne monte plus",
+   "peint": true
+  },
+  {
+   "nom": "lit du gardien",
+   "genre": "lit",
+   "case": [
+    7,
+    7
+   ],
+   "etat": "défait",
+   "note": "retourné, la paillasse éventrée : on a cherché quelque chose dedans",
+   "angle": 35,
+   "dx": 0.35,
+   "echelle": 1.05
+  },
+  {
+   "nom": "bureau du gardien",
+   "genre": "bureau",
+   "case": [
+    7,
+    9
+   ],
+   "etat": "fouillé",
+   "note": "papiers épars : des relevés de marées, rien d'autre",
+   "angle": -15,
+   "dx": 0.4,
+   "dy": 0.2,
+   "echelle": 1.35
+  },
+  {
+   "nom": "bureau des cartes",
+   "genre": "bureau",
+   "case": [
+    15,
+    9
+   ],
+   "note": "des cartes de la côte ; une page a été arrachée",
+   "angle": 20,
+   "dx": -0.1,
+   "dy": 0.2,
+   "echelle": 1.35
+  },
+  {
+   "nom": "coffre du gardien",
+   "genre": "coffre",
+   "case": [
+    10,
+    11
+   ],
+   "note": "le journal de Gwenaël et son calendrier des marées",
+   "dx": -0.2,
+   "echelle": 1.25,
+   "variante": "c"
+  },
+  {
+   "nom": "caisses de vivres",
+   "genre": "caisse",
+   "case": [
+    16,
+    8
+   ],
+   "dx": 0.1,
+   "echelle": 1.2,
+   "variante": ""
+  },
+  {
+   "nom": "caisse éventrée",
+   "genre": "caisse",
+   "case": [
+    16,
+    9
+   ],
+   "etat": "ouverte",
+   "angle": 25,
+   "dx": -0.1,
+   "dy": 0.3,
+   "echelle": 1.15
+  },
+  {
+   "nom": "tonneau d'huile de baleine",
+   "genre": "tonneau",
+   "case": [
+    13,
+    5
+   ],
+   "note": "l'huile du feu du phare : ça brûle",
+   "dx": 0.1,
+   "echelle": 1.2,
+   "variante": "b"
+  },
+  {
+   "nom": "chaise brisée",
+   "genre": "chaise",
+   "case": [
+    10,
+    9
+   ],
+   "etat": "brisée",
+   "dx": -0.3,
+   "dy": 0.2
+  },
+  {
+   "nom": "chaise du gardien",
+   "genre": "chaise",
+   "case": [
+    14,
+    10
+   ],
+   "angle": 12,
+   "dx": 0.2,
+   "variante": "",
+   "face": "e"
+  },
+  {
+   "nom": "table du gardien",
+   "genre": "table ronde",
+   "case": [
+    13,
+    11
+   ],
+   "etat": "renversée",
+   "dx": 0.2,
+   "dy": -0.1,
+   "echelle": 1.5,
+   "variante": ""
+  },
+  {
+   "nom": "sac de toile",
+   "genre": "sac",
+   "case": [
+    8,
+    6
+   ],
+   "etat": "vidé",
+   "dx": 0.3,
+   "dy": 0.2
+  },
+  {
+   "nom": "lanterne du gardien",
+   "genre": "lanterne",
+   "case": [
+    12,
+    6
+   ],
+   "etat": "éteinte",
+   "dx": -0.3,
+   "echelle": 0.8,
+   "variante": ""
+  },
+  {
+   "nom": "banc renversé",
+   "genre": "banc",
+   "case": [
+    9,
+    8
+   ],
+   "etat": "renversé",
+   "taille": [
+    2,
+    1
+   ],
+   "angle": 70,
+   "dx": 0.1,
+   "dy": -0.3
+  }
+ ]
+}

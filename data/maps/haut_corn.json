@@ -1,0 +1,378 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_haut_corn.jpg",
+ "sombre": true,
+ "arrivee": "chemin muletier",
+ "description": "La place de Haut-Corn, vue de haut, à la tombée de la nuit, la veille de la fête : un creux abrité entre des talus de neige et de sapins, un grand feu au centre, quatre longues tables dressées autour, des lanternes et des branches de sapin dessus ; au nord la chapelle et la maison commune, à l'ouest la maison de Mamm Goz, à l'est l'auberge ; des caisses, un tonneau.",
+ "zones": {
+  "chemin muletier": [
+   11,
+   15
+  ],
+  "près du feu": [
+   12,
+   11
+  ],
+  "porche de la chapelle": [
+   11,
+   5
+  ],
+  "porte de la chapelle": [
+   12,
+   4
+  ],
+  "table des bergers": [
+   8,
+   8
+  ],
+  "table des carriers": [
+   15,
+   8
+  ],
+  "table de la chapelle": [
+   9,
+   13
+  ],
+  "table des anciens": [
+   14,
+   13
+  ],
+  "seuil de Mamm Goz": [
+   5,
+   9
+  ],
+  "seuil de l'auberge": [
+   16,
+   10
+  ],
+  "cabane du sonneur": [
+   7,
+   5
+  ],
+  "tonneau de cidre": [
+   15,
+   5
+  ],
+  "caisses de l'est": [
+   18,
+   12
+  ],
+  "bas de la place": [
+   11,
+   14
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "###########..###########",
+  "#######.........o#######",
+  "######............######",
+  "######...........#######",
+  "#####.o..........#######",
+  "####............o#######",
+  "##.o..............######",
+  "###................o####",
+  "####.................###",
+  "#####...............####",
+  "#######...........######",
+  "########........########"
+ ],
+ "decor": [
+  {
+   "nom": "grand feu de la veille, au centre de la place",
+   "cases": [
+    [
+     10,
+     8,
+     13,
+     10
+    ]
+   ],
+   "note": "il brûle toute la nuit avant la fête ; on y voit clair à dix mètres ; terrain difficile, et un dé six de feu pour qui le traverse"
+  },
+  {
+   "nom": "quatre longues tables dressées, lanternes et branches de sapin",
+   "cases": [
+    [
+     8,
+     6,
+     10,
+     7
+    ],
+    [
+     13,
+     6,
+     15,
+     7
+    ],
+    [
+     8,
+     11,
+     10,
+     12
+    ],
+    [
+     13,
+     11,
+     15,
+     12
+    ]
+   ],
+   "note": "une par chœur et une pour les anciens : on y répète ce soir"
+  },
+  {
+   "nom": "chapelle de pierre, porche ouvert, clocheton vide",
+   "cases": [
+    [
+     10,
+     0,
+     13,
+     4
+    ]
+   ],
+   "note": "le clocheton n'a jamais eu de cloche : ici on appelle les gens avec le grand cor ; le chœur de la chapelle y répète"
+  },
+  {
+   "nom": "maison commune, toit d'ardoise",
+   "cases": [
+    [
+     7,
+     0,
+     10,
+     4
+    ]
+   ],
+   "note": "fermée ; c'est là que loge le Chantre"
+  },
+  {
+   "nom": "cabane du sonneur de cor",
+   "cases": [
+    [
+     6,
+     3,
+     7,
+     4
+    ]
+   ],
+   "note": "le cor n'y est plus : on l'a monté au col pour la fête"
+  },
+  {
+   "nom": "maison de Mamm Goz",
+   "cases": [
+    [
+     1,
+     4,
+     5,
+     9
+    ]
+   ],
+   "note": "la plus vieille bergère du pays ; une lanterne au-dessus de la porte"
+  },
+  {
+   "nom": "auberge du Corn",
+   "cases": [
+    [
+     17,
+     6,
+     23,
+     10
+    ]
+   ],
+   "note": "une salle basse ; les muletiers y dorment"
+  },
+  {
+   "nom": "tonneau de cidre et tabouret",
+   "cases": [
+    [
+     16,
+     4,
+     16,
+     5
+    ]
+   ]
+  },
+  {
+   "nom": "caisses de la fête",
+   "cases": [
+    [
+     6,
+     8,
+     6,
+     8
+    ],
+    [
+     3,
+     9,
+     3,
+     10
+    ],
+    [
+     16,
+     9,
+     16,
+     9
+    ],
+    [
+     19,
+     11,
+     19,
+     11
+    ],
+    [
+     13,
+     4,
+     13,
+     4
+    ]
+   ],
+   "note": "des bols, des chandelles, des rubans ; abri bas"
+  },
+  {
+   "nom": "talus de roche et de neige, sapins",
+   "cases": [
+    [
+     0,
+     0,
+     6,
+     3
+    ],
+    [
+     14,
+     0,
+     23,
+     5
+    ],
+    [
+     0,
+     10,
+     2,
+     15
+    ],
+    [
+     20,
+     11,
+     23,
+     15
+    ]
+   ],
+   "note": "on ne passe pas ; on peut y grimper (Athlétisme difficulté 12) et voir toute la place"
+  },
+  {
+   "nom": "place de terre battue, plaques de neige",
+   "cases": [
+    [
+     2,
+     5,
+     20,
+     15
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "feu de la veille",
+   "genre": "feu",
+   "case": [
+    11,
+    8
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "le grand feu de la veille de fête",
+   "peint": true
+  },
+  {
+   "nom": "table des bergers",
+   "genre": "table",
+   "case": [
+    8,
+    6
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "note": "le chœur des bergers y répète",
+   "peint": true
+  },
+  {
+   "nom": "table des carriers",
+   "genre": "table",
+   "case": [
+    13,
+    6
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "note": "le chœur des carriers y répète",
+   "peint": true
+  },
+  {
+   "nom": "table de la chapelle",
+   "genre": "table",
+   "case": [
+    8,
+    11
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "note": "le chœur de la chapelle y répète",
+   "peint": true
+  },
+  {
+   "nom": "table des anciens",
+   "genre": "table",
+   "case": [
+    13,
+    11
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "note": "les vieux du village y jouent aux osselets et fredonnent sans y penser",
+   "peint": true
+  },
+  {
+   "nom": "tonneau de cidre",
+   "genre": "tonneau",
+   "case": [
+    16,
+    5
+   ],
+   "peint": true
+  },
+  {
+   "nom": "caisse de rubans",
+   "genre": "caisse",
+   "case": [
+    6,
+    8
+   ],
+   "peint": true
+  },
+  {
+   "nom": "étui du Chantre",
+   "genre": "coffre",
+   "case": [
+    13,
+    5
+   ],
+   "etat": "verrouillé",
+   "note": "un étui à musique de cuir noir, sous le porche de la chapelle : serrure difficulté 14 ; dedans, les trois cantiques sur un seul feuillet, superposés, et une lettre signée « P.-L. »",
+   "cache": true,
+   "echelle": 0.75
+  }
+ ]
+}

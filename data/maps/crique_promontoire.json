@@ -1,0 +1,244 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_crique_promontoire.jpg",
+ "sombre": true,
+ "arrivee": "haut de l'escalier",
+ "description": "Sous les pierres du promontoire, une crique cachée, vue de haut, de nuit : un escalier taillé dans la falaise descend au nord-ouest sur une plage de sable gris, un bassin d'eau de mer s'ouvre à l'est vers le large, un îlot de roche au milieu, et sous l'eau, tout près, une lueur bleue qui bat comme une respiration.",
+ "zones": {
+  "haut de l'escalier": [
+   4,
+   1
+  ],
+  "bas de l'escalier": [
+   6,
+   5
+  ],
+  "fond de la crique": [
+   9,
+   3
+  ],
+  "plage": [
+   5,
+   9
+  ],
+  "bord de l'eau": [
+   9,
+   8
+  ],
+  "îlot": [
+   14,
+   9
+  ],
+  "au-dessus de la lueur": [
+   16,
+   9
+  ],
+  "entre les rochers du sud": [
+   8,
+   13
+  ],
+  "passe vers le large": [
+   21,
+   6
+  ]
+ },
+ "grille": [
+  "####################~~~~",
+  "####..##############~~~~",
+  "####..##############~~~~",
+  "#####.......#######~~~~~",
+  "#####........#######~~~~",
+  "###..........~~#####~~~~",
+  "##..........~~~~~~~~~~##",
+  "##.........~~~~~~~~~~###",
+  "##........~~~ooo~~~~~###",
+  "##........~~~ooo~~~~~###",
+  "###.......~~~ooo~~~~####",
+  "###.......~~~~~~~~~#####",
+  "####......~~~~~~~#######",
+  "#######....~~~~#########",
+  "#######..###############",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "escalier taillé dans la falaise, raide et mouillé",
+   "cases": [
+    [
+     4,
+     1,
+     6,
+     5
+    ]
+   ],
+   "note": "il remonte à la porte scellée des pierres"
+  },
+  {
+   "nom": "plage de sable gris et de galets, sous la falaise",
+   "cases": [
+    [
+     2,
+     3,
+     10,
+     14
+    ]
+   ]
+  },
+  {
+   "nom": "fond de la crique, sous le surplomb, dans l'ombre",
+   "cases": [
+    [
+     7,
+     3,
+     11,
+     4
+    ]
+   ],
+   "note": "à l'abri des embruns : on y a entreposé des choses"
+  },
+  {
+   "nom": "bassin d'eau de mer, profond de trois mètres, qui monte et descend avec le ressac",
+   "cases": [
+    [
+     10,
+     5,
+     20,
+     13
+    ]
+   ],
+   "note": "on y nage ; la houle y pousse vers les rochers"
+  },
+  {
+   "nom": "îlot de roche au milieu du bassin",
+   "cases": [
+    [
+     13,
+     8,
+     15,
+     10
+    ]
+   ],
+   "note": "glissant : terrain difficile"
+  },
+  {
+   "nom": "lueur bleue sous l'eau, à l'est de l'îlot, à deux mètres de fond",
+   "cases": [
+    [
+     16,
+     8,
+     16,
+     9
+    ]
+   ],
+   "note": "elle bat au rythme de la houle ; les noyés respirent avec elle"
+  },
+  {
+   "nom": "passe vers le large, sous la falaise",
+   "cases": [
+    [
+     19,
+     3,
+     23,
+     7
+    ]
+   ],
+   "note": "la mer ouverte : le courant y est fort (Athlétisme difficulté 12 pour en revenir)"
+  },
+  {
+   "nom": "falaise et gros rochers tout autour",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     15
+    ]
+   ],
+   "note": "infranchissables, sauf par l'escalier"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "globe de la lueur",
+   "genre": "lanterne",
+   "case": [
+    16,
+    9
+   ],
+   "note": "un globe de verre scellé à la cire noire, au fond de l'eau : il appelle les noyés ; le briser (CA 12, 5 PV) ou le sortir de l'eau les fait retomber",
+   "peint": true
+  },
+  {
+   "nom": "caisse marquée",
+   "genre": "caisse",
+   "case": [
+    8,
+    3
+   ],
+   "note": "cierges de cire noire à mèche bleue ; au fer, sur le couvercle, une bouche barrée d'un trait ; une ardoise au fond",
+   "dx": 0.1,
+   "echelle": 1.05,
+   "variante": ""
+  },
+  {
+   "nom": "seconde caisse",
+   "genre": "caisse",
+   "case": [
+    9,
+    3
+   ],
+   "note": "vide ; de la paille et l'odeur de la cire",
+   "dx": 0.2,
+   "dy": 0.1,
+   "echelle": 0.9,
+   "variante": "c"
+  },
+  {
+   "nom": "cordages du fond",
+   "genre": "corde",
+   "case": [
+    10,
+    4
+   ],
+   "note": "pour hisser les caisses par l'escalier",
+   "dx": -0.2,
+   "echelle": 0.9
+  },
+  {
+   "nom": "tonnelet de sel",
+   "genre": "tonneau",
+   "case": [
+    3,
+    6
+   ],
+   "note": "du gros sel, pour les rites",
+   "dx": 0.3,
+   "echelle": 0.9,
+   "variante": "b"
+  },
+  {
+   "nom": "sac de cire",
+   "genre": "sac",
+   "case": [
+    7,
+    4
+   ],
+   "note": "des pains de cire noire, pas encore coulés en cierges",
+   "dx": 0.2,
+   "dy": 0.2,
+   "echelle": 0.85,
+   "variante": ""
+  },
+  {
+   "nom": "coffre du naufrage",
+   "genre": "coffre",
+   "case": [
+    8,
+    13
+   ],
+   "note": "à demi enfoui entre les rochers du sud : vingt-cinq pièces d'or anciennes et une fiole d'antitoxine ; à montrer quand on fouille les rochers",
+   "cache": true
+  }
+ ]
+}

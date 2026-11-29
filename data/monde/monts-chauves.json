@@ -1,0 +1,208 @@
+{
+ "nom": "Les Monts-Chauves",
+ "image": "/static/art/monde_monts_chauves.jpg",
+ "aventures": [
+  "trois-vagues-4-le-chant-des-monts-chauves"
+ ],
+ "lieux": {
+  "chapelle": {
+   "nom": "Chapelle des Noyés",
+   "x": 0.6,
+   "y": 0.77,
+   "genre": "abbaye",
+   "note": "là où finissent les marais ; le sentier muletier y commence à monter"
+  },
+  "pont": {
+   "nom": "Le Pont de corde",
+   "x": 0.67,
+   "y": 0.62,
+   "genre": "danger",
+   "note": "le seul passage sur la gorge du Hurleur ; on y paie un péage depuis cet automne"
+  },
+  "hautcorn": {
+   "nom": "Haut-Corn",
+   "x": 0.63,
+   "y": 0.5,
+   "genre": "village",
+   "note": "un village de bergers et de carriers sous le col ; on y fredonne un air dont personne ne chante les paroles"
+  },
+  "ardoisieres": {
+   "nom": "Les Ardoisières",
+   "x": 0.86,
+   "y": 0.52,
+   "genre": "village",
+   "note": "la carrière d'ardoise ; les carriers y dorment en semaine"
+  },
+  "bergeries": {
+   "nom": "Les Bergeries hautes",
+   "x": 0.5,
+   "y": 0.58,
+   "genre": "village",
+   "note": "des enclos de pierre sèche sur l'autre rive du torrent ; vides l'hiver, sauf une"
+  },
+  "orgue": {
+   "nom": "L'Orgue de pierre",
+   "x": 0.75,
+   "y": 0.3,
+   "genre": "ruine",
+   "note": "au col, une falaise de colonnes de basalte où le vent joue ; la fête du solstice s'y tient"
+  },
+  "descente": {
+   "nom": "La Descente",
+   "x": 0.91,
+   "y": 0.23,
+   "genre": "route",
+   "note": "au-delà du col, la route tombe vers la plaine et Port-Lumineux"
+  }
+ },
+ "routes": [
+  {
+   "id": "chapelle-pont",
+   "de": "chapelle",
+   "a": "pont",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [
+    [
+     0.7,
+     0.74
+    ],
+    [
+     0.71,
+     0.68
+    ]
+   ],
+   "note": "le sentier muletier, en lacets"
+  },
+  {
+   "id": "pont-hautcorn",
+   "de": "pont",
+   "a": "hautcorn",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [
+    [
+     0.66,
+     0.57
+    ]
+   ],
+   "note": "une demi-journée"
+  },
+  {
+   "id": "hautcorn-ardoisieres",
+   "de": "hautcorn",
+   "a": "ardoisieres",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [
+    [
+     0.74,
+     0.53
+    ]
+   ],
+   "note": "le chemin des carriers"
+  },
+  {
+   "id": "hautcorn-bergeries",
+   "de": "hautcorn",
+   "a": "bergeries",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [
+    [
+     0.57,
+     0.53
+    ]
+   ],
+   "note": "par le gué"
+  },
+  {
+   "id": "hautcorn-orgue",
+   "de": "hautcorn",
+   "a": "orgue",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [
+    [
+     0.67,
+     0.42
+    ],
+    [
+     0.71,
+     0.35
+    ]
+   ],
+   "note": "deux heures de montée raide"
+  },
+  {
+   "id": "bergeries-orgue",
+   "de": "bergeries",
+   "a": "orgue",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [
+    [
+     0.56,
+     0.44
+    ],
+    [
+     0.66,
+     0.34
+    ]
+   ],
+   "note": "la sente des bergers, par la crête"
+  },
+  {
+   "id": "orgue-descente",
+   "de": "orgue",
+   "a": "descente",
+   "jours": 1,
+   "genre": "route",
+   "trace": [
+    [
+     0.83,
+     0.27
+    ]
+   ],
+   "note": "la route de Port-Lumineux"
+  }
+ ],
+ "cartes": {
+  "bergere": {
+   "nom": "Corde à nœuds de Mamm Goz",
+   "aspect": "une cordelette de laine où chaque nœud est un lieu et chaque brin une sente : la carte des bergers qui ne savent pas lire",
+   "lieux": [
+    "hautcorn",
+    "bergeries",
+    "orgue",
+    "ardoisieres"
+   ],
+   "routes": [
+    "hautcorn-bergeries",
+    "hautcorn-orgue",
+    "bergeries-orgue",
+    "hautcorn-ardoisieres"
+   ],
+   "note": "Les sentes des bêtes, et la sente de la crête, que les gens d'en bas ne connaissent pas : elle arrive à l'Orgue par-derrière."
+  },
+  "chantre": {
+   "nom": "Carnet du Chantre",
+   "aspect": "un carnet de musique relié de toile, des portées à l'encre, et sur la dernière page un itinéraire d'une écriture soignée",
+   "lieux": [
+    "pont",
+    "orgue",
+    "descente"
+   ],
+   "routes": [
+    "pont-hautcorn",
+    "orgue-descente"
+   ],
+   "note": "La route du col et la descente vers Port-Lumineux, avec une adresse : « Hôtel de la Prévôté, quai des Fanaux. »",
+   "faux": "le carnet compte un jour du col à Port-Lumineux ; il en faut trois à pied : le Chantre devait être attendu au col par une voiture"
+  }
+ },
+ "depart": {
+  "lieu": "chapelle",
+  "cartes": []
+ }
+}

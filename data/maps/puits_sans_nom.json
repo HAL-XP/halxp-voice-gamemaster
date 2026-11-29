@@ -1,0 +1,372 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_puits_sans_nom.jpg",
+ "sombre": true,
+ "arrivee": "galerie de l'est",
+ "description": "La salle du puits, vue de haut : une grande caverne de sel blanc sous la place, de gros piliers de sel, un bassin rond de saumure sombre dans une margelle de blocs, et au-dessus de lui la corde et le seau qui pendent du puits ; des galeries noires s'ouvrent au nord, à l'ouest et à l'est ; des caisses, des tonneaux, un treuil de bois, une rampe de sel.",
+ "zones": {
+  "galerie de l'est": [
+   18,
+   2
+  ],
+  "galerie du nord": [
+   11,
+   1
+  ],
+  "galerie de l'ouest": [
+   1,
+   7
+  ],
+  "galerie du nord-ouest": [
+   5,
+   2
+  ],
+  "pied de la corde": [
+   12,
+   5
+  ],
+  "margelle": [
+   12,
+   6
+  ],
+  "dans la saumure": [
+   12,
+   9
+  ],
+  "près du treuil": [
+   5,
+   12
+  ],
+  "tonneaux": [
+   10,
+   13
+  ],
+  "rampe de sel": [
+   17,
+   12
+  ],
+  "blocs de sel": [
+   7,
+   7
+  ],
+  "pied de l'échelle": [
+   18,
+   8
+  ],
+  "fond de la salle": [
+   12,
+   14
+  ]
+ },
+ "grille": [
+  "##########....##########",
+  "#####..###....####..####",
+  "#####..###....###...####",
+  "#####..##oo...###...####",
+  "#####..###....###o...###",
+  "...###.###............##",
+  "...##oo...oooo.....##.##",
+  "...##oo..oo~~oo....##.##",
+  "...###...o~~~~o.o..##.##",
+  "...###...o~~~~o....##.##",
+  "###oo....o~~~~o....##.##",
+  "####ooo..oo~~oo.oooo####",
+  "#####......oo...oooo.###",
+  "#####..ooo.....#oooo####",
+  "#######ooo.....##.######",
+  "##########.....#########"
+ ],
+ "decor": [
+  {
+   "nom": "bassin rond de saumure sombre, au centre",
+   "cases": [
+    [
+     10,
+     7,
+     14,
+     11
+    ]
+   ],
+   "note": "froide, un mètre cinquante de fond ; ce qui dort au fond du pays affleure ici"
+  },
+  {
+   "nom": "margelle de gros blocs de sel blanc",
+   "cases": [
+    [
+     8,
+     6,
+     15,
+     12
+    ]
+   ],
+   "note": "haute comme la taille ; terrain difficile ; une brèche au sud"
+  },
+  {
+   "nom": "corde et seau qui pendent du puits, loin au-dessus",
+   "cases": [
+    [
+     11,
+     3,
+     12,
+     6
+    ]
+   ],
+   "note": "la voix de la place descend par là ; on peut y grimper (Athlétisme difficulté 13, douze mètres)"
+  },
+  {
+   "nom": "gros piliers de sel gris",
+   "cases": [
+    [
+     7,
+     0,
+     9,
+     5
+    ],
+    [
+     14,
+     0,
+     16,
+     4
+    ],
+    [
+     3,
+     3,
+     5,
+     9
+    ],
+    [
+     19,
+     6,
+     20,
+     9
+    ],
+    [
+     19,
+     10,
+     20,
+     11
+    ],
+    [
+     15,
+     13,
+     16,
+     15
+    ],
+    [
+     1,
+     10,
+     4,
+     14
+    ]
+   ],
+   "note": "ils portent la place ; abri total"
+  },
+  {
+   "nom": "treuil de bois à manivelle, au pied du pilier sud-ouest",
+   "cases": [
+    [
+     3,
+     10,
+     5,
+     11
+    ]
+   ],
+   "note": "il descend la dalle qui ferme le puits d'en bas : deux actions, ou une avec un test de Force difficulté 13"
+  },
+  {
+   "nom": "tonneaux de saumure debout",
+   "cases": [
+    [
+     7,
+     13,
+     9,
+     14
+    ]
+   ],
+   "note": "abri ; percés, ils rendent le sol glissant"
+  },
+  {
+   "nom": "caisses et blocs de sel taillés",
+   "cases": [
+    [
+     9,
+     3,
+     10,
+     3
+    ],
+    [
+     5,
+     6,
+     6,
+     7
+    ],
+    [
+     17,
+     4,
+     17,
+     4
+    ],
+    [
+     16,
+     8,
+     16,
+     8
+    ],
+    [
+     6,
+     11,
+     6,
+     11
+    ]
+   ],
+   "note": "abri bas"
+  },
+  {
+   "nom": "rampe de sel taillée, au sud-est, une lanterne posée dessus",
+   "cases": [
+    [
+     16,
+     11,
+     19,
+     13
+    ]
+   ],
+   "note": "monte vers une niche ; terrain difficile"
+  },
+  {
+   "nom": "échelle de bois contre le pilier de l'est",
+   "cases": [
+    [
+     19,
+     7,
+     20,
+     8
+    ]
+   ],
+   "note": "monte à une corniche à trois mètres : un bon poste de tir"
+  },
+  {
+   "nom": "galeries noires qui s'ouvrent dans la paroi",
+   "cases": [
+    [
+     10,
+     0,
+     13,
+     2
+    ],
+    [
+     0,
+     5,
+     2,
+     9
+    ],
+    [
+     5,
+     1,
+     6,
+     4
+    ],
+    [
+     18,
+     1,
+     19,
+     4
+    ]
+   ],
+   "note": "celle de l'est vient des vieilles galeries ; celle du nord monte à la cave de la maison du poids"
+  },
+  {
+   "nom": "sol de sel blanc craquelé",
+   "cases": [
+    [
+     2,
+     1,
+     21,
+     14
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "treuil de la dalle",
+   "genre": "levier",
+   "case": [
+    5,
+    12
+   ],
+   "note": "il descend la dalle qui ferme le puits d'en bas : deux actions, ou une avec un test de Force difficulté 13 ; la dalle baissée, les voix de la place ne descendent plus"
+  },
+  {
+   "nom": "corde du seau",
+   "genre": "corde",
+   "case": [
+    11,
+    4
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "la couper fait tomber le seau ; elle ne ferme pas le puits",
+   "peint": true
+  },
+  {
+   "nom": "tonneaux de saumure",
+   "genre": "tonneau",
+   "case": [
+    7,
+    13
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lanterne de la rampe",
+   "genre": "lanterne",
+   "case": [
+    16,
+    11
+   ],
+   "etat": "éteinte",
+   "peint": true
+  },
+  {
+   "nom": "brasero des hommes de la Peseuse",
+   "genre": "brasier",
+   "case": [
+    15,
+    5
+   ],
+   "note": "le renverser répand des braises sur deux cases"
+  },
+  {
+   "nom": "échelle de la corniche",
+   "genre": "echelle",
+   "case": [
+    19,
+    7
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "retirée, on ne monte plus à la corniche",
+   "peint": true
+  },
+  {
+   "nom": "coffre des sauniers",
+   "genre": "coffre",
+   "case": [
+    1,
+    7
+   ],
+   "note": "au fond de la galerie de l'ouest : les offrandes qu'on jetait au puits autrefois, ramassées par quelqu'un",
+   "cache": true
+  }
+ ]
+}

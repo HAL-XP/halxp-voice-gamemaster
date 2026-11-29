@@ -1,0 +1,188 @@
+{
+ "nom": "Les Mares-Grises",
+ "image": "/static/art/monde_mares_grises.jpg",
+ "aventures": [
+  "trois-vagues-3-la-foire-aux-sels"
+ ],
+ "lieux": {
+  "debarcadere": {
+   "nom": "Le Débarcadère",
+   "x": 0.14,
+   "y": 0.85,
+   "genre": "village",
+   "note": "le bout de la vieille route du sel, là où la chaussée entre dans l'eau"
+  },
+  "selgris": {
+   "nom": "Sel-Gris",
+   "x": 0.52,
+   "y": 0.4,
+   "genre": "ville",
+   "note": "le bourg de la Foire aux Sels, sur pilotis ; son puits n'a pas de nom qu'on dise"
+  },
+  "salines": {
+   "nom": "Les Salines",
+   "x": 0.62,
+   "y": 0.64,
+   "genre": "village",
+   "note": "les bassins où les sauniers font le sel ; presque tous doivent de l'argent à la Peseuse"
+  },
+  "herons": {
+   "nom": "L'Île aux Hérons",
+   "x": 0.11,
+   "y": 0.55,
+   "genre": "ruine",
+   "note": "une île d'arbres morts ; le vieux Gweltaz y vit seul depuis qu'il a rendu sa charge de peseur"
+  },
+  "chapelle": {
+   "nom": "Chapelle des Noyés",
+   "x": 0.75,
+   "y": 0.19,
+   "genre": "abbaye",
+   "note": "une chapelle de marais, au nord-est ; la route des Monts-Chauves y passe"
+  },
+  "bac": {
+   "nom": "Le Bac",
+   "x": 0.93,
+   "y": 0.46,
+   "genre": "danger",
+   "note": "une digue de planches vers l'est ; au-delà, les collines, puis la montagne"
+  }
+ },
+ "routes": [
+  {
+   "id": "debarcadere-selgris",
+   "de": "debarcadere",
+   "a": "selgris",
+   "jours": 1,
+   "genre": "route",
+   "trace": [
+    [
+     0.24,
+     0.76
+    ],
+    [
+     0.36,
+     0.62
+    ],
+    [
+     0.44,
+     0.5
+    ]
+   ],
+   "note": "la chaussée noyée : on la suit à gué par endroits"
+  },
+  {
+   "id": "selgris-salines",
+   "de": "selgris",
+   "a": "salines",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [
+    [
+     0.58,
+     0.52
+    ]
+   ],
+   "note": "une heure par les digues"
+  },
+  {
+   "id": "debarcadere-herons",
+   "de": "debarcadere",
+   "a": "herons",
+   "jours": 1,
+   "genre": "mer",
+   "trace": [
+    [
+     0.17,
+     0.72
+    ]
+   ],
+   "note": "en barque ou sur un radeau"
+  },
+  {
+   "id": "selgris-chapelle",
+   "de": "selgris",
+   "a": "chapelle",
+   "jours": 1,
+   "genre": "route",
+   "trace": [
+    [
+     0.62,
+     0.33
+    ],
+    [
+     0.69,
+     0.26
+    ]
+   ],
+   "note": "une digue de planches"
+  },
+  {
+   "id": "selgris-bac",
+   "de": "selgris",
+   "a": "bac",
+   "jours": 1,
+   "genre": "route",
+   "trace": [
+    [
+     0.7,
+     0.42
+    ],
+    [
+     0.82,
+     0.44
+    ]
+   ]
+  },
+  {
+   "id": "chapelle-bac",
+   "de": "chapelle",
+   "a": "bac",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [
+    [
+     0.86,
+     0.3
+    ]
+   ]
+  }
+ ],
+ "cartes": {
+  "sauniere": {
+   "nom": "Carte de la saunière",
+   "aspect": "un carré de toile cirée où Nolwenn a tracé au charbon les digues sûres",
+   "lieux": [
+    "debarcadere",
+    "selgris",
+    "salines",
+    "herons"
+   ],
+   "routes": [
+    "debarcadere-selgris",
+    "selgris-salines",
+    "debarcadere-herons"
+   ],
+   "note": "Les digues qui tiennent encore, et une croix sur celles qui se sont noyées cet hiver."
+  },
+  "peseur": {
+   "nom": "Registre du vieux peseur",
+   "aspect": "un cahier relié de peau de poisson, des colonnes de poids et, sur la dernière page, un chemin dessiné",
+   "lieux": [
+    "chapelle",
+    "bac"
+   ],
+   "routes": [
+    "selgris-chapelle",
+    "selgris-bac",
+    "chapelle-bac"
+   ],
+   "note": "La route des Monts-Chauves, et une phrase : « Le troisième se chante là-haut. Qu'on ne l'apprenne à personne. »",
+   "faux": "le registre donne le Bac pour ouvert ; le passeur est mort cet hiver et le bac est coulé : il faut passer par la Chapelle des Noyés"
+  }
+ },
+ "depart": {
+  "lieu": "debarcadere",
+  "cartes": []
+ }
+}

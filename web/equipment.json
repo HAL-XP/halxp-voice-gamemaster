@@ -1,0 +1,3300 @@
+{
+"source": "System Reference Document 5.2.1, Wizards of the Coast LLC, CC-BY-4.0",
+"objets": [
+{
+"nom": "Gourdin",
+"en": "Club",
+"cat": "Arme courante de corps à corps",
+"genre": "arme",
+"degats": "1d4",
+"type": "contondant",
+"proprietes": "légère",
+"botte": "Ralentissement",
+"carac": "FOR",
+"detail": "1d4 contondant, légère ; botte : Ralentissement"
+},
+{
+"nom": "Dague",
+"en": "Dagger",
+"cat": "Arme courante de corps à corps",
+"genre": "arme",
+"degats": "1d4",
+"type": "perforant",
+"proprietes": "finesse, légère, lancer (6/18 m)",
+"botte": "Coup double",
+"carac": "finesse",
+"detail": "1d4 perforant, finesse, légère, lancer (6/18 m) ; botte : Coup double"
+},
+{
+"nom": "Massue",
+"en": "Greatclub",
+"cat": "Arme courante de corps à corps",
+"genre": "arme",
+"degats": "1d8",
+"type": "contondant",
+"proprietes": "à deux mains",
+"botte": "Poussée",
+"carac": "FOR",
+"detail": "1d8 contondant, à deux mains ; botte : Poussée"
+},
+{
+"nom": "Hachette",
+"en": "Handaxe",
+"cat": "Arme courante de corps à corps",
+"genre": "arme",
+"degats": "1d6",
+"type": "tranchant",
+"proprietes": "légère, lancer (6/18 m)",
+"botte": "Ouverture",
+"carac": "FOR",
+"detail": "1d6 tranchant, légère, lancer (6/18 m) ; botte : Ouverture"
+},
+{
+"nom": "Javeline",
+"en": "Javelin",
+"cat": "Arme courante de corps à corps",
+"genre": "arme",
+"degats": "1d6",
+"type": "perforant",
+"proprietes": "lancer (9/36 m)",
+"botte": "Ralentissement",
+"carac": "FOR",
+"detail": "1d6 perforant, lancer (9/36 m) ; botte : Ralentissement"
+},
+{
+"nom": "Marteau léger",
+"en": "Light Hammer",
+"cat": "Arme courante de corps à corps",
+"genre": "arme",
+"degats": "1d4",
+"type": "contondant",
+"proprietes": "légère, lancer (6/18 m)",
+"botte": "Coup double",
+"carac": "FOR",
+"detail": "1d4 contondant, légère, lancer (6/18 m) ; botte : Coup double"
+},
+{
+"nom": "Masse d'armes",
+"en": "Mace",
+"cat": "Arme courante de corps à corps",
+"genre": "arme",
+"degats": "1d6",
+"type": "contondant",
+"proprietes": "",
+"botte": "Sape",
+"carac": "FOR",
+"detail": "1d6 contondant ; botte : Sape"
+},
+{
+"nom": "Bâton de combat",
+"en": "Quarterstaff",
+"cat": "Arme courante de corps à corps",
+"genre": "arme",
+"degats": "1d6",
+"type": "contondant",
+"proprietes": "polyvalente (1d8)",
+"botte": "Renversement",
+"carac": "FOR",
+"detail": "1d6 contondant, polyvalente (1d8) ; botte : Renversement"
+},
+{
+"nom": "Serpe",
+"en": "Sickle",
+"cat": "Arme courante de corps à corps",
+"genre": "arme",
+"degats": "1d4",
+"type": "tranchant",
+"proprietes": "légère",
+"botte": "Coup double",
+"carac": "FOR",
+"detail": "1d4 tranchant, légère ; botte : Coup double"
+},
+{
+"nom": "Lance",
+"en": "Spear",
+"cat": "Arme courante de corps à corps",
+"genre": "arme",
+"degats": "1d6",
+"type": "perforant",
+"proprietes": "lancer (6/18 m), polyvalente (1d8)",
+"botte": "Sape",
+"carac": "FOR",
+"detail": "1d6 perforant, lancer (6/18 m), polyvalente (1d8) ; botte : Sape"
+},
+{
+"nom": "Fléchette",
+"en": "Dart",
+"cat": "Arme courante à distance",
+"genre": "arme",
+"degats": "1d4",
+"type": "perforant",
+"proprietes": "finesse, lancer (6/18 m)",
+"botte": "Ouverture",
+"carac": "finesse",
+"detail": "1d4 perforant, finesse, lancer (6/18 m) ; botte : Ouverture"
+},
+{
+"nom": "Arbalète légère",
+"en": "Light Crossbow",
+"cat": "Arme courante à distance",
+"genre": "arme",
+"degats": "1d8",
+"type": "perforant",
+"proprietes": "munitions (24/96 m, carreaux), chargement, à deux mains",
+"botte": "Ralentissement",
+"carac": "DEX",
+"detail": "1d8 perforant, munitions (24/96 m, carreaux), chargement, à deux mains ; botte : Ralentissement"
+},
+{
+"nom": "Arc court",
+"en": "Shortbow",
+"cat": "Arme courante à distance",
+"genre": "arme",
+"degats": "1d6",
+"type": "perforant",
+"proprietes": "munitions (24/96 m, flèches), à deux mains",
+"botte": "Ouverture",
+"carac": "DEX",
+"detail": "1d6 perforant, munitions (24/96 m, flèches), à deux mains ; botte : Ouverture"
+},
+{
+"nom": "Fronde",
+"en": "Sling",
+"cat": "Arme courante à distance",
+"genre": "arme",
+"degats": "1d4",
+"type": "contondant",
+"proprietes": "munitions (9/36 m, billes)",
+"botte": "Ralentissement",
+"carac": "DEX",
+"detail": "1d4 contondant, munitions (9/36 m, billes) ; botte : Ralentissement"
+},
+{
+"nom": "Hache d'armes",
+"en": "Battleaxe",
+"cat": "Arme de guerre de corps à corps",
+"genre": "arme",
+"degats": "1d8",
+"type": "tranchant",
+"proprietes": "polyvalente (1d10)",
+"botte": "Renversement",
+"carac": "FOR",
+"detail": "1d8 tranchant, polyvalente (1d10) ; botte : Renversement"
+},
+{
+"nom": "Fléau d'armes",
+"en": "Flail",
+"cat": "Arme de guerre de corps à corps",
+"genre": "arme",
+"degats": "1d8",
+"type": "contondant",
+"proprietes": "",
+"botte": "Sape",
+"carac": "FOR",
+"detail": "1d8 contondant ; botte : Sape"
+},
+{
+"nom": "Coutille",
+"en": "Glaive",
+"cat": "Arme de guerre de corps à corps",
+"genre": "arme",
+"degats": "1d10",
+"type": "tranchant",
+"proprietes": "lourde, allonge, à deux mains",
+"botte": "Écorchure",
+"carac": "FOR",
+"detail": "1d10 tranchant, lourde, allonge, à deux mains ; botte : Écorchure"
+},
+{
+"nom": "Hache à deux mains",
+"en": "Greataxe",
+"cat": "Arme de guerre de corps à corps",
+"genre": "arme",
+"degats": "1d12",
+"type": "tranchant",
+"proprietes": "lourde, à deux mains",
+"botte": "Enchaînement",
+"carac": "FOR",
+"detail": "1d12 tranchant, lourde, à deux mains ; botte : Enchaînement"
+},
+{
+"nom": "Épée à deux mains",
+"en": "Greatsword",
+"cat": "Arme de guerre de corps à corps",
+"genre": "arme",
+"degats": "2d6",
+"type": "tranchant",
+"proprietes": "lourde, à deux mains",
+"botte": "Écorchure",
+"carac": "FOR",
+"detail": "2d6 tranchant, lourde, à deux mains ; botte : Écorchure"
+},
+{
+"nom": "Hallebarde",
+"en": "Halberd",
+"cat": "Arme de guerre de corps à corps",
+"genre": "arme",
+"degats": "1d10",
+"type": "tranchant",
+"proprietes": "lourde, allonge, à deux mains",
+"botte": "Enchaînement",
+"carac": "FOR",
+"detail": "1d10 tranchant, lourde, allonge, à deux mains ; botte : Enchaînement"
+},
+{
+"nom": "Lance d'arçon",
+"en": "Lance",
+"cat": "Arme de guerre de corps à corps",
+"genre": "arme",
+"degats": "1d10",
+"type": "perforant",
+"proprietes": "lourde, allonge, à deux mains (sauf en selle)",
+"botte": "Renversement",
+"carac": "FOR",
+"detail": "1d10 perforant, lourde, allonge, à deux mains (sauf en selle) ; botte : Renversement"
+},
+{
+"nom": "Épée longue",
+"en": "Longsword",
+"cat": "Arme de guerre de corps à corps",
+"genre": "arme",
+"degats": "1d8",
+"type": "tranchant",
+"proprietes": "polyvalente (1d10)",
+"botte": "Sape",
+"carac": "FOR",
+"detail": "1d8 tranchant, polyvalente (1d10) ; botte : Sape"
+},
+{
+"nom": "Maillet d'armes",
+"en": "Maul",
+"cat": "Arme de guerre de corps à corps",
+"genre": "arme",
+"degats": "2d6",
+"type": "contondant",
+"proprietes": "lourde, à deux mains",
+"botte": "Renversement",
+"carac": "FOR",
+"detail": "2d6 contondant, lourde, à deux mains ; botte : Renversement"
+},
+{
+"nom": "Morgenstern",
+"en": "Morningstar",
+"cat": "Arme de guerre de corps à corps",
+"genre": "arme",
+"degats": "1d8",
+"type": "perforant",
+"proprietes": "",
+"botte": "Sape",
+"carac": "FOR",
+"detail": "1d8 perforant ; botte : Sape"
+},
+{
+"nom": "Pique",
+"en": "Pike",
+"cat": "Arme de guerre de corps à corps",
+"genre": "arme",
+"degats": "1d10",
+"type": "perforant",
+"proprietes": "lourde, allonge, à deux mains",
+"botte": "Poussée",
+"carac": "FOR",
+"detail": "1d10 perforant, lourde, allonge, à deux mains ; botte : Poussée"
+},
+{
+"nom": "Rapière",
+"en": "Rapier",
+"cat": "Arme de guerre de corps à corps",
+"genre": "arme",
+"degats": "1d8",
+"type": "perforant",
+"proprietes": "finesse",
+"botte": "Ouverture",
+"carac": "finesse",
+"detail": "1d8 perforant, finesse ; botte : Ouverture"
+},
+{
+"nom": "Cimeterre",
+"en": "Scimitar",
+"cat": "Arme de guerre de corps à corps",
+"genre": "arme",
+"degats": "1d6",
+"type": "tranchant",
+"proprietes": "finesse, légère",
+"botte": "Coup double",
+"carac": "finesse",
+"detail": "1d6 tranchant, finesse, légère ; botte : Coup double"
+},
+{
+"nom": "Épée courte",
+"en": "Shortsword",
+"cat": "Arme de guerre de corps à corps",
+"genre": "arme",
+"degats": "1d6",
+"type": "perforant",
+"proprietes": "finesse, légère",
+"botte": "Ouverture",
+"carac": "finesse",
+"detail": "1d6 perforant, finesse, légère ; botte : Ouverture"
+},
+{
+"nom": "Trident",
+"en": "Trident",
+"cat": "Arme de guerre de corps à corps",
+"genre": "arme",
+"degats": "1d8",
+"type": "perforant",
+"proprietes": "lancer (6/18 m), polyvalente (1d10)",
+"botte": "Renversement",
+"carac": "FOR",
+"detail": "1d8 perforant, lancer (6/18 m), polyvalente (1d10) ; botte : Renversement"
+},
+{
+"nom": "Marteau de guerre",
+"en": "Warhammer",
+"cat": "Arme de guerre de corps à corps",
+"genre": "arme",
+"degats": "1d8",
+"type": "contondant",
+"proprietes": "polyvalente (1d10)",
+"botte": "Poussée",
+"carac": "FOR",
+"detail": "1d8 contondant, polyvalente (1d10) ; botte : Poussée"
+},
+{
+"nom": "Pic de guerre",
+"en": "War Pick",
+"cat": "Arme de guerre de corps à corps",
+"genre": "arme",
+"degats": "1d8",
+"type": "perforant",
+"proprietes": "polyvalente (1d10)",
+"botte": "Sape",
+"carac": "FOR",
+"detail": "1d8 perforant, polyvalente (1d10) ; botte : Sape"
+},
+{
+"nom": "Fouet",
+"en": "Whip",
+"cat": "Arme de guerre de corps à corps",
+"genre": "arme",
+"degats": "1d4",
+"type": "tranchant",
+"proprietes": "finesse, allonge",
+"botte": "Ralentissement",
+"carac": "finesse",
+"detail": "1d4 tranchant, finesse, allonge ; botte : Ralentissement"
+},
+{
+"nom": "Sarbacane",
+"en": "Blowgun",
+"cat": "Arme de guerre à distance",
+"genre": "arme",
+"degats": "1",
+"type": "perforant",
+"proprietes": "munitions (7,5/30 m, aiguilles), chargement",
+"botte": "Ouverture",
+"carac": "DEX",
+"detail": "1 perforant, munitions (7,5/30 m, aiguilles), chargement ; botte : Ouverture"
+},
+{
+"nom": "Arbalète de poing",
+"en": "Hand Crossbow",
+"cat": "Arme de guerre à distance",
+"genre": "arme",
+"degats": "1d6",
+"type": "perforant",
+"proprietes": "munitions (9/36 m, carreaux), légère, chargement",
+"botte": "Ouverture",
+"carac": "DEX",
+"detail": "1d6 perforant, munitions (9/36 m, carreaux), légère, chargement ; botte : Ouverture"
+},
+{
+"nom": "Arbalète lourde",
+"en": "Heavy Crossbow",
+"cat": "Arme de guerre à distance",
+"genre": "arme",
+"degats": "1d10",
+"type": "perforant",
+"proprietes": "munitions (30/120 m, carreaux), lourde, chargement, à deux mains",
+"botte": "Poussée",
+"carac": "DEX",
+"detail": "1d10 perforant, munitions (30/120 m, carreaux), lourde, chargement, à deux mains ; botte : Poussée"
+},
+{
+"nom": "Arc long",
+"en": "Longbow",
+"cat": "Arme de guerre à distance",
+"genre": "arme",
+"degats": "1d8",
+"type": "perforant",
+"proprietes": "munitions (45/180 m, flèches), lourde, à deux mains",
+"botte": "Ralentissement",
+"carac": "DEX",
+"detail": "1d8 perforant, munitions (45/180 m, flèches), lourde, à deux mains ; botte : Ralentissement"
+},
+{
+"nom": "Mousquet",
+"en": "Musket",
+"cat": "Arme de guerre à distance",
+"genre": "arme",
+"degats": "1d12",
+"type": "perforant",
+"proprietes": "munitions (12/36 m, balles), chargement, à deux mains",
+"botte": "Ralentissement",
+"carac": "DEX",
+"detail": "1d12 perforant, munitions (12/36 m, balles), chargement, à deux mains ; botte : Ralentissement"
+},
+{
+"nom": "Pistolet",
+"en": "Pistol",
+"cat": "Arme de guerre à distance",
+"genre": "arme",
+"degats": "1d10",
+"type": "perforant",
+"proprietes": "munitions (9/27 m, balles), chargement",
+"botte": "Ouverture",
+"carac": "DEX",
+"detail": "1d10 perforant, munitions (9/27 m, balles), chargement ; botte : Ouverture"
+},
+{
+"nom": "Armure matelassée",
+"en": "Padded Armor",
+"cat": "Armure légère",
+"genre": "armure",
+"ca": 11,
+"dex": "oui",
+"detail": "CA 11 + Dex, désavantage en Discrétion"
+},
+{
+"nom": "Armure de cuir",
+"en": "Leather Armor",
+"cat": "Armure légère",
+"genre": "armure",
+"ca": 11,
+"dex": "oui",
+"detail": "CA 11 + Dex"
+},
+{
+"nom": "Armure de cuir clouté",
+"en": "Studded Leather Armor",
+"cat": "Armure légère",
+"genre": "armure",
+"ca": 12,
+"dex": "oui",
+"detail": "CA 12 + Dex"
+},
+{
+"nom": "Armure de peaux",
+"en": "Hide Armor",
+"cat": "Armure intermédiaire",
+"genre": "armure",
+"ca": 12,
+"dex": "max2",
+"detail": "CA 12 + Dex (2 au plus)"
+},
+{
+"nom": "Chemise de mailles",
+"en": "Chain Shirt",
+"cat": "Armure intermédiaire",
+"genre": "armure",
+"ca": 13,
+"dex": "max2",
+"detail": "CA 13 + Dex (2 au plus)"
+},
+{
+"nom": "Armure d'écailles",
+"en": "Scale Mail",
+"cat": "Armure intermédiaire",
+"genre": "armure",
+"ca": 14,
+"dex": "max2",
+"detail": "CA 14 + Dex (2 au plus), désavantage en Discrétion"
+},
+{
+"nom": "Cuirasse",
+"en": "Breastplate",
+"cat": "Armure intermédiaire",
+"genre": "armure",
+"ca": 14,
+"dex": "max2",
+"detail": "CA 14 + Dex (2 au plus)"
+},
+{
+"nom": "Demi-plate",
+"en": "Half Plate Armor",
+"cat": "Armure intermédiaire",
+"genre": "armure",
+"ca": 15,
+"dex": "max2",
+"detail": "CA 15 + Dex (2 au plus), désavantage en Discrétion"
+},
+{
+"nom": "Broigne",
+"en": "Ring Mail",
+"cat": "Armure lourde",
+"genre": "armure",
+"ca": 14,
+"dex": "non",
+"detail": "CA 14, désavantage en Discrétion"
+},
+{
+"nom": "Cotte de mailles",
+"en": "Chain Mail",
+"cat": "Armure lourde",
+"genre": "armure",
+"ca": 16,
+"dex": "non",
+"detail": "CA 16, Force 13 requise, désavantage en Discrétion"
+},
+{
+"nom": "Clibanion",
+"en": "Splint Armor",
+"cat": "Armure lourde",
+"genre": "armure",
+"ca": 17,
+"dex": "non",
+"detail": "CA 17, Force 15 requise, désavantage en Discrétion"
+},
+{
+"nom": "Harnois",
+"en": "Plate Armor",
+"cat": "Armure lourde",
+"genre": "armure",
+"ca": 18,
+"dex": "non",
+"detail": "CA 18, Force 15 requise, désavantage en Discrétion"
+},
+{
+"nom": "Bouclier",
+"en": "Shield",
+"cat": "Bouclier",
+"genre": "bouclier",
+"ca": 2,
+"detail": "CA +2"
+},
+{
+"nom": "Matériel d'alchimiste",
+"en": "Alchemist's Supplies",
+"cat": "Outil d'artisan",
+"genre": "objet",
+"detail": "Intelligence"
+},
+{
+"nom": "Matériel de brasseur",
+"en": "Brewer's Supplies",
+"cat": "Outil d'artisan",
+"genre": "objet",
+"detail": "Intelligence"
+},
+{
+"nom": "Matériel de calligraphe",
+"en": "Calligrapher's Supplies",
+"cat": "Outil d'artisan",
+"genre": "objet",
+"detail": "Dextérité"
+},
+{
+"nom": "Outils de charpentier",
+"en": "Carpenter's Tools",
+"cat": "Outil d'artisan",
+"genre": "objet",
+"detail": "Force"
+},
+{
+"nom": "Outils de cartographe",
+"en": "Cartographer's Tools",
+"cat": "Outil d'artisan",
+"genre": "objet",
+"detail": "Sagesse"
+},
+{
+"nom": "Outils de cordonnier",
+"en": "Cobbler's Tools",
+"cat": "Outil d'artisan",
+"genre": "objet",
+"detail": "Dextérité"
+},
+{
+"nom": "Ustensiles de cuisinier",
+"en": "Cook's Utensils",
+"cat": "Outil d'artisan",
+"genre": "objet",
+"detail": "Sagesse"
+},
+{
+"nom": "Outils de souffleur de verre",
+"en": "Glassblower's Tools",
+"cat": "Outil d'artisan",
+"genre": "objet",
+"detail": "Intelligence"
+},
+{
+"nom": "Outils de joaillier",
+"en": "Jeweler's Tools",
+"cat": "Outil d'artisan",
+"genre": "objet",
+"detail": "Intelligence"
+},
+{
+"nom": "Outils de tanneur",
+"en": "Leatherworker's Tools",
+"cat": "Outil d'artisan",
+"genre": "objet",
+"detail": "Dextérité"
+},
+{
+"nom": "Outils de maçon",
+"en": "Mason's Tools",
+"cat": "Outil d'artisan",
+"genre": "objet",
+"detail": "Force"
+},
+{
+"nom": "Matériel de peintre",
+"en": "Painter's Supplies",
+"cat": "Outil d'artisan",
+"genre": "objet",
+"detail": "Sagesse"
+},
+{
+"nom": "Outils de potier",
+"en": "Potter's Tools",
+"cat": "Outil d'artisan",
+"genre": "objet",
+"detail": "Intelligence"
+},
+{
+"nom": "Outils de forgeron",
+"en": "Smith's Tools",
+"cat": "Outil d'artisan",
+"genre": "objet",
+"detail": "Force"
+},
+{
+"nom": "Outils de bricoleur",
+"en": "Tinker's Tools",
+"cat": "Outil d'artisan",
+"genre": "objet",
+"detail": "Dextérité"
+},
+{
+"nom": "Outils de tisserand",
+"en": "Weaver's Tools",
+"cat": "Outil d'artisan",
+"genre": "objet",
+"detail": "Dextérité"
+},
+{
+"nom": "Outils de sculpteur sur bois",
+"en": "Woodcarver's Tools",
+"cat": "Outil d'artisan",
+"genre": "objet",
+"detail": "Dextérité"
+},
+{
+"nom": "Accessoires de déguisement",
+"en": "Disguise Kit",
+"cat": "Outil",
+"genre": "objet",
+"detail": "Charisme"
+},
+{
+"nom": "Matériel de faussaire",
+"en": "Forgery Kit",
+"cat": "Outil",
+"genre": "objet",
+"detail": "Dextérité"
+},
+{
+"nom": "Jeu de dés",
+"en": "Gaming Set (dice)",
+"cat": "Outil",
+"genre": "objet",
+"detail": "Sagesse"
+},
+{
+"nom": "Jeu d'échecs draconiques",
+"en": "Gaming Set (dragonchess)",
+"cat": "Outil",
+"genre": "objet",
+"detail": "Sagesse"
+},
+{
+"nom": "Jeu de cartes",
+"en": "Gaming Set (playing cards)",
+"cat": "Outil",
+"genre": "objet",
+"detail": "Sagesse"
+},
+{
+"nom": "Jeu des trois dragons",
+"en": "Gaming Set (three-dragon ante)",
+"cat": "Outil",
+"genre": "objet",
+"detail": "Sagesse"
+},
+{
+"nom": "Matériel d'herboriste",
+"en": "Herbalism Kit",
+"cat": "Outil",
+"genre": "objet",
+"detail": "Intelligence"
+},
+{
+"nom": "Instruments de navigateur",
+"en": "Navigator's Tools",
+"cat": "Outil",
+"genre": "objet",
+"detail": "Sagesse"
+},
+{
+"nom": "Matériel d'empoisonneur",
+"en": "Poisoner's Kit",
+"cat": "Outil",
+"genre": "objet",
+"detail": "Intelligence"
+},
+{
+"nom": "Outils de voleur",
+"en": "Thieves' Tools",
+"cat": "Outil",
+"genre": "objet",
+"detail": "Dextérité"
+},
+{
+"nom": "Cornemuse",
+"en": "Bagpipes",
+"cat": "Instrument de musique",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Tambour",
+"en": "Drum",
+"cat": "Instrument de musique",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Tympanon",
+"en": "Dulcimer",
+"cat": "Instrument de musique",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Flûte",
+"en": "Flute",
+"cat": "Instrument de musique",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Cor",
+"en": "Horn",
+"cat": "Instrument de musique",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Luth",
+"en": "Lute",
+"cat": "Instrument de musique",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Lyre",
+"en": "Lyre",
+"cat": "Instrument de musique",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Flûte de Pan",
+"en": "Pan Flute",
+"cat": "Instrument de musique",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Chalemie",
+"en": "Shawm",
+"cat": "Instrument de musique",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Viole",
+"en": "Viol",
+"cat": "Instrument de musique",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Flèches",
+"en": "Arrows",
+"cat": "Munitions",
+"genre": "objet",
+"detail": "par 20"
+},
+{
+"nom": "Carreaux",
+"en": "Bolts",
+"cat": "Munitions",
+"genre": "objet",
+"detail": "par 20"
+},
+{
+"nom": "Balles d'arme à feu",
+"en": "Bullets, Firearm",
+"cat": "Munitions",
+"genre": "objet",
+"detail": "par 10"
+},
+{
+"nom": "Billes de fronde",
+"en": "Bullets, Sling",
+"cat": "Munitions",
+"genre": "objet",
+"detail": "par 20"
+},
+{
+"nom": "Aiguilles",
+"en": "Needles",
+"cat": "Munitions",
+"genre": "objet",
+"detail": "par 50"
+},
+{
+"nom": "Cristal",
+"en": "Crystal",
+"cat": "Focaliseur",
+"genre": "objet",
+"detail": "arcanique"
+},
+{
+"nom": "Orbe",
+"en": "Orb",
+"cat": "Focaliseur",
+"genre": "objet",
+"detail": "arcanique"
+},
+{
+"nom": "Sceptre",
+"en": "Rod",
+"cat": "Focaliseur",
+"genre": "objet",
+"detail": "arcanique"
+},
+{
+"nom": "Bâton arcanique",
+"en": "Staff",
+"cat": "Focaliseur",
+"genre": "objet",
+"detail": "arcanique, sert aussi de bâton de combat"
+},
+{
+"nom": "Baguette",
+"en": "Wand",
+"cat": "Focaliseur",
+"genre": "objet",
+"detail": "arcanique"
+},
+{
+"nom": "Branche de gui",
+"en": "Sprig of Mistletoe",
+"cat": "Focaliseur",
+"genre": "objet",
+"detail": "druidique"
+},
+{
+"nom": "Bâton en bois",
+"en": "Wooden Staff",
+"cat": "Focaliseur",
+"genre": "objet",
+"detail": "druidique, sert aussi de bâton de combat"
+},
+{
+"nom": "Baguette en if",
+"en": "Yew Wand",
+"cat": "Focaliseur",
+"genre": "objet",
+"detail": "druidique"
+},
+{
+"nom": "Amulette",
+"en": "Amulet",
+"cat": "Focaliseur",
+"genre": "objet",
+"detail": "symbole sacré"
+},
+{
+"nom": "Emblème",
+"en": "Emblem",
+"cat": "Focaliseur",
+"genre": "objet",
+"detail": "symbole sacré"
+},
+{
+"nom": "Reliquaire",
+"en": "Reliquary",
+"cat": "Focaliseur",
+"genre": "objet",
+"detail": "symbole sacré"
+},
+{
+"nom": "Sac de cambrioleur",
+"en": "Burglar's Pack",
+"cat": "Sac d'équipement",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Sac de diplomate",
+"en": "Diplomat's Pack",
+"cat": "Sac d'équipement",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Sac d'exploration souterraine",
+"en": "Dungeoneer's Pack",
+"cat": "Sac d'équipement",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Sac d'artiste",
+"en": "Entertainer's Pack",
+"cat": "Sac d'équipement",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Sac d'explorateur",
+"en": "Explorer's Pack",
+"cat": "Sac d'équipement",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Sac d'ecclésiastique",
+"en": "Priest's Pack",
+"cat": "Sac d'équipement",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Sac d'érudit",
+"en": "Scholar's Pack",
+"cat": "Sac d'équipement",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Acide",
+"en": "Acid",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "fiole à lancer, 2d6 acide"
+},
+{
+"nom": "Feu grégeois",
+"en": "Alchemist's Fire",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "flasque à lancer, 1d4 feu puis brûle"
+},
+{
+"nom": "Antitoxine",
+"en": "Antitoxin",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "avantage contre le poison pendant 1 heure"
+},
+{
+"nom": "Sac à dos",
+"en": "Backpack",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Billes",
+"en": "Ball Bearings",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "zone de 3 m de côté, risque de chute"
+},
+{
+"nom": "Tonneau",
+"en": "Barrel",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Panier",
+"en": "Basket",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Sac de couchage",
+"en": "Bedroll",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Cloche",
+"en": "Bell",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Couverture",
+"en": "Blanket",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Palan",
+"en": "Block and Tackle",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Livre",
+"en": "Book",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Bouteille en verre",
+"en": "Bottle, Glass",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Seau",
+"en": "Bucket",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Chausse-trapes",
+"en": "Caltrops",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "zone de 1,5 m de côté"
+},
+{
+"nom": "Bougie",
+"en": "Candle",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "lumière vive 1,5 m, 1 heure"
+},
+{
+"nom": "Étui à carreaux",
+"en": "Case, Crossbow Bolt",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Étui à cartes ou parchemins",
+"en": "Case, Map or Scroll",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Chaîne",
+"en": "Chain",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Coffre",
+"en": "Chest",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Matériel d'escalade",
+"en": "Climber's Kit",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Beaux habits",
+"en": "Clothes, Fine",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Vêtements de voyage",
+"en": "Clothes, Traveler's",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Sacoche à composantes",
+"en": "Component Pouch",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Costume",
+"en": "Costume",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Pied-de-biche",
+"en": "Crowbar",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "avantage aux tests de Force avec levier"
+},
+{
+"nom": "Flasque",
+"en": "Flask",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Grappin",
+"en": "Grappling Hook",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Trousse de soins",
+"en": "Healer's Kit",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "10 utilisations, stabilise un mourant"
+},
+{
+"nom": "Eau bénite",
+"en": "Holy Water",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "flasque à lancer, 2d8 radiant aux fiélons et morts-vivants"
+},
+{
+"nom": "Piège de chasse",
+"en": "Hunting Trap",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Encre",
+"en": "Ink",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Plume",
+"en": "Ink Pen",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Cruche",
+"en": "Jug",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Échelle",
+"en": "Ladder",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "3 m"
+},
+{
+"nom": "Lampe",
+"en": "Lamp",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "lumière vive 4,5 m, brûle de l'huile"
+},
+{
+"nom": "Lanterne à faisceau",
+"en": "Lantern, Bullseye",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "cône de lumière vive de 18 m"
+},
+{
+"nom": "Lanterne à capote",
+"en": "Lantern, Hooded",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "lumière vive 9 m"
+},
+{
+"nom": "Serrure",
+"en": "Lock",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Loupe",
+"en": "Magnifying Glass",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Menottes",
+"en": "Manacles",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Carte",
+"en": "Map",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Miroir",
+"en": "Mirror",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Filet",
+"en": "Net",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Huile",
+"en": "Oil",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "flasque"
+},
+{
+"nom": "Papier",
+"en": "Paper",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Parchemin",
+"en": "Parchment",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Parfum",
+"en": "Perfume",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Poison basique",
+"en": "Poison, Basic",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "fiole, 1d4 poison en plus"
+},
+{
+"nom": "Perche",
+"en": "Pole",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "3 m"
+},
+{
+"nom": "Marmite en fer",
+"en": "Pot, Iron",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Potion de soins",
+"en": "Potion of Healing",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "rend 2d4+2 points de vie, action bonus"
+},
+{
+"nom": "Bourse",
+"en": "Pouch",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Carquois",
+"en": "Quiver",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Bélier portatif",
+"en": "Ram, Portable",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Rations",
+"en": "Rations",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "par jour"
+},
+{
+"nom": "Robe",
+"en": "Robe",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Corde",
+"en": "Rope",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "15 m"
+},
+{
+"nom": "Sac",
+"en": "Sack",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Pelle",
+"en": "Shovel",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Sifflet",
+"en": "Signal Whistle",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Parchemin de sort (sort mineur)",
+"en": "Spell Scroll (Cantrip)",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Parchemin de sort (niveau 1)",
+"en": "Spell Scroll (Level 1)",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Pointes en fer",
+"en": "Spikes, Iron",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "par 10"
+},
+{
+"nom": "Longue-vue",
+"en": "Spyglass",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Ficelle",
+"en": "String",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "3 m"
+},
+{
+"nom": "Tente",
+"en": "Tent",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "2 personnes"
+},
+{
+"nom": "Boîte à amadou",
+"en": "Tinderbox",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Torche",
+"en": "Torch",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": "lumière vive 6 m, 1 heure"
+},
+{
+"nom": "Fiole",
+"en": "Vial",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Outre",
+"en": "Waterskin",
+"cat": "Matériel d'aventurier",
+"genre": "objet",
+"detail": ""
+},
+{
+"nom": "Armure en adamantium",
+"en": "Adamantine Armor",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "armure, peu commun ; les coups critiques deviennent des coups normaux"
+},
+{
+"nom": "Munitions +1, +2 ou +3",
+"en": "Ammunition, +1, +2, or +3",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, peu commun à très rare selon le bonus ; bonus aux jets d'attaque et de dégâts"
+},
+{
+"nom": "Munition tueuse",
+"en": "Ammunition of Slaying",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, très rare ; 6d10 dégâts de force en plus contre un type de créature, sauvegarde de Constitution DD 17 pour moitié"
+},
+{
+"nom": "Amulette de santé",
+"en": "Amulet of Health",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare, harmonisation requise ; Constitution 19"
+},
+{
+"nom": "Amulette d'antidétection",
+"en": "Amulet of Proof against Detection and Location",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; indétectable par la magie de divination"
+},
+{
+"nom": "Amulette des plans",
+"en": "Amulet of the Planes",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, très rare, harmonisation requise ; changement de plan, test d'Intelligence DD 15"
+},
+{
+"nom": "Bouclier animé",
+"en": "Animated Shield",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "armure, très rare, harmonisation requise ; flotte et protège sans main pendant 1 minute"
+},
+{
+"nom": "Appareil du crabe",
+"en": "Apparatus of the Crab",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, légendaire ; tonneau qui se déploie en véhicule en forme de crabe"
+},
+{
+"nom": "Armure +1, +2 ou +3",
+"en": "Armor, +1, +2, or +3",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "armure, rare à légendaire selon le bonus ; bonus à la classe d'armure"
+},
+{
+"nom": "Armure d'invulnérabilité",
+"en": "Armor of Invulnerability",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "armure, légendaire, harmonisation requise ; résistance aux dégâts non magiques, immunité 10 minutes une fois par jour"
+},
+{
+"nom": "Armure de résistance",
+"en": "Armor of Resistance",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "armure, rare, harmonisation requise ; résistance à un type de dégâts"
+},
+{
+"nom": "Armure de vulnérabilité",
+"en": "Armor of Vulnerability",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "armure, rare, harmonisation requise ; résistance à un type de dégâts, vulnérabilité aux deux autres, maudite"
+},
+{
+"nom": "Bouclier attrape-flèches",
+"en": "Arrow-Catching Shield",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "armure, rare, harmonisation requise ; +2 à la CA contre les attaques à distance"
+},
+{
+"nom": "Sac de haricots",
+"en": "Bag of Beans",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare ; haricots aux effets aléatoires une fois plantés"
+},
+{
+"nom": "Sac dévoreur",
+"en": "Bag of Devouring",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, très rare ; ressemble à un sac sans fond, avale ce qu'on y met"
+},
+{
+"nom": "Sac sans fond",
+"en": "Bag of Holding",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; contient 250 kg sans peser plus de 2,5 kg"
+},
+{
+"nom": "Sac à malices",
+"en": "Bag of Tricks",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; fait apparaître un animal, trois fois par jour"
+},
+{
+"nom": "Perle de force",
+"en": "Bead of Force",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare ; explosion de 3 m, 5d4 force, enferme les cibles dans une sphère"
+},
+{
+"nom": "Perle nourricière",
+"en": "Bead of Nourishment",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, commun ; nourrit pour une journée"
+},
+{
+"nom": "Ceinture des nains",
+"en": "Belt of Dwarvenkind",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare, harmonisation requise ; Constitution +2, avantage contre le poison, vision dans le noir"
+},
+{
+"nom": "Ceinturon de force de géant",
+"en": "Belt of Giant Strength",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rareté variable, harmonisation requise ; Force 21 à 29 selon le géant"
+},
+{
+"nom": "Hache du berserker",
+"en": "Berserker Axe",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, rare ; +1 attaque et dégâts, points de vie en plus, maudite"
+},
+{
+"nom": "Bottes elfiques",
+"en": "Boots of Elvenkind",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; pas silencieux, avantage en Discrétion"
+},
+{
+"nom": "Bottes de lévitation",
+"en": "Boots of Levitation",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare, harmonisation requise ; sort Lévitation à volonté sur soi"
+},
+{
+"nom": "Bottes de rapidité",
+"en": "Boots of Speed",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare, harmonisation requise ; vitesse doublée 10 minutes par jour"
+},
+{
+"nom": "Bottes de marche et de saut",
+"en": "Boots of Striding and Springing",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; vitesse de 9 m au moins, sauts triplés"
+},
+{
+"nom": "Bottes des terres gelées",
+"en": "Boots of the Winterlands",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; résistance au froid, ignore la glace et la neige"
+},
+{
+"nom": "Bol de contrôle des élémentaires de l'eau",
+"en": "Bowl of Commanding Water Elementals",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare ; invoque un élémentaire de l'eau une fois par jour"
+},
+{
+"nom": "Bracelets d'archer",
+"en": "Bracers of Archery",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; +2 aux dégâts des arcs"
+},
+{
+"nom": "Bracelets de défense",
+"en": "Bracers of Defense",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare, harmonisation requise ; +2 à la CA sans armure ni bouclier"
+},
+{
+"nom": "Brasero de contrôle des élémentaires du feu",
+"en": "Brazier of Commanding Fire Elementals",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare ; invoque un élémentaire du feu une fois par jour"
+},
+{
+"nom": "Broche de protection",
+"en": "Brooch of Shielding",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; résistance à la force, immunité à Projectile magique"
+},
+{
+"nom": "Balai volant",
+"en": "Broom of Flying",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; vol à 15 m"
+},
+{
+"nom": "Bougie d'invocation",
+"en": "Candle of Invocation",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, très rare, harmonisation requise ; avantage et sorts gratuits pour clercs et druides d'un alignement"
+},
+{
+"nom": "Cape du prestidigitateur",
+"en": "Cape of the Mountebank",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare ; Porte dimensionnelle une fois par jour"
+},
+{
+"nom": "Tapis volant",
+"en": "Carpet of Flying",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, très rare ; vol, taille et vitesse variables"
+},
+{
+"nom": "Encensoir de contrôle des élémentaires de l'air",
+"en": "Censer of Controlling Air Elementals",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare ; invoque un élémentaire de l'air une fois par jour"
+},
+{
+"nom": "Carillon d'ouverture",
+"en": "Chime of Opening",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare ; ouvre serrures et couvercles, 10 utilisations"
+},
+{
+"nom": "Diadème de destruction",
+"en": "Circlet of Blasting",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; Rayon ardent une fois par jour, +5 pour toucher"
+},
+{
+"nom": "Cape de l'araignée",
+"en": "Cloak of Arachnida",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, très rare, harmonisation requise ; résistance au poison, escalade, Toile d'araignée une fois par jour"
+},
+{
+"nom": "Cape de déplacement",
+"en": "Cloak of Displacement",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare, harmonisation requise ; désavantage aux attaques qui vous visent"
+},
+{
+"nom": "Cape elfique",
+"en": "Cloak of Elvenkind",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; avantage en Discrétion, désavantage pour vous voir"
+},
+{
+"nom": "Cape d'invisibilité",
+"en": "Cloak of Invisibility",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, légendaire, harmonisation requise ; 3 charges, une charge rend invisible 1 heure capuche relevée"
+},
+{
+"nom": "Cape de protection",
+"en": "Cloak of Protection",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; +1 à la CA et aux jets de sauvegarde"
+},
+{
+"nom": "Cape de la chauve-souris",
+"en": "Cloak of the Bat",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare, harmonisation requise ; avantage en Discrétion, vol dans l'obscurité, forme de chauve-souris"
+},
+{
+"nom": "Cape de la raie manta",
+"en": "Cloak of the Manta Ray",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; respiration aquatique, nage à 18 m"
+},
+{
+"nom": "Boule de cristal",
+"en": "Crystal Ball",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, très rare, harmonisation requise ; sort Scrutation, DD 17"
+},
+{
+"nom": "Boule de cristal de lecture des pensées",
+"en": "Crystal Ball of Mind Reading",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, légendaire, harmonisation requise ; Scrutation et Détection des pensées"
+},
+{
+"nom": "Boule de cristal de télépathie",
+"en": "Crystal Ball of Telepathy",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, légendaire, harmonisation requise ; Scrutation, communication et Suggestion"
+},
+{
+"nom": "Boule de cristal de vision suprême",
+"en": "Crystal Ball of True Seeing",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, légendaire, harmonisation requise ; Scrutation avec vision suprême"
+},
+{
+"nom": "Cube de force",
+"en": "Cube of Force",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare, harmonisation requise ; barrière et sorts de protection à charges"
+},
+{
+"nom": "Portail cubique",
+"en": "Cubic Gate",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, légendaire ; ouvre des portails vers six plans"
+},
+{
+"nom": "Dague venimeuse",
+"en": "Dagger of Venom",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, rare ; +1, poison 2d10 une fois par jour, sauvegarde de Constitution DD 15"
+},
+{
+"nom": "Épée dansante",
+"en": "Dancing Sword",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, très rare, harmonisation requise ; combat seule pendant quatre attaques"
+},
+{
+"nom": "Carafe intarissable",
+"en": "Decanter of Endless Water",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; produit de l'eau à volonté"
+},
+{
+"nom": "Cartes d'illusion",
+"en": "Deck of Illusions",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; chaque carte crée l'illusion d'une créature"
+},
+{
+"nom": "Défenseur",
+"en": "Defender",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, légendaire, harmonisation requise ; +3, bonus transférable à la CA"
+},
+{
+"nom": "Armure démoniaque",
+"en": "Demon Armor",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "armure, très rare ; +1 à la CA, griffes 1d8, maudite"
+},
+{
+"nom": "Menottes dimensionnelles",
+"en": "Dimensional Shackles",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare ; empêche toute téléportation du prisonnier"
+},
+{
+"nom": "Orbe des dragons",
+"en": "Dragon Orb",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, artefact, harmonisation requise ; artefact : appelle et contrôle les dragons"
+},
+{
+"nom": "Armure d'écailles de dragon",
+"en": "Dragon Scale Mail",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "armure, très rare, harmonisation requise ; +1 à la CA, résistance à un type de dégâts, avantage contre les souffles"
+},
+{
+"nom": "Tueuse de dragons",
+"en": "Dragon Slayer",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, rare ; +1, 3d6 dégâts en plus contre les dragons"
+},
+{
+"nom": "Poussière de disparition",
+"en": "Dust of Disappearance",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; invisibilité 2d4 minutes dans 3 m"
+},
+{
+"nom": "Poussière d'assèchement",
+"en": "Dust of Dryness",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; absorbe l'eau en une bille"
+},
+{
+"nom": "Poussière à éternuer",
+"en": "Dust of Sneezing and Choking",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; fait suffoquer, sauvegarde de Constitution DD 15"
+},
+{
+"nom": "Harnois nain",
+"en": "Dwarven Plate",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "armure, très rare ; +2 à la CA, réduit les déplacements forcés"
+},
+{
+"nom": "Marteau de lancer nain",
+"en": "Dwarven Thrower",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, très rare, harmonisation requise ; +3, lancer 6/18 m, revient en main, 1d8 force en plus au lancer, 2d8 contre un géant"
+},
+{
+"nom": "Carquois efficace",
+"en": "Efficient Quiver",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; contient 60 flèches, 18 javelines et 6 arcs"
+},
+{
+"nom": "Bouteille de l'éfrit",
+"en": "Efreeti Bottle",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, très rare ; libère un éfrit, effet aléatoire"
+},
+{
+"nom": "Gemme élémentaire",
+"en": "Elemental Gem",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; invoque un élémentaire une fois"
+},
+{
+"nom": "Élixir de santé",
+"en": "Elixir of Health",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, rare ; guérit maladies et poison, retire plusieurs états"
+},
+{
+"nom": "Mailles elfiques",
+"en": "Elven Chain",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "armure, rare ; +1 à la CA, se porte sans formation"
+},
+{
+"nom": "Arc d'énergie",
+"en": "Energy Bow",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, très rare, harmonisation requise ; flèches de force, pas besoin de munitions"
+},
+{
+"nom": "Bouteille fumigène",
+"en": "Eversmoking Bottle",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; nuage de fumée épaisse qui s'étend"
+},
+{
+"nom": "Yeux de charme",
+"en": "Eyes of Charming",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; Charme-personne, 3 charges, DD 13"
+},
+{
+"nom": "Yeux de myope",
+"en": "Eyes of Minute Seeing",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; avantage en Investigation de près"
+},
+{
+"nom": "Yeux de l'aigle",
+"en": "Eyes of the Eagle",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; avantage en Perception visuelle"
+},
+{
+"nom": "Plume magique",
+"en": "Feather Token",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rareté variable ; effet unique selon la plume : ancre, oiseau, éventail, bateau, arbre, fouet"
+},
+{
+"nom": "Figurine merveilleuse",
+"en": "Figurine of Wondrous Power",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rareté variable ; statuette qui devient un animal vivant"
+},
+{
+"nom": "Langue de feu",
+"en": "Flame Tongue",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, rare, harmonisation requise ; lame enflammée, 2d6 feu en plus"
+},
+{
+"nom": "Bateau pliable",
+"en": "Folding Boat",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare ; boîte qui se déplie en barque ou en navire"
+},
+{
+"nom": "Épée de givre",
+"en": "Frost Brand",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, très rare, harmonisation requise ; 1d6 froid en plus, résistance au feu"
+},
+{
+"nom": "Gantelets de puissance d'ogre",
+"en": "Gauntlets of Ogre Power",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; Force 19"
+},
+{
+"nom": "Gemme de luminosité",
+"en": "Gem of Brightness",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; lumière, rayon aveuglant, 50 charges"
+},
+{
+"nom": "Gemme de vision",
+"en": "Gem of Seeing",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare, harmonisation requise ; vision suprême 10 minutes, 3 charges"
+},
+{
+"nom": "Tueuse de géants",
+"en": "Giant Slayer",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, rare ; +1, 2d6 en plus contre les géants, peut les jeter à terre"
+},
+{
+"nom": "Armure de cuir clouté enchantée",
+"en": "Glamoured Studded Leather",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "armure, rare ; +1 à la CA, change d'apparence"
+},
+{
+"nom": "Gants attrape-projectiles",
+"en": "Gloves of Missile Snaring",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; réduit les dégâts d'une attaque à distance de 1d10 + Dextérité"
+},
+{
+"nom": "Gants de nage et d'escalade",
+"en": "Gloves of Swimming and Climbing",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; nage et escalade sans surcoût, +5 en Athlétisme"
+},
+{
+"nom": "Gants de voleur",
+"en": "Gloves of Thievery",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; +5 en Escamotage et pour crocheter"
+},
+{
+"nom": "Lunettes de nuit",
+"en": "Goggles of Night",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; vision dans le noir à 18 m"
+},
+{
+"nom": "Marteau de foudre",
+"en": "Hammer of Thunderbolts",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, légendaire, harmonisation requise ; +1, puissance de géant, coup de tonnerre étourdissant"
+},
+{
+"nom": "Havresac magique",
+"en": "Handy Haversack",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare ; trois poches sans fond, l'objet voulu toujours sur le dessus"
+},
+{
+"nom": "Chapeau de déguisement",
+"en": "Hat of Disguise",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; sort Déguisement à volonté"
+},
+{
+"nom": "Chapeau aux mille sorts",
+"en": "Hat of Many Spells",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, très rare, harmonisation requise ; focaliseur de magicien, lance un sort inconnu avec un test"
+},
+{
+"nom": "Bandeau d'intelligence",
+"en": "Headband of Intellect",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; Intelligence 19"
+},
+{
+"nom": "Heaume scintillant",
+"en": "Helm of Brilliance",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, très rare, harmonisation requise ; gemmes à sorts de feu et de lumière"
+},
+{
+"nom": "Heaume de compréhension des langues",
+"en": "Helm of Comprehending Languages",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; Compréhension des langues à volonté"
+},
+{
+"nom": "Heaume de télépathie",
+"en": "Helm of Telepathy",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; Détection des pensées, message et Suggestion"
+},
+{
+"nom": "Heaume de téléportation",
+"en": "Helm of Teleportation",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare, harmonisation requise ; Téléportation, 3 charges"
+},
+{
+"nom": "Vengeur sacré",
+"en": "Holy Avenger",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, légendaire, harmonisation requise ; +3, 2d10 radiant contre fiélons et morts-vivants, aura de protection"
+},
+{
+"nom": "Cor de destruction",
+"en": "Horn of Blasting",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare ; cône de 9 m, 5d8 tonnerre, sauvegarde de Constitution DD 15"
+},
+{
+"nom": "Cor du Valhalla",
+"en": "Horn of Valhalla",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare à légendaire selon le métal ; appelle des esprits guerriers"
+},
+{
+"nom": "Fers du zéphyr",
+"en": "Horseshoes of a Zephyr",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, très rare ; la monture flotte au-dessus du sol"
+},
+{
+"nom": "Fers de rapidité",
+"en": "Horseshoes of Speed",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare ; vitesse de la monture +9 m"
+},
+{
+"nom": "Sceptre inamovible",
+"en": "Immovable Rod",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "sceptre, peu commun ; reste fixe dans l'espace, porte jusqu'à 3,6 tonnes"
+},
+{
+"nom": "Forteresse instantanée",
+"en": "Instant Fortress",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare, harmonisation requise ; cube qui devient une tour"
+},
+{
+"nom": "Pierre de Ioun",
+"en": "Ioun Stone",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rareté variable, harmonisation requise ; pierre en orbite, effet selon le type"
+},
+{
+"nom": "Bandes de fer",
+"en": "Iron Bands",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare ; sphère lancée qui entrave une créature"
+},
+{
+"nom": "Flasque de fer",
+"en": "Iron Flask",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, légendaire ; emprisonne une créature d'un autre plan"
+},
+{
+"nom": "Javeline de foudre",
+"en": "Javelin of Lightning",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, peu commun ; éclair en ligne de 36 m, 4d6 foudre, une fois par jour"
+},
+{
+"nom": "Lanterne de révélation",
+"en": "Lantern of Revealing",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; révèle les créatures invisibles dans 9 m"
+},
+{
+"nom": "Lame porte-bonheur",
+"en": "Luck Blade",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, légendaire, harmonisation requise ; +1, +1 aux sauvegardes, relance, peut contenir des souhaits"
+},
+{
+"nom": "Masse de destruction",
+"en": "Mace of Disruption",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, rare, harmonisation requise ; 2d6 radiant contre fiélons et morts-vivants, peut les détruire"
+},
+{
+"nom": "Masse de châtiment",
+"en": "Mace of Smiting",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, rare ; +1, +3 contre les artificiels"
+},
+{
+"nom": "Masse de terreur",
+"en": "Mace of Terror",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, rare, harmonisation requise ; terrifie dans 9 m, 3 charges"
+},
+{
+"nom": "Manteau de résistance aux sorts",
+"en": "Mantle of Spell Resistance",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare, harmonisation requise ; avantage aux sauvegardes contre les sorts"
+},
+{
+"nom": "Manuel de santé",
+"en": "Manual of Bodily Health",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, très rare ; Constitution +2 après lecture"
+},
+{
+"nom": "Manuel d'exercices physiques",
+"en": "Manual of Gainful Exercise",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, très rare ; Force +2 après lecture"
+},
+{
+"nom": "Manuel des golems",
+"en": "Manual of Golems",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, très rare ; permet de créer un golem"
+},
+{
+"nom": "Manuel de vivacité",
+"en": "Manual of Quickness of Action",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, très rare ; Dextérité +2 après lecture"
+},
+{
+"nom": "Pigments merveilleux",
+"en": "Marvelous Pigments",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, très rare ; ce qu'on peint devient réel"
+},
+{
+"nom": "Médaillon des pensées",
+"en": "Medallion of Thoughts",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; Détection des pensées, 5 charges, DD 13"
+},
+{
+"nom": "Miroir d'emprisonnement",
+"en": "Mirror of Life Trapping",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, très rare ; enferme ceux qui s'y regardent"
+},
+{
+"nom": "Armure de mithral",
+"en": "Mithral Armor",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "armure, peu commun ; ni désavantage en Discrétion ni Force requise"
+},
+{
+"nom": "Cartes mystérieuses",
+"en": "Mysterious Deck",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, légendaire ; chaque carte tirée a un effet puissant et aléatoire"
+},
+{
+"nom": "Collier d'adaptation",
+"en": "Necklace of Adaptation",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; respire partout, avantage contre les gaz"
+},
+{
+"nom": "Collier de boules de feu",
+"en": "Necklace of Fireballs",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare ; perles à lancer, Boule de feu DD 15"
+},
+{
+"nom": "Collier de perles de prière",
+"en": "Necklace of Prayer Beads",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare, harmonisation requise ; perles à sorts divins"
+},
+{
+"nom": "Voleuse des neuf vies",
+"en": "Nine Lives Stealer",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, très rare, harmonisation requise ; +2, 1d8+1 charges ; sur un 20 contre une créature de moins de 100 points de vie, sauvegarde de Constitution DD 15 ou mort"
+},
+{
+"nom": "Arc du serment",
+"en": "Oathbow",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, très rare, harmonisation requise ; ennemi juré : avantage et 3d6 en plus"
+},
+{
+"nom": "Huile éthérée",
+"en": "Oil of Etherealness",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, rare ; forme éthérée pendant 1 heure"
+},
+{
+"nom": "Huile d'affûtage",
+"en": "Oil of Sharpness",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, très rare ; arme ou munitions +3 pendant 1 heure"
+},
+{
+"nom": "Huile glissante",
+"en": "Oil of Slipperiness",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, peu commun ; Liberté de mouvement 8 heures, ou sol glissant"
+},
+{
+"nom": "Perle de puissance",
+"en": "Pearl of Power",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; rend un emplacement de sort de niveau 3 ou moins, une fois par jour"
+},
+{
+"nom": "Périapte de santé",
+"en": "Periapt of Health",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; immunité aux maladies"
+},
+{
+"nom": "Périapte d'antipoison",
+"en": "Periapt of Proof against Poison",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare, harmonisation requise ; immunité au poison"
+},
+{
+"nom": "Périapte de cicatrisation",
+"en": "Periapt of Wound Closure",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; aux sauvegardes contre la mort, un 9 ou moins devient un 10 ; double les soins des dés de vie"
+},
+{
+"nom": "Philtre d'amour",
+"en": "Philter of Love",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, peu commun ; charmé par la première créature vue, 1 heure"
+},
+{
+"nom": "Flûte de terreur",
+"en": "Pipes of Haunting",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; terrifie dans 9 m, 3 charges, DD 15"
+},
+{
+"nom": "Flûte des égouts",
+"en": "Pipes of the Sewers",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; appelle et commande des nuées de rats"
+},
+{
+"nom": "Harnois éthéré",
+"en": "Plate Armor of Etherealness",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "armure, légendaire ; sort Forme éthérée une fois par jour"
+},
+{
+"nom": "Trou portable",
+"en": "Portable Hole",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare ; tissu qui ouvre un trou de 3 m de profondeur"
+},
+{
+"nom": "Potion d'amitié avec les animaux",
+"en": "Potion of Animal Friendship",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, peu commun ; sort Amitié avec les animaux, DD 13"
+},
+{
+"nom": "Potion de clairvoyance",
+"en": "Potion of Clairvoyance",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, rare ; sort Clairvoyance"
+},
+{
+"nom": "Potion d'escalade",
+"en": "Potion of Climbing",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, commun ; vitesse d'escalade 1 heure"
+},
+{
+"nom": "Potion de rapetissement",
+"en": "Potion of Diminution",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, rare ; taille réduite 1d4 heures"
+},
+{
+"nom": "Potion de vol",
+"en": "Potion of Flying",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, très rare ; vol 1 heure"
+},
+{
+"nom": "Potion de forme gazeuse",
+"en": "Potion of Gaseous Form",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, rare ; forme gazeuse 1 heure"
+},
+{
+"nom": "Potion de force de géant",
+"en": "Potion of Giant Strength",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, rareté variable ; Force 21 à 29 pendant 1 heure"
+},
+{
+"nom": "Potion d'agrandissement",
+"en": "Potion of Growth",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, peu commun ; taille agrandie 10 minutes"
+},
+{
+"nom": "Potion de soins (toutes)",
+"en": "Potions of Healing",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, rareté variable ; 2d4+2, supérieure 4d4+4, excellente 8d4+8, suprême 10d4+20"
+},
+{
+"nom": "Potion d'héroïsme",
+"en": "Potion of Heroism",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, rare ; 10 points de vie temporaires et Bénédiction, 1 heure"
+},
+{
+"nom": "Potion d'invisibilité",
+"en": "Potion of Invisibility",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, rare ; invisible 1 heure ou jusqu'à une attaque"
+},
+{
+"nom": "Potion d'invulnérabilité",
+"en": "Potion of Invulnerability",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, rare ; résistance à tous les dégâts 1 minute"
+},
+{
+"nom": "Potion de longévité",
+"en": "Potion of Longevity",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, très rare ; rajeunit de 1d6+6 ans"
+},
+{
+"nom": "Potion de lecture des pensées",
+"en": "Potion of Mind Reading",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, rare ; Détection des pensées, DD 13"
+},
+{
+"nom": "Potion de poison",
+"en": "Potion of Poison",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, peu commun ; ressemble à une potion de soins, 4d6 poison"
+},
+{
+"nom": "Potion de résistance",
+"en": "Potion of Resistance",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, peu commun ; résistance à un type de dégâts 1 heure"
+},
+{
+"nom": "Potion de rapidité",
+"en": "Potion of Speed",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, très rare ; sort Hâte 1 minute sans concentration"
+},
+{
+"nom": "Potion de vitalité",
+"en": "Potion of Vitality",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, très rare ; retire épuisement, maladie et poison"
+},
+{
+"nom": "Potion de respiration aquatique",
+"en": "Potion of Water Breathing",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "potion, peu commun ; respire sous l'eau 24 heures"
+},
+{
+"nom": "Bâton de l'acrobate",
+"en": "Quarterstaff of the Acrobat",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, très rare, harmonisation requise ; +2, change de forme, protège"
+},
+{
+"nom": "Anneau d'influence sur les animaux",
+"en": "Ring of Animal Influence",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "anneau, rare ; sorts sur les animaux, 3 charges"
+},
+{
+"nom": "Anneau de convocation de djinn",
+"en": "Ring of Djinni Summoning",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "anneau, légendaire, harmonisation requise ; appelle un djinn serviable"
+},
+{
+"nom": "Anneau de contrôle élémentaire",
+"en": "Ring of Elemental Command",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "anneau, légendaire, harmonisation requise ; pouvoirs liés à un élément"
+},
+{
+"nom": "Anneau d'esquive",
+"en": "Ring of Evasion",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "anneau, rare, harmonisation requise ; réussit une sauvegarde de Dextérité ratée, 3 charges"
+},
+{
+"nom": "Anneau de feuille morte",
+"en": "Ring of Feather Falling",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "anneau, rare, harmonisation requise ; chute lente, aucun dégât de chute"
+},
+{
+"nom": "Anneau d'action libre",
+"en": "Ring of Free Action",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "anneau, rare, harmonisation requise ; ignore terrain difficile, paralysie et entraves magiques"
+},
+{
+"nom": "Anneau d'invisibilité",
+"en": "Ring of Invisibility",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "anneau, légendaire, harmonisation requise ; invisible à volonté"
+},
+{
+"nom": "Anneau de saut",
+"en": "Ring of Jumping",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "anneau, peu commun, harmonisation requise ; sort Saut à volonté sur soi"
+},
+{
+"nom": "Anneau de barrière mentale",
+"en": "Ring of Mind Shielding",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "anneau, peu commun, harmonisation requise ; pensées illisibles, alignement caché"
+},
+{
+"nom": "Anneau de protection",
+"en": "Ring of Protection",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "anneau, rare, harmonisation requise ; +1 à la CA et aux jets de sauvegarde"
+},
+{
+"nom": "Anneau de régénération",
+"en": "Ring of Regeneration",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "anneau, très rare, harmonisation requise ; 1d6 points de vie toutes les 10 minutes"
+},
+{
+"nom": "Anneau de résistance",
+"en": "Ring of Resistance",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "anneau, rare ; résistance à un type de dégâts"
+},
+{
+"nom": "Anneau des étoiles filantes",
+"en": "Ring of Shooting Stars",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "anneau, très rare, harmonisation requise ; lumières, foudre en boule, étoiles filantes"
+},
+{
+"nom": "Anneau de stockage de sorts",
+"en": "Ring of Spell Storing",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "anneau, rare, harmonisation requise ; garde jusqu'à 5 niveaux de sorts"
+},
+{
+"nom": "Anneau de renvoi des sorts",
+"en": "Ring of Spell Turning",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "anneau, légendaire, harmonisation requise ; avantage contre les sorts, peut les renvoyer"
+},
+{
+"nom": "Anneau de nage",
+"en": "Ring of Swimming",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "anneau, peu commun ; nage à 12 m"
+},
+{
+"nom": "Anneau de télékinésie",
+"en": "Ring of Telekinesis",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "anneau, très rare, harmonisation requise ; sort Télékinésie à volonté"
+},
+{
+"nom": "Anneau du bélier",
+"en": "Ring of the Ram",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "anneau, rare, harmonisation requise ; coup de bélier de force, 2d10 par charge, 3 charges"
+},
+{
+"nom": "Anneau des trois souhaits",
+"en": "Ring of Three Wishes",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "anneau, légendaire ; trois sorts Souhait"
+},
+{
+"nom": "Anneau de chaleur",
+"en": "Ring of Warmth",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "anneau, peu commun, harmonisation requise ; résistance au froid"
+},
+{
+"nom": "Anneau de marche sur l'eau",
+"en": "Ring of Water Walking",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "anneau, peu commun ; marche sur les liquides"
+},
+{
+"nom": "Anneau de vision aux rayons X",
+"en": "Ring of X-ray Vision",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "anneau, rare, harmonisation requise ; voit à travers les murs sur 9 m"
+},
+{
+"nom": "Robe aux yeux",
+"en": "Robe of Eyes",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare, harmonisation requise ; voit dans toutes les directions, vision dans le noir, voit l'invisible"
+},
+{
+"nom": "Robe aux couleurs scintillantes",
+"en": "Robe of Scintillating Colors",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, très rare, harmonisation requise ; lumière éblouissante, 3 charges"
+},
+{
+"nom": "Robe étoilée",
+"en": "Robe of Stars",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, très rare, harmonisation requise ; +1 aux sauvegardes, Projectile magique, plan astral"
+},
+{
+"nom": "Robe de l'archimage",
+"en": "Robe of the Archmagi",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, légendaire, harmonisation requise ; CA 15 + Dex, avantage contre les sorts, DD et attaque de sort +2"
+},
+{
+"nom": "Robe aux objets utiles",
+"en": "Robe of Useful Items",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; écussons qui deviennent des objets"
+},
+{
+"nom": "Sceptre d'absorption",
+"en": "Rod of Absorption",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "sceptre, très rare, harmonisation requise ; absorbe les sorts qui vous visent"
+},
+{
+"nom": "Sceptre de vigilance",
+"en": "Rod of Alertness",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "sceptre, très rare, harmonisation requise ; avantage en Perception et à l'initiative, sorts de détection"
+},
+{
+"nom": "Sceptre de puissance seigneuriale",
+"en": "Rod of Lordly Might",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "sceptre, légendaire, harmonisation requise ; masse +3 à six boutons"
+},
+{
+"nom": "Sceptre de résurrection",
+"en": "Rod of Resurrection",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "sceptre, légendaire, harmonisation requise ; Guérison et Résurrection, 5 charges"
+},
+{
+"nom": "Sceptre de suzeraineté",
+"en": "Rod of Rulership",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "sceptre, rare, harmonisation requise ; charme les créatures dans 36 m, une fois par jour"
+},
+{
+"nom": "Sceptre de sécurité",
+"en": "Rod of Security",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "sceptre, très rare ; abri paradisiaque pour 199 créatures"
+},
+{
+"nom": "Corde d'escalade",
+"en": "Rope of Climbing",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; corde de 18 m qui obéit"
+},
+{
+"nom": "Corde d'enchevêtrement",
+"en": "Rope of Entanglement",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare ; entrave une créature dans 6 m"
+},
+{
+"nom": "Scarabée de protection",
+"en": "Scarab of Protection",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, légendaire, harmonisation requise ; avantage contre les sorts, sauve de la nécromancie, 12 charges"
+},
+{
+"nom": "Cimeterre de rapidité",
+"en": "Scimitar of Speed",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, très rare, harmonisation requise ; +2, une attaque en action bonus"
+},
+{
+"nom": "Pierres de communication",
+"en": "Sending Stones",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; paire de pierres, sort Communication à distance une fois par jour"
+},
+{
+"nom": "Bouclier de la sentinelle",
+"en": "Sentinel Shield",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "armure, peu commun ; avantage à l'initiative et en Perception"
+},
+{
+"nom": "Bouclier +1, +2 ou +3",
+"en": "Shield, +1, +2, or +3",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "armure, peu commun à très rare selon le bonus ; bonus à la classe d'armure en plus du +2"
+},
+{
+"nom": "Bouclier d'attraction des projectiles",
+"en": "Shield of Missile Attraction",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "armure, rare, harmonisation requise ; résistance aux attaques à distance, maudit"
+},
+{
+"nom": "Bouclier du cavalier",
+"en": "Shield of the Cavalier",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "armure, très rare, harmonisation requise ; +2 de plus, coup de bouclier, champ protecteur"
+},
+{
+"nom": "Chaussons de l'araignée",
+"en": "Slippers of Spider Climbing",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; marche sur les murs et les plafonds"
+},
+{
+"nom": "Colle universelle",
+"en": "Sovereign Glue",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, légendaire ; colle deux objets pour toujours"
+},
+{
+"nom": "Bouclier antisort",
+"en": "Spellguard Shield",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "armure, très rare, harmonisation requise ; avantage aux sauvegardes contre les sorts"
+},
+{
+"nom": "Parchemin de sort",
+"en": "Spell Scroll",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "parchemin, rareté variable ; contient un sort, DD et bonus selon le niveau"
+},
+{
+"nom": "Sphère d'annihilation",
+"en": "Sphere of Annihilation",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, légendaire ; détruit toute matière qu'elle touche"
+},
+{
+"nom": "Bâton de charme",
+"en": "Staff of Charming",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "bâton, rare, harmonisation requise ; sorts de charme, 10 charges"
+},
+{
+"nom": "Bâton de feu",
+"en": "Staff of Fire",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "bâton, très rare, harmonisation requise ; résistance au feu, Mains brûlantes, Boule de feu, Mur de feu, 10 charges"
+},
+{
+"nom": "Bâton de givre",
+"en": "Staff of Frost",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "bâton, très rare, harmonisation requise ; résistance au froid, sorts de froid, 10 charges"
+},
+{
+"nom": "Bâton de guérison",
+"en": "Staff of Healing",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "bâton, rare, harmonisation requise ; Soins, Restauration partielle, Soins de groupe, 10 charges"
+},
+{
+"nom": "Bâton de puissance",
+"en": "Staff of Power",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "bâton, très rare, harmonisation requise ; +2 attaque, CA, sauvegardes et sorts, 20 charges"
+},
+{
+"nom": "Bâton de frappe",
+"en": "Staff of Striking",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "bâton, très rare, harmonisation requise ; +3, 1d6 force par charge dépensée, 10 charges"
+},
+{
+"nom": "Bâton de nuée d'insectes",
+"en": "Staff of Swarming Insects",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "bâton, rare, harmonisation requise ; nuage d'insectes, Insecte géant, Fléau d'insectes, 10 charges"
+},
+{
+"nom": "Bâton du thaumaturge",
+"en": "Staff of the Magi",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "bâton, légendaire, harmonisation requise ; +2, absorbe les sorts, nombreux sorts, 50 charges"
+},
+{
+"nom": "Bâton du python",
+"en": "Staff of the Python",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "bâton, peu commun, harmonisation requise ; se change en serpent constricteur géant"
+},
+{
+"nom": "Bâton des forêts",
+"en": "Staff of the Woodlands",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "bâton, rare, harmonisation requise ; +2, sorts de la nature, devient un arbre, 6 charges"
+},
+{
+"nom": "Bâton de foudre et de tonnerre",
+"en": "Staff of Thunder and Lightning",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "bâton, très rare, harmonisation requise ; +2, cinq pouvoirs de foudre et de tonnerre"
+},
+{
+"nom": "Bâton de flétrissement",
+"en": "Staff of Withering",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "bâton, rare, harmonisation requise ; 2d10 nécrotique en plus, 3 charges"
+},
+{
+"nom": "Pierre de contrôle des élémentaires de la terre",
+"en": "Stone of Controlling Earth Elementals",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare ; invoque un élémentaire de la terre une fois par jour"
+},
+{
+"nom": "Pierre porte-bonheur",
+"en": "Stone of Good Luck (Luckstone)",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; +1 aux tests de caractéristique et aux sauvegardes"
+},
+{
+"nom": "Lame solaire",
+"en": "Sun Blade",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, rare, harmonisation requise ; +2, radiant, 1d8 en plus contre les morts-vivants, lumière du soleil"
+},
+{
+"nom": "Épée voleuse de vie",
+"en": "Sword of Life Stealing",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, rare, harmonisation requise ; sur un 20 : 15 nécrotique en plus et autant de points de vie temporaires"
+},
+{
+"nom": "Épée acérée",
+"en": "Sword of Sharpness",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, très rare, harmonisation requise ; dégâts maximum aux objets, 14 en plus sur un 20, peut trancher un membre"
+},
+{
+"nom": "Épée de blessure",
+"en": "Sword of Wounding",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, rare, harmonisation requise ; blessures qui saignent et ne guérissent pas"
+},
+{
+"nom": "Talisman du bien absolu",
+"en": "Talisman of Pure Good",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, légendaire, harmonisation requise ; symbole sacré +2, détruit les fiélons et morts-vivants qui le touchent"
+},
+{
+"nom": "Talisman de la sphère",
+"en": "Talisman of the Sphere",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, légendaire, harmonisation requise ; aide à contrôler une sphère d'annihilation"
+},
+{
+"nom": "Talisman du mal absolu",
+"en": "Talisman of Ultimate Evil",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, légendaire, harmonisation requise ; symbole sacré +2, blesse les créatures bonnes"
+},
+{
+"nom": "Massue de tonnerre",
+"en": "Thunderous Greatclub",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, très rare, harmonisation requise ; Force 20 au moins, coup de tonnerre une fois par jour"
+},
+{
+"nom": "Traité de perspicacité",
+"en": "Tome of Clear Thought",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, très rare ; Intelligence +2 après lecture"
+},
+{
+"nom": "Traité d'autorité et d'influence",
+"en": "Tome of Leadership and Influence",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, très rare ; Charisme +2 après lecture"
+},
+{
+"nom": "Traité de compréhension",
+"en": "Tome of Understanding",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, très rare ; Sagesse +2 après lecture"
+},
+{
+"nom": "Trident de domination aquatique",
+"en": "Trident of Fish Command",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, peu commun, harmonisation requise ; Domination de bête sur les créatures qui nagent, 3 charges"
+},
+{
+"nom": "Solvant universel",
+"en": "Universal Solvent",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, légendaire ; dissout toute colle, même la colle universelle"
+},
+{
+"nom": "Arme vicieuse",
+"en": "Vicious Weapon",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, rare ; 2d6 dégâts en plus à chaque coup qui touche"
+},
+{
+"nom": "Épée vorpale",
+"en": "Vorpal Sword",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, légendaire, harmonisation requise ; +3, décapite sur un 20 naturel"
+},
+{
+"nom": "Baguette d'entrave",
+"en": "Wand of Binding",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "baguette, rare, harmonisation requise ; Immobilisation de personne ou de monstre, 7 charges"
+},
+{
+"nom": "Baguette de détection de l'ennemi",
+"en": "Wand of Enemy Detection",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "baguette, rare, harmonisation requise ; repère les créatures hostiles dans 18 m"
+},
+{
+"nom": "Baguette de terreur",
+"en": "Wand of Fear",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "baguette, rare, harmonisation requise ; Injonction et cône de peur, 7 charges"
+},
+{
+"nom": "Baguette de boules de feu",
+"en": "Wand of Fireballs",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "baguette, rare, harmonisation requise ; Boule de feu DD 15, 7 charges"
+},
+{
+"nom": "Baguette d'éclairs",
+"en": "Wand of Lightning Bolts",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "baguette, rare, harmonisation requise ; Éclair DD 15, 7 charges"
+},
+{
+"nom": "Baguette de détection de la magie",
+"en": "Wand of Magic Detection",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "baguette, peu commun ; Détection de la magie, 3 charges"
+},
+{
+"nom": "Baguette de projectiles magiques",
+"en": "Wand of Magic Missiles",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "baguette, peu commun ; Projectile magique, 7 charges"
+},
+{
+"nom": "Baguette de paralysie",
+"en": "Wand of Paralysis",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "baguette, rare, harmonisation requise ; rayon paralysant, sauvegarde de Constitution DD 15, 7 charges"
+},
+{
+"nom": "Baguette de métamorphose",
+"en": "Wand of Polymorph",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "baguette, très rare, harmonisation requise ; Métamorphose DD 15, 7 charges"
+},
+{
+"nom": "Baguette des secrets",
+"en": "Wand of Secrets",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "baguette, peu commun ; signale portes secrètes et pièges dans 18 m, 3 charges"
+},
+{
+"nom": "Baguette du mage de guerre +1, +2 ou +3",
+"en": "Wand of the War Mage, +1, +2, or +3",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "baguette, peu commun à très rare selon le bonus ; bonus aux attaques de sort, ignore l'abri partiel"
+},
+{
+"nom": "Baguette de toile d'araignée",
+"en": "Wand of Web",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "baguette, peu commun, harmonisation requise ; Toile d'araignée DD 13, 7 charges"
+},
+{
+"nom": "Baguette merveilleuse",
+"en": "Wand of Wonder",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "baguette, rare, harmonisation requise ; effet aléatoire à chaque usage, 7 charges"
+},
+{
+"nom": "Arme +1, +2 ou +3",
+"en": "Weapon, +1, +2, or +3",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, peu commun à très rare selon le bonus ; bonus aux jets d'attaque et de dégâts"
+},
+{
+"nom": "Arme d'alerte",
+"en": "Weapon of Warning",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "arme, peu commun, harmonisation requise ; avantage à l'initiative, on ne vous surprend pas"
+},
+{
+"nom": "Puits des mondes",
+"en": "Well of Many Worlds",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, légendaire ; tissu qui ouvre un portail vers un autre monde"
+},
+{
+"nom": "Éventail du vent",
+"en": "Wind Fan",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun ; sort Bourrasque, peut se déchirer"
+},
+{
+"nom": "Bottes ailées",
+"en": "Winged Boots",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, peu commun, harmonisation requise ; vol à votre vitesse, 4 heures par jour"
+},
+{
+"nom": "Ailes de vol",
+"en": "Wings of Flying",
+"cat": "Objet magique",
+"genre": "objet",
+"detail": "objet merveilleux, rare, harmonisation requise ; cape qui devient des ailes, vol à 18 m pendant 1 heure"
+}
+]
+}

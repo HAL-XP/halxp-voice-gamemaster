@@ -1,0 +1,301 @@
+{
+ "nom": "La Côte des Brumes",
+ "image": "/static/art/monde_cote_des_brumes.jpg",
+ "aventures": [
+  "trois-vagues-1-les-cendres-de-la-baie"
+ ],
+ "lieux": {
+  "brumesel": {
+   "nom": "Brumesel",
+   "x": 0.255,
+   "y": 0.32,
+   "genre": "phare",
+   "note": "village de pêcheurs et son phare, rallumé par le groupe ; Maëlle en est la maire, Corentin garde le feu"
+  },
+  "baie": {
+   "nom": "Baie-Sacrée",
+   "x": 0.485,
+   "y": 0.405,
+   "genre": "village",
+   "note": "hameau de pêcheurs, le veilleur Tanguy, les pierres du vieux temple sur le promontoire"
+  },
+  "pointe": {
+   "nom": "Pointe-Blanche",
+   "x": 0.18,
+   "y": 0.54,
+   "genre": "phare",
+   "note": "phare isolé au bout des falaises de craie ; son feu est déjà éteint depuis une lune, personne ne le sait encore à Brumesel"
+  },
+  "roche": {
+   "nom": "Roche-aux-Épaves",
+   "x": 0.645,
+   "y": 0.78,
+   "genre": "danger",
+   "note": "cap de naufrageurs, épaves sur les récifs, une vieille tour à feu ; repaire d'une main du Cercle"
+  },
+  "abbaye": {
+   "nom": "Abbaye du Silence",
+   "x": 0.62,
+   "y": 0.245,
+   "genre": "abbaye",
+   "note": "moines copistes, hospice pour les voyageurs ; ses archives parlent de la Dormeuse des Brisants"
+  },
+  "port": {
+   "nom": "Port-Lumineux",
+   "x": 0.79,
+   "y": 0.16,
+   "genre": "ville",
+   "note": "la ville de la côte, trois mille âmes, remparts, grand phare ; celui qui tient la bourse du Cercle y vit"
+  },
+  "ardoise": {
+   "nom": "Les Ardoisières",
+   "x": 0.83,
+   "y": 0.045,
+   "genre": "village",
+   "note": "village de carriers au nord de la ville"
+  },
+  "cap": {
+   "nom": "Cap du Levant",
+   "x": 0.89,
+   "y": 0.33,
+   "genre": "phare",
+   "note": "le phare de l'est, tenu par deux sœurs"
+  },
+  "guet": {
+   "nom": "Île du Guet",
+   "x": 0.48,
+   "y": 0.13,
+   "genre": "phare",
+   "note": "un rocher et sa tour à feu au nord, relevée par bateau chaque lune"
+  },
+  "cormorans": {
+   "nom": "Île aux Cormorans",
+   "x": 0.3,
+   "y": 0.77,
+   "genre": "ruine",
+   "note": "île déserte au sud, ruines plus vieilles que les phares"
+  }
+ },
+ "routes": [
+  {
+   "id": "brumesel-baie",
+   "de": "brumesel",
+   "a": "baie",
+   "jours": 1,
+   "genre": "route",
+   "trace": [
+    [
+     0.3,
+     0.345
+    ],
+    [
+     0.385,
+     0.36
+    ],
+    [
+     0.44,
+     0.375
+    ]
+   ],
+   "note": "la route de la côte, par la lande"
+  },
+  {
+   "id": "brumesel-pointe",
+   "de": "brumesel",
+   "a": "pointe",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [
+    [
+     0.235,
+     0.4
+    ],
+    [
+     0.205,
+     0.47
+    ]
+   ],
+   "note": "sentier des falaises blanches"
+  },
+  {
+   "id": "baie-abbaye",
+   "de": "baie",
+   "a": "abbaye",
+   "jours": 2,
+   "genre": "route",
+   "trace": [
+    [
+     0.53,
+     0.365
+    ],
+    [
+     0.6,
+     0.36
+    ],
+    [
+     0.655,
+     0.315
+    ]
+   ]
+  },
+  {
+   "id": "abbaye-port",
+   "de": "abbaye",
+   "a": "port",
+   "jours": 1,
+   "genre": "route",
+   "trace": [
+    [
+     0.675,
+     0.25
+    ],
+    [
+     0.7,
+     0.16
+    ],
+    [
+     0.75,
+     0.085
+    ],
+    [
+     0.815,
+     0.09
+    ]
+   ]
+  },
+  {
+   "id": "port-ardoise",
+   "de": "port",
+   "a": "ardoise",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "port-cap",
+   "de": "port",
+   "a": "cap",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [
+    [
+     0.85,
+     0.23
+    ]
+   ]
+  },
+  {
+   "id": "baie-roche",
+   "de": "baie",
+   "a": "roche",
+   "jours": 2,
+   "genre": "sentier",
+   "trace": [
+    [
+     0.56,
+     0.5
+    ],
+    [
+     0.625,
+     0.62
+    ]
+   ],
+   "note": "sentier de douaniers, mal famé"
+  },
+  {
+   "id": "brumesel-guet",
+   "de": "brumesel",
+   "a": "guet",
+   "jours": 1,
+   "genre": "mer",
+   "trace": [
+    [
+     0.3,
+     0.22
+    ],
+    [
+     0.4,
+     0.16
+    ]
+   ],
+   "note": "en barque, par beau temps"
+  },
+  {
+   "id": "guet-port",
+   "de": "guet",
+   "a": "port",
+   "jours": 1,
+   "genre": "mer",
+   "trace": [
+    [
+     0.56,
+     0.08
+    ],
+    [
+     0.68,
+     0.03
+    ],
+    [
+     0.74,
+     0.1
+    ]
+   ]
+  },
+  {
+   "id": "baie-cormorans",
+   "de": "baie",
+   "a": "cormorans",
+   "jours": 1,
+   "genre": "mer",
+   "trace": [
+    [
+     0.43,
+     0.52
+    ],
+    [
+     0.37,
+     0.66
+    ]
+   ]
+  }
+ ],
+ "cartes": {
+  "gardien": {
+   "nom": "Carte du gardien",
+   "aspect": "une feuille de vélin pliée en quatre, à l'encre brune, de la main de Gwenaël",
+   "lieux": [
+    "brumesel",
+    "baie",
+    "abbaye",
+    "port"
+   ],
+   "routes": [
+    "brumesel-baie",
+    "baie-abbaye",
+    "abbaye-port"
+   ],
+   "note": "La route de la côte, de Brumesel à Port-Lumineux, avec les heures de marche notées en marge."
+  },
+  "feux-morts": {
+   "nom": "Carte des feux morts",
+   "aspect": "un cuir huilé, chaque phare marqué d'un rond ; quatre sont barrés d'une croix",
+   "lieux": [
+    "pointe",
+    "roche",
+    "guet",
+    "cap"
+   ],
+   "routes": [
+    "brumesel-pointe",
+    "baie-roche",
+    "brumesel-guet"
+   ],
+   "note": "Les feux de la côte. Brumesel est barré, puis la croix a été grattée.",
+   "faux": "elle donne pour sûr le chenal au large de la Roche-aux-Épaves, qui est un piège à navires plein de récifs ; et la croix sur la Pointe-Blanche dit vrai : ce feu-là est déjà éteint"
+  }
+ },
+ "depart": {
+  "lieu": "brumesel",
+  "cartes": []
+ }
+}

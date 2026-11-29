@@ -1,0 +1,20 @@
+{
+ "accroche": "Une abbaye où personne ne parle, et un clocher qui n'a jamais eu de cloche.",
+ "resume": "Deuxième chapitre de la campagne des Trois Vagues. La piste quitte la côte et s'enfonce dans le Bois-Muet, une vieille forêt de hêtres où les bêtes se conduisent étrangement. Au milieu, une abbaye de moines copistes qui ne répondent que par gestes et par ardoises, et un abbé qu'on ne voit plus.",
+ "duree": "Une à deux séances d'une heure et demie",
+ "joueurs": [
+  2,
+  5
+ ],
+ "niveaux": [
+  3,
+  6
+ ],
+ "ambiance": [
+  "Mystère",
+  "Forêt",
+  "Campagne"
+ ],
+ "image": "aventure_trois-vagues-2-le-silence-de-l-abbaye.jpg",
+ "cadrage": "55% 45%"
+}

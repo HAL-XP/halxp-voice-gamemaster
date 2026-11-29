@@ -1,0 +1,581 @@
+"""Tactical map: one painted map per place, a square grid, one token per creature.
+
+The GM moves tokens by name with [CARTE] patches (a named zone, "next to X", or a cell). Players drag their own
+tokens. The GM never tracks coordinates: before each turn it receives note(), the real positions and distances.
+"""
+import zlib
+import heapq
+import json
+import os
+import unicodedata
+from pathlib import Path
+
+from . import treasure
+
+METRES_PER_CELL = 1.5
+
+
+def _key(text: str) -> str:
+    text = unicodedata.normalize("NFD", str(text)).encode("ascii", "ignore").decode().lower()
+    return " ".join(text.replace("-", " ").replace("_", " ").split())
+
+
+class Board:
+    def __init__(self, data_dir: Path, art_dir: Path):
+        self.maps_dir = data_dir / "maps"
+        self.art_dir = art_dir
+        self.tokens_file = data_dir / "tokens.json"
+        self.pcs: list[dict] = []
+        self.place: str | None = None
+        self.map: dict | None = None
+        self.tokens: dict[str, dict] = {}     # key -> {nom, x, y, img, pj, lamp, cache}
+        self.effect: dict | None = None        # area of effect shown on the map: {nom, forme, cells, touches}
+        self.things_file = data_dir / "objets_carte.json"
+        self.objects: dict[str, dict] = {}    # the things of this place that change: key -> {nom, genre, x, y, w, h, etat, cache, angle, dx, dy, echelle, note}
+        self.kept: dict[str, dict] = {}       # per place already visited in this game: its things as they were left
+        self.alerts: list[str] = []           # what a move set off (somebody left an enemy's reach), told to the GM with the next note
+
+    # ---- setup -------------------------------------------------------------------------------------------------
+    @property
+    def active(self) -> bool:
+        return self.map is not None
+
+    def catalog(self) -> dict:
+        cat = json.loads(self.tokens_file.read_text(encoding="utf-8")) if self.tokens_file.exists() else {"types": {}, "noms": {}}
+        free = getattr(self, "free", None)          # the table's own setting when it has one, else the server's
+        book = self.tokens_file.with_name("aucun_livre.json" if (os.environ.get("DND_CONTENT") == "srd" if free is None else free) else "livre_pions.json")        # pieces from the table's own books, when they were imported
+        if book.exists():
+            more = json.loads(book.read_text(encoding="utf-8"))
+            cat["types"] = {**{_key(k): v for k, v in more.get("types", {}).items()}, **cat.get("types", {})}
+            cat["liste"] = more.get("liste", [])
+        return cat
+
+    def reset(self, sheets: list[dict]) -> None:
+        self.pcs = sheets
+        self.place, self.map, self.tokens, self.effect = None, None, {}, None
+        self.objects, self.kept = {}, {}
+
+    # ---- things that change: chests, doors, trapdoors, levers, fires, furniture ------------------------------------
+    def kinds(self) -> dict:
+        """The kinds of things and their states (data/objets_carte.json)."""
+        if getattr(self, "_kinds", None) is None:
+            self._kinds = json.loads(self.things_file.read_text(encoding="utf-8"))["genres"] if self.things_file.exists() else {}
+        return self._kinds
+
+    def _state(self, o: dict) -> dict:
+        return self.kinds().get(o["genre"], {}).get("etats", {}).get(o["etat"], {})
+
+    def _picture(self, o: dict) -> str:
+        """The picture of a thing in its state: its own version of it when the stock holds one (tonneau_b.png for tonneau.png), the common one otherwise."""
+        img = self._state(o).get("img", "")
+        if o.get("variante") and img:
+            own = f"{img.rsplit('.', 1)[0]}_{o['variante']}.png"
+            if (self.art_dir / "decor" / own).exists():
+                img = own
+        if o.get("face") and img:          # painted in perspective, it is never turned: it has one picture for each way it faces (chaise_s.png: its back to the south)
+            own = f"{img.rsplit('.', 1)[0]}_{o['face']}.png"
+            if (self.art_dir / "decor" / own).exists():
+                img = own
+        return img
+
+    def _state_name(self, kind: str, wanted) -> str | None:
+        """The state of that kind the GM meant: its exact name, or the same word without accents or its feminine ending."""
+        states = self.kinds().get(kind, {}).get("etats", {})
+        fold = lambda t: _key(t).rstrip("e")
+        return next((n for n in states if n == wanted), None) or next((n for n in states if fold(n) == fold(wanted)), None)
+
+    def _thing(self, spec: dict) -> dict | None:
+        """A new thing from what a map or the GM says of it. Unknown kinds and squares off the map are refused."""
+        kind = next((k for k in self.kinds() if _key(k) == _key(spec.get("genre") or "")), None)
+        cell = spec.get("case")
+        if not kind or not spec.get("nom") or not (isinstance(cell, list) and len(cell) == 2):
+            return None
+        size = spec.get("taille") if isinstance(spec.get("taille"), list) and len(spec.get("taille")) == 2 else self.kinds()[kind].get("taille", [1, 1])
+        try:
+            x, y, w, h = int(cell[0]), int(cell[1]), max(1, min(6, int(size[0]))), max(1, min(6, int(size[1])))
+            look = {k: float(spec.get(k) or d) for k, d in (("angle", 0), ("dx", 0), ("dy", 0), ("echelle", 1))}
+        except (TypeError, ValueError):
+            return None
+        if not (0 <= x and x + w <= self.map["cols"] and 0 <= y and y + h <= self.map["rows"]):
+            return None
+        cells = [(x + i, y + j) for i in range(w) for j in range(h)]
+        if self.kinds()[kind].get("mur"):          # a door or a gate: in a line of wall, between two squares one can walk on; it faces the way the wall runs
+            wall = lambda cx, cy: self._cell(cx, cy) in "#x"
+            if any(wall(cx, cy) for cx, cy in cells) or min(w, h) != 1:
+                return None
+            across = w >= h and wall(x - 1, y) and wall(x + w, y) and all(not wall(cx, y - 1) and not wall(cx, y + 1) for cx in range(x, x + w))
+            down = h >= w and wall(x, y - 1) and wall(x, y + h) and all(not wall(x - 1, cy) and not wall(x + 1, cy) for cy in range(y, y + h))
+            if not (across or down):
+                return None
+            look["angle"], look["dx"], look["dy"], look["echelle"] = (0.0 if across else 90.0), 0.0, 0.0, 1.0
+        elif not spec.get("peint"):                 # anything else laid on the map: somewhere one can be, and never on the square where the party comes in
+            start = self._zone_cell(self.map.get("arrivee"))
+            if all(self._cell(cx, cy) in "#x" for cx, cy in cells) or (start in cells and self.map.get("arrivee")):
+                return None
+        state = self._state_name(kind, spec.get("etat")) or self.kinds()[kind]["defaut"]
+        # "peint": the thing is already painted on the map in this first state; its own picture shows only once it has changed
+        return {"nom": str(spec["nom"])[:60], "genre": kind, "x": x, "y": y, "w": w, "h": h, "etat": state, "peint": state if spec.get("peint") else "",
+                "cache": bool(spec.get("cache")), "angle": look["angle"] % 360, "dx": max(-1, min(1, look["dx"])), "dy": max(-1, min(1, look["dy"])),
+                "echelle": max(.4, min(3, look["echelle"])), "note": str(spec.get("note") or "")[:200],
+                # which of the pictures kept in stock for that kind (tools/gen_kit.py): asked for, or drawn from the thing's own name so that it never changes
+                "face": spec["face"] if spec.get("face") in ("e", "s", "o") else "",          # where its back is: "" the north (the first picture), east, south, west
+                "variante": spec["variante"] if spec.get("variante") in ("", "b", "c") else ("", "b", "c")[zlib.crc32(str(spec["nom"]).encode()) % 3]}
+
+    def _things_at(self, x: int, y: int):
+        return [o for o in self.objects.values() if o["x"] <= x < o["x"] + o["w"] and o["y"] <= y < o["y"] + o["h"]]
+
+    def _set_things(self, specs) -> None:
+        for spec in specs if isinstance(specs, list) else []:
+            if not isinstance(spec, dict) or not spec.get("nom"):
+                continue
+            key = _key(spec["nom"])
+            o = self.objects.get(key) or next((v for k, v in self.objects.items() if key in k or k in key), None)          # the GM may shorten a name
+            if spec.get("retire"):
+                self.objects = {k: v for k, v in self.objects.items() if v is not o}
+                continue
+            if not o:
+                made = self._thing(spec)
+                if made:
+                    self.objects[key] = made
+                continue
+            if "etat" in spec:
+                o["etat"] = self._state_name(o["genre"], spec["etat"]) or o["etat"]
+            if "cache" in spec:
+                o["cache"] = bool(spec["cache"])
+            if isinstance(spec.get("case"), list) and len(spec["case"]) == 2:          # a thing pushed, rolled or carried somewhere else
+                try:
+                    x, y = int(spec["case"][0]), int(spec["case"][1])
+                except (TypeError, ValueError):
+                    continue
+                if 0 <= x and x + o["w"] <= self.map["cols"] and 0 <= y and y + o["h"] <= self.map["rows"]:
+                    o["x"], o["y"], o["dx"], o["dy"] = x, y, 0.0, 0.0
+        for t in self.tokens.values():          # nobody ends up inside a door that has just been shut
+            if any(self._state(o).get("bloque") for o in self._things_at(t["x"], t["y"])):
+                t["x"], t["y"] = self._free_near(t["x"], t["y"], ignore=_key(t["nom"]), start=1)
+
+    def _things_cells(self, flag: str, seen_only: bool = True) -> list[list[int]]:
+        return [[o["x"], o["y"], o["x"] + o["w"] - 1, o["y"] + o["h"] - 1] for o in self.objects.values() if self._state(o).get(flag) and not (seen_only and o["cache"])]
+
+    def sync_pc(self, sheet: dict) -> bool:
+        """A sheet saved during the game: keep it, and put a newcomer's token next to the party. True when the character is new."""
+        known = [i for i, s in enumerate(self.pcs) if s.get("id") == sheet.get("id")]
+        if known:
+            self.pcs[known[0]] = sheet
+        else:
+            self.pcs.append(sheet)
+        name = sheet.get("nom") or f"Joueur {len(self.pcs)}"
+        tok = self.tokens.get(_key(name))
+        if tok and tok["pj"]:
+            tok["img"] = self._pc_portrait(sheet, self.pcs.index(sheet))
+        elif self.map:
+            friends = [t for t in self.tokens.values() if t["pj"]]
+            x, y = self._free_near(friends[0]["x"], friends[0]["y"], start=1) if friends else self._free_near(*self._zone_cell(self.map.get("arrivee")))
+            self.tokens[_key(name)] = {"nom": name, "x": x, "y": y, "img": self._pc_portrait(sheet, self.pcs.index(sheet)), "pj": True,
+                                       "lamp": 4 if self.map.get("sombre") else 0}
+        return not known
+
+    def _load(self, place: str) -> dict | None:
+        path = self.maps_dir / f"{_key(place).replace(' ', '_')}.json"
+        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+
+    def _portrait(self, name: str, kind: str | None) -> str:
+        cat = self.catalog()
+        img = cat["noms"].get(_key(name)) or cat["types"].get(_key(kind or "")) or cat["types"].get("inconnu", "tok_inconnu.jpg")
+        return img if (self.art_dir / img).exists() else "tok_inconnu.jpg"
+
+    def _pc_portrait(self, sheet: dict, index: int) -> str:
+        chosen = sheet.get("portrait")
+        if chosen and (self.art_dir / chosen).exists():
+            return chosen
+        gallery = sorted(p.name for p in self.art_dir.glob("pj_*.jpg"))
+        return gallery[index % len(gallery)] if gallery else "tok_inconnu.jpg"
+
+    def _enter(self, place: str) -> None:
+        if self.place and self.map:
+            self.kept[self.place] = self.objects          # a chest emptied stays empty when the party comes back
+        self.map = self._load(place)
+        self.place = place
+        self.tokens = {}
+        self.alerts = []
+        self.effect = None
+        self.objects = {}
+        if not self.map:
+            return
+        if place in self.kept:
+            self.objects = self.kept[place]
+        else:
+            for spec in self.map.get("objets", []):
+                made = self._thing(spec)
+                if made:
+                    self.objects[_key(made["nom"])] = made
+        for i, sheet in enumerate(self.pcs):
+            name = sheet.get("nom") or f"Joueur {i + 1}"
+            x, y = self._free_near(*self._zone_cell(self.map.get("arrivee")))
+            self.tokens[_key(name)] = {"nom": name, "x": x, "y": y, "img": self._pc_portrait(sheet, i), "pj": True,
+                                       "lamp": 4 if self.map.get("sombre") else 0}
+
+    # ---- geometry ----------------------------------------------------------------------------------------------
+    def _zone_cell(self, zone: str | None) -> tuple[int, int]:
+        zones = self.map.get("zones", {})
+        wanted = _key(zone or "")
+        for name, cell in zones.items():
+            if _key(name) == wanted:
+                return cell[0], cell[1]
+        for name, cell in zones.items():          # tolerant match: the model may shorten or extend a zone name
+            if wanted and (wanted in _key(name) or _key(name) in wanted):
+                return cell[0], cell[1]
+        return self.map["cols"] // 2, self.map["rows"] // 2
+
+    def _cell(self, x: int, y: int) -> str:
+        """What the square is on the map's hand-made grid (tools/build_map_grids.py): "." free, "#" wall, "o" something to climb on,
+        "~" water, "x" the void. Maps without a grid count as free everywhere outside their forbidden rectangles."""
+        grid = self.map.get("grille")
+        if grid:
+            return grid[y][x] if 0 <= y < len(grid) and 0 <= x < len(grid[y]) else "#"
+        return "#" if [x, y] in self.map.get("interdit", []) or any(
+            x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in self.map.get("interdit_zones", [])) else "."
+
+    def _blocked(self, x: int, y: int) -> bool:
+        return self._cell(x, y) in "#x" or any(self._state(o).get("bloque") for o in self._things_at(x, y))
+
+    def _runs(self, kinds: str) -> list[list[int]]:
+        """The squares of these kinds as rectangles one row high, for the players' screens."""
+        out = []
+        for y, line in enumerate(self.map.get("grille", [])):
+            x = 0
+            while x < len(line):
+                if line[x] in kinds:
+                    x0 = x
+                    while x + 1 < len(line) and line[x + 1] in kinds:
+                        x += 1
+                    out.append([x0, y, x, y])
+                x += 1
+        return out
+
+    def _scenery(self, x: int, y: int) -> str:
+        """The painted thing on this square, by the name the GM was given for it."""
+        for item in self.map.get("decor", []):
+            if any(x0 <= x <= x1 and y0 <= y <= y1 for x0, y0, x1, y1 in item["cases"]):
+                return item["nom"].split(",")[0]
+        return ""
+
+    def _stands(self, t: dict) -> str:
+        """Where a token is when it is not simply on the ground: on a table, in the water, against a boat."""
+        kind = self._cell(t["x"], t["y"])
+        if kind == "~":
+            return " [dans l'eau]"
+        if kind == "o":
+            return f" [debout sur : {self._scenery(t['x'], t['y']) or 'un obstacle'}]"
+        beside = []
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                if self._cell(t["x"] + dx, t["y"] + dy) == "o":
+                    name = self._scenery(t["x"] + dx, t["y"] + dy)
+                    if name and name not in beside:
+                        beside.append(name)
+        return f" [contre : {' ; '.join(beside[:2])}]" if beside else ""
+
+    def _taken(self, x: int, y: int, ignore: str | None = None) -> bool:
+        return any(t["x"] == x and t["y"] == y for k, t in self.tokens.items() if k != ignore and not t.get("mort"))          # one steps over a body
+
+    def _free_near(self, x: int, y: int, ignore: str | None = None, start: int = 0) -> tuple[int, int]:
+        """Nearest free, walkable cell, searching outward in rings."""
+        cols, rows = self.map["cols"], self.map["rows"]
+        x, y = max(0, min(cols - 1, int(x))), max(0, min(rows - 1, int(y)))
+        for radius in range(start, max(cols, rows)):
+            ring = [(x + dx, y + dy) for dx in range(-radius, radius + 1) for dy in range(-radius, radius + 1)
+                    if max(abs(dx), abs(dy)) == radius]
+            ring.sort(key=lambda c: (c[0] - x) ** 2 + (c[1] - y) ** 2)
+            for cx, cy in ring:
+                if 0 <= cx < cols and 0 <= cy < rows and self._cell(cx, cy) == "." and not self._taken(cx, cy, ignore):
+                    return cx, cy
+            if radius >= 3:                       # nothing plain nearby (a swimmer far from the shore): any square one can be on
+                for cx, cy in ring:
+                    if 0 <= cx < cols and 0 <= cy < rows and not self._blocked(cx, cy) and not self._taken(cx, cy, ignore):
+                        return cx, cy
+        return x, y
+
+    # ---- routes: a creature walks around walls and around its enemies, and what its walk sets off is noticed ------------
+    def _foes(self, mover: dict) -> list[dict]:
+        """Those who would strike at this creature as it walks past: the other side, bystanders left out."""
+        if mover.get("neutre"):
+            return []
+        return [t for t in self.tokens.values() if t["pj"] != mover["pj"] and not t.get("neutre") and not t.get("cache") and not t.get("mort")]
+
+    def _route(self, key: str, done) -> list[tuple[int, int]] | None:
+        """Shortest walk of this token to the first square where done(x, y) holds. A square held by the other side cannot be crossed,
+        one held by a friend can be crossed but not stopped on; climbing and wading cost double. None when there is no way."""
+        mover = self.tokens[key]
+        cols, rows = self.map["cols"], self.map["rows"]
+        held = {(t["x"], t["y"]): t for k, t in self.tokens.items() if k != key}
+        start = (mover["x"], mover["y"])
+        best, came, heap = {start: 0}, {}, [(0, start)]
+        while heap:
+            cost, at = heapq.heappop(heap)
+            if cost > best.get(at, 1e9):
+                continue
+            if at != start and at not in held and done(*at):
+                path = [at]
+                while path[-1] in came:
+                    path.append(came[path[-1]])
+                return path[::-1]
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    to = (at[0] + dx, at[1] + dy)
+                    if to == at or not (0 <= to[0] < cols and 0 <= to[1] < rows) or self._blocked(*to):
+                        continue
+                    if to in held and held[to]["pj"] != mover["pj"]:
+                        continue
+                    step = cost + (1 if self._cell(*to) == "." else 2) + (0.001 if dx and dy else 0)      # straight before diagonal, for a natural walk
+                    if step < best.get(to, 1e9):
+                        best[to], came[to] = step, at
+                        heapq.heappush(heap, (step, to))
+        return None
+
+    def _watch(self, mover: dict, path: list[tuple[int, int]] | None) -> None:
+        """Walking out of an enemy's reach gives that enemy an opportunity attack: the GM is told, it does not have to see it."""
+        if not path or len(path) < 2:
+            return
+        for foe in self._foes(mover):
+            near = [max(abs(x - foe["x"]), abs(y - foe["y"])) <= 1 for x, y in path]
+            if any(a and not b for a, b in zip(near, near[1:])):
+                self.alerts.append(f"en se déplaçant, {mover['nom']} est sorti de la portée de {foe['nom']} : en combat, {foe['nom']} a droit à une attaque "
+                                   f"d'opportunité s'il lui reste sa réaction et si {mover['nom']} ne s'est pas désengagé. Si elle n'a pas été jouée, "
+                                   + (f"demande à {foe['nom']} s'il la veut" if foe["pj"] else "joue-la") + " avant de continuer")
+
+    @staticmethod
+    def distance(a: dict, b: dict) -> float:
+        return max(abs(a["x"] - b["x"]), abs(a["y"] - b["y"])) * METRES_PER_CELL
+
+    def _zone_name(self, t: dict) -> str:
+        zones = self.map.get("zones", {})
+        if not zones:
+            return ""
+        return min(zones, key=lambda n: max(abs(zones[n][0] - t["x"]), abs(zones[n][1] - t["y"])))
+
+    # ---- GM and player moves -----------------------------------------------------------------------------------
+    def apply(self, patch: dict) -> None:
+        place = patch.get("lieu")
+        if place and (place != self.place or not self.map):
+            self._enter(place)
+        if not self.map:
+            return
+        for p in patch.get("pions") or []:
+            if not isinstance(p, dict) or not p.get("nom"):
+                continue
+            key = _key(p["nom"])
+            if p.get("retire"):
+                self.tokens.pop(key, None)
+                continue
+            tok = self.tokens.get(key)
+            if tok and not tok["pj"]:                       # the GM may reveal, hide or light an existing token
+                if "cache" in p:
+                    tok["cache"] = bool(p["cache"])
+                if "mort" in p:                                # a body left where it fell: it can be searched, carried, pushed
+                    tok["mort"] = bool(p["mort"])
+                if "lumiere" in p:
+                    tok["lamp"] = max(0, min(12, int(p["lumiere"] or 0)))
+            if "case" in p and isinstance(p["case"], list) and len(p["case"]) == 2:
+                target, start = (p["case"][0], p["case"][1]), 0
+            elif p.get("pres_de") and _key(p["pres_de"]) in self.tokens and _key(p["pres_de"]) != key:
+                other = self.tokens[_key(p["pres_de"])]
+                if tok and self.distance(tok, other) <= METRES_PER_CELL:
+                    continue                                   # already in contact
+                target, start = (other["x"], other["y"]), 1
+            elif p.get("zone"):
+                target, start = self._zone_cell(p["zone"]), 0
+            elif tok:
+                continue
+            else:
+                target, start = self._zone_cell(None), 0
+            try:
+                x, y = self._free_near(target[0], target[1], ignore=key, start=start)
+            except (TypeError, ValueError):
+                continue
+            if tok:
+                if start:                           # "next to X": it stops at the first square in contact along its way, not on the far side
+                    path = self._route(key, lambda cx, cy: max(abs(cx - target[0]), abs(cy - target[1])) == 1)
+                    if path:
+                        x, y = path[-1]
+                else:
+                    path = self._route(key, lambda cx, cy: (cx, cy) == (x, y))
+                self._watch(tok, path)
+                tok["x"], tok["y"] = x, y
+            else:
+                self.tokens[key] = {"nom": str(p["nom"])[:40], "x": x, "y": y, "img": self._portrait(p["nom"], p.get("type")),
+                                    "pj": False, "lamp": max(0, min(12, int(p.get("lumiere") or 0))), "cache": bool(p.get("cache")), "neutre": bool({key, _key(p.get("type") or "")} & set(self.catalog().get("neutres", [])))}
+
+        if "objets" in patch:
+            self._set_things(patch["objets"])
+        if "zone_effet" in patch:
+            self._set_effect(patch["zone_effet"])
+
+    # ---- areas of effect ------------------------------------------------------------------------------------------
+    def _point(self, ref) -> tuple[float, float] | None:
+        """A map point from a token name, a zone name or a [col, row] cell: the centre of that cell."""
+        if isinstance(ref, list) and len(ref) == 2:
+            return float(ref[0]) + .5, float(ref[1]) + .5
+        if isinstance(ref, str) and _key(ref) in self.tokens:
+            t = self.tokens[_key(ref)]
+            return t["x"] + .5, t["y"] + .5
+        if isinstance(ref, str) and ref:
+            x, y = self._zone_cell(ref)
+            return x + .5, y + .5
+        return None
+
+    def _set_effect(self, e) -> None:
+        if not isinstance(e, dict):
+            self.effect = None
+            return
+        origin = self._point(e.get("centre") or e.get("origine"))
+        try:
+            size = float(e.get("taille", 0)) / METRES_PER_CELL        # metres to cells
+        except (TypeError, ValueError):
+            size = 0
+        shape = _key(e.get("forme") or "sphere")
+        if not origin or size <= 0:
+            self.effect = None
+            return
+        aim = self._point(e.get("vers"))
+        dx, dy = (aim[0] - origin[0], aim[1] - origin[1]) if aim else (1.0, 0.0)
+        norm = (dx * dx + dy * dy) ** .5 or 1.0
+        dx, dy = dx / norm, dy / norm
+        cells = []
+        for cx in range(self.map["cols"]):
+            for cy in range(self.map["rows"]):
+                px, py = cx + .5 - origin[0], cy + .5 - origin[1]
+                along, across = px * dx + py * dy, abs(px * dy - py * dx)
+                if shape in ("sphere", "cercle", "rayon"):
+                    inside = px * px + py * py <= size * size + 1e-6
+                elif shape in ("cube", "carre"):                       # a square starting at the origin, pointing at the aim
+                    inside = -1e-6 <= along <= size and across <= size / 2 + 1e-6 if aim else max(abs(px), abs(py)) <= size / 2 + 1e-6
+                elif shape == "cone":                                  # as wide at any point as its distance from the origin
+                    inside = 1e-6 < along <= size + 1e-6 and across <= along / 2 + 1e-6
+                elif shape == "ligne":
+                    inside = 1e-6 < along <= size + 1e-6 and across <= .5 + 1e-6
+                else:
+                    inside = False
+                if inside:
+                    cells.append([cx, cy])
+        caster = _key(e.get("origine") or "") if shape in ("cone", "ligne", "cube") else ""
+        touched = [t["nom"] for k, t in self.tokens.items() if [t["x"], t["y"]] in cells and k != caster]
+        self.effect = {"nom": str(e.get("nom") or "Zone d'effet")[:40], "forme": shape, "cells": cells, "touches": touched}
+
+    def effect_cells(self, e) -> list:
+        """The squares an area would cover, without placing it: a player's private preview."""
+        keep = self.effect
+        self._set_effect(e)
+        cells, self.effect = (self.effect or {}).get("cells", []), keep
+        return cells
+
+    # ---- what the players can see ---------------------------------------------------------------------------------
+    def _seen(self, t: dict) -> bool:
+        """Hidden tokens stay hidden; in the dark, others are seen only within 12 m of a light (bright then dim)."""
+        if t["pj"]:
+            return True
+        if t.get("cache"):
+            return False
+        if not self.map.get("sombre") or t.get("lamp"):
+            return True
+        if self.map.get("labyrinthe"):          # in a maze a light stops at the rock: seen only in a straight line from a light, with nothing opaque between
+            lights = [(o["x"], o["y"], o["lamp"]) for o in self.tokens.values() if o.get("lamp")] + [(o["x"], o["y"], self._state(o)["lumiere"]) for o in self.objects.values() if self._state(o).get("lumiere")]
+            return any(max(abs(t["x"] - x), abs(t["y"] - y)) <= reach + 1 and self._clear(x, y, t["x"], t["y"]) for x, y, reach in lights)
+        return (any(max(abs(t["x"] - o["x"]), abs(t["y"] - o["y"])) <= o["lamp"] + 4 for o in self.tokens.values() if o.get("lamp"))
+                or any(max(abs(t["x"] - o["x"]), abs(t["y"] - o["y"])) <= self._state(o)["lumiere"] + 4 for o in self.objects.values() if self._state(o).get("lumiere")))
+
+    def _clear(self, x0: int, y0: int, x1: int, y1: int) -> bool:
+        """Nothing opaque between two squares (the ends themselves do not count)."""
+        n = max(abs(x1 - x0), abs(y1 - y0)) * 2
+        for i in range(1, n):
+            cx, cy = round(x0 + (x1 - x0) * i / n), round(y0 + (y1 - y0) * i / n)
+            if (cx, cy) not in ((x0, y0), (x1, y1)) and (self._cell(cx, cy) == "#" or any(self._state(o).get("opaque") for o in self._things_at(cx, cy))):
+                return False
+        return True
+
+    def move_player(self, name: str, x, y) -> bool:
+        tok = self.tokens.get(_key(name)) if self.map else None
+        if not tok or not tok["pj"]:
+            return False
+        try:
+            x, y = int(x), int(y)
+        except (TypeError, ValueError):
+            return False
+        if not (0 <= x < self.map["cols"] and 0 <= y < self.map["rows"]) or self._blocked(x, y) or self._taken(x, y, _key(name)):
+            return False
+        self._watch(tok, self._route(_key(name), lambda cx, cy: (cx, cy) == (x, y)))
+        tok["x"], tok["y"] = x, y
+        return True
+
+    # ---- views -------------------------------------------------------------------------------------------------
+    def facing(self) -> list[float]:
+        """Which way those who arrive look: into the place, not back at the door they came through. A map may say it itself
+        ("regard": [dx, dy], or the name of one of its zones); otherwise it is from the arrival point to the middle of the open ground."""
+        ax, ay = self._zone_cell(self.map.get("arrivee"))
+        look = self.map.get("regard")
+        if isinstance(look, list) and len(look) == 2:
+            dx, dy = float(look[0]), float(look[1])
+        else:
+            if isinstance(look, str):
+                tx, ty = self._zone_cell(look)
+            else:
+                cols, rows = self.map["cols"], self.map["rows"]
+                free = [(x, y) for y in range(rows) for x in range(cols) if self._cell(x, y) == "."]
+                tx, ty = (sum(c[0] for c in free) / len(free), sum(c[1] for c in free) / len(free)) if free else (cols / 2, rows / 2)
+            dx, dy = tx - ax, ty - ay
+        far = (dx * dx + dy * dy) ** .5
+        return [round(dx / far, 3), round(dy / far, 3)] if far > 0.5 else [0.0, 1.0]
+
+    def public(self) -> dict | None:
+        if not self.map:
+            return None
+        return {"lieu": self.place, "image": self.map["image"], "cols": self.map["cols"], "rows": self.map["rows"], "regard": self.facing(),
+                "sombre": bool(self.map.get("sombre")), "labyrinthe": bool(self.map.get("labyrinthe")), "pions": [t for t in self.tokens.values() if self._seen(t)],
+                "effet": self.effect and {k: self.effect[k] for k in ("nom", "forme", "cells")},
+                "objets": [{**{k: o[k] for k in ("nom", "genre", "x", "y", "w", "h", "etat", "angle", "dx", "dy", "echelle")}, "img": "decor/" + self._picture(o),
+                            "lumiere": self._state(o).get("lumiere", 0), "pivot": self._state(o).get("pivot", 0), "seuil": bool(self.kinds().get(o["genre"], {}).get("mur")), "peint": bool(o.get("peint")) and o["peint"] == o["etat"], "gestes": self._state(o).get("gestes", [])} for o in self.objects.values() if not o["cache"]],
+                # for the previews on the players' screens: where nobody can stand, and which of those places also hide what is behind
+                # "lent": squares that cost double (something to climb on, water)
+                **({"bloque": self._runs("#x") + self._things_cells("bloque"), "murs": self._runs("#") + self._things_cells("opaque"), "lent": self._runs("o~") + self._things_cells("lent")}
+                   if self.map.get("grille") else
+                   {"bloque": self.map.get("interdit_zones", []) + [[x, y, x, y] for x, y in self.map.get("interdit", [])], "lent": [],
+                    "murs": [z for i, z in enumerate(self.map.get("interdit_zones", [])) if i in self.map.get("opaque", [])]})}
+
+    def note(self) -> str:
+        """What the GM needs each turn: where everyone is and how far apart, in metres."""
+        pcs = [t for t in self.tokens.values() if t["pj"]]
+        others = [t for t in self.tokens.values() if not t["pj"]]
+        parts = []
+        for t in pcs + others:
+            near = [f"{o['nom']} à {self.distance(t, o):g} m" for o in (others if t["pj"] else pcs)]
+            unseen = "" if self._seen(t) else (" [caché des joueurs]" if t.get("cache") else " [dans le noir, invisible des joueurs]")
+            parts.append(f"{t['nom']}{' (corps, mort)' if t.get('mort') else ''} [{t['x']},{t['y']}] {self._zone_name(t)}{self._stands(t)}{unseen}" + (f" ({', '.join(near)})" if near else ""))
+        if self.effect:
+            parts.append(f"zone d'effet « {self.effect['nom']} » : touche " + (", ".join(self.effect["touches"]) or "personne"))
+        if self.objects:
+            parts.append("objets : " + ", ".join(f"{o['nom']} [{o['x']},{o['y']}] {o['etat']}" + (" [caché des joueurs]" if o["cache"] else "") for o in self.objects.values()))
+        told, self.alerts = list(dict.fromkeys(self.alerts)), []
+        text = "(carte : " + " ; ".join(parts) + ")" if parts else "(carte : aucun pion)"
+        return text + "".join(f"\n(déplacement : {a})" for a in told)
+
+    def prompt_section(self) -> str:
+        cat = self.catalog()
+        lines = ["# CARTES DES LIEUX", "",
+                 "Types de pions disponibles pour `type` : " + ", ".join(sorted(k for k, v in cat.get("types", {}).items() if not v.startswith("livre/"))) + ".",
+                 *(["Créatures qui ont leur propre image, à écrire telles quelles dans `type` : " + ", ".join(cat["liste"]) + "."] if cat.get("liste") else []), ""]
+        if self.kinds():
+            lines += ["Objets qui changent, pour `objets` (genre : états possibles, le premier est celui d'un objet neuf) : "
+                      + " ; ".join(f"{k} : {', '.join([v['defaut']] + [e for e in v['etats'] if e != v['defaut']])}" for k, v in self.kinds().items()) + ".", ""]
+        for path in sorted(self.maps_dir.glob("*.json")):
+            m = json.loads(path.read_text(encoding="utf-8"))
+            zones = "; ".join(f"{n} [{c[0]},{c[1]}]" for n, c in m.get("zones", {}).items())
+            lines.append(f"- Lieu `{path.stem}` ({m['cols']} colonnes sur {m['rows']} lignes, colonne 0 à gauche, ligne 0 en haut). "
+                         f"{m.get('description', '')} Zones : {zones}. Entrée des joueurs : {m.get('arrivee')}.")
+            for item in m.get("decor", []):       # what the players see painted: the story is told with these things, where they are
+                where = ", ".join(f"[{a},{b}]" if (a, b) == (c, d) else f"[{a},{b}] à [{c},{d}]" for a, b, c, d in item["cases"])
+                cells = sum((c - a + 1) * (d - b + 1) for a, b, c, d in item["cases"])
+                count = ("un seul élément" if len(item["cases"]) == 1 else f"{len(item['cases'])} endroits distincts") + (f", {cells} cases en tout" if cells > 1 else ", une case")
+                lines.append(f"  - {item['nom']} ({count}) : {where}" + (f". {item['note']}" if item.get("note") else ""))
+            for o in m.get("objets", []):         # the things of the place that change during the game
+                lines.append(f"  - objet « {o['nom']} » ({o['genre']}, {o.get('etat') or self.kinds().get(o['genre'], {}).get('defaut', '')}" + (", caché des joueurs" if o.get("cache") else "")
+                             + f") en [{o['case'][0]},{o['case'][1]}]" + treasure.thing_note(o["genre"], o.get("note") or ""))
+        return "\n".join(lines)
