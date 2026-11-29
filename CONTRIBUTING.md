@@ -23,7 +23,7 @@ requests (one fix or one feature each).
 
 1. Read `AGENTS.md` (it is written for coding agents but holds the layout of the project and the checks).
 2. `node --check` on every JS file you changed, `python -m py_compile` on every Python file.
-3. Run a test table on another port and play what you changed (see `AGENTS.md`, section 1, step 8, for a scripted game master
+3. Run a test table on another port and play what you changed (see `AGENTS.md`, section 1, step 9, for a scripted game master
    that costs nothing). Say in the pull request what you played and what you saw.
 4. French screens must stay as they are: a text of the screens goes through a key in `web/l10n/fr.json` (and its English in
    `web/l10n/en.json`) once those files exist in this copy; the data keep their French identifiers, which the code compares.

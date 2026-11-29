@@ -16,9 +16,11 @@ import unicodedata
 from contextvars import ContextVar
 from pathlib import Path
 
+from . import names
+
 MULTI = os.environ.get("DND_TABLES") == "multi"
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,50}$")
-RULES = ("srd", "livres")
+RULES = ("srd", "books")
 current: ContextVar = ContextVar("table")          # the table a request is about
 
 
@@ -36,28 +38,29 @@ class Registry:
 
     def list(self) -> list[dict]:
         with self._db() as db:
-            return [{"id": i, "nom": n, **json.loads(r), "cree": c, "active": i in self.live} for i, n, r, c in db.execute("select id, nom, reglages, cree from tables order by cree, id")]
+            return [{"id": i, **names.settings({"name": n, **json.loads(r)}), "created": c, "active": i in self.live} for i, n, r, c in db.execute("select id, nom, reglages, cree from tables order by cree, id")]
 
     def settings(self, tid: str) -> dict | None:
         if not ID_RE.match(tid or ""):
             return None
         with self._db() as db:
             row = db.execute("select nom, reglages from tables where id = ?", (tid,)).fetchone()
-        return {"nom": row[0], **json.loads(row[1])} if row else None
+        return names.settings({"name": row[0], **json.loads(row[1])}) if row else None
 
     def create(self, name: str, rules: str = "srd", engine: str | None = None, model: str | None = None, effort: str | None = None) -> dict:
         name = " ".join(str(name or "").split())[:60]
         if not name:
             raise ValueError("une table a besoin d'un nom")
+        rules = names.RULES.get(rules, rules)
         if rules not in RULES:
             raise ValueError(f"règles inconnues : {rules!r}")
         slug = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFD", name).encode("ascii", "ignore").decode().lower()).strip("-")[:30] or "table"
         tid = f"{slug}-{secrets.token_hex(3)}"
-        chosen = {k: v for k, v in {"regles": rules, "moteur": engine, "model": model, "effort": effort}.items() if v}
+        chosen = {k: v for k, v in {"rules": rules, "engine": engine, "model": model, "effort": effort}.items() if v}
         with self._db() as db:
             db.execute("insert into tables (id, nom, reglages) values (?, ?, ?)", (tid, name, json.dumps(chosen, ensure_ascii=False)))
         (self.home / tid / "characters").mkdir(parents=True, exist_ok=True)
-        return {"id": tid, "nom": name, **chosen}
+        return {"id": tid, "name": name, **chosen}
 
     def get(self, tid: str):
         """The game object of a table, built the first time it is asked for; None when no such table exists."""

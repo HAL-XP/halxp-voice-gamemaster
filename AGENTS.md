@@ -7,8 +7,8 @@ The project in one paragraph: a FastAPI server (`server/`) runs a table: it asks
 (`server/brain.py`, prompts in `prompts/`), voices its lines (`server/tts.py`), transcribes the players (Whisper), and keeps
 the rules that code can keep (turns, actions, concentration, death saving throws: `server/rules.py`). The screens are plain
 HTML/JS served live from `web/` (no build step). Rules data are JSON files in `web/` and `data/`. Adventures are Markdown files
-the game master reads (`data/adventures/`). The screens and the rules data are in French today; an English version of the
-screens is being made in the upstream repository.
+the game master reads (`data/adventures/`). Texts of the screens are by key in `web/l10n/<lang>.json`; data texts in English
+in `web/l10n/data_en.json` and `web/l10n/rules_en.json`.
 
 ## 1. Install and first run
 
@@ -16,21 +16,26 @@ screens is being made in the upstream repository.
    Check: `python -c "import fastapi, uvicorn, edge_tts, faster_whisper, cryptography"` prints nothing.
 2. The game master, one of:
    - Claude Code installed and signed in with the person's own account (`claude` runs and answers). This is the default
-     engine (`"moteur"` absent or `"claude-cli"` in `data/config.json`).
+     engine (`"engine"` absent or `"claude-cli"` in `data/config.json`).
    - An Anthropic API key: a file `.credentials` in the repository folder (it is git-ignored, never commit it) with the line
-     `DND_ANTHROPIC_API_KEY=...`, and `"moteur": "anthropic-api"` in `data/config.json`.
+     `DND_ANTHROPIC_API_KEY=...`, and `"engine": "anthropic-api"` in `data/config.json`.
    Never print a key, never put one anywhere else than `.credentials`.
 3. Voices: free Edge voices work with no key. For ElevenLabs voices add `ELEVENLABS_API_KEY=...` to `.credentials`.
 4. Whisper (players speaking) downloads its model on first use; an NVIDIA GPU with CUDA makes it fast, a CPU works slowly.
-5. Language: `"language": "fr"` or `"en"` in `data/config.json` (the GM's narration, the voices and speech recognition follow it).
+5. Language: `"language": "fr"` or `"en"` in `data/config.json` (the GM, the voices, speech recognition and the adventures follow
+   it; each player can also pick the screens' language in Settings).
 6. Run: `python -m server.app` (Windows: `start_table.bat`). It prints `https://localhost:8443/` and the wifi address.
    The HTTPS certificate is self-signed (made by `cryptography` in `runtime/tls/`): browsers only allow the microphone on HTTPS
    pages away from the PC, so phones need it. Each browser warns once; the person accepts it.
    Check: `curl -sk https://localhost:8443/api/health` answers `{"ok":true,...}`; `"stt_ready"` turns true when Whisper is loaded.
-7. On Windows, allow Python through the firewall on private networks, or phones will not reach the table.
-8. A test table that does not touch the real one: `DND_PORT=8446 DND_CHARS=runtime/test/characters DND_ENGINE=script
-   DND_SCRIPT=<a file of GM answers> python -m server.app` plays scripted GM answers (no model cost). Stop what you start, by its process
-   id.
+7. Accounts are optional and off by default: a table on the home wifi needs no sign-in. Google sign-in and several tables on
+   one server are for a shared server only: `DND_TABLES=multi DND_ACCOUNTS=on`, with `DND_GOOGLE_CLIENT_ID` and
+   `DND_GOOGLE_CLIENT_SECRET` (an OAuth client of the person's own Google Cloud project) in `.credentials`.
+   Settings names are English (`engine`, `rules`, `name`, `language`); older French names (`moteur`, `regles`...) are still read.
+8. On Windows, allow Python through the firewall on private networks, or phones will not reach the table.
+9. A test table that does not touch the real one: `DND_PORT=8446 DND_CHARS=runtime/test/characters DND_ENGINE=script
+   DND_SCRIPT=<a file of GM answers> python -m server.app` plays scripted GM answers (no model cost); `DND_LANGUAGE=en` makes it
+   an English table. Stop what you start, by its process id.
 
 Rules for you while you work on a running table: `web/` is served live, so after any edit of a `web/*.js` file run
 `node --check <file>` at once and undo the edit if it fails. Never delete or rewrite `data/characters/*.json` or
@@ -62,8 +67,9 @@ Where each kind of rule lives (French names are the identifiers the code compare
 - `data/objets_magiques.json`: magic items. `data/monstres.json`: creature stat blocks (the GM looks them up on demand,
   `server/monsters.py`); a second file of the person's own creatures can be passed the same way as `monstres_mm.json` in
   `server/app.py` (`Bestiary(...)`).
-- English names: add `"en"` where the file has the field, with the official English term of the 2024 books (not a
-  translation of the French).
+- English names for an English table: add `"en"` where the file has it, and the English texts to `web/l10n/data_en.json`
+  (French text -> English), then run `python tools/l10n_rules_en.py` to rebuild `web/l10n/rules_en.js`. Use the official English
+  terms of the 2024 books, not a translation of the French.
 How to read the books: ask the person for their PDFs, extract the text (for example `pdftotext -layout`), keep those text files
 in `data/livres/`, which `.gitignore` keeps out of git (check with `git check-ignore data/livres/x.txt` before adding anything), and work class by
 class: read the class chapter, fill the files above, then check in the screens (create a character of that class, level it up
@@ -82,6 +88,7 @@ An adventure is two files in `data/adventures/`:
   holds (SRD in this copy).
 - `<id>.fiche.json`: the card the players see before choosing, with nothing of the plot: `accroche`, `resume`, `duree`,
   `joueurs: [min, max]`, `niveaux: [min, max]`, `ambiance: [tags]`, `image` (in `web/art/`), `cadrage` (CSS object-position).
+- An English version goes in `data/adventures/en/` with the same file names; keep every identifier, tag and id unchanged.
 A campaign chapter that follows another: the campaign keeps its memory between sessions (`server/campaign.py` writes a journal
 after each session). A region map with places, roads and journeys by stages is a JSON file in `data/monde/` (see
 `cote-des-brumes.json`: `nom`, `image`, `aventures` that use it, `lieux` with x / y in 0..1 on the picture, `routes`, `cartes`

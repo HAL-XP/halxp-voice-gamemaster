@@ -101,7 +101,7 @@
 "use strict";
 const $ = s => document.querySelector(s);
 const ROLES = { maitre: "maître de table", joueur: "joueur", spectateur: "spectateur", super_admin: "administrateur" };
-const RULES = { srd: "règles libres", livres: "livres 5.5" };
+const RULES = { srd: "règles libres", books: "livres 5.5", livres: "livres 5.5" };
 const params = new URLSearchParams(location.search), invite = params.get("invitation") || "";
 const next = params.get("suite") || (invite ? "/?invitation=" + encodeURIComponent(invite) : "");
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
@@ -111,7 +111,7 @@ if (params.get("erreur")) { $("#error").textContent = "Connexion impossible : " 
 async function tables() {
   const list = await (await fetch("/api/tables")).json();
   $("#tables").replaceChildren(...list.map(t => {
-    const a = el("a", { className: "table", href: `/t/${t.id}/` }, el("b", { textContent: t.nom }), el("small", { textContent: `${ROLES[t.role] || t.role}, ${RULES[t.regles] || t.regles}` }));
+    const a = el("a", { className: "table", href: `/t/${t.id}/` }, el("b", { textContent: t.name ?? t.nom }), el("small", { textContent: `${ROLES[t.role] || t.role}, ${RULES[t.rules ?? t.regles] || t.rules || t.regles}` }));
     const row = el("div", { className: "row" }, a);
     if (t.role === "maitre" || t.role === "super_admin") {          // the master lets people in: a link for friends, a code for the shared screen
       const more = el("button", { type: "button", className: "more", textContent: "Inviter" });
@@ -202,13 +202,13 @@ async function start() {
   }
   $("#in").hidden = false;
   $("#name").textContent = me.compte.nom;
-  if (me.compte.packs.includes("livres")) $("#regles").add(new Option("Livres 5.5", "livres"));
+  if (me.compte.packs.some(p => p === "books" || p === "livres")) $("#regles").add(new Option("Livres 5.5", "books"));
   await tables();
 }
 
 $("#new").onsubmit = async e => {
   e.preventDefault();
-  const r = await fetch("/api/tables", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ nom: $("#nom").value, regles: $("#regles").value }) });
+  const r = await fetch("/api/tables", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: $("#nom").value, rules: $("#regles").value }) });
   const body = await r.json();
   $("#made").textContent = r.ok ? `La table « ${body.nom} » est ouverte.` : (body.detail || "La table n'a pas pu être créée.");
   if (r.ok) { $("#nom").value = ""; await tables(); }

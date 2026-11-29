@@ -19,10 +19,10 @@ const DEMO = new URLSearchParams(location.search).get("demo");
 if (DEMO) HTMLDialogElement.prototype.showModal = function () {};          // nothing to choose on a demonstration page: no window comes over the picture
 /* The time of day shown beside the scene's title: a drawing, never an hour. The GM sets it in [ETAT] {"moment": ...} and clears it when the characters cannot know. */
 const MOMENTS = {
-  aube: ["L'aube", `<svg viewBox="0 0 32 32"><g stroke="#ffd9a0" stroke-width="2" stroke-linecap="round"><line x1="16" y1="21" x2="28.2" y2="16.6"/><line x1="16" y1="21" x2="24.3" y2="11.0"/><line x1="16" y1="21" x2="16.0" y2="8.0"/><line x1="16" y1="21" x2="7.7" y2="11.0"/><line x1="16" y1="21" x2="3.8" y2="16.6"/></g><path d="M9 21a7 7 0 0 1 14 0z" fill="#ffc46b"/><line x1="3" y1="23" x2="29" y2="23" stroke="#9fb6c4" stroke-width="2" stroke-linecap="round"/></svg>`],
-  jour: ["Le jour", `<svg viewBox="0 0 32 32"><g stroke="#ffe08a" stroke-width="2" stroke-linecap="round"><line x1="16" y1="16" x2="29.0" y2="16.0"/><line x1="16" y1="16" x2="25.2" y2="25.2"/><line x1="16" y1="16" x2="16.0" y2="29.0"/><line x1="16" y1="16" x2="6.8" y2="25.2"/><line x1="16" y1="16" x2="3.0" y2="16.0"/><line x1="16" y1="16" x2="6.8" y2="6.8"/><line x1="16" y1="16" x2="16.0" y2="3.0"/><line x1="16" y1="16" x2="25.2" y2="6.8"/></g><circle cx="16" cy="16" r="7.5" fill="#ffd34d" stroke="#1a2228" stroke-width="2"/></svg>`],
-  crepuscule: ["Le crépuscule", `<svg viewBox="0 0 32 32"><path d="M8 21a8 8 0 0 1 16 0z" fill="#ff7a3d"/><line x1="3" y1="23" x2="29" y2="23" stroke="#c98a6a" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="27" x2="24" y2="27" stroke="#8a5a4a" stroke-width="2" stroke-linecap="round"/></svg>`],
-  nuit: ["La nuit", `<svg viewBox="0 0 32 32"><path d="M21 4a12 12 0 1 0 7 17 10 10 0 0 1-7-17z" fill="#dfe9ff"/><circle cx="24" cy="8" r="1.2" fill="#dfe9ff"/><circle cx="28" cy="14" r=".9" fill="#dfe9ff"/></svg>`],
+  aube: [t("world.aube"), `<svg viewBox="0 0 32 32"><g stroke="#ffd9a0" stroke-width="2" stroke-linecap="round"><line x1="16" y1="21" x2="28.2" y2="16.6"/><line x1="16" y1="21" x2="24.3" y2="11.0"/><line x1="16" y1="21" x2="16.0" y2="8.0"/><line x1="16" y1="21" x2="7.7" y2="11.0"/><line x1="16" y1="21" x2="3.8" y2="16.6"/></g><path d="M9 21a7 7 0 0 1 14 0z" fill="#ffc46b"/><line x1="3" y1="23" x2="29" y2="23" stroke="#9fb6c4" stroke-width="2" stroke-linecap="round"/></svg>`],
+  jour: [t("world.jour"), `<svg viewBox="0 0 32 32"><g stroke="#ffe08a" stroke-width="2" stroke-linecap="round"><line x1="16" y1="16" x2="29.0" y2="16.0"/><line x1="16" y1="16" x2="25.2" y2="25.2"/><line x1="16" y1="16" x2="16.0" y2="29.0"/><line x1="16" y1="16" x2="6.8" y2="25.2"/><line x1="16" y1="16" x2="3.0" y2="16.0"/><line x1="16" y1="16" x2="6.8" y2="6.8"/><line x1="16" y1="16" x2="16.0" y2="3.0"/><line x1="16" y1="16" x2="25.2" y2="6.8"/></g><circle cx="16" cy="16" r="7.5" fill="#ffd34d" stroke="#1a2228" stroke-width="2"/></svg>`],
+  crepuscule: [t("world.crepuscule"), `<svg viewBox="0 0 32 32"><path d="M8 21a8 8 0 0 1 16 0z" fill="#ff7a3d"/><line x1="3" y1="23" x2="29" y2="23" stroke="#c98a6a" stroke-width="2" stroke-linecap="round"/><line x1="8" y1="27" x2="24" y2="27" stroke="#8a5a4a" stroke-width="2" stroke-linecap="round"/></svg>`],
+  nuit: [t("world.nuit"), `<svg viewBox="0 0 32 32"><path d="M21 4a12 12 0 1 0 7 17 10 10 0 0 1-7-17z" fill="#dfe9ff"/><circle cx="24" cy="8" r="1.2" fill="#dfe9ff"/><circle cx="28" cy="14" r=".9" fill="#dfe9ff"/></svg>`],
 };
 const DEMO_STATES = ["À terre", "Agrippé", "Assourdi", "Aveuglé", "Charmé", "Effrayé", "Empoisonné", "Entravé", "Étourdi", "Inconscient", "Invisible", "Neutralisé", "Paralysé", "Pétrifié", "Épuisement"];
 function demoStates() {
@@ -30,7 +30,7 @@ function demoStates() {
   const faces = ["pj_magicienne.jpg", "pj_guerrier.jpg", "pj_roublard.jpg", "pj_clerc.jpg", "pj_barbare.jpg"];
   $$("dialog[open]").forEach(d => d.close());
   window.figs?.set(true);
-  state = { started: true, scene: "Les quinze états, chacun avec ce qu'il montre", etats: Object.fromEntries(DEMO_STATES.map(n => [n, [n]])),
+  state = { started: true, scene: t("studio.demo_states"), etats: Object.fromEntries(DEMO_STATES.map(n => [n, [n]])),
     carte: { lieu: "demo", image: "map_sentier.jpg", cols: 16, rows: 9, pions: DEMO_STATES.map((n, i) => ({ nom: n, x: 1 + (i % 5) * 3, y: 1 + Math.floor(i / 5) * 3, pj: true, img: faces[i % 5] })) } };
   renderState();
   document.body.classList.add("demo");
@@ -38,8 +38,8 @@ function demoStates() {
 const DEMO_SPELLS = [          // [name shown, words given to the effects engine, area or null]
   ["Décharge occulte", "Je lance Décharge occulte"], ["Projectile magique", "Je lance Projectile magique"], ["Trait de feu", "Je lance Trait de feu"], ["Rayon de givre", "Je lance Rayon de givre"],
   ["Orbe chromatique (acide)", "Je lance Orbe chromatique, acide"], ["Éclair", "Je lance Éclair de foudre"], ["Flamme sacrée", "Je lance Flamme sacrée"], ["Éclair guidé", "Je lance Éclair guidé, radiant"],
-  ["Contact glacial", "Je lance Contact glacial"], ["Moquerie cruelle", "Je lance Moquerie cruelle"], ["Bouffée de poison", "Je lance Bouffée de poison"], ["Soins", "Je lance Soins"], ["Bouclier", "Je lance Bouclier"],
-  ["Flèche (arc long)", "J'attaque avec Arc long"], ["Épée longue", "J'attaque avec Épée longue", null, true], ["Marteau de guerre", "J'attaque avec Marteau de guerre", null, true],
+  ["Contact glacial", "Je lance Contact glacial"], ["Moquerie cruelle", "Je lance Moquerie cruelle"], ["Bouffée de poison", "Je lance Bouffée de poison"], ["Soins", "Je lance Soins"], [t("misc.spell_name_bouclier"), "Je lance Bouclier"],
+  ["Flèche (arc long)", "J'attaque avec Arc long"], [t("misc.spell_name_épée_longue"), "J'attaque avec Épée longue", null, true], ["Marteau de guerre", "J'attaque avec Marteau de guerre", null, true],
   ["Dague", "J'attaque avec Dague", null, true], ["Hache d'armes", "J'attaque avec Hache d'armes", null, true], ["Masse d'armes", "J'attaque avec Masse d'armes", null, true], ["Bâton", "J'attaque avec Bâton", null, true], ["Lance", "J'attaque avec Lance", null, true],
   ["Griffes", "Griffes", null, true], ["Morsure", "Morsure", null, true], ["Mains nues", "J'attaque à mains nues", null, true],
   ["Arbalète légère", "J'attaque avec Arbalète légère"], ["Javeline lancée", "J'attaque avec Javeline"], ["Dague lancée", "J'attaque avec Dague"], ["Hachette lancée", "J'attaque avec Hachette"], ["Marteau léger lancé", "J'attaque avec Marteau léger"],
@@ -51,15 +51,15 @@ function demoSpells() {
   $$("dialog[open]").forEach(d => d.close());
   window.figs?.set(true);
   const only = new URLSearchParams(location.search).get("sort"), list = only ? DEMO_SPELLS.filter(x => fold(x[0]).includes(fold(only))) : DEMO_SPELLS;
-  state = { started: true, scene: "Les effets des sorts et des coups", etats: {},
+  state = { started: true, scene: t("studio.demo_effects"), etats: {},
     carte: { lieu: "demo", image: "map_sentier.jpg", cols: 16, rows: 9, pions: [{ nom: "Lanceur", x: 3, y: 4, pj: true, img: "pj_magicienne.jpg" }, { nom: "Cible", x: 11, y: 4, img: "pj_guerrier.jpg" }, { nom: "Voisin", x: 4, y: 5, img: "pj_barbare.jpg" }] } };
   renderState();
   document.body.classList.add("demo");
-  const label = el("p", { id: "demo-label", textContent: "Touchez un effet pour le jouer" });
+  const label = el("p", { id: "demo-label", textContent: t("studio.touch_effect") });
   $("#board").append(label);
   const run = ([name, words, zone, near]) => {
     const from = [3.5, 4.5], to = near ? [4.5, 5.5] : [11.5, 4.5];
-    label.textContent = name;
+    label.textContent = rn(name);
     if (zone) {
       const cells = [], near = zone === "fire" || zone === "cold" || zone === "thunder";          // a cone or a wave leaves the caster; the others fall around the target
       if (zone === "thunder") { for (let x = 4; x <= 6; x++) for (let y = 3; y <= 5; y++) cells.push([x, y]); }
@@ -73,10 +73,10 @@ function demoSpells() {
   /* A button per effect, played when touched, as often as wanted; « Tout enchaîner » plays them one after the other. */
   let timer = null, i = 0;
   const bar = el("div", { id: "demo-bar" });
-  const all = el("button", { type: "button", className: "primary", textContent: "Tout enchaîner" });
-  const stop = () => { clearInterval(timer); timer = null; all.textContent = "Tout enchaîner"; };
-  all.onclick = () => { if (timer) return stop(); all.textContent = "Arrêter"; i = 0; run(list[i++ % list.length]); timer = setInterval(() => run(list[i++ % list.length]), 3000); };
-  bar.append(all, ...list.map(x => { const b = el("button", { type: "button", textContent: x[0] }); b.onclick = () => { stop(); run(x); }; return b; }));
+  const all = el("button", { type: "button", className: "primary", textContent: t("studio.play_all") });
+  const stop = () => { clearInterval(timer); timer = null; all.textContent = t("studio.play_all"); };
+  all.onclick = () => { if (timer) return stop(); all.textContent = t("studio.stop"); i = 0; run(list[i++ % list.length]); timer = setInterval(() => run(list[i++ % list.length]), 3000); };
+  bar.append(all, ...list.map(x => { const b = el("button", { type: "button", textContent: rn(x[0]) }); b.onclick = () => { stop(); run(x); }; return b; }));
   document.body.append(bar);
   if (only) run(list[0]);
 }
@@ -339,8 +339,8 @@ function fade(a, to, ms, done) {
 }
 function showPlaying() {
   const m = audio.beds.music.id, a = audio.beds.amb.id, parts = [];
-  if (a && a !== "silence") parts.push(`Ambiance : ${cues.ambience[a] || a}`);
-  if (m && m !== "silence") parts.push(`Musique : ${cues.music[m] || m}`);
+  if (a && a !== "silence") parts.push(t("misc.ambience_label", {name: rn(cues.ambience[a] || a)}));
+  if (m && m !== "silence") parts.push(t("misc.music_label", {name: rn(cues.music[m] || m)}));
   $("#now-playing").textContent = parts.join(". ");
 }
 
@@ -353,7 +353,7 @@ try { const kept = JSON.parse(localStorage.getItem("dnd-pace") || "{}"); for (co
 function setPace(key, percent) {            // changed in the middle of a sentence: heard at once
   VOICE_PACE[key] = Math.round(percent) / 100;
   try { localStorage.setItem("dnd-pace", JSON.stringify(VOICE_PACE)); } catch { /* not kept */ }
-  $(`#pace-${key}-value`).textContent = Math.round(percent) + " %";
+  $(`#pace-${key}-value`).textContent = Math.round(percent) + t("misc.percent");
   if (audio.speaking) audio.speaking.playbackRate = voicePace(audio.timeline.get(audio.next)?.speaker);
 }
 function voicePace(speaker) { return state.combat ? VOICE_PACE.fight : speaker === "MJ" || !speaker ? VOICE_PACE.narrator : 1; }
@@ -384,10 +384,14 @@ function placeVoice(top) {            // subtitles stay inside the map: along it
   Object.assign(v.style, { left: mid, width, bottom: top ? "auto" : low, top: top ? r.top + 78 + "px" : "auto" });
   Object.assign(t.style, { left: mid, bottom: low });
 }
+{
+  const pick = document.getElementById("ui-lang");
+  if (pick) { pick.value = L10N.lang; pick.onchange = () => L10N.set(pick.value); }
+}
 function subtitle(kind, speaker, text) {
   const v = $("#voice");
   v.className = kind;
-  const same = !v.hidden && $("#voice-who").textContent === speaker && $("#voice-text").textContent !== text;
+  const shown = $("#voice-who").textContent, same = !v.hidden && (shown === speaker) && $("#voice-text").textContent !== text;
   $("#voice-prev").textContent = same ? $("#voice-text").textContent : "";      // the sentence before stays readable, paler
   $("#voice-prev").hidden = !same;
   $("#voice-who").textContent = speaker;
@@ -466,11 +470,11 @@ function dieIcon(label, value, colour) {
 /* A natural 20 or a natural 1 on a d20: the whole table sees it and hears it. A big figure stamps the middle of the screen,
    gold with sparks for a 20, red and falling for a 1; the card of the roll keeps the colour while it stays in the pile. */
 const natural = r => /^1?d20$/i.test(String(r.de || "d20").trim()) ? (Number(r.resultat) === 20 ? "nat20" : Number(r.resultat) === 1 ? "nat1" : "") : "";
-const isAttack = label => /attaque|je lance|morsure|griffe/.test(fold(label || ""));
+const isAttack = label => /attaque|je lance|morsure|griffe/.test(fold(L10N.canon(label || "")));
 function flourish(nat, r) {
   audio.cue("sfx", nat === "nat20" ? "critique" : "echec_critique");
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const hit = isAttack(r.jet), word = nat === "nat20" ? (hit ? "Coup critique" : "Vingt naturel") : (hit ? "Échec critique" : "Un naturel");
+  const hit = isAttack(r.jet), word = nat === "nat20" ? (hit ? t("dice.crit") : t("dice.nat20")) : (hit ? t("dice.fail") : t("dice.nat1"));
   const stamp = el("div", { className: "nat-stamp " + nat }, el("b", { textContent: nat === "nat20" ? "20" : "1" }), el("span", { textContent: word }), el("small", { textContent: r.qui || "" }));
   if (nat === "nat20") for (let i = 0; i < 14; i++) {
     const spark = el("i");
@@ -511,7 +515,7 @@ function rollCard(r, pc, tumble, card) {
   const thrower = r.qui && r.qui !== "La table" && r.qui !== "Table" ? portraitOf(String(r.qui)) : "";      // who threw it: the face of the character or of the creature
   card.innerHTML = (thrower ? `<img class="roll-face" alt="" src="${ART}${safe(thrower)}">` : "") + dieIcon(safe(r.de || "d20"), safe(r.resultat), pc ? "#4b9a7f" : "#c2553a") +
     `<div><small>${safe([r.qui, r.jet].filter(Boolean).join(", "))}</small><b>${safe(r.resultat)}${bonus ? ` ${bonus > 0 ? "+" : "−"} ${Math.abs(bonus)}` : ""}</b>` +
-    (nat ? `<em class="nat-word">${nat === "nat20" ? (isAttack(r.jet) ? "Coup critique" : "Vingt naturel") : (isAttack(r.jet) ? "Échec critique" : "Un naturel")}</em>` : "") + `</div>` +
+    (nat ? `<em class="nat-word">${nat === "nat20" ? (isAttack(r.jet) ? t("dice.crit") : t("dice.nat20")) : (isAttack(r.jet) ? t("dice.fail") : t("dice.nat1"))}</em>` : "") + `</div>` +
     `<div class="total">${safe(r.total ?? r.resultat)}</div>`;
   box.className = (pc ? "pc" : "") + (box.querySelector(".roll-card.rolling") ? " rolling" : "");
   box.hidden = false;
@@ -680,8 +684,8 @@ const board = {
       e.style.top = (o.y + o.h / 2 + o.dy) / c.rows * 100 + "%";
       e.style.width = Math.max(o.w, o.h) * o.echelle / c.cols * 100 + "%";
       e.style.setProperty("--turn", o.angle + "deg");
-      e.setAttribute("aria-label", `${o.nom}, ${o.etat}`);
-      e.title = `${o.nom} (${o.etat})`;
+      e.setAttribute("aria-label", `${rn(o.nom)}, ${rn(o.etat)}`);
+      e.title = `${rn(o.nom)} (${rn(o.etat)})` ;
     }
     for (const [name, e] of this.thingEls) if (!seen.has(name)) { this.thingEls.delete(name); e.classList.add("gone"); setTimeout(() => e.remove(), 600); }
   },
@@ -766,7 +770,7 @@ const board = {
     this.aiming = { caster, sheet, spell, mode, target: null, cells: [] };
     $("#aim").hidden = false;
     $("#aim-ok").disabled = mode !== "soi" || !!aimBlock(sheet, spell);
-    $("#aim-text").textContent = aimBlock(sheet, spell) || (mode === "soi" ? `${spell.nom} : la zone entoure ${caster}.` : `${spell.nom} : touchez la carte pour viser.`);
+    $("#aim-text").textContent = aimBlock(sheet, spell) || (mode === "soi" ? t("board.area_around", {spell: rn(spell.nom), caster}) : t("board.tap_map_to_aim", {spell: rn(spell.nom)}));
     document.body.classList.add("aiming");
     if (mode === "soi") this.aimAt(null);
   },
@@ -774,7 +778,7 @@ const board = {
     const a = this.aiming;
     if (!a) return;
     if (target && aimBlock(a.sheet, a.spell)) { $("#aim-ok").disabled = true; $("#aim-text").textContent = aimBlock(a.sheet, a.spell); }
-    else if (target) { a.target = target; a.locked = confirme || a.locked; $("#aim-ok").disabled = false; $("#aim-text").textContent = `${a.spell.nom} : « Lancer » pour confirmer, ou visez ailleurs.`; }
+    else if (target) { a.target = target; a.locked = confirme || a.locked; $("#aim-ok").disabled = false; $("#aim-text").textContent = t("board.cast_to_confirm", {spell: rn(a.spell.nom)}); }
     send({ type: "aim", nom: a.spell.nom, forme: a.spell.zone.forme, taille: a.spell.zone.taille, origine: a.caster, mode: a.mode, cible: a.target, confirme });
   },
   aimFrom(ev) {
@@ -799,7 +803,7 @@ const board = {
     this.aimAt(null, true);
     this.cancelAim();
     economy.spend(a.caster, economy.cost({ kind: "spell", detail: a.spell.detail || "" })); renderTray();
-    if (a.spell.attaque) rollFor(a.sheet, `Je lance ${a.spell.nom}${onTarget(" sur ")}`, a.sheet.sort_attaque || 0);
+    if (a.spell.attaque) rollFor(a.sheet, L10N.proto("proto.i_cast", {spell: L10N.pn(a.spell.nom), target: onTarget(L10N.proto("proto.on"))}), a.sheet.sort_attaque || 0);
     else say(`${a.caster} lance ${a.spell.nom}.`);
   },
   effect(g, cell) {       // a spell's area, drawn over the map: every square it covers
@@ -822,7 +826,7 @@ const board = {
     }
     g.stroke();
     const top = e.cells.reduce((a, c) => (c[1] < a[1] ? c : a)), cc = state.carte;
-    label.textContent = e.nom;
+    label.textContent = rn(e.nom);
     label.style.left = (top[0] + .5) / cc.cols * 100 + "%";
     label.style.top = top[1] / cc.rows * 100 + "%";
   },
@@ -866,8 +870,8 @@ const board = {
       if (!e) {
         e = el("button", { className: "token" });
         e.innerHTML = `<span class="face"><img alt=""></span><span class="hp"><i></i></span><span class="name"></span><span class="conds"></span>`;
-        e.setAttribute("aria-label", t.nom);
-        $(".name", e).textContent = t.nom;
+        e.setAttribute("aria-label", rn(t.nom));
+        $(".name", e).textContent = rn(t.nom);
         this.wire(e, t.nom);
         layer.append(e);
         this.els.set(t.nom, e);
@@ -891,11 +895,11 @@ const board = {
       e.classList.toggle("spent", has("epuis"));
       e.classList.toggle("focus", has("concentration"));
       const shown = t.mort ? ["corps"] : conds.filter(x => !fold(x).startsWith("concentration")), saves = !t.mort && (state.mort || {})[t.nom];
-      if (saves) shown.unshift(saves.mort ? "mort" : saves.stable ? "stable" : `contre la mort ✓${saves.succes || 0} ✗${saves.echecs || 0}`);          // the death saving throws the table counts
-      $(".conds", e).textContent = shown.slice(0, 2).join(", ") + (shown.length > 2 ? ` +${shown.length - 2}` : "");
+      if (saves) shown.unshift(saves.mort ? "mort" : saves.stable ? "stable" : L10N.t("sheet.death_saves"));          // the death saving throws the table counts
+      $(".conds", e).textContent = shown.slice(0, 2).map(rn).join(", ") + (shown.length > 2 ? ` +${shown.length - 2}` : "");
       $(".conds", e).hidden = !shown.length;
-      e.setAttribute("aria-label", conds.length ? `${t.nom}, ${conds.join(", ")}` : t.nom);
-      e.title = conds.join(", ");
+      e.setAttribute("aria-label", conds.length ? `${rn(t.nom)}, ${conds.map(rn).join(", ")}` : rn(t.nom));
+      e.title = conds.map(rn).join(", ");
       $(".hp", e).hidden = !t.pj;
       $(".hp i", e).style.width = pct + "%";
       e.style.width = 100 / c.cols + "%";
@@ -946,9 +950,9 @@ const board = {
     const t = this.pion(name);
     if (!t || !this.els.get(name)?.classList.contains("mine")) return;
     const turn = state.combat?.tour;
-    if (turn && fold(turn) === fold(name) && turnDone()) { $("#mic-status").textContent = `Le tour de ${name} est terminé.`; return; }
+    if (turn && fold(turn) === fold(name) && turnDone()) { $("#mic-status").textContent = L10N.t("fight.turn_done", {name: name}); return; }
     if (turn && fold(turn) !== fold(name)) {            // in a fight a character moves on its own turn only
-      $("#mic-status").textContent = `${name} se déplacera à son tour. C'est le tour de ${turn}.`;
+      $("#mic-status").textContent = L10N.t("fight.turn_later", {name: name, turn: turn});
       return;
     }
     ev.preventDefault();
@@ -990,9 +994,9 @@ const board = {
     const strikers = scout.leaving(name, x, y);
     path.setAttribute("hidden", "");            // the way is drawn square by square instead of a straight line
     scout.draw({ name, x, y });
-    $("#plan-dist").textContent = !step || step.taken ? "Impossible d'aller là" : `${fr(metres)} m` + (metres > left ? `, au-delà des ${fr(left)} m qu'il te reste` : state.combat ? `, reste ${fr(left - metres)} m` : "")
-      + (step?.slow ? ". Terrain difficile : on y grimpe ou on y nage, coût double" : "")
-      + (strikers.length ? `. Tu quittes le contact de ${strikers.join(", ")} : attaque d'opportunité possible` : "");
+    $("#plan-dist").textContent = !step || step.taken ? L10N.t("board.cannot_go") : L10N.len(metres) + (metres > left ? L10N.t("board.beyond_left", {left: L10N.len(left)}) : state.combat ? L10N.t("board.left_after", {left: L10N.len(left - metres)}) : "")
+      + (step?.slow ? L10N.t("board.difficult_terrain") : "")
+      + (strikers.length ? L10N.t("board.leaving_reach", {names: strikers.join(", ")}) : "");
     if (this.plan) this.plan.metres = metres;
     panel.classList.toggle("over", !step || step.taken || metres > left || strikers.length > 0);
     panel.classList.toggle("dragging", dragging);
@@ -1019,7 +1023,7 @@ const board = {
     if (this.expect) {
       const t = this.pion(this.expect.nom);
       if (t && (t.x !== this.expect.x || t.y !== this.expect.y))
-        $("#mic-status").textContent = "Déplacement refusé : cette case est occupée ou infranchissable. Choisissez-en une autre.";
+        $("#mic-status").textContent = L10N.t("board.move_blocked");
       this.expect = null;
     }
     if (this.plan) {
@@ -1045,14 +1049,14 @@ function renderState() {
   const choose = started && !device.watch && characters.length && !device.mine().length;      // every player picks a character first
   $("#start-panel").hidden = PROJECTOR || (started && !choose && !seatOpen);
   $("#start-panel").classList.toggle("choosing", started);
-  $("#start-title").textContent = started ? "Quel personnage joues-tu ?" : "Qui s'assoit à la table ce soir ?";
+  $("#start-title").textContent = started ? t("start.choose_char") : t("start.who_sits");
   $("#start").hidden = started; $("#close-start").hidden = !started;
   $("#talk").hidden = !started || PROJECTOR;
   $("#end-game").hidden = $("#end-top").hidden = !started;
-  $("#end-top").textContent = state.campagne ? "Terminer la séance" : "Terminer la partie";
-  $("#end-game").textContent = state.campagne ? "Terminer la séance et l'inscrire au journal" : "Terminer la partie";
+  $("#end-top").textContent = state.campagne ? t("start.end_session") : t("start.end_game");
+  $("#end-game").textContent = state.campagne ? t("start.end_session_log") : t("start.end_game");
   renderTray(); renderAsk();
-  $("#scene-title").textContent = started ? (state.scene || "La partie commence") : "";
+  $("#scene-title").textContent = started ? (state.scene || t("start.game_begins")) : "";
   const moment = started && MOMENTS[state.moment] ? state.moment : "";          // the time of day, as the GM last said the characters know it; nothing when they cannot tell
   const sky = $("#scene-moment");
   if (sky.dataset.moment !== moment) {
@@ -1063,7 +1067,7 @@ function renderState() {
     sky.setAttribute("aria-label", moment ? MOMENTS[moment][0] : "");
     $("#scene").classList.toggle("timed", !!moment);
   }
-  $("#backdrop-title").textContent = started ? (state.scene || "La partie commence") : "La Table";
+  $("#backdrop-title").textContent = started ? (state.scene || t("start.game_begins")) : t("board.the_table");
   board.render();
 
   renderOrder();
@@ -1072,7 +1076,7 @@ function renderState() {
 function renderOrder() {                    // the order of the fight, at the top of every screen
   const combat = state.combat, order = $("#order"), now = shownTurn();
   order.hidden = !combat || !(combat.initiative || []).length;
-  if (!order.hidden) order.replaceChildren(el("div", { className: "round" }, "round", el("b", { textContent: combat.round || 1 })),
+  if (!order.hidden) order.replaceChildren(el("div", { className: "round" }, t("fight.round"), el("b", { textContent: combat.round || 1 })),
     ...combat.initiative.slice().sort((a, b) => b.init - a.init).map(i => el("div", { className: "slot" + (i.pj ? "" : " foe") + (now && fold(i.nom) === fold(now) ? " now" : "") },
       el("img", { src: ART + portraitOf(i.nom), alt: "" }), el("span", { textContent: i.nom }))));
   requestAnimationFrame(clearOrder);
@@ -1110,7 +1114,7 @@ function renderWho() {
   whoBox.hidden = names.length < 2;
   whoBox.replaceChildren(...names.map(n => {
     const sheet = characters.find(c => c.nom === n), b = el("button", { type: "button" },
-      ...(sheet ? [el("img", { alt: "", src: ART + (sheet.portrait || "tok_inconnu.jpg") })] : []), el("span", { textContent: n === "Table" ? "Toute la table" : n }));
+      ...(sheet ? [el("img", { alt: "", src: ART + (sheet.portrait || "tok_inconnu.jpg") })] : []), el("span", { textContent: n === "Table" ? t("board.all_table") : n }));
     if (shownTurn() && fold(shownTurn()) === fold(n)) b.classList.add("now");
     b.setAttribute("role", "radio");
     b.setAttribute("aria-checked", n === who);
@@ -1120,8 +1124,8 @@ function renderWho() {
   renderSeat();
   renderSheet();
   $("#start-chars").textContent = characters.length
-    ? "Fiches prêtes : " + characters.map(c => `${c.nom} (${c.classe || "?"} ${c.niveau || 1})`).join(", ") + "."
-    : "Aucune fiche de personnage pour l'instant. Créez-les avant de commencer : le maître du jeu les lit au démarrage.";
+    ? t("start.sheets_ready") + characters.map(c => `${c.nom} (${rn(c.classe) || "?"} ${c.niveau || 1})`).join(", ") + "."
+    : t("start.no_sheets");
   $("#start-sheets").className = characters.length ? "" : "primary";
 }
 function renderSeat() {
@@ -1133,9 +1137,9 @@ function renderSeat() {
       if (box.checked) device.watch = false;
       device.save(); renderWho(); renderSeat(); adventureCards(); if (state.carte) board.tokens();
     };
-    const what = [[c.classe, c.sous_classe && `(${c.sous_classe})`, c.niveau && `niveau ${c.niveau}`].filter(Boolean).join(" "), c.espece].filter(Boolean).join(", ");
+    const what = [[rn(c.classe), c.sous_classe && `(${rn(c.sous_classe)})`, c.niveau && t("sheet.level_label", {level: c.niveau})].filter(Boolean).join(" "), rn(c.espece)].filter(Boolean).join(", ");
     const face = el("img", { className: "seat-face", alt: "", src: ART + (c.portrait || "tok_inconnu.jpg") });
-    const here_now = el("button", { type: "button", className: "seat-take", textContent: "Le jouer ici", title: `Reprendre ${c.nom} sur cet appareil : l'autre appareil le perd` });
+    const here_now = el("button", { type: "button", className: "seat-take", textContent: t("sheet.play_here"), title: t("sheet.take_over", {name: c.nom}) });
     here_now.onclick = e => {          // a seat left on a phone that went to sleep, or on a tab closed badly: this screen takes it over
       e.preventDefault();
       device.seat = [...device.seat, c.id].slice(-3); device.watch = false;
@@ -1144,12 +1148,12 @@ function renderSeat() {
     };
     return el("label", { className: "check seat-row" + (taken ? " taken" : "") }, box, face,
       el("span", { className: "seat-who" }, el("strong", { textContent: c.nom }),
-        el("small", { textContent: what || "Fiche à compléter" }),
-        el("small", { className: "muted", textContent: taken ? "Déjà pris sur un autre appareil" : c.joueur ? `Joué par ${c.joueur}` : "" }),
+        el("small", { textContent: what || t("sheet.incomplete") }),
+        el("small", { className: "muted", textContent: taken ? t("sheet.already_taken") : c.joueur ? t("sheet.played_by", {player: c.joueur}) : "" }),
         ...(taken ? [here_now] : [])));
-  }) : [el("span", { className: "muted small", textContent: "Aucune fiche pour l'instant." })]));
+  }) : [el("span", { className: "muted small", textContent: t("sheet.none_yet") })]));
   for (const id of ["sound-on", "sound-on-2"]) $("#" + id).checked = device.sound;
-  $("#close-start").textContent = device.mine().length ? "Revenir à la partie" : "Regarder seulement, sans personnage";
+  $("#close-start").textContent = device.mine().length ? t("start.return_game") : t("start.watch_only");
 }
 
 const ABILITIES = [["FOR", "Force"], ["DEX", "Dextérité"], ["CON", "Constitution"], ["INT", "Intelligence"], ["SAG", "Sagesse"], ["CHA", "Charisme"]];
@@ -1169,7 +1173,7 @@ const tempHp = {
     try { localStorage.setItem("dnd.temp", JSON.stringify(this.own)); } catch { /* private window */ }
   },
   ask(name) {
-    const v = prompt(`Points de vie temporaires de ${name} (0 pour les retirer)`, String(this.of(name)));
+    const v = prompt(t("sheet.temp_hp_prompt", {name: name}), String(this.of(name)));
     if (v === null) return;
     const n = Math.max(0, Math.min(999, parseInt(v, 10) || 0));
     this.set(name, n);
@@ -1189,27 +1193,28 @@ function throwDice(name, label, dice, finish) {     // dice: [{d}]. Thrown by ha
 function rollFor(c, label, bonus, sides = 20) {
   const name = c ? c.nom : "La table", twin = sides === 20 ? edge : "";
   if (twin) { edge = ""; renderTray(); }
-  const jet = label + (twin ? (twin === "avantage" ? ", avantage" : ", désavantage") : "");
+  const jet = label + (twin ? (twin === "avantage" ? L10N.proto("dice.advantage_comma") : L10N.proto("dice.disadvantage_comma")) : "");
   throwDice(name, jet, twin ? [{ d: 20 }, { d: 20 }] : [{ d: sides }], v => {
     const r = !twin ? v[0] : twin === "avantage" ? Math.max(v[0], v[1]) : Math.min(v[0], v[1]);
-    const how = twin ? ` avec ${twin === "avantage" ? "avantage" : "désavantage"} (les deux d20 font ${v[0]} et ${v[1]})` : "";
+    const how = twin ? L10N.proto("proto.twin", {edge: L10N.proto(twin === "avantage" ? "proto.adv" : "proto.dis"), a: v[0], b: v[1]}) : "";
     const total = r + bonus, hit = sides === 20 && isAttack(label);
     if (hit) { if (r === 20) crits[name] = true; else delete crits[name]; }      // a critical hit doubles the damage dice thrown next
-    const nat = !hit ? "" : r === 20 ? " Vingt naturel : coup critique." : r === 1 ? " Un naturel : l'attaque rate." : "";
-    return { roll: { qui: name, jet, de: "d" + sides, resultat: r, bonus, total }, text: `${label}${how} : le d${sides} fait ${r}${bonus ? `, ${signed(bonus)}, total ${total}` : ""}.${nat}` };
+    const nat = !hit ? "" : r === 20 ? L10N.proto("dice.crit_hit") : r === 1 ? L10N.proto("dice.crit_fumble") : "";
+    return { roll: { qui: name, jet, de: "d" + sides, resultat: r, bonus, total }, text: L10N.proto("proto.roll_result", {label, how, sides, r, extra: bonus ? L10N.proto("proto.roll_extra", {bonus: signed(bonus), total}) : "", nat}) };
   });
 }
 /* The GM asked for a roll: find the bonus on the sheet from the name of the roll, so the player only taps. */
 function askBonus(c, jet) {
   const f = fold(jet), m = c.modificateurs || {}, pb = c.maitrise || 2;
-  const ab = ABILITIES.find(([k, label]) => f.includes(fold(label)));
+  const named = x => f.includes(fold(x)) || f.includes(fold(L10N.pn(x)));          // the GM asks in the table's language
+  const ab = ABILITIES.find(([k, label]) => named(label));
   if (f.includes("initiative")) return c.initiative || 0;
-  if (f.includes("sauvegarde")) return ab ? (m[ab[0]] || 0) + ((c.sauvegardes || []).includes(ab[0]) ? pb : 0) : null;
-  const skill = SKILLS.find(s => f.includes(fold(s)));
+  if (/sauvegarde|saving throw|\bsave\b/.test(f)) return ab ? (m[ab[0]] || 0) + ((c.sauvegardes || []).includes(ab[0]) ? pb : 0) : null;
+  const skill = SKILLS.find(named);
   if (skill) return (m[SKILL_AB[skill]] || 0) + pb * ((c.competences || {})[skill] || 0);
-  const attack = (c.attaques || []).find(a => a.nom && f.includes(fold(a.nom)));
+  const attack = (c.attaques || []).find(a => a.nom && named(a.nom));
   if (attack) return parseInt(String(attack.bonus).replace("+", ""), 10) || 0;
-  if (f.includes("sort")) return c.sort_attaque || 0;
+  if (/\bsort|\bspell/.test(f)) return c.sort_attaque || 0;
   return ab ? (m[ab[0]] || 0) : null;
 }
 function answerAsk(c, ask) {
@@ -1217,9 +1222,9 @@ function answerAsk(c, ask) {
   if (de === "d20" || de === "1d20") {
     const bonus = askBonus(c, jet);
     edge = fold(ask.avantage || "").startsWith("des") ? "desavantage" : ask.avantage ? "avantage" : "";
-    return rollFor(c, jet + (fold(jet).includes("attaque") ? onTarget(" contre ") : ""), bonus ?? 0);
+    return rollFor(c, jet + (/attaque|attack/.test(fold(jet)) ? onTarget(L10N.proto("proto.against")) : ""), bonus ?? 0);
   }
-  const attack = (c.attaques || []).find(a => a.nom && fold(jet).includes(fold(a.nom)));
+  const attack = (c.attaques || []).find(a => a.nom && (fold(jet).includes(fold(a.nom)) || fold(jet).includes(fold(L10N.pn(a.nom)))));
   const own = attack && fold(jet).includes("degat") ? attack : null, count = t => [...String(t || "").matchAll(/(\d*)\s*d\s*(\d+)/gi)].reduce((n, m) => n + (+m[1] || 1), 0);
   if (own && count(de) > count(own.degats) * (crits[c.nom] ? 2 : 1)) {          // the GM asks for more than the weapon (its dice plus a superiority die, a smite, a sneak attack): his dice are thrown, as he wrote them, with the weapon's kind of damage
     const kind = String(own.degats || "").replace(/[\d\s+\-d]+/i, "").trim();
@@ -1230,8 +1235,8 @@ function answerAsk(c, ask) {
 }
 function askLabel(c, ask) {
   const de = String(ask.de || "d20"), bonus = /^1?d20$/i.test(de.trim()) ? askBonus(c, ask.jet || "") : null;
-  const how = ask.avantage ? (fold(ask.avantage).startsWith("des") ? ", avec désavantage" : ", avec avantage") : "";
-  return `${ask.jet || "Jet"} : lancer le ${de}${bonus ? " " + signed(bonus) : ""}${how}`;
+  const how = ask.avantage ? (fold(ask.avantage).startsWith("des") ? t("dice.with_disadvantage") : t("dice.with_advantage")) : "";
+  return t("dice.ask_button", {roll: ask.jet || t("dice.roll_word"), die: de, bonus: bonus ? " " + signed(bonus) : "", how});
 }
 const askDone = new Set();          // rolls the GM asked for whose dice are already out on the map
 const askKey = a => [a.qui, a.jet, a.de, a.avantage || "", a.t ?? ""].join("|");
@@ -1267,7 +1272,7 @@ function renderAsk() {
   const parts = [];
   for (const mine of asks.filter(sheetOf)) {
     const c = sheetOf(mine), key = askKey(mine);
-    if (askDone.has(key)) { parts.push(el("small", { className: "muted", textContent: `${c.nom} : ${mine.jet || "jet"}, les dés sont sur la carte` })); continue; }
+    if (askDone.has(key)) { parts.push(el("small", { className: "muted", textContent: t("dice.on_map", {name: c.nom, jet: mine.jet || t("dice.roll_word_lower")}) })); continue; }
     if (state.started && !PROJECTOR && state.carte && window.dice3d?.able()) {          // with dice in relief nothing to press: they come out by themselves, ready to be thrown
       askDone.add(key);
       setTimeout(() => { who = c.nom; renderWho(); renderSheet(); answerAsk(c, mine); renderAsk(); }, 0);
@@ -1275,9 +1280,9 @@ function renderAsk() {
     }
     const b = el("button", { type: "button", className: "primary big", textContent: askLabel(c, mine) });
     b.onclick = () => { who = c.nom; renderWho(); renderSheet(); answerAsk(c, mine); };
-    parts.push(el("span", { className: "ask-who", textContent: `${c.nom}, à toi` }), b);
+    parts.push(el("span", { className: "ask-who", textContent: t("dice.your_turn", {name: c.nom}) }), b);
   }
-  if (others.length) parts.push(el("small", { className: "muted", textContent: `Jet attendu de ${others.join(", ")}` }));
+  if (others.length) parts.push(el("small", { className: "muted", textContent: t("dice.waiting_for", {who: others.join(", ")}) }));
   box.replaceChildren(...parts);
 }
 function rollDamage(c, attack, plain) {            // "1d8+3 tranchant", "2d6 + 1d4 feu": every die thrown, the flat bonus added
@@ -1287,7 +1292,7 @@ function rollDamage(c, attack, plain) {            // "1d8+3 tranchant", "2d6 + 
   delete crits[c.nom];
   const thrown = dice.flatMap(m => Array.from({ length: Math.min(40, +m[1] * twice) }, () => ({ d: +m[2] })));
   const flat = [...text.replace(/\d+\s*d\s*\d+/gi, "").matchAll(/([+-])\s*(\d+)/g)].reduce((n, m) => n + (m[1] === "-" ? -1 : 1) * +m[2], 0);
-  const kind = text.replace(/[\d\s+\-d]+/i, "").trim(), jet = (plain ? attack.nom : `Dégâts, ${attack.nom}`) + (crit ? ", critique" : ""), on = onTarget(" contre ");
+  const kind = text.replace(/[\d\s+\-d]+/i, "").trim(), jet = (plain ? L10N.pn(attack.nom) : L10N.proto("proto.damage_jet", {weapon: L10N.pn(attack.nom)})) + (crit ? L10N.proto("proto.crit_jet") : ""), on = onTarget(L10N.proto("proto.against"));
   // Savage Attacker (origin feat, Player's Handbook 2024): once per turn, on a weapon hit, the weapon's damage dice are rolled twice and
   // the better roll is kept. The weapon's own dice come first in the list; dice the GM adds (a superiority die) are rolled once.
   const weapon = !plain && (c.attaques || []).find(a => fold(a.nom) === fold(attack.nom)), turn = state.combat ? `${state.combat.round}|${state.combat.tour}` : "";
@@ -1299,12 +1304,12 @@ function rollDamage(c, attack, plain) {            // "1d8+3 tranchant", "2d6 + 
     if (savage) {
       const first = rolls.slice(0, k), second = rolls.slice(thrown.length), total = r => r.reduce((a, b) => a + b, 0), best = total(second) > total(first) ? second : first;
       used = [...best, ...used.slice(k)];
-      note = ` (Sauvagerie martiale : ${first.join(" et ")} ou ${second.join(" et ")}, ${best === first ? "le premier" : "le second"} est gardé)`;
+      note = L10N.proto("proto.savage", {a: first.join(L10N.proto("proto.and")), b: second.join(L10N.proto("proto.and")), kept: L10N.proto(best === first ? "proto.first" : "proto.second")});
       if (turn) savaged[c.nom] = turn;
     }
     const sum = used.reduce((a, b) => a + b, 0);
     return { roll: { qui: c.nom, jet, de: dice.map(m => m[1] * twice + "d" + m[2]).join("+"), resultat: sum, bonus: flat, total: sum + flat },
-      text: `${plain ? attack.nom : "Dégâts de " + attack.nom + on}${crit ? " (coup critique, dés doublés)" : ""} : les dés font ${used.join(" et ")}${note}${flat ? `, ${signed(flat)}` : ""}, total ${sum + flat}${kind ? " " + kind : ""}.` };
+      text: L10N.proto("proto.damage_result", {head: plain ? L10N.pn(attack.nom) : L10N.proto("proto.damage_of", {weapon: L10N.pn(attack.nom), target: on}), crit: crit ? L10N.proto("proto.crit_doubled") : "", dice: used.join(L10N.proto("proto.and")), note, flat: flat ? `, ${signed(flat)}` : "", total: sum + flat, kind: kind ? " " + L10N.pn(kind) : ""}) };
   });
 }
 /* A spell of level 1 or more needs a free slot of its level or higher (the counts the GM keeps in "emplacements", the sheet's when he
@@ -1318,15 +1323,15 @@ function slotFree(c, spell) {
    its reaction (an opportunity attack, Shield, Riposte). The screen holds the rest back: the GM never has to. */
 const offTurn = c => !!state.combat && fold(shownTurn() || "") !== fold(c?.nom || "");
 const outOfTurn = (c, cost) => offTurn(c) && cost !== "reaction";
-const notYours = c => `Ce n'est pas le tour de ${c.nom} : seule une réaction est possible.`;
+const notYours = c => t("fight.not_your_turn", {name: c.nom});
 const aimBlock = (c, spell) => outOfTurn(c, economy.cost({ kind: "spell", detail: spell.detail || "" })) ? notYours(c) : !slotFree(c, spell) ? noSlot(spell) : "";
-const noSlot = spell => `Plus d'emplacement de niveau ${spell.niveau} ou plus : ${spell.nom} ne part pas, rien n'est dépensé.`;
+const noSlot = spell => t("spells.no_slot", {level: spell.niveau, spell: spell.nom});
 const savaged = {};          // the turn in which each character last used Savage Attacker (once per turn)
 const hasFeature = (c, name) => (c.capacites_liste || []).some(f => fold(f.nom) === fold(name)) || fold(c.capacites || "").includes(fold(name));
 const DIE_SHAPES = { 4: "20,5 37,34 3,34", 6: "7,7 33,7 33,33 7,33", 8: "20,3 36,20 20,37 4,20", 10: "20,3 36,17 20,37 4,17", 12: "20,3 37,15 30,36 10,36 3,15",
   20: "20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5", 100: "20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" };
 function dieButton(n) {              // each die drawn with its own outline, the way the real ones look from above
-  const b = el("button", { type: "button", className: "die", title: `Lancer un d${n}`, ariaLabel: `d${n}` });
+  const b = el("button", { type: "button", className: "die", title: t("dice.roll_d_title", {d: n}), ariaLabel: `d${n}` });
   b.innerHTML = `<svg viewBox="0 0 40 40" aria-hidden="true"><polygon points="${DIE_SHAPES[n]}"/>` +
     `<text x="20" y="${n === 4 ? 29 : 25}" text-anchor="middle" font-size="${n === 100 ? 11 : 13}">${n === 100 ? "%" : n}</text></svg><small>d${n}</small>`;
   b.dataset.d = n;
@@ -1369,41 +1374,41 @@ const economy = {
     u[what] = !u[what]; if (what === "action") u.hits = 0;
   },
   SHAPES: { action: '<circle cx="12" cy="12" r="8.5"/>', bonus: '<polygon points="12,3 21.5,20 2.5,20"/>', reaction: '<path d="M19 12a7 7 0 1 1-2.3-5.2" fill="none"/><polygon points="15.2,2.8 21,6.6 14.6,9.4" class="tip"/>' },
-  NAMES: { action: "Action", bonus: "Action bonus", reaction: "Réaction" },
+  NAMES: { action: t("economy.action"), bonus: t("economy.bonus"), reaction: t("economy.reaction") },
   pill(name, what) {
     const st = this.state(name, what), free = st !== "spent", n = what === "action" ? this.swings(name) : 1, hits = (this.used[name] || {}).hits || 0;
     const b = el("button", { type: "button", className: `eco ${what}${st === "free" ? "" : " " + st}`,
-      title: `${this.NAMES[what]} : ${st === "free" ? "disponible" : st === "part" ? `attaque ${hits} sur ${n} faite` : "déjà utilisée"}. Touchez pour corriger.` });
+      title: t("economy.pill_title_fix", {name: this.NAMES[what], state: st === "free" ? t("economy.available") : st === "part" ? t("economy.attack_progress", {hits, n}) : t("economy.already_used")}) });
     const [left, all] = what === "action" ? this.left(name) : [0, 1], many = all > 1 ? ` · ${left}/${all}` : "";          // two actions this turn: how many are left is written
-    const label = what === "bonus" ? "Bonus" : st === "part" ? `Attaque ${hits}/${n}${many}` : all > 1 ? `Actions ${left}/${all}` : what === "action" && n > 1 && st === "free" ? `Action, ${n} att.` : this.NAMES[what];
+    const label = what === "bonus" ? t("economy.bonus_short") : st === "part" ? t("economy.attack_count", {hits, n, many}) : all > 1 ? t("economy.actions_count", {left, all}) : what === "action" && n > 1 && st === "free" ? t("economy.action_attacks", {n}) : this.NAMES[what];
     b.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${this.SHAPES[what]}</svg><span>${label}</span>`;
-    b.setAttribute("aria-label", `${this.NAMES[what]}, ${st === "free" ? "disponible" : st === "part" ? `attaque ${hits} sur ${n} faite` : "utilisée"}`);
+    b.setAttribute("aria-label", t("economy.pill_aria", {name: this.NAMES[what], state: st === "free" ? t("economy.available") : st === "part" ? t("economy.attack_progress", {hits, n}) : t("economy.used")}));
     b.setAttribute("aria-pressed", String(st === "spent"));
     b.onclick = () => { if (what === "action") this.toggle(name, what); else { ecoOpen = ecoOpen === what ? null : what; basicsOpen = false; featsOpen = false; } renderTray(); };
-    if (what !== "action") { b.setAttribute("aria-expanded", String(ecoOpen === what)); b.title = `${this.NAMES[what]} : ${st === "free" ? "disponible" : "déjà utilisée"}. Touchez pour voir ce que ce personnage peut en faire.`; }
+    if (what !== "action") { b.setAttribute("aria-expanded", String(ecoOpen === what)); b.title = t("economy.pill_title_open", {name: this.NAMES[what], state: st === "free" ? t("economy.available") : t("economy.already_used")}); }
     return b;
   },
   walk(sheet) {             // one mark per square of the speed, lit while it can still be walked
     const speed = (sheet.vitesse || 9) * (1 + ((this.used[sheet.nom] || {}).dash || 0)), left = scout.left(sheet.nom), n = Math.max(1, Math.round(speed / METRES)), lit = Math.floor(left / METRES + 1e-6);
-    return el("div", { className: "eco-move" + (left <= 0 ? " spent" : ""), title: `Déplacement : il reste ${left.toLocaleString("fr-FR")} m sur ${speed.toLocaleString("fr-FR")} m` },
-      el("span", { className: "steps" }, ...Array.from({ length: n }, (_, i) => el("i", { className: i < lit ? "lit" : "" }))), el("b", { textContent: `${left.toLocaleString("fr-FR")} m` }));
+    return el("div", { className: "eco-move" + (left <= 0 ? " spent" : ""), title: t("economy.movement", {left: L10N.num(left), speed: L10N.num(speed)}) },
+      el("span", { className: "steps" }, ...Array.from({ length: n }, (_, i) => el("i", { className: i < lit ? "lit" : "" }))), el("b", { textContent: L10N.len(left) }));
   },
 };
 /* The actions everybody has in a fight besides attacking and casting (2024 rules): one button each, under "Autres actions". */
 const shoveDC = c => 8 + ((c.modificateurs || {}).FOR || 0) + (c.maitrise || 2);          // an unarmed strike that shoves or grapples: the target saves against this
 const BASICS = [
-  { id: "bousculer", nom: "Bousculer", coup: true, effet: "pousser de 1,5 m ou jeter à terre, à la place d'une attaque", dit: (t, c) => `Je bouscule ${t || "un ennemi au contact"} (attaque à mains nues, à la place d'une attaque de mon action Attaquer) : sauvegarde de Force ou de Dextérité, à son choix, contre ${shoveDC(c)}. S'il rate, je dis si je le pousse de 1,5 m ou si je le jette à terre.` },
-  { id: "empoigner", nom: "Empoigner", coup: true, effet: "agripper une créature, à la place d'une attaque", dit: (t, c) => `J'empoigne ${t || "un ennemi au contact"} (attaque à mains nues, à la place d'une attaque de mon action Attaquer) : sauvegarde de Force ou de Dextérité, à son choix, contre ${shoveDC(c)}. S'il rate, il est agrippé.` },
-  { id: "foncer", nom: "Foncer", effet: "déplacement doublé ce tour", ruse: true, dit: () => "Je fonce (action Foncer) : mon déplacement est doublé ce tour." },
-  { id: "desengager", nom: "Se désengager", effet: "bouger sans provoquer d'attaque d'opportunité", ruse: true, dit: () => "Je me désengage (action Se désengager) : mes déplacements de ce tour ne provoquent pas d'attaque d'opportunité." },
-  { id: "esquiver", nom: "Esquiver", effet: "désavantage aux attaques contre soi jusqu'au prochain tour", dit: () => "J'esquive (action Esquiver) : jusqu'à mon prochain tour, les attaques contre moi ont le désavantage et j'ai l'avantage aux sauvegardes de Dextérité." },
-  { id: "aider", nom: "Aider", effet: "avantage pour un allié, à son test ou à son attaque", dit: t => `J'aide ${t || "un allié"} (action Aider).` },
-  { id: "cacher", nom: "Se cacher", effet: "test de Discrétion pour disparaître", ruse: true, dit: () => "Je me cache (action Se cacher)." },
-  { id: "pret", nom: "Se tenir prêt", effet: "préparer un geste, déclenché plus tard par sa réaction", dit: () => "Je me tiens prêt (action Se tenir prêt). Je dis ce que j'attends et ce que je ferai alors." },
-  { id: "chercher", nom: "Chercher", effet: "test de Sagesse pour repérer quelque chose", dit: () => "Je cherche (action Chercher)." },
-  { id: "etudier", nom: "Étudier", effet: "test d'Intelligence pour comprendre ou se souvenir", dit: () => "J'étudie (action Étudier)." },
-  { id: "influencer", nom: "Influencer", effet: "test de Charisme pour convaincre ou impressionner", dit: t => `J'essaie d'influencer ${t || "quelqu'un"} (action Influencer).` },
-  { id: "objet", nom: "Utiliser un objet", effet: "se servir d'un objet qui demande une action", dit: () => "J'utilise un objet (action Utiliser un objet)." },
+  { id: "bousculer", nom: t("fight.basic_shove"), coup: true, effet: t("fight.basic_shove_effect", {dist: L10N.len(1.5)}), dit: (t, c) => `Je bouscule ${t || "un ennemi au contact"} (attaque à mains nues, à la place d'une attaque de mon action Attaquer) : sauvegarde de Force ou de Dextérité, à son choix, contre ${shoveDC(c)}. S'il rate, je dis si je le pousse de 1,5 m ou si je le jette à terre.` },
+  { id: "empoigner", nom: t("fight.basic_grapple"), coup: true, effet: t("fight.basic_grapple_effect"), dit: (t, c) => `J'empoigne ${t || "un ennemi au contact"} (attaque à mains nues, à la place d'une attaque de mon action Attaquer) : sauvegarde de Force ou de Dextérité, à son choix, contre ${shoveDC(c)}. S'il rate, il est agrippé.` },
+  { id: "foncer", nom: t("fight.basic_dash"), effet: t("fight.basic_dash_effect"), ruse: true, dit: () => "Je fonce (action Foncer) : mon déplacement est doublé ce tour." },
+  { id: "desengager", nom: t("fight.basic_disengage"), effet: t("fight.basic_disengage_effect"), ruse: true, dit: () => "Je me désengage (action Se désengager) : mes déplacements de ce tour ne provoquent pas d'attaque d'opportunité." },
+  { id: "esquiver", nom: t("fight.basic_dodge"), effet: t("fight.basic_dodge_effect"), dit: () => "J'esquive (action Esquiver) : jusqu'à mon prochain tour, les attaques contre moi ont le désavantage et j'ai l'avantage aux sauvegardes de Dextérité." },
+  { id: "aider", nom: t("fight.basic_help"), effet: t("fight.basic_help_effect"), dit: t => `J'aide ${t || "un allié"} (action Aider).` },
+  { id: "cacher", nom: t("fight.basic_hide"), effet: t("fight.basic_hide_effect"), ruse: true, dit: () => "Je me cache (action Se cacher)." },
+  { id: "pret", nom: t("fight.basic_ready"), effet: t("fight.basic_ready_effect"), dit: () => "Je me tiens prêt (action Se tenir prêt). Je dis ce que j'attends et ce que je ferai alors." },
+  { id: "chercher", nom: t("fight.basic_search"), effet: t("fight.basic_search_effect"), dit: () => "Je cherche (action Chercher)." },
+  { id: "etudier", nom: t("fight.basic_study"), effet: t("fight.basic_study_effect"), dit: () => "J'étudie (action Étudier)." },
+  { id: "influencer", nom: t("fight.basic_influence"), effet: t("fight.basic_influence_effect"), dit: t => `J'essaie d'influencer ${t || "quelqu'un"} (action Influencer).` },
+  { id: "objet", nom: t("fight.basic_utilize"), effet: t("fight.basic_utilize_effect"), dit: () => "J'utilise un objet (action Utiliser un objet)." },
 ];
 /* The Battle Master's maneuvers, read in the 2024 Player's Handbook (Fighter, Battle Master, "Maneuver Options") and told in our own
    words. quand: when it is used; cout: what it takes besides the superiority die; js: the save it asks of the target, if any. */
@@ -1461,32 +1466,32 @@ function featsMenu(c) {
   const parts = [], fight = !!state.combat;
   if (warlord(c)) {
     const known = c.manoeuvres || [], pick = learning || !known.length, left = supLeft.of(c);
-    const give = el("button", { type: "button", className: "sup-back", textContent: "Repos : tout rendre", title: "Après un repos court ou long" });
+    const give = el("button", { type: "button", className: "sup-back", textContent: t("maneuvers.rest_return"), title: t("maneuvers.after_rest") });
     give.onclick = () => { supLeft.set(c, 0); renderTray(); };
-    const edit = el("button", { type: "button", className: "sup-back", textContent: pick ? "Terminé" : "Changer mes manœuvres" });
+    const edit = el("button", { type: "button", className: "sup-back", textContent: pick ? t("maneuvers.done") : t("maneuvers.change") });
     edit.onclick = () => { learning = !pick; renderTray(); };
-    parts.push(el("p", { className: "eco-title sup" }, el("b", { textContent: `Manœuvres : dés de supériorité ${left}/${supMax(c)} (d${supDie(c)})` }), ...(known.length ? [edit] : []), ...(left < supMax(c) ? [give] : [])));
-    if (pick) parts.push(el("p", { className: "eco-title", textContent: `Choisissez vos ${knownMax(c)} manœuvres connues (${known.length} sur ${knownMax(c)}). Elles sont notées sur la fiche.` }));
+    parts.push(el("p", { className: "eco-title sup" }, el("b", { textContent: t("maneuvers.superiority", {left, max: supMax(c), die: supDie(c)}) }), ...(known.length ? [edit] : []), ...(left < supMax(c) ? [give] : [])));
+    if (pick) parts.push(el("p", { className: "eco-title", textContent: t("maneuvers.choose", {max: knownMax(c), known: known.length}) }));
     for (const m of MANEUVERS.filter(m => pick || known.includes(m.nom))) {
       const on = known.includes(m.nom), cost = m.cout || (m.coup ? "action" : "free");
       const can = pick ? on || known.length < knownMax(c) : left > 0 && (!fight || ((!m.cout || economy.has(c.nom, m.cout)) && !outOfTurn(c, m.cout || "action")));
       const b = el("button", { type: "button", role: "menuitem", className: pick && on ? "known" : "", disabled: !can },
-        el("b", { textContent: (pick ? (on ? "✓ " : "") : "") + m.nom }), el("small", { className: "cost " + cost, textContent: pick ? (on ? "Connue" : "Apprendre") : cost === "free" ? "Dé de sup." : COST_NAMES[cost] }),
-        el("span", { textContent: `${m.quand} : ${m.effet}${m.js ? ` (sauvegarde de ${m.js} contre ${supDC(c)})` : ""}` }));
+        el("b", { textContent: (pick ? (on ? "✓ " : "") : "") + rn(m.nom) }), el("small", { className: "cost " + cost, textContent: pick ? (on ? t("maneuvers.known") : t("maneuvers.learn")) : cost === "free" ? t("maneuvers.sup_die") : COST_NAMES[cost] }),
+        el("span", { textContent: t("maneuvers.line", {when: rn(m.quand), effect: rn(m.effet), save: m.js ? t("maneuvers.save_vs", {ability: rn(m.js), dc: supDC(c)}) : ""}) }));
       b.onclick = async () => { if (pick) { learning = true; await learnManeuver(c, m.nom, !on); renderTray(); } else { featsOpen = false; useManeuver(c, m); renderTray(); } };
       parts.push(b);
     }
   }
   const feats = featureList(c).cards.filter(x => x.effect && featureCost(x) && !/^superiorite au combat/.test(fold(x.name)));
-  if (feats.length) parts.push(el("p", { className: "eco-title", textContent: `Capacités de ${c.nom}` }));
+  if (feats.length) parts.push(el("p", { className: "eco-title", textContent: t("features.of", {name: c.nom}) }));
   for (const x of feats) {
     const cost = featureCost(x), paid = cost !== "free", can = !fight || !paid || economy.has(c.nom, cost);
-    const b = el("button", { type: "button", role: "menuitem", disabled: !can, title: can ? "" : `${COST_NAMES[cost]} déjà utilisée ce tour` },
-      el("b", { textContent: x.name }), el("small", { className: "cost " + cost, textContent: COST_NAMES[cost] }), el("span", { textContent: x.effect }));
+    const b = el("button", { type: "button", role: "menuitem", disabled: !can, title: can ? "" : t("economy.spent", {name: COST_NAMES[cost]}) },
+      el("b", { textContent: rn(x.name) }), el("small", { className: "cost " + cost, textContent: COST_NAMES[cost] }), el("span", { textContent: rn(x.effect) }));
     b.onclick = () => { featsOpen = false; useFeature(c, x, cost); renderTray(); };
     parts.push(b);
   }
-  if (!parts.length) parts.push(el("p", { className: "eco-title", textContent: `${c.nom} n'a pas de capacité à déclencher sur sa fiche : celles qui restent agissent toutes seules.` }));
+  if (!parts.length) parts.push(el("p", { className: "eco-title", textContent: t("features.none", {name: c.nom}) }));
   return el("div", { id: "eco-menu", className: "feats", role: "menu" }, ...parts);
 }
 let basicsOpen = false;
@@ -1496,42 +1501,43 @@ let ecoOpen = null;             // "bonus" or "reaction": the list of what the c
 function ecoMenu(c, what) {
   const name = economy.NAMES[what], can = !state.combat || (economy.has(c.nom, what) && !outOfTurn(c, what)), lines = [];
   const line = (title, effect, fn) => {
-    const b = el("button", { type: "button", role: "menuitem", disabled: !can, title: can ? "" : outOfTurn(c, what) ? notYours(c) : `${name} déjà utilisée ce tour` },
+    const b = el("button", { type: "button", role: "menuitem", disabled: !can, title: can ? "" : outOfTurn(c, what) ? notYours(c) : t("economy.spent", {name}) },
       el("b", { textContent: title }), el("small", { className: "cost " + what, textContent: name }), el("span", { textContent: effect }));
     b.onclick = () => { ecoOpen = null; fn(); renderTray(); };
     lines.push(b);
   };
-  for (const x of featureList(c).cards.filter(x => x.effect && featureCost(x) === what)) line(x.name, x.effect, () => useFeature(c, x, what));
-  for (const x of (c.sorts_connus || []).filter(x => economy.cost({ kind: "spell", detail: x.detail || "" }) === what))
-    line(x.nom, slotFree(c, x) ? spellGist(x) || "sort" : noSlot(x), () => {
+  for (const x of featureList(c).cards.filter(x => x.effect && featureCost(x) === what)) line(rn(x.name), rn(x.effect), () => useFeature(c, x, what));
+  for (const x of (c.sorts_connus || []).filter(x => economy.cost({ kind: "spell", detail: x.detail || "" }) === what)) {
+    const rspx = L10N.rspell(x.nom); line(rn(x.nom), slotFree(c, x) ? (rspx?.detail || spellGist(x) || t("spells.spell_word")) : noSlot(x), () => {
       who = c.nom; renderWho();
       if (!slotFree(c, x)) return;          // the line says why
       if (x.zone && state.carte) return board.aim(c, x);
       economy.spend(c.nom, what);
-      if (x.attaque) rollFor(c, `Je lance ${x.nom}${onTarget(" sur ")}`, c.sort_attaque || 0); else say(`${c.nom} lance ${x.nom}${onTarget(" sur ")}.`);
+      if (x.attaque) rollFor(c, L10N.proto("proto.i_cast", {spell: L10N.pn(x.nom), target: onTarget(L10N.proto("proto.on"))}), c.sort_attaque || 0); else say(L10N.proto("proto.casts", {name: c.nom, spell: L10N.pn(x.nom), target: onTarget(L10N.proto("proto.on"))}));
     });
+  }
   if (what === "bonus") {
-    for (const i of (c.inventaire || []).filter(i => itemCost(i) === "bonus")) line(i.qte > 1 ? `${i.nom} × ${i.qte}` : i.nom, "boire, ou faire boire au personnage visé", () => useItem(c, i, "bonus"));
-    if (/\bruse\b/.test(fold(c.capacites || ""))) for (const a of BASICS.filter(a => a.ruse)) line(a.nom, a.effet + " (Ruse)", () => {
+    for (const i of (c.inventaire || []).filter(i => itemCost(i) === "bonus")) line(i.qte > 1 ? `${rn(i.nom)} × ${i.qte}` : rn(i.nom), t("inventory.drink_or_give"), () => useItem(c, i, "bonus"));
+    if (/\bruse\b/.test(fold(c.capacites || ""))) for (const a of BASICS.filter(a => a.ruse)) line(rn(a.nom), rn(a.effet) + t("fight.cunning_action_suffix"), () => {
       economy.spend(c.nom, "bonus");
       if (a.id === "foncer") economy.used[c.nom].dash = (economy.used[c.nom].dash || 0) + 1;
       who = c.nom; renderWho(); say(a.dit(target, c));
     });
   }
-  if (what === "reaction") line("Attaque d'opportunité", "frapper un ennemi qui quitte votre contact : choisissez l'attaque sur la fiche", () => { who = c.nom; renderWho(); renderSheet(); });
+  if (what === "reaction") line(t("fight.oppy_attack"), t("fight.oppy_desc"), () => { who = c.nom; renderWho(); renderSheet(); });
   const none = !lines.length || (what === "reaction" && lines.length === 1);
   const fix = el("button", { type: "button", role: "menuitem", className: "eco-fix" },
-    el("b", { textContent: economy.raw(c.nom, what) === "spent" ? `Rendre ${what === "bonus" ? "l'action bonus" : "la réaction"}` : "Marquer comme utilisée" }),
-    el("span", { textContent: "corriger la marque à la main, sans rien annoncer au maître du jeu" }));
+    el("b", { textContent: economy.raw(c.nom, what) === "spent" ? t("economy.return_action", {action: what === "bonus" ? t("economy.the_bonus_action") : t("economy.the_reaction")}) : t("economy.mark_spent") }),
+    el("span", { textContent: t("economy.fix_note") }));
   fix.onclick = () => { economy.toggle(c.nom, what); ecoOpen = null; renderTray(); };
-  return el("div", { id: "eco-menu", role: "menu" }, el("p", { className: "eco-title", textContent: none ? `${c.nom} n'a rien de particulier à faire avec ${what === "bonus" ? "son action bonus" : "sa réaction"} sur sa fiche.` : `${name} de ${c.nom}` }), ...lines, fix);
+  return el("div", { id: "eco-menu", role: "menu" }, el("p", { className: "eco-title", textContent: none ? t("economy.nothing_to_do", {name: c.nom, action: what === "bonus" ? t("economy.their_bonus_action") : t("economy.their_reaction")}) : t("economy.action_of", {action: name, name: c.nom}) }), ...lines, fix);
 }
 function basicsMenu(c) {             // the list itself, above the bar; each line says what it costs right now
   const sly = /\bruse\b/.test(fold(c.capacites || ""));          // a rogue dashes, disengages and hides with the bonus action
   return el("div", { id: "basics", role: "menu" }, ...BASICS.map(a => {
     const swing = a.coup ? { kind: "attack" } : undefined;          // shoving and grappling take one attack of the Attack action, not all of it
     const cost = a.ruse && sly && economy.has(c.nom, "bonus") ? "bonus" : "action", can = economy.has(c.nom, cost, swing) && !outOfTurn(c, cost);
-    const b = el("button", { type: "button", role: "menuitem", disabled: !can, title: can ? "" : outOfTurn(c, cost) ? notYours(c) : `${economy.NAMES[cost]} déjà utilisée ce tour` },
+    const b = el("button", { type: "button", role: "menuitem", disabled: !can, title: can ? "" : outOfTurn(c, cost) ? notYours(c) : t("economy.spent", {name: economy.NAMES[cost]}) },
       el("b", { textContent: a.nom }), el("small", { className: "cost " + cost, textContent: economy.NAMES[cost] }), el("span", { textContent: a.effet }));
     b.dataset.id = a.id;
     b.onclick = () => {
@@ -1549,8 +1555,8 @@ function renderTray() {
   tray.hidden = side.hidden = !state.started || PROJECTOR;
   if (tray.hidden) return;
   const cycle = { "": "avantage", avantage: "desavantage", desavantage: "" };
-  const mode = el("button", { type: "button", className: "edge" + (edge ? " on" : ""), title: "S'applique au prochain d20 : normal, avantage (deux dés, le meilleur) ou désavantage",
-    textContent: edge === "avantage" ? "Avantage" : edge === "desavantage" ? "Désavantage" : "Jet normal" });
+  const mode = el("button", { type: "button", className: "edge" + (edge ? " on" : ""), title: t("dice.edge_tooltip"),
+    textContent: edge === "avantage" ? t("dice.advantage") : edge === "desavantage" ? t("dice.disadvantage") : t("dice.normal_roll") });
   mode.onclick = () => { edge = cycle[edge]; renderTray(); };
   tray.replaceChildren(...[20, 12, 10, 8, 6, 4, 100].map(n => {
     const b = dieButton(n);
@@ -1569,7 +1575,7 @@ function renderTray() {
     board.tokens(); renderSheet();
   }
   const me = c && board.pion(c.nom), aimed = target && board.pion(target);
-  if (!aimed && c && !mineNow && !state.combat && state.carte?.pions.some(p => !p.pj)) parts.push(el("small", { className: "muted", textContent: "Touchez un pion pour le viser" }));
+  if (!aimed && c && !mineNow && !state.combat && state.carte?.pions.some(p => !p.pj)) parts.push(el("small", { className: "muted", textContent: t("board.click_target") }));
   const ready = scout.armed && c && scout.armed.who === c.nom ? scout.armed : null;
   if (scout.armed && !ready) { scout.armed = null; scout.shown = null; }
   const dock = $("#act-dock");
@@ -1578,35 +1584,35 @@ function renderTray() {
   if (ready) {                         // an attack or a spell was chosen: it is thrown only from here, over the map, away from the end of the turn
     const strike = state.combat && ready.action.kind === "attack" && !(mineNow && mineNow.nom === c.nom);          // a blow outside one's turn is an opportunity attack: it takes the reaction
     const v = scout.verdict(ready.action, c), spell = ready.action.kind === "spell", cost = strike ? "reaction" : economy.cost(ready.action);
-    const go = el("button", { type: "button", className: "confirm-go" }, el("b", { textContent: spell ? "Lancer le sort" : strike ? "Attaque d'opportunité" : "Attaquer" }));
-    const no = el("button", { type: "button", className: "confirm-no", textContent: "Annuler" });
+    const go = el("button", { type: "button", className: "confirm-go" }, el("b", { textContent: spell ? t("spells.cast") : strike ? t("fight.oppy_attack") : t("fight.attack") }));
+    const no = el("button", { type: "button", className: "confirm-no", textContent: t("misc.cancel") });
     const drop = () => { scout.armed = null; scout.shown = null; scout.draw(); renderTray(); renderSheet(); };
     go.onclick = () => { const fire = ready.fire; economy.spend(c.nom, cost, ready.action); drop(); fire(); };
     no.onclick = drop;
     const known = spell && (c.sorts_connus || []).find(x => fold(x.nom) === fold(ready.action.name));
     const aimed = ready.action.kind === "attack" || !!known?.attaque;          // a weapon or a spell attack needs somebody to hit
-    const gone = outOfTurn(c, cost) ? notYours(c) : aimed && !target ? "Choisissez d'abord une cible : touchez un pion sur la carte." : known && !slotFree(c, known) ? noSlot(known)
-      : state.combat && !economy.has(c.nom, cost, ready.action) ? `${economy.NAMES[cost]} déjà utilisée ce tour : rien ne part. Si c'est une erreur, touchez la pastille pour la rendre.` : "";
+    const gone = outOfTurn(c, cost) ? notYours(c) : aimed && !target ? t("fight.choose_target_first") : known && !slotFree(c, known) ? noSlot(known)
+      : state.combat && !economy.has(c.nom, cost, ready.action) ? t("economy.spent_no_action", {action: economy.NAMES[cost]}) : "";
     go.disabled = !!gone;          // what is spent is spent: the attack or the spell does not leave
     dock.replaceChildren(el("div", { className: "confirm" },
-      el("div", { className: "confirm-what" }, el("b", { textContent: ready.action.name + (target ? ` sur ${target}` : "") }),
-        el("small", { className: v ? "verdict " + v.cls : "muted", textContent: v ? v.text : target ? "" : "Sans cible : touchez un pion pour viser, ou lancez tel quel" }),
+      el("div", { className: "confirm-what" }, el("b", { textContent: rn(ready.action.name) + (target ? t("fight.on_target", {target}) : "") }),
+        el("small", { className: v ? "verdict " + v.cls : "muted", textContent: v ? v.text : target ? "" : t("fight.no_target_hint") }),
         ...(gone ? [el("small", { className: "verdict warn", textContent: gone })] : [])),
       el("span", { className: "confirm-row" }, go, no)));
   } else dock.replaceChildren();
   if (mineNow) {                       // the turn lasts until the player says so: what is left to do, then this button, kept quiet while something is about to be thrown
     const spent = economy.state(mineNow.nom, "action") === "spent";
-    const done = el("button", { type: "button", className: "end-turn" + (spent && !ready ? " due" : ""), textContent: "Fin du tour" });
-    done.title = `Fin du tour de ${mineNow.nom}`;
+    const done = el("button", { type: "button", className: "end-turn" + (spent && !ready ? " due" : ""), textContent: t("fight.end_turn") });
+    done.title = t("fight.end_turn_of", {name: mineNow.nom});
     done.disabled = !!ready;
     done.onclick = () => {
-      who = mineNow.nom; renderWho(); audio.hush(); send({ type: "say", text: "Je termine mon tour.", who });
+      who = mineNow.nom; renderWho(); audio.hush(); send({ type: "say", text: L10N.proto("fight.i_end_turn"), who });
       turnView.over = mineNow.nom; turnView.acting = null; turnRefresh();          // at once: it is no longer this character's turn on the screens
     };
-    const more = el("button", { type: "button", className: "more-open" + (basicsOpen ? " on" : ""), textContent: "Autres actions", title: "Foncer, Se désengager, Esquiver, Aider, Se cacher…" });
+    const more = el("button", { type: "button", className: "more-open" + (basicsOpen ? " on" : ""), textContent: t("fight.other_actions"), title: t("fight.other_actions_examples") });
     more.setAttribute("aria-expanded", String(basicsOpen));
     more.onclick = () => { basicsOpen = !basicsOpen; ecoOpen = null; featsOpen = false; renderTray(); };
-    const feats = el("button", { type: "button", className: "more-open feats-open" + (featsOpen ? " on" : ""), textContent: warlord(mineNow) ? "Manœuvres et capacités" : "Capacités", title: "Ce que ce personnage a débloqué et peut déclencher" });
+    const feats = el("button", { type: "button", className: "more-open feats-open" + (featsOpen ? " on" : ""), textContent: warlord(mineNow) ? t("features.maneuvers_and_abilities") : t("features.abilities"), title: t("features.unlocked_tooltip") });
     feats.setAttribute("aria-expanded", String(featsOpen));
     feats.onclick = () => { featsOpen = !featsOpen; basicsOpen = false; ecoOpen = null; renderTray(); };
     parts.push(el("div", { className: "economy" },
@@ -1615,17 +1621,17 @@ function renderTray() {
   } else if ((turn || waiting) && device.mine().length) {
     basicsOpen = false; featsOpen = false;
     if (ecoOpen === "bonus") ecoOpen = null;
-    parts.push(waiting ? el("span", { className: "others-turn" }, el("small", { textContent: `Tour de ${waiting} terminé` }), el("b", { textContent: "Aux autres de jouer" }))
-      : el("span", { className: "others-turn" }, el("small", { textContent: "Tour de" }), el("b", { textContent: turn })));
+    parts.push(waiting ? el("span", { className: "others-turn" }, el("small", { textContent: t("fight.turn_of_ended", {name: waiting}) }), el("b", { textContent: t("fight.others_turn") }))
+      : el("span", { className: "others-turn" }, el("small", { textContent: t("fight.turn_of") }), el("b", { textContent: turn })));
     if (c && state.combat) parts.push(el("div", { className: "economy idle" }, el("div", { className: "eco-row" }, economy.pill(c.nom, "reaction"))), ...(ecoOpen === "reaction" ? [ecoMenu(c, "reaction")] : []));      // a reaction is played on somebody else's turn
   }
   side.replaceChildren(...parts);
   const call = $("#your-turn"), asked = !mineNow && state.combat && turnView.asked && device.mine().find(x => x.nom === turnView.asked);
   call.hidden = !mineNow && !asked && !roller;
   call.classList.toggle("asked", !!asked && !roller);
-  if (roller) call.replaceChildren(el("img", { alt: "", src: ART + (roller.portrait || "tok_inconnu.jpg") }), el("b", { textContent: `${roller.nom}, à toi de lancer les dés` }));
-  else if (mineNow) call.replaceChildren(el("img", { alt: "", src: ART + (mineNow.portrait || "tok_inconnu.jpg") }), el("b", { textContent: `${mineNow.nom}, à toi de jouer` }));
-  else if (asked) call.replaceChildren(el("img", { alt: "", src: ART + (asked.portrait || "tok_inconnu.jpg") }), el("b", { textContent: `${asked.nom}, le maître du jeu attend ta réponse` }));
+  if (roller) call.replaceChildren(el("img", { alt: "", src: ART + (roller.portrait || "tok_inconnu.jpg") }), el("b", { textContent: t("fight.ready_to_roll", {name: roller.nom}) }));
+  else if (mineNow) call.replaceChildren(el("img", { alt: "", src: ART + (mineNow.portrait || "tok_inconnu.jpg") }), el("b", { textContent: t("fight.your_turn", {name: mineNow.nom}) }));
+  else if (asked) call.replaceChildren(el("img", { alt: "", src: ART + (asked.portrait || "tok_inconnu.jpg") }), el("b", { textContent: t("fight.gm_waiting", {name: asked.nom}) }));
   document.body.classList.toggle("has-target", !!aimed);
   for (const b of whoBox.children) b.classList.toggle("now", !!(turnView.rolling || turn) && fold(b.textContent) === fold(turnView.rolling || turn));
 }
@@ -1663,24 +1669,24 @@ const scout = {
     if (!me || !aim) return null;
     const r = this.reach(action), d = this.metres(me, aim);
     if (r.self) return null;
-    if (!this.sight(me, aim)) return { cls: "no", text: "vue coupée" };
-    if (r.melee && d <= r.melee) return { cls: "ok", text: "au contact" };
+    if (!this.sight(me, aim)) return { cls: "no", text: t("board.verdict_no_sight") };
+    if (r.melee && d <= r.melee) return { cls: "ok", text: t("board.verdict_in_reach") };
     const close = r.ranged && this.foes().some(f => this.metres(me, f) <= 1.5);      // shooting or casting at range with an enemy in contact
-    if (d <= r.normal) return close ? { cls: "warn", text: "désavantage, ennemi au contact" } : { cls: "ok", text: "à portée" };
-    if (d <= r.long) return { cls: "warn", text: "longue portée, désavantage" };
-    return { cls: "no", text: `trop loin de ${(d - r.long).toLocaleString("fr-FR")} m` };
+    if (d <= r.normal) return close ? { cls: "warn", text: t("board.verdict_enemy_close") } : { cls: "ok", text: t("board.verdict_in_range") };
+    if (d <= r.long) return { cls: "warn", text: t("board.verdict_long_range") };
+    return { cls: "no", text: t("board.too_far", {dist: L10N.len(d - r.long)}) };
   },
   shove(me, aim, metres) {      // where a pushed creature ends: straight away from the pusher, stopped by a wall, lost over an edge
     const dx = Math.sign(aim.x - me.x), dy = Math.sign(aim.y - me.y);
     let x = aim.x, y = aim.y, note = "";
     for (let i = 0; i < Math.round(metres / METRES); i++) {
       const nx = x + dx, ny = y + dy;
-      if (this.wall(nx, ny) || nx < 0 || ny < 0 || nx >= state.carte.cols || ny >= state.carte.rows) { note = "heurte un obstacle"; break; }
-      if ((state.carte.pions || []).some(p => p.x === nx && p.y === ny)) { note = "arrêté par quelqu'un"; break; }
+      if (this.wall(nx, ny) || nx < 0 || ny < 0 || nx >= state.carte.cols || ny >= state.carte.rows) { note = t("board.hits_obstacle"); break; }
+      if ((state.carte.pions || []).some(p => p.x === nx && p.y === ny)) { note = t("board.stopped_by"); break; }
       x = nx; y = ny;
-      if (this.blocked(x, y)) { note = "tombe hors du terrain"; break; }
+      if (this.blocked(x, y)) { note = t("board.falls_off"); break; }
     }
-    return { x, y, note: note || `repoussé de ${(this.metres({ x, y }, aim)).toLocaleString("fr-FR")} m` };
+    return { x, y, note: note || t("board.pushed", {dist: L10N.num(this.metres({ x, y }, aim))}) };
   },
   slow(x, y) { return this.inside(state.carte.lent, x, y); },          // something to climb on, or water: the square costs double
   walk(name) {                  // every square the token can walk to, with the length of the way around what blocks it (cheapest way first)
@@ -1746,7 +1752,7 @@ const scout = {
     if (aim) {
       const clear = this.sight(me, aim), v = this.shown && this.verdict(this.shown, sheet);
       add("line", { x1: me.x + .5, y1: me.y + .5, x2: aim.x + .5, y2: aim.y + .5, class: "sight " + (v ? v.cls : clear ? "ok" : "no") });
-      label((me.x + aim.x) / 2 + .5, (me.y + aim.y) / 2 + .32, `${this.metres(me, aim).toLocaleString("fr-FR")} m${v ? ", " + v.text : clear ? "" : ", vue coupée"}`, v ? v.cls : clear ? "ok" : "no");
+      label((me.x + aim.x) / 2 + .5, (me.y + aim.y) / 2 + .32, t("board.distance_reach", {dist: L10N.num(this.metres(me, aim)), verdict: v ? ", " + v.text : clear ? "" : t("board.sight_cut")}), v ? v.cls : clear ? "ok" : "no");
       if (r && r.push && (!v || v.cls !== "no")) {
         const end = this.shove(me, aim, r.push);
         add("line", { x1: aim.x + .5, y1: aim.y + .5, x2: end.x + .5, y2: end.y + .5, class: "shove" });
@@ -1808,9 +1814,9 @@ function applyState(next) {
         if (t) fx.struck([t.x + 0.5, t.y + 0.5], fx.recent.theme);
       }
     }
-    if (turn && turn !== was?.tour) banner(`Tour de ${turn}`, state.combat.round && state.combat.round !== was?.round ? `round ${state.combat.round}` : "");
-    else if (state.combat && !was) banner("Combat", "");
-    else if (was && !state.combat) banner("Fin du combat", "");
+    if (turn && turn !== was?.tour) banner(t("fight.turn_banner", {name: turn}), state.combat.round && state.combat.round !== was?.round ? t("fight.round_banner", {round: state.combat.round}) : "");
+    else if (state.combat && !was) banner(t("fight.combat"), "");
+    else if (was && !state.combat) banner(t("fight.combat_end"), "");
   }
   audio.unlocked ? audio.resume() : audio.wake();
   return moved;
@@ -1890,7 +1896,7 @@ function tip(node, title, text, foot) {
   node.addEventListener("pointerenter", show); node.addEventListener("focus", show);
   node.addEventListener("pointerleave", hide); node.addEventListener("blur", hide); node.addEventListener("click", hide);
 }
-const spellEffect = x => x.effet || grimoire.find(g => fold(g.nom) === fold(x.nom))?.effet || "";          // what the spell does, in one sentence (web/spells.json)
+const spellEffect = x => L10N.rspell(x.nom)?.effect || rn(x.effet || grimoire.find(g => fold(g.nom) === fold(x.nom))?.effet || "");          // what the spell does, in one sentence (web/spells.json)
 /* Spells still to choose: what the class gives at this level (prepared spells, cantrips) against what the sheet lists. Spells that
    come from a feat or a species are counted too, so the number may run one or two short: the sheet's form has the last word. */
 function spellsOwed(c) {
@@ -1914,38 +1920,39 @@ function openSpellChoice(c, onAdd) {
     const owed = spellsOwed(c);
     if (!owed) return box.close();
     const count = n => owedPick.picked.filter(x => (x.niveau ? 1 : 0) === n).length, k = fold(owedPick.search);
-    const filter = el("input", { type: "search", placeholder: "Chercher un sort", value: owedPick.search, ariaLabel: "Chercher un sort" });
+    const filter = el("input", { type: "search", placeholder: t("spells.search"), value: owedPick.search, ariaLabel: t("spells.search") });
     const list = el("div", { className: "spell-picks" }, ...owed.list.filter(g => !k || fold(g.nom).includes(k) || fold(g.effet || "").includes(k))
       .sort((x, y) => y.niveau - x.niveau || x.nom.localeCompare(y.nom, "fr")).map(g => {
         const on = owedPick.picked.includes(g), full = !on && count(g.niveau ? 1 : 0) >= (g.niveau ? owed.slots : owed.cantrips);
         const b = el("button", { type: "button", className: "spell-pick", ariaPressed: String(on), disabled: full },
-          icon(spellIcon(g)), el("span", {}, el("b", { textContent: g.nom }), el("small", { textContent: levelLabel(g.niveau) }),
-            ...(g.effet ? [el("em", { className: "spell-what", textContent: g.effet })] : []), ...(spellGist(g) ? [el("em", { className: "spell-what stats", textContent: spellGist(g) })] : [])));
+          icon(spellIcon(g)), el("span", {}, el("b", { textContent: rn(g.nom) }), el("small", { textContent: levelShown(g.niveau) }),
+            ...(g.effet ? [el("em", { className: "spell-what", textContent: L10N.rspell(g.nom)?.effect || rn(g.effet) })] : []), ...(spellGist(g) ? [el("em", { className: "spell-what stats", textContent: spellGist(g) })] : [])));
         b.onclick = () => { owedPick.picked = on ? owedPick.picked.filter(x => x !== g) : [...owedPick.picked, g]; draw(); };
         return b;
       }));
     filter.oninput = () => { owedPick.search = filter.value; const at = filter.selectionStart; draw(); const f = $("#spellpick input"); f.focus(); f.setSelectionRange(at, at); };
-    const ok = el("button", { type: "button", className: "primary", textContent: owedPick.picked.length ? `Ajouter à la fiche (${owedPick.picked.length})` : "Ajouter à la fiche", disabled: !owedPick.picked.length });
+    const ok = el("button", { type: "button", className: "primary", textContent: owedPick.picked.length ? t("spells.add_count", {count: owedPick.picked.length}) : t("spells.add_to_sheet"), disabled: !owedPick.picked.length });
     ok.onclick = async () => {
       ok.disabled = true;
       const mine = owedPick.picked.map(g => ({ nom: g.nom, niveau: g.niveau || 0, detail: g.detail || levelLabel(g.niveau), ...(g.zone ? { zone: g.zone } : {}), ...(g.attaque ? { attaque: g.attaque } : {}) }));
       if (onAdd) { onAdd(owedPick.picked); return box.close(); }          // the big sheet: added to its form, saved with it
       const next = { ...c, sorts_connus: [...(c.sorts_connus || []), ...mine].sort((a, b) => a.niveau - b.niveau || a.nom.localeCompare(b.nom, "fr")) };
       const r = await putSheet(c.id, next).catch(() => null);
-      if (!r?.ok) { ok.disabled = false; return void ($("#spellpick .note").textContent = "La fiche n'a pas été enregistrée. Réessayez."); }
+      if (!r?.ok) { ok.disabled = false; return void ($("#spellpick .note").textContent = t("sheet.save_error")); }
       Object.assign(c, next); box.close(); renderSheet();
     };
-    const later = el("button", { type: "button", textContent: "Plus tard" });
+    const later = el("button", { type: "button", textContent: t("misc.later") });
     later.onclick = () => box.close();
-    const what = [owed.slots ? `${count(1)} sur ${owed.slots} sort${owed.slots > 1 ? "s" : ""} de niveau 1 à ${owed.top}` : "", owed.cantrips ? `${count(0)} sur ${owed.cantrips} sort${owed.cantrips > 1 ? "s" : ""} mineur${owed.cantrips > 1 ? "s" : ""}` : ""].filter(Boolean).join(", ");
-    box.replaceChildren(el("header", {}, el("h2", { textContent: `Sorts à choisir pour ${c.nom}` }), later),
-      el("p", { id: "spell-owed-count", textContent: `${what}. Liste de ${owed.cls.nom}, niveau ${c.niveau || 1}.${owed.wizard ? " Ce sont les sorts à ajouter à votre grimoire : six au niveau 1, deux de plus à chaque niveau." : ""}` }), filter, list,
+    const what = [owed.slots ? tn("levelup.spell_slots", owed.slots, {picked: count(1), slots: owed.slots, top: owed.top}) : "", owed.cantrips ? tn("levelup.spell_cantrips", owed.cantrips, {picked: count(0), cantrips: owed.cantrips}) : ""].filter(Boolean).join(", ");
+    box.replaceChildren(el("header", {}, el("h2", { textContent: t("spells.choose_for", {name: c.nom}) }), later),
+      el("p", { id: "spell-owed-count", textContent: t("spells.owed_list", {what, class: rn(owed.cls.nom), level: c.niveau || 1, wizard_note: owed.wizard ? t("spells.wizard_note") : ""}) }), filter, list,
       el("footer", {}, el("span", { className: "note muted small" }), ok));
   };
   draw();
   if (!box.open) box.showModal();
 }
-function spellGist(x) {
+function spellGist(x) {          if (L10N.rspell(x.nom)?.detail) return L10N.rspell(x.nom).detail;
+  if (L10N.lang !== "fr" && x.detail && rn(x.detail) !== x.detail) return rn(x.detail);          // a spell outside the SRD: our English summary
   const parts = String(x.detail || "").split(/,\s+/).map(t => t.trim()).filter(t => t && !/^niveau \d|^sort mineur|^action$|^action bonus$|^réaction/i.test(t));
   const rank = t => /\d+d\d+|points de vie/i.test(t) ? 0 : /sauvegarde/i.test(t) ? 1 : /cône|sphère|ligne|cube|émanation/i.test(t) ? 2 : /portée/i.test(t) ? 3 : /concentration/i.test(t) ? 4 : 5;
   return parts.map((t, i) => [rank(t), i, t]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).slice(0, 3).map(r => r[2]).join(", ");
@@ -1953,7 +1960,7 @@ function spellGist(x) {
 /* The play sheet is cut in four panes under what is always needed (life, armour, abilities, initiative): one is shown at a time, so
    a high-level character's sheet stays one screen long. Each character of the screen keeps its own pane and its own spell level. */
 const sheetPane = {}, spellLevel = {};
-const PANES = [["combat", "Combat", "sword"], ["tests", "Tests", "dice"], ["capacites", "Capacités", "star"], ["sac", "Sac", "pack"]];
+const PANES = [["combat", t("sheet.pane_combat"), "sword"], ["tests", t("sheet.pane_tests"), "dice"], ["capacites", t("sheet.pane_features"), "star"], ["sac", t("sheet.pane_bag"), "pack"]];
 function showPane(name, who_) {
   const c = device.mine().find(x => x.nom === (who_ || who)) || device.mine()[0];
   if (c) sheetPane[c.nom] = name;
@@ -1973,8 +1980,8 @@ function renderSheet() {
       const h = hpAll[p.nom] || { pv: p.pv_max, max: p.pv_max }, pct = Math.max(0, Math.min(100, 100 * h.pv / (h.max || 1)));
       return el("div", { className: "party-row" }, el("div", {}, el("strong", { textContent: p.nom }), el("span", { textContent: `${h.pv} / ${h.max}` })),
         el("div", { className: "vital" }, el("div", { className: "bar" + (pct <= 34 ? " low" : "") }, el("i", { style: `width:${pct}%` }))),
-        el("small", { className: "warn", textContent: ((state.etats || {})[p.nom] || []).join(", ") }));
-    }) : [el("p", { className: "muted", textContent: "Aucune fiche de personnage." })]));
+        el("small", { className: "warn", textContent: ((state.etats || {})[p.nom] || []).map(rn).join(", ") }));
+    }) : [el("p", { className: "muted", textContent: t("sheet.no_character_sheet") })]));
     return;
   }
   const hp = hpAll[c.nom] || { pv: c.pv_max, max: c.pv_max }, pct = Math.max(0, Math.min(100, 100 * hp.pv / (hp.max || 1)));
@@ -2012,125 +2019,125 @@ function renderSheet() {
   const slots = c.emplacements || {};
   const pips = n => {
     const max = slots[n], left = Math.max(0, Math.min(max, ((state.emplacements || {})[c.nom] || {})[n] ?? max));
-    return el("span", { className: "slot-level", ariaLabel: `Niveau ${n} : ${left} sur ${max}`, title: "Emplacements de sorts : pleins = disponibles" },
+    return el("span", { className: "slot-level", ariaLabel: t("spells.slot_pips_aria", {level: n, left, max}), title: t("spells.slot_pips_title") },
       ...Array.from({ length: max }, (_, i) => el("i", { className: i < left ? "full" : "" })), el("b", { textContent: `${left}/${max}` }));
   };
   const known = c.sorts_connus || [], levels = [...new Set([...known.map(x => Number(x.niveau) || 0), ...Object.keys(slots).map(Number)])].sort((a, b) => a - b);
-  const cast = x => x.zone && state.carte ? board.aim(c, x) : x.attaque ? rollFor(c, `Je lance ${x.nom}${onTarget(" sur ")}`, c.sort_attaque || 0) : say(`${c.nom} lance ${x.nom}${onTarget(" sur ")}.`);
-  const conds = ((state.etats || {})[c.nom] || []).join(", ");
+  const cast = x => x.zone && state.carte ? board.aim(c, x) : x.attaque ? rollFor(c, L10N.proto("proto.i_cast", {spell: L10N.pn(x.nom), target: onTarget(L10N.proto("proto.on"))}), c.sort_attaque || 0) : say(L10N.proto("proto.casts", {name: c.nom, spell: L10N.pn(x.nom), target: onTarget(L10N.proto("proto.on"))}));
+  const conds = ((state.etats || {})[c.nom] || []).map(rn).join(", ");
   card.replaceChildren(
-    el("header", {}, (() => { const b = el("button", { type: "button", className: "face-open", title: "Voir le portrait en grand", ariaLabel: `Voir ${c.nom} en grand` }, el("img", { src: ART + portraitOf(c.nom), alt: "" }));
+    el("header", {}, (() => { const b = el("button", { type: "button", className: "face-open", title: t("sheet.view_portrait"), ariaLabel: t("sheet.view_big", {name: c.nom}) }, el("img", { src: ART + portraitOf(c.nom), alt: "" }));
       b.onclick = () => tokenCard(c.nom); return b; })(),
-      el("div", {}, el("h1", { textContent: c.nom }), el("small", { textContent: [c.classe, c.espece, c.niveau && `niveau ${c.niveau}`].filter(Boolean).join(", ") })),
-      (() => { const b = el("button", { type: "button", className: "path-open", title: "Progression : ce que les prochains niveaux apportent", ariaLabel: "Voir la progression" }, icon("path"));
+      el("div", {}, el("h1", { textContent: rn(c.nom) }), el("small", { textContent: [rn(c.classe), rn(c.espece), c.niveau && t("sheet.level_label", {level: c.niveau})].filter(Boolean).join(", ") })),
+      (() => { const b = el("button", { type: "button", className: "path-open", title: t("sheet.progression_title"), ariaLabel: t("sheet.view_progression") }, icon("path"));
         b.onclick = () => openPath(c, null, owed(c) ? () => openLevelUp(c) : null); return b; })()),
     ...(owed(c) ? [el("button", { type: "button", className: "levelup-call", onclick: () => openLevelUp(c) }, icon("path"),
-      el("span", {}, el("b", { textContent: `Monter au niveau ${(Number(c.niveau) || 1) + 1}` }), el("small", { textContent: "Le maître du jeu accorde un niveau au groupe" })))] : []),
+      el("span", {}, el("b", { textContent: t("sheet.level_up_to", {level: (Number(c.niveau) || 1) + 1}) }), el("small", { textContent: t("sheet.gm_grants_level") })))] : []),
     el("div", { className: "vitals" },
-      el("div", { className: "vital" }, el("b", {}, String(hp.pv), el("small", { textContent: ` / ${hp.max}` }), ...(tempHp.of(c.nom) ? [el("span", { className: "temp-hp", textContent: `+${tempHp.of(c.nom)}`, title: "Points de vie temporaires : ils partent avant les autres" })] : [])),
-        (() => { const b = el("button", { type: "button", className: "temp-set", textContent: tempHp.of(c.nom) ? "points de vie, dont temporaires" : "points de vie", title: "Toucher pour noter des points de vie temporaires" }); b.onclick = () => tempHp.ask(c.nom); return b; })(),
+      el("div", { className: "vital" }, el("b", {}, String(hp.pv), el("small", { textContent: ` / ${hp.max}` }), ...(tempHp.of(c.nom) ? [el("span", { className: "temp-hp", textContent: `+${tempHp.of(c.nom)}`, title: t("sheet.temp_hp_note") })] : [])),
+        (() => { const b = el("button", { type: "button", className: "temp-set", textContent: tempHp.of(c.nom) ? t("sheet.hp_with_temp") : t("sheet.hp"), title: t("sheet.temp_hp_set") }); b.onclick = () => tempHp.ask(c.nom); return b; })(),
         el("div", { className: "bar" + (pct <= 34 ? " low" : "") + (tempHp.of(c.nom) ? " warded" : "") }, el("i", { style: `width:${pct}%` }))),
-      el("div", { className: "vital" }, el("b", { textContent: c.ca ?? "?" }), el("small", { textContent: "armure" })),
-      el("div", { className: "vital" }, el("b", { textContent: `${c.vitesse ?? 9} m` }), el("small", { textContent: "vitesse" }))),
+      el("div", { className: "vital" }, el("b", { textContent: c.ca ?? "?" }), el("small", { textContent: t("sheet.armor") })),
+      el("div", { className: "vital" }, el("b", { textContent: L10N.len(c.vitesse ?? 9) }), el("small", { textContent: t("sheet.speed") }))),
     ...(conds ? [el("p", { className: "warn small", textContent: conds })] : []),
     (() => {
       const purse = { po: c.po || 0, pa: c.pa || 0, pc: c.pc || 0, ...((state.argent || {})[c.nom] || {}) };
-      return el("p", { className: "purse-line", title: c.train_de_vie ? `Train de vie : ${c.train_de_vie}` : "Bourse" }, icon("coin"),
-        ...[["po", "or"], ["pa", "argent"], ["pc", "cuivre"]].filter(([k]) => purse[k] || k === "po").map(([k, word]) => el("span", { className: k }, el("b", { textContent: purse[k] || 0 }), ` ${k}`)),
-        ...(c.train_de_vie ? [el("small", { textContent: c.train_de_vie.split(" (")[0].toLowerCase() })] : []));
+      return el("p", { className: "purse-line", title: c.train_de_vie ? t("sheet.lifestyle", {lifestyle: rn(c.train_de_vie)}) : t("sheet.purse") }, icon("coin"),
+        ...[["po", "or"], ["pa", "argent"], ["pc", "cuivre"]].filter(([k]) => purse[k] || k === "po").map(([k, word]) => el("span", { className: k }, el("b", { textContent: purse[k] || 0 }), " " + { po: t("sheet.coin_gp"), pa: t("sheet.coin_sp"), pc: t("sheet.coin_cp") }[k])),
+        ...(c.train_de_vie ? [el("small", { textContent: rn(c.train_de_vie.split(" (")[0]).toLowerCase() })] : []));
     })(),
-    ...(hp.pv <= 0 && state.started ? [el("div", { className: "dying" }, el("b", { textContent: "À 0 point de vie" }),
-      (() => { const b = el("button", { type: "button", className: "primary", textContent: "Jet contre la mort" }); b.onclick = () => rollFor(c, "Jet de sauvegarde contre la mort", 0); return b; })())] : []),
+    ...(hp.pv <= 0 && state.started ? [el("div", { className: "dying" }, el("b", { textContent: t("sheet.at_zero_hp") }),
+      (() => { const b = el("button", { type: "button", className: "primary", textContent: t("sheet.death_save") }); b.onclick = () => rollFor(c, L10N.proto("proto.death_save"), 0); return b; })())] : []),
     ...(state.started && !state.combat && hp.pv > 0 ? [(() => {          // between fights: a rest is asked for here, and each hit die is thrown with the Constitution
       const die = (options.classes.find(x => fold(x.nom) === fold(c.classe || "")) || {}).de_vie || 8, btn = (text, title, fn) => { const b = el("button", { type: "button", textContent: text, title }); b.onclick = fn; return b; };
       return el("div", { className: "rest-row" },
-        btn("Repos court", "Une heure de pause : on y dépense ses dés de vie", () => say("Je propose un repos court.")),
-        btn(`Dé de vie d${die}`, `Pendant un repos court : lance un d${die} ${signed(m.CON || 0)} et regagne autant de points de vie`, () => rollFor(c, "Dé de vie, repos court", m.CON || 0, die)),
-        btn("Repos long", "Une nuit de repos : points de vie et emplacements rendus", () => say("Je propose un repos long.")));
+        btn(t("sheet.short_rest"), t("sheet.short_rest_desc"), () => say(L10N.proto("sheet.short_rest_msg"))),
+        btn(t("sheet.hit_die", {die}), t("sheet.hit_die_desc", {die, bonus: signed(m.CON || 0)}), () => rollFor(c, L10N.proto("sheet.hit_die_roll", {die}), m.CON || 0, die)),
+        btn(t("sheet.long_rest"), t("sheet.long_rest_desc"), () => say(L10N.proto("sheet.long_rest_msg"))));
     })()] : []),
     el("div", { className: "abils" }, ...ABILITIES.map(([k, label]) => {
-      const b = el("button", { type: "button", title: `Test de ${label}` }, el("small", { textContent: k }), el("b", { textContent: signed(m[k] || 0) }));
+      const b = el("button", { type: "button", title: t("sheet.ability_test", {ability: rn(label)}) }, el("small", { textContent: k }), el("b", { textContent: signed(m[k] || 0) }));
       b.onclick = () => rollFor(c, `Test de ${label}`, m[k] || 0);
       return b;
     })),
-    act("Initiative", "", signed(c.initiative || 0), () => rollFor(c, "Initiative", c.initiative || 0), "speed"),
-    el("nav", { className: "sheet-panes", ariaLabel: "Parties de la fiche" }, ...PANES.map(([id, label, ic]) => {
+    act(t("sheet.initiative"), "", signed(c.initiative || 0), () => rollFor(c, "Initiative", c.initiative || 0), "speed"),
+    el("nav", { className: "sheet-panes", ariaLabel: t("sheet.panes_aria") }, ...PANES.map(([id, label, ic]) => {
       const count = id === "sac" ? (c.inventaire || []).length : id === "combat" ? (c.sorts_connus || []).length + (c.attaques || []).length : 0;
       const b = el("button", { type: "button", className: pane === id ? "on" : "" }, icon(ic), el("span", { textContent: label }), ...(count ? [el("small", { textContent: count })] : []),
-        ...(id === "combat" && spellsOwed(c) && !PROJECTOR ? [el("i", { className: "dot", title: "Des sorts sont à choisir" })] : []));
+        ...(id === "combat" && spellsOwed(c) && !PROJECTOR ? [el("i", { className: "dot", title: t("sheet.spells_to_choose") })] : []));
       b.dataset.pane = id;
       b.setAttribute("aria-pressed", String(pane === id));
       b.onclick = () => showPane(id, c.nom);
       return b;
     })),
     el("section", { className: "pane", hidden: pane !== "combat" }, ...[
-    ...((c.attaques || []).length ? [head("sword", "Attaques")] : []),
+    ...((c.attaques || []).length ? [head("sword", t("sheet.attacks"))] : []),
     ...(c.attaques || []).map(a => {
       const b = parseInt(String(a.bonus).replace("+", ""), 10) || 0;
-      const row = look(act(a.nom, "", signed(b), () => rollFor(c, target ? `J'attaque ${target} avec ${a.nom}` : `J'attaque avec ${a.nom}`, b),
+      const row = look(act(rn(a.nom), "", signed(b), () => rollFor(c, target ? L10N.proto("fight.attack_on", {target, weapon: L10N.pn(a.nom)}) : L10N.proto("fight.attack_with", {weapon: L10N.pn(a.nom)}), b),
         /arc|arbalete|fronde|flechette|sarbacane|pistolet|mousquet/.test(fold(a.nom)) ? "bow" : "sword"), { kind: "attack", name: a.nom });
       if (!a.degats) return row;
       const short = (String(a.degats).match(/^[\dd+\-\s]+/i) || [a.degats])[0].replace(/\s+/g, "") || a.degats;      // the dice only; the damage type is in the tooltip
-      const dmg = el("button", { type: "button", className: "dmg", title: `Lancer les dégâts : ${a.degats}` }, icon("burst"), short);
+      const dmg = el("button", { type: "button", className: "dmg", title: t("fight.roll_damage", {damages: rn(a.degats)}) }, icon("burst"), short);
       dmg.onclick = () => rollDamage(c, a);
       return el("div", { className: "attack-row" }, row, dmg);
     }),
     ...(() => {          // spells the class still gives and the sheet does not list: said here, chosen from here
       const owed = spellsOwed(c);
       if (!owed || PROJECTOR) return [];
-      const b = el("button", { type: "button", className: "spells-owed", textContent: [owed.slots ? `${owed.slots} sort${owed.slots > 1 ? "s" : ""} à choisir` : "", owed.cantrips ? `${owed.cantrips} sort${owed.cantrips > 1 ? "s" : ""} mineur${owed.cantrips > 1 ? "s" : ""} à choisir` : ""].filter(Boolean).join(", ") });
-      b.title = "Voir la liste, avec ce que fait chaque sort";
+      const b = el("button", { type: "button", className: "spells-owed", textContent: [owed.slots ? tn("spells.n_to_pick", owed.slots) : "", owed.cantrips ? tn("spells.cantrips_to_pick", owed.cantrips, {cantrips: owed.cantrips}) : ""].filter(Boolean).join(", ") });
+      b.title = t("spells.see_list_desc");
       b.onclick = () => openSpellChoice(c);
       return [b];
     })(),
-    ...(levels.length ? [el("details", { className: "spellbook", open: spellsOpen }, el("summary", {}, icon("star"), `Sorts${known.length ? ` (${known.length})` : ""}`,
-        ...(c.sort_dd ? [el("small", { textContent: `DD ${c.sort_dd}, attaque ${signed(c.sort_attaque || 0)}` })] : [])),
-      ...(levels.length > 2 ? [el("div", { className: "bag-chips spell-levels" }, ...[["", "Tous"], ...levels.map(n => [String(n), n ? `Niv. ${n}` : "Mineurs"])].map(([id, text]) => {
+    ...(levels.length ? [el("details", { className: "spellbook", open: spellsOpen }, el("summary", {}, icon("star"), (known.length ? t("spells.title_count", {n: known.length}) : t("spells.title")),
+        ...(c.sort_dd ? [el("small", { textContent: t("spells.dc_attack", {dc: c.sort_dd, attack: signed(c.sort_attaque || 0)}) })] : [])),
+      ...(levels.length > 2 ? [el("div", { className: "bag-chips spell-levels" }, ...[["", t("spells.filter_all")], ...levels.map(n => [String(n), n ? t("spells.level_short", {level: n}) : t("spells.cantrips_short")])].map(([id, text]) => {
         const b = el("button", { type: "button", className: "bag-chip" + (lvl === id ? " on" : ""), textContent: text });
         b.setAttribute("aria-pressed", String(lvl === id));
         b.onclick = () => { spellLevel[c.nom] = id; renderSheet(); };
         return b;
       }))] : []),
       ...levels.filter(n => lvl === "" || String(n) === lvl).flatMap(n => [
-        el("div", { className: "slots-left level" }, el("small", { textContent: n ? `Niveau ${n}` : "Sorts mineurs" }), ...(slots[n] ? [pips(n)] : [])),
-        ...known.filter(x => (Number(x.niveau) || 0) === n).map(x => { const row = look(act(x.nom, spellGist(x), "", () => cast(x), spellIcon(x)), { kind: "spell", name: x.nom, detail: x.detail || "", direct: !!(x.zone && state.carte) });
+        el("div", { className: "slots-left level" }, el("small", { textContent: n ? t("spells.level_label", {level: n}) : t("spells.cantrips") }), ...(slots[n] ? [pips(n)] : [])),
+        ...known.filter(x => (Number(x.niveau) || 0) === n).map(x => { const rsp = L10N.rspell(x.nom), row = look(act(rn(x.nom), rsp?.detail || spellGist(x), "", () => cast(x), spellIcon(x)), { kind: "spell", name: x.nom, detail: rsp?.detail || x.detail || "", direct: !!(x.zone && state.carte) });
           row.removeAttribute("title");
-          if (spellEffect(x)) tip(row, x.nom, spellEffect(x), x.detail || "");      // the whole description when the pointer is on the spell (or it has the focus); the line stays short
+          if (rsp?.effect || spellEffect(x)) tip(row, rn(x.nom), rsp?.effect || spellEffect(x), rsp?.detail || rn(x.detail) || "");      // the whole description when the pointer is on the spell (or it has the focus); the line stays short
           return row; })]))] : []),
-    ...(!(c.attaques || []).length && !levels.length ? [el("p", { className: "muted small", textContent: "Ni attaque ni sort sur cette fiche." })] : [])]),
+    ...(!(c.attaques || []).length && !levels.length ? [el("p", { className: "muted small", textContent: t("sheet.no_attacks_spells") })] : [])]),
     el("section", { className: "pane", hidden: pane !== "tests" }, ...[
-    ...(Object.keys(c.competences || {}).length ? [head("dice", "Compétences"), el("div", { className: "skills-grid" },
+    ...(Object.keys(c.competences || {}).length ? [head("dice", t("sheet.skills")), el("div", { className: "skills-grid" },
       ...Object.entries(c.competences).map(([name, lvl]) => {
         const b = (m[SKILL_AB[name]] || 0) + pb * lvl;
-        return act(name, "", signed(b), () => rollFor(c, `Test de ${name}`, b), "none");
+        return act(rn(name), "", signed(b), () => rollFor(c, L10N.proto("sheet.skill_test", {skill: L10N.pn(name)}), b), "none");
       }))] : []),
-      head("shield", "Jets de sauvegarde"),
+      head("shield", t("sheet.saving_throws")),
       el("div", { className: "abils" }, ...ABILITIES.map(([k, label]) => {
         const v = (m[k] || 0) + ((c.sauvegardes || []).includes(k) ? pb : 0);
-        const b = el("button", { type: "button", title: `Jet de sauvegarde de ${label}` }, el("small", { textContent: "JS " + k }), el("b", { textContent: signed(v) }));
-        b.onclick = () => rollFor(c, `Jet de sauvegarde de ${label}`, v);
+        const b = el("button", { type: "button", title: t("sheet.save_throw", {ability: rn(label)}) }, el("small", { textContent: t("sheet.save_short", {ability: rn(k)}) }), el("b", { textContent: signed(v) }));
+        b.onclick = () => rollFor(c, L10N.proto("sheet.save_throw", {ability: L10N.pn(label)}), v);
         return b;
       }))]),
     el("section", { className: "pane", hidden: pane !== "capacites" }, ...[
       ...(c.sorts ? [el("p", { className: "pre muted", textContent: c.sorts })] : []),
       ...(() => {
         const list = featureList(c);
-        return [...(list.resources.length ? [el("p", { className: "res-line" }, ...list.resources.map(r => { const [k, v] = r.split(" : "); return el("span", {}, `${k} `, el("b", { textContent: v || "" })); }))] : []),
+        return [...(list.resources.length ? [el("p", { className: "res-line" }, ...list.resources.map(r => { const [k, v] = r.split(" : "); return el("span", {}, `${rn(k)} `, el("b", { textContent: v || "" })); }))] : []),
           ...list.cards.map(x => featureLine(c, x)),
-          ...(!list.resources.length && !list.cards.length && !c.sorts ? [el("p", { className: "muted small", textContent: "Aucune capacité notée sur cette fiche." })] : [])];
+          ...(!list.resources.length && !list.cards.length && !c.sorts ? [el("p", { className: "muted small", textContent: t("features.none_on_sheet") })] : [])];
       })()]),
     el("section", { className: "pane", hidden: pane !== "sac" }, ...[
       ...bagSection(c),
       ...(c.equipement ? [el("p", { className: "pre muted", textContent: c.equipement })] : []),
-      ...(!(c.inventaire || []).length && !c.equipement ? [el("p", { className: "muted small", textContent: "Le sac est vide." })] : [])]));
+      ...(!(c.inventaire || []).length && !c.equipement ? [el("p", { className: "muted small", textContent: t("sheet.empty_bag") })] : [])]));
 }
 
 /* ---------- Server link ---------- */
 function connect() {
   ws = new WebSocket(`wss://${location.host}${BASE}/ws`);
   const badge = $("#conn");
-  ws.onopen = () => { badge.textContent = "en ligne"; badge.className = "conn on"; hello(); };
-  ws.onclose = () => { badge.textContent = "hors ligne"; badge.className = "conn off"; setTimeout(connect, 1500); };
+  ws.onopen = () => { badge.textContent = t("board.online"); badge.className = "conn on"; hello(); };
+  ws.onclose = () => { badge.textContent = t("board.offline"); badge.className = "conn off"; setTimeout(connect, 1500); };
   ws.onmessage = e => {
     const m = JSON.parse(e.data);
     if (DEMO && m.type === "state") return;          // a demonstration page keeps its own picture
@@ -2154,17 +2161,17 @@ function connect() {
     else if (m.type === "presence") {
       device.taken = m.taken || []; renderSeat(); adventureCards();
       const msg = m.sound === 1 ? "" : m.sound === 0
-        ? "Aucun poste ne joue le son : cochez cette case sur l'appareil branché à l'enceinte."
-        : `${m.sound} postes jouent le son en même temps : gardez la case cochée sur un seul.`;
+        ? t("settings.no_sound_device")
+        : t("settings.multiple_sound_devices", {count: m.sound});
       for (const id of ["sound-warn", "sound-warn-2"]) { $("#" + id).textContent = msg; $("#" + id).hidden = !msg; }
     }
     else if (m.type === "history") {           // on arrival or after a reload: what was said so far, without replaying the sound
       $("#log").replaceChildren();
       for (const h of m.items) {
-        if (h.type === "player") addLine("player", h.who === "Table" ? "La table" : h.who, h.text, 0, h.ts);
-        else if (h.type === "say") addLine(h.speaker === "MJ" ? "gm" : "npc", h.speaker === "MJ" ? "Le maître du jeu" : h.speaker, h.text, 0, h.ts);
+        if (h.type === "player") addLine("player", h.who === "Table" ? t("world.the_table") : h.who, h.text, 0, h.ts);
+        else if (h.type === "say") addLine(h.speaker === "MJ" ? "gm" : "npc", h.speaker === "MJ" ? t("world.the_gm") : h.speaker, h.text, 0, h.ts);
         else if (h.type === "dice") { addDice(0, h.roll, h.ts); $("#log").lastElementChild.hidden = false; }
-        else if (h.type === "error") addLine("error", "Problème", h.text, 0, h.ts);
+        else if (h.type === "error") addLine("error", t("misc.problem"), h.text, 0, h.ts);
       }
     }
     else if (m.type === "characters") { if ($("#view-sheets").hidden) loadCharacters(); }      // a sheet was saved on another screen
@@ -2174,22 +2181,23 @@ function connect() {
       device.save(); renderWho(); renderSeat(); renderState();
     }
     else if (m.type === "player") {
-      const name = m.who === "Table" ? "La table" : m.who;
+      const name = m.who === "Table" ? t("world.the_table") : m.who;
       addLine("player", name, m.text, 0, m.ts);
-      const aimed = /^J'attaque (.+?) avec |^Dégâts de .+? contre (.+?) :| sur (.+?) :/.exec(m.text);      // a player's blow lands on its target, on every screen
+      const said = L10N.canon(m.text);          // the French words the effects read, whatever the table speaks
+      const aimed = /^J'attaque (.+?) avec |^Dégâts de .+? contre (.+?) :| sur (.+?) :/.exec(said);      // a player's blow lands on its target, on every screen
       if (m.roll && aimed) {
-        board.strike(aimed[1] || aimed[2] || aimed[3]); fightSound(m.text, false);
-        if (!/^Dégâts/.test(m.text)) vfx.play(m.text, m.who, board.named(aimed[1] || aimed[2] || aimed[3]));
+        board.strike(aimed[1] || aimed[2] || aimed[3]); fightSound(said, false);
+        if (!/^Dégâts/.test(said)) vfx.play(said, m.who, board.named(aimed[1] || aimed[2] || aimed[3]));
       } else {                               // a spell with no attack roll: "Valère lance Maléfice sur Noyé un."
-        if (/ lance .+\.$/.test(m.text) && m.who) vfx.caster = m.who;
-        const cast = / lance (.+?) sur (.+?)\.$/.exec(m.text);
-        if (cast && vfx.play(m.text, m.who, board.named(cast[2]))) audio.cue("sfx", vfx.kind(m.text) === "heal" ? "soin" : "sort_magie");
-        else if (!cast && / lance .+\.$/.test(m.text) && !/ sur /.test(m.text) && window.fx && board.pion(m.who)
-          && !(characters.find(c => c.nom === m.who)?.sorts_connus || []).some(x => x.zone && fold(m.text).includes(fold(x.nom)))) {          // not a spell laid as an area: that one fills its own shape          // a spell with no target (Thaumaturgie, Lumière, Bouclier): it shows on the one who casts it
+        if (/ lance .+\.$/.test(said) && m.who) vfx.caster = m.who;
+        const cast = / lance (.+?) sur (.+?)\.$/.exec(said);
+        if (cast && vfx.play(said, m.who, board.named(cast[2]))) audio.cue("sfx", vfx.kind(said) === "heal" ? "soin" : "sort_magie");
+        else if (!cast && / lance .+\.$/.test(said) && !/ sur /.test(said) && window.fx && board.pion(m.who)
+          && !(characters.find(c => c.nom === m.who)?.sorts_connus || []).some(x => x.zone && fold(said).includes(fold(x.nom)))) {          // not a spell laid as an area: that one fills its own shape          // a spell with no target (Thaumaturgie, Lumière, Bouclier): it shows on the one who casts it
           setTimeout(() => {                   // the area, if there is one, comes right behind the words
             const me = board.pion(m.who), laid = state.carte?.effet?.nom;
-            if (!me || (laid && fold(m.text).includes(fold(laid)))) return;
-            if (fx.play(m.text.replace(/\.$/, "") + ", sort", null, [me.x + 0.5, me.y + 0.5])) audio.cue("sfx", "sort_magie");
+            if (!me || (laid && fold(said).includes(fold(laid)))) return;
+            if (fx.play(said.replace(/\.$/, "") + ", sort", null, [me.x + 0.5, me.y + 0.5])) audio.cue("sfx", "sort_magie");
           }, 350);
         }
       }
@@ -2198,7 +2206,7 @@ function connect() {
     }
     else if (m.type === "say") {
       gmAsks(m.speaker, m.text);
-      addLine(m.speaker === "MJ" ? "gm" : "npc", m.speaker === "MJ" ? "Le maître du jeu" : m.speaker, m.text, m.seq, m.ts);
+      addLine(m.speaker === "MJ" ? "gm" : "npc", m.speaker === "MJ" ? t("world.the_gm") : m.speaker, m.text, m.seq, m.ts);
       audio.push(m.seq, { type: "say", chars: m.text.length, speaker: m.speaker });
     }
     else if (m.type === "audio") audio.push(m.seq, { type: "say", url: m.url, speaker: m.speaker });
@@ -2214,7 +2222,7 @@ function connect() {
       $("#log").replaceChildren(); $("#start").disabled = false; $("#voice").hidden = true; $("#roll").replaceChildren(); $("#roll").hidden = true;
     }
     else if (m.type === "thinking") $("#thinking").hidden = !m.on;
-    else if (m.type === "error") { addLine("error", "Problème", m.text, 0, m.ts); $("#mic-status").textContent = m.text; }
+    else if (m.type === "error") { addLine("error", t("misc.problem"), m.text, 0, m.ts); $("#mic-status").textContent = m.text; }
   };
 }
 function send(obj) { if (ws?.readyState === 1) ws.send(JSON.stringify(obj)); }
@@ -2225,9 +2233,9 @@ function thingMenu(name, x, y) {
   const o = (state.carte?.objets || []).find(t => t.nom === name);
   if (!o) return;
   const can = !PROJECTOR && device.mine().length > 0;
-  const menu = el("div", { id: "thing-menu", role: "menu" }, el("b", { textContent: o.nom[0].toUpperCase() + o.nom.slice(1) }), el("small", { textContent: o.etat }),
+  const menu = el("div", { id: "thing-menu", role: "menu" }, el("b", { textContent: rn(o.nom) }), el("small", { textContent: rn(o.etat) }),
     ...(can ? o.gestes : []).map(g => {
-      const b = el("button", { type: "button", role: "menuitem", textContent: g.replace(/ (de|sur|à|derrière|avec|par|dans|sous)$/, "") });
+      const b = el("button", { type: "button", role: "menuitem", textContent: rn(g.replace(/ (de|sur|à|derrière|avec|par|dans|sous)$/, "")) });
       b.onclick = () => { closeThingMenu(); audio.unlock(); say(`${g} « ${o.nom} ».`); };
       return b;
     }));
@@ -2287,7 +2295,7 @@ async function micStart() {
     await micOpen();
   } catch (e) {
     mic.down = false;
-    $("#mic-status").textContent = "Micro refusé ou absent. Autorisez le micro pour cette page, ou écrivez.";
+    $("#mic-status").textContent = t("voice.mic_refused_or_type");
     return;
   }
   if (!mic.down) return;
@@ -2299,7 +2307,7 @@ async function micStart() {
   clearInterval(mic.watch);
   mic.watch = setInterval(() => { const now = micLevel(); mic.peak = Math.max(mic.peak, now); $("#mic").style.setProperty("--level", Math.min(1, now * 1.6).toFixed(2)); }, 60);
   $("#mic").classList.add("rec");
-  $(".mic-label").textContent = "Je vous écoute";
+  $(".mic-label").textContent = t("voice.listening");
   $("#mic-status").textContent = "";
 }
 function micStop() {
@@ -2308,7 +2316,7 @@ function micStop() {
   clearInterval(mic.watch);
   $("#mic").classList.remove("rec");
   $("#mic").style.removeProperty("--level");
-  $(".mic-label").textContent = "Maintenir pour parler";
+  $(".mic-label").textContent = t("voice.hold_to_speak");
   if (mic.rec?.state === "recording") mic.rec.stop();
 }
 const MIC_QUIET = 0.06;                    // under this peak the microphone caught next to nothing
@@ -2320,16 +2328,16 @@ async function micHeard(blob) {            // the words of a recording, or "" wh
 }
 async function micSend() {
   const blob = new Blob(mic.chunks, { type: mic.rec.mimeType });
-  if (blob.size < 2000) { $("#mic-status").textContent = "Trop court : maintenez le bouton pendant que vous parlez."; return; }
-  $("#mic-status").textContent = "Transcription";
+  if (blob.size < 2000) { $("#mic-status").textContent = t("voice.too_short"); return; }
+  $("#mic-status").textContent = t("voice.transcribing");
   try {
     const text = await micHeard(blob);
     if (text) { $("#mic-status").textContent = ""; say(text); }
     else $("#mic-status").textContent = mic.peak < MIC_QUIET
-      ? "Le micro n'a presque rien capté. Vérifiez le micro choisi et sa sensibilité dans Réglages, puis recommencez."
-      : "Je n'ai pas compris. Parlez un peu plus fort ou plus près, et recommencez.";
+      ? t("voice.mic_quiet")
+      : t("voice.not_understood");
   } catch {
-    $("#mic-status").textContent = "La transcription a échoué. Écrivez votre action, ou recommencez.";
+    $("#mic-status").textContent = t("voice.transcription_failed");
   }
 }
 /* Réglages, Micro: which microphone, how loud, a live meter and a real test (record, play back, show what was understood). */
@@ -2338,13 +2346,13 @@ const micSetup = {
   async devices() {
     const box = $("#mic-device"), list = (await navigator.mediaDevices.enumerateDevices()).filter(d => d.kind === "audioinput" && d.deviceId !== "communications");
     const chosen = micPref.get("device", "");
-    box.replaceChildren(el("option", { value: "", textContent: "Micro par défaut de cet appareil" }),
-      ...list.filter(d => d.deviceId !== "default").map((d, i) => el("option", { value: d.deviceId, textContent: d.label || `Micro ${i + 1}` })));
+    box.replaceChildren(el("option", { value: "", textContent: t("voice.default_device") }),
+      ...list.filter(d => d.deviceId !== "default").map((d, i) => el("option", { value: d.deviceId, textContent: d.label || t("voice.mic_n", {n: i + 1}) })));
     box.value = [...box.options].some(o => o.value === chosen) ? chosen : "";
   },
   async start() {                          // open the microphone and run the meter while the drawer is open
     const note = $("#mic-test-result");
-    try { await micOpen(); } catch { note.textContent = "Micro refusé ou absent : autorisez le micro pour cette page dans le navigateur."; return false; }
+    try { await micOpen(); } catch { note.textContent = t("voice.mic_denied"); return false; }
     await this.devices();
     cancelAnimationFrame(this.loop);
     let held = 0;
@@ -2370,7 +2378,7 @@ const micSetup = {
     rec.onstop = async () => {
       clearInterval(watch);
       const blob = new Blob(chunks, { type: rec.mimeType }), level = Math.round(Math.min(1, peak) * 100);
-      note.textContent = "Réécoute, puis transcription";
+      note.textContent = t("voice.playback_then_transcribe");
       const play = new Audio(URL.createObjectURL(blob));
       play.volume = 1;
       play.play().catch(() => {});
@@ -2378,16 +2386,16 @@ const micSetup = {
       try { text = await micHeard(blob); } catch { text = null; }
       btn.disabled = false;
       note.className = "small " + (text ? "ok" : "warn");
-      note.textContent = text === null ? "La transcription a échoué : la table ne répond pas."
-        : text ? `Entendu : « ${text} » (niveau maximum ${level} %).`
-        : peak < MIC_QUIET ? `Presque aucun son capté (niveau maximum ${level} %). Choisissez un autre micro ou montez la sensibilité.`
-        : `Du son a été capté (niveau maximum ${level} %) mais aucun mot reconnu. Parlez plus près du micro.`;
+      note.textContent = text === null ? t("voice.server_no_response")
+        : text ? t("voice.heard", {text: text, level: level})
+        : peak < MIC_QUIET ? t("voice.almost_no_sound", {level: level})
+        : t("voice.sound_no_words", {level: level});
     };
     let left = 4;
     note.className = "small muted";
-    note.textContent = `Parlez maintenant : ${left} secondes`;
+    note.textContent = tn("voice.speak_now_seconds", left, {n: left});
     rec.start();
-    const count = setInterval(() => { left -= 1; if (left > 0) note.textContent = `Parlez maintenant : ${left} secondes`; else { clearInterval(count); rec.stop(); } }, 1000);
+    const count = setInterval(() => { left -= 1; if (left > 0) note.textContent = tn("voice.speak_now_seconds", left, {n: left}); else { clearInterval(count); rec.stop(); } }, 1000);
   },
   init() {
     if (!$("#mic-device")) return;
@@ -2432,16 +2440,16 @@ function applyEditLock() {
   if (!note) { note = el("p", { id: "edit-lock", className: "hint" }); $("#sheet-tabs").before(note); }
   note.hidden = !locked;
   if (locked) {
-    const open = el("button", { type: "button", className: "link", textContent: "Déverrouiller (maître de table)" });
+    const open = el("button", { type: "button", className: "link", textContent: t("sheet.unlock_master") });
     open.onclick = async () => {
-      const code = prompt("Code du maître de table");
+      const code = prompt(t("sheet.master_code"));
       if (!code) return;
       const r = await fetch("/api/unlock", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ code }) }).catch(() => null);
       if (r?.ok) { editFree = true; masterCode = code; applyEditLock(); }
-      else note.firstChild.textContent = r?.status === 404 ? "Aucun code de table n'est défini : l'édition libre n'est pas disponible. " : "Code refusé. ";
+      else note.firstChild.textContent = r?.status === 404 ? t("sheet.no_master_code") : t("sheet.code_refused");
     };
-    note.replaceChildren(document.createTextNode(made ? "Cette fiche suit les règles : vous choisissez, les nombres se calculent tout seuls. Ce qui n'existe pas dans les livres, seul le maître du jeu peut le donner. "
-      : "Création : choisissez l'espèce, la classe, l'historique et les caractéristiques ; le reste se calcule tout seul. "), open);
+    note.replaceChildren(document.createTextNode(made ? t("sheet.follows_rules")
+      : t("sheet.creation_instructions")), open);
   }
 }
 const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "perso";
@@ -2449,18 +2457,18 @@ const mod = v => Math.floor((Number(v) - 10) / 2);
 
 function buildSheetForm() {
   $("#abilities").replaceChildren(...ABILITIES.map(([k, label]) => el("div", { className: "ability" },
-    el("b", { textContent: label }),
-    el("input", { type: "number", name: "car_" + k, min: 1, max: 30, value: 10, ariaLabel: label, oninput: updateMods }),
+    el("b", { textContent: rn(label) }),
+    el("input", { type: "number", name: "car_" + k, min: 1, max: 30, value: 10, ariaLabel: rn(label), oninput: updateMods }),
     el("span", { className: "mod", id: "mod_" + k, textContent: "+0" }),
-    el("label", {}, el("input", { type: "checkbox", name: "save_" + k }), "sauvegarde"))));
+    el("label", {}, el("input", { type: "checkbox", name: "save_" + k }), t("sheet.save")))));
   $("#skills").replaceChildren(...SKILLS.map(s => {
-    const b = el("button", { type: "button", textContent: s });
+    const b = el("button", { type: "button", textContent: rn(s) });
     b.dataset.skill = s; b.dataset.level = 0;
     b.onclick = () => { b.dataset.level = (Number(b.dataset.level) + 1) % 3; calc(); };
     return b;
   }));
   $("#slots").replaceChildren(...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n =>
-    el("label", {}, `Niveau ${n}`, el("input", { type: "number", name: "slot_" + n, min: 0, max: 9, value: 0 }))));
+    el("label", {}, t("sheet.spell_level", {level: n}), el("input", { type: "number", name: "slot_" + n, min: 0, max: 9, value: 0 }))));
 }
 /* Train de vie: one card for each way of living, with what it costs, what it opens and what it risks; the purse says how long it lasts.
    The choice is kept in the form's own field, so nothing changes in what is saved. */
@@ -2469,16 +2477,16 @@ async function buildLifestyles() {
   const f = $("#sheet-form"), box = $("#lifestyles");
   if (!box) return;
   try { lifestyles ||= await (await fetch("/static/lifestyles.json")).json(); } catch { $("#lifestyle-box").hidden = true; $('[name="train_de_vie"]', f).closest("label").hidden = false; return; }
-  $("#lifestyle-rule").textContent = lifestyles.regle;
+  $("#lifestyle-rule").textContent = rn(lifestyles.regle);
   const purse = () => (Number(f.elements.po.value) || 0) * 100 + (Number(f.elements.pa.value) || 0) * 10 + (Number(f.elements.pc.value) || 0);
-  const lasts = l => l.prix_pc ? (d => d >= 1 ? `Votre bourse tient ${d > 365 ? "plus d'un an" : d + (d > 1 ? " jours" : " jour")}` : "Votre bourse ne paie pas une journée")(Math.floor(purse() / l.prix_pc)) : "";
+  const lasts = l => l.prix_pc ? (d => d >= 1 ? t("sheet.purse_duration", {days: d}) : t("sheet.purse_insufficient"))(Math.floor(purse() / l.prix_pc)) : "";
   const chosen = f.elements.train_de_vie.value;
   box.replaceChildren(...lifestyles.trains.map(l => {
     const on = l.valeur === chosen, b = el("button", { type: "button", className: "lifestyle" + (on ? " on" : "") },
-      el("span", { className: "head" }, el("b", { textContent: l.nom }), el("small", { textContent: l.prix })),
-      el("p", { textContent: l.vie }),
-      el("ul", { className: "plus" }, ...l.atouts.map(x => el("li", { textContent: x }))),
-      el("ul", { className: "minus" }, ...l.risques.map(x => el("li", { textContent: x }))),
+      el("span", { className: "head" }, el("b", { textContent: rn(l.nom) }), el("small", { textContent: rn(l.prix) })),
+      el("p", { textContent: rn(l.vie) }),
+      el("ul", { className: "plus" }, ...l.atouts.map(x => el("li", { textContent: rn(x) }))),
+      el("ul", { className: "minus" }, ...l.risques.map(x => el("li", { textContent: rn(x) }))),
       ...(lasts(l) ? [el("small", { className: "lasts", textContent: lasts(l) })] : []));
     b.setAttribute("role", "radio");
     b.setAttribute("aria-checked", String(on));
@@ -2489,14 +2497,14 @@ async function buildLifestyles() {
 }
 function buildPortraits(selected) {       // the chosen face shown large; the whole choice opens only when asked for
   const show = p => { $("#portrait-big").src = ART + (p || "tok_inconnu.jpg"); buildPortraits.now = p || ""; $("#fig-redo").hidden = !p; window.figView?.show(p); };
-  const open = on => { $("#portraits").hidden = !on; $("#portrait-edit").setAttribute("aria-expanded", String(on)); $("#portrait-edit").textContent = on ? "Fermer le choix" : "Choisir un portrait"; };
+  const open = on => { $("#portraits").hidden = !on; $("#portrait-edit").setAttribute("aria-expanded", String(on)); $("#portrait-edit").textContent = on ? t("portrait.close_choice") : t("portrait.choose_a_portrait"); };
   $("#portraits").replaceChildren(...(portraits.length ? portraits.map(p => {
-    const b = el("button", { type: "button", title: "Choisir ce portrait" }, el("img", { src: ART + p, alt: "", loading: "lazy" }));
+    const b = el("button", { type: "button", title: t("sheet.choose_portrait") }, el("img", { src: ART + p, alt: "", loading: "lazy" }));
     b.dataset.portrait = p;
     b.setAttribute("aria-pressed", p === selected);
     b.onclick = () => { for (const x of $$("#portraits button")) x.setAttribute("aria-pressed", x === b); show(p); open(false); };
     return b;
-  }) : [el("span", { className: "muted small", textContent: "Aucun portrait disponible pour l'instant." })]));
+  }) : [el("span", { className: "muted small", textContent: t("sheet.no_portraits") })]));
   show(selected);
   open(false);
   $("#portrait-edit").hidden = !portraits.length;
@@ -2513,7 +2521,7 @@ const story = {
   talk: [], busy: false,
   open(on) {
     $("#story").hidden = !on; $("#story-open").setAttribute("aria-expanded", String(on));
-    $("#story-open").textContent = on ? "Fermer l'assistant" : "Écrire son histoire avec l'assistant";
+    $("#story-open").textContent = on ? t("misc.close_assistant") : t("sheet.write_history");
     if (on && !this.talk.length) this.turn();
     if (on) $("#story-input").focus();
   },
@@ -2541,16 +2549,16 @@ const story = {
     $("#story-log").replaceChildren(...this.talk.map(m => {
       const li = el("li", { className: m.qui }, el("p", { textContent: m.texte }));
       if (m.histoire) {
-        const use = el("button", { type: "button", className: "primary", textContent: "Mettre dans la fiche" });
-        use.onclick = () => { const box = $("#sheet-form").elements.histoire; box.value = m.histoire; box.dispatchEvent(new Event("input", { bubbles: true })); $("#story-status").textContent = "Histoire mise dans la fiche. Enregistrez la fiche pour la garder."; box.focus(); };
+        const use = el("button", { type: "button", className: "primary", textContent: t("sheet.put_in_sheet") });
+        use.onclick = () => { const box = $("#sheet-form").elements.histoire; box.value = m.histoire; box.dispatchEvent(new Event("input", { bubbles: true })); $("#story-status").textContent = t("sheet.history_saved"); box.focus(); };
         li.append(el("blockquote", { textContent: m.histoire }), use);
       }
       return li;
     }));
     $("#story-picks").replaceChildren(...picks.map(t => { const b = el("button", { type: "button", textContent: t }); b.onclick = () => this.say(t); return b; }),
-      ...(picks.length ? [(() => { const b = el("button", { type: "button", className: "quiet", textContent: "Invente pour moi" }); b.onclick = () => this.say("Invente pour moi, et écris l'histoire."); return b; })()] : []));
+      ...(picks.length ? [(() => { const b = el("button", { type: "button", className: "quiet", textContent: t("sheet.invent_for_me") }); b.onclick = () => this.say(L10N.proto("sheet.invent_and_write")); return b; })()] : []));
     $("#story-send").disabled = $("#story-input").disabled = this.busy;
-    $("#story-status").textContent = this.busy ? "L'assistant réfléchit, quelques secondes…" : this.failed ? "L'assistant n'a pas répondu. Renvoyez votre réponse, ou réessayez dans un instant." : last?.histoire ? "Demandez un changement (« plus court », « sans le frère »…) ou mettez-la dans la fiche." : "";
+    $("#story-status").textContent = this.busy ? t("sheet.assistant_thinking") : this.failed ? t("sheet.assistant_no_response") : last?.histoire ? t("sheet.ask_change_or_put") : "";
     $("#story-log").lastElementChild?.scrollIntoView({ block: "nearest" });
   },
 };
@@ -2562,10 +2570,10 @@ const studio = {
   show(on) {
     $("#studio").hidden = !on;
     $("#studio-open").setAttribute("aria-expanded", String(on));
-    $("#studio-open").textContent = on && !this.from ? "Fermer la création" : "Créer mon portrait";
+    $("#studio-open").textContent = on && !this.from ? t("portrait.close_creation") : t("sheet.create_portrait");
     if (!on) { this.from = null; return this.leave(); }
     const a = this.ask();
-    $("#studio-from").textContent = a.espece || a.classe ? `D'après la fiche : ${[a.espece, a.classe].filter(Boolean).join(", ")}. Changez-les dans la fiche pour un autre personnage.` : "Indiquez d'abord l'espèce et la classe dans la fiche : le portrait en dépend.";
+    $("#studio-from").textContent = a.espece || a.classe ? t("sheet.portrait_from_sheet", {species_class: [rn(a.espece), rn(a.classe)].filter(Boolean).join(", ")}) : t("sheet.set_species_class_first");
     this.paint();
   },
   leave() {                                  // a try nobody kept is thrown away
@@ -2598,28 +2606,28 @@ const studio = {
     $("#studio-tries").hidden = list.length < 2;
     $("#studio-tries").className = "studio-tries" + (kept ? " bodies" : "");
     $("#studio-tries").replaceChildren(...list.map((src, n) => {
-      const b = el("button", { type: "button", title: `Revenir à l'essai ${n + 1}`, disabled: busy }, el("img", { src: ART + src, alt: `Essai ${n + 1}` }));
+      const b = el("button", { type: "button", title: t("sheet.back_to_try", {n: n + 1}), disabled: busy }, el("img", { src: ART + src, alt: t("sheet.try_n", {n: n + 1}) }));
       b.setAttribute("role", "radio"); b.setAttribute("aria-checked", String(n === chosen));
       b.onclick = () => this.pick(n);
       return b;
     }));
     $("#studio-make").disabled = busy; $("#studio-keep").disabled = busy;
     $("#studio-keep").hidden = kept || !tries.length || j.etat === "portrait" && !tries.length;
-    $("#studio-make").textContent = kept ? "Refaire la figurine" : tries.length ? "Refaire le portrait" : "Créer le portrait";
+    $("#studio-make").textContent = kept ? t("sheet.remake_figurine") : tries.length ? t("sheet.remake_portrait") : t("portrait.create_portrait");
     $("#studio-make").classList.toggle("primary", !tries.length);
     $("#studio-keep").classList.toggle("primary", !kept && tries.length > 0);
     $("#studio-status").textContent = {
-      portrait: "Le portrait se dessine, quelques secondes…",
-      pret: tries.length > 1 ? "Gardez l'essai choisi, revenez à un autre en le touchant, ou changez la description et refaites-le." : "Voici le portrait. Gardez-le, ou changez la description et refaites-le.",
-      figurine: figs.length || this.from ? "Une autre figurine se fabrique, environ une minute…" : "Portrait gardé. La figurine se fabrique à partir de lui, environ une minute…",
-      fini: figs.length > 1 ? "Figurine prête. Celle qui est choisie ira sur la carte ; touchez-en une autre pour y revenir." : "Figurine prête. Pour la changer, modifiez la description et refaites-la.",
-      erreur: "La création a échoué (" + (j.erreur || "raison inconnue") + "). Réessayez.",
-    }[j.etat] || (this.from ? "Dites ce qui doit changer (taille, tenue, arme, posture…), puis refaites la figurine. Le portrait ne change pas, et l'ancienne figurine reste au choix." : "");
+      portrait: t("sheet.portrait_drawing"),
+      pret: tries.length > 1 ? t("sheet.choose_or_change_portrait") : t("sheet.portrait_ready"),
+      figurine: figs.length || this.from ? t("sheet.figurine_making") : t("sheet.figurine_from_portrait"),
+      fini: figs.length > 1 ? t("sheet.figurine_ready_choose") : t("sheet.figurine_ready_modify"),
+      erreur: t("sheet.creation_failed", {reason: j.erreur || t("misc.unknown_reason")}),
+    }[j.etat] || (this.from ? t("sheet.modify_figurine_desc") : "");
     if (j.portrait && !portraits.includes(j.portrait)) {              // the kept portrait joins the choice, chosen
       portraits.push(j.portrait); portraits.sort();
       const job = this.job; this.job = null;                     // rebuilding the choice closes the panel: keep this job through it
       buildPortraits(j.portrait);
-      this.job = job; $("#studio").hidden = false; $("#studio-open").setAttribute("aria-expanded", "true"); $("#studio-open").textContent = "Fermer la création";
+      this.job = job; $("#studio").hidden = false; $("#studio-open").setAttribute("aria-expanded", "true"); $("#studio-open").textContent = t("portrait.close_creation");
       this.paint();
     }
   },
@@ -2635,10 +2643,10 @@ function updateMods() {
 }
 function attackRow(a = {}) {
   const row = el("div", { className: "attack" },
-    el("input", { placeholder: "Épée longue", value: a.nom || "", ariaLabel: "Nom de l'attaque" }),
-    el("input", { placeholder: "+5", value: a.bonus || "", ariaLabel: "Bonus pour toucher" }),
-    el("input", { placeholder: "1d8+3 tranchant", value: a.degats || "", ariaLabel: "Dégâts" }),
-    el("button", { type: "button", textContent: "Retirer", onclick: () => row.remove() }));
+    el("input", { placeholder: t("sheet.sword_example"), value: a.nom || "", ariaLabel: t("sheet.attack_name") }),
+    el("input", { placeholder: t("sheet.bonus_example"), value: a.bonus || "", ariaLabel: t("sheet.attack_bonus") }),
+    el("input", { placeholder: t("sheet.damage_example"), value: a.degats || "", ariaLabel: t("sheet.damage") }),
+    el("button", { type: "button", textContent: t("misc.remove"), onclick: () => row.remove() }));
   return row;
 }
 // ---- equipment: official list, the table's own items, free text for the rest ----
@@ -2665,18 +2673,18 @@ function renderGearBar() {
   if (bar.dataset.sign === sign) return;
   bar.dataset.sign = sign;
   bar.hidden = rows.length < 2;
-  bar.replaceChildren(el("div", { className: "bag-chips" }, chip("", `Tout ${rows.length}`), ...kinds.map(k => chip(k.label, `${k.label} ${rows.filter(r => itemKind(r.item).label === k.label).length}`)), ...(selling.length ? [chip("$", `À vendre ${selling.length}`)] : [])),
-    el("div", { className: "gear-sorts" }, el("small", { textContent: "Trier :" }), sort("par nom", r => fold(r.item.nom)), sort("par type", r => itemKind(r.item).label + " " + fold(r.item.nom))));
+  bar.replaceChildren(el("div", { className: "bag-chips" }, chip("", t("sheet.all_items", {count: rows.length})), ...kinds.map(k => chip(k.label, t("sheet.item_kind_count", {kind: k.label, count: rows.filter(r => itemKind(r.item).label === k.label).length}))), ...(selling.length ? [chip("$", t("sheet.to_sell_count", {count: selling.length}))] : [])),
+    el("div", { className: "gear-sorts" }, el("small", { textContent: t("sheet.sort_colon") }), sort(t("sheet.sort_by_name"), r => fold(r.item.nom)), sort(t("sheet.sort_by_type"), r => itemKind(r.item).label + " " + fold(r.item.nom))));
 }
 function itemRow(it) {
-  const sell = el("button", { type: "button", className: "item-sell" + (it.vendre ? " on" : ""), title: "Marquer pour vendre", ariaLabel: "Marquer pour vendre " + it.nom }, icon("coin"));
+  const sell = el("button", { type: "button", className: "item-sell" + (it.vendre ? " on" : ""), title: t("sheet.mark_to_sell"), ariaLabel: t("sheet.mark_to_sell_item", {item: rn(it.nom)}) }, icon("coin"));
   sell.setAttribute("aria-pressed", String(!!it.vendre));
   sell.onclick = () => { if (it.vendre) delete it.vendre; else it.vendre = true; sell.classList.toggle("on", !!it.vendre); sell.setAttribute("aria-pressed", String(!!it.vendre)); row.classList.toggle("selling", !!it.vendre); renderGearBar(); };
   const where = formWhere(it);
   const row = el("div", { className: "item" + (it.vendre ? " selling" : "") }, icon(itemIcon(it)),
-    el("span", { className: "item-name" }, el("strong", { textContent: it.nom }), el("small", { textContent: it.detail || "" })),
-    where, el("input", { type: "number", min: 1, max: 9999, value: it.qte || 1, ariaLabel: "Quantité de " + it.nom }), sell,
-    el("button", { type: "button", textContent: "Retirer", onclick: () => { row.remove(); armorHint(true); } }));
+    el("span", { className: "item-name" }, el("strong", { textContent: rn(it.nom) }), el("small", { textContent: rn(it.detail) || "" })),
+    where, el("input", { type: "number", min: 1, max: 9999, value: it.qte || 1, ariaLabel: t("sheet.quantity_of_item", {item: rn(it.nom)}) }), sell,
+    el("button", { type: "button", textContent: t("misc.remove"), onclick: () => { row.remove(); armorHint(true); } }));
   row.item = it;
   return row;
 }
@@ -2687,11 +2695,11 @@ function formWhere(it) {
     const slots = catalog.length ? slotsFor(it) : [];
     if (!slots.length) return void box.replaceChildren();
     const f = $("#sheet-form"), ok = trained({ classe: f.elements.classe?.value || "", capacites: f.elements.capacites?.value || "" }, it);
-    const sel = el("select", { ariaLabel: "Où est porté : " + it.nom }, el("option", { value: "", textContent: "dans le sac" }),
+    const sel = el("select", { ariaLabel: t("sheet.where_worn", {item: rn(it.nom)}) }, el("option", { value: "", textContent: t("sheet.in_bag") }),
       ...slots.map(k => el("option", { value: k, textContent: SLOTS.find(x => x[0] === k)[1].toLowerCase() })));
     sel.value = it.porte || "";
     sel.onchange = () => formWear(it, sel.value);
-    box.replaceChildren(sel, ...(ok === null ? [] : [el("small", { className: "trained " + (ok ? "yes" : "no"), textContent: ok ? "maîtrisé" : "non maîtrisé" })]));
+    box.replaceChildren(sel, ...(ok === null ? [] : [el("small", { className: "trained " + (ok ? "yes" : "no"), textContent: ok ? t("sheet.proficient") : t("sheet.not_proficient") })]));
   };
   box.draw();
   return box;
@@ -2744,12 +2752,12 @@ function searchItems(q) {
   const rank = i => fold(i.nom).startsWith(k) ? 0 : fold(i.nom).includes(k) ? 1 : 2;
   const hits = catalog.filter(i => fold(i.nom).includes(k) || fold(i.en).includes(k) || fold(i.cat).includes(k)).sort((a, b) => rank(a) - rank(b)).slice(0, 8);
   box.replaceChildren(...hits.map(i => {
-    const b = el("button", { type: "button" }, el("strong", { textContent: i.nom }),
-      el("small", { textContent: [i.maison ? "Objet maison" : i.cat, i.detail].filter(Boolean).join(", ") }));
+    const b = el("button", { type: "button" }, el("strong", { textContent: rn(i.nom) }),
+      el("small", { textContent: [i.maison ? t("inventory.homebrew_item") : rn(i.cat), rn(i.detail)].filter(Boolean).join(", ") }));
     b.onclick = () => addItem(i);
     return el("li", {}, b);
   }));
-  if (!hits.length) box.replaceChildren(el("li", { className: "muted small", textContent: editFree ? "Rien à ce nom dans la liste. Notez-le dans « Autres objets », ou créez-le dans les objets maison." : "Rien à ce nom dans les livres. Un objet qui n'y est pas, seul le maître du jeu peut le donner." }));
+  if (!hits.length) box.replaceChildren(el("li", { className: "muted small", textContent: editFree ? t("inventory.search_not_found_free") : t("inventory.search_not_found_official") }));
   box.hidden = false;
 }
 function armorHint(touched) {            // touched: the player has just put armour in or out of the bag
@@ -2762,20 +2770,20 @@ function armorHint(touched) {            // touched: the player has just put arm
   let ca;
   if (armor) {
     ca = Number(G(armor).ca) + (G(armor).dex === "oui" ? dex : G(armor).dex === "max2" ? Math.min(dex, 2) : 0);
-    parts.push(armor.nom.toLowerCase());
-    if (/(^|\n)\s*defense\b/.test(feats)) { ca += 1; parts.push("le style Défense"); }      // +1 while wearing armour
-  } else if (cls === "barbare" && feats.includes("defense sans armure")) { ca = 10 + dex + abilityMod("CON"); parts.push("la défense sans armure"); }
-  else if (cls === "moine" && feats.includes("defense sans armure") && !shield) { ca = 10 + dex + abilityMod("SAG"); parts.push("la défense sans armure"); }
+    parts.push(rn(armor.nom).toLowerCase());
+    if (/(^|\n)\s*defense\b/.test(feats)) { ca += 1; parts.push(t("sheet.defense_style")); }      // +1 while wearing armour
+  } else if (cls === "barbare" && feats.includes("defense sans armure")) { ca = 10 + dex + abilityMod("CON"); parts.push(t("sheet.unarmored_defense_hint")); }
+  else if (cls === "moine" && feats.includes("defense sans armure") && !shield) { ca = 10 + dex + abilityMod("SAG"); parts.push(t("sheet.unarmored_defense_hint")); }
   else ca = 10 + dex;
-  if (shield && !(said && catalog.length && trained({ classe: f.elements.classe.value, capacites: f.elements.capacites.value }, shield) === false)) { ca += Number(G(shield).ca ?? 2); parts.push(shield.nom.toLowerCase()); }
-  for (const n of ["Anneau de protection", "Cape de protection"]) if (owns(n)) { ca += 1; parts.push(n.toLowerCase()); }
-  if (!armor && !shield && owns("Bracelets de défense")) { ca += 2; parts.push("bracelets de défense"); }
+  if (shield && !(said && catalog.length && trained({ classe: f.elements.classe.value, capacites: f.elements.capacites.value }, shield) === false)) { ca += Number(G(shield).ca ?? 2); parts.push(rn(shield.nom).toLowerCase()); }
+  for (const n of ["Anneau de protection", "Cape de protection"]) if (owns(n)) { ca += 1; parts.push(rn(n).toLowerCase()); }
+  if (!armor && !shield && owns("Bracelets de défense")) { ca += 2; parts.push(t("sheet.bracers_hint")); }
   if (!parts.length) { if (touched === true && !editFree) f.elements.ca.value = ca; hint.hidden = true; return; }      // nothing worn any more: back to 10 + Dexterity
   hint.hidden = Number(f.elements.ca.value) === ca;
   hint.dataset.ca = ca;
   if (!editFree && !hint.hidden) { f.elements.ca.value = ca; hint.hidden = true; }
-  const list = parts.length > 1 ? parts.slice(0, -1).join(", ") + " et " + parts[parts.length - 1] : parts[0];
-  $("span", hint).textContent = `Avec ${list}, la classe d'armure serait de ${ca}.`;
+  const list = parts.length > 1 ? parts.slice(0, -1).join(", ") + t("misc.and_join") + parts[parts.length - 1] : parts[0];
+  $("span", hint).textContent = t("sheet.armor_class_would_be", {list: list, ca: ca});
 }
 let options = { classes: [], especes: [], historiques: [] };
 let classLevels = {}, subclassLevels = {}, classFeatures = {}, featAbilities = {}, adventureList = [];
@@ -2798,15 +2806,15 @@ let campaigns = [];
 async function loadCampaigns() {
   try { const r = await fetch("/api/campaigns"); campaigns = r.ok ? await r.json() : []; } catch { campaigns = []; }
   const sel = $("#campaign"), keep = sel.value;
-  sel.replaceChildren(el("option", { value: "", textContent: "Partie unique, sans mémoire" }),
-    ...campaigns.map(c => el("option", { value: c.id, textContent: `${c.nom} (${c.seances.length ? c.seances.length + (c.seances.length > 1 ? " séances jouées" : " séance jouée") : "pas encore jouée"})` })),
-    el("option", { value: "+", textContent: "Nouvelle campagne…" }));
+  sel.replaceChildren(el("option", { value: "", textContent: t("campaign.single_game") }),
+    ...campaigns.map(c => el("option", { value: c.id, textContent: `${c.nom} (${c.seances.length ? tn("campaign.sessions_played", c.seances.length) : t("campaign.not_played_yet_lower")})` })),
+    el("option", { value: "+", textContent: t("campaign.new_campaign") }));
   sel.value = [...sel.options].some(o => o.value === keep) ? keep : "";
   renderCampaign();
 }
 /* The games one can take up, as cards: the name, the adventure, when it was last played and by whom, where it stopped. */
 function campaignCards() {
-  const sel = $("#campaign"), day = d => new Date(d.replace(" ", "T")).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+  const sel = $("#campaign"), day = d => new Date(d.replace(" ", "T")).toLocaleDateString(L10N.lang === "en" ? "en-GB" : "fr-FR", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
   const card = (value, title, lines, extra = []) => {
     const b = el("button", { type: "button", className: "camp-card" + (sel.value === value ? " on" : ""), role: "radio" }, el("b", { textContent: title }), ...lines.filter(Boolean).map(t => el("small", { textContent: t })), ...extra);
     b.dataset.id = value; b.setAttribute("aria-checked", String(sel.value === value));
@@ -2814,11 +2822,11 @@ function campaignCards() {
     return b;
   };
   const erase = c => {            // asked twice; the file is put aside on the server, not destroyed
-    const b = el("button", { type: "button", className: "camp-erase", textContent: "Effacer", title: `Effacer « ${c.nom} » de la liste` });
+    const b = el("button", { type: "button", className: "camp-erase", textContent: t("misc.erase"), title: t("campaign.erase_from_list", {name: c.nom}) });
     b.onclick = async () => {
-      if (!confirm(`Effacer la partie « ${c.nom} » (${c.seances.length} séance${c.seances.length > 1 ? "s" : ""}) ?\n\nElle disparaît de la liste. Le fichier est mis de côté sur l'ordinateur de la table, au cas où ce serait une erreur.`)) return;
+      if (!confirm(tn("campaign.erase_game_ask", c.seances.length, {name: c.nom}))) return;
       const r = await fetch("/api/campaigns/" + c.id, { method: "DELETE" }).catch(() => null);
-      if (!r?.ok) return void ($("#campaign-note").textContent = r?.status === 409 ? "Cette partie est en cours : terminez-la avant de l'effacer." : "La partie n'a pas pu être effacée. Réessayez.");
+      if (!r?.ok) return void ($("#campaign-note").textContent = r?.status === 409 ? t("campaign.game_in_progress") : t("campaign.erase_failed"));
       if (sel.value === c.id) sel.value = "";
       await loadCampaigns();
     };
@@ -2827,13 +2835,13 @@ function campaignCards() {
   $("#campaign-list").replaceChildren(
     ...campaigns.map(c => {
       const last = c.seances[c.seances.length - 1], adv = adventureList.find(a => a.id === c.aventure), who = last?.joueurs || [];
-      return el("div", { className: "camp-slot" }, erase(c), card(c.id, c.nom, [adv ? adv.title : "", last ? `${c.seances.length} séance${c.seances.length > 1 ? "s" : ""}, la dernière ${day(last.date)}` : "Pas encore jouée",
-        c.a_rattraper ? "Une séance n'a pas été clôturée : son journal sera écrit au démarrage" : last?.ou_on_en_est || ""],
-        who.length ? [el("span", { className: "camp-cast" }, ...who.map(p => el("span", { className: "camp-who", title: [p.classe, p.espece, p.niveau && `niveau ${p.niveau}`].filter(Boolean).join(", ") },
+      return el("div", { className: "camp-slot" }, erase(c), card(c.id, c.nom, [adv ? adv.title : "", last ? tn("campaign.sessions_last_date_display", c.seances.length, {date: day(last.date)}) : t("campaign.not_yet_played"),
+        c.a_rattraper ? t("campaign.unclosed_session") : last?.ou_on_en_est || ""],
+        who.length ? [el("span", { className: "camp-cast" }, ...who.map(p => el("span", { className: "camp-who", title: [rn(p.classe), rn(p.espece), p.niveau && t("sheet.level_label", {level: p.niveau})].filter(Boolean).join(", ") },
           el("img", { alt: "", src: ART + (p.portrait || "tok_inconnu.jpg") }), el("span", {}, el("b", { textContent: p.nom }), ...(p.joueur ? [el("small", { textContent: p.joueur })] : [])))))] : []));
     }),
-    card("", "Partie unique", ["Sans mémoire : le maître du jeu l'oublie une fois terminée"]),
-    card("+", "Nouvelle campagne", ["Un journal est écrit à chaque fin de séance, pour reprendre la fois suivante"]));
+    card("", t("campaign.single_game_title"), [t("campaign.no_memory")]),
+    card("+", t("campaign.new_campaign_title"), [t("campaign.journal_each_session")]));
 }
 /* The adventures as cards. The advised party is a suggestion: the GM scales the fights to who really sits down. */
 const span = (r, one, many) => !Array.isArray(r) ? "" : r[0] === r[1] ? `${r[0]} ${r[0] > 1 ? many : one}` : `${r[0]} à ${r[1]} ${many}`;
@@ -2841,7 +2849,7 @@ function adventureCards() {
   const sel = $("#adventure");
   $("#adventure-list").replaceChildren(...[...sel.options].map(o => {
     const a = adventureList.find(x => x.id === o.value) || {}, f = a.fiche || {}, on = sel.value === o.value;
-    const facts = [f.duree, span(f.joueurs, "joueur", "joueurs"), f.niveaux && (f.niveaux[0] === f.niveaux[1] ? `Niveau ${f.niveaux[0]}` : `Niveaux ${f.niveaux[0]} à ${f.niveaux[1]}`)].filter(Boolean);
+    const facts = [f.duree, (!Array.isArray(f.joueurs) ? "" : f.joueurs[0] === f.joueurs[1] ? tn("campaign.players_n", f.joueurs[0]) : t("campaign.players_range", {lo: f.joueurs[0], hi: f.joueurs[1]})), f.niveaux && (f.niveaux[0] === f.niveaux[1] ? t("campaign.level_n", {level: f.niveaux[0]}) : t("campaign.levels_range", {lo: f.niveaux[0], hi: f.niveaux[1]}))].filter(Boolean);
     const b = el("button", { type: "button", className: "adv-card" + (on ? " on" : ""), role: "radio", disabled: o.disabled || sel.disabled && !on },
       ...(f.image ? [Object.assign(el("img", { src: ART + f.image, alt: "", loading: "lazy" }), { style: f.cadrage ? `object-position: ${f.cadrage}` : "" })] : []),
       el("span", { className: "adv-text" }, el("b", { textContent: a.title || o.textContent }), ...(f.accroche ? [el("em", { textContent: f.accroche })] : []), ...(f.resume ? [el("small", { textContent: f.resume })] : []),
@@ -2854,18 +2862,18 @@ function adventureCards() {
   const f = (adventureList.find(x => x.id === sel.value) || {}).fiche || {}, party = characters.filter(c => device.seat.includes(c.id) || device.taken.includes(c.nom));
   const note = $("#party-note"), levels = party.map(c => +c.niveau || 1), lo = Math.min(...levels), hi = Math.max(...levels);
   note.classList.remove("off");
-  if (!party.length || !f.joueurs || !f.niveaux) return void (note.textContent = f.joueurs ? "Le nombre de joueurs et les niveaux sont des conseils : le maître du jeu ajuste les combats au groupe qui s'assoit." : "");
-  const who = `${party.length} personnage${party.length > 1 ? "s" : ""} ${lo === hi ? `de niveau ${lo}` : `de niveau ${lo} à ${hi}`}`;
+  if (!party.length || !f.joueurs || !f.niveaux) return void (note.textContent = f.joueurs ? t("campaign.advice_disclaimer") : "");
+  const who = (lo === hi ? tn("campaign.party_level", party.length, {level: lo}) : tn("campaign.party_levels", party.length, {lo, hi}));
   const few = party.length < f.joueurs[0], many = party.length > f.joueurs[1], low = lo < f.niveaux[0], high = hi > f.niveaux[1];
-  const why = [few && "moins de joueurs que conseillé", many && "plus de joueurs que conseillé", low && "un niveau plus bas que conseillé", high && "un niveau plus haut que conseillé"].filter(Boolean);
+  const why = [few && t("campaign.advice_too_few_players"), many && t("campaign.advice_too_many_players"), low && t("campaign.advice_level_too_low"), high && t("campaign.advice_level_too_high")].filter(Boolean);
   note.classList.toggle("off", why.length > 0);
-  note.textContent = why.length ? `À cette table : ${who}, soit ${why.join(" et ")}. Le maître du jeu ajustera les combats.` : `À cette table : ${who}. C'est ce que l'aventure conseille.`;
+  note.textContent = why.length ? t("campaign.party_mismatch", {party: who, reasons: why.join(t("misc.and_join"))}) : t("campaign.party_matches", {party: who});
 }
 /* A new campaign gets a name of its own at once, from the adventure chosen: the player changes it only if they wish. */
 function nameCampaign() {
   const box = $("#campaign-name");
   if ($("#campaign").value !== "+" || (box.value && box.value !== box.dataset.auto)) return;          // a name typed by hand is kept
-  const title = (adventureList.find(a => a.id === $("#adventure").value) || {}).title || "Nouvelle campagne";
+  const title = (adventureList.find(a => a.id === $("#adventure").value) || {}).title || t("campaign.new_adventure_default_title");
   const base = title.split(/, chapitre| : /)[0].trim().slice(0, 54), taken = campaigns.map(c => fold(c.nom));
   let name = base;
   for (let n = 2; taken.includes(fold(name)); n++) name = `${base} ${n}`;
@@ -2882,17 +2890,17 @@ function renderCampaign() {
   renderCampaign.last = v;
   adventureCards();
   nameCampaign();
-  $("#campaign-note").textContent = v === "" ? "Le maître du jeu oubliera cette partie une fois terminée."
-    : v === "+" ? "À la fin de chaque séance, le maître du jeu écrit un journal et s'en sert pour reprendre la fois suivante."
-    : c.a_rattraper ? "La dernière séance n'avait pas été clôturée : son journal sera écrit au démarrage, comptez une minute."
-    : c.seances.length ? `Séance ${c.seances.length + 1}. ${c.seances[c.seances.length - 1].ou_on_en_est || ""}` : "Première séance de cette campagne.";
-  if (next.length) $("#campaign-note").textContent += ` Pour passer au chapitre suivant, choisissez-le plus bas : ${next.map(a => a.title).join(", ")}.`;
-  $("#start").textContent = c && c.seances.length ? "Reprendre la campagne" : "Commencer la partie";
+  $("#campaign-note").textContent = v === "" ? t("campaign.gm_will_forget")
+    : v === "+" ? t("campaign.journal_at_session_end")
+    : c.a_rattraper ? t("campaign.journal_at_startup")
+    : c.seances.length ? t("campaign.session_n", {n: c.seances.length + 1, status: c.seances[c.seances.length - 1].ou_on_en_est || ""}) : t("campaign.first_session");
+  if (next.length) $("#campaign-note").textContent += t("campaign.next_chapter_hint", {chapters: next.map(a => a.title).join(", ")});
+  $("#start").textContent = c && c.seances.length ? t("campaign.resume") : t("campaign.start_game");
   $("#journal").hidden = !(c && c.seances.length);
   $("#journal-body").replaceChildren(...(c ? [...c.seances].reverse().map((s, i) => el("article", {},
-    el("h3", { textContent: `Séance ${c.seances.length - i}, ${new Date(s.date.replace(" ", "T")).toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" })}${s.titre ? " : " + s.titre : ""}` }),
+    el("h3", { textContent: t("campaign.session_heading", {n: c.seances.length - i, date: new Date(s.date.replace(" ", "T")).toLocaleDateString(L10N.lang === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" }), title: s.titre ? t("campaign.session_title_suffix", {title: s.titre}) : ""}) }),
     el("p", { textContent: s.resume || "" }),
-    ...((s.fils_ouverts || []).length ? [el("p", { className: "muted", textContent: "Reste en suspens : " + s.fils_ouverts.join(" ; ") })] : []))) : []));
+    ...((s.fils_ouverts || []).length ? [el("p", { className: "muted", textContent: t("campaign.open_threads", {threads: s.fils_ouverts.join(" ; ")}) })] : []))) : []));
 }
 function addFeat() {
   const pick = $("#feat-pick"), name = pick.value.trim(), box = $("#sheet-form").elements.capacites;
@@ -2907,11 +2915,11 @@ function addFeat() {
   renderFeatureCards();
 }
 // feats that give spells from outside the character's class
-const SPELL_FEATS = [["initie a la magie", "Initié à la magie : deux sorts mineurs et un sort de niveau 1 de la liste de clerc, de druide ou de magicien."],
-  ["touche par les fees", "Touché par les fées : Pas brumeux et un sort de niveau 1 de divination ou d'enchantement."],
-  ["touche par l'ombre", "Touché par l'ombre : Invisibilité et un sort de niveau 1 d'illusion ou de nécromancie."],
-  ["lanceur de rituels", "Lanceur de rituels : des sorts de niveau 1 portant la mention rituel."],
-  ["secrets magiques", "Secrets magiques : des sorts d'autres listes que celle du barde."]];
+const SPELL_FEATS = [["initie a la magie", t("spells.feat_note_magic_initiate")],
+  ["touche par les fees", t("spells.feat_note_fey_touched")],
+  ["touche par l'ombre", t("spells.feat_note_shadow_touched")],
+  ["lanceur de rituels", t("spells.feat_note_ritual_caster")],
+  ["secrets magiques", t("spells.feat_note_magical_secrets")]];
 function spellFeats() {
   const feats = fold($("#sheet-form").elements.capacites.value).replace(/’/g, "'");
   return SPELL_FEATS.filter(([k]) => feats.includes(k)).map(([, text]) => text);
@@ -2919,13 +2927,13 @@ function spellFeats() {
 function spellNote() {
   const notes = spellFeats(), f = $("#sheet-form"), note = $("#spell-note");
   note.hidden = !notes.length;
-  note.textContent = notes.join(" ") + (notes.length ? " La recherche montre les sorts de toutes les classes."
-    + (f.elements.sort_carac.value ? "" : " Choisissez la caractéristique d'incantation ci-dessus (Intelligence, Sagesse ou Charisme).") : "");
+  note.textContent = notes.join(" ") + (notes.length ? t("spells.search_all_classes")
+    + (f.elements.sort_carac.value ? "" : t("spells.choose_casting_ability")) : "");
 }
 /* ---- Numbers that follow from the rest of the sheet ----
    A field that still holds its computed value follows along when an ability, the level or a skill changes.
    A field the player set by hand is left alone: the difference is offered in a hint with one button. */
-const CALC_LABEL = { initiative: "initiative", perception_passive: "perception passive", pv_max: "points de vie", vitesse: "vitesse" };
+const CALC_LABEL = { initiative: t("sheet.calc_initiative"), perception_passive: t("sheet.calc_passive_perception"), pv_max: t("sheet.calc_hit_points"), vitesse: t("sheet.calc_speed") };
 const CALC_DEFAULT = { initiative: 0, perception_passive: 10, pv_max: 10, vitesse: 9 };
 let calcPrev = {};
 // hit points gained at every level besides the hit die and Constitution: the Tough feat, a dwarf, a draconic sorcerer
@@ -2976,8 +2984,8 @@ function calc(loading) {
   hint.hidden = !gaps.length;
   hint.gaps = gaps;
   if (!editFree && gaps.length && !calc.busy) { calc.busy = true; try { applyCalc(); } finally { calc.busy = false; } return; }      // nothing to accept by hand: the sheet follows the rules
-  $("span", hint).textContent = "D'après le reste de la fiche : " + gaps.map(([k, v]) => typeof k === "string"
-    ? `${CALC_LABEL[k]} ${k === "initiative" ? signed(v) : k === "vitesse" ? v.toLocaleString("fr-FR") + " m" : v}`
+  $("span", hint).textContent = t("sheet.according_to_rest_of_sheet") + gaps.map(([k, v]) => typeof k === "string"
+    ? `${CALC_LABEL[k]} ${k === "initiative" ? signed(v) : k === "vitesse" ? L10N.len(v) : v}`
     : `${$("input", k.row).value.trim()} ${v.bonus} (${v.degats})`).join(", ") + ".";
 }
 function applyCalc() {
@@ -2994,8 +3002,8 @@ let quick = null;
 async function openQuick() {
   quick = quick || await (await fetch("/static/quickstart.json")).json();
   const d = $("#quick"), f = $("#quick-form");
-  f.elements.classe.replaceChildren(...Object.keys(quick.classes).map(n => el("option", { textContent: n })));
-  f.elements.espece.replaceChildren(...(options.especes || []).map(s => el("option", { textContent: s.nom, selected: s.nom === "Humain" })));
+  f.elements.classe.replaceChildren(...Object.keys(quick.classes).map(n => el("option", { textContent: rn(n), value: n })));
+  f.elements.espece.replaceChildren(...(options.especes || []).map(s => el("option", { textContent: rn(s.nom), value: s.nom, selected: s.nom === t("page.index.humain") })));
   f.elements.niveau.value = Math.max(1, ...characters.map(c => Number(c.niveau) || 1));
   f.elements.nom.value = ""; f.elements.joueur.value = "";
   d.showModal();
@@ -3024,8 +3032,8 @@ function quickSheet({ nom, joueur, classe, espece, niveau }) {
   if (!$("#ac-hint").hidden) f.elements.ca.value = $("#ac-hint").dataset.ca;
   armorHint();
   calc(); applyCalc();
-  f.elements.po.value = 15; f.elements.train_de_vie.value = "Modeste (1 po par jour)";
-  f.elements.notes.value = "Personnage créé avec le générateur rapide : choix par défaut de la classe, à ajuster au fil du jeu.";
+  f.elements.po.value = 15; f.elements.train_de_vie.value = t("page.index.modeste_1_po_par_jour");
+  f.elements.notes.value = t("sheet.quick_gen_note");
 }
 // what the chosen class gives: saving throws, casting ability, spell numbers, proficiency bonus for the level
 function classFacts() {
@@ -3063,9 +3071,9 @@ function classHint() {
     && ABILITIES.every(([k]) => f.elements["save_" + k].checked === cls.sauvegardes.includes(k)) && Number(f.elements.maitrise.value) === prof
     && (!cls.incantation || f.elements.sort_carac.value === cls.incantation) && (!dd || (Number(f.elements.sort_dd.value) === dd && Number(f.elements.sort_attaque.value) === dd - 8));
   hint.hidden = same;
-  $("span", hint).textContent = `${cls.nom} de niveau ${f.elements.niveau.value || 1} : bonus de maîtrise ${signed(prof)}, sauvegardes de ${cls.sauvegardes.map(name).join(" et ")}` +
-    (dd ? `, sorts avec ${name(ability)} (DD ${dd}, attaque ${signed(dd - 8)})` : "") + `, dé de vie d${cls.de_vie}` +
-    (count ? `, ${count} capacités de classe` : "") + (slots ? ", emplacements de sorts" : "") + ".";
+  $("span", hint).textContent = t("sheet.class_hint_head", {cls: rn(cls.nom), level: f.elements.niveau.value || 1, prof: signed(prof), saves: cls.sauvegardes.map(x => rn(name(x))).join(t("misc.and_join"))}) +
+    (dd ? t("sheet.class_hint_spells", {ability: rn(name(ability)), dc: dd, attack: signed(dd - 8)}) : "") + t("sheet.class_hint_hit_die", {die: cls.de_vie}) +
+    (count ? tn("sheet.class_hint_features", count) : "") + (slots ? t("sheet.class_hint_slots") : "") + ".";
 }
 function applyClass() {
   const f = $("#sheet-form"), facts = classFacts();
@@ -3089,9 +3097,9 @@ function applyClass() {
    A diamond marks a level where the player chooses something. Subclasses run side by side until one is chosen. */
 const profAt = l => 2 + Math.floor((l - 1) / 4);
 const resMap = s => Object.fromEntries(String(s || "").split(", ").map(x => x.split(" : ")).filter(x => x.length === 2));
-const CHOICES = { "Sous-classe": "la voie du personnage, parmi les sous-classes ci-dessous",
-  "Amélioration de caractéristique": "+2 à une caractéristique, ou +1 à deux, ou un don",
-  "Faveur épique": "un don de faveur épique, ou un autre don" };
+const CHOICES = { "Sous-classe": t("levelup.choice_subclass_desc"),
+  "Amélioration de caractéristique": t("levelup.choice_asi_desc"),
+  "Faveur épique": t("levelup.choice_boon_desc") };
 function pathLevels(className) {
   const rows = classLevels[className];
   if (!rows) return [];
@@ -3106,23 +3114,23 @@ function pathLevels(className) {
       seen.add(base(name));
       feats.push({ name, choice: name in CHOICES, effect: CHOICES[name] || told[`${name}@${l}`] || told[name] || (first ? told[base(name)] : "") || "" });
     }
-    if (l > 1 && profAt(l) !== profAt(l - 1)) chips.push(["Bonus de maîtrise", signed(profAt(l))]);
+    if (l > 1 && profAt(l) !== profAt(l - 1)) chips.push([t("levelup.proficiency_bonus"), signed(profAt(l))]);
     const res = resMap(row.ressources), old = resMap(before?.ressources);
     for (const [k, v] of Object.entries(res)) if (l > 1 && old[k] !== v) chips.push([k[0].toUpperCase() + k.slice(1), v, old[k]]);
     const slots = row.emplacements || {}, was = before?.emplacements || {};
     for (const n of Object.keys(slots)) if (l > 1 && slots[n] !== was[n])
-      chips.push([was[n] ? `Emplacements de niveau ${n}` : `Sorts de niveau ${n}`, was[n] ? String(slots[n]) : `${slots[n]} emplacement${slots[n] > 1 ? "s" : ""}`, was[n], !was[n]]);
+      chips.push([was[n] ? t("levelup.slots_of_level", {level: n}) : t("levelup.spells_of_level", {level: n}), was[n] ? String(slots[n]) : tn("levelup.slots_n", slots[n]), was[n], !was[n]]);
     return { l, feats, chips, lanes };
   });
 }
 function renderPath(c, pick, climb) {
   const cls = options.classes.find(x => fold(x.nom) === fold(c.classe || ""));
   const d = $("#way"), list = $("#way-levels"), level = Math.min(20, Math.max(1, Number(c.niveau) || 1));
-  $("#way-title").textContent = c.nom ? `Le chemin de ${c.nom}` : "Progression";
+  $("#way-title").textContent = c.nom ? t("levelup.path_title", {name: c.nom}) : t("page.index.progression");
   $("#way-face").hidden = !c.portrait;
   if (c.portrait) $("#way-face").src = ART + c.portrait;
   if (!cls || !classLevels[cls.nom]) {
-    $("#way-sub").textContent = "Choisissez d'abord une classe sur la fiche.";
+    $("#way-sub").textContent = t("levelup.choose_class_first");
     $("#way-note").textContent = ""; $("#way-compare-box").hidden = true;
     list.replaceChildren();
     return;
@@ -3130,8 +3138,8 @@ function renderPath(c, pick, climb) {
   const subs = cls.sous_classes || [], mine = subs.find(s => fold(s.nom) === fold(c.sous_classe || ""));
   const custom = !mine && (c.sous_classe || "").trim() ? { nom: c.sous_classe.trim() } : null;       // a subclass of the table's own, or from another book
   const chosen = mine || custom;
-  $("#way-sub").textContent = [cls.nom, chosen?.nom, `niveau ${level}`].filter(Boolean).join(", ");
-  $("#way-note").textContent = `À chaque niveau : ${cls.de_vie / 2 + 1} points de vie (ou 1d${cls.de_vie} lancé) plus le modificateur de Constitution. Le losange marque un choix à faire.`;
+  $("#way-sub").textContent = [rn(cls.nom), chosen?.nom ? rn(chosen.nom) : null, t("sheet.level_label", {level})].filter(Boolean).join(", ");
+  $("#way-note").textContent = t("levelup.hp_per_level_note", {avg: cls.de_vie / 2 + 1, die: cls.de_vie});
   $("#way-compare-box").hidden = !chosen || subs.length < 2;
   const compare = !chosen || $("#way-compare").checked;
   const shown = compare ? [...subs, ...(custom ? [custom] : [])] : [chosen];
@@ -3139,27 +3147,27 @@ function renderPath(c, pick, climb) {
     const data = Object.entries(subclassLevels).find(([n, x]) => fold(n) === fold(s.nom) && x.classe === cls.nom)?.[1], feats = data?.niveaux[l] || [];
     const is = chosen && fold(chosen.nom) === fold(s.nom);
     const box = el("section", { className: "lane" + (is ? " mine" : "") + (data ? "" : " unknown") },
-      el("h4", {}, s.nom, ...(is ? [el("small", { textContent: "choisie" })] : [])),
-      ...(data ? feats.map(([n, effect]) => el("p", {}, el("strong", { textContent: n }), el("span", { textContent: effect })))
-        : [el("p", { className: "muted", textContent: fork ? "Détail à lire dans le livre." : "Une capacité de cette voie, à lire dans le livre." })]),
-      ...(data && !data.srd && !data.livre && fork ? [el("p", { className: "muted small", textContent: "Noté de mémoire, à vérifier dans le livre." })] : []));
-    if (pick && fork && !is) box.append(el("button", { type: "button", textContent: "Choisir cette voie", onclick: () => pick(s.nom) }));
+      el("h4", {}, rn(s.nom), ...(is ? [el("small", { textContent: t("levelup.chosen") })] : [])),
+      ...(data ? feats.map(([n, effect]) => el("p", {}, el("strong", { textContent: rn(n) }), el("span", { textContent: rn(effect) })))
+        : [el("p", { className: "muted", textContent: fork ? t("levelup.detail_in_book") : t("levelup.ability_in_book") })]),
+      ...(data && !data.srd && !data.livre && fork ? [el("p", { className: "muted small", textContent: t("levelup.noted_from_memory_check_book") })] : []));
+    if (pick && fork && !is) box.append(el("button", { type: "button", textContent: t("levelup.choose_this_path"), onclick: () => pick(s.nom) }));
     return box;
   };
   list.replaceChildren(...pathLevels(cls.nom).map(r => {
     const when = r.l < level ? "past" : r.l === level ? "now" : "next", choice = r.feats.some(f => f.choice);
     const fork = r.feats.some(f => f.name === "Sous-classe");
     return el("li", { className: `lvl ${when}` + (choice ? " choice" : "") },
-      el("div", { className: "node", ariaLabel: `Niveau ${r.l}` + (when === "past" ? ", acquis" : when === "now" ? ", niveau actuel" : "") }, el("b", { textContent: r.l })),
+      el("div", { className: "node", ariaLabel: t("levelup.level_n", {level: r.l}) + (when === "past" ? t("levelup.acquired_comma") : when === "now" ? t("levelup.current_level_comma") : "") }, el("b", { textContent: r.l })),
       el("div", { className: "gains" },
-        ...(when === "now" ? [el("p", { className: "here", textContent: "Niveau actuel" })] : r.l === level + 1 ? [el("p", { className: "here soon" }, "Prochain niveau",
-          ...(climb ? [el("button", { type: "button", className: "primary", textContent: `Monter au niveau ${r.l}`, onclick: () => { $("#way").close(); climb(); } })] : []))] : []),
+        ...(when === "now" ? [el("p", { className: "here", textContent: t("levelup.current_level_title") })] : r.l === level + 1 ? [el("p", { className: "here soon" }, t("levelup.next_level"),
+          ...(climb ? [el("button", { type: "button", className: "primary", textContent: t("levelup.level_up_button", {level: r.l}), onclick: () => { $("#way").close(); climb(); } })] : []))] : []),
         ...(r.feats.length ? [el("div", { className: "feats" }, ...r.feats.map(f => el("article", { className: "feat" + (f.choice ? " pick" : "") },
-          el("strong", { textContent: f.choice ? `Choix : ${f.name[0].toLowerCase() + f.name.slice(1)}` : f.name }), ...(f.effect ? [el("span", { textContent: f.effect })] : []))))] : []),
+          el("strong", { textContent: f.choice ? t("levelup.choice_of", {what: rn(f.name)[0].toLowerCase() + rn(f.name).slice(1)}) : rn(f.name) }), ...(f.effect ? [el("span", { textContent: rn(f.effect) })] : []))))] : []),
         ...(r.lanes && shown.length ? [el("div", { className: "lanes", style: `--lanes:${shown.length}` }, ...shown.map(s => lane(s, r.l, fork)))] : []),
         ...(r.chips.length ? [el("p", { className: "chips" }, ...r.chips.map(([k, v, old, fresh]) =>
-          el("span", { className: fresh ? "fresh" : "" }, `${k} : `, el("b", { textContent: v }), ...(old ? [el("small", { textContent: ` (au lieu de ${old})` })] : []))))] : []),
-        ...(!r.feats.length && !r.lanes && !r.chips.length ? [el("p", { className: "muted small", textContent: "Points de vie seulement." })] : [])));
+          el("span", { className: fresh ? "fresh" : "" }, t("levelup.chip_label", {name: rn(k)}), el("b", { textContent: v }), ...(old ? [el("small", { textContent: t("levelup.instead_of", {old}) })] : []))))] : []),
+        ...(!r.feats.length && !r.lanes && !r.chips.length ? [el("p", { className: "muted small", textContent: t("levelup.hp_only") })] : [])));
   }));
   d.pathOf = c; d.pathPick = pick; d.pathClimb = climb;
 }
@@ -3184,8 +3192,8 @@ function openLevelUp(c) {
   $("#levelup-status").textContent = "";
   if (!cls || !classLevels[cls.nom] || from >= 20) {
     lv = null;
-    $("#levelup-title").textContent = "Monter de niveau";
-    $("#levelup-sub").textContent = from >= 20 ? `${c.nom} est déjà au niveau 20.` : "La classe de cette fiche n'est pas dans la liste : changez le niveau à la main dans la fiche.";
+    $("#levelup-title").textContent = t("levelup.title");
+    $("#levelup-sub").textContent = from >= 20 ? t("levelup.already_max_level", {name: c.nom}) : t("levelup.class_not_found");
     $("#levelup-body").replaceChildren(); $("#levelup-ok").hidden = true;
     if (!d.open) d.showModal();
     return;
@@ -3202,10 +3210,10 @@ function openLevelUp(c) {
     asi: row.feats.some(f => f.name === "Amélioration de caractéristique") ? { mode: "two", a: "", b: "", feat: "", plus: "" } : null,
     boon: row.feats.some(f => f.name === "Faveur épique") ? "" : null,
     spells: { top, list: book, picked: [], cantrips: more("sorts mineurs"), slots: top ? Math.max(more("sorts préparés"), fold(cls.nom) === "magicien" ? 2 : 0) : 0 } };
-  $("#levelup-title").textContent = `${c.nom} passe au niveau ${to}`;
-  $("#levelup-sub").textContent = [cls.nom, lv.sub].filter(Boolean).join(", ");
+  $("#levelup-title").textContent = t("levelup.level_up", {name: rn(c.nom), level: to});
+  $("#levelup-sub").textContent = [rn(cls.nom), lv.sub ? rn(lv.sub) : null].filter(Boolean).join(", ");
   $("#levelup-ok").hidden = false;
-  $("#levelup-ok").textContent = `Monter au niveau ${to}`;
+  $("#levelup-ok").textContent = t("levelup.level_up_button", {level: to});
   renderLevelUp();
   if (!d.open) d.showModal();
   $("#levelup-body").scrollTop = 0;
@@ -3215,40 +3223,40 @@ function renderLevelUp() {
   const step = (title, ...kids) => el("section", { className: "step" }, el("h3", { textContent: title }), ...kids);
   $("#levelup-status").textContent = "";
   const die = lv.hp ?? avg, gain = Math.max(1, die + con);
-  const hpStep = step("Points de vie",
+  const hpStep = step(t("levelup.hp_title"),
     el("div", { className: "row" },
-      el("button", { type: "button", className: "hp-pick", ariaPressed: String(lv.hp === null), disabled: lv.hp !== null, textContent: `Prendre la moyenne : ${avg}`, id: "hp-avg" }),
+      el("button", { type: "button", className: "hp-pick", ariaPressed: String(lv.hp === null), disabled: lv.hp !== null, textContent: t("levelup.hp_average", {avg: avg}), id: "hp-avg" }),
       (() => { const b = el("button", { type: "button", className: "hp-pick", ariaPressed: String(lv.hp !== null), disabled: lv.hp !== null, id: "hp-roll",
-          textContent: lv.hp === null ? `Lancer 1d${cls.de_vie}` : `Dé lancé : ${lv.hp}` });
+          textContent: lv.hp === null ? t("levelup.hp_roll", {die: cls.de_vie}) : t("levelup.hp_rolled", {result: lv.hp}) });
         b.onclick = () => { lv.hp = 1 + Math.floor(Math.random() * cls.de_vie); renderLevelUp(); }; return b; })()),
-    el("p", { id: "hp-gain" }, `${die} ${signed(con)} de Constitution : `, el("b", { textContent: `+${gain} points de vie` }),
-      lv.hp === null ? " Le dé, une fois lancé, est gardé." : " Le dé est lancé, il est gardé."));
+    el("p", { id: "hp-gain" }, t("levelup.hp_gain_ability", {die: die, con: signed(con)}), el("b", { textContent: tn("levelup.hp_gained", gain) }),
+      lv.hp === null ? " " + t("levelup.hp_note_once") : " " + t("levelup.hp_note_kept")));
   const lane = lv.sub && Object.entries(subclassLevels).find(([n, x]) => fold(n) === fold(lv.sub) && x.classe === cls.nom)?.[1];
   const plain = row.feats.filter(f => !f.choice), mine = (lane && lane.niveaux[to]) || [];
-  const gains = step("Ce que le niveau apporte",
+  const gains = step(t("levelup.what_brings"),
     ...(plain.length || mine.length ? [el("div", { className: "feats" },
-      ...plain.map(f => el("article", { className: "feat" }, el("strong", { textContent: f.name }), ...(f.effect ? [el("span", { textContent: f.effect })] : []))),
-      ...mine.map(([n, effect]) => el("article", { className: "feat" }, el("strong", { textContent: n }), el("span", { textContent: effect }))))] : []),
-    ...(row.lanes && lv.sub && !lane ? [el("p", { className: "muted", textContent: `Une capacité de ${lv.sub} : à lire dans le livre, puis à noter dans la fiche.` })] : []),
+      ...plain.map(f => el("article", { className: "feat" }, el("strong", { textContent: rn(f.name) }), ...(f.effect ? [el("span", { textContent: rn(f.effect) })] : []))),
+      ...mine.map(([n, effect]) => el("article", { className: "feat" }, el("strong", { textContent: rn(n) }), el("span", { textContent: rn(effect) }))))] : []),
+    ...(row.lanes && lv.sub && !lane ? [el("p", { className: "muted", textContent: t("levelup.subclass_read_in_book", {subclass: rn(lv.sub)}) })] : []),
     ...(row.chips.length ? [el("p", { className: "chips" }, ...row.chips.map(([k, v, old, fresh]) =>
-      el("span", { className: fresh ? "fresh" : "" }, `${k} : `, el("b", { textContent: v }), ...(old ? [el("small", { textContent: ` (au lieu de ${old})` })] : []))))] : []),
-    ...(!plain.length && !mine.length && !row.chips.length ? [el("p", { className: "muted", textContent: "Des points de vie, et les choix ci-dessous." })] : []));
+      el("span", { className: fresh ? "fresh" : "" }, t("levelup.chip_label", {name: rn(k)}), el("b", { textContent: v }), ...(old ? [el("small", { textContent: t("levelup.instead_of", {old}) })] : []))))] : []),
+    ...(!plain.length && !mine.length && !row.chips.length ? [el("p", { className: "muted", textContent: t("levelup.no_features") })] : []));
   const steps = [hpStep, gains];
-  if (lv.fork) steps.push(step("Choix : la sous-classe", el("div", { className: "lanes pickable", style: `--lanes:${Math.min(4, (cls.sous_classes || []).length)}` },
+  if (lv.fork) steps.push(step(t("levelup.subclass_choice"), el("div", { className: "lanes pickable", style: `--lanes:${Math.min(4, (cls.sous_classes || []).length)}` },
     ...(cls.sous_classes || []).map(s => {
       const data = Object.entries(subclassLevels).find(([n, x]) => fold(n) === fold(s.nom) && x.classe === cls.nom)?.[1];
       const b = el("button", { type: "button", className: "lane" + (fold(lv.sub) === fold(s.nom) ? " mine" : ""), ariaPressed: String(fold(lv.sub) === fold(s.nom)) },
-        el("h4", { textContent: s.nom }),
-        ...(data ? (data.niveaux[to] || []).map(([n, effect]) => el("p", {}, el("strong", { textContent: n }), el("span", { textContent: effect })))
-          : [el("p", { className: "muted", textContent: "Détail à lire dans le livre." })]));
-      b.onclick = () => { lv.sub = s.nom; $("#levelup-sub").textContent = [cls.nom, lv.sub].join(", "); renderLevelUp(); };
+        el("h4", { textContent: rn(s.nom) }),
+        ...(data ? (data.niveaux[to] || []).map(([n, effect]) => el("p", {}, el("strong", { textContent: rn(n) }), el("span", { textContent: rn(effect) })))
+          : [el("p", { className: "muted", textContent: t("levelup.book_detail") })]));
+      b.onclick = () => { lv.sub = s.nom; $("#levelup-sub").textContent = [rn(cls.nom), rn(lv.sub)].join(", "); renderLevelUp(); };
       return b;
     }))));
   if (lv.asi) {
     const scores = c.caracteristiques || {}, a = lv.asi;
-    const pickScore = (key, need, label = "Caractéristique", none = "Choisir", only = null) => {
+    const pickScore = (key, need, label = t("page.index.caracteristique"), none = t("levelup.choose"), only = null) => {
       const s = el("select", { ariaLabel: label }, el("option", { value: "", textContent: none }),
-        ...ABILITIES.filter(([k]) => (scores[k] ?? 10) + need <= 20 && (!only || only.includes(k))).map(([k, label]) => el("option", { value: k, textContent: `${label} (${scores[k] ?? 10})`, selected: a[key] === k })));
+        ...ABILITIES.filter(([k]) => (scores[k] ?? 10) + need <= 20 && (!only || only.includes(k))).map(([k, label]) => el("option", { value: k, textContent: `${rn(label)} (${scores[k] ?? 10})`, selected: a[key] === k })));
       s.onchange = () => { a[key] = s.value; renderLevelUp(); };
       return s;
     };
@@ -3258,37 +3266,37 @@ function renderLevelUp() {
       return el("div", { className: "asi-mode" + (a.mode === id ? " on" : "") }, el("label", { className: "check" }, radio, label), ...(a.mode === id ? kids : []));
     };
     const known = ((options.dons || []).find(g => g.groupe === "Don général") || { noms: [] }).noms.filter(n => !/^Amélioration/.test(n));          // the feats this table holds: the hint names some of them
-    const feat = el("input", { placeholder: (known.length > 3 ? "Sentinelle, Robuste, Mage de guerre" : known.slice(0, 3).join(", ") || "Nom du don") + "…", value: a.feat, ariaLabel: "Don" });
+    const feat = el("input", { placeholder: (known.length > 3 ? t("levelup.feat_placeholder_examples") : known.slice(0, 3).join(", ") || t("levelup.feat_name")) + "…", value: a.feat, ariaLabel: "Don" });
     feat.setAttribute("list", "dons");
     const allowed = Object.entries(featAbilities).find(([n]) => fold(n) === fold(a.feat.trim()))?.[1] || null;
     if (allowed && !allowed.includes(a.plus)) a.plus = allowed.filter(k => (scores[k] ?? 10) < 20).length === 1 ? allowed.find(k => (scores[k] ?? 10) < 20) : "";
     feat.oninput = () => { a.feat = feat.value; if (Object.keys(featAbilities).some(n => fold(n) === fold(a.feat.trim())) || allowed) { renderLevelUp(); const again = $('#levelup .asi-mode.on input[aria-label="Don"]'); again.focus(); again.setSelectionRange(again.value.length, again.value.length); } };
-    steps.push(step("Choix : caractéristiques ou don",
-      mode("two", "+2 à une caractéristique", pickScore("a", 2)),
-      mode("split", "+1 à deux caractéristiques", pickScore("a", 1), pickScore("b", 1)),
-      mode("feat", "Un don", feat, pickScore("plus", 1, "Caractéristique augmentée de 1 par ce don", "+1 du don : choisir la caractéristique", allowed),
-        el("p", { className: "muted small", textContent: allowed ? `Ce don donne +1 à une caractéristique parmi : ${allowed.map(k => ABILITIES.find(x => x[0] === k)[1]).join(", ")}.`
-          : "Un don général donne aussi +1 à une caractéristique. Pour un don que la liste ne connaît pas, suivez le livre." })),
-      el("p", { className: "muted small", textContent: "Une caractéristique ne dépasse pas 20 de cette façon." })));
+    steps.push(step(t("levelup.ability_or_feat"),
+      mode("two", t("levelup.plus2_ability"), pickScore("a", 2)),
+      mode("split", t("levelup.plus1_two_abilities"), pickScore("a", 1), pickScore("b", 1)),
+      mode("feat", t("levelup.feat_choice"), feat, pickScore("plus", 1, t("levelup.feat_ability_label"), t("levelup.feat_ability_pick"), allowed),
+        el("p", { className: "muted small", textContent: allowed ? t("levelup.feat_gives_plus1", {abilities: allowed.map(k => rn(ABILITIES.find(x => x[0] === k)[1])).join(", ")})
+          : t("levelup.feat_note") })),
+      el("p", { className: "muted small", textContent: t("levelup.ability_max") })));
   }
   if (lv.boon !== null) {
-    const boon = el("input", { placeholder: "Faveur du combat, Faveur de la chance…", value: lv.boon, ariaLabel: "Faveur épique" });
+    const boon = el("input", { placeholder: t("levelup.boon_placeholder_examples"), value: lv.boon, ariaLabel: t("levelup.boon_label") });
     boon.setAttribute("list", "dons");
     boon.oninput = () => { lv.boon = boon.value; };
-    steps.push(step("Choix : faveur épique", boon, el("p", { className: "muted small", textContent: "Le nom du don choisi dans le livre. Il est noté dans les capacités de la fiche." })));
+    steps.push(step(t("levelup.boon_choice_title"), boon, el("p", { className: "muted small", textContent: t("levelup.boon_note") })));
   }
   const sp = lv.spells;
   if (sp.top && (sp.slots || sp.cantrips) && sp.list.length) {
     const count = n => sp.picked.filter(s => (s.niveau ? 1 : 0) === n).length;
-    const filter = el("input", { type: "search", placeholder: "Chercher un sort", value: sp.search || "", ariaLabel: "Chercher un sort" });
+    const filter = el("input", { type: "search", placeholder: t("spells.search"), value: sp.search || "", ariaLabel: t("spells.search") });
     const list = el("div", { className: "spell-picks" });
     const draw = () => {
       const k = fold(sp.search || "");
       list.replaceChildren(...sp.list.filter(s => s.niveau <= sp.top && (s.niveau ? sp.slots : sp.cantrips) && (!k || fold(s.nom).includes(k)))
         .sort((x, y) => y.niveau - x.niveau || x.nom.localeCompare(y.nom, "fr")).map(s => {
           const on = sp.picked.includes(s), full = !on && count(s.niveau ? 1 : 0) >= (s.niveau ? sp.slots : sp.cantrips);
-          const b = el("button", { type: "button", className: "spell-pick", ariaPressed: String(on), disabled: full, title: s.detail || "" },
-            icon(spellIcon(s)), el("span", {}, el("b", { textContent: s.nom }), el("small", { textContent: levelLabel(s.niveau) }),
+          const b = el("button", { type: "button", className: "spell-pick", ariaPressed: String(on), disabled: full, title: L10N.rspell(s.nom)?.detail || rn(s.detail) || "" },
+            icon(spellIcon(s)), el("span", {}, el("b", { textContent: rn(s.nom) }), el("small", { textContent: levelShown(s.niveau) }),
               ...(spellEffect(s) ? [el("em", { className: "spell-what", textContent: spellEffect(s) })] : []), ...(spellGist(s) ? [el("em", { className: "spell-what stats", textContent: spellGist(s) })] : [])));          // what the spell does, read before choosing
           b.onclick = () => { sp.picked = on ? sp.picked.filter(x => x !== s) : [...sp.picked, s]; renderLevelUp(); };
           return b;
@@ -3296,9 +3304,9 @@ function renderLevelUp() {
     };
     filter.oninput = () => { sp.search = filter.value; draw(); };
     draw();
-    steps.push(step("Choix : nouveaux sorts",
-      el("p", { id: "spell-count" }, [sp.slots ? `${count(1)} sur ${sp.slots} sort${sp.slots > 1 ? "s" : ""} de niveau 1 à ${sp.top}` : "", sp.cantrips ? `${count(0)} sur ${sp.cantrips} sort mineur` : ""].filter(Boolean).join(", ") +
-        ". Ce choix peut aussi se faire plus tard dans la fiche."), filter, list));
+    steps.push(step(t("levelup.new_spells_choice"),
+      el("p", { id: "spell-count" }, [sp.slots ? tn("levelup.spell_slots", sp.slots, {picked: count(1), slots: sp.slots, top: sp.top}) : "", sp.cantrips ? tn("levelup.spell_cantrips", sp.cantrips, {picked: count(0), cantrips: sp.cantrips}) : ""].filter(Boolean).join(", ") +
+        ". " + t("levelup.spell_note")), filter, list));
   }
   body.replaceChildren(...steps);
   body.scrollTop = keep;
@@ -3310,10 +3318,10 @@ async function applyLevelUp() {
     status.textContent = text;
     $$("#levelup .step h3").find(h => h.textContent === title)?.scrollIntoView({ block: "start", behavior: "smooth" });
   };
-  if (lv.fork && !lv.sub) return wait("Choisissez une sous-classe.", "Choix : la sous-classe");
+  if (lv.fork && !lv.sub) return wait(t("levelup.choose_subclass"), t("levelup.subclass_choice_title"));
   if (a && ((a.mode === "two" && !a.a) || (a.mode === "split" && (!a.a || !a.b || a.a === a.b)) || (a.mode === "feat" && (!a.feat.trim() || (generalFeat(a.feat) && !a.plus)))))
-    return wait(a.mode === "feat" && a.feat.trim() ? "Choisissez la caractéristique que ce don augmente de 1." : a.mode === "split" ? "Choisissez deux caractéristiques différentes." : a.mode === "feat" ? "Écrivez le nom du don." : "Choisissez la caractéristique à augmenter.", "Choix : caractéristiques ou don");
-  if (lv.boon !== null && !lv.boon.trim()) return wait("Écrivez le nom de la faveur épique.", "Choix : faveur épique");
+    return wait(a.mode === "feat" && a.feat.trim() ? t("levelup.choose_ability_boosted_by_feat") : a.mode === "split" ? t("levelup.choose_two_abilities") : a.mode === "feat" ? t("levelup.write_feat") : t("levelup.choose_ability_to_boost"), t("levelup.ability_or_feat"));
+  if (lv.boon !== null && !lv.boon.trim()) return wait(t("levelup.write_boon"), t("levelup.boon_choice_title"));
   status.textContent = "";
   $("#levelup-ok").disabled = true;
   const keepView = { form: $("#sheet-form").hidden, empty: $("#sheet-empty").hidden, cur: current };
@@ -3337,7 +3345,7 @@ async function applyLevelUp() {
   const sheet = readSheet();
   const r = await putSheet(c.id, sheet, sheetBase.form);
   $("#levelup-ok").disabled = false;
-  if (!r.ok) { status.textContent = "La fiche n'a pas été enregistrée. Réessayez."; return; }
+  if (!r.ok) { status.textContent = t("sheet.save_failed"); return; }
   current = await r.json();
   await loadCharacters();
   if ($("#view-sheets").hidden && !keepView.cur) { current = null; f.hidden = keepView.form; $("#sheet-empty").hidden = keepView.empty; }
@@ -3345,7 +3353,7 @@ async function applyLevelUp() {
   lv = null;
   $("#levelup").close();
   renderSheet();
-  $("#sheet-status").textContent = `${sheet.nom} est maintenant niveau ${to}, avec ${sheet.pv_max} points de vie.`;
+  $("#sheet-status").textContent = t("sheet.leveled_up", {name: sheet.nom, level: to, hp: sheet.pv_max});
 }
 /* ---- The sheet in pages: one part edited at a time; a dot on a tab says a proposal waits there ---- */
 let sheetTab = "perso";
@@ -3360,23 +3368,23 @@ function showTab(key) {
 function renderProgression() {
   const f = $("#sheet-form"), list = $("#progression"), head = $("#progression-head");
   const cls = Object.keys(classLevels).find(n => fold(n) === fold(f.elements.classe.value.trim())), level = Math.min(20, Math.max(1, Number(f.elements.niveau.value) || 1));
-  if (!cls) { head.textContent = "Choisissez une classe dans l'onglet Personnage pour voir ce que chaque niveau apporte."; list.replaceChildren(); return; }
+  if (!cls) { head.textContent = t("progression.choose_class"); list.replaceChildren(); return; }
   const subName = f.elements.sous_classe.value.trim(), sub = Object.entries(subclassLevels).find(([n, d]) => fold(n) === fold(subName) && d.classe === cls);
   const told = classFeatures[cls] || {}, base = x => x.replace(/ \(.*\)$/, ""), rows = classLevels[cls];
-  head.textContent = `${cls}${sub ? ", " + sub[0] : ""} : niveau ${level} atteint. ` + (sub ? "" : level >= 3 ? "Aucune sous-classe choisie : ses capacités n'apparaissent pas." : "La sous-classe se choisit au niveau 3.");
+  head.textContent = t("progression.head", {cls: rn(cls), sub: sub ? ", " + rn(sub[0]) : "", level}) + (sub ? "" : level >= 3 ? t("progression.no_subclass") : t("progression.subclass_at_level_3"));
   list.replaceChildren(...Array.from({ length: 20 }, (_, i) => {
     const l = i + 1, row = rows[l] || {}, before = rows[l - 1] || {}, slots = Object.entries(row.emplacements || {}), was = JSON.stringify(before.emplacements || {});
     const gains = (row.capacites || []).filter(n => !/^(Sous-classe|Capacité de sous-classe)$/.test(n)).map(n => [n, told[n] || told[base(n)] || "", ""]);
     for (const [n, effect] of sub?.[1].niveaux[l] || []) gains.push([n, effect, sub[0]]);
-    if (!sub && (row.capacites || []).some(n => /^(Sous-classe|Capacité de sous-classe)$/.test(n))) gains.push([l === 3 ? "Choix de la sous-classe" : "Capacité de sous-classe", "", ""]);
+    if (!sub && (row.capacites || []).some(n => /^(Sous-classe|Capacité de sous-classe)$/.test(n))) gains.push([l === 3 ? t("progression.subclass_choice") : t("progression.subclass_feature"), "", ""]);
     const extra = [];
-    if (l === 1 || (2 + Math.floor((l - 1) / 4)) !== (2 + Math.floor((l - 2) / 4))) extra.push(`bonus de maîtrise +${2 + Math.floor((l - 1) / 4)}`);
-    if (slots.length && JSON.stringify(row.emplacements) !== was) extra.push("emplacements de sorts : " + slots.map(([n, k]) => `${k} de niveau ${n}`).join(", "));
-    if (row.ressources && row.ressources !== before.ressources) extra.push(row.ressources);
+    if (l === 1 || (2 + Math.floor((l - 1) / 4)) !== (2 + Math.floor((l - 2) / 4))) extra.push(t("progression.prof_bonus", {bonus: 2 + Math.floor((l - 1) / 4)}));
+    if (slots.length && JSON.stringify(row.emplacements) !== was) extra.push(t("progression.slots", {list: slots.map(([n, k]) => t("progression.slots_of_level", {count: k, level: n})).join(", ")}));
+    if (row.ressources && row.ressources !== before.ressources) extra.push(rn(row.ressources));
     return el("li", { className: l < level ? "got" : l === level ? "got now" : "later" },
-      el("div", { className: "plvl" }, el("b", { textContent: l }), el("small", { textContent: l === level ? "niveau actuel" : l < level ? "acquis" : "à venir" })),
+      el("div", { className: "plvl" }, el("b", { textContent: l }), el("small", { textContent: l === level ? t("progression.current_level") : l < level ? t("progression.acquired") : t("progression.coming") })),
       el("div", { className: "what" },
-        ...(gains.length ? gains.map(([n, effect, from]) => el("p", {}, el("strong", { textContent: n }), ...(from ? [el("em", { textContent: from })] : []), ...(effect ? [el("span", { textContent: effect })] : []))) : [el("p", { className: "muted", textContent: "Pas de nouvelle capacité" })]),
+        ...(gains.length ? gains.map(([n, effect, from]) => el("p", {}, el("strong", { textContent: rn(n) }), ...(from ? [el("em", { textContent: rn(from) })] : []), ...(effect ? [el("span", { textContent: rn(effect) })] : []))) : [el("p", { className: "muted", textContent: t("progression.no_new_feature") })]),
         ...(extra.length ? [el("small", { className: "muted", textContent: extra.join(" ; ") })] : [])));
   }));
   $(".progression .now")?.scrollIntoView({ block: "center" });
@@ -3413,15 +3421,16 @@ function featureCost(f) {
   if (/une fois par|fois par repos|par repos (long|court)|\busages?\b|utilisations?|rendus? au repos|points? de credo|points de sorcellerie|conduit divin|\bdepense\b|inspiration bardique|a sa premiere attaque|quand il (touche|attaque)|peut (choisir|remplacer|echanger|declencher)/.test(t)) return "free";
   return null;
 }
-const COST_NAMES = { action: "Action", bonus: "Action bonus", reaction: "Réaction", free: "Gratuit" };
+const COST_KEYS = { action: "features.action", bonus: "features.bonus_action", reaction: "features.reaction", free: "features.free" };
+const COST_NAMES = Object.fromEntries(Object.entries(COST_KEYS).map(([k, key]) => [k, t(key)]));
 function featureLine(c, x) {              // one feature on the sheet: what it costs at a glance, its effect when opened, and a button to use it
-  const cost = featureCost(x), tag = el("small", { className: "cost " + (cost || "passive"), textContent: COST_NAMES[cost] || "Passif" });
-  if (!x.effect) return el("p", { className: "feat-line plain" }, icon(featureIcon(x)), el("span", { textContent: x.name }));
-  const line = el("details", { className: "feat-line" }, el("summary", {}, icon(featureIcon(x)), el("span", { textContent: x.name }), tag), el("p", { textContent: x.effect }));
+  const cost = featureCost(x), tag = el("small", { className: "cost " + (cost || "passive"), textContent: COST_NAMES[cost] || t("features.passive") });
+  if (!x.effect) return el("p", { className: "feat-line plain" }, icon(featureIcon(x)), el("span", { textContent: rn(x.name) }));
+  const line = el("details", { className: "feat-line" }, el("summary", {}, icon(featureIcon(x)), el("span", { textContent: rn(x.name) }), tag), el("p", { textContent: rn(x.effect) }));
   if (!cost) return line;
   const paid = cost !== "free", early = outOfTurn(c, cost), taken = early || (paid && state.combat && !economy.has(c.nom, cost));
   const use = el("button", { type: "button", className: "feat-use", disabled: !!taken,
-    textContent: early ? "Pas votre tour" : taken ? `${COST_NAMES[cost]} déjà utilisée ce tour` : paid ? `Utiliser (${COST_NAMES[cost].toLowerCase()})` : "Utiliser (ne coûte aucune action)" });
+    textContent: early ? t("features.not_your_turn") : taken ? t("features.already_used_this_turn", {cost: COST_NAMES[cost]}) : paid ? t("features.use_costs", {cost: COST_NAMES[cost].toLowerCase()}) : t("features.use_free") });
   use.onclick = () => { line.open = false; useFeature(c, x, cost); };
   line.append(use);
   return line;
@@ -3432,7 +3441,7 @@ function useFeature(c, x, cost) {
   if (paid) economy.spend(c.nom, cost);
   if (state.combat && /^fougue/.test(fold(x.name))) economy.surge(c.nom);      // Action Surge: one more action this turn, counted on the mark
   renderTray();
-  who = c.nom; say(`J'utilise ${x.name}${paid ? ` (${COST_NAMES[cost].toLowerCase()})` : ""}${onTarget(" sur ")}.`);
+  who = c.nom; say(L10N.proto("proto.use", {thing: L10N.pn(x.name), paid: paid ? ` (${L10N.proto(COST_KEYS[cost]).toLowerCase()})` : "", target: onTarget(L10N.proto("proto.on"))}));
   renderSheet();
 }
 function useItem(c, i, cost) {
@@ -3440,7 +3449,7 @@ function useItem(c, i, cost) {
   const potion = cost === "bonus";
   economy.spend(c.nom, cost); renderTray();
   const other = target && target !== c.nom && board.pion(target)?.pj ? target : "";
-  who = c.nom; say(potion ? (other ? `Je fais boire ${i.nom} à ${other} (action bonus).` : `Je bois ${i.nom} (action bonus).`) : `J'utilise ${i.nom}${onTarget(" sur ")} (action Utiliser un objet).`);
+  who = c.nom; say(potion ? (other ? L10N.proto("inventory.drink_to_target", {item: L10N.pn(i.nom), target: other}) : L10N.proto("inventory.drink_self", {item: L10N.pn(i.nom)})) : L10N.proto("proto.use_item", {item: L10N.pn(i.nom), target: onTarget(L10N.proto("proto.on"))}));
   renderSheet();
 }
 function featureIcon(f) {
@@ -3458,19 +3467,19 @@ function renderFeatureCards() {
   const f = $("#sheet-form"), list = featureList({ classe: f.elements.classe.value, capacites: f.elements.capacites.value }), box = $("#feature-cards");
   const card = x => {
     const tools = x.auto ? [] : [el("span", { className: "card-tools" },
-      el("button", { type: "button", className: "quiet", textContent: "Modifier", ariaLabel: `Modifier ${x.name}`, onclick: () => {
+      el("button", { type: "button", className: "quiet", textContent: t("features.edit"), ariaLabel: t("features.edit_this", {name: rn(x.name)}), onclick: () => {
         $("#own-name").value = x.tag ? `${x.name} (${x.tag})` : x.name; $("#own-effect").value = x.effect;
         setCapacities(sheetLines().filter(l => l !== x.line)); $("#own-effect").focus();
       } }),
-      el("button", { type: "button", className: "quiet", textContent: "Retirer", ariaLabel: `Retirer ${x.name}`, onclick: () => setCapacities(sheetLines().filter(l => l !== x.line)) }))];
+      el("button", { type: "button", className: "quiet", textContent: t("features.remove"), ariaLabel: t("features.remove_this", {name: rn(x.name)}), onclick: () => setCapacities(sheetLines().filter(l => l !== x.line)) }))];
     return el("article", { className: "feat" + (x.auto ? " auto" : "") },
-      el("strong", {}, icon(featureIcon(x)), x.name), ...(x.effect ? [el("span", { textContent: x.effect })] : []),
-      el("small", { textContent: [x.tag, x.auto ? "suit le niveau" : ""].filter(Boolean).join(", ") }), ...tools);
+      el("strong", {}, icon(featureIcon(x)), rn(x.name)), ...(x.effect ? [el("span", { textContent: rn(x.effect) })] : []),
+      el("small", { textContent: [rn(x.tag), x.auto ? t("features.follows_level") : ""].filter(Boolean).join(", ") }), ...tools);
   };
   box.replaceChildren(
-    ...(list.resources.length ? [el("p", { className: "chips" }, ...list.resources.map(r => { const [k, v] = r.split(" : "); return el("span", {}, `${k[0].toUpperCase() + k.slice(1)} : `, el("b", { textContent: v || "" })); }))] : []),
+    ...(list.resources.length ? [el("p", { className: "chips" }, ...list.resources.map(r => { const [k, v] = r.split(" : "); return el("span", {}, t("levelup.chip_label", {name: rn(k[0].toUpperCase() + k.slice(1))}), el("b", { textContent: v || "" })); }))] : []),
     ...(list.cards.length ? [el("div", { className: "feats" }, ...list.cards.map(card))]
-      : [el("p", { className: "muted", textContent: "Aucune capacité pour l'instant. Choisissez une classe dans « Personnage » puis « Appliquer », ou ajoutez un don ci-dessus." })]));
+      : [el("p", { className: "muted", textContent: t("features.none_yet") })]));
 }
 function addOwnFeature() {
   const name = $("#own-name").value.trim().replace(/ : /g, ", "), effect = $("#own-effect").value.trim();
@@ -3484,16 +3493,16 @@ function addOwnFeature() {
 function showCard({ name, kind = "", img = "", facts = [], detail = "", iconKind = "" }) {
   const d = $("#look");
   if ($("#look-aim")) $("#look-aim").hidden = true;
-  $("#look-name").textContent = name;
-  $("#look-kind").textContent = kind; $("#look-kind").hidden = !kind;
+  $("#look-name").textContent = rn(name);
+  $("#look-kind").textContent = rn(kind); $("#look-kind").hidden = !kind;
   $("#look-art").hidden = !img && !iconKind;
   $("#look-img").hidden = !img;
-  if (img) { $("#look-img").src = img; $("#look-img").alt = `Image de ${name}`; }
+  if (img) { $("#look-img").src = img; $("#look-img").alt = t("card.image_alt", {name: rn(name)}); }
   $("#look-art").classList.toggle("drawn", !img);
   $("#look-art .ico")?.remove();
   if (!img && iconKind) $("#look-art").append(icon(iconKind));
-  $("#look-facts").replaceChildren(...facts.map(([k, v]) => el("span", {}, el("small", { textContent: k }), el("b", { textContent: v }))));
-  $("#look-detail").textContent = detail; $("#look-detail").hidden = !detail;
+  $("#look-facts").replaceChildren(...facts.map(([k, v]) => el("span", {}, el("small", { textContent: rn(k) }), el("b", { textContent: rn(v) }))));
+  $("#look-detail").textContent = rn(detail); $("#look-detail").hidden = !detail;
   if (!d.open) d.showModal();
 }
 function tokenCard(name) {
@@ -3504,26 +3513,26 @@ function tokenCard(name) {
     const hp = (state.pv || {})[name] || { pv: c.pv_max, max: c.pv_max };
     setTimeout(() => lookAim(name), 0);          // an ally can be aimed at too (a healing spell, a potion given)
     return showCard({ name, img: ART + (c.portrait || t?.img || "tok_inconnu.jpg"),
-      kind: [c.classe, c.sous_classe, c.espece, c.niveau && `niveau ${c.niveau}`, c.joueur && `joué par ${c.joueur}`].filter(Boolean).join(", "),
-      facts: [["points de vie", `${hp.pv} / ${hp.max}`], ["armure", String(c.ca ?? "?")], ["vitesse", `${c.vitesse ?? 9} m`], ...(conds ? [["états", conds]] : [])],
-      detail: [c.apparence, c.age, c.taille].filter(Boolean).join(", ") });
+      kind: [rn(c.classe), rn(c.sous_classe), rn(c.espece), c.niveau && L10N.t("sheet.level_label", {level: c.niveau}), c.joueur && L10N.t("sheet.played_by_lower", {player: rn(c.joueur)})].filter(Boolean).join(", "),
+      facts: [[L10N.t("card.hp"), `${hp.pv} / ${hp.max}`], [L10N.t("card.armor"), String(c.ca ?? "?")], [L10N.t("card.speed"), L10N.len(c.vitesse ?? 9)], ...(conds ? [[L10N.t("card.states"), conds.split(", ").map(rn).join(", ")]] : [])],
+      detail: [rn(c.apparence), c.age, rn(c.taille)].filter(Boolean).join(", ") });
   }
   if (t.mort) {                            // a body: what one does with it is said from its card
     const mine = device.mine().find(x => x.nom === who), at = mine && board.pion(mine.nom), far = at ? Math.max(Math.abs(at.x - t.x), Math.abs(at.y - t.y)) * METRES : null;
-    showCard({ name: `Corps de ${name}`, img: ART + (t.img || "tok_inconnu.jpg"), kind: "Corps sans vie", facts: far !== null ? [["distance", `${far.toLocaleString("fr-FR")} m de ${mine.nom}`]] : [],
-      detail: "Il reste là où il est tombé. On peut le fouiller, le porter, le pousser ou le cacher ; on passe par-dessus sans gêne." });
+    showCard({ name: L10N.t("card.body_of", {name: name}), img: ART + (t.img || "tok_inconnu.jpg"), kind: L10N.t("card.lifeless_body"), facts: far !== null ? [[L10N.t("card.distance"), L10N.t("card.distance_from", {dist: L10N.num(far), name: mine.nom})]] : [],
+      detail: L10N.t("card.body_description") });
     lookAim(name);
     lookBody(name);
     return;
   }
   lookBody(null);
   const h = (state.pv || {})[name], pct = h && h.max ? h.pv / h.max : null;          // what the eye can tell, never the numbers
-  const shape = pct === null ? "" : h.pv <= 0 ? "à terre" : pct >= 1 ? "indemne" : pct > 0.5 ? "blessé" : pct > 0.25 ? "mal en point" : "au bord de la chute";
+  const shape = pct === null ? "" : h.pv <= 0 ? L10N.t("card.shape_down") : pct >= 1 ? L10N.t("card.shape_unharmed") : pct > 0.5 ? L10N.t("card.shape_wounded") : pct > 0.25 ? L10N.t("card.shape_badly_wounded") : L10N.t("card.shape_dying");
   const mine = device.mine().find(x => x.nom === who), at = mine && board.pion(mine.nom);
   const far = at ? Math.max(Math.abs(at.x - t.x), Math.abs(at.y - t.y)) * METRES : null;
-  showCard({ name, img: ART + (t.img || "tok_inconnu.jpg"), kind: t.neutre ? "Personnage de l'histoire" : "Créature",
-    facts: [...(shape ? [["état", shape]] : []), ...(conds ? [["effets", conds]] : []), ...(far !== null ? [["distance", `${far.toLocaleString("fr-FR")} m de ${mine.nom}`]] : [])],
-    detail: t.neutre ? "" : "Ce que vous voyez d'elle. Ses forces et ses points de vie exacts restent le secret du maître du jeu." });
+  showCard({ name, img: ART + (t.img || "tok_inconnu.jpg"), kind: t.neutre ? L10N.t("card.npc") : L10N.t("card.creature"),
+    facts: [...(shape ? [[L10N.t("card.state"), shape]] : []), ...(conds ? [[L10N.t("card.effects"), conds.split(", ").map(rn).join(", ")]] : []), ...(far !== null ? [[L10N.t("card.distance"), L10N.t("card.distance_from", {dist: L10N.num(far), name: mine.nom})]] : [])],
+    detail: t.neutre ? "" : L10N.t("card.creature_note") });
   lookAim(name);
 }
 /* The card of a body offers what one does with a body; each button tells the GM, who rules on it (distance, time, what is found). */
@@ -3535,7 +3544,7 @@ function lookBody(name) {
   row.hidden = !can;
   if (!can) return void row.replaceChildren();
   const act = (label, text) => { const b = el("button", { type: "button", textContent: label }); b.onclick = () => { $("#look").close(); say(text); }; return b; };
-  row.replaceChildren(act("Fouiller", `Je fouille le corps de ${name}.`), act("Porter", `Je prends le corps de ${name} sur mon dos.`), act("Pousser", `Je pousse le corps de ${name}.`), act("Cacher", `Je cache le corps de ${name}.`));
+  row.replaceChildren(act(t("card.loot_body"), L10N.proto("card.loot_body_say", {name: name})), act(t("card.carry_body"), L10N.proto("card.carry_body_say", {name: name})), act(t("card.push_body"), L10N.proto("card.push_body_say", {name: name})), act(t("card.hide_body"), L10N.proto("card.hide_body_say", {name: name})));
 }
 /* The card of somebody else's token has the button that aims at it: attacks, spells and maneuvers then name it. */
 function lookAim(name) {
@@ -3544,7 +3553,7 @@ function lookAim(name) {
   const can = !!name && !PROJECTOR && device.mine().length && !device.plays(name) && !!board.pion(name);
   b.hidden = !can;
   if (!can) return;
-  b.textContent = target === name ? "Ne plus viser" : "Viser";
+  b.textContent = target === name ? t("card.stop_aiming") : t("card.aim");
   b.onclick = () => { board.aimToken(target === name ? null : name); $("#look").close(); };
 }
 /* What it takes to use an object in a fight: a potion is drunk or given with the bonus action (2024 rules), the other things one
@@ -3557,47 +3566,47 @@ function itemCost(i) {
   return null;
 }
 function itemLine(c, i) {              // an object on the sheet: its card on a touch, and a button when it is something one uses
-  const open = el("button", { type: "button", className: "feat-line plain item-open", title: i.detail || "" }, icon(itemIcon(i)), el("span", { textContent: i.qte > 1 ? `${i.nom} × ${i.qte}` : i.nom }));
+  const open = el("button", { type: "button", className: "feat-line plain item-open", title: rn(i.detail) || "" }, icon(itemIcon(i)), el("span", { textContent: i.qte > 1 ? `${rn(i.nom)} × ${i.qte}` : rn(i.nom) }));
   open.onclick = () => itemCard(i);
   const fit = trained(c, i);
-  if (i.porte) $("span:last-child", open).append(el("small", { className: "worn-tag", textContent: " porté" }));
-  if (fit === false) $("span:last-child", open).append(el("small", { className: "trained no", textContent: "non maîtrisé" }));
+  if (i.porte) $("span:last-child", open).append(el("small", { className: "worn-tag", textContent: " " + t("inventory.worn_now_tag") }));
+  if (fit === false) $("span:last-child", open).append(el("small", { className: "trained no", textContent: t("sheet.not_proficient") }));
   const cost = itemCost(i);
-  const mark = el("button", { type: "button", className: "item-sell" + (i.vendre ? " on" : ""), title: i.vendre ? "Marqué à vendre : toucher pour le garder" : "Marquer pour vendre", ariaLabel: `${i.vendre ? "Ne plus vendre" : "Marquer pour vendre"} ${i.nom}` }, icon("coin"));
+  const mark = el("button", { type: "button", className: "item-sell" + (i.vendre ? " on" : ""), title: i.vendre ? t("inventory.marked_to_sell") : t("sheet.mark_to_sell"), ariaLabel: i.vendre ? t("inventory.unmark_sell_item", {item: rn(i.nom)}) : t("inventory.mark_sell_item", {item: rn(i.nom)}) }, icon("coin"));
   mark.setAttribute("aria-pressed", String(!!i.vendre));
   mark.onclick = async () => { await markToSell(c, i, !i.vendre); renderSheet(); };
   if (!cost) return el("div", { className: "item-row" + (i.vendre ? " selling" : "") }, open, mark);
   const early = outOfTurn(c, cost), taken = early || (state.combat && !economy.has(c.nom, cost)), potion = cost === "bonus";
-  const use = el("button", { type: "button", className: "item-use " + cost, disabled: !!taken, textContent: potion ? "Boire" : "Utiliser",
-    title: early ? notYours(c) : taken ? `${COST_NAMES[cost]} déjà utilisée ce tour` : potion ? "Boire, ou faire boire au personnage visé : action bonus" : "Action Utiliser un objet" });
+  const use = el("button", { type: "button", className: "item-use " + cost, disabled: !!taken, textContent: potion ? t("inventory.drink") : t("inventory.use"),
+    title: early ? notYours(c) : taken ? t("economy.spent", {name: COST_NAMES[cost]}) : potion ? t("inventory.drink_title") : t("inventory.use_object_action") });
   use.onclick = () => useItem(c, i, cost);
   return el("div", { className: "item-row" + (i.vendre ? " selling" : "") }, open, use, mark);
 }
 /* What kind of thing an object is, from its kind on the sheet and its name: it picks the icon and the filter of the inventory. */
 const ITEM_KINDS = [
-  ["munition", "Munitions", "quiver", /\b(fleches?|carreaux?|billes de fronde|munitions|aiguilles de sarbacane)\b/],
-  ["arme", "Armes", "bow", /\b(arc|arbalete|fronde|sarbacane|javeline|flechette)\b/],
-  ["arme", "Armes", "sword", /\b(epee|rapiere|cimeterre|hache|dague|lance|masse|marteau|baton|gourdin|fleau|morgenstern|hallebarde|glaive|pique|trident|fouet|faucille|massue|coutille)\b/],
-  ["armure", "Armures", "shield", /\b(bouclier|targe)\b/],
-  ["armure", "Armures", "armor", /\b(armure|cotte|cuirasse|harnois|demi-plate|clibanion|brigandine|chemise de mailles|cuir cloute)\b/],
-  ["potion", "Potions", "potion", /\b(potion|fiole|antidote|elixir|philtre|huile|eau benite|feu gregeois|acide)\b/],
-  ["magie", "Magie", "wand", /\b(baguette|sceptre|anneau|amulette|parchemin de sort|focaliseur|orbe|cristal|grimoire|symbole sacre|sacoche a composantes)\b/],
-  ["quete", "Histoire", "key", /\b(cle|clef|jeton|sceau|plaque|insigne|medaillon)\b/],
-  ["quete", "Histoire", "scroll", /\b(lettre|journal|carte|livre|parchemin|note|contrat|registre|plan)\b/],
-  ["lumiere", "Matériel", "flame", /\b(torche|lanterne|bougie|lampe|boite a amadou|briquet)\b/],
-  ["vivres", "Matériel", "food", /\b(rations?|nourriture|pain|outre|gourde|vin|biere|viande|fromage)\b/],
-  ["materiel", "Matériel", "rope", /\b(corde|chaine|grappin|filet)\b/],
-  ["materiel", "Matériel", "pack", /\b(sac|sacoche|coffre|bourse|caisse|tonneau|panier|etui|carquois|sac de couchage|couverture|tente)\b/],
-  ["materiel", "Matériel", "cloth", /\b(habits?|vetements?|tenue|cape|manteau|robe|bottes|gants|chapeau|costume)\b/],
-  ["materiel", "Matériel", "tool", /\b(outils?|trousse|kit|pied-de-biche|marteau|pelle|pioche|instrument|jeu de|des|cartes a jouer|materiel)\b/],
-  ["tresor", "Trésor", "gem", /\b(gemme|joyau|bijou|perle|rubis|saphir|diamant|or|lingot|statuette|collier|bague|couronne|calice)\b/],
+  ["munition", t("gear.kind_ammo"), "quiver", /\b(fleches?|carreaux?|billes de fronde|munitions|aiguilles de sarbacane)\b/],
+  ["arme", t("gear.kind_weapons"), "bow", /\b(arc|arbalete|fronde|sarbacane|javeline|flechette)\b/],
+  ["arme", t("gear.kind_weapons"), "sword", /\b(epee|rapiere|cimeterre|hache|dague|lance|masse|marteau|baton|gourdin|fleau|morgenstern|hallebarde|glaive|pique|trident|fouet|faucille|massue|coutille)\b/],
+  ["armure", t("gear.kind_armor"), "shield", /\b(bouclier|targe)\b/],
+  ["armure", t("gear.kind_armor"), "armor", /\b(armure|cotte|cuirasse|harnois|demi-plate|clibanion|brigandine|chemise de mailles|cuir cloute)\b/],
+  ["potion", t("gear.kind_potions"), "potion", /\b(potion|fiole|antidote|elixir|philtre|huile|eau benite|feu gregeois|acide)\b/],
+  ["magie", t("gear.kind_magic"), "wand", /\b(baguette|sceptre|anneau|amulette|parchemin de sort|focaliseur|orbe|cristal|grimoire|symbole sacre|sacoche a composantes)\b/],
+  ["quete", t("gear.kind_quest"), "key", /\b(cle|clef|jeton|sceau|plaque|insigne|medaillon)\b/],
+  ["quete", t("gear.kind_quest"), "scroll", /\b(lettre|journal|carte|livre|parchemin|note|contrat|registre|plan)\b/],
+  ["lumiere", t("gear.kind_gear"), "flame", /\b(torche|lanterne|bougie|lampe|boite a amadou|briquet)\b/],
+  ["vivres", t("gear.kind_gear"), "food", /\b(rations?|nourriture|pain|outre|gourde|vin|biere|viande|fromage)\b/],
+  ["materiel", t("gear.kind_gear"), "rope", /\b(corde|chaine|grappin|filet)\b/],
+  ["materiel", t("gear.kind_gear"), "pack", /\b(sac|sacoche|coffre|bourse|caisse|tonneau|panier|etui|carquois|sac de couchage|couverture|tente)\b/],
+  ["materiel", t("gear.kind_gear"), "cloth", /\b(habits?|vetements?|tenue|cape|manteau|robe|bottes|gants|chapeau|costume)\b/],
+  ["materiel", t("gear.kind_gear"), "tool", /\b(outils?|trousse|kit|pied-de-biche|marteau|pelle|pioche|instrument|jeu de|des|cartes a jouer|materiel)\b/],
+  ["tresor", t("gear.kind_treasure"), "gem", /\b(gemme|joyau|bijou|perle|rubis|saphir|diamant|or|lingot|statuette|collier|bague|couronne|calice)\b/],
 ];
 function itemKind(i) {
-  const t = fold(i.nom || ""), by = { arme: ["arme", "Armes", /arc|arbalete|fronde/.test(t) ? "bow" : "sword"], armure: ["armure", "Armures", "armor"], bouclier: ["armure", "Armures", "shield"] }[i.genre];
+  const t = fold(i.nom || ""), by = { arme: ["arme", L10N.t("gear.kind_weapons"), /arc|arbalete|fronde/.test(t) ? "bow" : "sword"], armure: ["armure", L10N.t("gear.kind_armor"), "armor"], bouclier: ["armure", L10N.t("gear.kind_armor"), "shield"] }[i.genre];
   const hit = ITEM_KINDS.find(k => k[3].test(t));
   if (by && (!hit || hit[0] !== "munition")) return { id: by[0], label: by[1], icon: by[2] };
   if (hit) return { id: hit[0], label: hit[1], icon: hit[2] };
-  return i.genre === "magique" ? { id: "magie", label: "Magie", icon: "wand" } : { id: "materiel", label: "Matériel", icon: "pack" };
+  return i.genre === "magique" ? { id: "magie", label: L10N.t("gear.kind_magic"), icon: "wand" } : { id: "materiel", label: L10N.t("gear.kind_gear"), icon: "pack" };
 }
 const itemIcon = i => itemKind(i).icon;
 /* What a character wears and holds, and whether it is trained for it. Read in the 2024 Player's Handbook: each class's core traits
@@ -3611,7 +3620,7 @@ const CLASS_GEAR = {
   roublard: { w: ["courante", "guerre:finesse", "guerre:legere"], a: ["legere"] }, ensorceleur: { w: ["courante"], a: [] }, occultiste: { w: ["courante"], a: ["legere"] },
   magicien: { w: ["courante"], a: [] }, artificier: { w: ["courante"], a: ["legere", "intermediaire", "bouclier"] },
 };
-const SLOTS = [["armure", "Armure"], ["bouclier", "Bouclier"], ["main", "En main"], ["main2", "Seconde main"], ["distance", "À distance"]];
+const SLOTS = [["armure", t("inventory.slot_armor")], ["bouclier", t("inventory.slot_shield")], ["main", t("inventory.slot_hand")], ["main2", t("inventory.slot_offhand")], ["distance", t("inventory.slot_ranged")]];
 function gearOf(i) {            // what the catalogue knows of an object of the sheet
   const k = catalog.find(x => fold(x.nom) === fold(i.nom)) || {}, cat = fold(k.cat || ""), text = fold(`${k.detail || ""} ${i.detail || ""}`);
   const genre = i.genre === "armure" || i.genre === "bouclier" || i.genre === "arme" ? i.genre : k.genre || i.genre;
@@ -3655,12 +3664,12 @@ function gearNotes(c) {         // what the rules say of what is worn, in plain 
   const out = [], armor = wornIn(c, "armure"), shield = wornIn(c, "bouclier"), force = (c.caracteristiques || {}).FOR || 10;
   if (armor) {
     const g = gearOf(armor);
-    if (trained(c, armor) === false) out.push(`${armor.nom} sans formation : désavantage à tout test de Force ou de Dextérité, et aucun sort ne peut être lancé.`);
-    if (g.force && force < g.force) out.push(`${armor.nom} demande une Force de ${g.force} : vitesse réduite de 3 m.`);
-    if (g.noisy) out.push(`${armor.nom} : désavantage aux tests de Discrétion.`);
+    if (trained(c, armor) === false) out.push(t("inventory.armor_untrained", {item: rn(armor.nom)}));
+    if (g.force && force < g.force) out.push(t("inventory.armor_needs_strength", {item: rn(armor.nom), str: g.force}));
+    if (g.noisy) out.push(t("inventory.armor_noisy", {item: rn(armor.nom)}));
   }
-  if (shield && trained(c, shield) === false) out.push(`${shield.nom} sans formation : il ne donne aucun bonus à la classe d'armure.`);
-  for (const slot of ["main", "main2", "distance"]) { const w = wornIn(c, slot); if (w && trained(c, w) === false) out.push(`${w.nom} sans maîtrise : pas de bonus de maîtrise au jet d'attaque.`); }
+  if (shield && trained(c, shield) === false) out.push(t("inventory.shield_untrained", {item: rn(shield.nom)}));
+  for (const slot of ["main", "main2", "distance"]) { const w = wornIn(c, slot); if (w && trained(c, w) === false) out.push(t("inventory.weapon_untrained", {item: rn(w.nom)})); }
   return out;
 }
 async function wear(c, item, slot) {         // put on, take in hand, or put back in the bag (slot null); the rules of wearing are applied
@@ -3696,17 +3705,17 @@ function gearFacts(c, i) {      // what a player weighs before taking a piece: i
   if (g.genre === "arme") {
     const a = k.carac === "DEX" ? m.DEX || 0 : k.carac === "finesse" ? Math.max(m.FOR || 0, m.DEX || 0) : m.FOR || 0, hit = a + (fit === false ? 0 : c.maitrise || 2);
     const dice = String(k.degats || "").match(/^(\d+)d(\d+)/), mean = dice ? Number(dice[1]) * (Number(dice[2]) + 1) / 2 + a : undefined;      // third value: the number compared with the piece in place
-    if (k.degats) out.push(["dégâts", `${k.degats}${a ? signed(a) : ""} ${k.type || ""}`.trim(), mean]);
-    out.push(["pour toucher", signed(hit) + (fit === false ? " (sans maîtrise)" : ""), hit]);
-    if (k.proprietes) out.push(["propriétés", k.proprietes]);
-    if (k.botte) out.push(["botte d'arme", k.botte]);
-    if (k.cat) out.push(["type", k.cat.replace(/^Arme /, "").replace(/^./, x => x.toUpperCase())]);
+    if (k.degats) out.push(["dégâts", `${k.degats}${a ? signed(a) : ""} ${rn(k.type) || ""}`.trim(), mean]);
+    out.push([t("fight.hit_bonus"), signed(hit) + (fit === false ? t("inventory.not_proficient_suffix") : ""), hit]);
+    if (k.proprietes) out.push([t("inventory.fact_properties"), rn(k.proprietes)]);
+    if (k.botte) out.push([t("inventory.fact_mastery"), rn(k.botte)]);
+    if (k.cat) out.push([t("inventory.fact_type"), rn(k.cat.replace(/^Arme /, "").replace(/^./, x => x.toUpperCase()))]);
   } else if (g.genre === "armure" || g.genre === "bouclier") {
-    out.push(["classe d'armure", g.genre === "bouclier" ? `+${g.ca ?? 2}` : `${g.ca}${g.dex === "oui" ? " + Dextérité" : g.dex === "max2" ? " + Dextérité (2 au plus)" : ""}`]);
-    if (k.cat) out.push(["type", k.cat]);
-    if (g.force) out.push(["Force demandée", `${g.force}${((c.caracteristiques || {}).FOR || 10) < g.force ? " (vous ne l'avez pas : vitesse −3 m)" : ""}`]);
-    if (g.noisy) out.push(["Discrétion", "désavantage"]);
-  } else if (i.detail) out.push(["", i.detail]);
+    out.push([t("inventory.fact_ac"), g.genre === "bouclier" ? `+${g.ca ?? 2}` : "" + g.ca + (g.dex === "oui" ? " + " + t("inventory.plus_dex") : g.dex === "max2" ? " + " + t("inventory.plus_dex_capped") : "")]);
+    if (k.cat) out.push([t("inventory.fact_type"), rn(k.cat)]);
+    if (g.force) out.push([t("inventory.strength_required"), `${g.force}${((c.caracteristiques || {}).FOR || 10) < g.force ? L10N.t("inventory.str_missing_speed", {dist: L10N.len(3)}) : ""}`]);
+    if (g.noisy) out.push([t("inventory.stealth"), t("inventory.disadvantage")]);
+  } else if (i.detail) out.push(["", rn(i.detail)]);
   return out;
 }
 function acWith(c, item, slot) {            // the armour class this character would have with the piece in that place
@@ -3734,42 +3743,42 @@ function openEquip(c, slot) {
     const img = el("img", { alt: "", src: artOf(i) });
     img.onerror = () => { img.remove(); art.classList.add("drawn"); art.append(icon(itemIcon(i))); };
     art.append(img);
-    const go = el("button", { type: "button", className: worn ? "" : "primary", textContent: worn ? "Ranger dans le sac" : "Équiper" });
+    const go = el("button", { type: "button", className: worn ? "" : "primary", textContent: worn ? t("inventory.unequip") : t("inventory.equip") });
     go.onclick = () => done(i, worn ? null : slot);
     const two = gearOf(i).twoHands && slot === "main" && (wornIn(c, "bouclier") || wornIn(c, "main2"));
     return el("article", { className: "equip-card" + (worn ? " worn" : "") + (fit === false ? " untrained" : "") }, art,
       el("div", { className: "equip-text" },
-        el("h3", {}, i.nom, ...(fit === null ? [] : [el("small", { className: "trained " + (fit ? "yes" : "no"), textContent: fit ? "maîtrisé" : "non maîtrisé" })])),
+        el("h3", {}, rn(i.nom), ...(fit === null ? [] : [el("small", { className: "trained " + (fit ? "yes" : "no"), textContent: fit ? t("inventory.trained_yes") : t("inventory.trained_no") })])),
         el("dl", {}, ...gearFacts(c, i).flatMap(([k, v, n]) => {            // against the piece in place: what is gained or lost, in green or red
           const was = worn ? undefined : held[k], d = n !== undefined && was !== undefined ? n - was : 0;
-          const gap = d ? [" ", el("span", { className: "equip-delta " + (d > 0 ? "up" : "down"), title: `par rapport à ${now.nom}`,
-            textContent: `[${d > 0 ? "+" : "−"}${String(Math.abs(d)).replace(".", ",")}${k === "dégâts" ? " en moyenne" : ""}]` })] : [];
-          return [el("dt", { textContent: k }), el("dd", {}, v, ...gap)];
+          const gap = d ? [" ", el("span", { className: "equip-delta " + (d > 0 ? "up" : "down"), title: t("inventory.compared_to", {item: rn(now.nom)}),
+            textContent: "[" + (d > 0 ? "+" : "−") + String(Math.abs(d)).replace(".", ",") + (k === "dégâts" ? " " + t("inventory.on_average") : "") + "]" })] : [];
+          return [el("dt", { textContent: k === "dégâts" ? t("inventory.fact_damage") : k }), el("dd", {}, v, ...gap)];
         })),
-        ...(ac !== null && ac !== acNow ? [el("p", { className: "equip-gain " + (ac > acNow ? "up" : "down") }, `Classe d'armure ${acNow} → ${ac} `,
-          el("span", { className: "equip-delta " + (ac > acNow ? "up" : "down"), textContent: `[${ac > acNow ? "+" : "−"}${Math.abs(ac - acNow)}]` }))] : []),
-        ...(two ? [el("p", { className: "equip-gain down", textContent: "À deux mains : le bouclier et la seconde main retournent au sac." })] : []),
-        ...(fit === false ? [el("p", { className: "equip-gain down", textContent: gearOf(i).genre === "arme" ? "Sans maîtrise : pas de bonus de maîtrise pour toucher." : gearOf(i).genre === "bouclier" ? "Sans formation : aucun bonus à la classe d'armure." : "Sans formation : désavantage en Force et Dextérité, aucun sort." })] : []),
+        ...(ac !== null && ac !== acNow ? [el("p", { className: "equip-gain " + (ac > acNow ? "up" : "down") }, t("inventory.ac_change", {from: acNow, to: ac}) + " ",
+          el("span", { className: "equip-delta " + (ac > acNow ? "up" : "down"), textContent: "[" + (ac > acNow ? "+" : "−") + Math.abs(ac - acNow) + "]" }))] : []),
+        ...(two ? [el("p", { className: "equip-gain down", textContent: t("inventory.two_handed_message") })] : []),
+        ...(fit === false ? [el("p", { className: "equip-gain down", textContent: gearOf(i).genre === "arme" ? t("inventory.weapon_no_proficiency") : gearOf(i).genre === "bouclier" ? t("inventory.shield_no_proficiency") : t("inventory.armor_no_proficiency") })] : []),
         go));
   };
-  const close = el("button", { type: "button", textContent: "Fermer" });
+  const close = el("button", { type: "button", textContent: t("misc.close") });
   close.onclick = () => box.close();
-  box.replaceChildren(el("header", {}, el("h2", { textContent: `${label} de ${c.nom}` }), close),
-    ...(now ? [el("p", { className: "equip-sub", textContent: "Porté en ce moment" }), el("div", { className: "equip-cards" }, card(now, true))] : []),
-    el("p", { className: "equip-sub", textContent: can.length ? "Dans le sac" : "Rien d'autre dans le sac ne va à cet endroit." }),
+  box.replaceChildren(el("header", {}, el("h2", { textContent: t("inventory.equip_slot_title", {slot: label, name: c.nom}) }), close),
+    ...(now ? [el("p", { className: "equip-sub", textContent: t("inventory.worn_now") }), el("div", { className: "equip-cards" }, card(now, true))] : []),
+    el("p", { className: "equip-sub", textContent: can.length ? t("inventory.in_bag") : t("inventory.nothing_in_bag") }),
     el("div", { className: "equip-cards" }, ...can.map(i => card(i, false))));
   if (!box.open) box.showModal();
 }
 function wornBlock(c) {
   const bag = c.inventaire || [];
   if (!bag.some(i => slotsFor(i).length)) return [];
-  const badge = i => { const t = trained(c, i); return t === null ? [] : [el("small", { className: "trained " + (t ? "yes" : "no"), textContent: t ? "maîtrisé" : "non maîtrisé" })]; };
+  const badge = i => { const t = trained(c, i); return t === null ? [] : [el("small", { className: "trained " + (t ? "yes" : "no"), textContent: t ? L10N.t("sheet.proficient") : L10N.t("sheet.not_proficient") })]; };
   const open = wornOpen[c.nom] || "", started = bag.some(i => i.porte);
-  const parts = [el("h2", { className: "sec" }, icon("armor"), el("span", { textContent: "Ce que je porte" }), el("small", { className: "worn-ac", textContent: `CA ${c.ca ?? "?"}` }))];
-  if (!started) parts.push(el("p", { className: "muted small worn-hint", textContent: "Touchez un emplacement pour dire ce que vous portez : la classe d'armure suivra." }));
+  const parts = [el("h2", { className: "sec" }, icon("armor"), el("span", { textContent: t("inventory.what_i_wear") }), el("small", { className: "worn-ac", textContent: t("sheet.ac_short", {ac: c.ca ?? "?"}) }))];
+  if (!started) parts.push(el("p", { className: "muted small worn-hint", textContent: t("inventory.worn_hint") }));
   parts.push(el("div", { className: "worn" }, ...SLOTS.map(([slot, label]) => {
     const it = wornIn(c, slot), b = el("button", { type: "button", className: "worn-slot" + (it ? " full" : "") + (open === slot ? " on" : "") },
-      el("small", { textContent: label }), it ? icon(itemIcon(it)) : el("span", { className: "ico none" }), el("b", { textContent: it ? it.nom : "Choisir" }), ...(it ? badge(it) : []), el("span", { className: "worn-go", ariaHidden: "true", textContent: "›" }));
+      el("small", { textContent: label }), it ? icon(itemIcon(it)) : el("span", { className: "ico none" }), el("b", { textContent: it ? rn(it.nom) : t("inventory.choose") }), ...(it ? badge(it) : []), el("span", { className: "worn-go", ariaHidden: "true", textContent: "›" }));
     b.dataset.slot = slot;
     b.setAttribute("aria-expanded", String(open === slot));
     b.onclick = () => openEquip(c, slot);
@@ -3793,30 +3802,30 @@ function bagSection(c) {
   if (view && view !== "$" && !groups.some(g => g.label === view) || (view === "$" && !selling.length)) view = bagView[c.nom] = "";
   const chip = (id, text) => { const b = el("button", { type: "button", className: "bag-chip" + (view === id ? " on" : ""), textContent: text }); b.setAttribute("aria-pressed", String(view === id)); b.onclick = () => { bagView[c.nom] = id; renderSheet(); }; return b; };
   const shown = all.filter(i => !view || (view === "$" ? i.vendre : itemKind(i).label === view));
-  const parts = [...wornBlock(c), el("h2", { className: "sec" }, icon("pack"), el("span", { textContent: `Sac (${all.length})` }))];
-  if (groups.length > 1 || selling.length) parts.push(el("div", { className: "bag-chips" }, chip("", "Tout"), ...groups.map(g => chip(g.label, `${g.label} ${all.filter(i => itemKind(i).label === g.label).length}`)), ...(selling.length ? [chip("$", `À vendre ${selling.length}`)] : [])));
+  const parts = [...wornBlock(c), el("h2", { className: "sec" }, icon("pack"), el("span", { textContent: t("sheet.bag_count", {n: all.length}) }))];
+  if (groups.length > 1 || selling.length) parts.push(el("div", { className: "bag-chips" }, chip("", t("sheet.all_items_2")), ...groups.map(g => chip(g.label, t("sheet.item_kind_count", {kind: g.label, count: all.filter(i => itemKind(i).label === g.label).length}))), ...(selling.length ? [chip("$", t("sheet.to_sell_count", {count: selling.length}))] : [])));
   parts.push(...shown.map(i => itemLine(c, i)));
   if (selling.length) {
-    const sell = el("button", { type: "button", className: "bag-sell", textContent: `Proposer à la vente (${selling.length})`, title: "Dit au maître du jeu ce que vous voulez vendre" });
+    const sell = el("button", { type: "button", className: "bag-sell", textContent: t("inventory.offer_to_sell", {count: selling.length}), title: t("inventory.offer_to_sell_title") });
     sell.onclick = () => { who = c.nom; renderWho(); say(`Je voudrais vendre : ${selling.map(i => i.qte > 1 ? `${i.nom} × ${i.qte}` : i.nom).join(", ")}.`); };
     parts.push(sell);
   }
   return parts;
 }
-const itemCard = i => showCard({ name: i.qte > 1 ? `${i.nom} × ${i.qte}` : i.nom, kind: { arme: "Arme", armure: "Armure", bouclier: "Bouclier", objet: "Objet", magique: i.harmonisation ? "Objet magique, harmonisation requise" : "Objet magique" }[i.genre] || "Objet",
-  iconKind: itemIcon(i), detail: i.detail || "Pas de règle particulière notée pour cet objet." });
+const itemCard = i => showCard({ name: i.qte > 1 ? `${rn(i.nom)} × ${i.qte}` : i.nom, kind: { arme: t("page.index.arme"), armure: t("page.index.armure"), bouclier: t("page.index.bouclier"), objet: t("inventory.kind_item"), magique: i.harmonisation ? t("inventory.kind_magic_attuned") : t("inventory.kind_magic") }[i.genre] || t("inventory.kind_item"),
+  iconKind: itemIcon(i), detail: i.detail || t("sheet.no_special_rules") });
 let grimoire = [];
-const levelLabel = n => Number(n) ? `niveau ${n}` : "sort mineur";
+const levelShown = n => Number(n) ? t("sheet.level_label", {level: n}) : t("spells.cantrip"), levelLabel = n => Number(n) ? `niveau ${n}` : "sort mineur";          // stored on the sheet: always French
 const sheetClass = () => fold($("#sheet-form").elements.classe.value).replace(/[^a-z]/g, "");
 function formCharacter() {             // the big sheet as it stands, enough of it to count its spells
   const f = $("#sheet-form");
-  return { nom: f.elements.nom?.value || "ce personnage", classe: f.elements.classe?.value || "", niveau: Number(f.elements.niveau?.value) || 1, sorts_connus: $$("#spells .spell").map(r => r.spell) };
+  return { nom: f.elements.nom?.value || t("sheet.this_character"), classe: f.elements.classe?.value || "", niveau: Number(f.elements.niveau?.value) || 1, sorts_connus: $$("#spells .spell").map(r => r.spell) };
 }
 function renderFormOwed() {
   const host = $("#spells"), old = $("#spells-owed-form");
   if (!host) return;
   const c = formCharacter(), owed = grimoire.length ? spellsOwed(c) : null;
-  const text = owed ? [owed.slots ? `${owed.slots} sort${owed.slots > 1 ? "s" : ""} à choisir (niveau 1 à ${owed.top})` : "", owed.cantrips ? `${owed.cantrips} sort${owed.cantrips > 1 ? "s" : ""} mineur${owed.cantrips > 1 ? "s" : ""} à choisir` : ""].filter(Boolean).join(", ") : "";
+  const text = owed ? [owed.slots ? tn("spells.spell_slots_to_choose", owed.slots, {top: owed.top}) : "", owed.cantrips ? tn("spells.cantrips_to_pick", owed.cantrips, {cantrips: owed.cantrips}) : ""].filter(Boolean).join(", ") : "";
   if (!owed) return void old?.remove();
   if (old && old.dataset.text === text) return;
   const b = el("button", { type: "button", id: "spells-owed-form", className: "spells-owed", textContent: text });
@@ -3827,8 +3836,8 @@ function renderFormOwed() {
 function spellRow(s) {
   const fx = spellEffect(s);
   const row = el("div", { className: "item spell" }, icon(spellIcon(s)),
-    el("span", { className: "item-name" }, el("strong", { textContent: s.nom }), el("small", { textContent: s.detail || levelLabel(s.niveau) }), ...(fx ? [el("small", { className: "spell-fx", textContent: fx })] : [])),
-    el("button", { type: "button", textContent: "Retirer", onclick: () => row.remove() }));
+    el("span", { className: "item-name" }, el("strong", { textContent: rn(s.nom) }), el("small", { textContent: L10N.rspell(s.nom)?.detail || rn(s.detail) || levelShown(s.niveau) }), ...(fx ? [el("small", { className: "spell-fx", textContent: fx })] : [])),
+    el("button", { type: "button", textContent: t("spells.remove"), onclick: () => row.remove() }));
   row.spell = s;
   return row;
 }
@@ -3854,18 +3863,18 @@ function searchSpells() {
   const hits = grimoire.filter(s => (lvl === "" || String(s.niveau) === lvl) && (!only || s.maison || s.classes.some(c => fold(c) === cls))
     && (k.length < 2 || fold(s.nom).includes(k) || fold(s.en).includes(k))).sort((a, b) => rank(a) - rank(b) || a.niveau - b.niveau || a.nom.localeCompare(b.nom, "fr"));
   box.replaceChildren(...hits.slice(0, browsing ? 60 : 8).map(s => {
-    const b = el("button", { type: "button" }, el("strong", { textContent: s.nom }),
-      el("small", { textContent: [s.maison ? "Sort maison" : "", s.detail || levelLabel(s.niveau), s.classes?.length ? s.classes.join(", ") : ""].filter(Boolean).join(", ") }));
+    const b = el("button", { type: "button" }, el("strong", { textContent: rn(s.nom) }),
+      el("small", { textContent: [s.maison ? t("spells.homebrew_spell") : "", L10N.rspell(s.nom)?.detail || rn(s.detail) || levelShown(s.niveau), s.classes?.length ? s.classes.map(rn).join(", ") : ""].filter(Boolean).join(", ") }));
     b.onclick = () => addSpell(s);
     return el("li", {}, b);
   }));
   if (!hits.length) box.replaceChildren(el("li", { className: "muted small", textContent: only
-    ? "Aucun sort de cette classe à ce nom. Décochez « Seulement les sorts de ma classe », ou créez-le dans les sorts maison."
-    : "Aucun sort à ce nom dans la liste. Notez-le dans « Autres sorts », ou créez-le dans les sorts maison." }));
+    ? t("spells.search_note_mine")
+    : t("spells.search_note_other") }));
   box.hidden = false;
 }
 function homebrewDetail(i) {
-  if (i.genre === "sort") return [levelLabel(i.niveau), i.zone_forme && i.zone_taille ? `${{ sphere: "sphère", cone: "cône", ligne: "ligne", cube: "cube" }[i.zone_forme]} de ${i.zone_taille} m` : "", i.note].filter(Boolean).join(", ");
+  if (i.genre === "sort") return [levelLabel(i.niveau), i.zone_forme && i.zone_taille ? `${{ sphere: "sphère", cone: "cône", ligne: t("homebrew.shape_line"), cube: t("homebrew.shape_cube") }[i.zone_forme]} de ${i.zone_taille} m` : "", i.note].filter(Boolean).join(", ");
   const dex = { oui: " + Dex", max2: " + Dex (2 au plus)", non: "" };
   const head = i.genre === "arme" ? [`${i.degats || ""} ${i.type || ""}`.trim(), i.proprietes].filter(Boolean).join(", ")
     : i.genre === "armure" && i.ca ? `CA ${i.ca}${dex[i.dex] ?? ""}` : i.genre === "bouclier" ? `CA +${i.ca || 2}` : "";
@@ -3874,9 +3883,9 @@ function homebrewDetail(i) {
 function renderHomebrew() {
   const mine = [...catalog, ...grimoire].filter(i => i.maison);
   $("#homebrew-list").replaceChildren(...mine.map(i => el("li", {},
-    el("span", {}, el("strong", { textContent: i.nom }), el("small", { textContent: [i.genre === "sort" ? "Sort" : "", i.detail].filter(Boolean).join(", ") })),
-    el("button", { type: "button", textContent: "Supprimer", onclick: async () => {
-      if (!confirm(`Supprimer « ${i.nom} » de la liste ? Les fiches qui le portent le gardent.`)) return;
+    el("span", {}, el("strong", { textContent: i.nom }), el("small", { textContent: [i.genre === "sort" ? t("homebrew.spell_label") : "", i.detail].filter(Boolean).join(", ") })),
+    el("button", { type: "button", textContent: t("sheet.delete"), onclick: async () => {
+      if (!confirm(t("homebrew.delete_confirm", {name: i.nom}))) return;
       await fetch("/api/equipment/custom/" + encodeURIComponent(i.nom), { method: "DELETE" });
       await loadCatalog();
     } }))));
@@ -3949,7 +3958,7 @@ function renderCharList() {
   $("#chars").replaceChildren(...characters.map(c => {
     const b = el("button", { type: "button", className: current?.id === c.id ? "on" : "" },
       el("img", { src: ART + (c.portrait || "tok_inconnu.jpg"), alt: "" }),
-      el("strong", { textContent: c.nom }), el("small", { textContent: [c.classe, c.niveau && `niveau ${c.niveau}`, c.joueur].filter(Boolean).join(", ") }));
+      el("strong", { textContent: c.nom }), el("small", { textContent: [rn(c.classe), c.niveau && t("sheet.level_label", {level: c.niveau}), c.joueur].filter(Boolean).join(", ") }));
     b.onclick = () => fillSheet(c);
     return el("li", {}, b);
   }));
@@ -4028,8 +4037,8 @@ async function init() {
   for (const b of $$("[data-close]")) b.onclick = () => { $("#" + b.dataset.close).hidden = true; };
   $("#start").onclick = () => {
     const v = $("#campaign").value, name = $("#campaign-name").value.trim();
-    if (v === "+" && !name) { $("#campaign-name").focus(); $("#campaign-note").textContent = "Donnez un nom à la campagne pour commencer."; return; }
-    if (ws?.readyState !== 1) { $("#campaign-note").textContent = "La connexion au serveur n'est pas encore établie : réessayez dans un instant."; return; }
+    if (v === "+" && !name) { $("#campaign-name").focus(); $("#campaign-note").textContent = t("campaign.name_needed"); return; }
+    if (ws?.readyState !== 1) { $("#campaign-note").textContent = t("campaign.not_connected_yet"); return; }
     audio.unlock();
     send({ type: "start", adventure: $("#adventure").value, campaign: v === "+" ? "" : v, campaign_name: v === "+" ? name : "" });
     $("#start").disabled = true;
@@ -4055,8 +4064,8 @@ async function init() {
       $("#settings").hidden = true;
       return $("#save-game").showModal();
     }
-    if (!confirm(camp ? `Terminer la séance ${camp.seance} de « ${camp.nom} » ? Le maître du jeu écrit le journal, puis la table se ferme.`
-      : "Terminer la partie en cours ? Le maître du jeu oubliera tout ce qui s'est passé.")) return;
+    if (!confirm(camp ? t("campaign.end_session_ask", {n: camp.seance, name: camp.nom})
+      : t("campaign.end_game_confirm"))) return;
     send({ type: camp ? "end" : "reset" });
     $("#settings").hidden = true;
   };
@@ -4087,7 +4096,7 @@ async function init() {
   $$("#dice button").forEach(b => b.onclick = () => {
     const d = Number(b.dataset.d), r = 1 + Math.floor(Math.random() * d);
     $("#dice-result").replaceChildren(el("strong", { textContent: `d${d} : ${r}` }), "  ",
-      el("button", { type: "button", textContent: "Annoncer au maître du jeu", onclick: () => say(`Le d${d} fait ${r}.`) }));
+      el("button", { type: "button", textContent: t("dice.tell_gm"), onclick: () => say(L10N.proto("proto.die_says", {d, r})) }));
   });
   for (const [id, key] of [["vol-voice", "voice"], ["vol-music", "music"], ["vol-amb", "amb"], ["vol-sfx", "sfx"]])
     $("#" + id).oninput = e => audio.setVol(key, e.target.value / 100);
@@ -4151,7 +4160,7 @@ async function init() {
     openPath(read(), pick, climb);
   };
   $("#levelup-open").onclick = () => {
-    if (!current?.id) { $("#sheet-status").textContent = "Enregistrez d'abord la fiche, puis montez de niveau."; return; }
+    if (!current?.id) { $("#sheet-status").textContent = t("sheet.save_before_level_up"); return; }
     openLevelUp({ ...current, ...readSheet(), id: current.id });
   };
   $("#levelup-close").onclick = () => $("#levelup").close();
@@ -4161,7 +4170,7 @@ async function init() {
     if (e.submitter?.value !== "make") return;
     e.preventDefault();
     const q = $("#quick-form").elements, nom = q.nom.value.trim() || randomName();
-    if (characters.some(c => fold(c.nom) === fold(nom))) { q.nom.value = ""; q.nom.placeholder = `${nom} existe déjà : un autre nom`; return q.nom.focus(); }
+    if (characters.some(c => fold(c.nom) === fold(nom))) { q.nom.value = ""; q.nom.placeholder = t("sheet.name_already_exists", {name: nom}); return q.nom.focus(); }
     quickSheet({ nom, joueur: q.joueur.value.trim(), classe: q.classe.value, espece: q.espece.value, niveau: Number(q.niveau.value) || 1 });
     $("#quick").close();
     $("#sheet-form").requestSubmit();          // saved at once: the newcomer can sit down and play
@@ -4170,7 +4179,7 @@ async function init() {
   $("#feat-add").onclick = addFeat;
   $("#feat-pick").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); addFeat(); } };
   loadOptions().then(() => { renderSheet(); renderTray(); renderFormOwed(); refreshSubclassSpells(); });
-  fetch("/api/health").then(r => r.json()).then(h => { editFree = h.edition === "libre"; applyEditLock(); }).catch(() => applyEditLock());
+  fetch("/api/health").then(r => r.json()).then(h => { editFree = h.edit === "free" || h.edition === "libre"; applyEditLock(); }).catch(() => applyEditLock());
   new MutationObserver(() => applyEditLock()).observe($("#attacks"), { childList: true });
   new MutationObserver(() => renderFormOwed()).observe($("#spells"), { childList: true });
   new MutationObserver(() => renderGearBar()).observe($("#items"), { childList: true });
@@ -4193,23 +4202,23 @@ async function init() {
     if (genre === "sort") Object.assign(item, { niveau: v("niveau") || 0, zone_forme: v("zone_forme"), zone_taille: v("zone_taille") });
     item.detail = homebrewDetail(item); delete item.note;
     const r = await fetch("/api/equipment/custom", { method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(item) });
-    if (!r.ok) { $("#homebrew-status").textContent = "L'objet n'a pas été enregistré : " + ((await r.json()).detail || "réessayez."); return; }
+    if (!r.ok) { $("#homebrew-status").textContent = t("homebrew.save_failed") + ((await r.json()).detail || t("homebrew.try_again")); return; }
     await loadCatalog();
     hf.reset(); hf.dataset.genre = hf.elements.genre.value = genre;
-    $("#homebrew-status").textContent = `« ${item.nom} » est dans la liste.`;
+    $("#homebrew-status").textContent = t("homebrew.added_to_list", {name: item.nom});
   };
   loadCatalog();
   $("#sheet-form").onsubmit = async e => {
     e.preventDefault();
     const c = readSheet(), id = current?.id || slug(c.nom);
     const r = await putSheet(id, c, current?.id === id ? sheetBase.form : undefined);
-    if (!r.ok) { $("#sheet-status").textContent = "La fiche n'a pas été enregistrée. Vérifiez le nom, puis réessayez."; return; }
+    if (!r.ok) { $("#sheet-status").textContent = t("sheet.save_failed_check_name"); return; }
     current = await r.json();
     await loadCharacters();
-    $("#sheet-status").textContent = state.started ? "Enregistré. Le maître du jeu en est informé tout de suite." : "Enregistré.";
+    $("#sheet-status").textContent = state.started ? t("sheet.saved_gm_told") : t("sheet.saved");
   };
   $("#delete-char").onclick = async () => {
-    if (!current?.id || !confirm(`Supprimer la fiche de ${current.nom} ?`)) return;
+    if (!current?.id || !confirm(t("sheet.delete_confirm", {name: current.nom}))) return;
     await fetch("/api/characters/" + current.id, { method: "DELETE" });
     current = null; $("#sheet-form").hidden = true; $("#sheet-empty").hidden = false;
     await loadCharacters();

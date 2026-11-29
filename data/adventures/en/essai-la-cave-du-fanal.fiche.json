@@ -1,0 +1,18 @@
+{
+ "accroche": "Since the great tide, something scratches under the cellar trap door.",
+ "resume": "A very short adventure to test the table: a discussion, a skill check, combat on the map, loot and a level-up. It takes place under the Beacon tavern, in Mistsalt.",
+ "duree": "Fifteen to twenty minutes",
+ "joueurs": [
+  1,
+  4
+ ],
+ "niveaux": [
+  1,
+  2
+ ],
+ "ambiance": [
+  "Test",
+  "Quick Combat"
+ ],
+ "image": "aventure_essai-la-cave-du-fanal.jpg"
+}

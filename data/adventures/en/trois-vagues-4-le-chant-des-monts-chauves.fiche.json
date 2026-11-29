@@ -1,0 +1,21 @@
+{
+ "accroche": "Up there, everyone hums the same tune, and no one sings its words.",
+ "resume": "Fourth chapter of the Three Waves campaign. The road leaves the marshes and climbs into the Bald Mountains: a guarded rope bridge, a shepherds' village preparing its winter festival, three children's choirs, and at the pass a basalt cliff where the wind plays like in an organ.",
+ "duree": "Two sessions of one and a half hours each",
+ "joueurs": [
+  2,
+  5
+ ],
+ "niveaux": [
+  5,
+  8
+ ],
+ "ambiance": [
+  "Mystery",
+  "Mountain",
+  "Winter Festival",
+  "Countryside"
+ ],
+ "image": "aventure_trois-vagues-4-le-chant-des-monts-chauves.jpg",
+ "cadrage": "50% 45%"
+}

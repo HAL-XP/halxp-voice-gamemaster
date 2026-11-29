@@ -123,7 +123,7 @@ class Accounts:
             else:
                 db.execute("insert into comptes (sub, email, nom) values (?, ?, ?)", (sub, email, name[:60]))
             if boss and email.lower() == boss:          # the owner of this server: every right, and the private rules pack
-                db.execute("update comptes set role = 'super_admin', packs = ? where sub = ?", (json.dumps(["livres"]), sub))
+                db.execute("update comptes set role = 'super_admin', packs = ? where sub = ?", (json.dumps(["books"]), sub))
         return self.by("sub", sub)
 
     def by(self, column: str, value) -> dict | None:

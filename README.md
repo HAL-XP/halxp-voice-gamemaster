@@ -2,26 +2,31 @@
 
 **A voiced AI game master for tabletop RPG nights at home.** A language model (Claude) runs the game and **speaks** it: narration,
 a distinct voice for every non-player character, music, ambience and sound effects. A shared screen shows a **tactical map** with 3D
-figurines, spell areas and status effects; every player uses their own phone or laptop on the home wifi for their sheet, dice and
+figurines, spell areas and conditions; every player uses their own phone or laptop on the home wifi for their sheet, dice and
 push-to-talk.
+
+**English and French.** Each table plays in one language (the game master's narration, the voices, speech recognition and the
+adventures follow it), and each player picks the language of their own screen in Settings. Rules terms are the official English
+words of the System Reference Document, distances in feet on an English screen. The game was first developed for a French family
+table, so French is complete too.
 
 Compatible with the fifth edition rules (2024 revision), **free part only**: the System Reference Document 5.2.1 (see `NOTICE.md`).
 Independent project, not affiliated with Wizards of the Coast.
 
-> **Language.** The game was developed for a French family table: the screens, the game master and the adventures are in **French**
-> today. **An English version is being made right now**, French kept, with a language choice for every table: first the game master's
-> narration, voices and speech recognition, then the interface, the rules names and the adventures. Watch the repository for updates.
+![The first scene of the one-shot: the quay of Mistsalt at dusk, the party's figurines, the game master's narration](docs/screenshots/first_map.jpg)
 
-*Screenshots in English are coming with the English version.*
+![Every condition of the rules, as the table draws it on a figurine](docs/screenshots/conditions.jpg)
+
+![The start screen: who plays on this device, a single game or a campaign, the adventure](docs/screenshots/start.jpg)
 
 ## What you get
 
-- An original campaign in five chapters, *Les Trois Vagues*, and a short adventure to start, *Le Phare de Brumesel*.
+- An original one-shot to start, *The Lighthouse of Mistsalt*, and a campaign in five chapters that follows it, *The Three Waves*.
 - About twenty painted battle maps with objects to use (doors, chests, levers, braziers…), a world map and travel between places.
 - Guided character creation on the SRD options, level-ups, inventory, spells.
 - Fights on a grid: initiative and turns, actions, bonus actions and reactions held by the screen, 3D dice, concentration and death
   saving throws kept by the table itself (the GM narrates, the code keeps the rules).
-- Status effects drawn on the figurines, spell and weapon effects, figurines left on the ground.
+- Conditions drawn on the figurines, spell and weapon effects, figurines left on the ground.
 
 ## Services used and what they cost
 
@@ -45,26 +50,32 @@ premium voices are paid; the rest is free or runs locally.
 > check for each, how to extend the free rules with your own 2024 books for private use, and how to write or import adventures,
 > campaigns and maps.
 
-1. **Python 3.11 or newer**, then in this folder: `pip install -r requirements.txt`
+1. **Python 3.11 or newer**, then in this folder: `pip install -r requirements.txt` (each package says why it is there).
 2. **The game master**, one of:
    - **Claude Code** (the `claude` command-line program) signed in with **your own** Claude account: the default engine.
      Install it (https://docs.anthropic.com/claude-code) and run `claude` once to sign in.
    - **An Anthropic API key**, pay-per-use: create a `.credentials` file in this folder with the line `DND_ANTHROPIC_API_KEY=...`,
-     and put `"moteur": "anthropic-api"` in `data/config.json`.
-   Measured on our games with the Opus model: about 3 to 6 US dollars per hour of play at API prices.
+     and put `"engine": "anthropic-api"` in `data/config.json`.
 3. **Voices**: Edge voices by default (free, online). For ElevenLabs voices, add `ELEVENLABS_API_KEY=...` to `.credentials`.
 4. **Players speaking** instead of typing: Whisper runs on the machine, much faster with an NVIDIA graphics card.
-5. **Playing in English**: put `"language": "en"` in `data/config.json`. The game master then narrates and voices everyone in English
-   (English voices from `data/voices_en.json`) and understands players speaking English. The screens are still in French for now.
+5. **Language**: `"language": "en"` (or `"fr"`) in `data/config.json` sets the table's language: the game master narrates and voices
+   everyone in it (English voices from `data/voices_en.json`), understands players speaking it, and plays the adventures written
+   in it. Each player can still show their own screen in the other language (Settings, « Screen language »).
+6. **Accounts are optional and off by default**: a table on the home wifi needs no sign-in at all. Google sign-in (and several
+   tables on one server) only matters for a shared server: see `AGENTS.md`.
+
+Settings use English names (`engine`, `rules`, `language`); the older French ones (`moteur`, `regles`) are still read.
 
 ## Run
 
 `python -m server.app` (or `start_table.bat` on Windows, `./start_table.sh` elsewhere).
 
 The server prints two addresses: `https://localhost:8443/` on the machine, and `https://<wifi-address>:8443/` for phones and other
-computers at home. The certificate is made on the spot: the browser warns the first time, accept it.
+computers at home. The certificate is made on the spot (browsers only allow the microphone on HTTPS pages): the browser warns the
+first time, accept it.
 
-On the first screen: create the characters, pick an adventure, tick who plays on which screen, then « Commencer ».
+On the first screen: create the characters, tick who plays on this device, pick a single game or a campaign and the adventure,
+then « Start game ».
 
 ## Contributing
 
@@ -86,7 +97,10 @@ changes, test on a scripted table first).
 
 Un maître du jeu tenu par une IA, qui **parle** la partie (narration, une voix par personnage, musique, ambiances, bruitages), avec une
 **carte tactique** à figurines 3D sur l'écran commun et un téléphone par joueur sur le wifi de la maison. Règles de la 5e édition
-(2024), partie libre seulement (SRD 5.2.1). Le jeu a été développé en français : écrans, MJ et aventures sont en français.
+(2024), partie libre seulement (SRD 5.2.1). Français et anglais : chaque table joue dans sa langue (`"language": "fr"` dans
+`data/config.json`, le défaut), et chaque joueur choisit la langue de son écran dans les Réglages.
 
 Installation : Python 3.11+, `pip install -r requirements.txt`, puis Claude Code connecté à **votre** compte (ou une clé d'API
-Anthropic dans `.credentials`), et `python -m server.app`. Ouvrez l'adresse affichée sur l'ordinateur et sur les téléphones.
+Anthropic dans `.credentials`), et `python -m server.app`. Ouvrez l'adresse affichée sur l'ordinateur et sur les téléphones. Pas
+de compte à créer : les comptes Google ne servent que pour un serveur partagé. Un agent de code (Claude Code, Codex…) trouvera
+tout dans `AGENTS.md`.

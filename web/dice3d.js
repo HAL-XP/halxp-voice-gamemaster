@@ -310,7 +310,7 @@ const dice3d = {
       const cv = this.canvas, rect = () => cv.getBoundingClientRect();
       const at = ev => { const b = rect(); return [(ev.clientX - b.left) / b.width, (ev.clientY - b.top) / b.width]; };
       let held = null, trail = [], centre = [0.5, H / 2], t0 = performance.now(), gone = false;
-      this.hint.replaceChildren(...(label ? [Object.assign(document.createElement("b"), { textContent: label })] : []), "Glisse et lâche pour lancer, ou touche les dés"); this.hint.hidden = false;
+      this.hint.replaceChildren(...(label ? [Object.assign(document.createElement("b"), { textContent: label })] : []), t("dice.hint_text")); this.hint.hidden = false;
       cv.classList.add("grab");
       const place = () => this.set.forEach(die => { die.pos = [Math.max(R, Math.min(1 - R, centre[0] + die.home[0])), Math.max(R, Math.min(H - R, centre[1] + die.home[1]))]; });
       const go = (from, vel) => {

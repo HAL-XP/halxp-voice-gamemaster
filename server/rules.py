@@ -18,10 +18,23 @@ import unicodedata
 INCAPACITATED = ("neutralis", "inconscient", "paralys", "petrifi", "etourdi")          # the conditions that carry Incapacitated
 CONC = "Concentration"
 DEATH = "Jet contre la mort"
+LABELS = {          # the rolls the table asks for itself, in the table's language (the screen finds the bonus from these words)
+    "fr": {"death": "Jet contre la mort", "conc": "Sauvegarde de Constitution pour garder la concentration (DD {dc})"},
+    "en": {"death": "Death saving throw", "conc": "Constitution saving throw to keep concentration (DC {dc})"},
+}
+CASTS = r"\b(?:lance|casts?)\s+(?:le sort |le |la |l'|the spell )?"          # « X lance Y », « X casts Y »
+
+
+def _death_label(label: str) -> bool:
+    return "contre la mort" in label or "death sav" in label
+
+
+def _conc_label(label: str) -> bool:
+    return "concentration" in label and ("sauvegarde" in label or "saving throw" in label or "save" in label)
 
 
 def fold(text) -> str:
-    return "".join(c for c in unicodedata.normalize("NFD", str(text or "")) if unicodedata.category(c) != "Mn").casefold().strip()
+    return "".join(c for c in unicodedata.normalize("NFD", str(text or "")) if unicodedata.category(c) != "Mn").casefold().replace("’", "'").strip()
 
 
 def concentration_spells(spells: list[dict], sheets: list[dict]) -> dict[str, str]:
@@ -31,6 +44,8 @@ def concentration_spells(spells: list[dict], sheets: list[dict]) -> dict[str, st
     for s in list(spells) + [x for sh in sheets for x in (sh.get("sorts_connus") or []) if isinstance(x, dict)]:
         if s.get("nom") and (s.get("concentration") or re.search(r"\bconcentration\b", fold(s.get("detail")))):
             out[fold(s["nom"])] = s["nom"]
+            if s.get("en"):                       # a table playing in English names it in English: the same spell
+                out[fold(s["en"])] = s["nom"]
     return out
 
 
@@ -68,9 +83,9 @@ def end_concentration(state: dict, name: str) -> str | None:
 def _spell_said(text: str, known: dict[str, str]) -> str | None:
     """The concentration spell a message casts ("X lance Toile d'araignée.", "Je lance Fléau sur ..."): the longest name found."""
     f = fold(text)
-    if "lance " not in f:
+    if "lance " not in f and "cast" not in f:
         return None
-    hits = [n for k, n in known.items() if re.search(r"\blance (?:le sort |le |la |l')?" + re.escape(k) + r"(?![\w'])", f)]
+    hits = [n for k, n in known.items() if re.search(CASTS + re.escape(k) + r"(?![\w'])", f)]
     return max(hits, key=len) if hits else None
 
 
@@ -99,7 +114,7 @@ def _hp(h) -> tuple[float, float] | None:
     return None
 
 
-def on_state(state: dict, before: dict, turn_no: int, war_casters: set[str] = frozenset()) -> list[str]:
+def on_state(state: dict, before: dict, turn_no: int, war_casters: set[str] = frozenset(), lang: str = "fr") -> list[str]:
     """After the GM changed the state: damage taken asks the Concentration save (or ends it at 0 hit points), conditions that
     incapacitate end it, damage at 0 hit points counts a failed death save, hit points regained reset the count, and a character
     that starts its turn at 0 hit points is asked its death saving throw."""
@@ -134,7 +149,7 @@ def on_state(state: dict, before: dict, turn_no: int, war_casters: set[str] = fr
             lines.append(f"{name} tombe à zéro point de vie : sa concentration{' sur ' + spell if spell else ''} prend fin, et l'effet cesse.")
         else:
             dc = min(30, max(10, int(hurt) // 2))
-            ask = {"qui": name, "jet": f"Sauvegarde de Constitution pour garder la concentration (DD {dc})", "de": "d20", "t": turn_no, "regle": "concentration", "dd": dc}
+            ask = {"qui": name, "jet": LABELS.get(lang, LABELS["fr"])["conc"].format(dc=dc), "de": "d20", "t": turn_no, "regle": "concentration", "dd": dc}
             if name in war_casters:
                 ask["avantage"] = "avantage"
             state["jets"] = [a for a in state.get("jets") or [] if not (a.get("regle") == "concentration" and a.get("qui") == name)] + [ask]
@@ -154,7 +169,7 @@ def on_state(state: dict, before: dict, turn_no: int, war_casters: set[str] = fr
             deaths.setdefault(turn, {"succes": 0, "echecs": 0})
             state["mort"] = deaths
             state["jets"] = [a for a in state.get("jets") or [] if not (a.get("regle") == "mort" and a.get("qui") == turn)] + [
-                {"qui": turn, "jet": DEATH, "de": "d20", "t": turn_no, "regle": "mort"}]
+                {"qui": turn, "jet": LABELS.get(lang, LABELS["fr"])["death"], "de": "d20", "t": turn_no, "regle": "mort"}]
             lines.append(f"{turn} commence son tour à zéro point de vie : la table lui a demandé son jet contre la mort ; c'est tout son tour.")
     return lines
 
@@ -172,7 +187,7 @@ def _death_line(name: str, d: dict, why: str) -> str:
 def asked_by_table(state: dict, ask: dict) -> bool:
     """The GM asks a roll the table already asks (a Concentration save, a death saving throw): his request is dropped."""
     label, name = fold(ask.get("jet")), ask.get("qui")
-    rule = "concentration" if "concentration" in label else "mort" if "contre la mort" in label else None
+    rule = "concentration" if "concentration" in label else "mort" if _death_label(label) else None
     return bool(rule) and any(a.get("regle") == rule and a.get("qui") == name for a in state.get("jets") or [])
 
 
@@ -189,7 +204,7 @@ def on_roll(state: dict, who: str | None, roll: dict | None) -> list[str]:
     lines = []
     deaths = dict(state.get("mort") or {})
     hp = _hp((state.get("pv") or {}).get(name))
-    if "contre la mort" in label and (name in deaths or (hp and hp[0] <= 0)) and not (deaths.get(name) or {}).get("stable") and not (deaths.get(name) or {}).get("mort"):
+    if _death_label(label) and (name in deaths or (hp and hp[0] <= 0)) and not (deaths.get(name) or {}).get("stable") and not (deaths.get(name) or {}).get("mort"):
         d = dict(deaths.get(name) or {"succes": 0, "echecs": 0})
         if die == 20:
             deaths.pop(name)
@@ -213,8 +228,8 @@ def on_roll(state: dict, who: str | None, roll: dict | None) -> list[str]:
             deaths[name] = d
         state["mort"] = deaths
         state["jets"] = [a for a in state.get("jets") or [] if not (a.get("regle") == "mort" and a.get("qui") == name)]
-    elif "concentration" in label and "sauvegarde" in label:
-        m = re.search(r"\bdd (\d+)", label)
+    elif _conc_label(label):
+        m = re.search(r"\b(?:dd|dc) (\d+)", label)
         asked = next((a for a in state.get("jets") or [] if a.get("regle") == "concentration" and a.get("qui") == name), None)
         dc = int(asked["dd"]) if asked else int(m.group(1)) if m else None
         if dc is None or concentrating(state, name) is None:

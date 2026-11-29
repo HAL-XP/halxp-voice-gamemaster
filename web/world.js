@@ -3,7 +3,7 @@
    The data comes in the state (state.monde, see server/world.py). */
 (() => {
   const NS = "http://www.w3.org/2000/svg", W = 1000;
-  const KINDS = { ville: "Ville", village: "Village", port: "Port", phare: "Phare", ruine: "Ruines", abbaye: "Abbaye", foret: "Forêt", danger: "Lieu mal famé", lieu: "Lieu" };
+  const KINDS = { ville: t("world.place_kind.city"), village: t("world.place_kind.village"), port: t("world.place_kind.port"), phare: t("world.place_kind.lighthouse"), ruine: t("world.place_kind.ruins"), abbaye: t("world.place_kind.abbey"), foret: t("world.place_kind.forest"), danger: t("world.place_kind.disreputable_place"), lieu: t("world.place_kind.place") };
   const svg = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
   const html = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
   const days = n => `${String(n).replace(".", ",")} jour${n > 1 ? "s" : ""}`;
@@ -29,8 +29,8 @@
     draw(had) {
       const d = this.data, H = Math.round(W * this.ratio), frame = document.getElementById("world-frame"), art = document.getElementById("world-art");
       document.getElementById("world-name").textContent = d.nom;
-      document.getElementById("world-where").textContent = d.groupe?.route ? `Le groupe est ${d.groupe.nom}, ${days(d.groupe.jours - d.groupe.jour)} de marche encore`
-        : d.groupe?.nom ? `Le groupe est à ${d.groupe.nom}` : "";
+      document.getElementById("world-where").textContent = d.groupe?.route ? t("world.group_traveling", {location: d.groupe.nom, days: days(d.groupe.jours - d.groupe.jour)})
+        : d.groupe?.nom ? t("world.group_at", {location: d.groupe.nom}) : "";
       const fog = document.getElementById("world-fog");
       if (fog.getAttribute("src") !== d.image) {
         fog.onload = () => { this.ratio = fog.naturalHeight / fog.naturalWidth || 0.66; this.draw(); };
@@ -74,7 +74,7 @@
       const point = d.groupe?.point;
       if (point) {
         const was = had?.groupe?.point, party = html("div", "world-party" + (d.groupe.route ? " walking" : ""));
-        party.id = "world-party"; party.title = "Le groupe";
+        party.id = "world-party"; party.title = t("world.party_title");
         party.style.left = (was || point)[0] * 100 + "%"; party.style.top = (was || point)[1] * 100 + "%";
         pins.append(party);
         if (was && (was[0] !== point[0] || was[1] !== point[1])) requestAnimationFrame(() => requestAnimationFrame(() => { party.style.left = point[0] * 100 + "%"; party.style.top = point[1] * 100 + "%"; }));      // a day's march is seen
@@ -90,11 +90,11 @@
           const other = near(a) ? b : near(b) ? a : null, to = other && d.lieux.find(p => Math.hypot(p.x - other[0], p.y - other[1]) < 1e-6);
           return to ? `${to.nom} : ${days(r.jours)}${r.genre === "mer" ? " par la mer" : r.genre === "sentier" ? " par le sentier" : ""}` : null; }).filter(Boolean);
         if (ends.length) { const ul = html("ul"); for (const e of ends) ul.append(html("li", "", e)); card.append(html("p", "", "D'ici :"), ul); }
-        else card.append(html("p", "muted", "Aucune route connue ne part d'ici."));
+        else card.append(html("p", "muted", t("world.no_known_roads")));
         side.append(card);
       }
-      side.append(html("h3", "", "Les cartes du groupe"));
-      if (!d.cartes.length) side.append(html("p", "muted", "Le groupe n'a aucune carte. Il ne connaît que les lieux où il est passé."));
+      side.append(html("h3", "", t("world.group_maps")));
+      if (!d.cartes.length) side.append(html("p", "muted", t("world.no_maps")));
       for (const c of d.cartes) {
         const b = html("button", "world-card" + (this.card === c.id ? " on" : ""));
         b.type = "button"; b.dataset.id = c.id; b.setAttribute("aria-pressed", this.card === c.id);
@@ -104,7 +104,7 @@
         b.onclick = () => { this.card = this.card === c.id ? null : c.id; this.draw(); };
         side.append(b);
       }
-      if (d.cartes.length) side.append(html("p", "muted small", "Touchez une carte pour voir ce qu'elle montre."));
+      if (d.cartes.length) side.append(html("p", "muted small", t("world.touch_map")));
     },
   };
   window.world = world;

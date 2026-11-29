@@ -265,7 +265,7 @@ DEFAULT = "claude-cli"
 
 
 def named(engine: str | None = None):
-    """The engine class a table uses: DND_ENGINE, else the name given (data/config.json "moteur"), else the subscription."""
+    """The engine class a table uses: DND_ENGINE, else the name given (data/config.json "engine", or the older "moteur"), else the subscription."""
     name = os.environ.get("DND_ENGINE") or engine or DEFAULT
     if name not in ENGINES:
         raise ValueError(f"moteur inconnu : {name!r}. Moteurs connus : {', '.join(ENGINES)}")

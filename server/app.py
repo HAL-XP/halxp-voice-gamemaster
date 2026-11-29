@@ -20,7 +20,7 @@ from fastapi import FastAPI, HTTPException, Request, UploadFile, WebSocket, WebS
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from . import accounts, backup, balance, content, engines, rules, studio, tables, treasure, tts
+from . import names, accounts, backup, balance, content, engines, rules, studio, tables, treasure, tts
 from .brain import Brain, ask as brain_ask
 from .lights import Lights
 from .campaign import Campaigns
@@ -44,8 +44,8 @@ class Table:
 
     def __init__(self, tid: str = "", settings: dict | None = None, folder: Path | None = None):
         """The family table when called bare; another table of the server when given its id, its settings and its folder."""
-        self.id, self.settings, self.folder = tid, dict(settings or {}), folder
-        self.free = self.settings["regles"] == "srd" if self.settings.get("regles") else content.FREE          # rules: the SRD only, or the table's books too
+        self.id, self.settings, self.folder = tid, names.settings(settings), folder
+        self.free = self.settings["rules"] == "srd" if self.settings.get("rules") else content.FREE          # rules: the SRD only, or the table's books too
         self.char_dir = folder / "characters" if folder else CHAR_DIR
         self.brain: Brain | None = None
         self.state: dict = {"started": False, "scene": "", "combat": None, "hp": {}}
@@ -80,10 +80,12 @@ class Table:
     def config(self) -> dict:
         """The server's settings (data/config.json), then this table's own choices over them."""
         try:
-            cfg = json.loads((DATA / "config.json").read_text(encoding="utf-8"))
+            cfg = names.settings(json.loads((DATA / "config.json").read_text(encoding="utf-8")))
         except (OSError, ValueError):
             cfg = {}
-        return {**cfg, **{k: v for k, v in self.settings.items() if k in ("model", "moteur", "effort", "archivist", "language") and v}}
+        if os.environ.get("DND_LANGUAGE"):                                       # a test table in another language
+            cfg["language"] = os.environ["DND_LANGUAGE"]
+        return {**cfg, **{k: v for k, v in self.settings.items() if k in ("model", "engine", "effort", "archivist", "language") and v}}
 
     @property
     def lang(self) -> str:
@@ -136,7 +138,7 @@ class Table:
 
     def system_prompt(self, adventure_id: str) -> str:
         parts = [content.gm_rules((ROOT / "prompts" / "gm_system.md").read_text(encoding="utf-8"), self.free)]
-        adv = DATA / "adventures" / f"{adventure_id}.md"
+        adv = adventure_path(adventure_id, self.lang)
         if adv.exists():
             parts.append("# AVENTURE (secret du MJ, ne jamais lire tel quel aux joueurs)\n\n" + adv.read_text(encoding="utf-8"))
         if self.campaign:
@@ -165,6 +167,10 @@ class Table:
             extra = ROOT / "prompts" / f"language_{self.lang}.md"
             if extra.exists():
                 parts.append(extra.read_text(encoding="utf-8"))
+            names = DATA / f"places_{self.lang}.json"
+            if names.exists():                # an English voice never says a French place name: the GM says these, the code keeps its own
+                parts.append("Place names to say (the French name on the left stays the one you write in tags and JSON):\n"
+                             + "\n".join(f"- {fr} = {en}" for fr, en in json.loads(names.read_text(encoding="utf-8"))["names"].items()))
         life = WEB / "lifestyles.json"
         if life.exists():                     # what each way of living means at the table (the players read the same cards on their sheet)
             d = json.loads(life.read_text(encoding="utf-8"))
@@ -192,7 +198,7 @@ class Table:
                 await self.send({"type": "closing", "text": "La dernière séance n'avait pas été clôturée : le maître du jeu écrit son journal."}, log=False)
                 await self.campaigns.close(self.campaign, model=cfg.get("archivist", "sonnet"))
         self.world.open(adventure_id, (self.campaign or {}).get("monde"))
-        self.brain = Brain(self.system_prompt(adventure_id), model=cfg.get("model", "opus"), engine=cfg.get("moteur"))
+        self.brain = Brain(self.system_prompt(adventure_id), model=cfg.get("model", "opus"), engine=cfg.get("engine"))
         if cfg.get("effort"):
             self.brain.extra = ["--effort", cfg["effort"]]
         journals = self.folder / "journaux" if self.folder else RUNTIME / "sessions"
@@ -498,7 +504,7 @@ class Table:
             if self.settle(who, roll) or ruled:                # that player answered, or the request is too old: it goes away
                 await self.send({"type": "state", "state": self.state}, log=False)
             combat = self.state.get("combat")
-            if who and combat and str(combat.get("tour", "")).casefold() == who.casefold() and text.strip().casefold().startswith("je termine mon tour"):
+            if who and combat and str(combat.get("tour", "")).casefold() == who.casefold() and text.strip().casefold().startswith(("je termine mon tour", "i end my turn")):
                 combat["fini"] = who            # ended, whatever the GM does with the turn marker next: the screens stop saying it is that character's turn
                 await self.send({"type": "state", "state": self.state}, log=False)
             if who is not None:
@@ -623,7 +629,7 @@ class Table:
                         ev["patch"]["combat"] = {**was, **{k: v for k, v in fight.items() if v not in (None, [], "")}}
                     before = {"pv": dict(self.state.get("pv") or {}), "combat": dict(was) if isinstance(was, dict) else None}
                     self.state.update(ev["patch"])
-                    self.rule_notes += rules.on_state(self.state, before, self.turn_no, self.war_casters())          # concentration saves, death saves
+                    self.rule_notes += rules.on_state(self.state, before, self.turn_no, self.war_casters(), self.lang)          # concentration saves, death saves
                     if "combat" in ev["patch"] and not self.state.get("combat"):          # the fight is over: the ledger is closed
                         self.foes = {}
                     if ev["patch"].get("lieu") and ev["patch"]["lieu"] != self.board.place:
@@ -649,6 +655,12 @@ class Table:
             await self.send({"type": "audio", "seq": seq, "speaker": speaker, "url": f"/tts/{path.name}"})
         except Exception as e:
             await self.send({"type": "audio", "seq": seq, "speaker": speaker, "url": None, "error": str(e)[:200]})
+
+
+def adventure_path(adventure_id: str, lang: str = "fr", suffix: str = ".md") -> Path:
+    """An adventure's file in the table's language (data/adventures/<lang>/), else the French one."""
+    own = DATA / "adventures" / lang / f"{adventure_id}{suffix}"
+    return own if lang != "fr" and own.exists() else DATA / "adventures" / f"{adventure_id}{suffix}"
 
 
 def gm_dice() -> str:
@@ -744,18 +756,38 @@ def reads_books(request: Request) -> bool:
         return False
     if table.id:
         return bool(people.role(table.id, account))
-    return account["role"] == "super_admin" or any((registry.settings(t) or {}).get("regles") == "livres" for t in people.tables_of(account))
+    return account["role"] == "super_admin" or any((registry.settings(t) or {}).get("rules") == "books" for t in people.tables_of(account))
 
 
 @app.get("/")
 async def index(request: Request):
     if not accounts.ON:
-        return FileResponse(WEB / "index.html")
+        return page("index.html")
     if not table.id:
         return FileResponse(WEB / "accueil.html")          # the front door: sign in, then one's tables
     if not people.role(table.id, request.state.account) and people.screen_of(request.cookies.get(accounts.SCREEN_COOKIE)) != table.id:
         return RedirectResponse(f"/?suite=/t/{table.id}/", 303)
-    return FileResponse(WEB / "index.html")
+    return page("index.html")
+
+
+def page(name: str) -> Response:
+    """A page of the screens, with the language of the table written in it (<html data-lang>): the screen takes it unless its player chose another."""
+    text = (WEB / name).read_text(encoding="utf-8")
+    return Response(text.replace('<html lang="fr">', f'<html lang="fr" data-lang="{table.lang}">', 1), media_type="text/html; charset=utf-8",
+                    headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/l10n/{lang}.js")
+async def l10n_table(lang: str):
+    """The texts of the screens in one language, over the French ones (a text not translated yet shows in French), as a script
+    the page loads before its own code."""
+    if lang not in ("fr", "en"):
+        raise HTTPException(404, "langue inconnue")
+    texts = json.loads((WEB / "l10n" / "fr.json").read_text(encoding="utf-8"))
+    if lang != "fr" and (WEB / "l10n" / f"{lang}.json").exists():
+        texts.update({k: v for k, v in json.loads((WEB / "l10n" / f"{lang}.json").read_text(encoding="utf-8")).items() if v not in (None, "")})
+    return Response("window.L10N_TABLE = " + json.dumps(texts, ensure_ascii=False) + ";\n", media_type="text/javascript; charset=utf-8",
+                    headers={"Cache-Control": "no-cache"})
 
 
 @app.get("/rejoindre/{token}")
@@ -924,9 +956,9 @@ def _config() -> dict:
 @app.get("/api/health")
 async def health():
     return {"ok": True, "stt_ready": _whisper is not None, "started": table.state.get("started", False), "brain": bool(table.brain and table.brain.alive),
-            "essai": bool(os.environ.get("DND_ESSAI")), "lampe": {"dispo": table.lights.enabled, "active": not table.lights.paused},
-            "edition": "libre" if os.environ.get("DND_EDIT") == "libre" else "regles", "contenu": "srd" if table.free else "livres", "moteur": engines.named(table.config().get("moteur")).name,
-            "table": table.id, "nom": table.settings.get("nom", ""), "tables": tables.MULTI, "comptes": accounts.ON}
+            "trial": bool(os.environ.get("DND_ESSAI")), "lamp": {"available": table.lights.enabled, "active": not table.lights.paused},
+            "language": table.lang, "edit": "free" if names.edit_free() else "locked", "content": "srd" if table.free else "books", "engine": engines.named(table.config().get("engine")).name,
+            "table": table.id, "name": table.settings.get("name", ""), "tables": tables.MULTI, "accounts": accounts.ON}
 
 
 @app.get("/static/{name}.json")
@@ -954,7 +986,7 @@ async def book_art(name: str, request: Request):
 @app.get("/api/mentions")
 async def mentions():
     """What a public version must print: the attribution the SRD's licence asks for."""
-    return {"contenu": "srd" if table.free else "livres", "srd": content.ATTRIBUTION}
+    return {"content": "srd" if table.free else "books", "srd": content.ATTRIBUTION}
 
 
 @app.get("/api/tables")
@@ -975,12 +1007,13 @@ async def create_table(body: dict, request: Request):
     if not tables.MULTI:
         raise HTTPException(404)
     account = request.state.account if accounts.ON else None
-    if account and (body.get("regles") or "srd") == "livres" and "livres" not in account["packs"]:
+    body = names.settings(body)
+    if account and (body.get("rules") or "srd") == "books" and not names.has_books(account["packs"]):
         raise HTTPException(403, "ces règles ne sont pas ouvertes à votre compte")
     try:
-        if body.get("moteur") and body["moteur"] not in engines.ENGINES:
-            raise ValueError(f"moteur inconnu : {body['moteur']!r}")
-        made = registry.create(body.get("nom"), body.get("regles") or "srd", body.get("moteur"), body.get("model"), body.get("effort"))
+        if body.get("engine") and body["engine"] not in engines.ENGINES:
+            raise ValueError(f"moteur inconnu : {body['engine']!r}")
+        made = registry.create(body.get("name"), body.get("rules") or "srd", body.get("engine"), body.get("model"), body.get("effort"))
     except ValueError as e:
         raise HTTPException(400, str(e))
     if account:
@@ -1028,7 +1061,7 @@ async def save_character(char_id: str, sheet: dict):
     except (OSError, ValueError):
         before = None
     loaded, code = sheet.pop("_avant", None), str(sheet.pop("_code", None) or "").strip()
-    if before and os.environ.get("DND_EDIT") != "libre" and not (code and code == table_code()):
+    if before and not names.edit_free() and not (code and code == table_code()):
         # A sheet that follows the rules: what the class, the level and the books decide is not changed by hand. The level goes up only
         # through « Monter de niveau », by one, to the level the GM granted in the game running (then everything that follows from it moves too).
         granted = int(table.state.get("niveau") or 0) if table.state.get("started") and str(table.state.get("niveau") or "").isdigit() else 0
@@ -1183,9 +1216,9 @@ async def adventures():
     for p in sorted((DATA / "adventures").glob("*.md")):
         if p.stem.startswith("essai-") and not os.environ.get("DND_ESSAI"):      # trial adventures show on the trial table only
             continue
-        first = p.read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip()
+        first = adventure_path(p.stem, table.lang).read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip()
         try:          # what the players may read before choosing, with nothing of the plot: a hook, the length, the advised party
-            card = json.loads(p.with_suffix(".fiche.json").read_text(encoding="utf-8"))
+            card = json.loads(adventure_path(p.stem, table.lang, ".fiche.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             card = {}
         out.append({"id": p.stem, "title": first, "suite_de": follows(p.stem), "fiche": card})

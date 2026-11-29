@@ -1,0 +1,21 @@
+{
+ "accroche": "In the middle of the square is a well whose name no one speaks.",
+ "resume": "Third chapter of the Three Waves campaign. The salt road descends into The Grey Marshes, a land of still water and reeds where lights dance at night. At the end, a town on stilts, its great annual fair, salt makers who all owe money to the same person, and beneath the square a maze carved in salt.",
+ "duree": "Two sessions of about an hour and a half each",
+ "joueurs": [
+  2,
+  5
+ ],
+ "niveaux": [
+  4,
+  7
+ ],
+ "ambiance": [
+  "Mystery",
+  "Swamp",
+  "Maze",
+  "Countryside"
+ ],
+ "image": "aventure_trois-vagues-3-la-foire-aux-sels.jpg",
+ "cadrage": "50% 45%"
+}
