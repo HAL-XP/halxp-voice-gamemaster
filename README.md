@@ -1,56 +1,70 @@
-# Table du maître du jeu
+# halxp-voice-gamemaster
 
-Une table de jeu de rôle pour jouer en famille ou entre amis, à la maison : un maître du jeu tenu par un modèle de langage (Claude),
-qui **parle** (voix des personnages, musique, bruitages), une **carte tactique** avec figurines 3D, effets de sorts et d'armes,
-et un téléphone ou un ordinateur par joueur sur le wifi de la maison.
+**A voiced AI game master for tabletop RPG nights at home.** A language model (Claude) runs the game and **speaks** it: narration,
+a distinct voice for every non-player character, music, ambience and sound effects. A shared screen shows a **tactical map** with 3D
+figurines, spell areas and status effects; every player uses their own phone or laptop on the home wifi for their sheet, dice and
+push-to-talk.
 
-Compatible avec les règles de la cinquième édition, version 2024, **dans leur partie libre** : le System Reference Document 5.2.1
-(voir `NOTICE.md`). Projet indépendant, sans lien avec Wizards of the Coast.
+Compatible with the fifth edition rules (2024 revision), **free part only**: the System Reference Document 5.2.1 (see `NOTICE.md`).
+Independent project, not affiliated with Wizards of the Coast.
 
-Fourni :
-- une campagne originale en cinq chapitres, « Les Trois Vagues », et deux aventures courtes (« Le Phare de Brumesel », « La Cave du Fanal ») ;
-- une vingtaine de cartes peintes, leurs objets à manipuler (portes, coffres, leviers, brasiers…), une carte du monde et ses voyages ;
-- la création de personnage guidée sur les options du SRD, la montée de niveau, l'inventaire, les sorts ;
-- le combat sur grille : tours, actions, réactions, jets de dés en 3D, concentration et jets contre la mort tenus par la table ;
-- le MJ en français (les textes et les écrans sont en français).
+> **Language.** The game was developed for a French family table: the screens, the game master and the adventures are in **French**.
+> Everything works as is for French speakers. Translating the interface and the GM instructions is welcome.
 
-## Installer
+![A scene, the game master's narration on screen](docs/screenshots/scene_narration.jpg)
 
-1. **Python 3.11 ou plus récent**, puis dans ce dossier :
-   ```
-   pip install -r requirements.txt
-   ```
-2. **Le maître du jeu.** Deux possibilités :
-   - **Claude Code** (le programme `claude` en ligne de commande), connecté à **votre propre** compte Claude : c'est le moteur par défaut.
-     Installez-le (https://docs.anthropic.com/claude-code), lancez `claude` une fois pour vous connecter.
-   - **Une clé d'API Anthropic**, payée à l'usage : créez un fichier `.credentials` à la racine avec la ligne
-     `DND_ANTHROPIC_API_KEY=...`, et mettez `"moteur": "anthropic-api"` dans `data/config.json`.
-   Ordre de grandeur mesuré sur nos parties avec le modèle Opus : 3 à 6 dollars de l'heure au tarif de l'API.
-3. **La voix.** Par défaut, les voix Edge (gratuites, en ligne). Pour des voix ElevenLabs, ajoutez `ELEVENLABS_API_KEY=...` dans `.credentials`.
-4. **L'écoute des joueurs** (parler au lieu d'écrire) : Whisper tourne sur la machine, beaucoup plus vite avec une carte graphique NVIDIA.
+![A fight: figurines, a spell area (Web) and states (restrained, on fire, frightened, blessed, poisoned, concentrating)](docs/screenshots/fight_states_board.jpg)
 
-## Lancer
+![The whole table screen during a fight: the player's sheet, the map, the dice, the log](docs/screenshots/fight_states.jpg)
 
-```
-python -m server.app
-```
-(ou `start_table.bat` sous Windows, `./start_table.sh` ailleurs).
+![The world map and the party's travels](docs/screenshots/world_map.jpg)
 
-Le serveur affiche deux adresses : `https://localhost:8443/` sur la machine, et `https://<adresse-wifi>:8443/` pour les téléphones
-et les autres ordinateurs de la maison. Le certificat est fait sur place : le navigateur avertit la première fois, il faut l'accepter.
+## What you get
 
-Sur le premier écran : créez les personnages, choisissez une aventure, cochez qui joue sur quel écran, et « Commencer ».
+- An original campaign in five chapters, *Les Trois Vagues*, and a short adventure to start, *Le Phare de Brumesel*.
+- About twenty painted battle maps with objects to use (doors, chests, levers, braziers…), a world map and travel between places.
+- Guided character creation on the SRD options, level-ups, inventory, spells.
+- Fights on a grid: initiative and turns, actions, bonus actions and reactions held by the screen, 3D dice, concentration and death
+  saving throws kept by the table itself (the GM narrates, the code keeps the rules).
+- Status effects drawn on the figurines, spell and weapon effects, figurines left on the ground.
 
-## Ce qui n'est pas fourni
+## Install
 
-- **Le contenu des livres de règles** hors SRD : la table ne connaît que ce que contient le SRD 5.2.1.
+1. **Python 3.11 or newer**, then in this folder: `pip install -r requirements.txt`
+2. **The game master**, one of:
+   - **Claude Code** (the `claude` command-line program) signed in with **your own** Claude account: the default engine.
+     Install it (https://docs.anthropic.com/claude-code) and run `claude` once to sign in.
+   - **An Anthropic API key**, pay-per-use: create a `.credentials` file in this folder with the line `DND_ANTHROPIC_API_KEY=...`,
+     and put `"moteur": "anthropic-api"` in `data/config.json`.
+   Measured on our games with the Opus model: about 3 to 6 US dollars per hour of play at API prices.
+3. **Voices**: Edge voices by default (free, online). For ElevenLabs voices, add `ELEVENLABS_API_KEY=...` to `.credentials`.
+4. **Players speaking** instead of typing: Whisper runs on the machine, much faster with an NVIDIA graphics card.
+
+## Run
+
+`python -m server.app` (or `start_table.bat` on Windows, `./start_table.sh` elsewhere).
+
+The server prints two addresses: `https://localhost:8443/` on the machine, and `https://<wifi-address>:8443/` for phones and other
+computers at home. The certificate is made on the spot: the browser warns the first time, accept it.
+
+On the first screen: create the characters, pick an adventure, tick who plays on which screen, then « Commencer ».
 
 ## Licences
 
-- Le code : licence MIT (`LICENSE`).
-- Le contenu de règles : SRD 5.2.1, Creative Commons Attribution 4.0 (`NOTICE.md`).
-- Les sons (musiques, ambiances, bruitages) ont été générés pour ce projet ; quelques-uns l'ont été avec des modèles réservés à l'usage
-  **non commercial** : ils sont marqués NC dans `audio/LICENSES.md`.
-- Les polices Sofia Sans Condensed et Spectral : SIL Open Font License. three.js : MIT.
-- Les illustrations, cartes et figurines ont été générées pour ce projet (FLUX et TRELLIS, via fal.ai) ; les aventures, le monde et les
-  personnages non joueurs sont des créations originales.
+- Code: MIT (`LICENSE`).
+- Rules content: SRD 5.2.1, Creative Commons Attribution 4.0 (`NOTICE.md`).
+- Pictures, maps and figurines were generated for this project (FLUX and TRELLIS through fal.ai); the adventures, the world and the
+  characters are original.
+- Sounds were generated for this project; a few were made with models for **non-commercial** use only, marked NC in `audio/LICENSES.md`.
+- Fonts Sofia Sans Condensed and Spectral: SIL Open Font License. three.js: MIT.
+
+---
+
+## En français
+
+Un maître du jeu tenu par une IA, qui **parle** la partie (narration, une voix par personnage, musique, ambiances, bruitages), avec une
+**carte tactique** à figurines 3D sur l'écran commun et un téléphone par joueur sur le wifi de la maison. Règles de la 5e édition
+(2024), partie libre seulement (SRD 5.2.1). Le jeu a été développé en français : écrans, MJ et aventures sont en français.
+
+Installation : Python 3.11+, `pip install -r requirements.txt`, puis Claude Code connecté à **votre** compte (ou une clé d'API
+Anthropic dans `.credentials`), et `python -m server.app`. Ouvrez l'adresse affichée sur l'ordinateur et sur les téléphones.
