@@ -14,9 +14,9 @@ table, so French is complete too.
 Compatible with the fifth edition rules (2024 revision), **free part only**: the System Reference Document 5.2.1 (see `NOTICE.md`).
 Independent project, not affiliated with Wizards of the Coast.
 
-[![Watch the one-minute demo, sound on: the game master's voice, a d20 thrown on the map, a Fire Bolt](docs/screenshots/demo_poster.jpg)](docs/screenshots/demo.mp4)
+[![Watch the one-minute demo, sound on: the game master's voice, a d20 thrown on the map, a Fire Bolt](docs/screenshots/demo_poster.jpg)](https://hal-xp.github.io/halxp-voice-gamemaster/screenshots/demo.mp4)
 
-**▶ [Watch the one-minute demo](docs/screenshots/demo.mp4)** (sound on: voices, music, dice).
+**▶ [Watch the one-minute demo](https://hal-xp.github.io/halxp-voice-gamemaster/screenshots/demo.mp4)** (sound on: voices, music, dice).
 
 ![The first scene of the one-shot: the quay of Mistsalt at dusk, the party's figurines, the game master's narration](docs/screenshots/first_map.jpg)
 
