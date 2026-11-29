@@ -18,13 +18,9 @@ Independent project, not affiliated with Wizards of the Coast.
 
 **▶ [Watch the one-minute demo](https://hal-xp.github.io/halxp-voice-gamemaster/screenshots/demo.mp4)** (sound on: voices, music, dice).
 
-![The first scene of the one-shot: the quay of Mistsalt at dusk, the party's figurines, the game master's narration](docs/screenshots/first_map.jpg)
-
 ![A player's screen: her character sheet on the left, and the d20 the game master asked for, ready to throw on the map](docs/screenshots/roll.jpg)
 
 ![Every condition of the rules, as the table draws it on a figurine](docs/screenshots/conditions.jpg)
-
-![The start screen: who plays on this device, a single game or a campaign, the adventure](docs/screenshots/start.jpg)
 
 ## What you get
 
