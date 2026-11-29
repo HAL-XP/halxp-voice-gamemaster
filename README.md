@@ -12,13 +12,7 @@ Independent project, not affiliated with Wizards of the Coast.
 > today. **An English version is being made right now**, French kept, with a language choice for every table: first the game master's
 > narration, voices and speech recognition, then the interface, the rules names and the adventures. Watch the repository for updates.
 
-![A scene, the game master's narration on screen](docs/screenshots/scene_narration.jpg)
-
-![A fight: figurines, a spell area (Web) and states (restrained, on fire, frightened, blessed, poisoned, concentrating)](docs/screenshots/fight_states_board.jpg)
-
-![The whole table screen during a fight: the player's sheet, the map, the dice, the log](docs/screenshots/fight_states.jpg)
-
-![The world map and the party's travels](docs/screenshots/world_map.jpg)
+*Screenshots in English are coming with the English version.*
 
 ## What you get
 
