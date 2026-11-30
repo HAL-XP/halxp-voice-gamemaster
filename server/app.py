@@ -8,6 +8,7 @@ import ipaddress
 import os
 import json
 import re
+import shutil
 import secrets
 import socket
 import tempfile
@@ -16,7 +17,7 @@ from pathlib import Path
 
 import uvicorn
 from urllib.parse import quote
-from fastapi import FastAPI, HTTPException, Request, UploadFile, WebSocket, WebSocketDisconnect
+from fastapi import FastAPI, Form, HTTPException, Request, UploadFile, WebSocket, WebSocketDisconnect
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 
@@ -889,7 +890,7 @@ async def read_invitation(token: str):
     offer = people.invitation(token) if accounts.ON else None
     if not offer:
         raise HTTPException(410, "cette invitation n'est plus valable")
-    return {"table": (registry.settings(offer["table_id"]) or {}).get("nom", ""), "role": offer["role"], "par": offer["par"]}
+    return {"table": (registry.settings(offer["table_id"]) or {}).get("name", ""), "role": offer["role"], "par": offer["par"]}
 
 
 @app.post("/api/invitation/{token}")
@@ -1107,7 +1108,6 @@ async def create_table(body: dict, request: Request):
     return made
 
 
-@app.post("/api/unlock")
 def table_code() -> str:
     code = os.environ.get("DND_TABLE_CODE", "")
     try:                                              # kept out of the repository: a line TABLE_CODE=... in .credentials
@@ -1119,6 +1119,7 @@ def table_code() -> str:
     return code
 
 
+@app.post("/api/unlock")
 async def unlock(body: dict):
     """The table master's code opens the free editing of the sheets on one screen (a line TABLE_CODE=... in .credentials). The players' sheets
     follow the rules: what does not exist in the books is the GM's to invent, not theirs."""
@@ -1299,8 +1300,9 @@ def follows(adventure_id: str) -> list[str]:
 @app.get("/api/adventures")
 async def adventures():
     out = []
-    for p in sorted((DATA / "adventures").glob("*.md")):
-        if p.stem.startswith("essai-") and not os.environ.get("DND_ESSAI"):      # trial adventures show on the trial table only
+    trial = bool(os.environ.get("DND_ESSAI"))
+    for p in sorted((DATA / "adventures").glob("*.md"), key=lambda p: (not (trial and p.stem.startswith("essai-")), p.name)):          # the trial table offers its trial adventure first
+        if p.stem.startswith("essai-") and not trial:      # trial adventures show on the trial table only
             continue
         first = adventure_path(p.stem, table.lang).read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip()
         try:          # what the players may read before choosing, with nothing of the plot: a hook, the length, the advised party
@@ -1406,8 +1408,13 @@ async def audio_cues():
     return json.loads((DATA / "audio_cues.json").read_text(encoding="utf-8"))
 
 
-MUSIC = Path(os.environ.get("DND_MUSIC") or ROOT / "audio" / "music")          # the table's music; candidates/ holds the pieces to audition (web/musiques.html)
+MUSIC = Path(os.environ.get("DND_MUSIC") or ROOT / "audio" / "music")          # the house's music; candidates/ holds other pieces for the same moods
+AMBIENCE = Path(os.environ.get("DND_AMBIENCE") or ROOT / "audio" / "ambience")          # the house's ambient loops, the same way
 MUSIC_NOTES = Path(os.environ.get("DND_MUSIC_NOTES") or DATA / "musiques_avis.json")
+MUSIC_OWN = Path(os.environ.get("DND_MUSIC_OWN") or MUSIC_NOTES.with_name("musiques_perso.json"))          # the pieces the table added itself (files, YouTube links): kept out of git
+MUSIC_OWN_DIR = Path(os.environ.get("DND_MUSIC_OWN_DIR") or DATA / "musique_perso")          # their files: private, served only by /api/musics/fichier/ (never by /audio/)
+SOUND_FAMILIES = DATA / "audio_families.json"          # the families of the panel, and for each id its name and when the GM plays it
+SOUNDS = {"music": (lambda: MUSIC, "/audio/music", ""), "ambience": (lambda: AMBIENCE, "/audio/ambience", "amb:")}          # folder, address, prefix of the ids
 MOODS = [("combat", "Combat"), ("boss", "Combat contre un grand adversaire"), ("tension", "Tension"), ("mystere", "Mystère"), ("triste", "Tristesse"), ("victoire", "Victoire")]
 MUSIC_NAMES = {"epic": "Épique"}
 MUSIC_WORDS = {"epic": "dans l'esprit des grandes musiques de films et de séries de fantasy : lente, cuivres graves, violoncelles, timbales, peu d'aigus",
@@ -1416,63 +1423,429 @@ MUSIC_WORDS = {"epic": "dans l'esprit des grandes musiques de films et de série
                "boss_a": "lent et lourd : cuivres graves, violoncelles, tambours de guerre ; le plus sombre et le plus régulier",
                "boss_b": "taïkos et timbales, cordes graves grondantes en boucle ; plus d'élan",
                "tension_a": "ostinato de marimba et piano, cordes pincées, balais sur la caisse",
-               "tension_b": "trémolo d'altos et violoncelles, pizzicati, percussions douces ; la plus calme"}
+               "tension_b": "trémolo d'altos et violoncelles, pizzicati, percussions douces ; la plus calme",
+               "victoire_ace": "victoire solennelle, tubas, cors en sourdine, timbales et cordes graves ; sans cuivres brillants"}
+MUSIC_FILES = {".mp3": "audio/mpeg", ".ogg": "audio/ogg", ".m4a": "audio/mp4", ".wav": "audio/wav"}
+MUSIC_MAX = 30 * 1024 * 1024
+YT_ERRORS = {2, 100, 101, 150}          # the video does not exist, or its owner does not let it play on other sites: no use trying again
+YT_ID = re.compile(r"^(?:https?://)?(?:www\.|m\.|music\.)?(?:youtube\.com/(?:watch\?(?:.*&)?v=|shorts/|embed/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})(?:[?&#/].*)?$")
 
 
-def music_list() -> list[dict]:
-    """Every piece of music of the table, mood by mood: the first one and the candidates beside it (audio/music/candidates/<mood>_*).
-    The table's yes makes a piece part of the game ("en_jeu"); a mood with no yes keeps its first piece."""
-    notes = json.loads(MUSIC_NOTES.read_text(encoding="utf-8")) if MUSIC_NOTES.exists() else {}
+def _sound_kind(kind: str) -> str:
+    if kind not in SOUNDS:
+        raise HTTPException(404, "ni musique ni ambiance")
+    return kind
+
+
+def _music_notes_file() -> Path:
+    return table.folder / "musiques_avis.json" if table.folder else MUSIC_NOTES          # another table of the server keeps its own choices
+
+
+def _music_own_file() -> Path:
+    return table.folder / "musiques_perso.json" if table.folder else MUSIC_OWN
+
+
+def _music_own_dir() -> Path:
+    """The files the table sent. They used to sit in audio/music/perso/, which /audio/ serves to anyone: moved once, on first use."""
+    folder = table.folder / "musique_perso" if table.folder else MUSIC_OWN_DIR
+    old = MUSIC / "perso" / table.id if table.id else MUSIC / "perso"
+    if old.is_dir():
+        for f in old.iterdir():
+            if f.is_file() and f.suffix in MUSIC_FILES:
+                folder.mkdir(parents=True, exist_ok=True)
+                if not (folder / f.name).exists():
+                    shutil.move(str(f), str(folder / f.name))
+    return folder
+
+
+def _read_json(path: Path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def _music_notes() -> dict:
+    """The table's yes and no on the pieces of the house. A new table of the server starts from the family's choices."""
+    own = _music_notes_file()
+    return _read_json(own if own.exists() else MUSIC_NOTES, {})
+
+
+def _music_moods(kind: str = "music") -> list[tuple[str, str]]:
+    """Every music (or ambience) the GM can call (data/audio_cues.json); the six first musics with their old names."""
+    cues = _read_json(DATA / "audio_cues.json", {})
+    if kind == "ambience":
+        return [(m, label) for m, label in (cues.get("ambience") or {}).items() if m != "silence"]
+    called = cues.get("music") or dict(MOODS)
+    named = dict(MOODS)
+    order = [m for m in named if m in called] + [m for m in called if m not in named and m != "silence"]
+    return [(m, named.get(m) or called[m]) for m in order]
+
+
+def _sort_of(p: dict) -> str:
+    return p.get("sorte") or "music"          # the pieces added before the ambiences had one are music
+
+
+def music_list(kind: str = "music") -> list[dict]:
+    """Every piece of music (or ambient loop) of the table, mood by mood: the first one, the candidates beside it
+    (<folder>/candidates/<mood>_*), then the table's own pieces (a file it sent, a YouTube link). "on": the table lets the game
+    play it; "en_jeu": the game plays it (on, and not a link that would not play here). A mood with nothing on plays its first piece.
+    The ids of the music are their file names; those of the ambiences start with "amb:" so the two never meet."""
+    folder, url, prefix = SOUNDS[kind][0](), SOUNDS[kind][1], SOUNDS[kind][2]
+    notes, own = _music_notes(), [p for p in _read_json(_music_own_file(), []) if _sort_of(p) == kind]
+    moods = list(dict.fromkeys(m for m, _ in _music_moods(kind)))
     out = []
-    for mood, label in MOODS:
-        if not (MUSIC / f"{mood}.ogg").exists():
-            continue
-        tries = sorted((MUSIC / "candidates").glob(f"{mood}_*.ogg")) if (MUSIC / "candidates").is_dir() else []
-        rows = [{"id": mood, "nom": "Musique d'origine" if tries else label, "detail": "", "src": f"/audio/music/{mood}"}]
+    for mood, label in dict(_music_moods(kind)).items():
+        rows = []
+        if (folder / f"{mood}.ogg").exists() or (folder / f"{mood}.mp3").exists():
+            rows.append({"id": prefix + mood, "nom": "Version d'origine", "cle": "", "detail": "", "src": f"{url}/{mood}", "type": "maison", "origine": True})
+        longer = [m for m in moods if m != mood and m.startswith(mood + "_")]          # "marche" must not take the pieces of "marche_feerique"
+        tries = sorted(t for t in (folder / "candidates").glob(f"{mood}_*.ogg") if not any(t.stem.startswith(m + "_") or t.stem == m for m in longer)) if (folder / "candidates").is_dir() else []
         for t in tries:
             key = t.stem[len(mood) + 1:]
             letter, other = key.split("_")[0], "_" in key
             letter, nth = letter.rstrip("0123456789"), letter[len(letter.rstrip("0123456789")):]          # "epic2": the second piece of the epic family
-            rows.append({"id": t.stem, "nom": f"{MUSIC_NAMES.get(letter) or (letter.upper() if len(letter) == 1 else letter.capitalize())}{' ' + nth if nth else ''}{' bis' if other else ''}",
-                         "src": f"/audio/music/candidates/{t.stem}", "detail": (MUSIC_WORDS.get(f"{mood}_{letter}") or MUSIC_WORDS.get(letter, "")) + (" (autre moteur)" if other else "")})
-        kept = [r["id"] for r in rows if notes.get(r["id"], {}).get("avis") == "oui"] or [mood]
+            word = f"{mood}_{letter}" if f"{mood}_{letter}" in MUSIC_WORDS else letter if letter in MUSIC_WORDS else ""
+            rows.append({"id": prefix + t.stem, "nom": f"{MUSIC_NAMES.get(letter) or (letter.upper() if len(letter) == 1 else letter.capitalize())}{' ' + nth if nth else ''}{' bis' if other else ''}",
+                         "src": f"{url}/candidates/{t.stem}", "cle": word, "autre": other, "n": int(nth) if nth else 0, "lettre": letter, "type": "maison",
+                         "detail": MUSIC_WORDS.get(word, "") + (" (autre moteur)" if other else "")})
         for r in rows:
             note = notes.get(r["id"], {})
-            r.update(ambiance=mood, titre=label, en_jeu=r["id"] in kept, choix=len(rows) > 1, avis=note.get("avis"), commentaire=note.get("commentaire", ""))
+            r.update(on=note.get("avis") == "oui", avis=note.get("avis"), commentaire=note.get("commentaire", ""), erreur="")
+        prefix_t = f"/t/{table.id}" if table.id else ""          # an <audio> is not sent through the page's fetch: the table's address is in the link
+        for p in own:
+            if p.get("ambiance") != mood:
+                continue
+            row = {"id": p["id"], "nom": p.get("nom") or "", "cle": "", "detail": "", "type": p["type"], "on": bool(p.get("en_jeu")), "avis": None,
+                   "commentaire": p.get("commentaire", ""), "erreur": p.get("erreur", "")}
+            if p["type"] == "youtube":
+                row.update(src=f"yt:{p['video']}:{p['id']}", lien=f"https://www.youtube.com/watch?v={p['video']}")
+            else:
+                row["src"] = f"{prefix_t}/api/musics/fichier/{p['fichier']}"
+            rows.append(row)
+        if rows and not any(r["on"] for r in rows):
+            rows[0]["on"] = True
+        playing = [r for r in rows if r["on"] and not r["erreur"]] or [r for r in rows if not r["erreur"]][:1]
+        for r in rows:
+            r.update(ambiance=mood, sorte=kind, titre=label, en_jeu=any(r["id"] == p["id"] for p in playing), choix=len(rows) > 1)
         out += rows
     return out
 
 
+_CALLS: dict = {}
+_CALL_WORDS = re.compile(r"\b(musiques?|music|ambiances?|ambiences?|lieux?|location|place|sons?|bruitages?|sfx|lumi[eè]res?|lights?)\b"
+                         r"|\[(MUSIQUE|AMBIANCE|MUSIC|AMBIENCE):([a-z0-9_]+)\]", re.I)
+
+
+def _calls_in(text: str) -> dict[str, set]:
+    """The musics and ambiences an adventure's text asks for: "musique `tension` puis `combat`", "ambiance `taverne`", [MUSIQUE:id].
+    In each sentence a backticked id belongs to the last of these words before it (a place, a light or a sound ends the run)."""
+    out = {"music": set(), "ambience": set()}
+    for line in text.splitlines():
+        for part in re.split(r"(?<=[.;!?])\s+", line):
+            kind, pos = None, 0
+            for m in _CALL_WORDS.finditer(part):
+                if m.group(2):
+                    out["music" if m.group(2).upper() in ("MUSIQUE", "MUSIC") else "ambience"].add(m.group(3))
+                    continue
+                if kind:
+                    out[kind].update(re.findall(r"`([a-z0-9_]+)`", part[pos:m.start()]))
+                w = m.group(1).lower()
+                kind, pos = ("music" if w.startswith(("music", "musique")) else "ambience" if w.startswith("ambi") else None), m.end()
+            if kind:
+                out[kind].update(re.findall(r"`([a-z0-9_]+)`", part[pos:]))
+    return out
+
+
+def _title_parts(title: str, lang: str) -> dict:
+    m = re.match(r"^(.*?), chapitre (\d+)\s*:\s*(.+)$" if lang == "fr" else r"^(.*?), [Cc]hapter (\d+)\s*:\s*(.+)$", title)
+    return {"serie": m.group(1), "chapitre": int(m.group(2)), "titre": m.group(3)} if m else {"serie": "", "chapitre": 0, "titre": title}
+
+
+def adventure_calls() -> tuple[dict, dict]:
+    """For each kind, each id: the adventures that call it; and each adventure's title in French and English (first line of its file).
+    Read again when an adventure file changes."""
+    files = sorted((DATA / "adventures").glob("*.md"))
+    files = [p for p in files if not p.stem.startswith("essai-") or os.environ.get("DND_ESSAI")]          # trial adventures belong to the trial table
+    stamp = tuple((p.name, p.stat().st_mtime) for p in files) + tuple((p.name, p.stat().st_mtime) for p in sorted((DATA / "adventures" / "en").glob("*.md")))
+    if _CALLS.get("stamp") == stamp:
+        return _CALLS["calls"], _CALLS["titles"]
+    calls: dict = {"music": {}, "ambience": {}}
+    titles = {}
+    for p in files:
+        en = DATA / "adventures" / "en" / p.name
+        fr_text = p.read_text(encoding="utf-8")
+        en_text = en.read_text(encoding="utf-8") if en.exists() else ""
+        first = lambda text: (text.splitlines() or [""])[0].lstrip("# ").strip()
+        titles[p.stem] = {"fr": _title_parts(first(fr_text), "fr"), "en": _title_parts(first(en_text) or first(fr_text), "en" if en_text else "fr")}
+        for text in (fr_text, en_text):
+            for kind, ids in _calls_in(text).items():
+                for i in ids:
+                    calls[kind].setdefault(i, [])
+                    if p.stem not in calls[kind][i]:
+                        calls[kind][i].append(p.stem)
+    _CALLS.update(stamp=stamp, calls=calls, titles=titles)
+    return calls, titles
+
+
+def sound_categories(kind: str) -> dict:
+    """The panel's families (data/audio_families.json) and every mood of this kind the GM can call: its family, its name and when
+    the GM plays it, in French and English, and the adventures that call it. An id the file does not know goes to "autres"."""
+    known = _read_json(SOUND_FAMILIES, {}).get(kind) or {}
+    families = known.get("families") or []
+    if not any(f["id"] == "autres" for f in families):
+        families = families + [{"id": "autres", "fr": "Autres", "en": "Others"}]
+    fams = {f["id"] for f in families}
+    calls, titles = adventure_calls()
+    cats = []
+    for mood, label in _music_moods(kind):
+        own = (known.get("cats") or {}).get(mood) or {}
+        plain = {"nom": mood.replace("_", " ").capitalize(), "quand": label}
+        used = calls[kind].get(mood, [])
+        cats.append({"id": mood, "famille": own.get("famille") if own.get("famille") in fams else "autres",
+                     "fr": own.get("fr") or plain, "en": own.get("en") or own.get("fr") or plain,
+                     "aventures": [{"id": a, **titles[a]} for a in used if a in titles]})
+    return {"families": families, "categories": cats}
+
+
+def _music_may_change(request: Request) -> None:
+    """With accounts, the table's master chooses its music; a table on the home wifi lets anyone at it choose, as for the other settings."""
+    if accounts.ON and getattr(request.state, "role", "") not in ("maitre", "super_admin"):
+        raise HTTPException(403, {"key": "master", "text": "réservé au maître de table"})
+
+
+def _music_keep(notes: dict | None = None, own: list | None = None) -> None:
+    if notes is not None:
+        path = _music_notes_file()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(notes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if own is not None:
+        path = _music_own_file()
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(own, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+def _music_settle(kind: str, mood: str, notes: dict, own: list) -> None:
+    """What the page shows becomes what is written: a mood that played its first piece by default now has it said yes to,
+    so that switching another piece on does not switch the first one off behind the table's back."""
+    for r in music_list(kind):
+        if r["ambiance"] != mood or not r["on"]:
+            continue
+        if r["type"] == "maison" and notes.get(r["id"], {}).get("avis") != "oui":
+            notes[r["id"]] = {"nom": r["nom"], "ambiance": mood, **({"sorte": kind} if kind != "music" else {}), "commentaire": r["commentaire"], **notes.get(r["id"], {}), "avis": "oui"}
+        for p in own:
+            if p["id"] == r["id"]:
+                p["en_jeu"] = True
+
+
 @app.get("/api/musics")
-async def musics():
-    return music_list()
+async def musics(request: Request, kind: str = "music"):
+    """Every piece of one kind ("music" or "ambience"), mood by mood (see music_list), with the panel's families and moods
+    (sound_categories). The header X-Music-Edit says whether this browser may change them."""
+    kind = _sound_kind(kind)
+    try:
+        _music_may_change(request)
+        edit = "1"
+    except HTTPException:
+        edit = "0"
+    return JSONResponse({"pieces": music_list(kind), **sound_categories(kind)}, headers={"X-Music-Edit": edit})
 
 
 @app.get("/api/music-tracks")
-async def music_tracks():
-    """What the game plays for each mood: every piece the table said yes to (the screens take them in turn), without the file ending."""
+async def music_tracks(kind: str = "music"):
+    """What the game plays for each mood (kind=ambience: each ambience): every piece that is on (the screens take them in turn).
+    A file of the house without its ending (the screen tries .ogg then .mp3), a file the table sent with its ending, a YouTube video
+    as yt:<video>:<piece>."""
     out: dict[str, list[str]] = {}
-    for m in music_list():
+    for m in music_list(_sound_kind(kind)):
         if m["en_jeu"]:
             out.setdefault(m["ambiance"], []).append(m["src"])
     return out
 
 
+def _music_piece(music: str) -> dict:
+    found = next((m for kind in SOUNDS for m in music_list(kind) if m["id"] == music), None)
+    if not found:
+        raise HTTPException(404, "musique inconnue")
+    return found
+
+
 @app.post("/api/musics/{music}/avis")
 async def music_note(music: str, body: dict):
-    """Keep what the table says of one piece: "avis" ("oui", "non" or null) and "commentaire". Only the keys sent change."""
-    found = next((m for m in music_list() if m["id"] == music), None)
-    if not found or body.get("avis") not in ("oui", "non", None) or not isinstance(body.get("commentaire", ""), str):
+    """Keep what the table says of one piece: "avis" ("oui", "non" or null) and "commentaire". Only the keys sent change.
+    A piece of the table's own keeps only its comment here (it is switched on and off by /jeu)."""
+    found = _music_piece(music)
+    if body.get("avis") not in ("oui", "non", None) or not isinstance(body.get("commentaire", ""), str):
         raise HTTPException(400)
-    notes = json.loads(MUSIC_NOTES.read_text(encoding="utf-8")) if MUSIC_NOTES.exists() else {}
+    if found["type"] != "maison":
+        own = _read_json(_music_own_file(), [])
+        for p in own:
+            if p["id"] == music and "commentaire" in body:
+                p["commentaire"] = body["commentaire"].strip()[:500]
+        _music_keep(own=own)
+        return {"ok": True}
+    notes = _music_notes()
     note = {"avis": found["avis"], "commentaire": found["commentaire"], **{k: body[k] for k in ("avis", "commentaire") if k in body}}
     note["commentaire"] = (note["commentaire"] or "").strip()[:500]
     if note["avis"] or note["commentaire"]:
-        notes[music] = {"nom": found["nom"], "ambiance": found["ambiance"], **note}
+        notes[music] = {"nom": found["nom"], "ambiance": found["ambiance"], **({"sorte": found["sorte"]} if found["sorte"] != "music" else {}), **note}
     else:
         notes.pop(music, None)
-    MUSIC_NOTES.write_text(json.dumps(notes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    _music_keep(notes=notes)
     return {"ok": True}
+
+
+@app.post("/api/musics/{music}/jeu")
+async def music_switch(music: str, body: dict, request: Request):
+    """Switch one piece on or off for the game ({"on": true|false}). The last piece on of a mood stays on."""
+    _music_may_change(request)
+    found, on = _music_piece(music), body.get("on")
+    if not isinstance(on, bool):
+        raise HTTPException(400)
+    mood, kind = found["ambiance"], found["sorte"]
+    if not on and found["on"] and sum(1 for m in music_list(kind) if m["ambiance"] == mood and m["on"]) <= 1:
+        raise HTTPException(409, {"key": "last", "text": "la dernière musique en jeu d'une ambiance reste en jeu"})
+    notes, own = _music_notes(), _read_json(_music_own_file(), [])
+    _music_settle(kind, mood, notes, own)
+    if found["type"] == "maison":
+        notes[music] = {"nom": found["nom"], "ambiance": mood, **({"sorte": kind} if kind != "music" else {}), "commentaire": found["commentaire"], **notes.get(music, {}), "avis": "oui" if on else "non"}
+    for p in own:
+        if p["id"] == music:
+            p["en_jeu"] = on
+            if on:
+                p.pop("erreur", None)          # switched on again: given another chance
+    _music_keep(notes=notes, own=own)
+    return {"ok": True, "pieces": [m for m in music_list(kind) if m["ambiance"] == mood]}
+
+
+def _music_new(kind: str, mood: str, own: list) -> tuple[str, int]:
+    if mood not in dict(_music_moods(kind)):
+        raise HTTPException(404, "ambiance inconnue")
+    mine = [p for p in own if p.get("ambiance") == mood and _sort_of(p) == kind]
+    if len(mine) >= 40:
+        raise HTTPException(400, {"key": "many", "text": "40 musiques ajoutées pour cette ambiance au plus"})
+    n = 1 + max([int(p["id"].rsplit("_", 1)[1]) for p in mine if p["id"].rsplit("_", 1)[1].isdigit()] or [0])
+    return (f"perso_{mood}_{n}" if kind == "music" else f"perso_amb_{mood}_{n}"), n
+
+
+def _music_name(name, fallback: str) -> str:
+    return " ".join(str(name or "").split())[:80] or fallback
+
+
+def _music_add(kind: str, mood: str, piece: dict, own: list) -> dict:
+    notes = _music_notes()
+    _music_settle(kind, mood, notes, own)          # what played before keeps playing, the new piece joins it
+    own.append({**piece, "sorte": kind} if kind != "music" else piece)
+    _music_keep(notes=notes, own=own)
+    return next(m for m in music_list(kind) if m["id"] == piece["id"])
+
+
+@app.post("/api/musics/{mood}/fichier")
+async def music_upload(mood: str, request: Request, fichier: UploadFile, nom: str = Form(""), kind: str = "music"):
+    """A music file (or an ambient loop, kind=ambience) the table sends (mp3, ogg, m4a, wav; 30 MB at most), kept in the table's
+    private folder (data/musique_perso/, or the folder of another table of the server) and played like the others."""
+    _music_may_change(request)
+    kind = _sound_kind(kind)
+    ext = Path(fichier.filename or "").suffix.lower()
+    if ext not in MUSIC_FILES:
+        raise HTTPException(400, {"key": "type", "text": "fichier mp3, ogg, m4a ou wav seulement"})
+    own = _read_json(_music_own_file(), [])
+    pid, n = _music_new(kind, mood, own)
+    folder = _music_own_dir()
+    folder.mkdir(parents=True, exist_ok=True)
+    path, size = folder / f"{'amb_' if kind == 'ambience' else ''}{mood}_{n}{ext}", 0
+    head = b""
+    with path.open("wb") as f:
+        while chunk := await fichier.read(1 << 20):
+            size += len(chunk)
+            if size > MUSIC_MAX:
+                f.close()
+                path.unlink(missing_ok=True)
+                raise HTTPException(413, {"key": "size", "text": "30 Mo au plus"})
+            head = head or chunk[:16]
+            f.write(chunk)
+    sound = head[:3] == b"ID3" or (len(head) > 1 and head[0] == 0xFF and head[1] & 0xE0 == 0xE0) or head[:4] in (b"OggS", b"RIFF") or head[4:8] == b"ftyp"
+    if size < 1000 or not sound:
+        path.unlink(missing_ok=True)
+        raise HTTPException(400, {"key": "sound", "text": "ce fichier n'est pas un son"})
+    return _music_add(kind, mood, {"id": pid, "ambiance": mood, "type": "fichier", "fichier": path.name,
+                                   "nom": _music_name(nom, Path(fichier.filename or "").stem.replace("_", " ")), "en_jeu": True}, own)
+
+
+def _youtube_title(video: str) -> tuple[str, int]:
+    """The title of a video, and YouTube's answer: 401 or 403 when its owner does not let other sites play it, 404 when it does not exist.
+    0 when YouTube could not be asked (no internet): the link is kept, the screens will tell."""
+    import urllib.error
+    import urllib.request
+    try:
+        with urllib.request.urlopen(f"https://www.youtube.com/oembed?format=json&url=https%3A//www.youtube.com/watch%3Fv%3D{video}", timeout=6) as r:
+            return str(json.loads(r.read().decode("utf-8")).get("title") or ""), 200
+    except urllib.error.HTTPError as e:
+        return "", e.code
+    except Exception:
+        return "", 0
+
+
+@app.post("/api/musics/{mood}/lien")
+async def music_link(mood: str, body: dict, request: Request, kind: str = "music"):
+    """A YouTube link ({"lien", "nom"}): played on the screens that play the sound, through YouTube's own player.
+    Spotify and Deezer links are refused for now: their players cannot be driven from the page without a paid account."""
+    _music_may_change(request)
+    kind = _sound_kind(kind)
+    link = str(body.get("lien") or "").strip()
+    if re.search(r"(^|[/.])(spotify\.com|deezer\.com|deezer\.page\.link|spoti\.fi)([/:]|$)", link, re.I):
+        raise HTTPException(400, {"key": "streaming", "text": "Spotify et Deezer ne sont pas encore possibles : un lien YouTube ou un fichier"})
+    m = YT_ID.match(link)
+    if not m:
+        raise HTTPException(400, {"key": "link", "text": "lien YouTube non reconnu"})
+    own = _read_json(_music_own_file(), [])
+    pid, _ = _music_new(kind, mood, own)
+    title, status = await asyncio.to_thread(_youtube_title, m.group(1))
+    if status in (401, 403):
+        raise HTTPException(422, {"key": "embed", "text": "cette vidéo ne peut pas être jouée hors de YouTube (son auteur l'a refusé)"})
+    if status in (400, 404):
+        raise HTTPException(422, {"key": "missing", "text": "cette vidéo n'existe pas ou n'est pas publique"})
+    return _music_add(kind, mood, {"id": pid, "ambiance": mood, "type": "youtube", "video": m.group(1),
+                                   "nom": _music_name(body.get("nom"), title or f"YouTube {m.group(1)}"), "en_jeu": True}, own)
+
+
+@app.delete("/api/musics/{music}")
+async def music_remove(music: str, request: Request):
+    """Take off one of the table's own pieces (its file goes too). The pieces of the house are switched off, never removed."""
+    _music_may_change(request)
+    own = _read_json(_music_own_file(), [])
+    piece = next((p for p in own if p["id"] == music), None)
+    if not piece:
+        raise HTTPException(404, "seules les musiques ajoutées par la table s'enlèvent")
+    if piece.get("fichier"):
+        (_music_own_dir() / piece["fichier"]).unlink(missing_ok=True)
+    _music_keep(own=[p for p in own if p["id"] != music])
+    return {"ok": True}
+
+
+@app.post("/api/musics/{music}/probleme")
+async def music_trouble(music: str, body: dict):
+    """A screen could not play a YouTube piece: YouTube's error code. Video gone or not allowed on other sites: the game stops
+    asking for it and the list shows why; the table switches it on again to give it another try."""
+    own = _read_json(_music_own_file(), [])
+    code = body.get("code")
+    for p in own:
+        if p["id"] == music and p["type"] == "youtube" and code in YT_ERRORS:
+            p["erreur"] = "introuvable" if code in (2, 100) else "integration"
+            _music_keep(own=own)
+            return {"ok": True, "marque": True}
+    return {"ok": True, "marque": False}
+
+
+@app.get("/api/musics/fichier/{name}")
+async def music_file(name: str):
+    """A file the table sent: under /api/, so it passes the table's checks (who_asks) like the rest of its data."""
+    if not re.fullmatch(r"[a-z0-9_]{1,80}_\d{1,4}\.(mp3|ogg|m4a|wav)", name):
+        raise HTTPException(404)
+    path = _music_own_dir() / name
+    if not path.is_file():
+        raise HTTPException(404)
+    return FileResponse(path, media_type=MUSIC_FILES[path.suffix])
 
 
 VOICE_NOTES = Path(os.environ.get("DND_VOICE_NOTES") or DATA / "voix_avis.json")          # the table's yes or no on each voice, from the audition page (web/voix.html)

@@ -141,6 +141,7 @@
   <label class="slider"><span data-l10n="page.index.ambiance">Ambiance</span> <input type="range" id="vol-amb" min="0" max="100" value="45"></label>
   <label class="slider"><span data-l10n="page.index.bruitages">Bruitages</span> <input type="range" id="vol-sfx" min="0" max="100" value="70"></label>
   <div id="now-playing" class="muted small"></div>
+  <button type="button" id="open-music" data-l10n="page.index.musiques_du_jeu">Musiques et ambiances : écouter, choisir, ajouter</button>
   <h3 data-l10n="page.index.micro">Micro</h3>
   <label class="field"><span data-l10n="page.index.micro_utilise">Micro utilisé</span> <select id="mic-device"><option value="" data-l10n="page.index.micro_par_defaut_de_cet_appareil">Micro par défaut de cet appareil</option></select></label>
   <label class="slider"><span data-l10n="page.index.sensibilite">Sensibilité</span> <input type="range" id="mic-gain" min="50" max="400" step="10" value="100"><output id="mic-gain-value">100 %</output></label>
@@ -429,6 +430,18 @@
   </div>
 </dialog>
 
+<dialog id="music" aria-labelledby="music-title">
+  <header><h2 id="music-title" data-l10n="page.index.musiques">Musiques et ambiances</h2><button type="button" id="music-close" data-l10n="page.index.fermer">Fermer</button></header>
+  <div id="music-tabs" class="mtabs" role="tablist" aria-labelledby="music-title">
+    <button type="button" role="tab" id="music-tab-music" aria-selected="true" aria-controls="music-list" data-l10n="page.index.onglet_musiques">Musiques</button>
+    <button type="button" role="tab" id="music-tab-ambience" aria-selected="false" aria-controls="amb-list" tabindex="-1" data-l10n="page.index.onglet_ambiances">Ambiances sonores</button>
+  </div>
+  <p id="music-readonly" class="warn small" hidden data-l10n="page.index.musiques_maitre">Seul le maître de table change les musiques et les ambiances : vous pouvez les écouter.</p>
+  <p id="music-status" class="small" role="status" aria-live="polite"></p>
+  <div id="music-list" role="tabpanel" aria-labelledby="music-tab-music"></div>
+  <div id="amb-list" role="tabpanel" aria-labelledby="music-tab-ambience" hidden></div>
+</dialog>
+
 <dialog id="homebrew">
   <form id="homebrew-form" autocomplete="off" data-genre="arme">
     <header><h2 data-l10n="page.index.contenu_maison">Contenu maison</h2><button type="button" id="homebrew-close" data-l10n="page.index.fermer">Fermer</button></header>
@@ -463,6 +476,7 @@
 <script src="/static/fx.js"></script>
 <script src="/static/world.js"></script>
 <script src="/static/app.js"></script>
+<script src="/static/music.js"></script>
 <script type="importmap">{ "imports": { "three": "/static/vendor/three.module.min.js" } }</script>
 <script type="module" src="/static/figs.js"></script>
 <script type="module" src="/static/figview.js"></script>

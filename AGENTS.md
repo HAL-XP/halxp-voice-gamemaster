@@ -117,6 +117,11 @@ strict top-down view so the grid fits; then write its grid by looking at the pic
 ## 5. Before you say it is done
 
 - `node --check` on every JS file you touched; `python -m py_compile` on every Python file.
+- The tests: `python tools/run_tests.py` (the fast ones: pure Python on the rules and the data, no server, no model, a few
+  seconds). It prints PASS or FAIL per test and a summary, and exits with 1 on a failure. They run on every push and pull
+  request (`.github/workflows/tests.yml`). A rule you add to the code (`server/rules.py`, `server/tactical.py`...) gets a check
+  in one of them, or in a new `bench/<name>_test.py` that prints `RESULT PASS` / `RESULT FAIL` and is listed in `FAST` of
+  `tools/run_tests.py`.
 - Start a test table on another port, open the screen, play the part you changed (a character of the new class, the first scene
   of the new adventure), and look at the result; then stop the test table.
 - `git status`: nothing from the person's books, no `.credentials`, no character sheets in what you commit.

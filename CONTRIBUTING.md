@@ -32,5 +32,12 @@ requests (one fix or one feature each).
 5. A rule that must always hold (turns, actions, slots, concentration...) goes in code (`server/rules.py` or the board in
    `web/app.js`), not only in the game master's prompt.
 
+## Tests
+
+`python tools/run_tests.py` runs the fast tests (the rules the table keeps, the board, the adventures' data: no server, no
+model, a few seconds) and prints PASS or FAIL for each with a summary. Every push and pull request runs them on GitHub
+Actions (Python 3.11 and 3.12, `.github/workflows/tests.yml`): a pull request is reviewed once they are green. A fix of a rule
+comes with a check that would have caught it.
+
 Issues are welcome too: describe what you did, what you expected, what happened, and the table's log line if there is one
 (`runtime/logs/`).

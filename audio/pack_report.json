@@ -11,6 +11,18 @@
   "lufs": -23.0,
   "peak_db": -2.6
  },
+ "bataille_geants": {
+  "type": "ambience",
+  "prompt": "colossal battle far below, giants' war horns, booming thunder and roaring fires, ground-shaking footsteps, wind at a great height, a giant heartbeat under the feet, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.549,
+  "seconds": 88.0,
+  "seam": 0.06,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 14,
+  "lufs": -23.1,
+  "peak_db": -1.3
+ },
  "beffroi": {
   "type": "ambience",
   "prompt": "top of a medieval belfry, big gears turning, chains, a heavy pendulum swinging, wind through a small window, a crowd murmuring far below, field recording, stereo, no music",
@@ -35,6 +47,30 @@
   "lufs": -23.2,
   "peak_db": -1.3
  },
+ "camp_bucherons": {
+  "type": "ambience",
+  "prompt": "lumberjack camp at night, a giant snoring, campfire, men laughing and singing a work song, axes sharpened on a whetstone, horses, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.503,
+  "seconds": 88.0,
+  "seam": 0.75,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 43,
+  "lufs": -23.0,
+  "peak_db": -6.1
+ },
+ "carene": {
+  "type": "ambience",
+  "prompt": "vast hollow stone hall under a flying city, wind howling up through holes in the floor, crackling lightning and a deep electric hum, crystal chains singing, stone groaning overhead, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.534,
+  "seconds": 88.0,
+  "seam": 0.39,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 14,
+  "lufs": -23.0,
+  "peak_db": -1.3
+ },
  "cave_silence": {
   "type": "ambience",
   "prompt": "low narrow cellar, water drops, mice scurrying, muffled sounds of a busy market above through the ceiling, quiet, field recording, stereo, no music",
@@ -45,6 +81,30 @@
   "engine": "stable-audio-open-1.0",
   "gen_time_s": 17,
   "lufs": -23.1,
+  "peak_db": -1.3
+ },
+ "chambre_geant": {
+  "type": "ambience",
+  "prompt": "a giant child's bedroom at night heard from mouse size, enormous slow ticking of a clock, a huge child sobbing far below, wooden creaks like thunder, a faint music box, glass marbles rolling, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.485,
+  "seconds": 88.0,
+  "seam": 0.06,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 14,
+  "lufs": -23.0,
+  "peak_db": -1.3
+ },
+ "chancellerie": {
+  "type": "ambience",
+  "prompt": "rich silent palace at night, a grand clock ticking, a crackling fireplace, soft footsteps of guards on carpet, a quill scratching, faint warm air whispering through grates, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.595,
+  "seconds": 88.0,
+  "seam": 0.67,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 25,
+  "lufs": -23.3,
   "peak_db": -1.3
  },
  "chapelle_froide": {
@@ -59,15 +119,135 @@
   "lufs": -23.3,
   "peak_db": -1.3
  },
+ "clairiere_cloches": {
+  "type": "ambience",
+  "prompt": "forest clearing at dusk, dozens of bronze bells softly knocking in the wind, crickets, a faint eerie hum, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.47,
+  "seconds": 88.0,
+  "seam": 1.52,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 46,
+  "lufs": -23.0,
+  "peak_db": -15.9
+ },
+ "coeur_titan": {
+  "type": "ambience",
+  "prompt": "inside a stone heart cavern, an immense slow heartbeat, a deep rushing rumble, red crystals chiming, a cold whisper of a woman far away, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.612,
+  "seconds": 88.0,
+  "seam": 0.63,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 14,
+  "lufs": -23.0,
+  "peak_db": -2.4
+ },
+ "conduits": {
+  "type": "ambience",
+  "prompt": "hot underground brass pipes, deep rumbling heat, pipes knocking and groaning, sudden steam hisses, a slow heavy heartbeat very far below, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.468,
+  "seconds": 88.0,
+  "seam": 2.06,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 26,
+  "lufs": -23.0,
+  "peak_db": -9.4
+ },
+ "cour_feerique": {
+  "type": "ambience",
+  "prompt": "fairy banquet at night, laughter like bells, goblets clinking, distant harp, rustling silk, fireflies buzzing, wind in a giant maple, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.53,
+  "seconds": 88.0,
+  "seam": 0.58,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 48,
+  "lufs": -23.0,
+  "peak_db": -10.3
+ },
+ "creux_araignees": {
+  "type": "ambience",
+  "prompt": "dark hollow full of spider webs, silence, tiny skittering legs, silk stretching and twanging, a faint muffled moan from a cocoon, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.47,
+  "seconds": 88.0,
+  "seam": 0.77,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 46,
+  "lufs": -23.0,
+  "peak_db": -1.3
+ },
  "crypte_glacee": {
   "type": "ambience",
-  "prompt": "crypt and ice cellar under the rock, frost cracking, frozen drips, cold breath of air, echo, field recording, stereo, no music",
-  "seed": 1234,
-  "clap": 0.32,
+  "prompt": "cold underground crypt carved in rock, ice crackling and creaking, slow frozen water drops, icy wind breathing through stone, cavernous echo, field recording, stereo, no music",
+  "seed": 2222,
+  "clap": 0.467,
   "seconds": 88.0,
-  "seam": 1.83,
+  "seam": 0.31,
   "engine": "stable-audio-open-1.0",
-  "gen_time_s": 17,
+  "gen_time_s": 39,
+  "lufs": -23.2,
+  "peak_db": -1.3
+ },
+ "foret_jour": {
+  "type": "ambience",
+  "prompt": "old autumn forest by day, birdsong, wind in thick leaves, falling leaves, distant woodpecker, a deep slow creak of wood now and then, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.629,
+  "seconds": 88.0,
+  "seam": 3.29,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 54,
+  "lufs": -23.0,
+  "peak_db": -3.1
+ },
+ "foret_marche": {
+  "type": "ambience",
+  "prompt": "enormous trees moving at night, roots tearing out of the earth, deep groaning wood, ground rumbling like footsteps, branches whipping, falling earth, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.456,
+  "seconds": 88.0,
+  "seam": 0.16,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 34,
+  "lufs": -23.2,
+  "peak_db": -1.3
+ },
+ "foret_nuit": {
+  "type": "ambience",
+  "prompt": "old forest at night, owls, crickets, rustling in the undergrowth, a far wolf, wind in branches, a soft fire crackle nearby, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.6,
+  "seconds": 88.0,
+  "seam": 1.17,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 42,
+  "lufs": -23.0,
+  "peak_db": -5.7
+ },
+ "forge": {
+  "type": "ambience",
+  "prompt": "large blacksmith forge hall, hammers on anvils at a distance, roaring bellows, coal crackling, workers' voices, hot metal quenched with a hiss of steam, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.643,
+  "seconds": 88.0,
+  "seam": 0.49,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 31,
+  "lufs": -23.0,
+  "peak_db": -3.6
+ },
+ "four_abandonne": {
+  "type": "ambience",
+  "prompt": "ruined potter's courtyard at night, warm embers crackling in a brick kiln, crickets, wind through broken roof timbers, distant city bells, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.534,
+  "seconds": 88.0,
+  "seam": 0.65,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 24,
   "lufs": -23.0,
   "peak_db": -1.3
  },
@@ -81,6 +261,66 @@
   "engine": "stable-audio-open-1.0",
   "gen_time_s": 132,
   "lufs": -23.2,
+  "peak_db": -1.3
+ },
+ "gue_sec": {
+  "type": "ambience",
+  "prompt": "dry riverbed in a forest, hot still air, crows, dry leaves skittering on pebbles, a troll snoring under a stone bridge, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.585,
+  "seconds": 88.0,
+  "seam": 2.28,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 57,
+  "lufs": -23.0,
+  "peak_db": -6.9
+ },
+ "incendie": {
+  "type": "ambience",
+  "prompt": "forest fire, roaring flames, burning wood cracking and bursting, trees falling, a wind of heat, shouts in the distance, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.59,
+  "seconds": 88.0,
+  "seam": 0.16,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 38,
+  "lufs": -23.0,
+  "peak_db": -1.3
+ },
+ "jardin_feerique": {
+  "type": "ambience",
+  "prompt": "golden hedge garden, bees and butterflies, a lute strummed lazily, gravel underfoot, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.714,
+  "seconds": 88.0,
+  "seam": 0.57,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 47,
+  "lufs": -23.1,
+  "peak_db": -1.3
+ },
+ "jardin_immobile": {
+  "type": "ambience",
+  "prompt": "frozen dead garden at night, absolute stillness, ice crackling, faint wind on black volcanic stone, a distant dragon breathing, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.682,
+  "seconds": 88.0,
+  "seam": 1.45,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 38,
+  "lufs": -23.0,
+  "peak_db": -1.4
+ },
+ "labyrinthe_racines": {
+  "type": "ambience",
+  "prompt": "underground maze of roots, earth trickling, roots creaking, something breathing in the dark, faint hum of glowing mushrooms, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.397,
+  "seconds": 88.0,
+  "seam": 1.02,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 43,
+  "lufs": -23.3,
   "peak_db": -1.3
  },
  "marche_gobelin": {
@@ -131,6 +371,18 @@
   "lufs": -23.0,
   "peak_db": -1.3
  },
+ "oreille_titan": {
+  "type": "ambience",
+  "prompt": "mountain cave mouth at night, cold mountain wind, a very deep slow breathing from inside the rock, a crackling brazier, distant rumbling earth, a large animal resting, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.46,
+  "seconds": 88.0,
+  "seam": 0.71,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 14,
+  "lufs": -23.0,
+  "peak_db": -6.0
+ },
  "phare_interieur": {
   "type": "ambience",
   "prompt": "inside an old stone tower at night, wind whistling through cracks, water drops echoing, creaking wooden beams, eerie ambience, field recording, stereo, no music",
@@ -142,6 +394,18 @@
   "gen_time_s": 140,
   "lufs": -23.2,
   "peak_db": -1.3
+ },
+ "porte_des_sept": {
+  "type": "ambience",
+  "prompt": "vast hot underground basalt hall, deep low rumble, a huge slow heartbeat behind a metal door, metal ticking as it expands in the heat, embers whispering, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.55,
+  "seconds": 88.0,
+  "seam": 0.04,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 24,
+  "lufs": -23.0,
+  "peak_db": -6.5
  },
  "taverne": {
   "type": "ambience",
@@ -178,6 +442,30 @@
   "gen_time_s": 17,
   "lufs": -23.0,
   "peak_db": -4.7
+ },
+ "vent_altitude": {
+  "type": "ambience",
+  "prompt": "very high altitude open terrace at night, strong cold wind gusts, ropes and banners snapping, a distant crowd in alarm, stone creaking deep below, a far bell, no water, no seagulls, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.498,
+  "seconds": 88.0,
+  "seam": 2.46,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 21,
+  "lufs": -23.0,
+  "peak_db": -10.2
+ },
+ "village_arbres": {
+  "type": "ambience",
+  "prompt": "treetop village at dusk, rope bridges creaking, wooden wind chimes, children laughing far away, hearth crackle, leaves rustling high above the ground, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.618,
+  "seconds": 88.0,
+  "seam": 0.33,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 50,
+  "lufs": -23.1,
+  "peak_db": -1.3
  },
  "village_nuit": {
   "type": "ambience",
@@ -226,6 +514,30 @@
   "gen_time_s": 22,
   "lufs": -23.1,
   "peak_db": -1.3
+ },
+ "berceuse": {
+  "type": "music",
+  "prompt": "gentle sad lullaby, children sleeping, soft flute and harp, tender and calm, warm mix, no vocals, no humming, no choir, instrumental",
+  "seed": 4717,
+  "base_seed": 4711,
+  "clap": 0.579,
+  "seconds": 163.0,
+  "engine": "acestep-v15-xl-sft",
+  "gen_time_s": 268,
+  "profile": {
+   "sub": -9.34,
+   "low": -7.26,
+   "mid": -1.68,
+   "pres": -18.04,
+   "high": -37.35,
+   "cent": 690.45,
+   "flux": 0.58,
+   "spread": 5.98,
+   "bpm": 58.73
+  },
+  "post": "high shelf -4 dB above 5 kHz; trimmed to steady body",
+  "lufs": -20.0,
+  "peak_db": -8.2
  },
  "boss": {
   "type": "music",
@@ -372,6 +684,54 @@
   "lufs": -20.0,
   "peak_db": -5.4
  },
+ "danse_fees": {
+  "type": "music",
+  "prompt": "irresistible fairy dance, fiddle and flute reel in 6/8, tambourine, hypnotic loop, joyful and slightly dangerous, folk, warm mix, instrumental",
+  "seed": 6306,
+  "base_seed": 6301,
+  "clap": 0.675,
+  "seconds": 161.0,
+  "engine": "acestep-v15-xl-sft",
+  "gen_time_s": 202,
+  "profile": {
+   "sub": -7.39,
+   "low": -6.98,
+   "mid": -2.34,
+   "pres": -15.4,
+   "high": -23.17,
+   "cent": 710.4,
+   "flux": 0.89,
+   "spread": 4.1,
+   "bpm": 129.2
+  },
+  "post": "high shelf -4 dB above 5 kHz; trimmed to steady body",
+  "lufs": -20.0,
+  "peak_db": -8.0
+ },
+ "enchere": {
+  "type": "music",
+  "prompt": "comic and tense auction, music rising step by step in tension, gong hits, plucked strings and bassoon, orchestral, warm mix, no vocals, no humming, no choir, instrumental",
+  "seed": 4917,
+  "base_seed": 4911,
+  "clap": 0.593,
+  "seconds": 90.0,
+  "engine": "acestep-v15-xl-sft",
+  "gen_time_s": 268,
+  "profile": {
+   "sub": -6.71,
+   "low": -5.21,
+   "mid": -3.97,
+   "pres": -10.92,
+   "high": -24.67,
+   "cent": 741.03,
+   "flux": 0.87,
+   "spread": 11.23,
+   "bpm": 99.38
+  },
+  "post": "high shelf -4 dB above 5 kHz; trimmed to steady body",
+  "lufs": -20.0,
+  "peak_db": -7.8
+ },
  "escarbille": {
   "type": "music",
   "prompt": "mischievous and tender character theme, solo clarinet and celesta, light pizzicato, a hint of the four-note ember motif, playful then wistful, warm mix, instrumental",
@@ -397,6 +757,102 @@
   "post": "high shelf -4 dB above 5 kHz; trimmed to steady body",
   "lufs": -20.0,
   "peak_db": -7.3
+ },
+ "feerie": {
+  "type": "music",
+  "prompt": "enchanting fairy court music, harp, celesta, glass bells and wordless high choir, graceful and a little uncanny, ethereal, warm mix",
+  "seed": 6202,
+  "base_seed": 6201,
+  "clap": 0.541,
+  "seconds": 152.0,
+  "engine": "acestep-v15-xl-sft",
+  "gen_time_s": 201,
+  "profile": {
+   "sub": -32.66,
+   "low": -6.72,
+   "mid": -1.43,
+   "pres": -11.73,
+   "high": -31.28,
+   "cent": 926.42,
+   "flux": 0.6,
+   "spread": 11.04,
+   "bpm": 89.1
+  },
+  "post": "high shelf -4 dB above 5 kHz; trimmed to steady body",
+  "lufs": -20.0,
+  "peak_db": -7.0
+ },
+ "fete_ville": {
+  "type": "music",
+  "prompt": "festive medieval town fair dance tune, accordion, fiddle and tambourine, small clinking bells, lively and dancing, warm and bouncy, folk instrumental band, warm mix, no vocals, no singing, no crowd, instrumental",
+  "seed": 4124,
+  "base_seed": 4121,
+  "clap": 0.629,
+  "seconds": 152.0,
+  "engine": "acestep-v15-xl-sft",
+  "gen_time_s": 212,
+  "profile": {
+   "sub": -14.62,
+   "low": -8.28,
+   "mid": -1.3,
+   "pres": -11.99,
+   "high": -18.96,
+   "cent": 1097.19,
+   "flux": 1.21,
+   "spread": 7.02,
+   "bpm": 112.35
+  },
+  "post": "high shelf -4 dB above 5 kHz; trimmed to steady body",
+  "lufs": -20.0,
+  "peak_db": -8.7
+ },
+ "foret_theme": {
+  "type": "music",
+  "prompt": "majestic and mysterious ancient forest theme, warm strings, wooden flute, harp arpeggios, low horn, slow and wide, autumn colours, cinematic, warm mix, instrumental",
+  "seed": 6004,
+  "base_seed": 6001,
+  "clap": 0.752,
+  "seconds": 153.0,
+  "engine": "acestep-v15-xl-sft",
+  "gen_time_s": 202,
+  "profile": {
+   "sub": -8.62,
+   "low": -4.88,
+   "mid": -2.86,
+   "pres": -17.29,
+   "high": -28.24,
+   "cent": 616.5,
+   "flux": 0.7,
+   "spread": 9.33,
+   "bpm": 80.75
+  },
+  "post": "high shelf -4 dB above 5 kHz; trimmed to steady body",
+  "lufs": -20.0,
+  "peak_db": -7.4
+ },
+ "guerre_geants": {
+  "type": "music",
+  "prompt": "massive giants' war, huge taiko and anvil drums, low brass and deep male choir, thunder and fire, slow and enormous rather than fast, a held breath in the middle, cinematic, warm dark mix",
+  "seed": 7202,
+  "base_seed": 7201,
+  "clap": 0.676,
+  "seconds": 99.0,
+  "engine": "acestep-v15-xl-sft",
+  "gen_time_s": 206,
+  "profile": {
+   "sub": -2.19,
+   "low": -7.28,
+   "mid": -8.02,
+   "pres": -13.17,
+   "high": -24.77,
+   "cent": 385.4,
+   "flux": 0.98,
+   "spread": 2.74,
+   "bpm": 112.35
+  },
+  "post": "high shelf -4 dB above 5 kHz; trimmed to steady body",
+  "lufs": -20.0,
+  "peak_db": -11.3
  },
  "malice": {
   "type": "music",
@@ -446,6 +902,30 @@
   "lufs": -20.0,
   "peak_db": -5.4
  },
+ "marche_nocturne": {
+  "type": "music",
+  "prompt": "heavy rhythmic forest march at night, deep slow taiko and log drums like giant footsteps, creaking low strings, growing wonder and danger, cinematic, warm dark mix, instrumental",
+  "seed": 6105,
+  "base_seed": 6101,
+  "clap": 0.672,
+  "seconds": 147.0,
+  "engine": "acestep-v15-xl-sft",
+  "gen_time_s": 201,
+  "profile": {
+   "sub": -4.29,
+   "low": -4.01,
+   "mid": -6.69,
+   "pres": -18.59,
+   "high": -27.8,
+   "cent": 367.43,
+   "flux": 0.71,
+   "spread": 4.83,
+   "bpm": 58.73
+  },
+  "post": "high shelf -4 dB above 5 kHz; trimmed to steady body",
+  "lufs": -20.0,
+  "peak_db": -4.2
+ },
  "mystere": {
   "type": "music",
   "prompt": "dark fantasy mystery investigation music, slow and calm but unsettling, low strings, celesta, soft harp, ambient orchestral, instrumental, 70 bpm",
@@ -457,6 +937,54 @@
   "gen_time_s": 816,
   "lufs": -20.0,
   "peak_db": -6.6
+ },
+ "poursuite": {
+  "type": "music",
+  "prompt": "fast playful rooftop chase, pizzicato strings, snare and woodblock, brass stabs, cheeky and breathless, orchestral, warm mix, no vocals, no humming, no choir, instrumental",
+  "seed": 4212,
+  "base_seed": 4211,
+  "clap": 0.561,
+  "seconds": 164.0,
+  "engine": "acestep-v15-xl-sft",
+  "gen_time_s": 268,
+  "profile": {
+   "sub": -9.03,
+   "low": -3.63,
+   "mid": -4.26,
+   "pres": -12.04,
+   "high": -24.34,
+   "cent": 705.54,
+   "flux": 0.96,
+   "spread": 6.22,
+   "bpm": 143.55
+  },
+  "post": "high shelf -4 dB above 5 kHz; trimmed to steady body",
+  "lufs": -20.0,
+  "peak_db": -7.1
+ },
+ "songe": {
+  "type": "music",
+  "prompt": "dreamlike giant lullaby world, music box and celesta over slow warm strings, soft wordless choir, a little eerie and tender, gently swaying, warm mix",
+  "seed": 7101,
+  "base_seed": 7101,
+  "clap": 0.695,
+  "seconds": 161.0,
+  "engine": "acestep-v15-xl-sft",
+  "gen_time_s": 204,
+  "profile": {
+   "sub": -7.16,
+   "low": -2.35,
+   "mid": -6.7,
+   "pres": -22.44,
+   "high": -22.53,
+   "cent": 461.47,
+   "flux": 0.67,
+   "spread": 10.74,
+   "bpm": 69.84
+  },
+  "post": "high shelf -4 dB above 5 kHz; trimmed to steady body",
+  "lufs": -20.0,
+  "peak_db": -7.1
  },
  "tension": {
   "type": "music",
@@ -483,6 +1011,30 @@
   "lufs": -20.0,
   "peak_db": -7.9
  },
+ "urgence": {
+  "type": "music",
+  "prompt": "epic race against time, driving low strings ostinato, ticking percussion, brass swells rising every few bars, a falling three-note motif, heroic and anxious, cinematic, warm mix, no vocals, instrumental",
+  "seed": 7005,
+  "base_seed": 7001,
+  "clap": 0.596,
+  "seconds": 159.0,
+  "engine": "acestep-v15-xl-sft",
+  "gen_time_s": 205,
+  "profile": {
+   "sub": -3.26,
+   "low": -4.62,
+   "mid": -8.67,
+   "pres": -15.17,
+   "high": -17.84,
+   "cent": 473.28,
+   "flux": 1.26,
+   "spread": 8.95,
+   "bpm": 143.55
+  },
+  "post": "high shelf -4 dB above 5 kHz; trimmed to steady body",
+  "lufs": -20.0,
+  "peak_db": -6.9
+ },
  "victoire": {
   "type": "music",
   "prompt": "triumphant fantasy victory music, joyful orchestral fanfare, celtic flute, warm strings, uplifting celebration, instrumental, 110 bpm",
@@ -495,6 +1047,66 @@
   "lufs": -20.0,
   "peak_db": -9.4
  },
+ "arbre_craque": {
+  "type": "sfx",
+  "prompt": "a huge tree trunk groaning and cracking, sound effect",
+  "seed": 1234,
+  "clap": 0.56,
+  "seconds": 2.54,
+  "seam": null,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 42,
+  "lufs": -13.2,
+  "peak_db": -1.3
+ },
+ "battement": {
+  "type": "sfx",
+  "prompt": "one very deep slow heartbeat, low sub bass thump, felt more than heard, sound effect",
+  "seed": 1234,
+  "clap": 0.531,
+  "seconds": 2.5,
+  "seam": null,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 26,
+  "lufs": -13.0,
+  "peak_db": -5.1
+ },
+ "carillon": {
+  "type": "sfx",
+  "prompt": "clock chime, a few clear bell notes, sound effect",
+  "seed": 1234,
+  "clap": 0.187,
+  "seconds": 3.22,
+  "seam": null,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 31,
+  "lufs": -13.0,
+  "peak_db": -2.6
+ },
+ "chaine_cristal": {
+  "type": "sfx",
+  "prompt": "a huge crystal chain snapping with a ringing glassy crack and a long shimmering echo, sound effect",
+  "seed": 1234,
+  "clap": 0.503,
+  "seconds": 1.53,
+  "seam": null,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 38,
+  "lufs": -13.1,
+  "peak_db": -1.3
+ },
+ "cle_tourne": {
+  "type": "sfx",
+  "prompt": "a big heavy key turning in an ancient lock, three metallic clicks and a deep clunk, sound effect",
+  "seed": 1234,
+  "clap": 0.602,
+  "seconds": 3.0,
+  "seam": null,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 36,
+  "lufs": -13.0,
+  "peak_db": -1.3
+ },
  "cloche": {
   "type": "sfx",
   "prompt": "single fog bell ringing, large bronze bell toll in the fog, sound effect",
@@ -506,6 +1118,42 @@
   "gen_time_s": 150,
   "lufs": -13.0,
   "peak_db": -1.8
+ },
+ "cloches_bronze": {
+  "type": "sfx",
+  "prompt": "a small then a medium bronze bell ringing in a forest, long resonance, sound effect",
+  "seed": 1234,
+  "clap": 0.637,
+  "seconds": 5.0,
+  "seam": null,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 46,
+  "lufs": -13.3,
+  "peak_db": -1.3
+ },
+ "cor_chasse": {
+  "type": "sfx",
+  "prompt": "a clear hunting horn call echoing in a forest, sound effect",
+  "seed": 1234,
+  "clap": 0.524,
+  "seconds": 4.0,
+  "seam": null,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 42,
+  "lufs": -13.0,
+  "peak_db": -6.4
+ },
+ "coucou": {
+  "type": "sfx",
+  "prompt": "a wooden cuckoo clock calling twice, slightly out of tune, sound effect",
+  "seed": 1234,
+  "clap": 0.688,
+  "seconds": 2.69,
+  "seam": null,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 28,
+  "lufs": -13.3,
+  "peak_db": -1.3
  },
  "coup": {
   "type": "sfx",
@@ -531,6 +1179,18 @@
   "lufs": -13.0,
   "peak_db": -4.2
  },
+ "cri_roc": {
+  "type": "sfx",
+  "prompt": "a giant bird of prey's piercing scream, echoing over open sky, sound effect",
+  "seed": 1234,
+  "clap": 0.734,
+  "seconds": 3.39,
+  "seam": null,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 41,
+  "lufs": -13.0,
+  "peak_db": -6.0
+ },
  "des": {
   "type": "sfx",
   "prompt": "dice rolling on a wooden table, sound effect",
@@ -553,6 +1213,19 @@
   "engine": "stable-audio-open-1.0",
   "gen_time_s": 177,
   "lufs": -13.1,
+  "peak_db": -1.3
+ },
+ "enclume": {
+  "type": "sfx",
+  "prompt": "three separate loud ringing hammer strikes on an anvil, one after another, half a second apart, metallic ring, sound effect",
+  "seed": 3334,
+  "clap": 0.635,
+  "seconds": 3.81,
+  "seam": null,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 76,
+  "note": "take 2/8: the only one with 3 strikes; cut 0.1 s before first strike",
+  "lufs": -13.5,
   "peak_db": -1.3
  },
  "epee": {
@@ -579,6 +1252,43 @@
   "lufs": -13.3,
   "peak_db": -1.3
  },
+ "gong": {
+  "type": "sfx",
+  "prompt": "a single strike on a brass gong, long shimmering decay, sound effect",
+  "seed": 1234,
+  "clap": 0.569,
+  "seconds": 4.75,
+  "seam": null,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 38,
+  "lufs": -13.0,
+  "peak_db": -4.5
+ },
+ "hache": {
+  "type": "sfx",
+  "prompt": "three separate axe blows biting into a tree trunk, one after another, half a second apart, wood chips, sound effect",
+  "seed": 3444,
+  "clap": 0.693,
+  "seconds": 2.36,
+  "seam": null,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 67,
+  "note": "take 1/8 cut to its first three blows",
+  "lufs": -17.6,
+  "peak_db": -1.3
+ },
+ "horloge_sonne": {
+  "type": "sfx",
+  "prompt": "a single huge clock tower bell strike, deep bronze, long resonance, sound effect",
+  "seed": 1234,
+  "clap": 0.666,
+  "seconds": 5.0,
+  "seam": null,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 38,
+  "lufs": -13.0,
+  "peak_db": -6.5
+ },
  "pas_escalier": {
   "type": "sfx",
   "prompt": "footsteps of boots walking up stone stairs, sound effect",
@@ -591,17 +1301,53 @@
   "lufs": -19.8,
   "peak_db": -1.3
  },
+ "pleurs_geant": {
+  "type": "sfx",
+  "prompt": "a giant child sobbing, deep, slow and shaking, muffled under a table, sound effect",
+  "seed": 1234,
+  "clap": 0.467,
+  "seconds": 4.0,
+  "seam": null,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 28,
+  "lufs": -13.0,
+  "peak_db": -8.3
+ },
  "porte_grince": {
   "type": "sfx",
   "prompt": "heavy old wooden door slowly creaking open, single sound effect",
   "seed": 1234,
-  "clap": 0.683,
-  "seconds": 2.86,
+  "clap": 0.681,
+  "seconds": 4.0,
   "seam": null,
-  "engine": "audioldm2-large",
-  "gen_time_s": 27,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 20,
   "lufs": -13.0,
-  "peak_db": -3.8
+  "peak_db": -1.3
+ },
+ "rafale": {
+  "type": "sfx",
+  "prompt": "a violent gust of wind passing by, whoosh, sound effect",
+  "seed": 1234,
+  "clap": 0.694,
+  "seconds": 3.5,
+  "seam": null,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 28,
+  "lufs": -13.1,
+  "peak_db": -1.3
+ },
+ "rugissement_dragon": {
+  "type": "sfx",
+  "prompt": "a young dragon's hissing roar with a poisonous gurgle, sound effect",
+  "seed": 1234,
+  "clap": 0.522,
+  "seconds": 4.0,
+  "seam": null,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 37,
+  "lufs": -13.0,
+  "peak_db": -6.3
  },
  "sort_magie": {
   "type": "sfx",
@@ -619,13 +1365,25 @@
   "type": "sfx",
   "prompt": "single loud thunder clap, close lightning strike, sound effect",
   "seed": 1234,
-  "clap": 0.58,
+  "clap": 0.571,
   "seconds": 4.0,
   "seam": null,
-  "engine": "audioldm2-large",
-  "gen_time_s": 27,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 28,
   "lufs": -13.0,
-  "peak_db": -3.8
+  "peak_db": -6.7
+ },
+ "vapeur": {
+  "type": "sfx",
+  "prompt": "sudden hiss of steam escaping a split pipe, sound effect",
+  "seed": 1234,
+  "clap": 0.641,
+  "seconds": 2.92,
+  "seam": null,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 33,
+  "lufs": -13.0,
+  "peak_db": -7.2
  },
  "verre_brise": {
   "type": "sfx",

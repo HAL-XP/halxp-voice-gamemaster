@@ -31,6 +31,11 @@ runtime/
 audio/**/*.ogg
 audio/**/*.wav
 
+# the music and ambient sounds a table added itself (Settings → Music): its own files and links, never in git nor in the public copy
+audio/music/perso/
+data/musique_perso/
+data/musiques_perso.json
+
 # the map token catalogue is not a secret (the *token* rule above is for API tokens)
 !data/tokens.json
 

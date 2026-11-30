@@ -14,26 +14,184 @@ const off = () => {              // a choice of this screen; automated browsers 
 const still = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const rng = seed => () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
-/* The sound of dice rolling, on every screen that has sound, each time anybody throws: even when this screen does not show that throw
-   (its own dice are waiting for a hand, other dice are still rolling). Played through one audio context woken by the first touch of
-   the page and the sound decoded once: phones refuse a new sound element started without a touch, so the rattle went missing there. */
+/* The sound of the dice, on every screen that has sound, each time anybody throws. Everything goes through one audio context woken
+   by the first touch of the page: phones refuse a sound started without a touch.
+   - Dice in relief are heard as they move: each time a die hits the table, a wall of the map or another die, a short knock is made
+     on the spot (a burst of noise through a band-pass filter and a tiny ringing body), at the moment of the contact, as loud as the
+     contact is hard, on the side of the board where it happens; a soft scrape follows the dice that roll or slide on the table.
+     Each die has its own voice (a d4 a light click, a d20 a fuller knock), and no two knocks are alike.
+   - A screen that shows no dice in relief plays the recorded rattle, a little different each time.
+   No file per knock: a few noise buffers are made once per audio context and read at random places. */
+const VOICES = 8;                     // knocks heard at once, at most
+const BODY = {                        // band: centre of the click; tone: the die's own ring; decay: how quickly the click dies; level: how loud next to the others
+  4:   { band: 4300, q: 2.4, tone: 3500, ring: 0.016, decay: 0.012, level: 0.5,  thump: 0.08 },
+  6:   { band: 3100, q: 2.0, tone: 2150, ring: 0.026, decay: 0.017, level: 0.72, thump: 0.22 },
+  8:   { band: 3500, q: 2.3, tone: 2650, ring: 0.022, decay: 0.015, level: 0.64, thump: 0.16 },
+  10:  { band: 2700, q: 2.0, tone: 1750, ring: 0.03,  decay: 0.02,  level: 0.78, thump: 0.28 },
+  12:  { band: 2200, q: 1.8, tone: 1350, ring: 0.038, decay: 0.024, level: 0.88, thump: 0.38 },
+  20:  { band: 1750, q: 1.6, tone: 980,  ring: 0.05,  decay: 0.03,  level: 1,    thump: 0.5 },
+  100: { band: 1950, q: 1.7, tone: 1180, ring: 0.044, decay: 0.027, level: 0.9,  thump: 0.42 },
+};
+const HIT = {                         // what is hit: below `min` it is only a die resting, `ref` is a hard knock
+  floor: { min: 0.5,  ref: 3.6, weight: 1,    pitch: 1 },
+  wall:  { min: 0.15, ref: 6,   weight: 0.72, pitch: 0.82 },          // the dice fly fast across the map but hit its frame on the slant
+  die:   { min: 0.2,  ref: 6,   weight: 0.66, pitch: 1.28 },
+};
 const rattle = {
-  ctx: null, buf: null, loading: null,
+  ctx: null, buf: null, loading: null, log: [], voices: [], scrape: null,
   wake() {
     try {
       this.ctx ||= new (window.AudioContext || window.webkitAudioContext)();
       if (this.ctx.state === "suspended") this.ctx.resume().catch(() => {});
       this.loading ||= fetch("/audio/sfx/des.mp3").then(r => r.arrayBuffer()).then(b => new Promise((ok, ko) => this.ctx.decodeAudioData(b, ok, ko)))
         .then(b => { this.buf = b; }).catch(() => { this.loading = null; });
+      this.chain(this.ctx);
     } catch { /* no audio context: the plain sound element is used */ }
   },
-  play() {
+  on() { return typeof audio !== "undefined" && !audio.silent && this.ctx?.state === "running"; },
+  note(e) { this.log.push(e); if (this.log.length > 600) this.log.splice(0, 200); },          // what was played, for the tests
+  /* Per audio context, made once: the noise and the way out (a gentle limiter, then the effects volume). */
+  chain(ctx) {
+    if (ctx._dice) return ctx._dice;
+    const sr = ctx.sampleRate, noise = [];
+    for (let k = 0; k < 3; k++) {          // three seconds of noise in all, read at random places: never the same burst twice
+      const b = ctx.createBuffer(1, sr, sr), d = b.getChannelData(0);
+      let brown = 0;
+      for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; brown = k === 2 ? (brown + 0.02 * w) / 1.02 : 0; d[i] = k === 2 ? brown * 3.5 : w; }
+      noise.push(b);
+    }
+    const limit = ctx.createDynamicsCompressor(), master = ctx.createGain();
+    limit.threshold.value = -10; limit.knee.value = 6; limit.ratio.value = 8; limit.attack.value = 0.001; limit.release.value = 0.12;
+    limit.connect(master).connect(ctx.destination);
+    return ctx._dice = { noise, bus: limit, master };
+  },
+  level(ctx) {          // the effects volume of this screen, read at each sound: the slider is heard at once
+    const v = typeof audio === "undefined" ? 1 : audio.vol?.sfx ?? 1, m = this.chain(ctx).master.gain;
+    if (Math.abs(m.value - v) > 1e-3) m.setTargetAtTime(v, ctx.currentTime, 0.02);
+    return v;
+  },
+  pan(ctx, x, into) {          // left to right on the board
+    if (!ctx.createStereoPanner) return into;
+    const p = ctx.createStereoPanner();
+    p.pan.value = Math.max(-0.85, Math.min(0.85, (x - 0.5) * 1.6));
+    p.connect(into);
+    return p;
+  },
+  /* One knock, at the time t of the audio context: the die d hits `what` (floor, wall, die; `other` the die it hits) at `speed`.
+     Returns its loudness, or 0 when it is too soft to be worth a voice. */
+  loudness(d, what, speed) {
+    const h = HIT[what], hard = Math.max(0, Math.min(1, (speed - h.min) / (h.ref - h.min))), gain = (BODY[d] || BODY[6]).level * h.weight * hard ** 1.7;
+    return gain < 0.004 ? 0 : gain;
+  },
+  knock(ctx, t, d, what, speed, x, other, into) {
+    const h = HIT[what], b = BODY[d] || BODY[6], o = other && (BODY[other] || BODY[6]), gain = this.loudness(d, what, speed);
+    if (!gain) return { gain: 0 };
+    const hard = Math.max(0, Math.min(1, (speed - h.min) / (h.ref - h.min))), srcs = [];
+    const { noise } = this.chain(ctx), rnd = (a, z) => a + Math.random() * (z - a), vg = ctx.createGain(), out = vg;
+    vg.connect(this.pan(ctx, x, into || this.chain(ctx).bus));
+    const pitch = h.pitch * rnd(0.9, 1.1) * (1 + 0.08 * hard), dur = Math.max(b.decay / 2.2, b.ring / 2.5) * 1.25 * 7 + 0.012;          // until it is 60 dB down
+    const env = ctx.createGain();          // the click: noise through the die's band, a sharp attack and a quick fall
+    env.gain.setValueAtTime(0, t); env.gain.linearRampToValueAtTime(gain * 0.9, t + 0.0012); env.gain.setTargetAtTime(0, t + 0.0012, b.decay * rnd(0.8, 1.25) / 2.2);
+    const src = ctx.createBufferSource(), band = ctx.createBiquadFilter();
+    src.buffer = noise[Math.random() < 0.5 ? 0 : 1];
+    band.type = "bandpass"; band.frequency.value = (o ? (b.band + o.band) / 2 : b.band) * pitch; band.Q.value = b.q * rnd(0.8, 1.3);
+    src.connect(band).connect(env).connect(out);
+    src.start(t, Math.random() * 0.9, dur); srcs.push(src);
+    const ring = (body, g) => {            // the die's own body rings for a moment, a little lower as it dies
+      const osc = ctx.createOscillator(), og = ctx.createGain(), f = body.tone * pitch * rnd(0.94, 1.06);
+      osc.type = Math.random() < 0.5 ? "sine" : "triangle";
+      osc.frequency.setValueAtTime(f, t); osc.frequency.exponentialRampToValueAtTime(f * rnd(0.86, 0.95), t + dur);
+      og.gain.setValueAtTime(0, t); og.gain.linearRampToValueAtTime(g, t + 0.002); og.gain.setTargetAtTime(0, t + 0.002, body.ring * rnd(0.8, 1.2) / 2.5);
+      osc.connect(og).connect(out); osc.start(t); osc.stop(t + dur); srcs.push(osc);
+    };
+    ring(b, gain * 0.32);
+    if (o) ring(o, gain * 0.26);           // two dice knock together: both are heard
+    if (what !== "die" && b.thump > 0) {   // the table (or the frame of the map) takes the blow: a low, short thud, more for a big die
+      const th = ctx.createBufferSource(), low = ctx.createBiquadFilter(), tg = ctx.createGain();
+      th.buffer = noise[2]; low.type = "lowpass"; low.frequency.value = rnd(260, 420) * (what === "wall" ? 1.3 : 1); low.Q.value = 0.9;
+      tg.gain.setValueAtTime(0, t); tg.gain.linearRampToValueAtTime(gain * b.thump * 1.6, t + 0.003); tg.gain.setTargetAtTime(0, t + 0.003, Math.min(0.018, dur / 7));
+      th.connect(low).connect(tg).connect(out); th.start(t, Math.random() * 0.9, dur); srcs.push(th);
+    }
+    const cut = at => {          // its voice is taken by a harder knock: it fades out in 4 ms
+      vg.gain.setValueAtTime(1, at); vg.gain.linearRampToValueAtTime(0, at + 0.004);
+      for (const n of srcs) try { n.stop(at + 0.005); } catch { /* already over */ }
+    };
+    return { gain, dur, cut };
+  },
+  /* The knocks of one frame of a throw in relief. `hits` came out of the physics steps of this frame, each with the clock of its step:
+     each is heard at once, keeping the spacing between them, never more than a frame late. */
+  hits(hits, from) {
+    if (!hits.length || !this.on()) return;
+    const ctx = this.ctx, now = ctx.currentTime;
+    this.level(ctx);
+    for (const h of hits) {
+      const t = now + Math.max(0, Math.min(1 / 60, h.at - from - STEP));
+      this.voices = this.voices.filter(v => v.end > t);
+      const gain = this.loudness(h.d, h.what, h.speed);
+      const e = { t, now, at: h.at, perf: performance.now(), id: h.id, d: h.d, what: h.what, other: h.other || 0, speed: Math.round(h.speed * 1000) / 1000, x: h.x, gain };
+      this.note(e);
+      if (!gain) continue;
+      if (this.voices.length >= VOICES) {          // all voices taken: the softest one gives way to a harder knock, or this one is not heard
+        const soft = this.voices.reduce((p, q) => q.gain < p.gain ? q : p);
+        if (soft.gain >= gain) { e.dropped = true; continue; }
+        soft.cut(t); soft.end = soft.e.end = t; soft.e.stolen = true;
+        this.voices.splice(this.voices.indexOf(soft), 1);
+      }
+      const k = this.knock(ctx, t, h.d, h.what, h.speed, h.x, h.other);
+      e.end = t + k.dur;
+      this.voices.push({ end: e.end, gain, cut: k.cut, e });
+      e.voices = this.voices.length;
+    }
+  },
+  /* The dice that roll or slide on the table: a quiet scrape that follows how fast they go, and dies when they stop. */
+  roll(set, over) {
+    const ctx = this.ctx;
+    if (!this.scrape) {
+      if (over || !this.on()) return;
+      const src = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), band = ctx.createBiquadFilter(), g = ctx.createGain();
+      src.buffer = this.chain(ctx).noise[0]; src.loop = true;
+      hp.type = "highpass"; hp.frequency.value = 500; band.type = "bandpass"; band.frequency.value = 1500; band.Q.value = 0.7; g.gain.value = 0;
+      const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null, bus = this.chain(ctx).bus;
+      if (pan) pan.connect(bus);
+      src.connect(hp).connect(band).connect(g).connect(pan || bus);
+      src.start(ctx.currentTime, Math.random());
+      this.scrape = { src, band, g, pan };
+    }
+    const s = this.scrape, now = ctx.currentTime;
+    let sum = 0, at = 0;
+    if (!over && this.on()) for (const die of set) {
+      if (die.stopped || die.z > 0.002) continue;
+      const v = Math.hypot(die.vel[0], die.vel[1]), w = (BODY[die.d] || BODY[6]).level * Math.min(1, v / 2.5) ** 1.3;
+      sum += w; at += w * die.pos[0];
+    }
+    const target = over ? 0 : Math.min(0.16, 0.085 * sum);
+    s.g.gain.setTargetAtTime(target, now, target < s.last ? 0.07 : 0.03);
+    s.band.frequency.setTargetAtTime(900 + 1600 * Math.min(1, sum), now, 0.05);
+    if (s.pan && sum > 0) s.pan.pan.setTargetAtTime(Math.max(-0.8, Math.min(0.8, (at / sum - 0.5) * 1.5)), now, 0.05);
+    if (target !== s.last) this.note({ scrape: Math.round(target * 1e4) / 1e4, now, perf: performance.now(), moving: set.filter(d => !d.stopped).length });
+    s.last = target;
+    if (this.on()) this.level(ctx);
+    if (over) { s.src.stop(now + 0.6); this.scrape = null; this.ended = s; }
+  },
+  /* The recorded rattle, for the screens without dice in relief: a little faster or slower, brighter or darker, louder or softer,
+     on one side or the other, and a few knocks of the dice thrown scattered over it. */
+  play(dice) {
     if (typeof audio === "undefined" || audio.silent) return;
     if (this.ctx && this.buf && this.ctx.state === "running") {
-      const src = this.ctx.createBufferSource(), gain = this.ctx.createGain();
-      gain.gain.value = audio.vol?.sfx ?? 1; src.buffer = this.buf; src.connect(gain).connect(this.ctx.destination); src.start();
+      const ctx = this.ctx, now = ctx.currentTime, rnd = (a, z) => a + Math.random() * (z - a), v = this.level(ctx);
+      const src = ctx.createBufferSource(), eq = ctx.createBiquadFilter(), gain = ctx.createGain();
+      const rate = rnd(0.92, 1.08), tilt = rnd(-4, 4), loud = rnd(0.82, 1);
+      src.buffer = this.buf; src.playbackRate.value = rate;
+      eq.type = "peaking"; eq.frequency.value = rnd(900, 3200); eq.Q.value = 0.8; eq.gain.value = tilt;
+      gain.gain.value = loud;
+      src.connect(eq).connect(gain).connect(this.pan(ctx, rnd(0.3, 0.7), this.chain(ctx).master));          // the limiter is for the knocks: the recording goes straight out
+      src.start(now);
+      const kinds = (dice || []).map(x => +x.d).filter(d => BODY[d]), extra = kinds.length ? 2 + Math.floor(Math.random() * 3) : 0;
+      for (let i = 0; i < extra; i++) this.knock(ctx, now + rnd(0.05, 0.9) / rate, kinds[i % kinds.length], Math.random() < 0.5 ? "floor" : "die", rnd(0.9, 1.8), rnd(0.3, 0.7));
+      this.note({ rattle: true, rate: Math.round(rate * 1000) / 1000, tilt: Math.round(tilt * 10) / 10, loud: Math.round(loud * 100) / 100, extra, vol: v, now });
       return;
     }
+    this.note({ rattle: true, element: true });
     audio.cue("sfx", "des");
   },
 };
@@ -248,18 +406,18 @@ const dice3d = {
       die.vz = 1.2 + rand() * 0.8; die.twist = (rand() - 0.5) * 9; die.stopped = false; die.settle = -1; die.z = 0.5;
     });
   },
-  advance(set, clock) {
+  advance(set, clock, hit) {          // hit(die, what, speed, other): a contact, for the sound
     for (const die of set) {
       if (die.stopped) continue;
       const drag = Math.exp(-1.55 * STEP);
       die.vel[0] *= drag; die.vel[1] *= drag;
       die.pos[0] += die.vel[0] * STEP; die.pos[1] += die.vel[1] * STEP;
-      if (die.pos[0] < R) { die.pos[0] = R; die.vel[0] = Math.abs(die.vel[0]) * 0.62; die.twist *= -0.7; }
-      if (die.pos[0] > 1 - R) { die.pos[0] = 1 - R; die.vel[0] = -Math.abs(die.vel[0]) * 0.62; die.twist *= -0.7; }
-      if (die.pos[1] < R) { die.pos[1] = R; die.vel[1] = Math.abs(die.vel[1]) * 0.62; die.twist *= -0.7; }
-      if (die.pos[1] > H - R) { die.pos[1] = H - R; die.vel[1] = -Math.abs(die.vel[1]) * 0.62; die.twist *= -0.7; }
+      if (die.pos[0] < R) { hit?.(die, "wall", Math.abs(die.vel[0])); die.pos[0] = R; die.vel[0] = Math.abs(die.vel[0]) * 0.62; die.twist *= -0.7; }
+      if (die.pos[0] > 1 - R) { hit?.(die, "wall", Math.abs(die.vel[0])); die.pos[0] = 1 - R; die.vel[0] = -Math.abs(die.vel[0]) * 0.62; die.twist *= -0.7; }
+      if (die.pos[1] < R) { hit?.(die, "wall", Math.abs(die.vel[1])); die.pos[1] = R; die.vel[1] = Math.abs(die.vel[1]) * 0.62; die.twist *= -0.7; }
+      if (die.pos[1] > H - R) { hit?.(die, "wall", Math.abs(die.vel[1])); die.pos[1] = H - R; die.vel[1] = -Math.abs(die.vel[1]) * 0.62; die.twist *= -0.7; }
       die.vz -= 9 * STEP; die.z += die.vz * STEP;
-      if (die.z < 0) { die.z = 0; die.vz = Math.abs(die.vz) > 0.5 ? -die.vz * 0.45 : 0; }
+      if (die.z < 0) { hit?.(die, "floor", Math.abs(die.vz)); die.z = 0; die.vz = Math.abs(die.vz) > 0.5 ? -die.vz * 0.45 : 0; }
       die.twist *= Math.exp(-1.2 * STEP);
       this.spin(die, die.vel[1] / R, die.vel[0] / R, die.twist, STEP);          // it rolls the way it goes
       if (Math.hypot(die.vel[0], die.vel[1]) < 0.1 && clock > 0.45) { die.vel = [0, 0]; die.stopped = true; }
@@ -270,7 +428,7 @@ const dice3d = {
       const nx = dx / d, ny = dy / d;
       a.pos[0] -= nx * gap / 2; a.pos[1] -= ny * gap / 2; b.pos[0] += nx * gap / 2; b.pos[1] += ny * gap / 2;
       const rel = (b.vel[0] - a.vel[0]) * nx + (b.vel[1] - a.vel[1]) * ny;
-      if (rel < 0) { a.vel[0] += nx * rel * 0.8; a.vel[1] += ny * rel * 0.8; b.vel[0] -= nx * rel * 0.8; b.vel[1] -= ny * rel * 0.8; }
+      if (rel < 0) { hit?.(a, "die", -rel, b); a.vel[0] += nx * rel * 0.8; a.vel[1] += ny * rel * 0.8; b.vel[0] -= nx * rel * 0.8; b.vel[1] -= ny * rel * 0.8; }
     }
   },
   foresee(set, from, vel, seed) {          // the throw played ahead without drawing it: how each die will be turned when it stops
@@ -354,10 +512,10 @@ const dice3d = {
   replay(m, late) {
     if (!Array.isArray(m.dice) || !m.dice.length) return;
     const tell = more => { if (typeof send === "function") send({ type: "seen", who: m.who, sent: m.dice.map(x => x.v), ...more }); };      // what this screen showed, kept in the table's log
-    if (!this.able()) { if (!late) rattle.play(); return tell({ skipped: "no dice in relief on this screen" }); }
+    if (!this.able()) { if (!late) rattle.play(m.dice); return tell({ skipped: "no dice in relief on this screen" }); }
     if (this.busy) {
-      if (this.canvas.classList.contains("grab")) { rattle.play(); return tell({ skipped: "this screen's own dice are waiting for the hand" }); }
-      if (late) { rattle.play(); return tell({ skipped: "other dice still rolling" }); }
+      if (this.canvas.classList.contains("grab")) { rattle.play(m.dice); return tell({ skipped: "this screen's own dice are waiting for the hand" }); }
+      if (late) { rattle.play(m.dice); return tell({ skipped: "other dice still rolling" }); }
       const t0 = Date.now(), wait = setInterval(() => {          // dice are rolling here: this throw is shown right after them, if they are quick
         if (this.busy && Date.now() - t0 < 5000) return;
         clearInterval(wait);
@@ -383,14 +541,25 @@ const dice3d = {
   seen(who) { return Date.now() - (this.last[who] || 0) < 6000; },          // this screen has just watched that player's dice roll
 
   roll(from, vel, seed) {
-    const set = this.set, Z = new THREE.Vector3(0, 0, 1);
-    rattle.play();
+    const set = this.set, Z = new THREE.Vector3(0, 0, 1), loud = rattle.on();
+    if (!loud) rattle.play(set);          // no audio context awake on this screen yet: the plain rattle
     this.launch(set, from, vel, rng(seed));
     return new Promise(done => {
       let clock = 0, lag = 0, then = performance.now(), rested = -1, flown = -1;
+      const hits = [], pairs = new Map();
+      const hit = (die, what, speed, other) => {          // a contact of this step, heard at the end of the frame
+        if (what === "die") {                              // two dice pressed together touch at every step: one knock, then quiet for a moment
+          const key = Math.min(die.id, other.id) * 16 + Math.max(die.id, other.id);
+          if (speed < HIT.die.min || clock - (pairs.get(key) ?? -1) < 0.08) return;
+          pairs.set(key, clock);
+        }
+        else if (speed < HIT[what].min) return;          // a die resting on the table, not a knock
+        hits.push({ at: clock, id: die.id, d: die.d, what, speed, x: die.pos[0], other: other?.d });
+      };
+      set.forEach((die, i) => { die.id = i; });
       const step = () => {
         clock += STEP;
-        this.advance(set, clock);
+        this.advance(set, clock, loud ? hit : null);
         for (const die of set) {
           if (!die.stopped) continue;
           if (die.settle < 0) {                      // it has stopped: the face that looks at the sky is its number, and it tips flat onto it
@@ -419,7 +588,9 @@ const dice3d = {
       this.renderer.setAnimationLoop(now => {
         lag += Math.min(0.1, (now - then) / 1000); then = now;
         let over = false;
+        const from = clock;
         while (lag >= STEP && !over) { over = step(); lag -= STEP; }
+        if (loud) { rattle.hits(hits, from); hits.length = 0; rattle.roll(set, over || rested >= 0); }
         if (over) { this.clear(); return done(); }
         this.draw();
       });

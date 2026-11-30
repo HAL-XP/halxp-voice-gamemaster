@@ -177,7 +177,7 @@ const audio = {
       this.lastDie = fold(li?._roll?.qui || "");
       showDice(this.next);
       const now = performance.now();        // several dice thrown in a row (initiative): one rattle for the handful, not one each on top of the other
-      if (now - (this.rattled || 0) > 1600) { this.rattled = now; this.cue("sfx", "des"); }
+      if (now - (this.rattled || 0) > 1600) { this.rattled = now; if (!this.silent && window.dice3d?.rattle) dice3d.rattle.play([...String(li?._roll?.de || "d20").matchAll(/d(\d+)/g)].map(m => ({ d: +m[1] }))); else this.cue("sfx", "des"); }
       this.waiting = setTimeout(() => { this.waiting = null; this.advance(); }, state.combat ? 1300 : 350);
       return;
     }
@@ -298,20 +298,24 @@ const audio = {
     if (old) fade(old, 0, 1500, () => old.pause());
     bed.id = id; bed.el = null;
     if (id !== "silence" && id in cues[dir]) {
-      const start = base => {
+      const start = (base, failed) => {
         if (bed.id !== id || bed.el) return;          // another cue came while the list was read
-        const a = new Audio(base + ".ogg");   // ogg loops without a gap; mp3 is the fallback
         const target = () => this.vol[kind === "music" ? "music" : "amb"] * (kind === "music" && this.speaking ? 0.45 : 1);
-        a.onerror = () => { if (!a.src.endsWith(".mp3")) { a.src = base + ".mp3"; a.play().then(() => fade(a, target(), 1500)).catch(() => {}); } };
+        const gone = () => { if (bed.el !== a) return; bed.el = null; if (failed) failed(); };      // this piece will not play here: the next one of the mood
+        const own = /\.(mp3|ogg|m4a|wav)$/.test(base);          // a file the table sent keeps its own ending
+        const a = base.startsWith("yt:") ? youTubeBed(base, gone) : new Audio(own ? base : base + ".ogg");   // ogg loops without a gap; mp3 is the fallback
+        if (!base.startsWith("yt:")) a.onerror = () => { if (!own && !a.src.endsWith(".mp3")) { a.src = base + ".mp3"; a.play().then(() => fade(a, target(), 1500)).catch(() => {}); } else gone(); };
         a.loop = true; a.volume = 0;
         a.play().then(() => fade(a, target(), 1500)).catch(() => {});
         bed.el = a; bed.src = base;
         showPlaying();
       };
-      if (kind !== "music") start(`/audio/${dir}/${id}`);
-      else fetch("/api/music-tracks", { cache: "no-store" }).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(all => {
-        const list = all[id] || [];           // the pieces the table kept for this mood, taken in turn: every screen takes the same one in the same minute and a half
-        start(list.length ? list[Math.floor(Date.now() / 90000) % list.length] : `/audio/${dir}/${id}`);
+      fetch(`/api/music-tracks?kind=${kind === "music" ? "music" : "ambience"}`, { cache: "no-store" }).then(r => r.ok ? r.json() : {}).catch(() => ({})).then(all => {
+        const list = all[id] || [];           // the pieces the table kept for this mood (or ambience), taken in turn: every screen takes the same one in the same minute and a half
+        if (!list.length) return start(`/audio/${dir}/${id}`);
+        const first = Math.floor(Date.now() / 90000) % list.length;
+        const from = k => { if (k < list.length) start(list[(first + k) % list.length], () => from(k + 1)); };
+        from(0);
       });
     }
     showPlaying();
@@ -2507,7 +2511,7 @@ function thingMenu(name, x, y) {
   const o = (state.carte?.objets || []).find(t => t.nom === name);
   if (!o) return;
   const can = !PROJECTOR && device.mine().length > 0;
-  const menu = el("div", { id: "thing-menu", role: "menu" }, el("b", { textContent: rn(o.nom) }), el("small", { textContent: rn(o.etat) }),
+  const menu = el("div", { id: "thing-menu", role: "menu" }, el("b", { textContent: (n => n.charAt(0).toUpperCase() + n.slice(1))(rn(o.nom) || "") }), el("small", { textContent: rn(o.etat) }),
     ...(can ? o.gestes : []).map(g => {
       const b = el("button", { type: "button", role: "menuitem", textContent: rn(g.replace(/ (de|sur|à|derrière|avec|par|dans|sous)$/, "")) });
       b.onclick = () => { closeThingMenu(); audio.unlock(); say(`${g} « ${o.nom} ».`); };
@@ -2753,7 +2757,7 @@ async function buildLifestyles() {
   try { lifestyles ||= await (await fetch("/static/lifestyles.json")).json(); } catch { $("#lifestyle-box").hidden = true; $('[name="train_de_vie"]', f).closest("label").hidden = false; return; }
   $("#lifestyle-rule").textContent = rn(lifestyles.regle);
   const purse = () => (Number(f.elements.po.value) || 0) * 100 + (Number(f.elements.pa.value) || 0) * 10 + (Number(f.elements.pc.value) || 0);
-  const lasts = l => l.prix_pc ? (d => d >= 1 ? t("sheet.purse_duration", {days: d}) : t("sheet.purse_insufficient"))(Math.floor(purse() / l.prix_pc)) : "";
+  const lasts = l => l.prix_pc ? (d => d >= 1 ? t("sheet.purse_duration", {days: d > 365 ? t("sheet.more_than_a_year") : tn("world.days", d)}) : t("sheet.purse_insufficient"))(Math.floor(purse() / l.prix_pc)) : "";
   const chosen = f.elements.train_de_vie.value;
   box.replaceChildren(...lifestyles.trains.map(l => {
     const on = l.valeur === chosen, b = el("button", { type: "button", className: "lifestyle" + (on ? " on" : "") },
