@@ -33,7 +33,10 @@
     "malice": "Conte léger et espiègle, boîte à musique, un peu de mystère",
     "course_contre_la_montre": "Urgence joyeuse au rythme d'horloge, un carillon qui monte",
     "marche_feerique": "Marché féerique, bizarre et entraînant",
-    "chant_des_moines": "Chant grave et calme de moines, résonance de pierre"
+    "chant_des_moines": "Chant grave et calme de moines, résonance de pierre",
+    "cheminees": "Quartier des forges, enclumes régulières, cuivres graves, chaleureux mais fatigué",
+    "cambriolage": "Musique de cambriolage, contrebasse pincée, discrète et rusée",
+    "escarbille": "Thème d'Escarbille : clarinette espiègle et tendre, le motif de la braise"
   },
   "sfx": {
     "porte_grince": "Porte lourde qui grince",

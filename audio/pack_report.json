@@ -264,6 +264,30 @@
   "lufs": -20.0,
   "peak_db": -7.1
  },
+ "cambriolage": {
+  "type": "music",
+  "prompt": "sneaky heist music, plucked double bass, muted trumpet, ticking clock percussion, light and clever, minor key with a wink, warm mix, instrumental",
+  "seed": 4305,
+  "base_seed": 4301,
+  "clap": 0.62,
+  "seconds": 107.0,
+  "engine": "acestep-v15-xl-sft",
+  "gen_time_s": 209,
+  "profile": {
+   "sub": -0.44,
+   "low": -11.58,
+   "mid": -16.82,
+   "pres": -22.47,
+   "high": -29.29,
+   "cent": 115.8,
+   "flux": 0.75,
+   "spread": 11.84,
+   "bpm": 95.7
+  },
+  "post": "high shelf -4 dB above 5 kHz; trimmed to steady body",
+  "lufs": -20.0,
+  "peak_db": -9.1
+ },
  "chant_des_moines": {
   "type": "music",
   "prompt": "deep calm male monks chanting in unison, gregorian chant, modal, stone church reverberation, low drone, slow, a cappella",
@@ -287,6 +311,30 @@
   "post": "high shelf -4 dB above 5 kHz; trimmed to steady body",
   "lufs": -20.0,
   "peak_db": -5.6
+ },
+ "cheminees": {
+  "type": "music",
+  "prompt": "gritty working-class blacksmith quarter, steady anvil rhythm, low brass and hurdy-gurdy drone, warm but tired, folk orchestral, warm mix, instrumental",
+  "seed": 4402,
+  "base_seed": 4401,
+  "clap": 0.636,
+  "seconds": 157.0,
+  "engine": "acestep-v15-xl-sft",
+  "gen_time_s": 201,
+  "profile": {
+   "sub": -5.59,
+   "low": -5.59,
+   "mid": -3.59,
+   "pres": -20.23,
+   "high": -29.12,
+   "cent": 523.87,
+   "flux": 0.7,
+   "spread": 8.0,
+   "bpm": 89.1
+  },
+  "post": "high shelf -4 dB above 5 kHz; trimmed to steady body",
+  "lufs": -20.0,
+  "peak_db": -1.6
  },
  "combat": {
   "type": "music",
@@ -323,6 +371,32 @@
   "post": "high shelf -4 dB above 5 kHz; trimmed to steady body",
   "lufs": -20.0,
   "peak_db": -5.4
+ },
+ "escarbille": {
+  "type": "music",
+  "prompt": "mischievous and tender character theme, solo clarinet and celesta, light pizzicato, a hint of the four-note ember motif, playful then wistful, warm mix, instrumental",
+  "seed": 5202,
+  "base_seed": 5201,
+  "clap": 0.619,
+  "seconds": 87.0,
+  "engine": "acestep-v15-xl-sft",
+  "cover_ref": "output/dnd_braise_ace_pick/raw/braise_theme.wav",
+  "cover_strength": 0.3,
+  "gen_time_s": 304,
+  "profile": {
+   "sub": -19.22,
+   "low": -0.37,
+   "mid": -11.66,
+   "pres": -29.57,
+   "high": -45.07,
+   "cent": 323.47,
+   "flux": 0.43,
+   "spread": 6.68,
+   "bpm": 99.38
+  },
+  "post": "high shelf -4 dB above 5 kHz; trimmed to steady body",
+  "lufs": -20.0,
+  "peak_db": -7.3
  },
  "malice": {
   "type": "music",
