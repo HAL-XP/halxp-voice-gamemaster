@@ -4,7 +4,7 @@ in French are still read and turned into the English ones, so an older config or
 DND_EDIT=libre -> free, DND_EDIT=regles -> locked; an account's pack "livres" -> "books"."""
 import os
 
-KEYS = {"moteur": "engine", "regles": "rules", "nom": "name", "langue": "language"}
+KEYS = {"moteur": "engine", "regles": "rules", "nom": "name", "langue": "language", "unites": "units"}
 RULES = {"livres": "books"}
 
 

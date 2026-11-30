@@ -11,7 +11,9 @@ requests (one fix or one feature each).
 
 ## What we accept
 
-- Code under the MIT licence (`LICENSE`), your own work.
+- Code under the GNU AGPL v3 (`LICENSE`), your own work. Content (adventures, maps, pictures, sounds) under CC BY-NC-SA 4.0
+  (`LICENSE-CONTENT.md`). By opening a pull request you agree that the maintainer may also publish your contribution under
+  other licences, commercial ones included (this keeps a commercial licence possible for the whole project).
 - Rules content from the **System Reference Document 5.2.1 only** (CC-BY-4.0, see `NOTICE.md`). No text, tables, names of
   non-SRD subclasses, spells, feats or creatures, nor art from the published books, even reworded. Your own original
   adventures, places and characters are welcome.

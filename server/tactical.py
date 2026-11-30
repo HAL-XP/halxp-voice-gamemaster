@@ -130,7 +130,8 @@ class Board:
                 "face": spec["face"] if spec.get("face") in ("e", "s", "o") else "",          # where its back is: "" the north (the first picture), east, south, west
                 "variante": spec["variante"] if spec.get("variante") in ("", "b", "c") else ("", "b", "c")[zlib.crc32(str(spec["nom"]).encode()) % 3],
                 # a trap: the square of the statue that breathes fire or of the niche the stone rolls from, where the stone rolls to, how often it went off
-                **({"source": _cell_of(spec.get("source")), "vers": _cell_of(spec.get("vers")), "fois": 0} if self.kinds()[kind].get("piege") else {}),
+                **({"source": _cell_of(spec.get("source")), "vers": _cell_of(spec.get("vers")), "fois": 0, "manuel": bool(spec.get("manuel"))}
+                   if self.kinds()[kind].get("piege") else {}),          # "manuel": only the GM sets it off (a wrong lever pulled), never a walk
                 # a hidden thing a search can find (a secret door, a chest under a slab): {"comp": "Perception" or "Investigation", "dd": 15}
                 **({"trouver": {"comp": "Investigation" if str(spec["trouver"].get("comp", "")).casefold().startswith("inv") else "Perception",
                                 "dd": int(spec["trouver"].get("dd") or 15)}} if isinstance(spec.get("trouver"), dict) else {})}
@@ -539,7 +540,7 @@ class Board:
             for o in self._things_at(x, y):
                 kind = self._trap(o)
                 trap = traps.catalog().get(kind or "")
-                if not trap or o["etat"] != "armé" or trap["declencheur"] == "serrure" or (trap["declencheur"] == "fil" and not o["cache"]):
+                if not trap or o["etat"] != "armé" or o.get("manuel") or trap["declencheur"] == "serrure" or (trap["declencheur"] == "fil" and not o["cache"]):
                     continue
                 self._fire(o, mover["nom"], (x, y))
                 if trap["cible"] in ("chute",) or kind == "filet":

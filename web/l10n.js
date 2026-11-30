@@ -92,13 +92,16 @@ data-l10n-title / -placeholder / -aria-label for the attributes; they are filled
   }
   function rspell(nom) { return lang === "fr" ? null : (window.L10N_RULES?.spells || {})[nom] || [...Object.entries(window.L10N_RULES?.spells || {})].find(([k]) => fold(k) === fold(nom))?.[1] || null; }
   // a distance the table counts in metres, in the screen's units: num() the number, len() with its unit
-  const num = m => lang === "en" ? String(Math.round(Number(m) / 1.5 * 5)) : Number(m).toLocaleString("fr-FR");
-  const len = m => lang === "en" ? `${num(m)} ft` : `${num(m)} m`;
+  let units = "";
+  try { units = localStorage.getItem("dnd-units") || ""; } catch { /* storage blocked */ }
+  const feet = units ? units === "ft" : lang === "en";          // this screen's choice in Settings, else feet in English and metres in French
+  const num = m => feet ? String(Math.round(Number(m) / 1.5 * 5)) : Number(m).toLocaleString(lang === "en" ? "en-GB" : "fr-FR");
+  const len = m => feet ? `${num(m)} ft` : `${num(m)} m`;
   window.t = t;
   window.tn = tn;
   window.rn = rn;
   window.L10N = {
-    lang, tableLang, t, tn, rn, pn, proto, canon, rspell, num, len, apply, has: k => table()[k] != null,
+    lang, tableLang, units, t, tn, rn, pn, proto, canon, rspell, num, len, apply, has: k => table()[k] != null,
     set(next) { try { localStorage.setItem(KEY, next); } catch { /* not kept */ } location.reload(); },
   };
   // the table of the language, before the rest of the page runs (a script written while the page is being read runs in order)

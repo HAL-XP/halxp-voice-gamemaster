@@ -1056,5 +1056,11 @@
  "server.journal_failed": "Le journal n'a pas pu être écrit ({why}). Il le sera à la prochaine ouverture de la campagne.",
  "server.not_started": "La partie n'est pas commencée.",
  "server.gm_stopped": "La session du MJ s'est arrêtée.",
- "dice.who_rolls": "{name} : {label}"
+ "dice.who_rolls": "{name} : {label}",
+ "page.index.quitter_la_partie": "Quitter la partie (les autres continuent)",
+ "game.leave_confirm": "{names} quitte la partie ce soir ; les autres continuent. Pour revenir plus tard, choisissez de nouveau le personnage dans « Changer les personnages de ce poste ».",
+ "page.index.unites": "Distances",
+ "page.index.unites_auto": "Selon la langue",
+ "page.index.unites_m": "Mètres",
+ "page.index.unites_ft": "Pieds"
 }

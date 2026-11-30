@@ -171,6 +171,13 @@ class Table:
             if names.exists():                # an English voice never says a French place name: the GM says these, the code keeps its own
                 parts.append("Place names to say (the French name on the left stays the one you write in tags and JSON):\n"
                              + "\n".join(f"- {fr} = {en}" for fr, en in json.loads(names.read_text(encoding="utf-8"))["names"].items()))
+        units = str(self.config().get("units") or ("feet" if self.lang == "en" else "metres")).casefold()
+        if units.startswith(("feet", "ft", "pied", "imperial")):          # the board counts in metres: the GM says feet out loud
+            parts.append("# DISTANCES\n\nDis toutes les distances aux joueurs en pieds, comme les règles en anglais : 1,5 m = 5 pieds (une case), "
+                         "9 m = 30 pieds, 18 m = 60 pieds, 36 m = 120 pieds. Les notes de la carte et les fiches comptent en mètres : convertis en parlant, "
+                         "jamais dans les balises ni le JSON.")
+        else:
+            parts.append("# DISTANCES\n\nDis les distances en mètres (une case = 1,5 m), comme les notes de la carte.")
         life = WEB / "lifestyles.json"
         if life.exists():                     # what each way of living means at the table (the players read the same cards on their sheet)
             d = json.loads(life.read_text(encoding="utf-8"))
@@ -452,6 +459,48 @@ class Table:
             self.given["ordinaires"] += max(0, plain)
             self.notes_due = [n for n in self.notes_due if not n.startswith('(butin')] + [treasure.line(self.party(), self.given)]          # told once, the latest count
         return changed
+
+    async def join(self, name: str) -> None:
+        """A screen sits down with a character that is not in the running game (a player arriving late, or coming back after leaving):
+        the character joins it, gets its token next to the party and its hit points, and the GM brings it into the scene."""
+        if not self.state.get("started") or not self.cast or name in self.cast:
+            return
+        sheet = next((json.loads(p.read_text(encoding="utf-8")) for p in sorted(self.char_dir.glob("*.json"))
+                      if json.loads(p.read_text(encoding="utf-8")).get("nom") == name), None)
+        if not sheet:
+            return
+        self.cast.add(name)
+        await self.sheet_changed(sheet, None)
+
+    async def leave(self, names: list[str]) -> None:
+        """A player leaves the game while the others play on: the character goes out of the scene (its token off the map, out of the
+        fight's order), its hit points and sheet are kept, and it may come back later by sitting down again."""
+        if not self.state.get("started"):
+            return
+        if not self.cast:          # nobody was ticked at the start: everyone with a sheet was in the game
+            self.cast = {s.get("nom") for s in self.party() if s.get("nom")}
+        gone = [n for n in dict.fromkeys(names) if n in self.cast]
+        if not gone:
+            return
+        for n in gone:
+            self.cast.discard(n)
+            self.board.pcs = [s for s in self.board.pcs if s.get("nom") != n]
+            self.board.tokens.pop(token_key(n), None)
+        for d in self.devices.values():
+            d["seat"] = [x for x in d.get("seat", []) if x not in gone]
+        fight = self.state.get("combat")
+        their_turn = isinstance(fight, dict) and fight.get("tour") in gone
+        if isinstance(fight, dict) and isinstance(fight.get("ordre"), list):
+            fight["ordre"] = [x for x in fight["ordre"] if x not in gone]
+        self.state["jets"] = [a for a in self.state.get("jets") or [] if a.get("qui") not in gone]
+        self.state["carte"] = self.board.public()
+        await self.send({"type": "state", "state": self.state})
+        await self.presence()
+        who = ", ".join(gone)
+        await self.play(f"(Hors jeu : {who} {'quitte' if len(gone) == 1 else 'quittent'} la table pour ce soir ; les autres continuent. "
+                        f"Fais-{'le' if len(gone) == 1 else 'les'} sortir de la scène en une ou deux phrases, naturellement (une course à faire, la garde du camp, "
+                        "un éclaireur qui part devant), sans blessure ni mort ; ils pourront revenir plus tard."
+                        + (f" C'était son tour de combat : passe au suivant dans l'ordre." if their_turn else "") + " Puis reprends où vous en étiez.)", who=None)
 
     async def sheet_changed(self, sheet: dict, before: dict | None) -> None:
         """A sheet created or edited while the game runs: the GM learns it at once, and a newcomer gets a token and hit points."""
@@ -1557,6 +1606,12 @@ async def ws_endpoint(ws: WebSocket):
                     seat = [n for n in seat if n not in taken]
                 table.devices[ws] = {"sound": bool(msg.get("sound")), "seat": seat, "id": screen}
                 await table.presence()
+                for name in seat:          # sitting down during a game with a character not in it: it joins
+                    if table.state.get("started") and table.cast and name not in table.cast:
+                        asyncio.create_task(table.join(name))
+            elif kind == "leave":
+                mine = table.devices.get(ws, {}).get("seat", [])
+                asyncio.create_task(table.leave([str(n)[:40] for n in msg.get("noms") or [] if str(n) in mine]))
             elif kind == "start":
                 asyncio.create_task(table.start(str(msg.get("adventure", "")), str(msg.get("campaign") or ""), str(msg.get("campaign_name") or "")))
             elif kind == "end":

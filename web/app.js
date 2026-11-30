@@ -387,6 +387,8 @@ function placeVoice(top) {            // subtitles stay inside the map: along it
 {
   const pick = document.getElementById("ui-lang");
   if (pick) { pick.value = L10N.lang; pick.onchange = () => L10N.set(pick.value); }
+  const units = document.getElementById("ui-units");          // metres or feet on this screen: the page is drawn again with them
+  if (units) { units.value = L10N.units || ""; units.onchange = () => { try { localStorage.setItem("dnd-units", units.value); } catch { /* not kept */ } location.reload(); }; }
 }
 function subtitle(kind, speaker, text) {
   const v = $("#voice");
@@ -1054,6 +1056,7 @@ function renderState() {
   $("#start").hidden = started; $("#close-start").hidden = !started;
   $("#talk").hidden = !started || PROJECTOR;
   $("#end-game").hidden = $("#end-top").hidden = !started;
+  $("#leave-game").hidden = !started || PROJECTOR || !device.mine().length;          // this screen's characters leave; the game goes on for the others
   $("#end-top").textContent = state.campagne ? t("start.end_session") : t("start.end_game");
   $("#end-game").textContent = state.campagne ? t("start.end_session_log") : t("start.end_game");
   renderTray(); renderAsk();
@@ -4057,6 +4060,13 @@ async function init() {
     device.save(); renderSeat();
   };
   $("#change-seat").onclick = () => { $("#settings").hidden = true; seatOpen = true; renderState(); };
+  $("#leave-game").onclick = () => {
+    const names = device.mine().map(c => c.nom);
+    if (!names.length || !confirm(t("game.leave_confirm", {names: names.join(", ")}))) return;
+    send({ type: "leave", noms: names });
+    device.seat = []; device.watch = true; device.save();
+    $("#settings").hidden = true; renderWho(); renderSeat(); renderState();
+  };
   $("#close-start").onclick = () => { seatOpen = false; if (!device.mine().length) { device.watch = true; device.save(); } renderState(); };
   $("#end-game").onclick = $("#end-top").onclick = () => {
     const camp = state.campagne;

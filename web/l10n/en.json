@@ -1043,5 +1043,11 @@
  "server.journal_failed": "The journal could not be written ({why}). It will be when the campaign is next opened.",
  "server.not_started": "The game has not started.",
  "server.gm_stopped": "The game master's session stopped.",
- "dice.who_rolls": "{name}: {label}"
+ "dice.who_rolls": "{name}: {label}",
+ "page.index.quitter_la_partie": "Leave the game (the others play on)",
+ "game.leave_confirm": "{names} leaves the game for tonight; the others play on. To come back later, pick the character again in “Change characters on this device”.",
+ "page.index.unites": "Distances",
+ "page.index.unites_auto": "By language",
+ "page.index.unites_m": "Metres",
+ "page.index.unites_ft": "Feet"
 }
