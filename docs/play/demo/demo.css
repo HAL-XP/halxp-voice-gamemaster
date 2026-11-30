@@ -7,7 +7,7 @@
 }
 #demo-banner span { flex: 1; }
 #demo-banner a { flex: none; padding: 5px 12px; border-radius: 999px; background: #c9893a; color: #1b130b; text-decoration: none; font-weight: 800; }
-body.pages-demo #mic { display: none; }                  /* speaking to the GM needs the real table (Whisper on the computer) */
+body.pages-demo #mic, body.pages-demo #mic-device, body.pages-demo label:has(#mic-device), body.pages-demo label:has(#mic-gain), body.pages-demo #mic-meter, body.pages-demo #settings .mic-row { display: none; }                  /* speaking to the GM needs the real table (Whisper on the computer) */
 #demo-loading { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: rgba(10, 8, 6, .82); color: #f3e7cf; text-align: center; padding: 16px; }
 #demo-loading b { font: 600 22px/1.2 Spectral, Georgia, serif; }
 #demo-loading b::after { content: "…"; }
@@ -23,3 +23,9 @@ body.pages-demo #mic { display: none; }                  /* speaking to the GM n
 .demo-end-row button { background: transparent; border: 1px solid #9a4a22; color: #9a4a22; }
 @media (max-width: 600px) { #demo-banner { font-size: 12px; bottom: calc(var(--talk, 0px) + 4px); } }
 #talk #demo-banner { position: static; transform: none; margin: 6px auto 0; box-shadow: none; padding: 4px 6px 4px 12px; font-size: 12px; }
+
+.demo-mic-note { font-size: 14px; line-height: 1.45; }
+#demo-intro { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; background: rgba(10, 8, 6, .78); padding: 16px; }
+#demo-intro ul { margin: 0 0 12px; padding-left: 20px; font: 16px/1.45 "Sofia Sans Condensed", system-ui, sans-serif; }
+#demo-intro li { margin-bottom: 6px; }
+#demo-intro .demo-end-row a { align-self: center; color: #7a3d14; }

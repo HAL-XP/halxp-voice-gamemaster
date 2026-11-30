@@ -13,11 +13,19 @@ rules.py) run in the browser by Pyodide, and the /api/ answers are the ones the 
     en: { banner: "Demo with a scripted game master: install it to play with the real AI GM.", install: "Install", loading: "Setting up the table",
           loadingNote: "The table's own code is loading into your browser (about 15 MB the first time).", failed: "The demo could not start in this browser.",
           endTitle: "The end of the demo", endText: "This game master followed a script. At the real table an AI game master answers whatever you say or do, voices every character, keeps the rules and runs whole campaigns, at home, with your friends.",
-          again: "Play again", installLong: "Install the real table" },
+          again: "Play again", installLong: "Install the real table",
+          micNote: "Speaking to the game master works at the real table: your voice is understood on the computer that runs it. In this demo, type what you do.",
+          introTitle: "A ten-minute demo", introList: ["The game master follows a script: no AI here, it answers a few actions only.", "No voice from you: you type what you do (the GM's voices are recorded).", "The map, figurines, 3D dice, fog, light, traps and rules are the real table's code, running in your browser."],
+          introReal: "The real table runs on your computer with Claude: an AI game master that answers anything, voices every character and understands you when you speak.",
+          introGo: "Play the demo" },
     fr: { banner: "Démo avec un maître du jeu scripté : installez-la pour jouer avec le vrai MJ IA.", install: "Installer", loading: "La table se prépare",
           loadingNote: "Le code de la table se charge dans votre navigateur (environ 15 Mo la première fois).", failed: "La démo n'a pas pu démarrer dans ce navigateur.",
           endTitle: "Fin de la démo", endText: "Ce maître du jeu suivait un script. À la vraie table, un maître du jeu IA répond à tout ce que vous dites ou faites, donne une voix à chaque personnage, tient les règles et mène des campagnes entières, chez vous, entre amis.",
-          again: "Rejouer", installLong: "Installer la vraie table" },
+          again: "Rejouer", installLong: "Installer la vraie table",
+          micNote: "Parler au maître du jeu marche à la vraie table : votre voix y est comprise par l'ordinateur qui la fait tourner. Dans cette démo, écrivez ce que vous faites.",
+          introTitle: "Une démo de dix minutes", introList: ["Le maître du jeu suit un script : pas d'IA ici, il ne répond qu'à quelques actions.", "Pas de voix de votre côté : vous écrivez ce que vous faites (les voix du MJ sont enregistrées).", "La carte, les figurines, les dés 3D, le brouillard, la lumière, les pièges et les règles sont le vrai code de la table, dans votre navigateur."],
+          introReal: "La vraie table tourne sur votre ordinateur avec Claude : un maître du jeu IA qui répond à tout, donne une voix à chaque personnage et vous comprend quand vous parlez.",
+          introGo: "Jouer la démo" },
   }[lang];
 
   // the demo's screen: this character sits here and this screen plays the sound, unless the visitor chose otherwise before
@@ -110,6 +118,12 @@ _table = DemoTable(lambda text: deliver(text), Path("/demo/data"), Path("/demo/w
     box.querySelector("p").textContent = text ? "" : T.loadingNote;
     box.classList.toggle("failed", !!text);
   }
+  function micNote() {          // the microphone settings cannot understand anything without the table's computer: say so instead
+    const res = document.getElementById("mic-test-result");
+    if (!res) return;
+    res.textContent = T.micNote; res.classList.remove("muted"); res.classList.add("demo-mic-note");
+    new MutationObserver(() => { if (res.textContent !== T.micNote) res.textContent = T.micNote; }).observe(res, { childList: true, characterData: true, subtree: true });
+  }
   function banner() {
     const bar = Object.assign(document.createElement("div"), { id: "demo-banner" });
     const p = Object.assign(document.createElement("span"), { textContent: T.banner });
@@ -126,6 +140,20 @@ _table = DemoTable(lambda text: deliver(text), Path("/demo/data"), Path("/demo/w
     };
     new MutationObserver(place).observe(document.body, { attributes: true, attributeFilter: ["class"] });
     narrow.addEventListener?.("change", place);
+  }
+  function introCard() {          // what this page is, before anything else: a scripted GM, no voice from the player, the real board
+    const card = Object.assign(document.createElement("div"), { id: "demo-intro", role: "dialog" });
+    card.setAttribute("aria-modal", "true");
+    card.innerHTML = `<div class="demo-end-card"><h2></h2><ul></ul><p></p><div class="demo-end-row"><button type="button" class="primary"></button><a></a></div></div>`;
+    card.querySelector("h2").textContent = T.introTitle;
+    for (const line of T.introList) card.querySelector("ul").append(Object.assign(document.createElement("li"), { textContent: line }));
+    card.querySelector("p").textContent = T.introReal;
+    const go = card.querySelector("button");
+    go.textContent = T.introGo;
+    go.onclick = () => { try { audio.unlock?.(); } catch { /* not there yet */ } card.remove(); };
+    Object.assign(card.querySelector("a"), { href: INSTALL, target: "_blank", rel: "noopener", textContent: T.installLong });
+    document.body.append(card);
+    go.focus();
   }
   function endCard() {
     const show = () => {
@@ -151,7 +179,7 @@ _table = DemoTable(lambda text: deliver(text), Path("/demo/data"), Path("/demo/w
     setTimeout(idle, 800);
   }
   document.addEventListener("DOMContentLoaded", () => {
-    banner();
+    banner(); micNote(); introCard();
     if (!table) overlay(true);
   });
   window.demoTable = { ready };
