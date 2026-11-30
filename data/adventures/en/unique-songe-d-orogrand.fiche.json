@@ -1,0 +1,20 @@
+{
+ "accroche": "The mountain is a sleeping giant. Someone has entered its dream to steal its body.",
+ "resume": "For three nights the earth has been shaking in the Three Vales, and the children no longer wake up. The old sphinx who guards the mountain's Ear no longer answers. To save the valleys, you will have to fall asleep, enter a titan's dream, and cross its memories: a giant child's bedroom, a war of giants, and a heart of stone that beats.",
+ "duree": "One evening of two and a half to three hours",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  15,
+  17
+ ],
+ "ambiance": [
+  "Dream",
+  "Giants",
+  "Wonder",
+  "Epic final fight"
+ ],
+ "image": "aventure_unique-songe-d-orogrand.jpg"
+}

@@ -1,0 +1,187 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_coeur_du_titan.jpg",
+ "sombre": true,
+ "arrivee": "artère de l'ouest",
+ "description": "Le cœur d'Orogrand, vu de haut : une caverne de pierre rouge sombre aux parois boursouflées ; au milieu, dans un cercle gravé, un énorme rocher rouge en forme de cœur, veiné, qui bat, ses racines comme des doigts dans le sol ; au nord-ouest, dans une niche éclairée, une cloche de verre où brille une jeune femme de lumière ; des fissures de nuit noire et sans fond dans le sol ; on arrive par l'ouest, une veine s'ouvre au nord.",
+ "zones": {
+  "artère de l'ouest": [
+   2,
+   8
+  ],
+  "devant la cage": [
+   4,
+   7
+  ],
+  "cage d'os": [
+   4,
+   4
+  ],
+  "veine du nord": [
+   11,
+   1
+  ],
+  "racines du nord": [
+   12,
+   2
+  ],
+  "flanc ouest du cœur": [
+   7,
+   9
+  ],
+  "flanc est du cœur": [
+   17,
+   7
+  ],
+  "face sud du cœur": [
+   12,
+   11
+  ],
+  "bord de la fissure de l'est": [
+   19,
+   7
+  ],
+  "bord de la fissure du sud": [
+   7,
+   12
+  ]
+ },
+ "grille": [
+  "###########.############",
+  "###########.############",
+  "#######........xxxx...##",
+  "####..#...#####xxxx...##",
+  "####..#..#######....xx##",
+  "####..#..#######....xx##",
+  "####.##..#######....xx##",
+  "#.......o######o......##",
+  "#.......oo#####oo.....##",
+  "##.......o.###o.......##",
+  "##........ooooo.......##",
+  "##................xxxx##",
+  "##.xxxx...........xxxx##",
+  "##.xxxx...........xxxx##",
+  "########################",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "le cœur",
+   "cases": [
+    [
+     9,
+     3,
+     15,
+     8
+    ]
+   ],
+   "note": "bat à l'initiative 20 : au contact ou sur les racines, Constitution DD 18 ou À terre"
+  },
+  {
+   "nom": "racines du cœur",
+   "cases": [
+    [
+     8,
+     7,
+     16,
+     10
+    ]
+   ],
+   "note": "terrain difficile"
+  },
+  {
+   "nom": "fissures de nuit",
+   "cases": [
+    [
+     15,
+     2,
+     18,
+     3
+    ],
+    [
+     20,
+     4,
+     21,
+     6
+    ],
+    [
+     3,
+     12,
+     6,
+     13
+    ],
+    [
+     18,
+     11,
+     21,
+     13
+    ]
+   ],
+   "note": "qui y tombe se réveille dans l'Oreille"
+  },
+  {
+   "nom": "veines du cœur",
+   "cases": [
+    [
+     1,
+     1,
+     22,
+     14
+    ]
+   ],
+   "note": "lumière rouge faible partout"
+  },
+  {
+   "nom": "niche de la cage",
+   "cases": [
+    [
+     2,
+     1,
+     6,
+     6
+    ]
+   ],
+   "note": "une cloche de verre sur un socle d'os, où brille Lunaise"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "sablier noir",
+   "genre": "lanterne",
+   "case": [
+    12,
+    10
+   ],
+   "note": "le réceptacle de Véradis, à moitié enfoncé dans la face sud du cœur ; « brisée » quand on le détruit (CA 20, 40 PV) ; le détruire avant qu'il soit recraché tue le titan"
+  },
+  {
+   "nom": "grille de la cage d'os",
+   "genre": "grille",
+   "case": [
+    4,
+    6
+   ],
+   "etat": "verrouillée",
+   "note": "la cloche de verre et sa porte ; outils de voleur DD 22, Dissipation de la magie (test DD 19), ou la briser (CA 18, 60 PV)"
+  },
+  {
+   "nom": "fosse aux os",
+   "genre": "fosse à pieux",
+   "case": [
+    4,
+    8
+   ],
+   "note": "indices : os posés trop bien, en dalle ; un os tinte creux"
+  },
+  {
+   "nom": "stalactites de cristal rouge",
+   "genre": "plafond piégé",
+   "case": [
+    7,
+    10
+   ],
+   "note": "indices : poussière rouge en cercle, fil d'os tendu à hauteur de cheville"
+  }
+ ]
+}

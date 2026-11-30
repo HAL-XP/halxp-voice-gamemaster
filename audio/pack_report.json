@@ -1,4 +1,76 @@
 {
+ "atelier_horloges": {
+  "type": "ambience",
+  "prompt": "clockmaker's workshop at night full of hundreds of clocks ticking slightly out of sync, gears whirring, springs, a cuckoo now and then far away, a big pendulum swinging slowly, wood creaking, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.521,
+  "seconds": 88.0,
+  "seam": 0.03,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 16,
+  "lufs": -23.0,
+  "peak_db": -2.6
+ },
+ "beffroi": {
+  "type": "ambience",
+  "prompt": "top of a medieval belfry, big gears turning, chains, a heavy pendulum swinging, wind through a small window, a crowd murmuring far below, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.601,
+  "seconds": 88.0,
+  "seam": 0.6,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 17,
+  "lufs": -23.0,
+  "peak_db": -1.9
+ },
+ "cachot": {
+  "type": "ambience",
+  "prompt": "underground stone prison, a prisoner snoring, chains clinking, rats scratching, a distant heavy door, a guard humming quietly, dry air, field recording, stereo, no dripping water, no music",
+  "seed": 1234,
+  "clap": 0.582,
+  "seconds": 88.0,
+  "seam": 0.1,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 18,
+  "lufs": -23.2,
+  "peak_db": -1.3
+ },
+ "cave_silence": {
+  "type": "ambience",
+  "prompt": "low narrow cellar, water drops, mice scurrying, muffled sounds of a busy market above through the ceiling, quiet, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.445,
+  "seconds": 88.0,
+  "seam": 0.88,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 17,
+  "lufs": -23.1,
+  "peak_db": -1.3
+ },
+ "chapelle_froide": {
+  "type": "ambience",
+  "prompt": "huge empty cold stone temple, deep reverberation, a tiny oil flame flickering, children sleeping and breathing softly, an old man humming off-key far away, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.384,
+  "seconds": 88.0,
+  "seam": 1.43,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 17,
+  "lufs": -23.3,
+  "peak_db": -1.3
+ },
+ "crypte_glacee": {
+  "type": "ambience",
+  "prompt": "crypt and ice cellar under the rock, frost cracking, frozen drips, cold breath of air, echo, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.32,
+  "seconds": 88.0,
+  "seam": 1.83,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 17,
+  "lufs": -23.0,
+  "peak_db": -1.3
+ },
  "grotte_marine": {
   "type": "ambience",
   "prompt": "sea cave ambience, waves surging and receding inside a cave, water dripping, cavernous echo, field recording, stereo, no music",
@@ -9,6 +81,18 @@
   "engine": "stable-audio-open-1.0",
   "gen_time_s": 132,
   "lufs": -23.2,
+  "peak_db": -1.3
+ },
+ "marche_gobelin": {
+  "type": "ambience",
+  "prompt": "lively underground market in a stone quarry, haggling in high-pitched voices, small bells, strange laughter, echo of a cavern, busy crowd, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.597,
+  "seconds": 88.0,
+  "seam": 1.84,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 17,
+  "lufs": -23.1,
   "peak_db": -1.3
  },
  "mer_tempete": {
@@ -22,6 +106,30 @@
   "gen_time_s": 114,
   "lufs": -23.0,
   "peak_db": -2.7
+ },
+ "monastere": {
+  "type": "ambience",
+  "prompt": "mountain monastery courtyard, wind over stone, prayer ribbons flapping, distant low chanting of monks, no bells, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.614,
+  "seconds": 88.0,
+  "seam": 1.81,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 17,
+  "lufs": -23.0,
+  "peak_db": -7.8
+ },
+ "montagne_vent": {
+  "type": "ambience",
+  "prompt": "high mountain, gusts of snowy wind, ropes creaking, a torrent very far below, cold and exposed, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.551,
+  "seconds": 88.0,
+  "seam": 0.68,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 17,
+  "lufs": -23.0,
+  "peak_db": -1.3
  },
  "phare_interieur": {
   "type": "ambience",
@@ -47,6 +155,30 @@
   "lufs": -23.0,
   "peak_db": -3.4
  },
+ "tempete_montagne": {
+  "type": "ambience",
+  "prompt": "storm on a mountain summit, howling wind that suddenly drops and returns like a breath, dull distant thunder, snow, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.509,
+  "seconds": 88.0,
+  "seam": 0.56,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 17,
+  "lufs": -23.2,
+  "peak_db": -1.3
+ },
+ "toits_vent": {
+  "type": "ambience",
+  "prompt": "high city rooftops before dawn, cold wind over clay tiles, pigeons cooing and fluttering, chimneys whistling, a loose tile rattling, the city far below waking up, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.626,
+  "seconds": 88.0,
+  "seam": 0.46,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 17,
+  "lufs": -23.0,
+  "peak_db": -4.7
+ },
  "village_nuit": {
   "type": "ambience",
   "prompt": "coastal village at night ambience, light wind, wooden shutters creaking, distant seagulls, gentle sea waves far away, field recording, stereo, no music",
@@ -58,6 +190,42 @@
   "gen_time_s": 126,
   "lufs": -23.0,
   "peak_db": -3.1
+ },
+ "village_soir": {
+  "type": "ambience",
+  "prompt": "mountain village in the evening, crickets, a crackling hearth fire, a woman softly humming a lullaby, a dog barking far away, field recording, stereo, no music",
+  "seed": 1234,
+  "clap": 0.609,
+  "seconds": 88.0,
+  "seam": 1.44,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 18,
+  "lufs": -23.0,
+  "peak_db": -6.2
+ },
+ "ville_fete": {
+  "type": "ambience",
+  "prompt": "busy festive medieval town square at night, crowd chatter and laughter, distant accordion and fiddle, children running, chestnuts sizzling on a brazier, small tin keys jingling in the wind, footsteps on cobblestones, field recording, stereo, no water, no seagulls",
+  "seed": 1234,
+  "clap": 0.487,
+  "seconds": 88.0,
+  "seam": 0.79,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 28,
+  "lufs": -23.0,
+  "peak_db": -1.3
+ },
+ "ville_nuit": {
+  "type": "ambience",
+  "prompt": "quiet medieval city street at night, distant footsteps on cobbles, a dog barking far away, shutters creaking, many clocks ticking faintly behind walls, wind in chimneys, field recording, stereo, no water, no seagulls, no music",
+  "seed": 1234,
+  "clap": 0.474,
+  "seconds": 88.0,
+  "seam": 0.32,
+  "engine": "stable-audio-open-1.0",
+  "gen_time_s": 22,
+  "lufs": -23.1,
+  "peak_db": -1.3
  },
  "boss": {
   "type": "music",

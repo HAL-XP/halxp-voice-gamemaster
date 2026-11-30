@@ -1,0 +1,173 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_paume_du_titan.jpg",
+ "sombre": false,
+ "arrivee": "creux de la paume",
+ "description": "La paume ouverte d'un titan, vue de haut, sous un ciel rouge : une grande plaine de pierre couleur de grès, sillonnée de plis qui rayonnent ; un cercle de plis autour de la pierre du serment, au milieu ; le pouce à l'ouest, quatre doigts au nord, et un sixième doigt à l'est (dans le songe, la main du titan en a six) ; le poignet au sud ; à l'ouest le camp du Roi Brasier, à l'est celui de la Reine Sterne ; tout autour, soixante mètres plus bas, un champ de bataille rouge.",
+ "zones": {
+  "creux de la paume": [
+   9,
+   10
+  ],
+  "pierre du serment": [
+   12,
+   9
+  ],
+  "camp du Roi Brasier": [
+   5,
+   10
+  ],
+  "camp de la Reine Sterne": [
+   18,
+   10
+  ],
+  "Héraut Gris": [
+   12,
+   14
+  ],
+  "poignet": [
+   10,
+   15
+  ],
+  "pouce": [
+   1,
+   9
+  ],
+  "bout du pouce": [
+   1,
+   7
+  ],
+  "bout de l'index": [
+   5,
+   0
+  ],
+  "bout du majeur": [
+   9,
+   0
+  ],
+  "bout de l'annulaire": [
+   12,
+   0
+  ],
+  "bout de l'auriculaire": [
+   16,
+   0
+  ],
+  "doigt de l'est": [
+   22,
+   10
+  ]
+ },
+ "grille": [
+  "xxx....x...x..x...x...xx",
+  "xxx....x...x..x...x...xx",
+  "xxx....x...x..x...x...xx",
+  "xxx....x...x..x...x...xx",
+  "xxx....x...x..x...x...xx",
+  "xxx....x...x..x...x...xx",
+  "x..........##.........xx",
+  ".........o.##.o......xxx",
+  "...........##........xxx",
+  ".......oo......oo.......",
+  "........................",
+  "......o..........o......",
+  "xx.......o....o.........",
+  "xxx....o...oo...o....xxx",
+  "xxx..................xxx",
+  "xxxx................xxxx"
+ ],
+ "decor": [
+  {
+   "nom": "lignes de la main",
+   "cases": [
+    [
+     5,
+     7,
+     18,
+     13
+    ]
+   ],
+   "note": "sillons profonds : terrain difficile"
+  },
+  {
+   "nom": "le bord de la main",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     15
+    ]
+   ],
+   "note": "soixante mètres jusqu'au champ de bataille"
+  },
+  {
+   "nom": "la patience du titan",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     15
+    ]
+   ],
+   "note": "chaque round de combat entre géants, les doigts se referment d'un cran ; à six, le poing se ferme"
+  },
+  {
+   "nom": "les volées",
+   "cases": [
+    [
+     3,
+     6,
+     20,
+     15
+    ]
+   ],
+   "note": "à l'initiative 20 : trois cases sur trois, Dextérité DD 18, 6d10 feu ou foudre, moitié si réussi"
+  },
+  {
+   "nom": "pierre du serment, deux mains gravées",
+   "cases": [
+    [
+     11,
+     6,
+     12,
+     8
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "pierre du serment",
+   "genre": "statue",
+   "case": [
+    11,
+    6
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "note": "les deux souverains y posent la main ensemble",
+   "peint": true
+  },
+  {
+   "nom": "brasier du Roi",
+   "genre": "brasier",
+   "case": [
+    4,
+    9
+   ]
+  },
+  {
+   "nom": "lanterne d'orage de la Reine",
+   "genre": "lanterne",
+   "case": [
+    19,
+    9
+   ]
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "accroche": "La montagne est un géant qui dort. Quelqu'un est entré dans son rêve pour lui voler son corps.",
+ "resume": "Depuis trois nuits, la terre tremble dans les Trois Vaux et les enfants ne se réveillent plus. La vieille sphinge qui garde l'Oreille de la montagne ne répond plus. Pour sauver les vallées, il faudra s'endormir, entrer dans le rêve d'un titan, et traverser ses souvenirs : une chambre d'enfant géant, une guerre de géants, et un cœur de pierre qui bat.",
+ "duree": "Une soirée de deux heures et demie à trois heures",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  15,
+  17
+ ],
+ "ambiance": [
+  "Rêve",
+  "Géants",
+  "Merveilleux",
+  "Combat final épique"
+ ],
+ "image": "aventure_unique-songe-d-orogrand.jpg"
+}

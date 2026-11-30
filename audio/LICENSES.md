@@ -6,11 +6,25 @@ before any commercial use.
 
 | type | id | NC | engine and licence |
 |---|---|---|---|
+| ambience | atelier_horloges |  | Generated with Stable Audio Open 1.0 (Stability AI Community License: free use incl. commercial under USD 1M annual revenue; output owned by the user) |
+| ambience | beffroi |  | Generated with Stable Audio Open 1.0 (Stability AI Community License: free use incl. commercial under USD 1M annual revenue; output owned by the user) |
+| ambience | cachot |  | Generated with Stable Audio Open 1.0 (Stability AI Community License: free use incl. commercial under USD 1M annual revenue; output owned by the user) |
+| ambience | cave_silence |  | Generated with Stable Audio Open 1.0 (Stability AI Community License: free use incl. commercial under USD 1M annual revenue; output owned by the user) |
+| ambience | chapelle_froide |  | Generated with Stable Audio Open 1.0 (Stability AI Community License: free use incl. commercial under USD 1M annual revenue; output owned by the user) |
+| ambience | crypte_glacee |  | Generated with Stable Audio Open 1.0 (Stability AI Community License: free use incl. commercial under USD 1M annual revenue; output owned by the user) |
 | ambience | grotte_marine |  | Generated with Stable Audio Open 1.0 (Stability AI Community License: free use incl. commercial under USD 1M annual revenue; output owned by the user) |
+| ambience | marche_gobelin |  | Generated with Stable Audio Open 1.0 (Stability AI Community License: free use incl. commercial under USD 1M annual revenue; output owned by the user) |
 | ambience | mer_tempete |  | Generated with Stable Audio Open 1.0 (Stability AI Community License: free use incl. commercial under USD 1M annual revenue; output owned by the user) |
+| ambience | monastere |  | Generated with Stable Audio Open 1.0 (Stability AI Community License: free use incl. commercial under USD 1M annual revenue; output owned by the user) |
+| ambience | montagne_vent |  | Generated with Stable Audio Open 1.0 (Stability AI Community License: free use incl. commercial under USD 1M annual revenue; output owned by the user) |
 | ambience | phare_interieur |  | Generated with Stable Audio Open 1.0 (Stability AI Community License: free use incl. commercial under USD 1M annual revenue; output owned by the user) |
 | ambience | taverne |  | Generated with Stable Audio Open 1.0 (Stability AI Community License: free use incl. commercial under USD 1M annual revenue; output owned by the user) |
+| ambience | tempete_montagne |  | Generated with Stable Audio Open 1.0 (Stability AI Community License: free use incl. commercial under USD 1M annual revenue; output owned by the user) |
+| ambience | toits_vent |  | Generated with Stable Audio Open 1.0 (Stability AI Community License: free use incl. commercial under USD 1M annual revenue; output owned by the user) |
 | ambience | village_nuit |  | Generated with Stable Audio Open 1.0 (Stability AI Community License: free use incl. commercial under USD 1M annual revenue; output owned by the user) |
+| ambience | village_soir |  | Generated with Stable Audio Open 1.0 (Stability AI Community License: free use incl. commercial under USD 1M annual revenue; output owned by the user) |
+| ambience | ville_fete |  | Generated with Stable Audio Open 1.0 (Stability AI Community License: free use incl. commercial under USD 1M annual revenue; output owned by the user) |
+| ambience | ville_nuit |  | Generated with Stable Audio Open 1.0 (Stability AI Community License: free use incl. commercial under USD 1M annual revenue; output owned by the user) |
 | sfx | arbalete |  | Generated with ElevenLabs sound effects through fal.ai (tools/gen_sfx.py) |
 | sfx | blesse |  | Generated with ElevenLabs sound effects through fal.ai (tools/gen_sfx.py) |
 | sfx | bouclier |  | Generated with ElevenLabs sound effects through fal.ai (tools/gen_sfx.py) |

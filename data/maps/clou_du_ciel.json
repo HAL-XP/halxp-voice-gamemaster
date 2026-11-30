@@ -1,0 +1,323 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_clou_du_ciel.jpg",
+ "sombre": true,
+ "arrivee": "cercle de téléportation",
+ "description": "Un Clou du Ciel, vu de haut, de nuit : une terrasse dallée au bord de la ville, trois portes au nord, quatre jardins aux angles ; au milieu, une estrade ronde de marbre où se dresse le Clou, un énorme pieu de bronze, et à son pied sud la chaîne de cristal bleu qui plonge dans le puits ; dans le jardin du nord-est, une statue de génie de bronze ; au sud, une balustrade blanche, ouverte au milieu sur le vide.",
+ "zones": {
+  "cercle de téléportation": [
+   8,
+   6
+  ],
+  "rue de l'ouest": [
+   4,
+   1
+  ],
+  "rue du milieu": [
+   12,
+   1
+  ],
+  "rue de l'est": [
+   19,
+   1
+  ],
+  "estrade du Clou": [
+   14,
+   5
+  ],
+  "bord du puits": [
+   13,
+   9
+  ],
+  "jardin du génie": [
+   20,
+   3
+  ],
+  "terrasse de l'ouest": [
+   6,
+   8
+  ],
+  "terrasse de l'est": [
+   17,
+   7
+  ],
+  "niche du contrepoids": [
+   1,
+   11
+  ],
+  "bord sans balustrade": [
+   12,
+   12
+  ]
+ },
+ "grille": [
+  "########################",
+  "####.#######.######.####",
+  ".ooooo............ooooo.",
+  ".ooooo.....##.....o..oo.",
+  ".ooooo.....##.....ooooo.",
+  ".ooooo.....##.....ooooo.",
+  "...........##...........",
+  "...........##...........",
+  ".oooo.......x.....ooooo.",
+  ".oooo.......x.....ooooo.",
+  ".oooo.............ooooo.",
+  "........................",
+  "ooooooo..........ooooooo",
+  "xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "decor": [
+  {
+   "nom": "Clou du Ciel",
+   "cases": [
+    [
+     11,
+     3,
+     12,
+     7
+    ]
+   ],
+   "note": "le pieu de bronze ; chauffé à blanc par les salamandres, il fond au round dit par l'aventure"
+  },
+  {
+   "nom": "puits de la chaîne",
+   "cases": [
+    [
+     12,
+     8,
+     12,
+     9
+    ]
+   ],
+   "note": "la chaîne de cristal descend jusqu'à la Carène ; quarante mètres de chute"
+  },
+  {
+   "nom": "estrade de marbre",
+   "cases": [
+    [
+     8,
+     4,
+     15,
+     10
+    ]
+   ]
+  },
+  {
+   "nom": "cercle de téléportation gravé",
+   "cases": [
+    [
+     7,
+     5,
+     9,
+     7
+    ]
+   ],
+   "note": "Maître Ivoir connaît sa marque"
+  },
+  {
+   "nom": "rainure du contrepoids",
+   "cases": [
+    [
+     1,
+     11,
+     22,
+     11
+    ]
+   ],
+   "note": "ligne 11, d'ouest en est : le chemin de la boule"
+  },
+  {
+   "nom": "jardins taillés",
+   "cases": [
+    [
+     1,
+     2,
+     5,
+     5
+    ],
+    [
+     1,
+     8,
+     4,
+     10
+    ],
+    [
+     18,
+     2,
+     22,
+     5
+    ],
+    [
+     18,
+     8,
+     22,
+     10
+    ]
+   ],
+   "note": "terrain difficile, abri"
+  },
+  {
+   "nom": "statue de génie de bronze, bouche ouverte",
+   "cases": [
+    [
+     19,
+     4,
+     19,
+     4
+    ]
+   ]
+  },
+  {
+   "nom": "le bord, sans balustrade au milieu",
+   "cases": [
+    [
+     7,
+     12,
+     16,
+     12
+    ]
+   ],
+   "note": "le vide juste après"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "levier du Soleil",
+   "genre": "levier",
+   "case": [
+    9,
+    7
+   ],
+   "note": "le vers : « Le Soleil se couche » (baissé)"
+  },
+  {
+   "nom": "levier de la Lune",
+   "genre": "levier",
+   "case": [
+    14,
+    7
+   ],
+   "note": "« la Lune se lève » (levé)"
+  },
+  {
+   "nom": "levier de l'Étoile",
+   "genre": "levier",
+   "case": [
+    10,
+    4
+   ],
+   "note": "« l'Étoile se couche » (baissé)"
+  },
+  {
+   "nom": "mâchoire de la chaîne",
+   "genre": "trappe",
+   "case": [
+    13,
+    8
+   ],
+   "etat": "ouverte",
+   "note": "la mâchoire de bronze au bord du puits ; fermée, le Clou ne peut plus fondre",
+   "condition": {
+    "si": {
+     "levier du Soleil": "baissé",
+     "levier de la Lune": "levé",
+     "levier de l'Étoile": "baissé"
+    },
+    "alors": "fermée",
+    "sinon": "ouverte"
+   }
+  },
+  {
+   "nom": "dalle du contrepoids",
+   "genre": "rocher roulant",
+   "case": [
+    5,
+    11
+   ],
+   "note": "indices : la rainure, la dalle trop propre, « Qui vient voler le Clou repartira sans jambes »",
+   "source": [
+    1,
+    11
+   ],
+   "vers": [
+    22,
+    11
+   ]
+  },
+  {
+   "nom": "marche du Gardien",
+   "genre": "statue de feu",
+   "case": [
+    19,
+    6
+   ],
+   "note": "indices : dalles noircies devant le jardin, statue bouche ouverte, dalles fondues en éventail",
+   "source": [
+    19,
+    4
+   ]
+  },
+  {
+   "nom": "statue du génie de bronze",
+   "genre": "statue",
+   "case": [
+    19,
+    4
+   ],
+   "note": "la source du feu",
+   "peint": true
+  },
+  {
+   "nom": "feu des jardins",
+   "genre": "feu",
+   "case": [
+    3,
+    6
+   ],
+   "etat": "éteint",
+   "note": "allumé au Couchant"
+  },
+  {
+   "nom": "feu de la tonnelle",
+   "genre": "feu",
+   "case": [
+    21,
+    6
+   ],
+   "etat": "éteint",
+   "note": "allumé au Couchant ; la famille de jardiniers est coincée dans le jardin du nord-est"
+  },
+  {
+   "nom": "banc du jardin",
+   "genre": "banc",
+   "case": [
+    22,
+    8
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "banc de l'ouest",
+   "genre": "banc",
+   "case": [
+    5,
+    7
+   ]
+  },
+  {
+   "nom": "caisses de la terrasse",
+   "genre": "caisse",
+   "case": [
+    16,
+    10
+   ]
+  }
+ ]
+}

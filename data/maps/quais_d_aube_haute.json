@@ -1,0 +1,333 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_quais_d_aube_haute.jpg",
+ "sombre": true,
+ "arrivee": "esplanade",
+ "description": "Le Quai des Nefs d'Aube-Haute, vu de haut, une nuit de fête : au nord les façades blanches de la ville et une rue ; l'esplanade pavée, des étals, des lampions, une petite grue de bronze au milieu ; une bordure de bois au bord de la ville, et au-delà le vide, trois kilomètres de ciel ; une grande jetée de bois qui avance dans le vide au milieu ; à l'ouest, contre la jetée, le ponton où l'Hirondelle est amarrée, son pont chargé de lampions ; à l'est, le perchoir de pierre où l'on attelle les rocs, joint à la jetée par une planche.",
+ "zones": {
+  "esplanade": [
+   8,
+   5
+  ],
+  "ruelle du nord": [
+   11,
+   0
+  ],
+  "étal de beignets": [
+   16,
+   6
+  ],
+  "pied de la grue": [
+   12,
+   5
+  ],
+  "tête de la jetée": [
+   11,
+   8
+  ],
+  "milieu de la jetée": [
+   12,
+   11
+  ],
+  "bout de la jetée": [
+   11,
+   15
+  ],
+  "passerelle de l'Hirondelle": [
+   9,
+   11
+  ],
+  "pont de l'Hirondelle": [
+   7,
+   13
+  ],
+  "proue de l'Hirondelle": [
+   3,
+   11
+  ],
+  "passerelle du perchoir": [
+   14,
+   11
+  ],
+  "perchoir du roc": [
+   15,
+   12
+  ]
+ },
+ "grille": [
+  "##########....##########",
+  "##########....##########",
+  "........................",
+  "..ooo.................o.",
+  "o.ooo......oo..o....o.o.",
+  "o..............o.o..oo..",
+  "........................",
+  "oooooooooo....oooooooooo",
+  "xxxxxxxxxx....xxxxxxxxxx",
+  "xxx...........x.....xxxx",
+  "xxxoooooo.....x.ooo.xxxx",
+  "xxxoooooo.......ooo.xxxx",
+  "xxxoooooo.....x.ooo.xxxx",
+  "xxx...........x.....xxxx",
+  "xxxxxxxxxx....xxxxxxxxxx",
+  "xxxxxxxxxx....xxxxxxxxxx"
+ ],
+ "decor": [
+  {
+   "nom": "le vide",
+   "cases": [
+    [
+     0,
+     8,
+     23,
+     15
+    ]
+   ],
+   "note": "trois kilomètres de ciel ; on tombe de cent cinquante mètres par round ; un roc, une nef ou un sort peut rattraper qui tombe"
+  },
+  {
+   "nom": "la ville penche",
+   "cases": [
+    [
+     0,
+     2,
+     23,
+     15
+    ]
+   ],
+   "note": "après chaque Clou qui fond : Dextérité DD 16 ou À terre, et l'on glisse de deux cases vers le sud"
+  },
+  {
+   "nom": "ponton et l'Hirondelle, chargée de lampions",
+   "cases": [
+    [
+     3,
+     9,
+     9,
+     13
+    ]
+   ],
+   "note": "la nef occupe le milieu du ponton : on monte à son bord (terrain difficile)"
+  },
+  {
+   "nom": "perchoir du roc et son grand anneau de fer",
+   "cases": [
+    [
+     15,
+     9,
+     19,
+     13
+    ]
+   ],
+   "note": "Brise-Nuée y est attelé ; il occupe quatre cases sur quatre"
+  },
+  {
+   "nom": "planche entre la jetée et le perchoir",
+   "cases": [
+    [
+     14,
+     11,
+     14,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "bordure de bois au bord de la ville",
+   "cases": [
+    [
+     0,
+     7,
+     9,
+     7
+    ],
+    [
+     14,
+     7,
+     23,
+     7
+    ]
+   ],
+   "note": "on l'enjambe"
+  },
+  {
+   "nom": "grue de bronze",
+   "cases": [
+    [
+     11,
+     3,
+     12,
+     4
+    ]
+   ]
+  },
+  {
+   "nom": "étals, tonneaux, roue, paniers",
+   "cases": [
+    [
+     2,
+     3,
+     4,
+     4
+    ],
+    [
+     15,
+     4,
+     15,
+     5
+    ],
+    [
+     17,
+     5,
+     17,
+     5
+    ],
+    [
+     20,
+     4,
+     22,
+     5
+    ]
+   ],
+   "note": "abri bas"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "amarre de proue",
+   "genre": "corde",
+   "case": [
+    9,
+    10
+   ],
+   "note": "les salamandres y mettent le feu : « coupée » ; on la renoue d'une action, Athlétisme DD 15",
+   "echelle": 0.7
+  },
+  {
+   "nom": "amarre du milieu",
+   "genre": "corde",
+   "case": [
+    9,
+    11
+   ],
+   "note": "idem",
+   "echelle": 0.7
+  },
+  {
+   "nom": "amarre de poupe",
+   "genre": "corde",
+   "case": [
+    9,
+    12
+   ],
+   "note": "idem ; les trois coupées, l'Hirondelle tombe",
+   "echelle": 0.7
+  },
+  {
+   "nom": "chaîne du roc",
+   "genre": "corde",
+   "case": [
+    17,
+    11
+   ],
+   "note": "le harnais en feu de Brise-Nuée ; la couper ou l'éteindre : Athlétisme DD 16, ou un sort de froid",
+   "echelle": 0.9
+  },
+  {
+   "nom": "planche du perchoir",
+   "genre": "corde",
+   "case": [
+    14,
+    11
+   ],
+   "note": "la planche entre la jetée et le perchoir ; on peut la faire tomber",
+   "peint": true
+  },
+  {
+   "nom": "boule de lest",
+   "genre": "rocher roulant",
+   "case": [
+    11,
+    9
+   ],
+   "note": "la boule de bronze de la grue, qui dévale la jetée quand la ville penche au troisième round",
+   "manuel": true,
+   "source": [
+    11,
+    5
+   ],
+   "vers": [
+    11,
+    15
+   ]
+  },
+  {
+   "nom": "étal des lampions",
+   "genre": "table",
+   "case": [
+    2,
+    3
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "étal de beignets",
+   "genre": "table",
+   "case": [
+    15,
+    4
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lampions de l'ouest",
+   "genre": "lanterne",
+   "case": [
+    6,
+    3
+   ]
+  },
+  {
+   "nom": "lampions de l'est",
+   "genre": "lanterne",
+   "case": [
+    18,
+    3
+   ],
+   "variante": "b"
+  },
+  {
+   "nom": "caisse des artificiers",
+   "genre": "caisse",
+   "case": [
+    21,
+    5
+   ],
+   "note": "des fusées, des pétards",
+   "peint": true
+  },
+  {
+   "nom": "tonneau de poudre",
+   "genre": "tonneau",
+   "case": [
+    20,
+    4
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "note": "brisé ou touché par le feu : il explose, 4d6 de feu sur deux cases autour",
+   "peint": true
+  }
+ ]
+}

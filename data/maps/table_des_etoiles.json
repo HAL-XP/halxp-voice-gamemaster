@@ -1,0 +1,325 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_table_des_etoiles.jpg",
+ "sombre": true,
+ "arrivee": "près de l'écuelle",
+ "description": "Le dessus d'une immense table de bois dans une chambre d'enfant géant, vu de haut, la nuit : de larges planches, une écuelle comme une tour ronde au nord-ouest, une énorme chandelle au nord, une boîte à trésors fermée par un loquet de fer au nord-est, une cuillère de bois couchée au sud-ouest, un grand mouton de bois au milieu, une toile d'araignée et une bille de verre à l'ouest, des miettes au sud-est ; tout autour, le bord, et le plancher très loin en bas.",
+ "zones": {
+  "près de l'écuelle": [
+   7,
+   4
+  ],
+  "chandelle de veille": [
+   12,
+   3
+  ],
+  "billes d'étoiles": [
+   4,
+   9
+  ],
+  "troupeau de bois": [
+   9,
+   8
+  ],
+  "devant la boîte": [
+   18,
+   8
+  ],
+  "dans la boîte": [
+   18,
+   3
+  ],
+  "loquet": [
+   20,
+   8
+  ],
+  "cuillère": [
+   5,
+   13
+  ],
+  "bord où pleure l'enfant": [
+   12,
+   14
+  ],
+  "pied de la table": [
+   19,
+   14
+  ]
+ },
+ "grille": [
+  "xxxxxxxxxxxxxxxxxxxxxxxx",
+  "x..#.....###....#oooo#.x",
+  "x.####...###....#oooo#.x",
+  "x#####...###....#oooo#.x",
+  "x.####..........#oooo#.x",
+  "x.###...........#oooo#.x",
+  "x...............###.##.x",
+  "x......................x",
+  "xooo...................x",
+  "xooo......####.........x",
+  "xooo...o..####....ooooox",
+  "x.....o...####....ooooox",
+  "x...oo....####....ooooox",
+  "x..o..............ooooox",
+  "x..................o...x",
+  "xxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "decor": [
+  {
+   "nom": "le bord de la table",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     15
+    ]
+   ],
+   "note": "vingt-quatre mètres jusqu'au plancher ; l'enfant pleure dessous"
+  },
+  {
+   "nom": "les pleurs",
+   "cases": [
+    [
+     1,
+     1,
+     22,
+     14
+    ]
+   ],
+   "note": "à l'initiative 20, tant que l'enfant pleure : Dextérité DD 18 ou À terre"
+  },
+  {
+   "nom": "écuelle comme une tour ronde",
+   "cases": [
+    [
+     1,
+     1,
+     6,
+     6
+    ]
+   ]
+  },
+  {
+   "nom": "chandelle sur sa coupelle",
+   "cases": [
+    [
+     9,
+     1,
+     11,
+     3
+    ]
+   ]
+  },
+  {
+   "nom": "boîte à trésors",
+   "cases": [
+    [
+     16,
+     1,
+     21,
+     6
+    ]
+   ],
+   "note": "son couvercle se soulève quand le loquet est baissé ; dedans, Pompon"
+  },
+  {
+   "nom": "grand mouton de bois",
+   "cases": [
+    [
+     10,
+     9,
+     13,
+     12
+    ]
+   ],
+   "note": "abri"
+  },
+  {
+   "nom": "cuillère de bois",
+   "cases": [
+    [
+     3,
+     10,
+     7,
+     13
+    ]
+   ],
+   "note": "on la longe ; terrain difficile"
+  },
+  {
+   "nom": "toile d'araignée",
+   "cases": [
+    [
+     1,
+     8,
+     3,
+     10
+    ]
+   ]
+  },
+  {
+   "nom": "miettes",
+   "cases": [
+    [
+     18,
+     10,
+     22,
+     13
+    ]
+   ],
+   "note": "terrain difficile ; abri bas"
+  },
+  {
+   "nom": "pieds de la table",
+   "cases": [
+    [
+     4,
+     14,
+     4,
+     14
+    ],
+    [
+     19,
+     14,
+     19,
+     14
+    ]
+   ],
+   "note": "on y grimpe pour descendre"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "chandelle de veille",
+   "genre": "torche",
+   "case": [
+    12,
+    2
+   ],
+   "etat": "éteinte",
+   "note": "la rallumer calme l'enfant"
+  },
+  {
+   "nom": "porte de la boîte",
+   "genre": "porte",
+   "case": [
+    19,
+    6
+   ],
+   "etat": "verrouillée",
+   "note": "le devant de la boîte ; suit le loquet"
+  },
+  {
+   "nom": "loquet de la boîte",
+   "genre": "levier",
+   "case": [
+    20,
+    7
+   ],
+   "note": "énorme : Athlétisme DD 20 pour l'abaisser",
+   "agit": {
+    "baissé": {
+     "porte de la boîte": "ouverte"
+    }
+   }
+  },
+  {
+   "nom": "Pompon",
+   "genre": "statue",
+   "case": [
+    18,
+    3
+   ],
+   "note": "le mouton de bois de l'enfant, grand comme un poney ; qui le porte : vitesse réduite de trois mètres"
+  },
+  {
+   "nom": "grand mouton de bois",
+   "genre": "statue",
+   "case": [
+    10,
+    9
+   ],
+   "taille": [
+    4,
+    4
+   ],
+   "note": "abri",
+   "peint": true
+  },
+  {
+   "nom": "deuxième mouton de bois",
+   "genre": "statue",
+   "case": [
+    8,
+    7
+   ],
+   "note": "abri",
+   "echelle": 1.2
+  },
+  {
+   "nom": "troisième mouton de bois",
+   "genre": "statue",
+   "case": [
+    14,
+    7
+   ],
+   "note": "abri",
+   "echelle": 1.2
+  },
+  {
+   "nom": "bille du bord",
+   "genre": "rocher roulant",
+   "case": [
+    6,
+    7
+   ],
+   "note": "indices : traînée brillante droite comme une règle, planche qui grince",
+   "source": [
+    1,
+    7
+   ],
+   "vers": [
+    22,
+    7
+   ]
+  },
+  {
+   "nom": "grosse bille bleue",
+   "genre": "rocher roulant",
+   "case": [
+    15,
+    9
+   ],
+   "note": "le MJ la lâche quand l'enfant sanglote",
+   "manuel": true,
+   "source": [
+    15,
+    14
+   ],
+   "vers": [
+    15,
+    1
+   ]
+  },
+  {
+   "nom": "fente entre les planches",
+   "genre": "fosse cachée",
+   "case": [
+    14,
+    4
+   ],
+   "note": "une fente qui s'ouvre entre deux planches ; indices : la planche bâille, un courant d'air (Investigation 15)"
+  },
+  {
+   "nom": "toile de l'araignée",
+   "genre": "filet piégé",
+   "case": [
+    3,
+    9
+   ],
+   "note": "la toile tendue au ras de la table ; indices : fils qui brillent, une mouche grosse comme un chien prise dedans"
+  }
+ ]
+}

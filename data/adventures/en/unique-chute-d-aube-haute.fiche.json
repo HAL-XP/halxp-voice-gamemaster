@@ -1,0 +1,20 @@
+{
+ "accroche": "The flying city celebrates its three hundredth year tonight. At one in the morning, it begins to fall.",
+ "resume": "High Dawn, a city of white stone, floats three thousand meters above the plain. The heroes are guests of honor at the great festival. Then one of the four great bronze spikes that hold the city up bursts into flame, a skyship full of children slides toward the void, and the Regent has a secret to confess. A few hours remain before dawn, and the city is going down.",
+ "duree": "One evening of two and a half to three hours",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  10,
+  12
+ ],
+ "ambiance": [
+  "Flying city",
+  "Race against time",
+  "Moral choice",
+  "Epic final fight"
+ ],
+ "image": "aventure_unique-chute-d-aube-haute.jpg"
+}

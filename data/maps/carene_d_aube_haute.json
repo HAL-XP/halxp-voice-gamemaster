@@ -1,0 +1,268 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_carene_d_aube_haute.jpg",
+ "sombre": true,
+ "arrivee": "bas de l'escalier",
+ "description": "La Carène, sous Aube-Haute, vue de haut : une immense salle taillée dans le roc blanc ; au nord, l'escalier de la Régente et sa grille ; au milieu, un grand cercle de runes où une djinn est prise dans une colonne d'orage, tenue par quatre chaînes d'éclairs ; à l'ouest, la Fournaise, un four de laiton rond, froid et fendu ; quatre trous ronds dans le sol, les œils de la carène, ouverts sur le ciel nocturne ; à l'est, un mur nu où s'ouvre une niche.",
+ "zones": {
+  "haut de l'escalier": [
+   10,
+   0
+  ],
+  "bas de l'escalier": [
+   10,
+   2
+  ],
+  "devant la grille": [
+   10,
+   4
+  ],
+  "levier de la grille": [
+   12,
+   4
+  ],
+  "cercle d'Ysmé": [
+   9,
+   9
+  ],
+  "bouche de la Fournaise": [
+   4,
+   7
+  ],
+  "œil du nord-ouest": [
+   7,
+   5
+  ],
+  "œil du nord-est": [
+   15,
+   8
+  ],
+  "œil du sud-ouest": [
+   8,
+   12
+  ],
+  "œil du sud-est": [
+   14,
+   13
+  ],
+  "devant le mur est": [
+   20,
+   9
+  ],
+  "cabinet d'Orsolde": [
+   22,
+   9
+  ]
+ },
+ "grille": [
+  "##########..############",
+  "##########..############",
+  "##########..############",
+  "####.x..##..############",
+  "####xxx...........######",
+  "##..xxx.........xxx#####",
+  "####.x..........xxx#####",
+  "####.............x.#####",
+  "####.................###",
+  "##......................",
+  "##...................###",
+  "##..xxx.........x...####",
+  "##..xxx........xxx..####",
+  "##..xxx........xxx..####",
+  "###.............x...####",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "œils de la carène",
+   "cases": [
+    [
+     4,
+     3,
+     7,
+     6
+    ],
+    [
+     16,
+     4,
+     19,
+     7
+    ],
+    [
+     4,
+     10,
+     7,
+     14
+    ],
+    [
+     15,
+     11,
+     18,
+     14
+    ]
+   ],
+   "note": "le vide, sur deux kilomètres et plus ; qui y tombe tombe dans le ciel"
+  },
+  {
+   "nom": "cercle d'Ysmé",
+   "cases": [
+    [
+     8,
+     7,
+     14,
+     13
+    ]
+   ],
+   "note": "la djinn y est prise dans sa colonne d'orage ; elle tire à l'initiative 20 sur la créature la plus proche du cercle"
+  },
+  {
+   "nom": "la Fournaise",
+   "cases": [
+    [
+     2,
+     6,
+     3,
+     8
+    ]
+   ],
+   "note": "le four de Khaldrem, froid et fendu ; ses fers brisés devant"
+  },
+  {
+   "nom": "escalier de la Régente",
+   "cases": [
+    [
+     10,
+     0,
+     11,
+     2
+    ]
+   ]
+  },
+  {
+   "nom": "niche du mur est",
+   "cases": [
+    [
+     21,
+     9,
+     23,
+     9
+    ]
+   ],
+   "note": "derrière la porte secrète, le cabinet d'Orsolde"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "grille de l'escalier",
+   "genre": "grille",
+   "case": [
+    10,
+    3
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "suit le levier ; de l'escalier, Athlétisme DD 20 pour la soulever"
+  },
+  {
+   "nom": "levier de la grille",
+   "genre": "levier",
+   "case": [
+    12,
+    4
+   ],
+   "etat": "baissé",
+   "agit": {
+    "baissé": {
+     "grille de l'escalier": "ouverte"
+    },
+    "levé": {
+     "grille de l'escalier": "fermée"
+    }
+   }
+  },
+  {
+   "nom": "chaîne du Nord",
+   "genre": "corde",
+   "case": [
+    11,
+    6
+   ],
+   "note": "« coupée » si le Clou du Nord a fondu",
+   "echelle": 0.7
+  },
+  {
+   "nom": "chaîne du Levant",
+   "genre": "corde",
+   "case": [
+    15,
+    10
+   ],
+   "etat": "coupée",
+   "note": "le premier Clou perdu",
+   "echelle": 0.7
+  },
+  {
+   "nom": "chaîne du Midi",
+   "genre": "corde",
+   "case": [
+    11,
+    14
+   ],
+   "note": "« coupée » si le Clou du Midi a fondu",
+   "echelle": 0.7
+  },
+  {
+   "nom": "chaîne du Couchant",
+   "genre": "corde",
+   "case": [
+    7,
+    9
+   ],
+   "note": "« coupée » si le Clou du Couchant a fondu",
+   "echelle": 0.7
+  },
+  {
+   "nom": "porte du cabinet d'Orsolde",
+   "genre": "porte secrète",
+   "case": [
+    21,
+    9
+   ],
+   "trouver": {
+    "comp": "Perception",
+    "dd": 18
+   }
+  },
+  {
+   "nom": "lutrin du pacte",
+   "genre": "livre",
+   "case": [
+    23,
+    9
+   ],
+   "note": "le pacte gravé ; la dernière ligne : « ce qu'il donne de plein gré tient mieux que ce qu'on prend »"
+  },
+  {
+   "nom": "fers de la Fournaise",
+   "genre": "sac",
+   "case": [
+    4,
+    8
+   ],
+   "note": "les fers brisés de Khaldrem, encore tièdes"
+  },
+  {
+   "nom": "lampe d'Orsolde",
+   "genre": "lanterne",
+   "case": [
+    19,
+    13
+   ],
+   "etat": "éteinte"
+  }
+ ]
+}

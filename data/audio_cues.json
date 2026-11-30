@@ -5,7 +5,21 @@
     "taverne": "Taverne peu remplie, feu, murmures, chopes",
     "phare_interieur": "Intérieur de tour en pierre, vent qui siffle, gouttes, bois qui craque",
     "grotte_marine": "Grotte marine, ressac, gouttes, écho",
-    "silence": "Coupe l'ambiance"
+    "silence": "Coupe l'ambiance",
+    "ville_fete": "Place de ville en fête le soir, foule, accordéon, rires",
+    "ville_nuit": "Rue de ville la nuit, pas lointains, horloges derrière les murs, vent dans les cheminées",
+    "cachot": "Cachot de pierre, chaînes, rats, un prisonnier qui ronfle",
+    "toits_vent": "Toits au petit matin, vent froid, pigeons, cheminées qui sifflent",
+    "chapelle_froide": "Grand temple de pierre froid et vide, écho profond, une petite flamme",
+    "atelier_horloges": "Atelier plein d'horloges qui tictaquent, rouages, un coucou de temps en temps",
+    "beffroi": "Haut d'un beffroi, gros rouages, chaînes, balancier, vent par une lucarne",
+    "village_soir": "Village de montagne au soir, grillons, feu de cheminée, une berceuse fredonnée",
+    "marche_gobelin": "Marché souterrain animé, marchandage en voix aiguës, clochettes, écho",
+    "cave_silence": "Cave basse, gouttes, souris, bruits étouffés au-dessus",
+    "monastere": "Cour de monastère en montagne, vent sur la pierre, rubans qui claquent, chant lointain",
+    "montagne_vent": "Haute montagne, bourrasques de neige, cordes qui grincent",
+    "crypte_glacee": "Crypte et glacière sous la roche, givre qui craque, souffle froid, écho",
+    "tempete_montagne": "Tempête sur un sommet, vent qui hurle puis se tait, tonnerre sourd"
   },
   "music": {
     "mystere": "Enquête, calme et inquiétant",

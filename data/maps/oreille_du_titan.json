@@ -1,0 +1,247 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_oreille_du_titan.jpg",
+ "sombre": true,
+ "arrivee": "sentier de la falaise",
+ "description": "L'Oreille d'Orogrand, vue de haut, de nuit : sur le flanc d'une montagne, un grand pavillon de roche taillée, carré, son creux rond au milieu où brûle un brasier, des niches tout autour ; à l'ouest, le vide de la falaise, et un sentier qui arrive au sud-ouest ; à l'est, un conduit de pierre mène à une salle ronde dont le sol est un disque de pierre pâle et lisse, le Tympan ; au nord de la salle, le nid de Nébride, un amas de bronze et de pierres et un brasier ; au sud, un escalier caché descend à la niche du trésor.",
+ "zones": {
+  "sentier de la falaise": [
+   1,
+   14
+  ],
+  "entrée du pavillon": [
+   5,
+   13
+  ],
+  "creux du pavillon": [
+   8,
+   10
+  ],
+  "bord de la falaise": [
+   5,
+   7
+  ],
+  "bouche du conduit": [
+   12,
+   8
+  ],
+  "conduit": [
+   15,
+   7
+  ],
+  "seuil du Tympan": [
+   18,
+   7
+  ],
+  "Tympan": [
+   20,
+   8
+  ],
+  "nid de Nébride": [
+   20,
+   4
+  ],
+  "devant la porte du trésor": [
+   20,
+   11
+  ],
+  "trésor de Nébride": [
+   20,
+   14
+  ]
+ },
+ "grille": [
+  "xxx#####################",
+  "xxx#ooooooooo###########",
+  "xxx#o.......o###########",
+  "xxx#o.......o#####ooooo#",
+  "xxx#o.......o######..###",
+  "xxx#o.......o#####.....#",
+  "xxx#o.......o#####.....#",
+  "xxx#o..................#",
+  "xxx#o..................#",
+  "xxx#o.......o#####.....#",
+  "xxx#o.......o#####....##",
+  "xxx#o.......o######...##",
+  "xxx#o.......o#######.###",
+  "xxx#o.......o######...##",
+  ".....oooooooo######...##",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "le Tympan",
+   "cases": [
+    [
+     19,
+     6,
+     21,
+     9
+    ]
+   ],
+   "note": "on s'y couche pour entrer dans le songe ; les corps des dormeurs y restent"
+  },
+  {
+   "nom": "bord de la falaise",
+   "cases": [
+    [
+     0,
+     0,
+     2,
+     13
+    ]
+   ],
+   "note": "trois cents mètres ; qui tombe : chute de vingt dés six"
+  },
+  {
+   "nom": "rebords et niches du pavillon",
+   "cases": [
+    [
+     4,
+     1,
+     12,
+     1
+    ],
+    [
+     4,
+     1,
+     4,
+     14
+    ],
+    [
+     12,
+     1,
+     12,
+     14
+    ],
+    [
+     5,
+     14,
+     12,
+     14
+    ]
+   ],
+   "note": "obstacles d'un mètre ; abri ; on les enjambe"
+  },
+  {
+   "nom": "creux rond du pavillon",
+   "cases": [
+    [
+     5,
+     4,
+     11,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "nid de Nébride, bronze et pierres",
+   "cases": [
+    [
+     18,
+     3,
+     22,
+     3
+    ]
+   ],
+   "note": "terrain difficile"
+  },
+  {
+   "nom": "escalier du trésor",
+   "cases": [
+    [
+     19,
+     11,
+     21,
+     12
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "sphinx de gauche",
+   "genre": "statue",
+   "case": [
+    12,
+    6
+   ],
+   "note": "un sphinx de pierre accroupi à l'entrée du conduit, la bouche ouverte"
+  },
+  {
+   "nom": "sphinx de droite",
+   "genre": "statue",
+   "case": [
+    12,
+    9
+   ]
+  },
+  {
+   "nom": "dalle du sphinx de gauche",
+   "genre": "statue de feu",
+   "case": [
+    14,
+    7
+   ],
+   "note": "indices : patte de lion gravée, mur noirci, « Dis ce que tu gardes, et passe » ; se tait pour qui a dit une vraie réponse",
+   "source": [
+    12,
+    6
+   ]
+  },
+  {
+   "nom": "dalle du sphinx de droite",
+   "genre": "statue de feu",
+   "case": [
+    15,
+    8
+   ],
+   "note": "mêmes indices",
+   "source": [
+    12,
+    9
+   ]
+  },
+  {
+   "nom": "brasier du pavillon",
+   "genre": "brasier",
+   "case": [
+    8,
+    7
+   ],
+   "peint": true
+  },
+  {
+   "nom": "brasier du Tympan",
+   "genre": "brasier",
+   "case": [
+    21,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "porte du trésor",
+   "genre": "porte secrète",
+   "case": [
+    20,
+    12
+   ],
+   "trouver": {
+    "comp": "Investigation",
+    "dd": 20
+   }
+  },
+  {
+   "nom": "trésor de Nébride",
+   "genre": "coffre",
+   "case": [
+    20,
+    14
+   ],
+   "note": "les présents de mille ans ; chacun y prend une chose au retour",
+   "peint": true
+  }
+ ]
+}

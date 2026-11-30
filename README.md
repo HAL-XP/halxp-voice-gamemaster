@@ -27,12 +27,14 @@ as our own table plays.
 
 ## Adventures
 
-![The adventures included: four one-shots, The Ember Beneath and The Three Waves](docs/screenshots/adventures.jpg)
+![The adventures included: six one-shots, The Ember Beneath and The Three Waves](docs/screenshots/adventures.jpg)
 
 - **The Lighthouse of Mistsalt** (one-shot, levels 1-3): For three nights the lighthouse has been dark, and the fog does not lift.
 - **Master Cadran's Clock** (one-shot, levels 1-2): Every night at midnight, the belfry strikes thirteen, and every clock in town stops.
 - **The Hollow Moon Market** (one-shot, levels 3-5): Six children have been asleep for a week, and nothing wakes them.
 - **The Four Bells of Clearpeak** (one-shot, levels 6-8): For nine days the bells of Clearpeak have been silent, and the storm no longer leaves the valley.
+- **The Fall of High Dawn** (one-shot, levels 10-12): The flying city celebrates its three hundredth year tonight. At one in the morning, it begins to fall.
+- **The Dream of Orogrand** (one-shot, levels 15-17): The mountain is a sleeping giant. Someone has entered its dream to steal its body.
 - **The Ember Beneath, Chapter 1: The Night of a Thousand Keys** (chapter, levels 1-2): A city of a thousand locks, a festival, and a key entrusted to you for the night.
 - **The Ember Beneath, Chapter 2: The Workshop of a Thousand Ticks** (chapter, levels 2-3): Your faces on every poster, and one night to get there before the thief.
 - **The Ember Beneath, Chapter 3: Under the Chimneys** (chapter, levels 3-4): The forges won't catch anymore, and something eats the tools at night.
@@ -53,7 +55,7 @@ as our own table plays.
 
 ## What you get
 
-- Original adventures (above): four one-shots for levels 1 to 8, *The Ember Beneath* (ten chapters so far, levels 1 to 10, of a
+- Original adventures (above): six one-shots for levels 1 to 17, *The Ember Beneath* (ten chapters so far, levels 1 to 10, of a
   campaign that goes to 20) and *The Three Waves* (five chapters).
 - About twenty painted battle maps with objects to use (doors, chests, levers, braziers…), a world map and travel between places.
 - Guided character creation on the SRD options, level-ups, inventory, spells.

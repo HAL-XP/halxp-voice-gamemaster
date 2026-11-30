@@ -1,0 +1,20 @@
+{
+ "accroche": "La ville volante fête ses trois cents ans cette nuit. À une heure du matin, elle commence à tomber.",
+ "resume": "Aube-Haute, ville de pierre blanche, flotte à trois mille mètres au-dessus de la plaine. Les héros y sont invités d'honneur pour la grande fête. Puis un des quatre grands pieux de bronze qui tiennent la ville s'embrase, une nef pleine d'enfants glisse vers le vide, et la Régente a un secret à avouer. Il reste quelques heures avant l'aube, et la ville descend.",
+ "duree": "Une soirée de deux heures et demie à trois heures",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  10,
+  12
+ ],
+ "ambiance": [
+  "Ville volante",
+  "Course contre la montre",
+  "Choix moral",
+  "Combat final épique"
+ ],
+ "image": "aventure_unique-chute-d-aube-haute.jpg"
+}
