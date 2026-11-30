@@ -21,7 +21,7 @@ CRED_FILE = ROOT / ".credentials"
 
 def credential(name: str) -> str | None:
     """Project .credentials first, then the PC-wide file (read only)."""
-    for path in (CRED_FILE):
+    for path in (CRED_FILE,):
         if not path.exists():
             continue
         for line in path.read_text(encoding="utf-8").splitlines():

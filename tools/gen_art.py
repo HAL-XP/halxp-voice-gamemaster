@@ -5,7 +5,7 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "web" / "art"
 
 def cred(name):
-    for path in (Path(__file__).resolve().parent.parent / ".credentials"):
+    for path in (Path(__file__).resolve().parent.parent / ".credentials",):
         if path.exists():
             for line in path.read_text(encoding="utf-8").splitlines():
                 m = re.match(rf"\s*(?:export\s+)?{name}=[\"']?([^\"'\s]+)", line)
