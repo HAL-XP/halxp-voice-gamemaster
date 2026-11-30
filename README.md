@@ -18,6 +18,9 @@ Independent project, not affiliated with Wizards of the Coast.
 
 **▶ [Watch the one-minute demo](https://hal-xp.github.io/halxp-voice-gamemaster/screenshots/demo.mp4)** (sound on: voices, music, dice).
 
+⭐ **Star the repository to follow it**: we keep adding content (adventures, maps, traps, interactive objects) and fixing bugs
+as our own table plays.
+
 ![A player's screen: her character sheet on the left, and the d20 the game master asked for, ready to throw on the map](docs/screenshots/roll.jpg)
 
 ![Every condition of the rules, as the table draws it on a figurine](docs/screenshots/conditions.jpg)
