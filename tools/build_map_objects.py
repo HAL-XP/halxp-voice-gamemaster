@@ -443,6 +443,12 @@ OBJECTS = {
         thing("pigeonnier du sud", "caisse", (14, 13), variante="b"),
         thing("échelle de la cour", "echelle", (1, 15)),
     ],
+    "rues_de_claviere": [          # the streets under the rooftops (tools/paint_rues.py); its "liens" to the roofs are in the map itself
+        thing("échelle de la cour", "echelle", (1, 15)),
+        thing("trappe du conduit à charbon", "trappe", (1, 14), peint=True, note="le conduit descend au cachot du Guet"),
+        thing("lanterne de l'auberge", "lanterne", (10, 8), peint=True),
+        thing("lanterne de la cour", "lanterne", (13, 8), peint=True),
+    ],
     "chapelle_froide": [
         thing("porte de la chapelle", "porte", (10, 14), etat="ouverte", taille=(5, 1)),
         thing("statue sans tête", "statue", (12, 4), note="un forgeron géant, sa tête de pierre gît à côté ; les mains ouvertes : le salut « Feu donné »"),

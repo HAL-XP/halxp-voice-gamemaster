@@ -88,6 +88,15 @@ _table = DemoTable(lambda text: deliver(text), Path("/demo/data"), Path("/demo/w
     return realFetch(url, options);
   };
 
+  /* ---------- sounds addressed from the server's root (/audio/..., /tts/...): served next to the page here ---------- */
+  const near = u => typeof u === "string" && /^\/(audio|static|l10n|tts)\//.test(u) ? ROOT + u.slice(1) : u;
+  const RealAudio = window.Audio;
+  window.Audio = function (src) { return src === undefined ? new RealAudio() : new RealAudio(near(src)); };
+  window.Audio.prototype = RealAudio.prototype;
+  const srcProp = Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype, "src");
+  Object.defineProperty(HTMLMediaElement.prototype, "src", { configurable: true, enumerable: srcProp.enumerable,
+    get() { return srcProp.get.call(this); }, set(v) { srcProp.set.call(this, near(v)); } });
+
   /* ---------- what the page shows around the table ---------- */
   function overlay(on, text) {
     let box = document.getElementById("demo-loading");

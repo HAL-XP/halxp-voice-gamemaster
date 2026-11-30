@@ -39,6 +39,9 @@ const HIT = {                         // what is hit: below `min` it is only a d
 };
 /* Recorded knocks (audio/sfx/des/, AudioTracks, Stable Audio Open): one blow per file, numbered from the softest to the hardest.
    With them a knock is a real die on a real table; until they are loaded (or if they fail), the knock is made from noise as before. */
+/* The owner's choice (30 Nov 2026): the knocks that follow the physics are switched off until a better set is found; every throw plays
+   the plain recorded rattle again. true brings the knocks and the rolling sound back. */
+const PHYSICAL_SOUND = false;
 const PACK = { bois: 12, dede: 8, bord: 6, d4: 6, roule: 2 };
 const RATE = { 4: 1.25, 6: 1, 8: 1.06, 10: 0.96, 12: 0.9, 20: 0.8, 100: 0.86 };          // a bigger die sounds a little lower
 const rattle = {
@@ -50,7 +53,7 @@ const rattle = {
       this.loading ||= fetch("./audio/sfx/des.mp3").then(r => r.arrayBuffer()).then(b => new Promise((ok, ko) => this.ctx.decodeAudioData(b, ok, ko)))
         .then(b => { this.buf = b; }).catch(() => { this.loading = null; });
       this.chain(this.ctx);
-      this.packing ||= this.loadPack(this.ctx);
+      if (PHYSICAL_SOUND) this.packing ||= this.loadPack(this.ctx);
     } catch { /* no audio context: the plain sound element is used */ }
   },
   loadPack(ctx) {
@@ -216,7 +219,7 @@ const rattle = {
       gain.gain.value = loud;
       src.connect(eq).connect(gain).connect(this.pan(ctx, rnd(0.3, 0.7), this.chain(ctx).master));          // the limiter is for the knocks: the recording goes straight out
       src.start(now);
-      const kinds = (dice || []).map(x => +x.d).filter(d => BODY[d]), extra = kinds.length ? 2 + Math.floor(Math.random() * 3) : 0;
+      const kinds = (dice || []).map(x => +x.d).filter(d => BODY[d]), extra = PHYSICAL_SOUND && kinds.length ? 2 + Math.floor(Math.random() * 3) : 0;
       for (let i = 0; i < extra; i++) this.knock(ctx, now + rnd(0.05, 0.9) / rate, kinds[i % kinds.length], Math.random() < 0.5 ? "floor" : "die", rnd(0.9, 1.8), rnd(0.3, 0.7));
       this.note({ rattle: true, rate: Math.round(rate * 1000) / 1000, tilt: Math.round(tilt * 10) / 10, loud: Math.round(loud * 100) / 100, extra, vol: v, now });
       return;
@@ -571,8 +574,8 @@ const dice3d = {
   seen(who) { return Date.now() - (this.last[who] || 0) < 6000; },          // this screen has just watched that player's dice roll
 
   roll(from, vel, seed) {
-    const set = this.set, Z = new THREE.Vector3(0, 0, 1), loud = rattle.on();
-    if (!loud) rattle.play(set);          // no audio context awake on this screen yet: the plain rattle
+    const set = this.set, Z = new THREE.Vector3(0, 0, 1), loud = PHYSICAL_SOUND && rattle.on();
+    if (!loud) rattle.play(set);          // the plain recorded rattle (and on a screen whose audio context is not awake yet)
     this.launch(set, from, vel, rng(seed));
     return new Promise(done => {
       let clock = 0, lag = 0, then = performance.now(), rested = -1, flown = -1;

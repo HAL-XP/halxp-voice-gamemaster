@@ -38,7 +38,7 @@ Les indices ne se donnent pas d'office : chacun se trouve par un geste des joueu
 
 ## Lieux (identifiants pour `lieu`)
 
-`maison_des_cles`, `place_des_lanternes`, `cachot_du_guet`, `toits_de_claviere`
+`maison_des_cles`, `place_des_lanternes`, `cachot_du_guet`, `toits_de_claviere`, `rues_de_claviere`
 
 ## La carte de la ville
 
@@ -122,6 +122,8 @@ Les faux gardes fuient si le malfrat tombe. Un faux garde capturé et rassuré (
 Lieu `toits_de_claviere`, ambiance `toits_vent`, musique `poursuite`, puis `mystere` pour la rencontre.
 
 Par le conduit à charbon, la cour, l'échelle : les toits. L'aube n'est pas encore là, la ville dort, mille cheminées fument. Derrière, la cloche du Guet sonne l'alarme. Pipette siffle : « Suivez-moi. Par en haut, c'est plus court. » Elle les mène vers la **cheminée du Matou**, où Gaspard le Matou dort dans un nid de couvertures, et de là vers les Cheminées.
+
+Sous les toits, le lieu `rues_de_claviere` montre les mêmes maisons vues d'en bas : les deux ruelles, la cour de l'auberge, et la petite cour du Guet au pied de l'échelle. Les passages de la carte relient les deux lieux, et les joueurs les prennent depuis leur écran : l'échelle de la cour, la gouttière de l'auberge (Athlétisme, difficulté 10, raté on tombe), le saut dans une ruelle (neuf mètres de chute). Qui tombe ou descend se retrouve dans la rue, seul s'il le faut : une patrouille du Guet à lanterne y passe, et un bandit qui coupe par en bas peut y attendre le groupe.
 
 La poursuite : trois passages, un par round de poursuite ou au rythme de la table. Le malfrat de la scène 4, s'il a fui, et deux **bandits** (fiche « Bandit ») de Grisaille courent derrière avec des arbalètes ; ils tirent mais ne sautent pas aussi bien.
 - **La planche** : une planche jetée entre deux toits au-dessus d'une ruelle de six mètres. Acrobaties, difficulté 10, pour courir dessus ; raté, on tombe sur le toit d'un appentis trois mètres plus bas (un dé six de dégâts contondants), et on remonte.

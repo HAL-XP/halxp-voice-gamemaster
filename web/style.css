@@ -65,6 +65,20 @@ body.aiming .thing { pointer-events: none; }
 #thing-menu button { text-align: left; padding: 8px 10px; border-radius: 8px; background: none; }
 #thing-menu button:hover { background: var(--raise); }
 @media (prefers-reduced-motion: reduce) { .thing, .thing img { transition: none; animation: none; } }
+/* A way to another map within the chosen character's reach (a ladder down, a drainpipe up, the drop into an alley): a small arrow on its square */
+#climbs { position: absolute; inset: 0; pointer-events: none; }
+.climb-chip { position: absolute; aspect-ratio: 1; min-width: 26px; padding: 0; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: auto; cursor: pointer;
+  display: grid; place-items: center; background: rgba(14, 24, 30, .82); color: #ffe3a3; border: 2px solid #e9b45a; box-shadow: 0 0 0 3px rgba(0, 0, 0, .35), 0 0 14px rgba(233, 180, 90, .55);
+  font: 800 clamp(.8rem, 1.4cqw, 1.2rem)/1 var(--tale, serif); animation: climb-breathe 2.4s ease-in-out infinite; }
+.climb-chip.up { border-color: #8fd3ff; color: #d8f0ff; box-shadow: 0 0 0 3px rgba(0, 0, 0, .35), 0 0 14px rgba(143, 211, 255, .5); }
+.climb-chip.drop { border-color: #ff8d6b; color: #ffd2c4; box-shadow: 0 0 0 3px rgba(0, 0, 0, .35), 0 0 14px rgba(255, 141, 107, .5); }
+.climb-chip:hover, .climb-chip:focus-visible { background: rgba(30, 44, 52, .95); outline: none; transform: translate(-50%, -50%) scale(1.12); }
+body.aiming .climb-chip { pointer-events: none; opacity: .4; }
+@keyframes climb-breathe { 50% { transform: translate(-50%, -50%) scale(1.08); } }
+#thing-menu .climb-go { display: grid; gap: 2px; }
+#thing-menu .climb-go small { padding: 0; }
+#basics .climb-go { display: grid; gap: 2px; text-align: left; }
+@media (prefers-reduced-motion: reduce) { .climb-chip { animation: none; } }
 #backdrop { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(90% 70% at 50% 40%, #16303a 0%, var(--abyss) 75%); }
 #board:not([hidden]) + #backdrop { display: none; }
 #backdrop h1 { font-size: clamp(2.4rem, 7vw, 6rem); text-align: center; padding: 0 5vw; text-wrap: balance; }

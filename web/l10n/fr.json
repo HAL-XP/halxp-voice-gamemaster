@@ -1,5 +1,6 @@
 {
- "page.index.la_table": "La Table",
+ "page.index.la_table": "Maître du jeu vocal",
+ "page.tab_in_game": "{scene} · Maître du jeu vocal",
  "page.index.deplacement_prevu": "Déplacement prévu",
  "page.index.ordre_d_initiative": "Ordre d'initiative",
  "page.index.carte_du_monde": "Carte du monde",
@@ -1167,5 +1168,11 @@
  "music.yours_amb": "Ajouté",
  "board.body": "corps",
  "board.trap_stopped": "Un piège a arrêté la marche.",
- "proto.touch": "{gesture} « {thing} »."
+ "proto.touch": "{gesture} « {thing} ».",
+ "climb.down": "Descendre : {what}",
+ "climb.up": "Monter : {what}",
+ "climb.jump": "Sauter en bas : {what}",
+ "climb.check": "Test de {skill} DD {dc} ; raté, chute de {fall}",
+ "climb.fall": "Chute de {fall} : la table lance les dégâts",
+ "climb.free": "Sans test"
 }

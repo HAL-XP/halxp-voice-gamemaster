@@ -38,7 +38,7 @@ Clues are not handed out freely: each is found by a player action and gives only
 
 ## Places (identifiers for `lieu`)
 
-`maison_des_cles`, `place_des_lanternes`, `cachot_du_guet`, `toits_de_claviere`
+`maison_des_cles`, `place_des_lanternes`, `cachot_du_guet`, `toits_de_claviere`, `rues_de_claviere`
 
 ## The city map
 
@@ -122,6 +122,8 @@ The fake guards flee if the tough goes down. A captured fake guard, once reassur
 Place `toits_de_claviere`, ambiance `toits_vent`, music `poursuite`, then `mystere` for the meeting.
 
 Through the coal chute, the courtyard, the ladder: the roofs. Dawn is not here yet, the city sleeps, a thousand chimneys smoke. Behind, the Watch bell rings the alarm. Pipette whistles: "Follow me. Over the top is shorter." She leads them toward the **Tomcat's chimney**, where Gaspard the Tomcat sleeps in a nest of blankets, and from there toward the Chimneys.
+
+Under the roofs, the place `rues_de_claviere` shows the same houses from below: the two alleys, the inn yard, and the Watch's little courtyard at the foot of the ladder. The map's passages link the two places, and the players take them from their screens: the yard ladder, the inn's drainpipe (Athletics, DC 10, a failure falls), the jump into an alley (a nine-metre fall). Whoever falls or climbs down ends up in the street, alone if need be: a Watch patrol with a lantern passes there, and a bandit cutting through below may wait for the party.
 
 The chase: three passages, one per chase round or at the table's pace. The tough from scene 4, if he fled, and two of Grisaille's **bandits** (stat block "Bandit") run behind with crossbows; they shoot but do not jump as well.
 - **The plank**: a plank laid between two roofs over a six-meter alley. Acrobatics, DC 10, to run across; on a failure, you drop onto the roof of a lean-to three meters below (1d6 bludgeoning damage) and climb back up.

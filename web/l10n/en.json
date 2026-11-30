@@ -1,5 +1,6 @@
 {
- "page.index.la_table": "The Table",
+ "page.index.la_table": "Voiced Game Master",
+ "page.tab_in_game": "{scene} · Voiced Game Master",
  "page.index.deplacement_prevu": "Planned movement",
  "page.index.ordre_d_initiative": "Initiative order",
  "page.index.carte_du_monde": "World map",
@@ -1154,5 +1155,11 @@
  "music.yours_amb": "Added",
  "board.body": "body",
  "board.trap_stopped": "A trap stopped the walk.",
- "proto.touch": "{gesture} \"{thing}\"."
+ "proto.touch": "{gesture} \"{thing}\".",
+ "climb.down": "Climb down: {what}",
+ "climb.up": "Climb up: {what}",
+ "climb.jump": "Jump down: {what}",
+ "climb.check": "{skill} check, DC {dc}; on a failure, a {fall} fall",
+ "climb.fall": "A {fall} fall: the table rolls the damage",
+ "climb.free": "No check"
 }

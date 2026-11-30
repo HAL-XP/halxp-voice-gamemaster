@@ -394,8 +394,8 @@ function placeVoice(top) {            // subtitles stay inside the map: along it
 {
   const pick = document.getElementById("ui-lang");
   if (pick) { pick.value = L10N.lang; pick.onchange = () => L10N.set(pick.value); }
-  const units = document.getElementById("ui-units");          // metres or feet on this screen: the page is drawn again with them
-  if (units) { units.value = L10N.units || ""; units.onchange = () => { try { localStorage.setItem("dnd-units", units.value); } catch { /* not kept */ } location.reload(); }; }
+  const units = document.getElementById("ui-units");          // metres or feet on this screen, changed live
+  if (units) { units.value = L10N.units || ""; units.onchange = () => { L10N.setUnits(units.value); applyState(state); renderSheet(); }; }          // no reload: the game goes on, every distance is drawn again
 }
 function subtitle(kind, speaker, text) {
   const v = $("#voice");
@@ -1112,6 +1112,7 @@ const board = {
     window.fx?.carry(carried);
     if (target && !seen.has(target)) { target = null; renderTray(); }
     for (const [name, e] of this.els) e.classList.toggle("target", name === target);
+    climbs.render();
     scout.draw();
   },
   /* A player plans a move: a ghost shows where the token would go, and nothing is official until they confirm. */
@@ -1307,6 +1308,7 @@ function renderState() {
   $("#end-game").textContent = state.campagne ? t("start.end_session_log") : t("start.end_game");
   renderTray(); renderAsk();
   $("#scene-title").textContent = started ? (state.scene || t("start.game_begins")) : "";
+  document.title = started && state.scene ? L10N.t("page.tab_in_game", {scene: state.scene}) : L10N.t("page.index.la_table");          // the browser tab names the adventure being played
   const moment = started && MOMENTS[state.moment] ? state.moment : "";          // the time of day, as the GM last said the characters know it; nothing when they cannot tell
   const sky = $("#scene-moment");
   if (sky.dataset.moment !== moment) {
@@ -1814,7 +1816,7 @@ function basicsMenu(c) {             // the list itself, above the bar; each lin
       renderTray();
     };
     return b;
-  }));
+  }), ...(climbs.can(c) ? climbs.buttons(c.nom) : []));          // down the ladder, up the drainpipe: it costs movement, the table moves the character
 }
 function renderTray() {
   const tray = $("#tray"), side = $("#turn-box"), c = device.mine().find(x => x.nom === who);
@@ -2096,7 +2098,76 @@ const reveal = { seen: new Set(), queue: [], timer: null,
     this.timer = setTimeout(() => this.close(), 4200);
   },
   close() { clearTimeout(this.timer); this.timer = null; $("#reveal").hidden = true; this.next(); } };
+/* The party may stand on two maps at once (one climbed down to the street, the others stayed on the roofs: server/tactical.py climb).
+   The server sends the map the GM plays in carte and the others in carte.ailleurs; this screen shows the one where its own character
+   stands (the chosen one first), a screen with no character the GM's. */
+function ownMap(s) {
+  const all = s?.carte ? [s.carte, ...(s.carte.ailleurs || [])] : [];
+  if (all.length < 2 || PROJECTOR) return s;
+  const mine = device.mine().map(c => c.nom), on = (c, n) => c.pions.some(p => p.pj && p.nom === n);
+  const pick = all.find(c => mine.includes(who) && on(c, who)) || all.find(c => mine.some(n => on(c, n)));
+  return pick && pick !== s.carte ? { ...s, carte: { ...pick, ailleurs: all.filter(c => c !== pick) } } : s;
+}
+/* A map's links: where one goes down or up to another map (a ladder, a drainpipe, the drop into an alley). Standing on such a square or
+   next to it, the chosen character gets a small arrow on it; the arrow, the thing's menu (the ladder) and "Other actions" offer the way.
+   The server checks, asks the roll when there is one, rolls a fall, and moves the character. */
+const climbs = {
+  of(name) {                 // [{l, cell}]: the links this character can take from where it stands, each by its nearest square
+    const c = state.carte, me = board.pion(name);
+    if (!c?.liens || !me) return [];
+    const far = q => Math.abs(q[0] - me.x) + Math.abs(q[1] - me.y);
+    return c.liens.map(l => ({ l, cell: l.cases.filter(q => Math.max(Math.abs(q[0] - me.x), Math.abs(q[1] - me.y)) <= 1).sort((a, b) => far(a) - far(b) || a[1] - b[1] || a[0] - b[0])[0] }))
+      .filter(x => x.cell);
+  },
+  label(l) { return L10N.lang === "en" ? l.en || rn(l.nom) : l.nom; },
+  title(l) { return L10N.t(l.moyen === "saut" ? "climb.jump" : l.sens === "haut" ? "climb.up" : "climb.down", { what: this.label(l) }); },
+  detail(l) {
+    return l.test ? L10N.t("climb.check", { skill: rn(l.test.comp), dc: l.test.dd, fall: L10N.len(l.hauteur) })
+      : l.moyen === "saut" ? L10N.t("climb.fall", { fall: L10N.len(l.hauteur) }) : L10N.t("climb.free");
+  },
+  can(c) { return !!c && !PROJECTOR && !!state.started && !(state.combat && offTurn(c)); },
+  go(name, x) { closeThingMenu(); basicsOpen = false; audio.unlock(); send({ type: "climb", nom: name, lien: x.l.i, case: x.cell }); },
+  buttons(name, only) {      // one button per way, for a menu
+    return this.of(name).filter(x => !only || only(x)).map(x => {
+      const b = el("button", { type: "button", role: "menuitem", className: "climb-go" }, el("b", { textContent: this.title(x.l) }), el("small", { textContent: this.detail(x.l) }));
+      b.onclick = () => this.go(name, x);
+      return b;
+    });
+  },
+  render() {                 // the arrows over the map, for this screen's chosen character
+    const layer = $("#climbs"), c = state.carte && device.mine().find(x => x.nom === who);
+    if (!layer) return;
+    const ways = this.can(c) ? this.of(c.nom) : [], cells = [...new Map(ways.map(x => [x.cell.join(","), x])).values()];
+    const key = (c?.nom || "") + "|" + (state.carte?.lieu || "") + "|" + ways.map(x => x.l.i + ":" + x.cell).join("|");
+    if (layer.dataset.key === key) return;
+    layer.dataset.key = key;
+    layer.replaceChildren(...cells.map(x => {
+      const here = ways.filter(w => w.cell.join(",") === x.cell.join(",")), up = here.every(w => w.l.sens === "haut");
+      const b = el("button", { type: "button", className: "climb-chip" + (up ? " up" : "") + (here.some(w => w.l.moyen === "saut") && here.length === 1 ? " drop" : ""), title: here.map(w => this.title(w.l)).join(" / ") },
+        el("span", { textContent: up ? "↑" : "↓", ariaHidden: "true" }));
+      b.setAttribute("aria-label", b.title);
+      const me = board.pion(c.nom), on = me && me.x === x.cell[0] && me.y === x.cell[1];          // under the character's own feet: at the square's corner, not over the figurine
+      b.style.left = (x.cell[0] + (on ? .88 : .5)) / state.carte.cols * 100 + "%";
+      b.style.top = (x.cell[1] + (on ? .82 : .5)) / state.carte.rows * 100 + "%";
+      b.dataset.cell = x.cell.join(",");
+      b.style.width = 100 / state.carte.cols * .62 + "%";
+      b.onclick = ev => { ev.stopPropagation(); this.menu(c.nom, x.cell, ev.clientX, ev.clientY); };
+      return b;
+    }));
+  },
+  menu(name, cell, px, py) {
+    closeThingMenu();
+    const menu = el("div", { id: "thing-menu", role: "menu", className: "climb-menu" }, el("b", { textContent: name }),
+      ...this.buttons(name, x => x.cell.join(",") === cell.join(",")));
+    document.body.append(menu);
+    const r = menu.getBoundingClientRect();
+    menu.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, px + 10)) + "px";
+    menu.style.top = Math.max(8, Math.min(innerHeight - r.height - 8, py + 10)) + "px";
+    setTimeout(() => addEventListener("pointerdown", function away(ev) { if (!menu.contains(ev.target)) { closeThingMenu(); removeEventListener("pointerdown", away); } }), 0);
+  },
+};
 function applyState(next) {
+  next = ownMap(next);
   const before = state, was = before.combat;
   state = next;
   // the GM sometimes sends only the new turn: the order of the fight stays on screen until the fight ends
@@ -2587,10 +2658,12 @@ function thingMenu(name, x, y) {
   const can = !PROJECTOR && device.mine().length > 0;
   const menu = el("div", { id: "thing-menu", role: "menu" }, el("b", { textContent: (n => n.charAt(0).toUpperCase() + n.slice(1))(rn(o.nom) || "") }), el("small", { textContent: rn(o.etat) }),
     ...(can ? o.gestes : []).map(g => {
-      const b = el("button", { type: "button", role: "menuitem", textContent: rn(g.replace(/ (de|sur|à|derrière|avec|par|dans|sous)$/, "")) });
+      const b = el("button", { type: "button", role: "menuitem", textContent: rn(g).replace(/ (de|sur|à|derrière|avec|par|dans|sous|of|on|at|to|behind|with|by|into|in|under|through|from)$/, "") });          // the whole gesture is translated, then its dangling word dropped
       b.onclick = () => { closeThingMenu(); audio.unlock(); say(L10N.proto("proto.touch", {gesture: L10N.pn(g), thing: L10N.pn(o.nom)})); };          // in the table's language, like the other actions
       return b;
-    }));
+    }),
+    // the ladder (a drainpipe...) is a way to another map: the chosen character, within reach, takes it from here
+    ...(can && climbs.can(device.mine().find(c => c.nom === who)) ? climbs.buttons(who, x => x.l.moyen !== "saut" && x.l.cases.some(q => q[0] >= o.x && q[0] < o.x + o.w && q[1] >= o.y && q[1] < o.y + o.h)) : []));
   document.body.append(menu);
   const r = menu.getBoundingClientRect();
   menu.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x + 10)) + "px";

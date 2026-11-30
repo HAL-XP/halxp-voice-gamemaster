@@ -42,7 +42,7 @@ Clues in this chapter, one piece each: the glove comes from the Chancery; Mister
 
 ## Places (identifiers for `lieu`)
 
-`chapelle_froide`, `atelier_horloger`, `grande_horloge`, `toits_de_claviere` (already known)
+`chapelle_froide`, `atelier_horloger`, `grande_horloge`, `toits_de_claviere` (already known), `rues_de_claviere` (the alleys under the roofs)
 
 ## The city map
 
@@ -62,7 +62,7 @@ Morning. The chapel is big, tall, icy: stone pews, a giant headless statue of a 
 
 ## Scene 2 — Getting into the Chime (15 minutes)
 
-Place `toits_de_claviere` if going over the roofs, otherwise narration; ambiance `ville_nuit`, music `cambriolage`.
+Place `toits_de_claviere` if going over the roofs, `rues_de_claviere` by the pole-men's way (its ladders and drainpipe lead to the roofs), otherwise narration; ambiance `ville_nuit`, music `cambriolage`.
 
 Evening. The Chime is a quarter of clock towers, lit dials, and stepped alleys where you hear everywhere, very loud, the ticking of a thousand mechanisms. The Watch has set checkpoints at every entrance, with the party's posters. Three ways in, all good:
 
@@ -129,7 +129,7 @@ The players' choices, all playable:
 
 ## Scene 5 — The carriage (10 minutes, optional)
 
-Place `toits_de_claviere` or narration, ambiance `ville_nuit`, music `poursuite`.
+Place `toits_de_claviere` or narration, ambiance `ville_nuit`, music `poursuite`. The coach's alley can be played on `rues_de_claviere`, reached down the ladder or the drainpipe.
 
 At the foot of the tower, in an alley, a black carriage waits, its lanterns out. Inside, **Lambert Grisaille**, waiting for his men. If the party comes down fast (or if Brosse talked), they see it. Grisaille, discovered, sniffs: "Sorry, so sorry," and the coachman whips the horses.
 

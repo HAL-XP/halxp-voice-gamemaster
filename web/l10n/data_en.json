@@ -1027,5 +1027,10 @@
  "Je tends une corde dans": "I lower a rope into",
  "Je dégage": "I clear",
  "Je découpe": "I cut free",
- "porte secrète": "secret door"
+ "porte secrète": "secret door",
+ "échelle de la cour": "the yard ladder",
+ "trappe du conduit à charbon": "coal chute hatch",
+ "lanterne de l'auberge": "inn lantern",
+ "lanterne de la cour": "yard lantern",
+ "gouttière de l'auberge": "the inn's drainpipe"
 }

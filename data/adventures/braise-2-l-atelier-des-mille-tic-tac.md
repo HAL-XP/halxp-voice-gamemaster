@@ -42,7 +42,7 @@ Indices de ce chapitre, un morceau chacun : le gant vient de la Chancellerie ; M
 
 ## Lieux (identifiants pour `lieu`)
 
-`chapelle_froide`, `atelier_horloger`, `grande_horloge`, `toits_de_claviere` (déjà connu)
+`chapelle_froide`, `atelier_horloger`, `grande_horloge`, `toits_de_claviere` (déjà connu), `rues_de_claviere` (les ruelles sous les toits)
 
 ## La carte de la ville
 
@@ -62,7 +62,7 @@ Le matin. La chapelle est grande, haute, glaciale : des bancs de pierre, une sta
 
 ## Scène 2 — Entrer au Carillon (15 minutes)
 
-Lieu `toits_de_claviere` si l'on passe par les toits, sinon narration ; ambiance `ville_nuit`, musique `cambriolage`.
+Lieu `toits_de_claviere` si l'on passe par les toits, `rues_de_claviere` par le passage des perches (ses échelles et sa gouttière mènent aux toits), sinon narration ; ambiance `ville_nuit`, musique `cambriolage`.
 
 Le soir. Le Carillon est un quartier de tours à horloge, de cadrans éclairés, de ruelles en escalier où l'on entend partout, très fort, le tic-tac de mille mécanismes. Le Guet a mis des barrages à chaque entrée, avec les affiches du groupe. Trois façons d'y entrer, toutes bonnes :
 
@@ -129,7 +129,7 @@ Les choix des joueurs, tous jouables :
 
 ## Scène 5 — Le fiacre (10 minutes, facultative)
 
-Lieu `toits_de_claviere` ou narration, ambiance `ville_nuit`, musique `poursuite`.
+Lieu `toits_de_claviere` ou narration, ambiance `ville_nuit`, musique `poursuite`. La ruelle du fiacre peut se jouer sur `rues_de_claviere`, où l'on descend par l'échelle ou la gouttière.
 
 Au bas de la tour, dans une ruelle, un fiacre noir attend, lanternes éteintes. Dedans, **Lambert Grisaille**, qui attend ses hommes. Si le groupe descend vite (ou si Brosse a parlé), il le voit. Grisaille, découvert, renifle : « Navré, navré », et le cocher fouette les chevaux.
 

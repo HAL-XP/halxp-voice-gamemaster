@@ -38,6 +38,7 @@ CHAR_DIR = Path(os.environ["DND_CHARS"]) if os.environ.get("DND_CHARS") else DAT
 RUNTIME = ROOT / "runtime"
 PORT = int(os.environ.get("DND_PORT", "8443"))
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,40}$")
+COMP_EN = {"Athlétisme": "Athletics", "Acrobaties": "Acrobatics", "Discrétion": "Stealth"}          # the checks a map's links may ask, for an English table
 
 
 class Table:
@@ -379,6 +380,56 @@ class Table:
                             who=None)
         asyncio.create_task(tell())
 
+    async def climb(self, name: str, index, cell) -> None:
+        """A player takes a link of the map (down a ladder, up a drainpipe, into the alley): the board moves the character to the other
+        map (server/tactical.py climb). A check is asked first when the link has one (answered in link_roll). A fall is rolled here.
+        Outside a fight the GM is told at once; in a fight, with the next message."""
+        res = self.board.climb(name, index, cell)
+        if res.get("ask"):
+            a = res["ask"]
+            en = self.lang == "en"
+            comp = COMP_EN.get(a["comp"], a["comp"]) if en else a["comp"]
+            what = (f"climb {'down' if a['bas'] else 'up'} {a['en']}" if en else f"{'descendre' if a['bas'] else 'monter'} par {a['nom']}")
+            ask = {"qui": name, "jet": f"{comp} (DC {a['dd']}): {what}" if en else f"{comp} (DD {a['dd']}) : {what}", "de": "d20", "t": self.turn_no,
+                   "regle": "lien", "dd": a["dd"], "comp": a["comp"], "lien": a["lien"], "case": a["case"], "lieu": a["lieu"]}
+            self.state["jets"] = [x for x in self.state.get("jets") or [] if not (x.get("regle") == "lien" and x.get("qui") == name)] + [ask]
+        lines = self.trap_sprung(tell=False) if res.get("ok") and not res.get("ask") else []
+        self.state["carte"] = self.board.public()
+        await self.send({"type": "state", "state": self.state}, log=False)
+        if res.get("ok") and not res.get("ask"):
+            self.told_climb(lines)
+
+    def told_climb(self, lines: list[str]) -> None:
+        """The GM hears of a climb: at once outside a fight (it narrates it, or what it sets off), else with the next message."""
+        self.rule_notes += lines
+        if self.state.get("started") and not self.state.get("combat"):
+            asyncio.create_task(self.play("(Hors jeu, carte : un personnage vient de passer d'un lieu à l'autre par un passage de la carte (échelle, gouttière, saut). "
+                                          "Raconte-le en une ou deux phrases, avec ce que ça déclenche, d'après la carte et les règles tenues par la table ci-dessous : "
+                                          "ne relance rien, la table a déjà lancé le test et la chute.)", who=None))
+
+    def link_roll(self, who: str | None, roll: dict | None) -> list[str]:
+        """The check a link asked (Athletics to climb the drainpipe) came in: the table weighs it and moves the character, or rolls its fall."""
+        if not roll:
+            return []
+        name = str(roll.get("qui") or who or "")
+        asked = next((a for a in self.state.get("jets") or [] if a.get("regle") == "lien" and a.get("qui") == name), None)
+        label = rules.fold(roll.get("jet"))
+        if not asked or not any(rules.fold(w)[:5] in label for w in (asked.get("comp") or "", COMP_EN.get(asked.get("comp") or "", ""), "test") if w):
+            return []
+        try:
+            total = int(roll.get("total", roll.get("resultat")))
+        except (TypeError, ValueError):
+            return []
+        self.state["jets"] = [a for a in self.state.get("jets") or [] if a is not asked]
+        if self.board.where(name) != asked.get("lieu"):          # it went elsewhere meanwhile: the check is void
+            return []
+        res = self.board.climb(name, asked.get("lien"), asked.get("case"), total)
+        if not res.get("ok"):
+            return []
+        lines = self.trap_sprung(tell=False)
+        self.state["carte"] = self.board.public()
+        return lines or [f"{name} : test de {asked.get('comp')} {total} contre DD {asked.get('dd')}, " + ("réussi." if res.get("passed") else "raté.")]
+
     def balance_line(self) -> str:
         """How hard the fight on the map is for the characters present now. Said once, and again whenever the creatures or the party
         change (a player joins or leaves, a level is gained)."""
@@ -585,7 +636,7 @@ class Table:
         async with self.busy:
             self.turn_no += 1
             ruled = rules.on_roll(self.state, who, roll) + rules.on_cast(self.state, who or "", text, roll, self.concentration_spells())
-            ruled += self.trap_roll(who, roll)
+            ruled += self.link_roll(who, roll) + self.trap_roll(who, roll)
             self.rule_notes += ruled
             if self.settle(who, roll) or ruled:                # that player answered, or the request is too old: it goes away
                 await self.send({"type": "state", "state": self.state}, log=False)
@@ -647,6 +698,7 @@ class Table:
                     self.seq += 1            # numbered like speech: the screens show it when the voice gets there
                     await self.send({"type": "state", "state": self.state, "seq": self.seq})
                 elif kind == "map":
+                    first = not self.board.place          # the first map of the game: shown at once, not when the opening narration reaches it
                     if ev["patch"].get("lieu") and ev["patch"]["lieu"] != self.board.place:
                         placed.clear()
                     placed.extend(ev["patch"].get("pions") or [])
@@ -663,7 +715,7 @@ class Table:
                     self.trap_sprung()          # a trap set off by the GM: the table resolves it, and the GM narrates the outcome right after
                     self.state["carte"] = self.board.public()
                     self.seq += 1
-                    await self.send({"type": "state", "state": self.state, "seq": self.seq})
+                    await self.send({"type": "state", "state": self.state, **({} if first else {"seq": self.seq})})
                 elif kind == "world" and self.world.data:
                     self.notes_due += ["(monde : " + n + ")" for n in self.world.apply(ev["patch"])]
                     self.state["monde"] = self.world.public()
@@ -719,12 +771,14 @@ class Table:
                     self.rule_notes += rules.on_state(self.state, before, self.turn_no, self.war_casters(), self.lang)          # concentration saves, death saves
                     if "combat" in ev["patch"] and not self.state.get("combat"):          # the fight is over: the ledger is closed
                         self.foes = {}
+                    first = not self.board.place
                     if ev["patch"].get("lieu") and ev["patch"]["lieu"] != self.board.place:
                         # the place often arrives after the tokens of the new scene: put them back on the new map
                         self.board.apply({"lieu": ev["patch"]["lieu"], "pions": placed})
+                    first = first and bool(self.board.place)          # the first map of the game is shown at once, not when the opening narration reaches it
                     self.state["carte"] = self.board.public()
                     self.seq += 1
-                    await self.send({"type": "state", "state": self.state, "seq": self.seq})
+                    await self.send({"type": "state", "state": self.state, **({} if first else {"seq": self.seq})})
                 elif kind == "error":
                     await self.send({"type": "error", "text": ev["text"], **({"key": ev["key"]} if ev.get("key") else {})})
                 elif kind == "end" and ev.get("cost_usd") is not None:
@@ -2003,6 +2057,12 @@ async def ws_endpoint(ws: WebSocket):
                             table.walked(str(msg.get("nom", "")))
                 table.state["carte"] = table.board.public()
                 await table.send({"type": "state", "state": table.state}, log=False)
+            elif kind == "climb":
+                # down a ladder, up a drainpipe, into the alley: a character of this screen, outside a fight or on its own turn
+                turn = (table.state.get("combat") or {}).get("tour")
+                name = str(msg.get("nom", ""))
+                if name in table.devices.get(ws, {}).get("seat", []) and (not turn or turn == name):
+                    await table.climb(name, msg.get("lien"), msg.get("case"))
             elif kind == "aim":
                 # a player aims a spell's area: previews go back to that screen only, a confirmed area is placed for everyone
                 caster, target = str(msg.get("origine", ""))[:40], msg.get("cible")

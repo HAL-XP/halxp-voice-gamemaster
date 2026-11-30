@@ -1,0 +1,64 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_rues_de_claviere.jpg",
+ "sombre": true,
+ "arrivee": "cour de l'auberge",
+ "description": "Les rues de Clavière, la nuit, au pied des mêmes maisons que les toits de Clavière (on voit leurs toits d'en haut, dans l'ombre) : deux ruelles dallées étroites du nord au sud, à l'ouest et à l'est, et au milieu la cour dallée d'une auberge : sa façade allumée au nord avec sa double porte, deux lanternes et un banc, du bois de chauffage, un étal fermé sous sa bâche rayée, une brouette renversée ; une gouttière de plomb descend dans un tonneau d'eau de pluie au coin est de la cour. Les maisons sont des murs. En bas à gauche, la petite cour du cachot du Guet (la trappe du conduit à charbon, l'échelle des toits contre le mur), reliée à la ruelle de l'ouest par un porche couvert.",
+ "zones": {
+  "cour de l'auberge": [11, 10],
+  "porte de l'auberge": [11, 9],
+  "pied de l'échelle": [1, 15],
+  "cour du Guet": [1, 14],
+  "porche": [4, 14],
+  "ruelle de l'ouest": [7, 6],
+  "nord de la ruelle de l'ouest": [7, 1],
+  "petite ruelle de l'est": [16, 6],
+  "nord de la petite ruelle": [16, 1],
+  "sud de la petite ruelle": [16, 15],
+  "pied de la gouttière": [16, 9]
+ },
+ "grille": [
+  "#######.########.#######",
+  "#######.########.#######",
+  "#######.########.#######",
+  "#######.########.#######",
+  "#######o########o#######",
+  "#######.########.#######",
+  "#######.########.#######",
+  "#######.########.#######",
+  "#######.########.#######",
+  "#######..oo..ooo.#######",
+  "#######.......##o#######",
+  "#######..oo...##.#######",
+  "#######o########o#######",
+  "...####.########.#######",
+  "........########.#######",
+  "...####.########.#######"
+ ],
+ "decor": [
+  {"nom": "façade de l'auberge, sa double porte et ses fenêtres allumées", "cases": [[8, 8, 15, 8]], "note": "la porte est fermée la nuit ; on frappe, l'aubergiste grogne"},
+  {"nom": "banc contre le mur de l'auberge", "cases": [[9, 9, 10, 9]]},
+  {"nom": "bois de chauffage et un second banc", "cases": [[13, 9, 15, 9]], "note": "terrain difficile ; des bûches à lancer"},
+  {"nom": "étal fermé sous une bâche rayée", "cases": [[14, 10, 15, 11]], "note": "on se cache derrière"},
+  {"nom": "brouette renversée", "cases": [[9, 11, 10, 11]], "note": "terrain difficile"},
+  {"nom": "gouttière de plomb et tonneau d'eau de pluie", "cases": [[16, 9, 16, 10]], "note": "on y grimpe vers les toits : Athlétisme 10, raté on tombe"},
+  {"nom": "tonneaux", "cases": [[7, 4, 7, 4], [16, 4, 16, 4], [7, 12, 7, 12], [16, 12, 16, 12]], "note": "terrain difficile, un abri"},
+  {"nom": "cour du cachot du Guet, grandes dalles", "cases": [[0, 13, 2, 15]], "note": "la trappe de bois du conduit à charbon du cachot au milieu, l'échelle des toits contre le mur du sud"},
+  {"nom": "porche couvert", "cases": [[3, 14, 6, 14]], "note": "un passage voûté sous une maison, de la cour du Guet à la ruelle de l'ouest"},
+  {"nom": "ruelle de l'ouest, dalles mouillées", "cases": [[7, 0, 7, 15]]},
+  {"nom": "petite ruelle de l'est", "cases": [[16, 0, 16, 15]]},
+  {"nom": "cour de l'auberge, dallée", "cases": [[8, 9, 15, 11]]},
+  {"nom": "maisons de trois étages, leurs toits au-dessus", "cases": [[0, 0, 23, 15]], "note": "les toits de Clavière, dans l'ombre"}
+ ],
+ "objets": [
+  {"nom": "échelle de la cour", "genre": "echelle", "case": [1, 15]},
+  {"nom": "trappe du conduit à charbon", "genre": "trappe", "case": [1, 14], "peint": true, "note": "le conduit descend au cachot du Guet"},
+  {"nom": "lanterne de l'auberge", "genre": "lanterne", "case": [10, 8], "peint": true},
+  {"nom": "lanterne de la cour", "genre": "lanterne", "case": [13, 8], "peint": true}
+ ],
+ "liens": [
+  {"nom": "échelle de la cour", "en": "the yard ladder", "cases": [[1, 15]], "vers": "toits_de_claviere", "arrivee": [1, 15], "sens": "haut", "moyen": "echelle"},
+  {"nom": "gouttière de l'auberge", "en": "the inn's drainpipe", "cases": [[16, 9]], "vers": "toits_de_claviere", "arrivee": [17, 9], "sens": "haut", "moyen": "gouttiere", "test": {"comp": "Athlétisme", "dd": 10}, "hauteur": 9}
+ ]
+}

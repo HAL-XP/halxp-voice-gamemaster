@@ -5,6 +5,7 @@ tokens. The GM never tracks coordinates: before each turn it receives note(), th
 """
 import zlib
 import heapq
+from contextlib import contextmanager
 import json
 import os
 import unicodedata
@@ -59,6 +60,9 @@ class Board:
         self._sight: tuple = (None, None)     # (what the sight was worked out from, the squares in sight): worked out again only when that changes
         self.walks: dict[str, list] = {}      # the way each token walked in the last move, square by square, so that every screen shows the same walk
         self.leaps: set[str] = set()          # the tokens whose last move was a jump: the screens show it leaping in an arc, not walking
+        # the other places where characters stand at the same time (one climbed down to the street, the others stayed on the roofs):
+        # place -> {place, map, tokens, objects, effect}. The place of self.map is the one the GM plays; see climb()
+        self.levels: dict[str, dict] = {}
 
     # ---- setup -------------------------------------------------------------------------------------------------
     @property
@@ -81,6 +85,7 @@ class Board:
         self.place, self.map, self.tokens, self.effect = None, None, {}, None
         self.objects, self.kept = {}, {}
         self.memory, self._sight, self.walks, self.leaps = {}, (None, None), {}, set()
+        self.levels = {}
 
     # ---- things that change: chests, doors, trapdoors, levers, fires, furniture ------------------------------------
     def kinds(self) -> dict:
@@ -236,7 +241,7 @@ class Board:
         else:
             self.pcs.append(sheet)
         name = sheet.get("nom") or f"Joueur {len(self.pcs)}"
-        tok = self.tokens.get(_key(name))
+        tok = self.tokens.get(_key(name)) or next((lv["tokens"][_key(name)] for lv in self.levels.values() if _key(name) in lv["tokens"]), None)
         if tok and tok["pj"]:
             tok["img"] = self._pc_portrait(sheet, self.pcs.index(sheet))
         elif self.map:
@@ -265,6 +270,9 @@ class Board:
     def _enter(self, place: str) -> None:
         if self.place and self.map:
             self.kept[self.place] = self.objects          # a chest emptied stays empty when the party comes back
+        for other, lv in self.levels.items():          # the whole party goes there: the places where some of them stood are left too
+            self.kept[other] = lv["objects"]
+        self.levels = {}
         self.map = self._load(place)
         self.place = place
         self.tokens = {}
@@ -442,68 +450,79 @@ class Board:
         self.walks, self.leaps = {}, set()
         place = patch.get("lieu")
         if place and (place != self.place or not self.map):
-            self._enter(place)
+            if self._level_of(place):          # where some of the party already stands: the GM turns to it, nobody moves
+                self._focus(place)
+            else:
+                self._enter(place)
         if not self.map:
             return
         for p in patch.get("pions") or []:
             if not isinstance(p, dict) or not p.get("nom"):
                 continue
-            key = _key(p["nom"])
-            if p.get("retire"):
-                self.tokens.pop(key, None)
-                continue
-            tok = self.tokens.get(key)
-            if p.get("chute"):                              # it fell: the table rolls the fall (server/traps.py)
-                self.falls.append((tok["nom"] if tok else str(p["nom"])[:40], p["chute"], bool(tok and tok["pj"])))
-            if tok and not tok["pj"]:                       # the GM may reveal, hide or light an existing token
-                if "cache" in p:
-                    tok["cache"] = bool(p["cache"])
-                if "mort" in p:                                # a body left where it fell: it can be searched, carried, pushed
-                    tok["mort"] = bool(p["mort"])
-            if tok:                                         # a light lit, put out or dropped, by anybody, a character too
-                if "lumiere" in p:
-                    try:
-                        tok["lamp"] = max(0, min(12, int(p["lumiere"] or 0)))
-                    except (TypeError, ValueError):
-                        pass
-                if _light_kind(p.get("tient")):
-                    tok["tient"] = _light_kind(p.get("tient"))
-            if "case" in p and isinstance(p["case"], list) and len(p["case"]) == 2:
-                target, start = (p["case"][0], p["case"][1]), 0
-            elif p.get("pres_de") and _key(p["pres_de"]) in self.tokens and _key(p["pres_de"]) != key:
-                other = self.tokens[_key(p["pres_de"])]
-                if tok and self.distance(tok, other) <= METRES_PER_CELL:
-                    continue                                   # already in contact
-                target, start = (other["x"], other["y"]), 1
-            elif p.get("zone"):
-                target, start = self._zone_cell(p["zone"]), 0
-            elif tok:
-                continue
+            there = self.where(p["nom"])
+            if there and there != self.place:          # a character on the other level: moved there, not made again here
+                with self._at(there):
+                    self._pion(p)
             else:
-                target, start = self._zone_cell(None), 0
-            try:
-                x, y = self._free_near(target[0], target[1], ignore=key, start=start)
-            except (TypeError, ValueError):
-                continue
-            if tok:
-                if start:                           # "next to X": it stops at the first square in contact along its way, not on the far side
-                    path = self._route(key, lambda cx, cy: max(abs(cx - target[0]), abs(cy - target[1])) == 1)
-                    if path:
-                        x, y = path[-1]
-                else:
-                    path = self._route(key, lambda cx, cy: (cx, cy) == (x, y))
-                self._watch(tok, path)
-                start = (tok["x"], tok["y"])
-                tok["x"], tok["y"] = self._spring(tok, path) or (x, y)
-                self._walked(key, path, start)
-            else:
-                self.tokens[key] = {"nom": str(p["nom"])[:40], "x": x, "y": y, "img": self._portrait(p["nom"], p.get("type")),
-                                    "pj": False, "lamp": max(0, min(12, int(p.get("lumiere") or 0))), "tient": _light_kind(p.get("tient")) or "lanterne", "cache": bool(p.get("cache")), "neutre": bool({key, _key(p.get("type") or "")} & set(self.catalog().get("neutres", [])))}
-
+                self._pion(p)
         if "objets" in patch:
             self._set_things(patch["objets"])
         if "zone_effet" in patch:
             self._set_effect(patch["zone_effet"])
+
+    def _pion(self, p: dict) -> None:
+        """One token of a GM patch: placed, moved, revealed, lit, removed."""
+        key = _key(p["nom"])
+        if p.get("retire"):
+            self.tokens.pop(key, None)
+            return
+        tok = self.tokens.get(key)
+        if p.get("chute"):                              # it fell: the table rolls the fall (server/traps.py)
+            self.falls.append((tok["nom"] if tok else str(p["nom"])[:40], p["chute"], bool(tok and tok["pj"])))
+        if tok and not tok["pj"]:                       # the GM may reveal, hide or light an existing token
+            if "cache" in p:
+                tok["cache"] = bool(p["cache"])
+            if "mort" in p:                                # a body left where it fell: it can be searched, carried, pushed
+                tok["mort"] = bool(p["mort"])
+        if tok:                                         # a light lit, put out or dropped, by anybody, a character too
+            if "lumiere" in p:
+                try:
+                    tok["lamp"] = max(0, min(12, int(p["lumiere"] or 0)))
+                except (TypeError, ValueError):
+                    pass
+            if _light_kind(p.get("tient")):
+                tok["tient"] = _light_kind(p.get("tient"))
+        if "case" in p and isinstance(p["case"], list) and len(p["case"]) == 2:
+            target, start = (p["case"][0], p["case"][1]), 0
+        elif p.get("pres_de") and _key(p["pres_de"]) in self.tokens and _key(p["pres_de"]) != key:
+            other = self.tokens[_key(p["pres_de"])]
+            if tok and self.distance(tok, other) <= METRES_PER_CELL:
+                return                                     # already in contact
+            target, start = (other["x"], other["y"]), 1
+        elif p.get("zone"):
+            target, start = self._zone_cell(p["zone"]), 0
+        elif tok:
+            return
+        else:
+            target, start = self._zone_cell(None), 0
+        try:
+            x, y = self._free_near(target[0], target[1], ignore=key, start=start)
+        except (TypeError, ValueError):
+            return
+        if tok:
+            if start:                           # "next to X": it stops at the first square in contact along its way, not on the far side
+                path = self._route(key, lambda cx, cy: max(abs(cx - target[0]), abs(cy - target[1])) == 1)
+                if path:
+                    x, y = path[-1]
+            else:
+                path = self._route(key, lambda cx, cy: (cx, cy) == (x, y))
+            self._watch(tok, path)
+            start = (tok["x"], tok["y"])
+            tok["x"], tok["y"] = self._spring(tok, path) or (x, y)
+            self._walked(key, path, start)
+        else:
+            self.tokens[key] = {"nom": str(p["nom"])[:40], "x": x, "y": y, "img": self._portrait(p["nom"], p.get("type")),
+                                "pj": False, "lamp": max(0, min(12, int(p.get("lumiere") or 0))), "tient": _light_kind(p.get("tient")) or "lanterne", "cache": bool(p.get("cache")), "neutre": bool({key, _key(p.get("type") or "")} & set(self.catalog().get("neutres", [])))}
 
     # ---- areas of effect ------------------------------------------------------------------------------------------
     def _point(self, ref) -> tuple[float, float] | None:
@@ -671,6 +690,10 @@ class Board:
         return True
 
     def move_player(self, name: str, x, y, jump: bool = False, run_up: bool = True) -> bool:
+        there = self.where(name)
+        if there and there != self.place:          # a character on the other level walks there
+            with self._at(there):
+                return self.move_player(name, x, y, jump, run_up)
         tok = self.tokens.get(_key(name)) if self.map else None
         if not tok or not tok["pj"]:
             return False
@@ -699,6 +722,178 @@ class Board:
         tok["x"], tok["y"] = self._spring(tok, path or [(tok["x"], tok["y"]), (x, y)]) or (x, y)
         self._walked(_key(name), path, start)
         return True
+
+    # ---- places linked to each other: a ladder down to the street, a drainpipe, a jump into the alley ------------------
+    # A map may list "liens": squares from which one goes to another map, and the square one lands on there:
+    #   {"nom": "échelle de la cour", "en": "the yard ladder", "cases": [[1, 15]] or [[x0, y0, x1, y1]], "vers": "<place>",
+    #    "arrivee": [x, y] (absent: the same square as the one used), "sens": "bas" or "haut", "moyen": "echelle", "gouttiere", "saut"...,
+    #    "test": {"comp": "Athlétisme", "dd": 10} (a check first; failed: a fall), "hauteur": metres}
+    # "saut": the character jumps into the void and falls the whole height. A character uses a link standing on one of its squares or next
+    # to it. Characters may then stand on two maps at once: the board plays one (self.map, the GM's), the others wait in self.levels.
+    def _level(self) -> dict:
+        return {"place": self.place, "map": self.map, "tokens": self.tokens, "objects": self.objects, "effect": self.effect}
+
+    def _use(self, lv: dict) -> None:
+        self.place, self.map, self.tokens, self.objects, self.effect = lv["place"], lv["map"], lv["tokens"], lv["objects"], lv["effect"]
+
+    @contextmanager
+    def _at(self, place: str | None):
+        """Work on another place where characters stand at the same time: every method of the board reads self.map, self.tokens..."""
+        place = self._level_of(place)
+        if not place:
+            yield
+            return
+        home = self._level()
+        self._use(self.levels.pop(place))
+        try:
+            yield
+        finally:
+            self.levels[self.place] = self._level()
+            self._use(home)
+
+    def _focus(self, place: str) -> None:
+        """The GM turns to another place where some of the party stands; the one it leaves waits, with its characters on it."""
+        place = self._level_of(place)
+        if not place:
+            return
+        lv = self.levels.pop(place)
+        if self.map and any(t["pj"] for t in self.tokens.values()):
+            self.levels[self.place] = self._level()
+        elif self.place and self.map:
+            self.kept[self.place] = self.objects
+        self._use(lv)
+
+    def _level_of(self, place: str | None) -> str | None:
+        """The waiting place of that name (the GM may write it with spaces), None when it is the one played or no such place waits."""
+        pid = lambda p: _key(p or "").replace(" ", "_")
+        if not place or pid(place) == pid(self.place):
+            return None
+        return next((p for p in self.levels if pid(p) == pid(place)), None)
+
+    def where(self, name: str) -> str | None:
+        """The place a token stands on: the one played, or another where characters wait."""
+        key = _key(name)
+        if key in self.tokens:
+            return self.place
+        return next((p for p, lv in self.levels.items() if key in lv["tokens"]), None)
+
+    def links(self) -> list[dict]:
+        """The links of the map played, each with its squares spelled out."""
+        out = []
+        for i, link in enumerate((self.map or {}).get("liens") or []):
+            cells = []
+            for c in link.get("cases") or []:
+                if isinstance(c, list) and len(c) == 2:
+                    cells.append((int(c[0]), int(c[1])))
+                elif isinstance(c, list) and len(c) == 4:
+                    cells += [(x, y) for y in range(int(c[1]), int(c[3]) + 1) for x in range(int(c[0]), int(c[2]) + 1)]
+            if cells and link.get("vers"):
+                out.append({**link, "i": i, "cells": cells})
+        return out
+
+    @staticmethod
+    def _link_cell(tok: dict, link: dict, cell=None) -> tuple[int, int] | None:
+        """The square of the link a token uses: the one asked for if it stands on it or next to it, else the nearest such one."""
+        near = [c for c in link["cells"] if max(abs(c[0] - tok["x"]), abs(c[1] - tok["y"])) <= 1]
+        asked = _cell_of(cell)
+        if asked and tuple(asked) in near:
+            return tuple(asked)
+        return min(near, key=lambda c: (abs(c[0] - tok["x"]) + abs(c[1] - tok["y"]), c[1], c[0])) if near else None
+
+    def reachable(self, name: str) -> list[dict]:
+        """The links a character can use from where it stands: [{lien, case}]."""
+        with self._at(self.where(name)):
+            tok = self.tokens.get(_key(name))
+            return [{"lien": link["i"], "case": list(at)} for link in self.links() if tok and (at := self._link_cell(tok, link))]
+
+    def climb(self, name: str, index, cell=None, total=None) -> dict:
+        """A character takes a link: down the ladder, up the drainpipe, into the alley. A link with a check asks it first ({"ask": ...},
+        the table asks the roll); with the roll's total the check is weighed: passed, it goes; failed, it falls (going down: the whole
+        height, and lands below anyway; going up: half of it, back where it was). A jump falls the whole height. The fall is left in
+        self.falls for the table to roll (server/traps.py fall()). The GM is told in the next map line."""
+        place = self.where(name)
+        if not place:
+            return {"ok": False}
+        with self._at(place):
+            tok = self.tokens.get(_key(name))
+            try:
+                link = self.links()[int(index)] if tok and tok["pj"] else None
+            except (TypeError, ValueError, IndexError):
+                link = None
+            at = link and self._link_cell(tok, link, cell)
+            dest = link and self._load(link["vers"]) and link["vers"]
+            if not at or not dest:
+                return {"ok": False}
+            test, down = link.get("test") if isinstance(link.get("test"), dict) else None, link.get("sens") != "haut"
+            try:
+                metres = float(link.get("hauteur") or 0)
+                dc = int(test["dd"]) if test else 0
+            except (TypeError, ValueError, KeyError):
+                return {"ok": False}
+            if test and total is None:
+                return {"ok": True, "ask": {"comp": str(test.get("comp") or "Athlétisme"), "dd": dc, "lien": link["i"], "case": list(at), "lieu": place,
+                                            "nom": link["nom"], "en": link.get("en") or link["nom"], "bas": down}}
+            try:
+                passed = not test or int(total) >= dc
+            except (TypeError, ValueError):
+                return {"ok": False}
+            how = f"{test.get('comp') or 'Athlétisme'} {int(total)} contre DD {dc}" if test else ""
+            if not passed and not down:          # it slips half way up and falls back where it was
+                self.falls.append((tok["nom"], metres / 2, True))
+                self.alerts.append(f"{tok['nom']} rate la montée par « {link['nom']} » ({how}) : retombe de {metres / 2:g} m et reste en bas, en [{tok['x']},{tok['y']}]")
+                return {"ok": True, "passed": False, "moved": False, "place": place, "fall": metres / 2}
+            land = _cell_of(link.get("arrivee")) or list(at)
+            del self.tokens[_key(name)]
+            self.walks.pop(_key(name), None)
+        fall = metres if link.get("moyen") == "saut" or not passed else 0
+        x, y = self._arrive(tok, dest, land)
+        verb = "saute dans le vide depuis" if link.get("moyen") == "saut" else "descend par" if down else "monte par"
+        self.alerts.append((f"{tok['nom']} rate son test ({how}) et tombe de « {link['nom']} » : " if not passed else
+                            f"{tok['nom']} {verb} « {link['nom']} »" + (f" ({how}, réussi)" if test else "") + " : ")
+                           + f"maintenant sur le lieu `{dest}` en [{x},{y}]" + (f", après une chute de {fall:g} m" if fall else ""))
+        if fall:
+            self.falls.append((tok["nom"], fall, True))
+        self._settle()
+        apart = sorted({self.where(t["nom"]) for t in self._all_pcs()})
+        if len(apart) > 1:
+            self.alerts.append("le groupe est séparé : " + " ; ".join(f"`{p}` : " + ", ".join(t["nom"] for t in self._all_pcs() if self.where(t["nom"]) == p) for p in apart))
+        return {"ok": True, "passed": passed, "moved": True, "place": dest, "fall": fall}
+
+    def _all_pcs(self) -> list[dict]:
+        return [t for t in self.tokens.values() if t["pj"]] + [t for lv in self.levels.values() for t in lv["tokens"].values() if t["pj"]]
+
+    def _arrive(self, tok: dict, place: str, land) -> tuple[int, int]:
+        """A token comes onto a place: the one played, one where characters wait, or a new one opened for it (its things as they were left)."""
+        if _key(place).replace(" ", "_") != _key(self.place or "").replace(" ", "_") and not self._level_of(place):
+            home = self._level()
+            self._use({"place": place, "map": self._load(place), "tokens": {}, "objects": {}, "effect": None})
+            if place in self.kept:
+                self.objects = self.kept.pop(place)
+            else:
+                for spec in self.map.get("objets", []):
+                    made = self._thing(spec)
+                    if made:
+                        self.objects[_key(made["nom"])] = made
+            self.levels[place] = self._level()
+            self._use(home)
+        with self._at(place):
+            x, y = self._free_near(land[0], land[1], ignore=_key(tok["nom"]))
+            tok["x"], tok["y"] = x, y
+            tok["lamp"] = tok.get("lamp") or (4 if self.map.get("sombre") else 0)
+            self.tokens[_key(tok["nom"])] = tok
+        return x, y
+
+    def _settle(self) -> None:
+        """After a climb: a place where no character stands any more is left (its things kept as they are), and the GM plays the place
+        where most of the party stands (on a tie, the one it played)."""
+        if self.map and not any(t["pj"] for t in self.tokens.values()) and self.levels:          # nobody left where the GM was
+            self._focus(max(self.levels, key=lambda p: sum(t["pj"] for t in self.levels[p]["tokens"].values())))
+        for place in [p for p, lv in self.levels.items() if not any(t["pj"] for t in lv["tokens"].values())]:
+            self.kept[place] = self.levels.pop(place)["objects"]
+        here = sum(t["pj"] for t in self.tokens.values())
+        best = max(self.levels, key=lambda p: sum(t["pj"] for t in self.levels[p]["tokens"].values()), default=None)
+        if best and sum(t["pj"] for t in self.levels[best]["tokens"].values()) > here:
+            self._focus(best)
 
     # ---- traps (server/traps.py holds their rules) ------------------------------------------------------------------
     def _trap(self, o: dict) -> str | None:
@@ -772,6 +967,10 @@ class Board:
     def search(self, name: str, skill: str | None, total) -> list[str]:
         """A character's Perception or Investigation roll near a hidden trap that reaches its DC finds it; a Sleight of Hand roll next to
         a needle one has found disarms it, or sets it off when it fails."""
+        there = self.where(name)
+        if there and there != self.place:
+            with self._at(there):
+                return self.search(name, skill, total)
         tok = self.tokens.get(_key(name)) if self.map else None
         try:
             total = int(total)
@@ -833,6 +1032,19 @@ class Board:
         return [round(dx / far, 3), round(dy / far, 3)] if far > 0.5 else [0.0, 1.0]
 
     def public(self) -> dict | None:
+        """The map played, as the screens get it; with the other places where characters stand at the same time ("ailleurs"): each
+        screen shows the one where its own character is (web/app.js ownMap)."""
+        out = self._public()
+        if out and self.levels:
+            out["ailleurs"] = []
+            for place in list(self.levels):
+                with self._at(place):
+                    other = self._public()
+                if other:
+                    out["ailleurs"].append(other)
+        return out
+
+    def _public(self) -> dict | None:
         if not self.map:
             return None
         sight = self.vision()
@@ -843,6 +1055,8 @@ class Board:
         return {"lieu": self.place, **fog, "image": self.map["image"], "cols": self.map["cols"], "rows": self.map["rows"], "regard": self.facing(),
                 "sombre": bool(self.map.get("sombre")), "labyrinthe": bool(self.map.get("labyrinthe")), "pions": [self._shown(k, t, sight) for k, t in self.tokens.items() if self._seen(t)],
                 "effet": self.effect and {k: self.effect[k] for k in ("nom", "forme", "cells")},
+                "liens": [{"i": k["i"], "nom": k["nom"], "en": k.get("en") or "", "cases": [list(c) for c in k["cells"]], "vers": k["vers"], "sens": "haut" if k.get("sens") == "haut" else "bas",
+                           "moyen": str(k.get("moyen") or ""), "hauteur": k.get("hauteur") or 0, **({"test": k["test"]} if isinstance(k.get("test"), dict) else {})} for k in self.links()],
                 "objets": [{**{k: o[k] for k in ("nom", "genre", "x", "y", "w", "h", "etat", "angle", "dx", "dy", "echelle")}, "img": "decor/" + self._picture(o),
                             "lumiere": self._state(o).get("lumiere", 0), "pivot": self._state(o).get("pivot", 0), "seuil": bool(self.kinds().get(o["genre"], {}).get("mur")), "peint": bool(o.get("peint")) and o["peint"] == o["etat"], "gestes": self._state(o).get("gestes", [])} for o in self.objects.values() if not o["cache"] and self._picture(o) and not unknown(o)],
                 # for the previews on the players' screens: where nobody can stand, and which of those places also hide what is behind
@@ -869,8 +1083,12 @@ class Board:
         if self.objects:
             parts.append("objets : " + ", ".join(f"{o['nom']} [{o['x']},{o['y']}] {o['etat']}" + (f" (piège : {o['genre']})" if self._trap(o) else "")
                                                  + (" [caché des joueurs]" if o["cache"] else "") for o in self.objects.values()))
+        for place in list(self.levels):          # characters on another map at the same time: where they are, for the GM
+            with self._at(place):
+                there = [f"{t['nom']} [{t['x']},{t['y']}] {self._zone_name(t)}{self._stands(t)}" + ("" if self._seen(t) else " [caché des joueurs]") for t in self.tokens.values()]
+            parts.append(f"sur l'autre lieu `{place}`, où sont aussi des personnages : " + ", ".join(there))
         told, self.alerts = list(dict.fromkeys(self.alerts)), []
-        text = "(carte : " + " ; ".join(parts) + ")" if parts else "(carte : aucun pion)"
+        text = (f"(carte `{self.place}` : " if self.levels else "(carte : ") + " ; ".join(parts) + ")" if parts else "(carte : aucun pion)"
         return text + "".join(f"\n(déplacement : {a})" for a in told)
 
     def prompt_section(self) -> str:
@@ -893,6 +1111,12 @@ class Board:
                 cells = sum((c - a + 1) * (d - b + 1) for a, b, c, d in item["cases"])
                 count = ("un seul élément" if len(item["cases"]) == 1 else f"{len(item['cases'])} endroits distincts") + (f", {cells} cases en tout" if cells > 1 else ", une case")
                 lines.append(f"  - {item['nom']} ({count}) : {where}" + (f". {item['note']}" if item.get("note") else ""))
+            for link in m.get("liens", []):       # where one goes down or up to another map: the players' screens offer it, the table moves them
+                test = link.get("test") if isinstance(link.get("test"), dict) else None
+                lines.append(f"  - passage vers `{link.get('vers')}` : {link.get('nom')} ({'monter' if link.get('sens') == 'haut' else 'descendre'}"
+                             + (f", {test.get('comp')} DD {test.get('dd')}, raté : chute" if test else "") + (", chute" if link.get("moyen") == "saut" else "")
+                             + (f" de {link.get('hauteur')} m" if test or link.get("moyen") == "saut" else "") + ") depuis "
+                             + ", ".join(f"[{c[0]},{c[1]}]" if len(c) == 2 else f"[{c[0]},{c[1]}] à [{c[2]},{c[3]}]" for c in link.get("cases", [])))
             for o in m.get("objets", []):         # the things of the place that change during the game
                 lines.append(f"  - objet « {o['nom']} » ({o['genre']}, {o.get('etat') or self.kinds().get(o['genre'], {}).get('defaut', '')}" + (", caché des joueurs" if o.get("cache") else "")
                              + f") en [{o['case'][0]},{o['case'][1]}]" + treasure.thing_note(o["genre"], o.get("note") or ""))

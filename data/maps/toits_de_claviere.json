@@ -268,5 +268,74 @@
     15
    ]
   }
+ ],
+ "liens": [
+  {
+   "nom": "échelle de la cour",
+   "en": "the yard ladder",
+   "cases": [
+    [
+     1,
+     15
+    ]
+   ],
+   "vers": "rues_de_claviere",
+   "arrivee": [
+    1,
+    15
+   ],
+   "sens": "bas",
+   "moyen": "echelle"
+  },
+  {
+   "nom": "gouttière de l'auberge",
+   "en": "the inn's drainpipe",
+   "cases": [
+    [
+     16,
+     9
+    ]
+   ],
+   "vers": "rues_de_claviere",
+   "arrivee": [
+    16,
+    9
+   ],
+   "sens": "bas",
+   "moyen": "gouttiere",
+   "test": {
+    "comp": "Athlétisme",
+    "dd": 10
+   },
+   "hauteur": 9
+  },
+  {
+   "nom": "le vide des ruelles et de la cour",
+   "en": "the drop into the alleys and the yard",
+   "cases": [
+    [
+     7,
+     0,
+     7,
+     15
+    ],
+    [
+     16,
+     0,
+     16,
+     15
+    ],
+    [
+     8,
+     8,
+     15,
+     11
+    ]
+   ],
+   "vers": "rues_de_claviere",
+   "sens": "bas",
+   "moyen": "saut",
+   "hauteur": 9
+  }
  ]
 }

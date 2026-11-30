@@ -94,7 +94,7 @@ data-l10n-title / -placeholder / -aria-label for the attributes; they are filled
   // a distance the table counts in metres, in the screen's units: num() the number, len() with its unit
   let units = "";
   try { units = localStorage.getItem("dnd-units") || ""; } catch { /* storage blocked */ }
-  const feet = units ? units === "ft" : lang === "en";          // this screen's choice in Settings, else feet in English and metres in French
+  let feet = units ? units === "ft" : lang === "en";          // this screen's choice in Settings, else feet in English and metres in French
   const num = m => feet ? String(Math.round(Number(m) / 1.5 * 5)) : Number(m).toLocaleString(lang === "en" ? "en-GB" : "fr-FR");
   const len = m => feet ? `${num(m)} ft` : `${num(m)} m`;
   window.t = t;
@@ -103,6 +103,10 @@ data-l10n-title / -placeholder / -aria-label for the attributes; they are filled
   window.L10N = {
     lang, tableLang, units, t, tn, rn, pn, proto, canon, rspell, num, len, apply, has: k => table()[k] != null,
     set(next) { try { localStorage.setItem(KEY, next); } catch { /* not kept */ } location.reload(); },
+    setUnits(next) {          // metres or feet, changed live: the next drawing of the page uses them
+      units = next || ""; feet = units ? units === "ft" : lang === "en"; this.units = units;
+      try { localStorage.setItem("dnd-units", units); } catch { /* not kept */ }
+    },
   };
   // the table of the language, before the rest of the page runs (a script written while the page is being read runs in order)
   if (tableLang !== lang) document.write(`<script src="/l10n/${tableLang}.js"><\/script><script>window.L10N_PROTO = window.L10N_TABLE;<\/script>`);

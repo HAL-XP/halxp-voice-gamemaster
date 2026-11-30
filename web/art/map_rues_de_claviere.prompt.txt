@@ -1,0 +1,8 @@
+The streets of Clavière, 30 Nov 2026, tools/paint_rues.py: the same blocks as map_toits_de_claviere.jpg, seen from the ground.
+1. Base: the rooftops' own painting, darkened and a little blurred (paint_rues.py sketch hybrid), so the roofs are the very same ones.
+2. The inn yard (facade, double door, bench, lanterns, flagstones): fal-ai/flux-pro/v1/fill over the street squares, seed 51 (candidate f1, prompt STREET_FILL); only its yard kept (sketch compose).
+3. FLUX Fill touches (fal-ai/flux-pro/v1/fill, prompts FILL of paint_rues.py): the jail courtyard and its hatch (flags), the closed striped stall (stall),
+   the overturned barrow (cart), four barrels (barrel), the drainpipe and its rain barrel (pipe).
+4. No cost: the alleys and the porch paved with strips of the yard's own painted stones, darker away from the lanterns, the courtyard darker (paint_rues.py finish).
+Then data/maps/rues_de_claviere.json fitted to the picture (row 8 of the yard is the inn's facade). Other candidates (FLUX image-to-image over drawn sketches,
+ControlNet) in runtime/rues/: they drifted from the grid or looked cartoonish.
