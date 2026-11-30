@@ -1,0 +1,243 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_chapelle_froide.jpg",
+ "sombre": true,
+ "arrivee": "porte de la chapelle",
+ "description": "L'ancien temple d'Ardéon, vu de haut, toit ôté : une grande salle de pierre grise ; au nord, un grand vitrail brisé et, devant lui, la statue du forgeron sans tête ; au milieu, l'autel en forme d'enclume où brûle une petite lampe de cuivre ; à l'ouest les couchages des Allumeurs, à l'est la cuisine de Frère Cendrin autour d'un foyer gravé ; deux portes de sacristie murées au nord ; la porte de la rue au sud.",
+ "zones": {
+  "porte de la chapelle": [
+   12,
+   15
+  ],
+  "nef": [
+   12,
+   11
+  ],
+  "autel": [
+   12,
+   8
+  ],
+  "pied de la statue": [
+   12,
+   5
+  ],
+  "dortoir des Allumeurs": [
+   4,
+   9
+  ],
+  "cuisine de Cendrin": [
+   18,
+   12
+  ],
+  "sous le vitrail brisé": [
+   10,
+   4
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "#.......o.....ooo.o..o##",
+  "#.o.oo................##",
+  "#.....................##",
+  "#....o................##",
+  "#..........oo.........##",
+  "#o.........oo.........##",
+  "#o....................##",
+  "#o.................ooo##",
+  "#......o...........ooo##",
+  "#.....................##",
+  "##########.....#########",
+  "##########.....#########"
+ ],
+ "decor": [
+  {
+   "nom": "grand vitrail brisé",
+   "cases": [
+    [
+     10,
+     1,
+     13,
+     3
+    ]
+   ],
+   "note": "des éclats de couleur au sol"
+  },
+  {
+   "nom": "autel en forme d'enclume",
+   "cases": [
+    [
+     11,
+     8,
+     12,
+     9
+    ]
+   ],
+   "note": "une petite lampe de cuivre allumée dessus"
+  },
+  {
+   "nom": "foyer gravé de Frère Cendrin",
+   "cases": [
+    [
+     19,
+     11,
+     21,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "deux portes de sacristie murées",
+   "cases": [
+    [
+     2,
+     2,
+     3,
+     3
+    ],
+    [
+     20,
+     2,
+     21,
+     3
+    ]
+   ]
+  },
+  {
+   "nom": "pierres et bancs épars",
+   "cases": [
+    [
+     2,
+     4,
+     8,
+     5
+    ],
+    [
+     14,
+     4,
+     21,
+     5
+    ],
+    [
+     5,
+     7,
+     5,
+     7
+    ]
+   ],
+   "note": "abri bas"
+  },
+  {
+   "nom": "chaises des Allumeurs",
+   "cases": [
+    [
+     1,
+     9,
+     1,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "porte de la rue",
+   "cases": [
+    [
+     10,
+     14,
+     14,
+     15
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de la chapelle",
+   "genre": "porte",
+   "case": [
+    10,
+    14
+   ],
+   "etat": "ouverte",
+   "taille": [
+    5,
+    1
+   ]
+  },
+  {
+   "nom": "statue sans tête",
+   "genre": "statue",
+   "case": [
+    12,
+    4
+   ],
+   "note": "un forgeron géant, sa tête de pierre gît à côté ; les mains ouvertes : le salut « Feu donné »"
+  },
+  {
+   "nom": "lampe de l'autel",
+   "genre": "lanterne",
+   "case": [
+    12,
+    8
+   ],
+   "note": "la flamme d'Ardéon, grosse comme un pouce ; Cendrin ne la laisse jamais s'éteindre",
+   "echelle": 0.7
+  },
+  {
+   "nom": "feu de Cendrin",
+   "genre": "feu",
+   "case": [
+    20,
+    11
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table de Cendrin",
+   "genre": "table ronde",
+   "case": [
+    18,
+    10
+   ]
+  },
+  {
+   "nom": "couchage de Pipette",
+   "genre": "couchage",
+   "case": [
+    3,
+    7
+   ]
+  },
+  {
+   "nom": "couchage des petits",
+   "genre": "couchage",
+   "case": [
+    4,
+    10
+   ],
+   "variante": "b"
+  },
+  {
+   "nom": "couchage du fond",
+   "genre": "couchage",
+   "case": [
+    3,
+    12
+   ],
+   "variante": "c"
+  },
+  {
+   "nom": "trappe de la crypte",
+   "genre": "trappe",
+   "case": [
+    13,
+    10
+   ],
+   "note": "près de l'autel, invisible au tier 1 ; elle servira au tier 4",
+   "cache": true
+  }
+ ]
+}

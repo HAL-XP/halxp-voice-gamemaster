@@ -1,0 +1,394 @@
+{
+ "nom": "Clavière, la Cité aux Mille Serrures",
+ "image": "/static/art/monde_claviere.jpg",
+ "aventures": [
+  "braise-1-la-nuit-des-mille-cles",
+  "braise-2-l-atelier-des-mille-tic-tac",
+  "braise-3-sous-les-cheminees",
+  "braise-4-la-cle-d-argent"
+ ],
+ "lieux": {
+  "colline": {
+   "nom": "La Colline des Clés",
+   "x": 0.45,
+   "y": 0.27,
+   "genre": "ville",
+   "note": "le haut de la ville : hôtels des riches, tièdes même l'hiver, et la Chancellerie des Clés aux toits d'argent ; sous elle, la Porte des Sept"
+  },
+  "maison_cles": {
+   "nom": "La Maison des Clés",
+   "x": 0.25,
+   "y": 0.4,
+   "genre": "ville",
+   "note": "le hall de la Guilde des Serruriers, rue des Pênes ; Maître Crochetout ; la Clé de Fer y était gardée"
+  },
+  "place": {
+   "nom": "Place des Lanternes",
+   "x": 0.5,
+   "y": 0.46,
+   "genre": "ville",
+   "note": "le cœur de la ville, cent réverbères, le kiosque à musique dans la fontaine sèche ; le Conseil des Clés s'y tient"
+  },
+  "carillon": {
+   "nom": "Le Carillon",
+   "x": 0.63,
+   "y": 0.33,
+   "genre": "ville",
+   "note": "le quartier des horlogers et de la Grande Horloge ; l'atelier de Dame Rouage"
+  },
+  "cheminees": {
+   "nom": "Les Cheminées",
+   "x": 0.33,
+   "y": 0.56,
+   "genre": "village",
+   "note": "le quartier des forges, pauvre et enfumé ; les Compagnons du Feu, Mère Tison ; dessous, les Conduits du Souffle"
+  },
+  "chapelle": {
+   "nom": "La Chapelle Froide",
+   "x": 0.37,
+   "y": 0.62,
+   "genre": "abbaye",
+   "note": "l'ancien temple d'Ardéon le Forgeron ; Frère Cendrin et sa petite flamme ; les Allumeurs y dorment"
+  },
+  "guet": {
+   "nom": "La Tour du Guet",
+   "x": 0.68,
+   "y": 0.61,
+   "genre": "ville",
+   "note": "la caserne et le cachot du Guet des Serrures ; la Capitaine Tourneclé"
+  },
+  "porte_matin": {
+   "nom": "Porte du Matin",
+   "x": 0.8,
+   "y": 0.52,
+   "genre": "route",
+   "note": "la porte de l'est, vers la Faille et son pont"
+  },
+  "porte_couchant": {
+   "nom": "Porte du Couchant",
+   "x": 0.16,
+   "y": 0.42,
+   "genre": "route",
+   "note": "la porte de l'ouest ; cet automne, la forêt est arrêtée juste devant"
+  },
+  "lisiere": {
+   "nom": "La Lisière",
+   "x": 0.06,
+   "y": 0.62,
+   "genre": "danger",
+   "note": "la Forêt qui Marche, collée aux remparts de l'ouest depuis un mois ; feuilles rouges en toute saison"
+  },
+  "faille": {
+   "nom": "La Faille",
+   "x": 0.86,
+   "y": 0.8,
+   "genre": "danger",
+   "note": "un ravin sec et profond qu'enjambe un pont de pierre ; on y « perd » les gens gênants"
+  },
+  "carrieres": {
+   "nom": "Les Carrières",
+   "x": 0.24,
+   "y": 0.06,
+   "genre": "village",
+   "note": "les carrières de pierre rouge et les vergers secs au nord de la ville"
+  },
+  "route_cendres": {
+   "nom": "La Route des Cendres",
+   "x": 0.52,
+   "y": 0.94,
+   "genre": "route",
+   "note": "la route du sud, qui monte vers les Hautes-Cendres et leurs volcans endormis"
+  }
+ },
+ "routes": [
+  {
+   "id": "maison-place",
+   "de": "maison_cles",
+   "a": "place",
+   "jours": 1,
+   "genre": "route",
+   "trace": [
+    [
+     0.38,
+     0.42
+    ]
+   ],
+   "note": "la rue des Pênes ; un quart d'heure"
+  },
+  {
+   "id": "place-colline",
+   "de": "place",
+   "a": "colline",
+   "jours": 1,
+   "genre": "route",
+   "trace": [
+    [
+     0.48,
+     0.38
+    ]
+   ],
+   "note": "la Grande Montée, en escaliers ; une demi-heure"
+  },
+  {
+   "id": "place-carillon",
+   "de": "place",
+   "a": "carillon",
+   "jours": 1,
+   "genre": "route",
+   "trace": [
+    [
+     0.57,
+     0.4
+    ]
+   ],
+   "note": "la rue du Carillon ; un quart d'heure"
+  },
+  {
+   "id": "place-cheminees",
+   "de": "place",
+   "a": "cheminees",
+   "jours": 1,
+   "genre": "route",
+   "trace": [
+    [
+     0.43,
+     0.52
+    ]
+   ],
+   "note": "la rue des Cheminées ; un quart d'heure"
+  },
+  {
+   "id": "cheminees-chapelle",
+   "de": "cheminees",
+   "a": "chapelle",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [],
+   "note": "deux ruelles"
+  },
+  {
+   "id": "carillon-guet",
+   "de": "carillon",
+   "a": "guet",
+   "jours": 1,
+   "genre": "route",
+   "trace": [
+    [
+     0.7,
+     0.46
+    ]
+   ]
+  },
+  {
+   "id": "guet-matin",
+   "de": "guet",
+   "a": "porte_matin",
+   "jours": 1,
+   "genre": "route",
+   "trace": []
+  },
+  {
+   "id": "maison-couchant",
+   "de": "maison_cles",
+   "a": "porte_couchant",
+   "jours": 1,
+   "genre": "route",
+   "trace": [],
+   "note": "la rue du Couchant"
+  },
+  {
+   "id": "couchant-lisiere",
+   "de": "porte_couchant",
+   "a": "lisiere",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [
+    [
+     0.11,
+     0.52
+    ]
+   ],
+   "note": "cent pas, et on est sous les arbres"
+  },
+  {
+   "id": "matin-faille",
+   "de": "porte_matin",
+   "a": "faille",
+   "jours": 1,
+   "genre": "route",
+   "trace": [
+    [
+     0.86,
+     0.64
+    ]
+   ],
+   "note": "le pont de la Faille"
+  },
+  {
+   "id": "colline-carrieres",
+   "de": "colline",
+   "a": "carrieres",
+   "jours": 1,
+   "genre": "route",
+   "trace": [
+    [
+     0.36,
+     0.14
+    ]
+   ],
+   "note": "par la porte des Carriers, au nord"
+  },
+  {
+   "id": "cheminees-cendres",
+   "de": "cheminees",
+   "a": "route_cendres",
+   "jours": 1,
+   "genre": "route",
+   "trace": [
+    [
+     0.46,
+     0.66
+    ],
+    [
+     0.49,
+     0.78
+    ],
+    [
+     0.5,
+     0.88
+    ]
+   ],
+   "note": "par la poterne du sud"
+  },
+  {
+   "id": "toits-chapelle-carillon",
+   "de": "chapelle",
+   "a": "carillon",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [
+    [
+     0.44,
+     0.55
+    ],
+    [
+     0.56,
+     0.44
+    ]
+   ],
+   "note": "par les toits : planches, gouttières, échelles d'allumeurs"
+  },
+  {
+   "id": "toits-guet-chapelle",
+   "de": "guet",
+   "a": "chapelle",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [
+    [
+     0.56,
+     0.62
+    ],
+    [
+     0.45,
+     0.64
+    ]
+   ],
+   "note": "par les toits, de la cour du Guet aux Cheminées"
+  },
+  {
+   "id": "conduits-cheminees-colline",
+   "de": "cheminees",
+   "a": "colline",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [
+    [
+     0.4,
+     0.45
+    ],
+    [
+     0.43,
+     0.35
+    ]
+   ],
+   "note": "par les Conduits du Souffle, sous la ville ; chaud"
+  },
+  {
+   "id": "conduits-colline-carillon",
+   "de": "colline",
+   "a": "carillon",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [
+    [
+     0.54,
+     0.28
+    ]
+   ],
+   "note": "le conduit de la Grande Horloge"
+  }
+ ],
+ "cartes": {
+  "plan": {
+   "nom": "Plan de Clavière",
+   "aspect": "un plan de fête vendu un sou sur la Place des Lanternes, colorié à la main, une clé dorée dans chaque coin",
+   "lieux": [
+    "colline",
+    "maison_cles",
+    "place",
+    "carillon",
+    "cheminees",
+    "guet",
+    "porte_matin",
+    "porte_couchant"
+   ],
+   "routes": [
+    "maison-place",
+    "place-colline",
+    "place-carillon",
+    "place-cheminees",
+    "carillon-guet",
+    "guet-matin",
+    "maison-couchant"
+   ],
+   "note": "Les quartiers, les grandes rues et les portes de la ville.",
+   "faux": "il montre un passage public par les jardins de la Chancellerie, fermé et gardé depuis vingt ans"
+  },
+  "allumeurs": {
+   "nom": "Plan des Allumeurs",
+   "aspect": "une planche de bois dessinée au charbon par Pipette, avec des petites croix pour les réverbères et des flèches pour les toits",
+   "lieux": [
+    "chapelle",
+    "cheminees",
+    "carillon",
+    "guet",
+    "maison_cles"
+   ],
+   "routes": [
+    "cheminees-chapelle",
+    "toits-chapelle-carillon",
+    "toits-guet-chapelle"
+   ],
+   "note": "Les chemins des enfants : par les toits, les gouttières et les arrière-cours."
+  },
+  "souffle": {
+   "nom": "Plan du Souffle",
+   "aspect": "une plaque de laiton arrachée à un tuyau, gravée des conduits ; sous la Colline, un cercle de sept points",
+   "lieux": [
+    "cheminees",
+    "colline",
+    "carillon"
+   ],
+   "routes": [
+    "conduits-cheminees-colline",
+    "conduits-colline-carillon"
+   ],
+   "note": "Les conduits qui tirent la chaleur d'en dessous vers la Colline et le Carillon."
+  }
+ },
+ "depart": {
+  "lieu": "maison_cles",
+  "cartes": []
+ }
+}

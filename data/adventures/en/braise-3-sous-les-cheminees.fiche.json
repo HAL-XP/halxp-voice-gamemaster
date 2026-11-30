@@ -1,0 +1,20 @@
+{
+ "accroche": "The forges won't catch anymore, and something eats the tools at night.",
+ "resume": "Third chapter of the Ember campaign, to play after \"The Workshop of a Thousand Ticks.\" The Chimneys, the blacksmiths' quarter, poor, smoky and warm-hearted, where the iron hasn't reddened for a year. A dwarf doyenne with an enormous laugh, a huge forge gone cold, and under the cobbles, galleries far older than the city.",
+ "duree": "Two sessions of an hour and a half",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  3,
+  4
+ ],
+ "ambiance": [
+  "City",
+  "Underground",
+  "Campaign"
+ ],
+ "image": "aventure_braise-3-sous-les-cheminees.jpg",
+ "cadrage": "50% 50%"
+}

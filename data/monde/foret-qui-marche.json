@@ -1,0 +1,310 @@
+{
+ "nom": "La Forêt qui Marche",
+ "image": "/static/art/monde_foret_qui_marche.jpg",
+ "aventures": [
+  "braise-5-la-lisiere-mouvante",
+  "braise-6-le-gue-sans-eau",
+  "braise-7-la-cour-d-automne",
+  "braise-8-le-labyrinthe-des-racines",
+  "braise-9-le-coeur-de-bois",
+  "braise-10-le-jardin-immobile"
+ ],
+ "lieux": {
+  "claviere": {
+   "nom": "Clavière",
+   "x": 0.87,
+   "y": 0.13,
+   "genre": "ville",
+   "note": "au-dehors, à l'est : la Cité aux Mille Serrures, qui s'éloigne chaque nuit"
+  },
+  "lisiere": {
+   "nom": "La Lisière Mouvante",
+   "x": 0.78,
+   "y": 0.3,
+   "genre": "danger",
+   "note": "la frange de la forêt qui arrache les clôtures en passant"
+  },
+  "ferme": {
+   "nom": "La Ferme des Mortier",
+   "x": 0.71,
+   "y": 0.36,
+   "genre": "village",
+   "note": "une ferme à moitié avalée en une nuit ; la famille Mortier"
+  },
+  "village": {
+   "nom": "Le Village-Racine",
+   "x": 0.58,
+   "y": 0.36,
+   "genre": "village",
+   "note": "les plateformes des Marcheurs ; l'Aïeule Bruyère et Tiloup"
+  },
+  "gue": {
+   "nom": "Le Gué Sans Eau",
+   "x": 0.8,
+   "y": 0.7,
+   "genre": "ruine",
+   "note": "une rivière bue par la forêt, un vieux pont, un troll poète, Mère Écorce dans son chêne mort"
+  },
+  "creux": {
+   "nom": "Le Creux des Araignées",
+   "x": 0.7,
+   "y": 0.55,
+   "genre": "danger",
+   "note": "toiles géantes, cocons, ettercaps"
+  },
+  "cloches": {
+   "nom": "La Clairière des Cloches",
+   "x": 0.64,
+   "y": 0.51,
+   "genre": "ruine",
+   "note": "des cloches de bronze aux branches ; on sonne pour être invité à la Cour"
+  },
+  "cour": {
+   "nom": "La Cour d'Automne",
+   "x": 0.42,
+   "y": 0.22,
+   "genre": "abbaye",
+   "note": "sous l'érable géant : la Reine Ambre et sa cour"
+  },
+  "chene": {
+   "nom": "La Clairière du Vieux Marcheur",
+   "x": 0.25,
+   "y": 0.45,
+   "genre": "ruine",
+   "note": "l'arbre le plus ancien, qui mène la marche, dort debout"
+  },
+  "labyrinthe": {
+   "nom": "Le Labyrinthe des Racines",
+   "x": 0.38,
+   "y": 0.55,
+   "genre": "danger",
+   "note": "le dédale de racines qui mène au Cœur-de-Bois"
+  },
+  "coeur": {
+   "nom": "Le Cœur-de-Bois",
+   "x": 0.45,
+   "y": 0.78,
+   "genre": "ruine",
+   "note": "le chêne creux du centre ; dans ses racines, la Clé de Sève"
+  },
+  "camp": {
+   "nom": "Le Camp de la Compagnie",
+   "x": 0.6,
+   "y": 0.74,
+   "genre": "danger",
+   "note": "les tentes et les chariots de poix de la Compagnie Taille-Haut"
+  },
+  "bois_noir": {
+   "nom": "Le Bois Noir",
+   "x": 0.12,
+   "y": 0.58,
+   "genre": "danger",
+   "note": "des arbres noirs sans feuilles ; le Comte Gris y retrouve un dragon"
+  },
+  "jardin": {
+   "nom": "Le Jardin Immobile",
+   "x": 0.88,
+   "y": 0.86,
+   "genre": "danger",
+   "note": "sur la première pente des Hautes-Cendres : le jardin gelé de Dame Lichen"
+  },
+  "pied": {
+   "nom": "Le Pied des Hautes-Cendres",
+   "x": 0.74,
+   "y": 0.93,
+   "genre": "route",
+   "note": "là où la forêt s'arrête : cendre noire, verre, et la route de Fondebrune"
+  }
+ },
+ "routes": [
+  {
+   "id": "claviere-lisiere",
+   "de": "claviere",
+   "a": "lisiere",
+   "jours": 1,
+   "genre": "route",
+   "trace": [],
+   "note": "une demi-journée à pied le premier jour, plus chaque nuit"
+  },
+  {
+   "id": "lisiere-ferme",
+   "de": "lisiere",
+   "a": "ferme",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "lisiere-village",
+   "de": "lisiere",
+   "a": "village",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [],
+   "note": "Tiloup connaît le chemin"
+  },
+  {
+   "id": "village-gue",
+   "de": "village",
+   "a": "gue",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "gue-creux",
+   "de": "gue",
+   "a": "creux",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [],
+   "note": "par le lit sec, vers le nord"
+  },
+  {
+   "id": "gue-cloches",
+   "de": "gue",
+   "a": "cloches",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "cloches-cour",
+   "de": "cloches",
+   "a": "cour",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [],
+   "note": "seulement pour les invités"
+  },
+  {
+   "id": "cour-chene",
+   "de": "cour",
+   "a": "chene",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "cour-labyrinthe",
+   "de": "cour",
+   "a": "labyrinthe",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "labyrinthe-coeur",
+   "de": "labyrinthe",
+   "a": "coeur",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [],
+   "note": "sous terre"
+  },
+  {
+   "id": "coeur-camp",
+   "de": "coeur",
+   "a": "camp",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "ferme-camp",
+   "de": "ferme",
+   "a": "camp",
+   "jours": 1,
+   "genre": "route",
+   "trace": [],
+   "note": "la route que la Compagnie a taillée à la hache"
+  },
+  {
+   "id": "gue-bois_noir",
+   "de": "gue",
+   "a": "bois_noir",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [],
+   "note": "le raccourci de la Carte du Comte"
+  },
+  {
+   "id": "bois_noir-coeur",
+   "de": "bois_noir",
+   "a": "coeur",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [],
+   "note": "le raccourci de la Carte du Comte"
+  },
+  {
+   "id": "coeur-pied",
+   "de": "coeur",
+   "a": "pied",
+   "jours": 1,
+   "genre": "route",
+   "trace": [],
+   "note": "le dernier pas de la forêt"
+  },
+  {
+   "id": "pied-jardin",
+   "de": "pied",
+   "a": "jardin",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [],
+   "note": "sur la cendre noire, hors de la forêt"
+  }
+ ],
+ "cartes": {
+  "saisons": {
+   "nom": "Carte des Saisons",
+   "aspect": "une grande écorce gravée par les Marcheurs, des encoches pour chaque nuit de marche",
+   "lieux": [
+    "lisiere",
+    "ferme",
+    "village",
+    "gue",
+    "creux",
+    "cloches",
+    "cour",
+    "chene",
+    "labyrinthe",
+    "coeur"
+   ],
+   "routes": [
+    "lisiere-ferme",
+    "lisiere-village",
+    "village-gue",
+    "gue-creux",
+    "gue-cloches",
+    "cloches-cour",
+    "cour-chene",
+    "cour-labyrinthe",
+    "labyrinthe-coeur"
+   ],
+   "note": "L'intérieur de la forêt, et où chaque lieu sera demain par rapport au dehors."
+  },
+  "comte": {
+   "nom": "Carte du Comte",
+   "aspect": "un vélin fin à l'encre verte, parfumé, d'une écriture élégante",
+   "lieux": [
+    "gue",
+    "bois_noir",
+    "coeur",
+    "cour"
+   ],
+   "routes": [
+    "gue-bois_noir",
+    "bois_noir-coeur",
+    "cloches-cour"
+   ],
+   "note": "Un raccourci du Gué au Cœur-de-Bois par le Bois Noir.",
+   "faux": "le raccourci mène tout droit au repaire de Sinople, le jeune dragon vert, dans le Bois Noir"
+  }
+ },
+ "depart": {
+  "lieu": "lisiere",
+  "cartes": []
+ }
+}

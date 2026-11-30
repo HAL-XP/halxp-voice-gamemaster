@@ -1,0 +1,20 @@
+{
+ "accroche": "Une invitation d'érable rouge, un banquet où rien n'est gratuit, et une reine qui répond par des questions.",
+ "resume": "Septième chapitre de la campagne de la Braise, à jouer après « Le Gué Sans Eau ». Au centre de la Forêt qui Marche, sous un érable grand comme une montagne, la Cour d'Automne donne sa fête : des tables chargées de fruits, une musique qui fait danser malgré soi, un bouffon qui triche à tous les jeux, et un chevalier d'écorce qui attend un adversaire digne de lui.",
+ "duree": "Une à deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  7,
+  8
+ ],
+ "ambiance": [
+  "Féerie",
+  "Intrigue",
+  "Campagne"
+ ],
+ "image": "aventure_braise-7-la-cour-d-automne.jpg",
+ "cadrage": "50% 50%"
+}

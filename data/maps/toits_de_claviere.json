@@ -1,0 +1,242 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_toits_de_claviere.jpg",
+ "sombre": true,
+ "arrivee": "haut de l'échelle",
+ "description": "Les toits de Clavière, vus de haut, avant l'aube : trois pâtés de maisons aux toits de tuiles rouges séparés par deux ruelles (le vide), une planche jetée sur la ruelle de l'ouest tout au nord, de grosses cheminées carrées, des pignons qui tombent d'un étage sur des toits plus bas, des pigeons partout ; à l'est, la cheminée du Matou, et plus bas sur le toit, le nid de Gaspard.",
+ "zones": {
+  "haut de l'échelle": [
+   1,
+   14
+  ],
+  "toits de l'ouest": [
+   4,
+   7
+  ],
+  "bout de la planche (ouest)": [
+   6,
+   2
+  ],
+  "bout de la planche (est)": [
+   8,
+   2
+  ],
+  "toit des pigeonniers": [
+   10,
+   7
+  ],
+  "faîte du milieu": [
+   12,
+   7
+  ],
+  "bord de la petite ruelle": [
+   15,
+   13
+  ],
+  "cheminée du Matou": [
+   21,
+   5
+  ],
+  "nid de Gaspard": [
+   20,
+   11
+  ],
+  "toits de l'est": [
+   18,
+   10
+  ],
+  "faîte de la cheminée": [
+   20,
+   3
+  ]
+ },
+ "grille": [
+  ".......x........x.......",
+  ".......x........x.......",
+  ".......o........x.......",
+  "..##...x........x...oo..",
+  "..##...x...##...x...oo..",
+  ".......x...##...x.......",
+  ".......x........x.......",
+  ".......x........x.......",
+  ".......x........xooooooo",
+  ".......x........x.......",
+  ".......xoooooooox.......",
+  ".......xoooooooox.......",
+  ".......x........x.......",
+  "..##...x........x.......",
+  "..##...x........x.......",
+  ".......x........x......."
+ ],
+ "decor": [
+  {
+   "nom": "ruelle de l'ouest",
+   "cases": [
+    [
+     7,
+     0,
+     7,
+     15
+    ]
+   ],
+   "note": "trois étages plus bas ; la planche la franchit sur la ligne 2"
+  },
+  {
+   "nom": "petite ruelle de l'est",
+   "cases": [
+    [
+     16,
+     0,
+     16,
+     15
+    ]
+   ],
+   "note": "on la saute : Athlétisme 10"
+  },
+  {
+   "nom": "cheminées carrées",
+   "cases": [
+    [
+     2,
+     3,
+     3,
+     4
+    ],
+    [
+     11,
+     4,
+     12,
+     5
+    ],
+    [
+     2,
+     13,
+     3,
+     14
+    ]
+   ]
+  },
+  {
+   "nom": "cheminée du Matou",
+   "cases": [
+    [
+     20,
+     3,
+     21,
+     4
+    ]
+   ],
+   "note": "on y grimpe"
+  },
+  {
+   "nom": "pignons : on descend d'un étage sur le toit d'en dessous",
+   "cases": [
+    [
+     8,
+     10,
+     15,
+     11
+    ],
+    [
+     17,
+     8,
+     23,
+     8
+    ]
+   ],
+   "note": "terrain difficile ; une échelle au milieu"
+  },
+  {
+   "nom": "nid de Gaspard, brindilles et couvertures",
+   "cases": [
+    [
+     19,
+     11,
+     21,
+     13
+    ]
+   ]
+  },
+  {
+   "nom": "toits de tuiles rouges",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     15
+    ]
+   ],
+   "note": "les faîtes sont glissants"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "planche",
+   "genre": "corde",
+   "case": [
+    7,
+    2
+   ],
+   "note": "une planche jetée sur la ruelle ; Acrobaties 10 pour y courir ; raté, chute de trois mètres sur un appentis (un dé six)",
+   "peint": true
+  },
+  {
+   "nom": "tuiles neuves",
+   "genre": "fosse cachée",
+   "case": [
+    12,
+    8
+   ],
+   "note": "un puits de lumière bouché d'une bâche goudronnée, chute de trois mètres dans un grenier ; indice : tuiles d'une autre couleur, aucun pigeon dessus (Perception 12) ; Gaspard le sait"
+  },
+  {
+   "nom": "filet du Matou",
+   "genre": "filet piégé",
+   "case": [
+    18,
+    10
+   ],
+   "note": "un fil à la cheville, un filet à pigeons roulé au-dessus (Perception 11) ; on peut y faire passer les poursuivants"
+  },
+  {
+   "nom": "nid de Gaspard",
+   "genre": "couchage",
+   "case": [
+    19,
+    12
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "pigeonnier",
+   "genre": "caisse",
+   "case": [
+    10,
+    4
+   ]
+  },
+  {
+   "nom": "pigeonnier du sud",
+   "genre": "caisse",
+   "case": [
+    14,
+    13
+   ],
+   "variante": "b"
+  },
+  {
+   "nom": "échelle de la cour",
+   "genre": "echelle",
+   "case": [
+    1,
+    15
+   ]
+  }
+ ]
+}

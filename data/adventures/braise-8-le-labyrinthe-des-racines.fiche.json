@@ -1,0 +1,20 @@
+{
+ "accroche": "Un arbre qui a oublié pourquoi il marche, et quatre grilles de racines sous la terre.",
+ "resume": "Huitième chapitre de la campagne de la Braise, à jouer après « La Cour d'Automne ». Deux épreuves pour la Reine des fées : rendre sa mémoire au plus vieil arbre de la forêt, dans une clairière où chantent des oiseaux, puis descendre dans un dédale de racines vivantes, de grilles et de vieilles statues, jusqu'au cœur de la forêt.",
+ "duree": "Deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  8,
+  9
+ ],
+ "ambiance": [
+  "Féerie",
+  "Souterrain",
+  "Campagne"
+ ],
+ "image": "aventure_braise-8-le-labyrinthe-des-racines.jpg",
+ "cadrage": "50% 50%"
+}

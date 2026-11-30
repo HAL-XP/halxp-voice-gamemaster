@@ -1,0 +1,20 @@
+{
+ "accroche": "Une ville de mille serrures, une fête, et une clé qu'on vous confie pour la nuit.",
+ "resume": "Clavière, la Cité aux Mille Serrures, fête la Nuit des Mille Clés : on promène dans les rues la vieille Clé de Fer de la Guilde des Serruriers, puis, à minuit, toute la ville éteint ses lumières. La Guilde manque de bras et cherche des gens courageux pour escorter la clé et garder sa salle du coffre jusqu'à l'aube. Dix pièces d'or chacun, et l'honneur de la ville.",
+ "duree": "Une à deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  1,
+  2
+ ],
+ "ambiance": [
+  "Ville",
+  "Aventure",
+  "Campagne"
+ ],
+ "image": "aventure_braise-1-la-nuit-des-mille-cles.jpg",
+ "cadrage": "50% 50%"
+}

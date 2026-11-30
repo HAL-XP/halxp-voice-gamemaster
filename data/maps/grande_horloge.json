@@ -1,0 +1,193 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_grande_horloge.jpg",
+ "sombre": true,
+ "arrivee": "haut de l'escalier",
+ "description": "La salle des rouages en haut de la tour, vue de haut : un plancher de bois, une immense roue dentée couchée au nord-ouest, des passerelles de planches pâles ; au nord, contre le mur, le cœur de l'horloge, un petit coffre de cuivre à cadran ; le grand balancier passe et repasse au milieu de la salle d'ouest en est ; l'escalier arrive au sud-ouest ; le mur est est l'envers de l'immense cadran de verre, avec une vitre à charnière, et dehors, les deux grandes aiguilles au-dessus du vide.",
+ "zones": {
+  "haut de l'escalier": [
+   5,
+   13
+  ],
+  "palier de l'escalier": [
+   5,
+   11
+  ],
+  "passerelle de l'ouest": [
+   10,
+   2
+  ],
+  "cœur de l'horloge": [
+   13,
+   3
+  ],
+  "devant le cœur": [
+   14,
+   3
+  ],
+  "sur le balancier": [
+   11,
+   8
+  ],
+  "roues du sud": [
+   8,
+   12
+  ],
+  "derrière le cadran": [
+   20,
+   8
+  ],
+  "grande aiguille": [
+   22,
+   7
+  ],
+  "petite aiguille": [
+   22,
+   10
+  ]
+ },
+ "grille": [
+  "########################",
+  "#..oooo......oo..o...#xx",
+  "#.ooooooo....oo......#xx",
+  "#oooooooo............#xx",
+  "#ooooooooo...........#xx",
+  "#ooooooooo.........o.#xx",
+  "#oooooooo............#xx",
+  "#.ooooooo............#oo",
+  "#.oooooo..............ox",
+  "#...oo...............#ox",
+  "#....................#oo",
+  "#oooo................#xx",
+  "#oooo................#xx",
+  "#oooo..............o.#xx",
+  "#oooo................#xx",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "chemin du grand balancier",
+   "cases": [
+    [
+     5,
+     7,
+     20,
+     8
+    ]
+   ],
+   "note": "à la fin de chaque round, il passe : Dextérité DD 13 ou poussé de trois mètres et À terre (le MJ le joue)"
+  },
+  {
+   "nom": "immense roue dentée couchée",
+   "cases": [
+    [
+     1,
+     1,
+     9,
+     9
+    ]
+   ],
+   "note": "terrain difficile"
+  },
+  {
+   "nom": "le cœur de l'horloge, coffre de cuivre au petit cadran",
+   "cases": [
+    [
+     13,
+     1,
+     14,
+     2
+    ]
+   ]
+  },
+  {
+   "nom": "envers du grand cadran de verre",
+   "cases": [
+    [
+     21,
+     1,
+     21,
+     14
+    ]
+   ],
+   "note": "la ville au clair de lune, très bas ; une vitre à charnière"
+  },
+  {
+   "nom": "les deux grandes aiguilles, au-dessus du vide",
+   "cases": [
+    [
+     22,
+     7,
+     23,
+     8
+    ],
+    [
+     22,
+     9,
+     23,
+     10
+    ]
+   ],
+   "note": "quarante mètres au-dessus de la place"
+  },
+  {
+   "nom": "le vide derrière le cadran",
+   "cases": [
+    [
+     22,
+     1,
+     23,
+     14
+    ]
+   ]
+  },
+  {
+   "nom": "escalier en colimaçon",
+   "cases": [
+    [
+     1,
+     11,
+     4,
+     14
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "cœur de l'horloge",
+   "genre": "coffre",
+   "case": [
+    13,
+    1
+   ],
+   "etat": "verrouillé",
+   "taille": [
+    2,
+    2
+   ],
+   "note": "pas de serrure : s'ouvre quand on met les deux aiguilles de son petit cadran sur minuit ; une mauvaise heure fait sonner la cloche (Constitution 10 ou Assourdi une minute) ; dedans, la vraie Clé d'Airain",
+   "peint": true
+  },
+  {
+   "nom": "vitre du cadran",
+   "genre": "porte",
+   "case": [
+    21,
+    8
+   ],
+   "note": "une vitre à charnière ; dehors, les aiguilles, à quarante mètres au-dessus de la place"
+  },
+  {
+   "nom": "levier du balancier",
+   "genre": "levier",
+   "case": [
+    10,
+    3
+   ],
+   "note": "bloque le balancier (et arrête l'horloge : tout le Carillon le remarque)",
+   "echelle": 0.8
+  }
+ ]
+}

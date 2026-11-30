@@ -1,0 +1,20 @@
+{
+ "accroche": "Les forges ne prennent plus, et quelque chose mange les outils la nuit.",
+ "resume": "Troisième chapitre de la campagne de la Braise, à jouer après « L'Atelier des Mille Tic-Tac ». Les Cheminées, quartier des forgerons, pauvre, enfumé et chaleureux, où le fer ne rougit plus depuis un an. Une doyenne naine au rire énorme, une forge immense devenue froide, et sous les pavés, des galeries bien plus vieilles que la ville.",
+ "duree": "Deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  3,
+  4
+ ],
+ "ambiance": [
+  "Ville",
+  "Souterrain",
+  "Campagne"
+ ],
+ "image": "aventure_braise-3-sous-les-cheminees.jpg",
+ "cadrage": "50% 50%"
+}

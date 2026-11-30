@@ -1,0 +1,318 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_village_racine.jpg",
+ "sombre": true,
+ "arrivee": "plateforme de l'ouest",
+ "description": "Le village des Marcheurs, vu de haut, au niveau des plateformes, très haut dans les arbres : quatre plateformes de bois autour de troncs énormes ; au sud-ouest la plateforme du monte-charge et ses leviers ; au nord-ouest la place du conseil au pied du plus gros tronc ; au nord, la cabane de l'Aïeule Bruyère ; à l'est, les cabanes et la réserve ; deux longs ponts de planches se croisent au milieu, un troisième descend au sud-est ; entre les plateformes, le vide (vingt mètres jusqu'au sol).",
+ "zones": {
+  "plateforme de l'ouest": [
+   8,
+   13
+  ],
+  "devant les leviers": [
+   6,
+   12
+  ],
+  "trappe de la nacelle": [
+   4,
+   13
+  ],
+  "dans la nacelle": [
+   4,
+   14
+  ],
+  "pont de l'ouest": [
+   10,
+   8
+  ],
+  "place du conseil": [
+   6,
+   5
+  ],
+  "bancs du conseil": [
+   7,
+   3
+  ],
+  "pont du nord": [
+   12,
+   7
+  ],
+  "cabane de Bruyère": [
+   14,
+   3
+  ],
+  "pont de l'est": [
+   15,
+   14
+  ],
+  "cabanes": [
+   17,
+   11
+  ],
+  "réserve": [
+   21,
+   12
+  ]
+ },
+ "grille": [
+  "xx###xxxxxxxx.###xxx####",
+  "xx###xxxxxxx.....xxx####",
+  "xx###..xxxx.......xx####",
+  "x.###....xxx.o...xxx####",
+  "x........xxxoo..xxxx####",
+  "x......oooxooxxxxxxx####",
+  "xx......ooooxxxxxx..####",
+  "xxxxxxxxxxooooxx.#######",
+  "xxxxxxxxxooxxooo.####..x",
+  "xxxxx...ooxxxxx..####..x",
+  "xxxx....o.xxxxx........x",
+  "xxx....oo..xxxx........x",
+  "xxx........xxxxxo.....xx",
+  "xxx........xxxxoox..xxxx",
+  "xxxx......xxxxooxxxxxxxx",
+  "xxxxxx..xxxxxooxxxxxxxxx"
+ ],
+ "decor": [
+  {
+   "nom": "ponts de planches suspendus",
+   "cases": [
+    [
+     7,
+     4,
+     15,
+     9
+    ],
+    [
+     7,
+     3,
+     14,
+     12
+    ],
+    [
+     13,
+     12,
+     17,
+     15
+    ]
+   ],
+   "note": "ils tanguent : terrain difficile"
+  },
+  {
+   "nom": "troncs énormes",
+   "cases": [
+    [
+     2,
+     0,
+     4,
+     3
+    ],
+    [
+     14,
+     0,
+     16,
+     0
+    ],
+    [
+     20,
+     0,
+     23,
+     7
+    ]
+   ]
+  },
+  {
+   "nom": "cabane des réserves",
+   "cases": [
+    [
+     17,
+     7,
+     20,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "le vide",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     15
+    ]
+   ],
+   "note": "vingt mètres jusqu'au sol de la forêt"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "levier du frein",
+   "genre": "levier",
+   "case": [
+    5,
+    11
+   ],
+   "etat": "baissé",
+   "note": "serré ; le lever le desserre"
+  },
+  {
+   "nom": "levier du contrepoids",
+   "genre": "levier",
+   "case": [
+    6,
+    11
+   ],
+   "note": "tenu ; le baisser le lâche : le frein d'abord, toujours"
+  },
+  {
+   "nom": "levier de la nacelle",
+   "genre": "levier",
+   "case": [
+    7,
+    11
+   ],
+   "etat": "baissé",
+   "note": "en bas ; le lever fait monter la nacelle (raconté par le MJ)"
+  },
+  {
+   "nom": "trappe de la nacelle",
+   "genre": "trappe",
+   "case": [
+    4,
+    13
+   ],
+   "note": "l'ouverture du plancher où passe la nacelle ; libre quand le frein est desserré et le contrepoids lâché ; le levier de la nacelle la fait alors monter ou descendre (raconté par le MJ)",
+   "condition": {
+    "si": {
+     "levier du frein": "levé",
+     "levier du contrepoids": "baissé"
+    },
+    "alors": "ouverte",
+    "sinon": "fermée"
+   }
+  },
+  {
+   "nom": "nacelle qui lâche",
+   "genre": "fosse cachée",
+   "case": [
+    4,
+    14
+   ],
+   "taille": [
+    1,
+    1
+   ],
+   "note": "le contrepoids lâché alors que le frein est encore serré arrache la nacelle : elle tombe avec qui est dedans ; indice : le frein grince quand on touche au contrepoids, et l'Aïeule Bruyère dit « Le frein d'abord, toujours » (Investigation 12 sur le mécanisme)",
+   "manuel": true,
+   "condition": {
+    "si": {
+     "levier du frein": "baissé",
+     "levier du contrepoids": "baissé"
+    },
+    "alors": "déclenché"
+   }
+  },
+  {
+   "nom": "planche du pont de l'ouest",
+   "genre": "filet piégé",
+   "case": [
+    9,
+    9
+   ],
+   "note": "contre les bêtes qui montent ; indice : un fil fin en travers des planches, un filet roulé sous le pont (Perception 11) ; Tiloup le connaît"
+  },
+  {
+   "nom": "plancher de la réserve",
+   "genre": "fosse à pieux",
+   "case": [
+    21,
+    11
+   ],
+   "taille": [
+    1,
+    1
+   ],
+   "note": "une trappe à bêtes ; indice : planches neuves sans clous, odeur de résine (Investigation 15) ; Tiloup jure que non, puis manque d'y tomber"
+  },
+  {
+   "nom": "pont de l'ouest",
+   "genre": "corde",
+   "case": [
+    8,
+    10
+   ],
+   "note": "on peut le couper : qui est dessus tombe (vingt mètres, à éviter) ou s'y accroche (Athlétisme 14)",
+   "echelle": 0.7
+  },
+  {
+   "nom": "pont du nord",
+   "genre": "corde",
+   "case": [
+    12,
+    7
+   ],
+   "echelle": 0.7
+  },
+  {
+   "nom": "pont de l'est",
+   "genre": "corde",
+   "case": [
+    15,
+    13
+   ],
+   "echelle": 0.7
+  },
+  {
+   "nom": "coffre de Bruyère",
+   "genre": "coffre",
+   "case": [
+    16,
+    3
+   ],
+   "note": "ses écorces gravées : la Carte des Saisons"
+  },
+  {
+   "nom": "lanterne de la place",
+   "genre": "lanterne",
+   "case": [
+    4,
+    6
+   ]
+  },
+  {
+   "nom": "lanterne de Bruyère",
+   "genre": "lanterne",
+   "case": [
+    13,
+    2
+   ],
+   "variante": "b"
+  },
+  {
+   "nom": "lanterne des cabanes",
+   "genre": "lanterne",
+   "case": [
+    18,
+    12
+   ],
+   "variante": "c"
+  },
+  {
+   "nom": "paniers",
+   "genre": "caisse",
+   "case": [
+    22,
+    11
+   ]
+  },
+  {
+   "nom": "banc du conseil",
+   "genre": "banc",
+   "case": [
+    5,
+    3
+   ]
+  }
+ ]
+}

@@ -1,0 +1,336 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_forge_des_compagnons.jpg",
+ "sombre": true,
+ "arrivee": "grandes portes",
+ "description": "La grande forge des Compagnons du Feu, vue de haut, toit ôté : une halle de pierre noire ; au nord, les grandes portes entre deux foyers et deux bancs, des tas de charbon au nord-est ; au milieu, le grand foyer rond, sa grille et, dessous, un puits tiède et une trappe de fer neuve ; à l'ouest, les râteliers et un foyer creux ; à l'est, la grande cuve de trempe vide et sèche ; au sud, trois foyers dans le mur et des caisses de fers.",
+ "zones": {
+  "grandes portes": [
+   11,
+   2
+  ],
+  "milieu de la forge": [
+   14,
+   11
+  ],
+  "grand foyer": [
+   9,
+   11
+  ],
+  "grille du grand foyer": [
+   12,
+   10
+  ],
+  "fond du puits": [
+   12,
+   8
+  ],
+  "râteliers": [
+   3,
+   5
+  ],
+  "cuve de trempe": [
+   18,
+   8
+  ],
+  "enclume de Mère Tison": [
+   8,
+   11
+  ]
+ },
+ "grille": [
+  "###########..###########",
+  "###########..###########",
+  "#....oo.oo....oo.oo.ooo#",
+  "#....oo.............ooo#",
+  "#oo.................ooo#",
+  "#oo.................ooo#",
+  "#oo.......oooo...oooooo#",
+  "#oo..ooo..oooo...oooooo#",
+  "#....ooo..oooo...ooo...#",
+  "#....ooo..oooo...ooo...#",
+  "#o........oooo...ooo..o#",
+  "#o....................o#",
+  "#......................#",
+  "#....oo.oo.oooooooo....#",
+  "#....oo.oo.oooooooo....#",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "grand foyer rond, sa grille au milieu",
+   "cases": [
+    [
+     10,
+     6,
+     13,
+     10
+    ]
+   ],
+   "note": "par la grille montent les oxydeurs et les scarabées ; dessous, un puits tiède et la trappe de la Chancellerie"
+  },
+  {
+   "nom": "foyers éteints",
+   "cases": [
+    [
+     5,
+     2,
+     6,
+     3
+    ],
+    [
+     14,
+     2,
+     15,
+     2
+    ],
+    [
+     5,
+     13,
+     6,
+     14
+    ],
+    [
+     11,
+     13,
+     13,
+     14
+    ],
+    [
+     17,
+     13,
+     18,
+     14
+    ]
+   ],
+   "note": "ils reprennent si la vanne des Cheminées est ouverte"
+  },
+  {
+   "nom": "foyer creux de l'ouest",
+   "cases": [
+    [
+     5,
+     7,
+     7,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "râteliers d'outils",
+   "cases": [
+    [
+     1,
+     4,
+     2,
+     7
+    ]
+   ],
+   "note": "marteaux, tenailles, ciseaux"
+  },
+  {
+   "nom": "cuve de trempe vide et sèche",
+   "cases": [
+    [
+     17,
+     6,
+     19,
+     10
+    ]
+   ],
+   "note": "on y descend : terrain difficile, abri"
+  },
+  {
+   "nom": "tas de charbon",
+   "cases": [
+    [
+     20,
+     2,
+     22,
+     7
+    ]
+   ]
+  },
+  {
+   "nom": "bancs et caisses de fers",
+   "cases": [
+    [
+     8,
+     2,
+     9,
+     2
+    ],
+    [
+     17,
+     2,
+     18,
+     2
+    ],
+    [
+     1,
+     10,
+     1,
+     11
+    ],
+    [
+     22,
+     10,
+     22,
+     11
+    ],
+    [
+     8,
+     13,
+     9,
+     14
+    ],
+    [
+     14,
+     13,
+     16,
+     14
+    ]
+   ],
+   "note": "abri bas"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "grandes portes",
+   "genre": "porte",
+   "case": [
+    11,
+    1
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ]
+  },
+  {
+   "nom": "foyer du nord-ouest",
+   "genre": "feu",
+   "case": [
+    5,
+    2
+   ],
+   "etat": "éteint",
+   "taille": [
+    2,
+    2
+   ],
+   "note": "reprend si la vanne des Cheminées est ouverte"
+  },
+  {
+   "nom": "foyer du nord",
+   "genre": "feu",
+   "case": [
+    14,
+    2
+   ],
+   "etat": "éteint",
+   "taille": [
+    2,
+    1
+   ]
+  },
+  {
+   "nom": "foyer du sud-ouest",
+   "genre": "feu",
+   "case": [
+    5,
+    13
+   ],
+   "etat": "éteint",
+   "taille": [
+    2,
+    2
+   ]
+  },
+  {
+   "nom": "grand foyer",
+   "genre": "feu",
+   "case": [
+    11,
+    13
+   ],
+   "etat": "éteint",
+   "taille": [
+    3,
+    2
+   ],
+   "note": "le plus grand des foyers ; reprend si la vanne des Cheminées est ouverte"
+  },
+  {
+   "nom": "foyer du sud-est",
+   "genre": "feu",
+   "case": [
+    17,
+    13
+   ],
+   "etat": "éteint",
+   "taille": [
+    2,
+    2
+   ]
+  },
+  {
+   "nom": "grille du grand foyer",
+   "genre": "trappe",
+   "case": [
+    12,
+    8
+   ],
+   "note": "par là montent les oxydeurs et les scarabées ; dessous, un puits tiède",
+   "peint": true
+  },
+  {
+   "nom": "trappe de la Chancellerie",
+   "genre": "trappe",
+   "case": [
+    12,
+    9
+   ],
+   "etat": "verrouillée",
+   "note": "au fond du puits ; cadenas au sceau de la petite clé d'argent ; crochetage 13 ou Force 15 (Mère Tison a avantage) ; dessous, l'échelle des conduits (lieu conduits_du_souffle)",
+   "echelle": 0.8
+  },
+  {
+   "nom": "dent du cadenas",
+   "genre": "aiguille empoisonnée",
+   "case": [
+    12,
+    9
+   ],
+   "note": "indice : petit trou brillant près du trou de la clé (Perception 15) ; Mère Tison : « La Chancellerie, elle met toujours une dent dans ses serrures »"
+  },
+  {
+   "nom": "tas de vieux fers",
+   "genre": "caisse",
+   "case": [
+    3,
+    12
+   ],
+   "note": "à jeter aux oxydeurs : ils s'arrêtent pour manger"
+  },
+  {
+   "nom": "tabouret",
+   "genre": "chaise",
+   "case": [
+    9,
+    9
+   ]
+  },
+  {
+   "nom": "tabouret renversé",
+   "genre": "chaise",
+   "case": [
+    15,
+    10
+   ],
+   "etat": "brisée"
+  }
+ ]
+}

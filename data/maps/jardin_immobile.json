@@ -1,0 +1,338 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_jardin_immobile.jpg",
+ "sombre": true,
+ "arrivee": "seuil du jardin",
+ "description": "Sur la première pente des Hautes-Cendres, un jardin de pierre grise et de givre, vu de haut, la nuit : un dallage givré entre des haies mortes et des rochers, des arbres morts ; des bêtes changées en statues (un renard, un cerf, une créature, une hure de sanglier) ; un bassin rond à sec ; un escalier qui monte au nord-ouest ; au nord-est, contre un haut mur, la serre de verre noir où luit une lueur chaude, le trône d'Escarbille ; le coffre en pots de Sinople au milieu ; un réverbère ; on entre au sud-ouest par une grille de fer.",
+ "zones": {
+  "seuil du jardin": [
+   7,
+   15
+  ],
+  "allée": [
+   11,
+   9
+  ],
+  "bassin sec": [
+   8,
+   10
+  ],
+  "coin du nord-ouest": [
+   5,
+   5
+  ],
+  "coin du nord-est": [
+   18,
+   6
+  ],
+  "coin du sud-ouest": [
+   4,
+   11
+  ],
+  "coin du sud-est": [
+   17,
+   12
+  ],
+  "dans la serre": [
+   15,
+   4
+  ],
+  "devant le trône": [
+   16,
+   5
+  ],
+  "coffre de Sinople": [
+   13,
+   12
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "########################",
+  "######oooo##############",
+  "######oooo#####.########",
+  "####o.oooo...##..#.#####",
+  "####o.o.......#.##.#####",
+  "###o...........oo..##o##",
+  "##o..#..........#..#.###",
+  "##o....ooo..........o###",
+  "##.....ooo..........####",
+  "####..........oo....####",
+  "######.............#####",
+  "#######....##....#######",
+  "#######..#.......#######",
+  "######...###############"
+ ],
+ "decor": [
+  {
+   "nom": "serre de verre noir, une lueur chaude dedans",
+   "cases": [
+    [
+     14,
+     2,
+     17,
+     6
+    ]
+   ],
+   "note": "Escarbille dort sur un trône de racines mortes, enchaînée de lierre"
+  },
+  {
+   "nom": "bassin rond à sec, fond de verre noir",
+   "cases": [
+    [
+     7,
+     9,
+     9,
+     10
+    ]
+   ]
+  },
+  {
+   "nom": "bêtes changées en pierre",
+   "cases": [
+    [
+     5,
+     8,
+     5,
+     8
+    ],
+    [
+     16,
+     8,
+     16,
+     8
+    ],
+    [
+     19,
+     8,
+     19,
+     8
+    ],
+    [
+     11,
+     13,
+     12,
+     13
+    ]
+   ],
+   "note": "elles se réveillent avec les braseros, affolées, et s'enfuient"
+  },
+  {
+   "nom": "escalier de pierre vers les rochers",
+   "cases": [
+    [
+     6,
+     3,
+     9,
+     6
+    ]
+   ],
+   "note": "terrain difficile"
+  },
+  {
+   "nom": "grille de fer de l'entrée",
+   "cases": [
+    [
+     6,
+     13,
+     9,
+     15
+    ]
+   ]
+  },
+  {
+   "nom": "haies mortes et rochers givrés",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     3,
+     15
+    ],
+    [
+     20,
+     5,
+     23,
+     15
+    ]
+   ]
+  },
+  {
+   "nom": "dallage givré",
+   "cases": [
+    [
+     4,
+     6,
+     19,
+     14
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "brasero du nord-ouest",
+   "genre": "brasier",
+   "case": [
+    5,
+    6
+   ],
+   "etat": "éteint",
+   "note": "allumer un brasero brise l'immobilité dans son quart du jardin : les arbres pétrifiés s'y réveillent et se battent contre la sorcière ; Escarbille retrouve un peu de lumière à chaque brasero"
+  },
+  {
+   "nom": "brasero du nord-est",
+   "genre": "brasier",
+   "case": [
+    18,
+    7
+   ],
+   "etat": "éteint"
+  },
+  {
+   "nom": "brasero du sud-ouest",
+   "genre": "brasier",
+   "case": [
+    3,
+    10
+   ],
+   "etat": "éteint"
+  },
+  {
+   "nom": "brasero du sud-est",
+   "genre": "brasier",
+   "case": [
+    18,
+    12
+   ],
+   "etat": "éteint"
+  },
+  {
+   "nom": "statue de bête (renard)",
+   "genre": "statue",
+   "case": [
+    5,
+    8
+   ],
+   "note": "de vraies bêtes changées en pierre ; elles se réveillent avec les braseros, affolées, et s'enfuient",
+   "peint": true
+  },
+  {
+   "nom": "statue de bête (créature)",
+   "genre": "statue",
+   "case": [
+    16,
+    8
+   ],
+   "peint": true
+  },
+  {
+   "nom": "statue de bête (sanglier)",
+   "genre": "statue",
+   "case": [
+    19,
+    8
+   ],
+   "peint": true
+  },
+  {
+   "nom": "statue de bête (cerf)",
+   "genre": "statue",
+   "case": [
+    11,
+    13
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "trône de racines mortes",
+   "genre": "statue",
+   "case": [
+    16,
+    4
+   ],
+   "note": "Escarbille y dort, enchaînée de lierre (une action pour couper, Force 12)",
+   "peint": true
+  },
+  {
+   "nom": "porte de la serre",
+   "genre": "porte",
+   "case": [
+    15,
+    6
+   ],
+   "etat": "fermée"
+  },
+  {
+   "nom": "verrière de la serre",
+   "genre": "plafond piégé",
+   "case": [
+    15,
+    5
+   ],
+   "taille": [
+    1,
+    1
+   ],
+   "note": "la verrière tombe quand on franchit le seuil de la serre, retenue par un fil ; indice : un fil de lierre gelé tendu au ras du seuil, des éclats de verre déjà tombés (Perception 11)"
+  },
+  {
+   "nom": "socle aux épines",
+   "genre": "fléchettes empoisonnées",
+   "case": [
+    8,
+    14
+   ],
+   "note": "des épines pétrifiées qui partent des piliers de la grille ; indice : des trous dans les deux piliers (Perception 15)"
+  },
+  {
+   "nom": "dalle sans givre",
+   "genre": "fosse cachée",
+   "case": [
+    11,
+    8
+   ],
+   "taille": [
+    1,
+    1
+   ],
+   "note": "au milieu de l'allée ; indice : la seule dalle sans givre (Investigation 15)"
+  },
+  {
+   "nom": "coffre de Sinople",
+   "genre": "coffre",
+   "case": [
+    14,
+    11
+   ],
+   "etat": "verrouillé",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "des pots de fleurs empilés ; dedans, le vrai trésor du dragon (voir le chapitre) ; la clé pend à une corne de Sinople, et la clé de bronze tordue de la bourse de Lichen l'ouvre aussi",
+   "peint": true
+  },
+  {
+   "nom": "épine du coffre de Sinople",
+   "genre": "aiguille empoisonnée",
+   "case": [
+    14,
+    11
+   ],
+   "note": "indice : une épine brillante dans la serrure (Perception 15)"
+  }
+ ]
+}

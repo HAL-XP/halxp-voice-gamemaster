@@ -1,0 +1,20 @@
+{
+ "accroche": "Trois jours avant votre procès, et les preuves dorment chez la Chancelière.",
+ "resume": "Quatrième chapitre de la campagne de la Braise, et fin du premier tier, à jouer après « Sous les Cheminées ». Tous ceux que vous avez aidés en ville ont quelque chose à vous offrir pour une nuit : un passe, une montre, un vacarme, une prière. Un palais aux toits d'argent sur la Colline des Clés, ce qu'il garde sous ses caves, et le grand Conseil des Clés sur la Place des Lanternes.",
+ "duree": "Deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  4,
+  5
+ ],
+ "ambiance": [
+  "Ville",
+  "Cambriolage",
+  "Campagne"
+ ],
+ "image": "aventure_braise-4-la-cle-d-argent.jpg",
+ "cadrage": "50% 50%"
+}

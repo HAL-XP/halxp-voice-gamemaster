@@ -1,0 +1,281 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_place_des_lanternes.jpg",
+ "sombre": true,
+ "arrivee": "rue des Pênes",
+ "description": "La Place des Lanternes, vue de haut, un soir de fête : une grande place pavée, un kiosque à musique rond au centre bâti dans une ancienne fontaine sèche, des étals à auvents rayés, des réverbères allumés, des guirlandes de petites clés, des façades de briques tout autour ; quatre rues entrent par les côtés ouest, est, sud et nord, et la ruelle de la Colline par le coin nord-ouest ; l'estrade de la fête est dressée au débouché de la rue du nord.",
+ "zones": {
+  "rue des Pênes": [
+   0,
+   8
+  ],
+  "rue du Carillon": [
+   23,
+   8
+  ],
+  "rue des Cheminées": [
+   12,
+   15
+  ],
+  "ruelle de la Colline": [
+   2,
+   1
+  ],
+  "kiosque": [
+   12,
+   7
+  ],
+  "sous le kiosque": [
+   11,
+   8
+  ],
+  "étal du fromager": [
+   7,
+   10
+  ],
+  "marchand de marrons": [
+   16,
+   10
+  ],
+  "estrade": [
+   12,
+   1
+  ],
+  "pied de l'estrade": [
+   12,
+   3
+  ],
+  "toits au-dessus de la place": [
+   20,
+   1
+  ]
+ },
+ "grille": [
+  "oo...ooooooo..oooooooooo",
+  "oo...ooooooo..oooooooooo",
+  "oo....................oo",
+  "oo...oo.oooo...o....oooo",
+  "oo...oo.oo..........oooo",
+  "oo....................oo",
+  "oo........ooooo.......oo",
+  "..........ooooo.........",
+  "..........ooooo.........",
+  "..........ooooo.........",
+  "oo........ooooo.......oo",
+  "oo...............oooo.oo",
+  "oooo......oo......oooooo",
+  "oo....................oo",
+  "ooooooooooo...oooooooooo",
+  "ooooooooooo...oooooooooo"
+ ],
+ "decor": [
+  {
+   "nom": "kiosque à musique rond, dans la vieille fontaine sèche",
+   "cases": [
+    [
+     10,
+     6,
+     14,
+     10
+    ]
+   ],
+   "note": "on y monte par quatre marches ; dessous, de l'ombre"
+  },
+  {
+   "nom": "étals à auvents rayés, tables, tonneaux",
+   "cases": [
+    [
+     5,
+     3,
+     11,
+     4
+    ],
+    [
+     15,
+     3,
+     15,
+     3
+    ],
+    [
+     20,
+     3,
+     21,
+     4
+    ],
+    [
+     17,
+     11,
+     21,
+     12
+    ],
+    [
+     2,
+     12,
+     3,
+     12
+    ],
+    [
+     10,
+     12,
+     11,
+     12
+    ]
+   ],
+   "note": "abri bas"
+  },
+  {
+   "nom": "estrade de la fête, au débouché de la rue du nord",
+   "cases": [
+    [
+     12,
+     0,
+     13,
+     1
+    ]
+   ]
+  },
+  {
+   "nom": "toits des maisons de briques",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     1
+    ],
+    [
+     0,
+     14,
+     23,
+     15
+    ],
+    [
+     0,
+     2,
+     1,
+     13
+    ],
+    [
+     22,
+     2,
+     23,
+     13
+    ]
+   ],
+   "note": "on y grimpe : terrain difficile"
+  },
+  {
+   "nom": "guirlandes de petites clés et lanternes de papier",
+   "cases": [
+    [
+     2,
+     2,
+     21,
+     13
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "étal du fromager",
+   "genre": "table",
+   "case": [
+    7,
+    10
+   ]
+  },
+  {
+   "nom": "étal des jouets",
+   "genre": "table",
+   "case": [
+    16,
+    5
+   ]
+  },
+  {
+   "nom": "chariot de marrons",
+   "genre": "brasier",
+   "case": [
+    16,
+    10
+   ],
+   "note": "on peut le renverser : un dé six de feu sur deux cases"
+  },
+  {
+   "nom": "caisses",
+   "genre": "caisse",
+   "case": [
+    5,
+    6
+   ]
+  },
+  {
+   "nom": "caisses du marché",
+   "genre": "caisse",
+   "case": [
+    18,
+    9
+   ],
+   "variante": "b"
+  },
+  {
+   "nom": "tonneaux",
+   "genre": "tonneau",
+   "case": [
+    4,
+    9
+   ]
+  },
+  {
+   "nom": "tonneaux du marché",
+   "genre": "tonneau",
+   "case": [
+    19,
+    6
+   ],
+   "variante": "b"
+  },
+  {
+   "nom": "réverbère nord",
+   "genre": "lanterne",
+   "case": [
+    8,
+    2
+   ]
+  },
+  {
+   "nom": "réverbère sud",
+   "genre": "lanterne",
+   "case": [
+    15,
+    12
+   ]
+  },
+  {
+   "nom": "réverbère est",
+   "genre": "lanterne",
+   "case": [
+    20,
+    8
+   ]
+  },
+  {
+   "nom": "réverbère ouest",
+   "genre": "lanterne",
+   "case": [
+    3,
+    7
+   ]
+  },
+  {
+   "nom": "banc",
+   "genre": "banc",
+   "case": [
+    8,
+    13
+   ]
+  }
+ ]
+}

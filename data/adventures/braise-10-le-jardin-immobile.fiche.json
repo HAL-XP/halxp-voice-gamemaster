@@ -1,0 +1,20 @@
+{
+ "accroche": "La dernière nuit de marche, et une ombre avec des ailes au-dessus des cloches.",
+ "resume": "Sixième et dernier chapitre du deuxième tier de la campagne de la Braise, à jouer après « Le Cœur-de-Bois ». La forêt arrive au pied des montagnes de feu. Sur la première pente, là où les arbres ne montent pas, un jardin gris où rien ne bouge, et au bout du chemin, une fête d'adieu et un cavalier qui attend.",
+ "duree": "Deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  10,
+  11
+ ],
+ "ambiance": [
+  "Forêt",
+  "Féerie",
+  "Campagne"
+ ],
+ "image": "aventure_braise-10-le-jardin-immobile.jpg",
+ "cadrage": "50% 50%"
+}

@@ -927,12 +927,13 @@ const board = {
     const t = fold(text || "");
     return [...this.els.keys()].sort((a, b) => b.length - a.length).find(n => t.includes(fold(n))) || null;
   },
-  trail(pts, time, friend) {          // the way walked, drawn behind the walker for a moment
+  trail(pts, time, friend, high) {          // the way walked, drawn behind the walker for a moment; a jump draws its arc
     const c = state.carte, svg = $("#trails");
     svg.setAttribute("viewBox", `0 0 ${c.cols} ${c.rows}`);
-    const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
-    line.setAttribute("points", pts.map(q => `${q[0] + .5},${q[1] + .5}`).join(" "));
-    line.setAttribute("class", friend ? "friend" : "foe");
+    const line = document.createElementNS("http://www.w3.org/2000/svg", high ? "path" : "polyline");
+    if (high) line.setAttribute("d", arcPath(pts[0], pts[pts.length - 1], high));
+    else line.setAttribute("points", pts.map(q => `${q[0] + .5},${q[1] + .5}`).join(" "));
+    line.setAttribute("class", (friend ? "friend" : "foe") + (high ? " leap" : ""));
     line.style.animationDuration = time + 1.2 + "s";
     svg.append(line);
     setTimeout(() => line.remove(), (time + 1.2) * 1000);
@@ -950,10 +951,34 @@ const board = {
   stopWalk(e) {
     if (!e._walk) return;
     cancelAnimationFrame(e._walk);
-    e._walk = 0; e._pos = null;
+    e._walk = 0; e._pos = null; e._lift = 0; e._squash = 0;
     const face = $(".face", e);
-    face.style.translate = face.style.rotate = "";
-    e.classList.remove("walking");
+    face.style.translate = face.style.rotate = face.style.scale = "";
+    e.classList.remove("walking", "leaping");
+  },
+  /* A token leaps: it rises and falls along a parabola from where it stood to where it lands, its shadow staying on the ground (the
+     figurine reads e._lift and e._squash, web/figs.js), and squashes a little as it lands. */
+  leap(e, pts, friend) {
+    const c = state.carte, face = $(".face", e), a = pts[0], b = pts[pts.length - 1];
+    this.stopWalk(e);
+    const far = Math.hypot(b[0] - a[0], b[1] - a[1]), ms = Math.min(1100, 480 + far * 130), high = Math.min(1.6, .35 + far * .25), t0 = performance.now(), land = 230;
+    e.classList.add("walking", "leaping");
+    this.trail([a, b], ms / 1000, friend, high);
+    const step = now => {
+      if (state.carte !== c && state.carte?.lieu !== c.lieu) return this.stopWalk(e);
+      const k = Math.min(1, Math.max(0, now - t0) / ms), x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k;
+      e._pos = [x, y];
+      e.style.left = (x + .5) / c.cols * 100 + "%"; e.style.top = (y + .5) / c.rows * 100 + "%";
+      e._lift = 4 * high * k * (1 - k);
+      const s = now - t0 - ms, squash = s > 0 ? Math.sin(Math.PI * Math.min(1, s / land)) : 0;
+      e._squash = squash;
+      face.style.translate = `0 ${(-e._lift * 100).toFixed(2)}%`;
+      face.style.scale = squash ? `${(1 + squash * .14).toFixed(3)} ${(1 - squash * .2).toFixed(3)}` : `${(1 + e._lift * .12).toFixed(3)}`;
+      face.style.rotate = `${(Math.sign(b[0] - a[0]) * Math.sin(Math.PI * k) * 10).toFixed(2)}deg`;
+      if (s < land) e._walk = requestAnimationFrame(step);
+      else { this.stopWalk(e); this.place(e, { x: b[0], y: b[1] }); }
+    };
+    e._walk = requestAnimationFrame(step);
   },
   walk(e, pts, friend) {
     const c = state.carte, face = $(".face", e), legs = [];
@@ -1024,7 +1049,7 @@ const board = {
       let walking = false;
       if (e.at && (e.at[0] !== t.x || e.at[1] !== t.y)) {          // a walk takes time, with a trail behind: along the way the server says, else straight
         const from = e._pos ? e._pos.map(Math.round) : e.at, way = !jump && !matchMedia("(prefers-reduced-motion: reduce)").matches && this.way(from, t);
-        if (way) { walking = true; this.walk(e, way, t.pj); }
+        if (way) { walking = true; t.saut ? this.leap(e, way, t.pj) : this.walk(e, way, t.pj); }          // a jump: in an arc, not square by square
         else {
           this.stopWalk(e);
           const cells = Math.max(Math.abs(e.at[0] - t.x), Math.abs(e.at[1] - t.y)), time = Math.min(2.4, Math.max(0.7, cells * 0.32));
@@ -1117,30 +1142,82 @@ const board = {
     const metres = step ? step.cost * METRES : Math.max(Math.abs(x - t.x), Math.abs(y - t.y)) * METRES;       // the way around obstacles; a diagonal costs one square
     const strikers = scout.leaving(name, x, y);
     path.setAttribute("hidden", "");            // the way is drawn square by square instead of a straight line
-    scout.draw({ name, x, y });
-    $("#plan-dist").textContent = !step || step.taken ? L10N.t("board.cannot_go") : L10N.len(metres) + (metres > left ? L10N.t("board.beyond_left", {left: L10N.len(left)}) : state.combat ? L10N.t("board.left_after", {left: L10N.len(left - metres)}) : "")
-      + (step?.slow ? L10N.t("board.difficult_terrain") : "")
-      + (strikers.length ? L10N.t("board.leaving_reach", {names: strikers.join(", ")}) : "");
-    if (this.plan) this.plan.metres = metres;
-    panel.classList.toggle("over", !step || step.taken || metres > left || strikers.length > 0);
+    // a jump: asked for ("Sauter"), or the walk cannot get there, or goes the long way round, and a straight leap would
+    const jump = scout.leap(name, x, y), walks = step && !step.taken && step.cost * METRES <= left;
+    const leaping = this.leaping === name || (jump.ok && (!walks || step.cost >= jump.squares + 2)) || (!jump.ok && (!step || step.taken) && jump.reason !== "land");
+    $("#plan-ok").disabled = leaping && !jump.ok;
+    if (leaping) {
+      scout.draw({ name, x, y, jump });
+      $("#plan-dist").textContent = scout.leapText(jump, left) + (jump.ok && strikers.length ? L10N.t("board.leaving_reach", {names: strikers.join(", ")}) : "");
+      if (this.plan) Object.assign(this.plan, { metres: jump.metres, saut: true, elan: jump.runup, bad: !jump.ok });
+    } else {
+      scout.draw({ name, x, y });
+      $("#plan-dist").textContent = !step || step.taken ? L10N.t("board.cannot_go") : L10N.len(metres) + (metres > left ? L10N.t("board.beyond_left", {left: L10N.len(left)}) : state.combat ? L10N.t("board.left_after", {left: L10N.len(left - metres)}) : "")
+        + (step?.slow ? L10N.t("board.difficult_terrain") : "")
+        + (strikers.length ? L10N.t("board.leaving_reach", {names: strikers.join(", ")}) : "");
+      if (this.plan) Object.assign(this.plan, { metres, saut: false, elan: false, bad: false });
+    }
+    panel.classList.toggle("leap", leaping);
+    panel.classList.toggle("over", leaping ? !jump.ok || strikers.length > 0 : !step || step.taken || metres > left || strikers.length > 0);
     panel.classList.toggle("dragging", dragging);
     panel.hidden = false;
-    panel.style.left = (x + .5) / c.cols * 100 + "%";
+    const wide = $("#board").clientWidth, half = panel.offsetWidth / 2;          // kept inside the map near its edges
+    panel.style.left = (half * 2 + 8 < wide ? Math.max(half + 4, Math.min(wide - half - 4, (x + .5) / c.cols * wide)) / wide * 100 : (x + .5) / c.cols * 100) + "%";
     panel.style.top = (y + .5) / c.rows * 100 + "%";
-    panel.classList.toggle("below", y < 2);
+    panel.classList.toggle("below", leaping ? y < c.rows - 3 : y < 2);          // a jump's arc rises above: its panel goes under the landing square
   },
   cancelPlan() {
     this.plan = null;
     scout.steps = null;
     for (const id of ["ghost", "path", "plan"]) $("#" + id).setAttribute("hidden", "");
+    $("#plan-ok").disabled = false;
     scout.draw();
   },
   confirmPlan() {
     const p = this.plan;
-    if (!p) return;
+    if (!p || p.bad) return;
     this.expect = p;
-    if (state.combat) { scout.moved[p.nom] = (scout.moved[p.nom] || 0) + (p.metres || 0); renderTray(); }      // counted against the speed for this turn
-    send({ type: "move", nom: p.nom, x: p.x, y: p.y });
+    const t = this.pion(p.nom), way = [];
+    if (!p.saut && t && scout.steps) for (let k = `${p.x},${p.y}`; k && scout.steps.has(k); k = scout.steps.get(k).prev) way.unshift(k.split(",").map(Number));
+    scout.runFrom(p.nom, p.saut ? null : way);          // the last 3 m walked, for the run-up of a jump right after
+    if (state.combat) { scout.moved[p.nom] = (scout.moved[p.nom] || 0) + (p.metres || 0); renderTray(); }      // counted against the speed for this turn; a jump too, metre for metre
+    send({ type: "move", nom: p.nom, x: p.x, y: p.y, ...(p.saut ? { saut: true, elan: !!p.elan } : {}) });
+    this.cancelPlan();
+    this.cancelLeap();
+  },
+  /* "Sauter" in the actions: the screen aims a jump; the square under the pointer (or tapped) shows the arc, and the plan is confirmed
+     as a move. Escape or Cancel leaves it. */
+  leapAim(name) {
+    if (!this.pion(name)) return false;
+    this.cancelAim(); this.cancelPlan();
+    this.leaping = name;
+    const j = jumps(characters.find(c => c.nom === name) || {}), run = scout.runUp(name, null);
+    $("#aim").hidden = false; $("#aim").classList.add("leap");
+    $("#aim-ok").hidden = true;
+    $("#aim-text").textContent = L10N.t("board.jump_aim", {name, max: L10N.len(run ? j.long : j.long / 2), how: run === true ? "" : L10N.t("board.jump_standing_short")});
+    document.body.classList.add("aiming", "leaping");
+    return true;
+  },
+  leapFrom(ev) {
+    const c = state.carte, b = $("#board").getBoundingClientRect(), name = this.leaping;
+    if (!name || !c || ev.target.closest("#plan, #aim")) return;
+    const x = Math.floor((ev.clientX - b.left) / b.width * c.cols), y = Math.floor((ev.clientY - b.top) / b.height * c.rows), me = this.pion(name);
+    if (x < 0 || y < 0 || x >= c.cols || y >= c.rows || !me) return;
+    if (ev.type === "pointermove") {          // the mouse looks around; once a square is tapped the plan stays until another is
+      if (this.plan) return;
+      if (x === me.x && y === me.y) { $("#plan").hidden = true; scout.draw(); return; }
+      return this.preview(name, x, y, true);
+    }
+    if (x === me.x && y === me.y) return;
+    this.plan = { nom: name, x, y };
+    this.preview(name, x, y, false);
+  },
+  cancelLeap() {
+    if (!this.leaping) return;
+    this.leaping = null;
+    $("#aim").hidden = true; $("#aim").classList.remove("leap");
+    $("#aim-ok").hidden = false;
+    document.body.classList.remove("aiming", "leaping");
     this.cancelPlan();
   },
   checkPlan() {            // called on every state update
@@ -1152,7 +1229,7 @@ const board = {
     }
     if (this.plan) {
       const t = this.pion(this.plan.nom);
-      if (!t || (t.x === this.plan.x && t.y === this.plan.y)) this.cancelPlan();
+      if (!t || (t.x === this.plan.x && t.y === this.plan.y)) { this.cancelPlan(); this.cancelLeap(); }
       else if (!this.drag) this.preview(this.plan.nom, this.plan.x, this.plan.y, false);
     }
   },
@@ -1543,6 +1620,10 @@ function jumps(c) {          // in metres (5 feet = 1.5 m)
   return { long: score * .3, high: Math.max(0, 3 + mod) * .3 };
 }
 const jumpM = m => (Math.round(m * 10) / 10).toLocaleString("fr-FR");
+function arcPath(a, b, high) {          // the arc of a jump in map squares, from the middle of one square to the middle of the other, as high as asked at its top
+  const x0 = a[0] + .5, y0 = a[1] + .5, x1 = b[0] + .5, y1 = b[1] + .5;
+  return `M${x0},${y0} Q${(x0 + x1) / 2},${(y0 + y1) / 2 - 2 * high} ${x1},${y1}`;
+}
 /* The Battle Master's maneuvers, read in the 2024 Player's Handbook (Fighter, Battle Master, "Maneuver Options") and told in our own
    words. quand: when it is used; cout: what it takes besides the superiority die; js: the save it asks of the target, if any. */
 const MANEUVERS = [
@@ -1679,6 +1760,7 @@ function basicsMenu(c) {             // the list itself, above the bar; each lin
       if (!a.mouvement) economy.spend(c.nom, cost, swing);
       if (a.id === "foncer") economy.used[c.nom].dash = (economy.used[c.nom].dash || 0) + 1;
       basicsOpen = false; who = c.nom; renderWho();
+      if (a.id === "sauter" && !PROJECTOR && board.leapAim(c.nom)) { renderTray(); return; }          // on the map: aim the jump; the GM learns where it went from the move
       say(a.dit(target, c));
       renderTray();
     };
@@ -1824,6 +1906,48 @@ const scout = {
     return { x, y, note: note || t("board.pushed", {dist: L10N.num(this.metres({ x, y }, aim))}) };
   },
   slow(x, y) { return this.inside(state.carte.lent, x, y); },          // something to climb on, or water: the square costs double
+  run: {},              // per character, the last 3 m walked this turn in a straight-ish line: {x, y, dx, dy} where it ended and which way
+  runFrom(name, way) {
+    delete this.run[name];
+    if (!way || way.length < 3) return;
+    const a = way[way.length - 3], e = way[way.length - 1];
+    if (Math.max(Math.abs(e[0] - a[0]), Math.abs(e[1] - a[1])) < 2) return;          // it turned on its last two squares: no run-up
+    const n = Math.hypot(e[0] - a[0], e[1] - a[1]);
+    this.run[name] = { x: e[0], y: e[1], dx: (e[0] - a[0]) / n, dy: (e[1] - a[1]) / n };
+  },
+  runUp(name, to) {     // a run-up of 3 m in about the way of the jump, just walked this turn; outside a fight, always
+    if (!state.combat) return true;
+    const r = this.run[name], me = board.pion(name);
+    if (!r || !me || r.x !== me.x || r.y !== me.y) return false;
+    if (!to) return true;
+    const dx = to[0] - me.x, dy = to[1] - me.y, n = Math.hypot(dx, dy);
+    return !n || (dx * r.dx + dy * r.dy) / n >= .7;
+  },
+  leapStop(x, y) { return this.inside(state.carte.bloque, x, y) && !this.inside(state.carte.vide, x, y); },          // a wall or a shut door; the void is jumped over
+  leapLine(a, b) {      // the same line as the server (server/tactical.py leap_line): sampled between the grid lines, the two ends left out
+    const n = Math.max(Math.abs(b.x - a.x), Math.abs(b.y - a.y)) * 4;
+    for (let i = 0; i < n; i++) {
+      const f = (i + .5) / n, x = Math.floor(a.x + .5 + (b.x - a.x) * f), y = Math.floor(a.y + .5 + (b.y - a.y) * f);
+      if ((x !== a.x || y !== a.y) && (x !== b.x || y !== b.y) && this.leapStop(x, y)) return false;
+    }
+    return true;
+  },
+  leap(name, x, y) {    // a long jump from where the token stands: {ok, reason, metres, max, runup, squares}
+    const me = board.pion(name), sheet = characters.find(c => c.nom === name) || {};
+    const squares = Math.max(Math.abs(x - me.x), Math.abs(y - me.y)), metres = squares * METRES, runup = this.runUp(name, [x, y]);
+    const max = jumps(sheet).long * (runup ? 1 : .5), left = this.left(name);
+    const land = !this.blocked(x, y) && !(state.carte.pions || []).some(p => p.nom !== name && p.x === x && p.y === y && !p.mort);
+    const reason = !squares || !land ? "land" : !this.leapLine(me, { x, y }) ? "wall" : metres > max + 1e-6 ? "far" : state.combat && metres > left + 1e-6 ? "move" : "";
+    return { ok: !reason, reason, metres, max, runup, squares, left };
+  },
+  leapText(j, left) {   // what the panel says of a jump
+    if (j.reason === "far") return L10N.t("board.jump_too_far", {dist: L10N.len(j.metres), max: L10N.len(j.max)}) + (j.runup ? "" : L10N.t("board.jump_standing_short"));
+    if (j.reason === "wall") return L10N.t("board.jump_wall");
+    if (j.reason === "land") return L10N.t("board.jump_no_land");
+    if (j.reason === "move") return L10N.t("board.jump", {dist: L10N.len(j.metres)}) + L10N.t("board.beyond_left", {left: L10N.len(left)});
+    return L10N.t("board.jump", {dist: L10N.len(j.metres)}) + (j.runup ? (state.combat ? L10N.t("board.jump_run") : "") : L10N.t("board.jump_standing"))
+      + (state.combat ? L10N.t("board.left_after", {left: L10N.len(left - j.metres)}) : "");
+  },
   walk(name) {                  // every square the token can walk to, with the length of the way around what blocks it (cheapest way first)
     const from = board.pion(name), out = new Map([[`${from.x},${from.y}`, { cost: 0, prev: null }]]), queue = [[0, from.x, from.y]];
     const others = (state.carte.pions || []).filter(p => p.nom !== name), limit = 14;
@@ -1859,6 +1983,17 @@ const scout = {
     svg.setAttribute("viewBox", `0 0 ${c.cols} ${c.rows}`); top.setAttribute("viewBox", `0 0 ${c.cols} ${c.rows}`);
     const add = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text) e.textContent = text; svg.append(e); return e; };
     const label = (x, y, text, cls) => { top.append(add("text", { x, y, class: "halo" }, text), add("text", { x, y, class: cls || "" }, text)); };
+    if (dragging && dragging.jump) {          // a jump: its arc in the air, its shadow on the ground, where it lands, how far
+      const me = board.pion(dragging.name), j = dragging.jump, a = [me.x, me.y], b = [dragging.x, dragging.y], cls = j.ok ? "" : " no";
+      const high = Math.min(1.6, .35 + Math.hypot(b[0] - a[0], b[1] - a[1]) * .25);
+      add("line", { x1: a[0] + .5, y1: a[1] + .5, x2: b[0] + .5, y2: b[1] + .5, class: "leap-shadow" + cls });
+      add("ellipse", { cx: b[0] + .5, cy: b[1] + .5, rx: .42, ry: .3, class: "leap-land" + cls });
+      const arc = add("path", { d: arcPath(a, b, high), class: "leap" + cls });
+      top.append(arc);
+      const text = j.ok ? L10N.len(j.metres) + (j.runup ? "" : ", " + L10N.t("board.jump_standing_short").replace(/^[\s,]+/, "")) : j.reason === "far" ? L10N.t("board.jump_too_far_short", {max: L10N.len(j.max)}) : j.reason === "wall" ? L10N.t("board.jump_wall") : j.reason === "move" ? L10N.t("board.jump_no_move") : L10N.t("board.jump_no_land");
+      label((a[0] + b[0]) / 2 + .5, (a[1] + b[1]) / 2 + .5 - high - .22, text, j.ok ? "leap" : "no");
+      return;
+    }
     if (dragging && this.steps) {
       const budget = Math.round(this.left(dragging.name) / METRES);
       for (const [key, s] of this.steps) {
@@ -1920,7 +2055,7 @@ function applyState(next) {
   const turn = state.combat?.tour;             // a shared screen follows the fight: the sheet and the dice switch to the character whose turn it is
   if (turn !== was?.tour) { turnView.over = null; turnView.acting = null; }          // the GM moved the turn on: the state is the rule again
   if (turn && turn !== was?.tour && !PROJECTOR && device.mine().some(c => fold(c.nom) === fold(turn))) setTimeout(flashTurn, 60);
-  if (turn !== was?.tour) { scout.moved = {}; scout.armed = null; scout.shown = null; for (const k of Object.keys(crits)) delete crits[k]; if (turn) delete economy.used[turn]; }      // whoever starts a turn has everything again
+  if (turn !== was?.tour) { scout.moved = {}; scout.run = {}; scout.armed = null; scout.shown = null; for (const k of Object.keys(crits)) delete crits[k]; if (turn) delete economy.used[turn]; }      // whoever starts a turn has everything again
   if (!state.combat) economy.used = {};          // a new turn: the full speed again, nothing left half-chosen
   if (turn && turn !== was?.tour && turn !== who && device.mine().some(c => c.nom === turn)) { who = turn; renderWho(); }
   if (state.started) $("#closing").hidden = true;
@@ -4232,12 +4367,12 @@ async function init() {
   document.addEventListener("keyup", e => { if (e.code === "Space") micStop(); });
   window.addEventListener("resize", () => board.light());
   $("#plan-ok").onclick = () => board.confirmPlan();
-  $("#plan-cancel").onclick = () => board.cancelPlan();
-  document.addEventListener("keydown", e => { if (e.key === "Escape") { board.cancelPlan(); board.cancelAim(); } });
+  $("#plan-cancel").onclick = () => { board.cancelPlan(); board.cancelLeap(); };
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { board.cancelPlan(); board.cancelAim(); board.cancelLeap(); } });
   $("#aim-ok").onclick = () => board.confirmAim();
-  $("#aim-cancel").onclick = () => board.cancelAim();
-  $("#board").addEventListener("pointermove", e => { if (e.pointerType === "mouse") board.aimFrom(e); });
-  $("#board").addEventListener("pointerdown", e => { if (board.aiming && !e.target.closest("#aim")) board.aimFrom(e); });
+  $("#aim-cancel").onclick = () => board.leaping ? board.cancelLeap() : board.cancelAim();
+  $("#board").addEventListener("pointermove", e => { if (e.pointerType === "mouse") board.leaping ? board.leapFrom(e) : board.aimFrom(e); });
+  $("#board").addEventListener("pointerdown", e => { if (board.leaping) board.leapFrom(e); else if (board.aiming && !e.target.closest("#aim")) board.aimFrom(e); });
 
   $$("#dice button").forEach(b => b.onclick = () => {
     const d = Number(b.dataset.d), r = 1 + Math.floor(Math.random() * d);

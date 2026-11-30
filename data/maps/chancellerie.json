@@ -1,0 +1,481 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_chancellerie.jpg",
+ "sombre": true,
+ "arrivee": "hall d'entrée",
+ "description": "La Chancellerie des Clés, vue de haut, toits ôtés : on entre au sud dans un grand hall où un long tapis rouge serpente jusqu'au nord, vers l'Escalier des Fondateurs fermé d'une grille ; au nord-ouest, la Galerie des Fondateurs, ses statues et la grande roue de fer de la serrure-mère, et le coin de Grisaille ; au sud-ouest, les Archives sous une verrière, derrière une grille et ses quatre leviers ; au nord-est, le cabinet de la Chancelière ; au sud-est, les cuisines et leur porte de service ; la septième statue veille devant le cabinet.",
+ "zones": {
+  "hall d'entrée": [
+   15,
+   13
+  ],
+  "porte de la cave": [
+   15,
+   2
+  ],
+  "galerie (ouest)": [
+   4,
+   4
+  ],
+  "galerie (milieu)": [
+   9,
+   7
+  ],
+  "devant le cabinet": [
+   15,
+   6
+  ],
+  "septième statue": [
+   15,
+   5
+  ],
+  "archives": [
+   4,
+   9
+  ],
+  "sous la verrière": [
+   5,
+   12
+  ],
+  "devant la grille des archives": [
+   8,
+   10
+  ],
+  "fond des archives": [
+   3,
+   13
+  ],
+  "cabinet de la Chancelière": [
+   19,
+   6
+  ],
+  "bureau de Grisaille": [
+   4,
+   3
+  ],
+  "cuisines": [
+   18,
+   9
+  ],
+  "cour des cuisines": [
+   23,
+   10
+  ]
+ },
+ "grille": [
+  "##############...#######",
+  "##############...#######",
+  "##############...#######",
+  "##...........#...#....##",
+  "##.....oooo..#...#oooo##",
+  "###....oooo..#...#oooo##",
+  "##.....oooo...........##",
+  "##...............#######",
+  "#######....oo....#######",
+  "##....#....oo....#....##",
+  "##.oo............#.o.o..",
+  "###oo..............o.###",
+  "##.oo.#..........#.o..##",
+  "##....#..........#....##",
+  "##############..########",
+  "##############..########"
+ ],
+ "decor": [
+  {
+   "nom": "Galerie des Fondateurs",
+   "cases": [
+    [
+     2,
+     3,
+     12,
+     7
+    ]
+   ],
+   "note": "les gardes longent le mur de gauche"
+  },
+  {
+   "nom": "grande roue de fer posée au sol, la serrure-mère",
+   "cases": [
+    [
+     7,
+     4,
+     10,
+     6
+    ]
+   ],
+   "note": "abri"
+  },
+  {
+   "nom": "statues de fondateurs tendant une clé",
+   "cases": [
+    [
+     6,
+     2,
+     6,
+     2
+    ],
+    [
+     11,
+     2,
+     11,
+     2
+    ],
+    [
+     2,
+     5,
+     2,
+     5
+    ],
+    [
+     2,
+     8,
+     2,
+     8
+    ],
+    [
+     2,
+     11,
+     2,
+     11
+    ],
+    [
+     21,
+     11,
+     21,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "rose de cuivre au milieu du hall",
+   "cases": [
+    [
+     11,
+     8,
+     12,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "Archives sous la verrière, une table couverte de papiers",
+   "cases": [
+    [
+     2,
+     9,
+     5,
+     13
+    ]
+   ]
+  },
+  {
+   "nom": "Escalier des Fondateurs, derrière sa grille",
+   "cases": [
+    [
+     14,
+     0,
+     16,
+     5
+    ]
+   ],
+   "note": "les gardes ne descendent pas"
+  },
+  {
+   "nom": "cabinet de la Chancelière : grand bureau noir, armoire",
+   "cases": [
+    [
+     18,
+     2,
+     21,
+     7
+    ]
+   ]
+  },
+  {
+   "nom": "cuisines : fourneau de fer, tonneau",
+   "cases": [
+    [
+     18,
+     9,
+     21,
+     13
+    ]
+   ]
+  },
+  {
+   "nom": "long tapis rouge",
+   "cases": [
+    [
+     7,
+     6,
+     16,
+     15
+    ]
+   ]
+  },
+  {
+   "nom": "cour des cuisines",
+   "cases": [
+    [
+     23,
+     9,
+     23,
+     11
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de la cave",
+   "genre": "grille",
+   "case": [
+    14,
+    1
+   ],
+   "taille": [
+    3,
+    1
+   ],
+   "note": "l'Escalier des Fondateurs (lieu porte_des_sept) ; les gardes ne descendent pas"
+  },
+  {
+   "nom": "grille des archives",
+   "genre": "grille",
+   "case": [
+    6,
+    10
+   ],
+   "etat": "verrouillée",
+   "taille": [
+    1,
+    2
+   ],
+   "note": "sans serrure : s'ouvre quand on abaisse les quatre leviers dans l'ordre de la prière (fer, airain, cuivre, argent) ; un mauvais ordre fait sonner l'alarme, deux gardes en deux rounds, et les leviers se relèvent"
+  },
+  {
+   "nom": "levier de fer",
+   "genre": "levier",
+   "case": [
+    7,
+    8
+   ],
+   "echelle": 0.8
+  },
+  {
+   "nom": "levier d'airain",
+   "genre": "levier",
+   "case": [
+    7,
+    9
+   ],
+   "echelle": 0.8
+  },
+  {
+   "nom": "levier de cuivre",
+   "genre": "levier",
+   "case": [
+    7,
+    12
+   ],
+   "echelle": 0.8
+  },
+  {
+   "nom": "levier d'argent",
+   "genre": "levier",
+   "case": [
+    7,
+    13
+   ],
+   "echelle": 0.8
+  },
+  {
+   "nom": "cave à bois",
+   "genre": "fosse cachée",
+   "case": [
+    7,
+    10
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "note": "devant la grille ; indice : le tapis fait un creux, courant d'air chaud (Investigation 15)"
+  },
+  {
+   "nom": "REGISTRE DU SOUFFLE",
+   "genre": "coffre",
+   "case": [
+    2,
+    9
+   ],
+   "note": "c'est une mimique (fiche Mimic) ; indice : tiède, pas de poussière dessous, une charnière en forme de dent (Perception 14, Investigation 12)"
+  },
+  {
+   "nom": "parchemin du serment",
+   "genre": "livre",
+   "case": [
+    4,
+    13
+   ],
+   "note": "le serment des fondateurs ; en marge, de la main d'Ottilie : « Enfin. »"
+  },
+  {
+   "nom": "porte du cabinet",
+   "genre": "porte",
+   "case": [
+    17,
+    6
+   ],
+   "etat": "verrouillée",
+   "note": "crochetage 15 ; le passe de Crochetout ne l'ouvre pas"
+  },
+  {
+   "nom": "dent de la porte du cabinet",
+   "genre": "aiguille empoisonnée",
+   "case": [
+    17,
+    6
+   ],
+   "note": "indice : petit trou brillant (Perception 15)"
+  },
+  {
+   "nom": "septième statue",
+   "genre": "statue",
+   "case": [
+    16,
+    4
+   ],
+   "note": "plus grande que les autres, la bouche ronde",
+   "echelle": 1.2
+  },
+  {
+   "nom": "dalle devant le cabinet",
+   "genre": "statue de feu",
+   "case": [
+    16,
+    6
+   ],
+   "note": "indice : tapis brûlé en éventail, glyphe sur le socle (Perception 10 à côté ; Arcanes 15 ; gratter désarme) ; les gardes longent le mur de gauche",
+   "source": [
+    16,
+    4
+   ]
+  },
+  {
+   "nom": "bureau de la Chancelière",
+   "genre": "bureau",
+   "case": [
+    18,
+    4
+   ],
+   "taille": [
+    4,
+    2
+   ],
+   "note": "tiroir secret (Investigation 13, ou la baguette des secrets) : le vrai Registre du Souffle et la lettre « Qu'on les accuse. Qu'on les perde. — O. »",
+   "peint": true
+  },
+  {
+   "nom": "cage dorée",
+   "genre": "coffre",
+   "case": [
+    21,
+    3
+   ],
+   "etat": "ouvert",
+   "note": "vide : le lit de Monsieur Bouton",
+   "echelle": 0.6
+  },
+  {
+   "nom": "cheminée du cabinet",
+   "genre": "feu",
+   "case": [
+    21,
+    6
+   ],
+   "note": "sur le manteau, l'étui de la baguette des secrets"
+  },
+  {
+   "nom": "bureau de Grisaille",
+   "genre": "bureau",
+   "case": [
+    3,
+    3
+   ],
+   "note": "les faux aveux au nom de chaque personnage ; dans la corbeille, le mot sur l'embuscade"
+  },
+  {
+   "nom": "porte des cuisines",
+   "genre": "porte",
+   "case": [
+    17,
+    11
+   ]
+  },
+  {
+   "nom": "porte de service",
+   "genre": "porte",
+   "case": [
+    22,
+    10
+   ],
+   "etat": "fermée"
+  },
+  {
+   "nom": "statue de fondateur (nord)",
+   "genre": "statue",
+   "case": [
+    6,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "statue de fondateur (nord-est)",
+   "genre": "statue",
+   "case": [
+    11,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "statue de fondateur (ouest)",
+   "genre": "statue",
+   "case": [
+    2,
+    5
+   ],
+   "peint": true
+  },
+  {
+   "nom": "statue de fondateur (archives)",
+   "genre": "statue",
+   "case": [
+    2,
+    8
+   ],
+   "peint": true
+  },
+  {
+   "nom": "statue de fondateur (archives, sud)",
+   "genre": "statue",
+   "case": [
+    2,
+    11
+   ],
+   "peint": true
+  },
+  {
+   "nom": "statue de fondateur (cuisines)",
+   "genre": "statue",
+   "case": [
+    21,
+    11
+   ],
+   "peint": true
+  }
+ ]
+}

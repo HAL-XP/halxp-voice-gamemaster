@@ -1,0 +1,286 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_conduits_du_souffle.jpg",
+ "sombre": true,
+ "arrivee": "pied de l'échelle",
+ "description": "Sous les Cheminées, vue de haut, une grande caverne de pierre où courent de gros tuyaux de laiton : l'échelle de la forge au nord-ouest, un tuyau qui longe tout le nord et redescend à l'est jusqu'à une grosse vanne ; au milieu, un grand puits d'où monte un souffle brûlant, traversé du nord au sud par une passerelle de fer ; une bouche de vapeur au nord ; au sud-ouest, sous le grand cadran de pression, la galerie effondrée vers le four abandonné ; à l'est, le carrefour où veille Martel, et au sud-est, par un passage étroit, la salle des vannes.",
+ "zones": {
+  "pied de l'échelle": [
+   3,
+   2
+  ],
+  "galerie du nord": [
+   8,
+   2
+  ],
+  "bouche de vapeur": [
+   13,
+   2
+  ],
+  "bord du grand puits": [
+   10,
+   4
+  ],
+  "sur la passerelle": [
+   10,
+   8
+  ],
+  "au sud du puits": [
+   9,
+   11
+  ],
+  "galerie effondrée": [
+   5,
+   13
+  ],
+  "vers le four": [
+   1,
+   14
+  ],
+  "carrefour de Martel": [
+   14,
+   6
+  ],
+  "devant la porte de bronze": [
+   17,
+   9
+  ],
+  "salle des vannes": [
+   18,
+   12
+  ],
+  "cadran de pression": [
+   5,
+   11
+  ],
+  "passage des vannes": [
+   17,
+   10
+  ]
+ },
+ "grille": [
+  "########################",
+  "##.................#####",
+  "##...........o.....#####",
+  "##ooooooooooooooo..#####",
+  "######..........o..#####",
+  "#######.xx..x...o.######",
+  "#######.xx..xx..o.######",
+  "#######.xx..xx..o.######",
+  "#######.xx..xx..o.######",
+  "#.......xx..xx.oo.######",
+  "#..oo....x..x..oo.######",
+  "#..oo.................##",
+  "#......#######........##",
+  "#......#######........##",
+  "#......#######........##",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "grand puits brûlant",
+   "cases": [
+    [
+     7,
+     5,
+     14,
+     11
+    ]
+   ],
+   "note": "un souffle chaud monte d'en bas ; qui tombe, deux dés six de feu par round au fond"
+  },
+  {
+   "nom": "passerelle de fer, deux cases de large",
+   "cases": [
+    [
+     10,
+     4,
+     11,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "bouche de vapeur, un tuyau fendu",
+   "cases": [
+    [
+     13,
+     2,
+     13,
+     2
+    ]
+   ],
+   "note": "au début d'un round sur deux : Constitution DD 11 ou un dé six de feu à qui est à côté"
+  },
+  {
+   "nom": "gros tuyaux de laiton, plaques en forme de petite clé d'argent",
+   "cases": [
+    [
+     2,
+     3,
+     16,
+     3
+    ],
+    [
+     16,
+     3,
+     16,
+     9
+    ]
+   ],
+   "note": "on les enjambe"
+  },
+  {
+   "nom": "grosse vanne du tuyau de l'est",
+   "cases": [
+    [
+     15,
+     9,
+     16,
+     10
+    ]
+   ]
+  },
+  {
+   "nom": "grand cadran de pression",
+   "cases": [
+    [
+     3,
+     10,
+     4,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "galerie effondrée, gravats",
+   "cases": [
+    [
+     1,
+     12,
+     6,
+     14
+    ]
+   ],
+   "note": "vers le four abandonné"
+  },
+  {
+   "nom": "passage étroit vers la salle des vannes, entre le tuyau et la roche",
+   "cases": [
+    [
+     17,
+     9,
+     17,
+     10
+    ]
+   ],
+   "note": "Martel le garde"
+  },
+  {
+   "nom": "salle des vannes",
+   "cases": [
+    [
+     14,
+     11,
+     21,
+     14
+    ]
+   ],
+   "note": "jamais plus de deux vannes ouvertes, sinon les tuyaux sautent"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "échelle de la forge",
+   "genre": "echelle",
+   "case": [
+    2,
+    1
+   ]
+  },
+  {
+   "nom": "plaques sans rivets",
+   "genre": "fosse à pieux",
+   "case": [
+    10,
+    7
+   ],
+   "taille": [
+    1,
+    1
+   ],
+   "note": "posée par la Chancellerie ; indice : plaques sans rivets, squelette de rat géant embroché en contrebas (Investigation 15, ou jeter une pierre)"
+  },
+  {
+   "nom": "plaques sans rivets (bis)",
+   "genre": "fosse à pieux",
+   "case": [
+    11,
+    7
+   ],
+   "taille": [
+    1,
+    1
+   ],
+   "note": "la passerelle fait deux cases de large"
+  },
+  {
+   "nom": "étais de la vieille voûte",
+   "genre": "plafond piégé",
+   "case": [
+    2,
+    12
+   ],
+   "note": "indice : gravats frais, clous neufs, fil qui brille (Perception 11)"
+  },
+  {
+   "nom": "vanne de la Colline",
+   "genre": "levier",
+   "case": [
+    15,
+    13
+   ],
+   "note": "petite clé d'argent"
+  },
+  {
+   "nom": "vanne du Carillon",
+   "genre": "levier",
+   "case": [
+    17,
+    13
+   ],
+   "note": "roue dentée"
+  },
+  {
+   "nom": "vanne des Cheminées",
+   "genre": "levier",
+   "case": [
+    19,
+    13
+   ],
+   "etat": "baissé",
+   "note": "marteau"
+  },
+  {
+   "nom": "vanne du Retour",
+   "genre": "levier",
+   "case": [
+    21,
+    12
+   ],
+   "etat": "baissé",
+   "note": "flamme dans une main ; cadenassée (Force 13, ou Martel) ; jamais plus de deux vannes ouvertes, sinon les tuyaux sautent"
+  },
+  {
+   "nom": "plaque des conduits",
+   "genre": "sac",
+   "case": [
+    17,
+    7
+   ],
+   "note": "la plaque de laiton que Martel donne : le Plan du Souffle",
+   "echelle": 0.7
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_ferme_avalee.jpg",
+ "sombre": false,
+ "arrivee": "chemin de la ferme",
+ "description": "Une ferme que la forêt a cernée pendant la nuit, vue de haut, au matin : la forêt rouge tout autour, à l'ouest la grande grange, entre elle et la maison un vieux chêne qui a poussé là d'un coup, à l'est la maison de bois et de chaume qui penche, une échelle contre son pignon jusqu'à l'étage ; au milieu une cour de terre battue, au sud-ouest un champ de blé et une charrette cassée ; le chemin de la ferme sort par le sud.",
+ "zones": {
+  "chemin de la ferme": [
+   11,
+   15
+  ],
+  "cour": [
+   12,
+   9
+  ],
+  "grange": [
+   6,
+   7
+  ],
+  "pied du chêne de la grange": [
+   10,
+   5
+  ],
+  "maison": [
+   15,
+   8
+  ],
+  "échelle de l'étage": [
+   18,
+   6
+  ],
+  "puits sec": [
+   15,
+   10
+  ],
+  "lisière": [
+   3,
+   10
+  ],
+  "champ de blé": [
+   7,
+   10
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "##oo######ooo#####ooo###",
+  "##oo######ooo#####ooo###",
+  "##o.######.o.#####..o###",
+  "##o.######..o#####..o###",
+  "##o.######..o#####..o###",
+  "##o......o.......o..o###",
+  "##o.................o###",
+  "##o.oooooooo........o###",
+  "##o.oooooooo........o###",
+  "##o.oooooooo........o###",
+  "##o.oooooooo........o###",
+  "#########oo...o#########",
+  "#########o...o.#########",
+  "#########o...o.#########"
+ ],
+ "decor": [
+  {
+   "nom": "grande grange au toit de chaume",
+   "cases": [
+    [
+     4,
+     1,
+     9,
+     6
+    ]
+   ],
+   "note": "les racines l'ont soulevée ; la porte est au sud"
+  },
+  {
+   "nom": "maison qui penche, toit de chaume",
+   "cases": [
+    [
+     13,
+     2,
+     17,
+     6
+    ]
+   ],
+   "note": "la famille Mortier est à l'étage ; elle penche un peu plus à chaque round du combat"
+  },
+  {
+   "nom": "vieux chêne poussé d'un coup entre les bâtiments",
+   "cases": [
+    [
+     10,
+     1,
+     12,
+     4
+    ]
+   ]
+  },
+  {
+   "nom": "champ de blé",
+   "cases": [
+    [
+     4,
+     9,
+     11,
+     13
+    ]
+   ],
+   "note": "terrain difficile ; on s'y cache accroupi"
+  },
+  {
+   "nom": "charrette cassée",
+   "cases": [
+    [
+     8,
+     10,
+     10,
+     11
+    ]
+   ],
+   "note": "abri"
+  },
+  {
+   "nom": "la forêt rouge qui avance",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     2
+    ],
+    [
+     0,
+     0,
+     1,
+     15
+    ],
+    [
+     21,
+     0,
+     23,
+     12
+    ],
+    [
+     15,
+     13,
+     23,
+     15
+    ],
+    [
+     0,
+     13,
+     8,
+     15
+    ]
+   ],
+   "note": "elle a avancé de cent pas cette nuit"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "échelle de l'étage",
+   "genre": "echelle",
+   "case": [
+    18,
+    5
+   ],
+   "note": "contre le pignon de la maison : la famille Mortier est en haut ; la maison penche un peu plus à chaque round du combat"
+  },
+  {
+   "nom": "porte couchée",
+   "genre": "fosse cachée",
+   "case": [
+    17,
+    8
+   ],
+   "note": "la cave s'est effondrée sous les racines et la vieille porte de la maison couvre le trou ; indice : la porte grince et bouge sous le pied, de la terre fraîche autour (Investigation 15)"
+  },
+  {
+   "nom": "tonneaux",
+   "genre": "tonneau",
+   "case": [
+    9,
+    7
+   ]
+  },
+  {
+   "nom": "tonneaux de la maison",
+   "genre": "tonneau",
+   "case": [
+    16,
+    7
+   ],
+   "variante": "b"
+  },
+  {
+   "nom": "cages à poules",
+   "genre": "caisse",
+   "case": [
+    13,
+    11
+   ]
+  },
+  {
+   "nom": "charrette cassée",
+   "genre": "table",
+   "case": [
+    8,
+    10
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "peint": true
+  }
+ ]
+}

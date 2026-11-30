@@ -1,0 +1,197 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_creux_des_araignees.jpg",
+ "sombre": true,
+ "arrivee": "bord du creux",
+ "description": "Un vallon encaissé sous des arbres serrés, vu de haut, dans la pénombre verte : une clairière de terre nue entre de grands troncs aux racines tordues, une toile géante tendue au ras du sol au milieu, des os, des cocons ; au nord, sous les racines du plus gros arbre, la bouche noire de la tanière des ettercaps ; on y descend par le sud-ouest, un sentier entre les buissons.",
+ "zones": {
+  "bord du creux": [
+   7,
+   15
+  ],
+  "pente": [
+   7,
+   12
+  ],
+  "toiles de l'ouest": [
+   7,
+   8
+  ],
+  "toiles de l'est": [
+   16,
+   8
+  ],
+  "milieu du creux": [
+   12,
+   9
+  ],
+  "tanière": [
+   9,
+   5
+  ],
+  "près du cocon qui bouge": [
+   16,
+   10
+  ]
+ },
+ "grille": [
+  "oooooooooooooooooooooooo",
+  "oooooooooooo#oo#oooooooo",
+  "ooooooo##o#o#oo#oooooooo",
+  "ooooooo##o#o#oo#oo#ooooo",
+  "oooo#oo##o#ooooo#o#ooooo",
+  "oooo#oooo..ooooo#o#ooooo",
+  "oooo#oooo.......ooo#oooo",
+  "ooooooo...........o#oooo",
+  "ooooo#.............ooooo",
+  "ooooo..............ooooo",
+  "ooooo..............ooooo",
+  "ooooo#..oooo......oooooo",
+  "oooooo#.oooooooooooooooo",
+  "oooooo...ooooooooooooooo",
+  "oooooo...ooooooooooooooo",
+  "ooooooo..ooooooooooooooo"
+ ],
+ "decor": [
+  {
+   "nom": "toile géante tendue au ras du sol",
+   "cases": [
+    [
+     9,
+     7,
+     14,
+     10
+    ]
+   ],
+   "note": "collante : terrain difficile pour qui n'est pas une araignée"
+  },
+  {
+   "nom": "tanière sous les racines",
+   "cases": [
+    [
+     8,
+     4,
+     10,
+     5
+    ]
+   ],
+   "note": "noire, pleine de soie"
+  },
+  {
+   "nom": "grands troncs aux racines tordues",
+   "cases": [
+    [
+     7,
+     2,
+     10,
+     4
+    ],
+    [
+     12,
+     1,
+     12,
+     3
+    ],
+    [
+     15,
+     1,
+     16,
+     5
+    ],
+    [
+     18,
+     3,
+     19,
+     7
+    ],
+    [
+     4,
+     4,
+     6,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "sous-bois épais",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     15
+    ]
+   ],
+   "note": "terrain difficile, abri"
+  },
+  {
+   "nom": "sentier qui descend dans le creux",
+   "cases": [
+    [
+     6,
+     11,
+     8,
+     15
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "fils au ras du sol (ouest)",
+   "genre": "filet piégé",
+   "case": [
+    8,
+    9
+   ],
+   "note": "une toile tendue comme un filet ; indice : des fils qui brillent au ras du sol quand on baisse la lanterne (Perception 11)"
+  },
+  {
+   "nom": "fils au ras du sol (est)",
+   "genre": "filet piégé",
+   "case": [
+    15,
+    9
+   ],
+   "note": "une toile tendue comme un filet ; indice : des fils qui brillent au ras du sol (Perception 11)"
+  },
+  {
+   "nom": "cocon qui bouge",
+   "genre": "sac",
+   "case": [
+    17,
+    10
+   ],
+   "note": "Tiloup ou un bûcheron, vivant, empoisonné ; à couper vite"
+  },
+  {
+   "nom": "cocon d'un voyageur",
+   "genre": "sac",
+   "case": [
+    6,
+    10
+   ],
+   "note": "une cape elfique et quarante pièces d'or",
+   "variante": "b"
+  },
+  {
+   "nom": "cocon",
+   "genre": "sac",
+   "case": [
+    13,
+    6
+   ],
+   "variante": "c"
+  },
+  {
+   "nom": "cocon de la tanière",
+   "genre": "sac",
+   "case": [
+    10,
+    5
+   ],
+   "variante": "b"
+  }
+ ]
+}

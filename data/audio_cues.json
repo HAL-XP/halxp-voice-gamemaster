@@ -14,7 +14,12 @@
     "boss": "Affrontement final",
     "triste": "Révélation douloureuse, apaisement",
     "victoire": "Fin heureuse",
-    "silence": "Coupe la musique"
+    "silence": "Coupe la musique",
+    "braise_theme": "Thème de la braise : chaud, mélancolique, quatre notes graves comme un cœur (La Braise d'En-Dessous)",
+    "malice": "Conte léger et espiègle, boîte à musique, un peu de mystère",
+    "course_contre_la_montre": "Urgence joyeuse au rythme d'horloge, un carillon qui monte",
+    "marche_feerique": "Marché féerique, bizarre et entraînant",
+    "chant_des_moines": "Chant grave et calme de moines, résonance de pierre"
   },
   "sfx": {
     "porte_grince": "Porte lourde qui grince",

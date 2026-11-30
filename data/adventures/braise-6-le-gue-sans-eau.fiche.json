@@ -1,0 +1,20 @@
+{
+ "accroche": "Une rivière que la forêt a bue, un pont gardé par un poète, et des cloches qu'il faut savoir sonner.",
+ "resume": "Deuxième chapitre du tier de la Forêt qui Marche, à jouer après « La Lisière Mouvante ». Plus loin dans les arbres rouges : un lit de rivière tout sec et plein d'os blancs, un vieux pont de pierre où il faut payer le passage, un vallon où la lumière devient verte, et une clairière ronde où des dizaines de cloches de bronze pendent aux branches. On y sonne, dit-on, pour être reçu par les fées.",
+ "duree": "Deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  6,
+  7
+ ],
+ "ambiance": [
+  "Forêt",
+  "Féerie",
+  "Campagne"
+ ],
+ "image": "aventure_braise-6-le-gue-sans-eau.jpg",
+ "cadrage": "50% 50%"
+}

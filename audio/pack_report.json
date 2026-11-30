@@ -72,6 +72,54 @@
   "lufs": -20.0,
   "peak_db": -8.3
  },
+ "braise_theme": {
+  "type": "music",
+  "prompt": "warm melancholic main theme, low cello and french horn playing a slow simple four-note motif that repeats, soft anvil strikes like a heartbeat, embers crackling, gentle plucked strings, hopeful at the end, cinematic, warm mix, instrumental",
+  "seed": 4006,
+  "base_seed": 4001,
+  "clap": 0.572,
+  "seconds": 120.0,
+  "engine": "acestep-v15-xl-sft",
+  "gen_time_s": 222,
+  "profile": {
+   "sub": -8.13,
+   "low": -1.26,
+   "mid": -10.21,
+   "pres": -26.6,
+   "high": -42.12,
+   "cent": 299.69,
+   "flux": 0.5,
+   "spread": 8.95,
+   "bpm": 71.78
+  },
+  "post": "high shelf -4 dB above 5 kHz; trimmed to steady body",
+  "lufs": -20.0,
+  "peak_db": -7.1
+ },
+ "chant_des_moines": {
+  "type": "music",
+  "prompt": "deep calm male monks chanting in unison, gregorian chant, modal, stone church reverberation, low drone, slow, a cappella",
+  "seed": 5001,
+  "base_seed": 5001,
+  "clap": 0.565,
+  "seconds": 163.0,
+  "engine": "acestep-v15-xl-sft",
+  "gen_time_s": 329,
+  "profile": {
+   "sub": -4.14,
+   "low": -3.14,
+   "mid": -9.13,
+   "pres": -22.55,
+   "high": -31.92,
+   "cent": 282.51,
+   "flux": 0.56,
+   "spread": 9.45,
+   "bpm": 61.52
+  },
+  "post": "high shelf -4 dB above 5 kHz; trimmed to steady body",
+  "lufs": -20.0,
+  "peak_db": -5.6
+ },
  "combat": {
   "type": "music",
   "prompt": "epic dark fantasy battle music, fast driving staccato strings, pounding war drums, brass stabs, intense orchestral, instrumental, 140 bpm",
@@ -83,6 +131,78 @@
   "gen_time_s": 704,
   "lufs": -20.0,
   "peak_db": -8.5
+ },
+ "course_contre_la_montre": {
+  "type": "music",
+  "prompt": "joyful urgency, steady clock-tick rhythm, building chimes rising towards noon, bright strings and woodwinds, orchestral, warm mix, instrumental",
+  "seed": 4602,
+  "base_seed": 4601,
+  "clap": 0.498,
+  "seconds": 162.0,
+  "engine": "acestep-v15-xl-sft",
+  "gen_time_s": 233,
+  "profile": {
+   "sub": -13.09,
+   "low": -3.78,
+   "mid": -3.31,
+   "pres": -12.11,
+   "high": -24.26,
+   "cent": 845.71,
+   "flux": 0.79,
+   "spread": 6.63,
+   "bpm": 117.45
+  },
+  "post": "high shelf -4 dB above 5 kHz; trimmed to steady body",
+  "lufs": -20.0,
+  "peak_db": -5.4
+ },
+ "malice": {
+  "type": "music",
+  "prompt": "light mischievous fairy tale, pizzicato strings, music box, a little mystery, playful woodwinds, warm mix, instrumental",
+  "seed": 4506,
+  "base_seed": 4501,
+  "clap": 0.581,
+  "seconds": 157.0,
+  "engine": "acestep-v15-xl-sft",
+  "gen_time_s": 210,
+  "profile": {
+   "sub": -6.66,
+   "low": -2.55,
+   "mid": -6.8,
+   "pres": -18.38,
+   "high": -22.85,
+   "cent": 474.13,
+   "flux": 0.77,
+   "spread": 3.89,
+   "bpm": 99.38
+  },
+  "post": "high shelf -4 dB above 5 kHz; trimmed to steady body",
+  "lufs": -20.0,
+  "peak_db": -8.1
+ },
+ "marche_feerique": {
+  "type": "music",
+  "prompt": "strange fairy market tune, quirky and catchy, ramshackle folk instruments, bouzouki, toy percussion, wobbly accordion, playful, warm mix, instrumental",
+  "seed": 4801,
+  "base_seed": 4801,
+  "clap": 0.622,
+  "seconds": 117.0,
+  "engine": "acestep-v15-xl-sft",
+  "gen_time_s": 202,
+  "profile": {
+   "sub": -4.64,
+   "low": -5.71,
+   "mid": -5.02,
+   "pres": -11.86,
+   "high": -21.21,
+   "cent": 656.73,
+   "flux": 0.92,
+   "spread": 4.19,
+   "bpm": 107.67
+  },
+  "post": "high shelf -4 dB above 5 kHz; trimmed to steady body",
+  "lufs": -20.0,
+  "peak_db": -5.4
  },
  "mystere": {
   "type": "music",

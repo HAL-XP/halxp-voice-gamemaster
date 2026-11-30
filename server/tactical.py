@@ -46,6 +46,7 @@ class Board:
         self.memory: dict[str, set] = {}      # fog of war on a lit map: per place, every square the party has had in sight in this game
         self._sight: tuple = (None, None)     # (what the sight was worked out from, the squares in sight): worked out again only when that changes
         self.walks: dict[str, list] = {}      # the way each token walked in the last move, square by square, so that every screen shows the same walk
+        self.leaps: set[str] = set()          # the tokens whose last move was a jump: the screens show it leaping in an arc, not walking
 
     # ---- setup -------------------------------------------------------------------------------------------------
     @property
@@ -67,7 +68,7 @@ class Board:
         self.sprung = []
         self.place, self.map, self.tokens, self.effect = None, None, {}, None
         self.objects, self.kept = {}, {}
-        self.memory, self._sight, self.walks = {}, (None, None), {}
+        self.memory, self._sight, self.walks, self.leaps = {}, (None, None), {}, set()
 
     # ---- things that change: chests, doors, trapdoors, levers, fires, furniture ------------------------------------
     def kinds(self) -> dict:
@@ -426,7 +427,7 @@ class Board:
         self.walks[key] = [list(c) for c in path[:path.index(end) + 1]]
 
     def apply(self, patch: dict) -> None:
-        self.walks = {}
+        self.walks, self.leaps = {}, set()
         place = patch.get("lieu")
         if place and (place != self.place or not self.map):
             self._enter(place)
@@ -596,10 +597,10 @@ class Board:
         way = self.walks.get(key)
         if not way:
             return t
-        if sight is not None:
+        if sight is not None and not t["pj"]:          # a character's own way is always known to the party, even from a corner it no longer sees
             out = [i for i, c in enumerate(way) if tuple(c) not in sight]
             way = way[out[-1] + 1:] if out else way
-        return {**t, "chemin": way} if len(way) > 1 else t
+        return {**t, "chemin": way, **({"saut": True} if key in self.leaps else {})} if len(way) > 1 else t
 
     def _seen(self, t: dict) -> bool:
         """Hidden tokens stay hidden; in the dark, others are seen only within 12 m of a light (bright then dim); on a lit place with
@@ -628,7 +629,30 @@ class Board:
                 return False
         return True
 
-    def move_player(self, name: str, x, y) -> bool:
+    def long_jump(self, name: str, run_up: bool = True) -> float:
+        """A character's long jump in metres (SRD 5.2.1): its Strength score in feet after a 10-foot run-up, half that standing."""
+        sheet = next((s for s in self.pcs if _key(s.get("nom") or "") == _key(name)), {})
+        try:
+            score = int((sheet.get("caracteristiques") or {}).get("FOR") or 10 + 2 * int((sheet.get("modificateurs") or {}).get("FOR") or 0))
+        except (TypeError, ValueError):
+            score = 10
+        metres = score * 0.3
+        return metres if run_up else metres / 2
+
+    def leap_line(self, x0: int, y0: int, x1: int, y1: int) -> bool:
+        """Nothing that stops a jump on the straight line between two squares: a wall or a shut door does; the void, water and low
+        things (a table, a crate) are jumped over. The same line as the players' screens draw (web/app.js scout.leapLine)."""
+        n = max(abs(x1 - x0), abs(y1 - y0)) * 4
+        for i in range(n):          # sampled between the grid lines, never on a corner: a diagonal between two rocks that only touch passes
+            f = (i + .5) / n
+            cx, cy = int((x0 + .5 + (x1 - x0) * f) // 1), int((y0 + .5 + (y1 - y0) * f) // 1)
+            if (cx, cy) in ((x0, y0), (x1, y1)):
+                continue
+            if self._cell(cx, cy) == "#" or any(self._state(o).get("bloque") for o in self._things_at(cx, cy)):
+                return False
+        return True
+
+    def move_player(self, name: str, x, y, jump: bool = False, run_up: bool = True) -> bool:
         tok = self.tokens.get(_key(name)) if self.map else None
         if not tok or not tok["pj"]:
             return False
@@ -638,9 +662,21 @@ class Board:
             return False
         if not (0 <= x < self.map["cols"] and 0 <= y < self.map["rows"]) or self._blocked(x, y) or self._taken(x, y, _key(name)):
             return False
+        if jump:          # a long jump: in a straight line, within the character's reach, over what is not a wall
+            start = (tok["x"], tok["y"])
+            metres = max(abs(x - start[0]), abs(y - start[1])) * METRES_PER_CELL
+            if start == (x, y) or metres > self.long_jump(tok["nom"], run_up) + 1e-6 or not self.leap_line(*start, x, y):
+                return False
+            path = [start, (x, y)]
+            self._watch(tok, path)
+            self.alerts.append(f"{tok['nom']} saute de [{start[0]},{start[1]}] à [{x},{y}] ({metres:g} m, " + ("avec élan" if run_up else "sans élan") + ")")
+            self.walks, self.leaps = {}, {_key(name)}
+            tok["x"], tok["y"] = self._spring(tok, path) or (x, y)          # what it jumps over is not stepped on; where it lands is
+            self._walked(_key(name), path, start)
+            return True
         path = self._route(_key(name), lambda cx, cy: (cx, cy) == (x, y))
         self._watch(tok, path)
-        self.walks = {}
+        self.walks, self.leaps = {}, set()
         start = (tok["x"], tok["y"])
         tok["x"], tok["y"] = self._spring(tok, path or [(tok["x"], tok["y"]), (x, y)]) or (x, y)
         self._walked(_key(name), path, start)
@@ -793,7 +829,8 @@ class Board:
                             "lumiere": self._state(o).get("lumiere", 0), "pivot": self._state(o).get("pivot", 0), "seuil": bool(self.kinds().get(o["genre"], {}).get("mur")), "peint": bool(o.get("peint")) and o["peint"] == o["etat"], "gestes": self._state(o).get("gestes", [])} for o in self.objects.values() if not o["cache"] and self._picture(o) and not unknown(o)],
                 # for the previews on the players' screens: where nobody can stand, and which of those places also hide what is behind
                 # "lent": squares that cost double (something to climb on, water)
-                **({"bloque": self._runs("#x") + self._things_cells("bloque"), "murs": self._runs("#") + self._things_cells("opaque"), "lent": self._runs("o~") + self._things_cells("lent")}
+                **({"bloque": self._runs("#x") + self._things_cells("bloque"), "murs": self._runs("#") + self._things_cells("opaque"), "lent": self._runs("o~") + self._things_cells("lent"),
+                    "vide": self._runs("x")}          # the void: one cannot stand there, but one can jump over it
                    if self.map.get("grille") else
                    {"bloque": self.map.get("interdit_zones", []) + [[x, y, x, y] for x, y in self.map.get("interdit", [])], "lent": [],
                     "murs": [z for i, z in enumerate(self.map.get("interdit_zones", [])) if i in self.map.get("opaque", [])]})}

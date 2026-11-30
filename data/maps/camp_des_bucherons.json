@@ -1,0 +1,345 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_camp_des_bucherons.jpg",
+ "sombre": true,
+ "arrivee": "lisière de l'ouest",
+ "description": "Le camp de la Compagnie Taille-Haut, vu de haut, la nuit : une clairière de terre battue entre de grands sapins et des troncs rouges ; un grand feu au milieu ; trois tentes de toile, la plus grande, rayée, au nord-est, celle de Brunehaut ; une pile de troncs au nord, un chariot chargé d'un énorme tonneau de poix au sud-est, d'autres tonneaux, une petite table ; un chemin sort au nord entre les arbres.",
+ "zones": {
+  "lisière de l'ouest": [
+   4,
+   8
+  ],
+  "feu de camp": [
+   12,
+   10
+  ],
+  "couche de Gros-Fût": [
+   9,
+   7
+  ],
+  "tente de Brunehaut": [
+   13,
+   7
+  ],
+  "chariots de poix": [
+   14,
+   12
+  ],
+  "cage du chien": [
+   13,
+   10
+  ],
+  "troncs empilés": [
+   11,
+   5
+  ],
+  "lisière de l'est": [
+   20,
+   8
+  ]
+ },
+ "grille": [
+  "###########..###########",
+  "###########..###########",
+  "####.................###",
+  "###.....ooo....######.##",
+  "###.####ooo...######..##",
+  "###.####ooo...######..##",
+  "###.####......######..##",
+  "#oo.####..............##",
+  "#oo........##.........##",
+  "#oo........##.......oo##",
+  "####..####.....####.oo##",
+  "####..####.....####..###",
+  "####..####.oo..####..###",
+  "#####......oo.......####",
+  "#####...ooo...##########",
+  "#####...ooo...##########"
+ ],
+ "decor": [
+  {
+   "nom": "grand feu de camp",
+   "cases": [
+    [
+     11,
+     8,
+     12,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "tente de Brunehaut, grande et rayée",
+   "cases": [
+    [
+     14,
+     3,
+     19,
+     6
+    ]
+   ],
+   "note": "dedans, une table et un coffre cerclé de fer"
+  },
+  {
+   "nom": "tentes de toile",
+   "cases": [
+    [
+     4,
+     4,
+     7,
+     7
+    ],
+    [
+     6,
+     10,
+     9,
+     12
+    ]
+   ],
+   "note": "abri"
+  },
+  {
+   "nom": "pile de troncs abattus",
+   "cases": [
+    [
+     8,
+     3,
+     10,
+     5
+    ]
+   ],
+   "note": "abri"
+  },
+  {
+   "nom": "chariot chargé d'un énorme tonneau de poix",
+   "cases": [
+    [
+     15,
+     10,
+     18,
+     12
+    ]
+   ],
+   "note": "percé et enflammé, il couvre deux cases de feu"
+  },
+  {
+   "nom": "tonneaux de poix",
+   "cases": [
+    [
+     20,
+     9,
+     21,
+     10
+    ],
+    [
+     8,
+     14,
+     10,
+     15
+    ]
+   ]
+  },
+  {
+   "nom": "forêt",
+   "cases": [
+    [
+     0,
+     0,
+     10,
+     1
+    ],
+    [
+     13,
+     0,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     3,
+     15
+    ],
+    [
+     22,
+     2,
+     23,
+     15
+    ],
+    [
+     0,
+     13,
+     4,
+     15
+    ],
+    [
+     14,
+     14,
+     23,
+     15
+    ]
+   ]
+  },
+  {
+   "nom": "bois empilé",
+   "cases": [
+    [
+     1,
+     7,
+     2,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "chemin du nord",
+   "cases": [
+    [
+     11,
+     0,
+     12,
+     2
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "feu de camp",
+   "genre": "feu",
+   "case": [
+    11,
+    8
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "coffre de Brunehaut",
+   "genre": "coffre",
+   "case": [
+    13,
+    6
+   ],
+   "etat": "verrouillé",
+   "note": "les ordres scellés d'Ottilie, s'il n'a pas été ouvert au chapitre 5 ; la clé est à la ceinture de Brunehaut ; crochetage 15"
+  },
+  {
+   "nom": "aiguille du coffre de Brunehaut",
+   "genre": "aiguille empoisonnée",
+   "case": [
+    13,
+    6
+   ],
+   "note": "indice : petit trou brillant (Perception 15) ; Brunehaut ne savait pas qu'il y en avait une"
+  },
+  {
+   "nom": "cage du chien clignotant",
+   "genre": "coffre",
+   "case": [
+    13,
+    10
+   ],
+   "etat": "verrouillé",
+   "note": "un jeune chien clignotant de la Cour ; libéré, il revient aider au combat du Cœur-de-Bois",
+   "variante": "c"
+  },
+  {
+   "nom": "tonneau de poix",
+   "genre": "tonneau",
+   "case": [
+    15,
+    10
+   ],
+   "taille": [
+    4,
+    3
+   ],
+   "note": "un tonneau percé et enflammé couvre deux cases de feu",
+   "peint": true
+  },
+  {
+   "nom": "tonneau de poix de l'est",
+   "genre": "tonneau",
+   "case": [
+    20,
+    9
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "tonneau de poix du sud",
+   "genre": "tonneau",
+   "case": [
+    8,
+    14
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "fosse à bêtes (nord)",
+   "genre": "fosse à pieux",
+   "case": [
+    11,
+    3
+   ],
+   "note": "indice : branchages coupés posés à plat, un chiffon blanc noué à l'arbre voisin, le signe des bûcherons pour « attention » (Investigation 15)"
+  },
+  {
+   "nom": "fosse à bêtes (sud)",
+   "genre": "fosse à pieux",
+   "case": [
+    12,
+    14
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "indice : branchages coupés posés à plat, un chiffon blanc noué à l'arbre voisin (Investigation 15)"
+  },
+  {
+   "nom": "filet à fées (ouest)",
+   "genre": "filet piégé",
+   "case": [
+    5,
+    8
+   ],
+   "note": "indice : un fil à la cheville entre deux souches, un filet lesté dans l'arbre (Perception 11)"
+  },
+  {
+   "nom": "filet à fées (est)",
+   "genre": "filet piégé",
+   "case": [
+    19,
+    8
+   ],
+   "note": "indice : un fil à la cheville, un filet lesté dans l'arbre (Perception 11)"
+  },
+  {
+   "nom": "table de commandement",
+   "genre": "table ronde",
+   "case": [
+    11,
+    12
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "accroche": "Une fumée au-dessus des arbres, et l'heure du loup qui approche.",
+ "resume": "Cinquième chapitre du deuxième tier de la campagne de la Braise, à jouer après « Le Labyrinthe des Racines ». Au cœur de la Forêt qui Marche, un chêne creux si large qu'il y a une salle dedans, et tout près, un camp de bûcherons qui sent la poix. Une cheffe au rire franc, un géant qui a peur des fées, et une nuit où tout le monde devra choisir son camp.",
+ "duree": "Deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  9,
+  10
+ ],
+ "ambiance": [
+  "Forêt",
+  "Féerie",
+  "Campagne"
+ ],
+ "image": "aventure_braise-9-le-coeur-de-bois.jpg",
+ "cadrage": "50% 50%"
+}

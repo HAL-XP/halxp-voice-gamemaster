@@ -517,8 +517,9 @@ body.playing #voice, body.playing #thinking, body.playing:has(#ask:not([hidden])
 .token { transition: left .9s ease-in-out, top .9s ease-in-out, opacity .8s ease, transform .8s ease; }
 .token.gone { opacity: 0; transform: translate(-50%, -50%) scale(.4); pointer-events: none; }
 #trails { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-#trails line, #trails polyline { fill: none; stroke-width: .16; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: .3 .3; animation: trail linear forwards; }
+#trails line, #trails polyline, #trails path { fill: none; stroke-width: .16; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: .3 .3; animation: trail linear forwards; }
 #trails .friend { stroke: var(--kelp); } #trails .foe { stroke: var(--rust); }
+#trails .leap { stroke-width: .1; stroke-dasharray: .22 .16; opacity: .85; }
 @keyframes trail { 0% { opacity: 0; } 15% { opacity: .9; } 70% { opacity: .7; } 100% { opacity: 0; } }
 .fx { position: absolute; pointer-events: none; }
 .fx.arrive { inset: -10%; border-radius: 50%; border: 3px solid var(--bone); animation: ring .9s ease-out forwards; }
@@ -540,7 +541,7 @@ body.playing #voice, body.playing #thinking, body.playing:has(#ask:not([hidden])
 #turn-banner.show { animation: announce 2.2s ease forwards; }
 @keyframes announce { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.85); } 12% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 78% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -60%) scale(1); } }
 @media (min-width: 1101px) { body.playing #turn-banner { left: calc(50% - 170px); } body.playing.has-sheet #turn-banner { left: calc(50% - 12px); } }
-@media (prefers-reduced-motion: reduce) { .fx, #turn-banner.show, #trails line, #trails polyline { animation-duration: .01s !important; } }
+@media (prefers-reduced-motion: reduce) { .fx, #turn-banner.show, #trails line, #trails polyline, #trails path { animation-duration: .01s !important; } }
 
 /* ---- Bottom bar: dice on the left, speech in the middle, the fight on the right; subtitles stay inside the map ---- */
 #voice { padding: 8px 18px 10px; border-radius: 14px; background: radial-gradient(ellipse at center, rgba(6, 12, 16, .72), rgba(6, 12, 16, .5) 70%, rgba(6, 12, 16, 0)); }
@@ -615,6 +616,18 @@ body.my-turn .token.mine.turn .face { animation: mytoken 1.6s ease-in-out infini
 #preview .step.far { fill: rgba(194, 85, 58, .12); stroke: rgba(194, 85, 58, .35); }
 #preview .way { fill: none; stroke: var(--bone); stroke-width: .11; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: .01 .26; }
 #preview .shove { stroke: var(--lamp); stroke-width: .1; stroke-dasharray: .2 .14; }
+/* a jump: the arc in the air (over the tokens), its shadow on the ground, where it lands; red when it cannot be done */
+#preview .leap-shadow { stroke: rgba(4, 10, 14, .55); stroke-width: .16; stroke-linecap: round; stroke-dasharray: .08 .2; }
+#preview .leap-land { fill: rgba(110, 196, 255, .18); stroke: #8fd3ff; stroke-width: .06; }
+#preview .leap-land.no { fill: rgba(194, 85, 58, .16); stroke: #ff6a50; stroke-dasharray: .14 .1; }
+#preview-top path.leap { fill: none; stroke: #8fd3ff; stroke-width: .11; stroke-linecap: round; stroke-dasharray: .3 .12; filter: drop-shadow(0 0 .08px #061014); }
+#preview-top path.leap.no { stroke: #ff6a50; }
+#preview-top text.leap { fill: #b7e4ff; }
+#plan.leap b { color: #b7e4ff; }
+#plan.leap.over b { color: #ff9c85; }
+#plan-ok:disabled { opacity: .45; cursor: not-allowed; }
+body.leaping #board { cursor: crosshair; }
+@media (max-width: 700px) { #plan { white-space: normal; width: min(92vw, 340px); } #plan b { flex: 1; } }          /* a phone: the panel's words wrap instead of running off the map */
 #preview .shove-end { fill: rgba(242, 181, 68, .25); stroke: var(--lamp); stroke-width: .07; }
 #sheet .verdict { font-size: .74rem; font-weight: 600; }
 #sheet .verdict.ok { color: #9af0c0; } #sheet .verdict.warn { color: var(--lamp); } #sheet .verdict.no { color: #ff9c85; }

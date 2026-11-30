@@ -1,0 +1,311 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_labyrinthe_des_racines.jpg",
+ "sombre": true,
+ "arrivee": "entrée du labyrinthe",
+ "description": "Un dédale de terre et de racines géantes sous la forêt, vu de haut, à la lueur de grands champignons orangés : à l'ouest le couloir d'entrée et la grille A ; au centre la salle des racines ; au nord, derrière la grille B, la chambre de la statue de bronze d'Ardéon et son vieux puits de racines ; au sud, derrière la grille C, la chambre basse des bêtes ; à l'est, derrière la grille D, le couloir qui sort vers le Cœur-de-Bois.",
+ "zones": {
+  "entrée du labyrinthe": [
+   0,
+   8
+  ],
+  "devant la grille A": [
+   5,
+   8
+  ],
+  "salle des racines": [
+   11,
+   8
+  ],
+  "chambre de la statue": [
+   9,
+   3
+  ],
+  "chambre des bêtes": [
+   9,
+   13
+  ],
+  "couloir de l'est": [
+   17,
+   7
+  ],
+  "sortie vers le Cœur": [
+   23,
+   8
+  ]
+ },
+ "grille": [
+  "########################",
+  "#######...ooo...########",
+  "#######...ooo...########",
+  "#######...ooo...########",
+  "#######.........########",
+  "###########.############",
+  "########.......#.......#",
+  ".......#.......#.......#",
+  "........................",
+  ".......#.......#.......#",
+  "########.......#########",
+  "###########.############",
+  "#######.........########",
+  "#######.........########",
+  "#######.........########",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "puits de racines tressées",
+   "cases": [
+    [
+     10,
+     1,
+     12,
+     3
+    ]
+   ]
+  },
+  {
+   "nom": "couloir d'entrée",
+   "cases": [
+    [
+     0,
+     6,
+     6,
+     9
+    ]
+   ],
+   "note": "une racine gravée : « Le houx ferme derrière, le frêne rouvre, le feu montre la sortie » (Nature ou Arcanes 14)"
+  },
+  {
+   "nom": "chambre basse des bêtes, os et feuilles pourries",
+   "cases": [
+    [
+     7,
+     12,
+     15,
+     14
+    ]
+   ],
+   "note": "deux étais neufs sous le plafond de terre"
+  },
+  {
+   "nom": "couloir de l'est, mousse épaisse",
+   "cases": [
+    [
+     16,
+     6,
+     22,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "terre et racines",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     15
+    ]
+   ]
+  },
+  {
+   "nom": "grands champignons orangés",
+   "cases": [
+    [
+     2,
+     1,
+     4,
+     3
+    ],
+    [
+     19,
+     1,
+     21,
+     4
+    ],
+    [
+     3,
+     11,
+     4,
+     13
+    ],
+    [
+     19,
+     11,
+     21,
+     13
+    ]
+   ],
+   "note": "leur lueur éclaire le dédale"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "grille A",
+   "genre": "grille",
+   "case": [
+    7,
+    8
+   ],
+   "etat": "verrouillée",
+   "note": "racines vivantes ; on peut aussi les couper : CA 15, 40 points de vie, résistance aux dégâts perforants, vulnérabilité au feu"
+  },
+  {
+   "nom": "grille B",
+   "genre": "grille",
+   "case": [
+    11,
+    5
+   ],
+   "etat": "verrouillée",
+   "note": "racines vivantes ; CA 15, 40 points de vie, vulnérabilité au feu"
+  },
+  {
+   "nom": "grille C",
+   "genre": "grille",
+   "case": [
+    11,
+    11
+   ],
+   "etat": "verrouillée",
+   "note": "racines vivantes ; CA 15, 40 points de vie, vulnérabilité au feu"
+  },
+  {
+   "nom": "grille D",
+   "genre": "grille",
+   "case": [
+    15,
+    8
+   ],
+   "etat": "verrouillée",
+   "note": "racines vivantes ; CA 15, 40 points de vie, vulnérabilité au feu"
+  },
+  {
+   "nom": "levier de l'entrée",
+   "genre": "levier",
+   "case": [
+    2,
+    7
+   ],
+   "agit": {
+    "baissé": {
+     "grille A": "ouverte"
+    },
+    "levé": {
+     "grille A": "verrouillée"
+    }
+   }
+  },
+  {
+   "nom": "levier du houx",
+   "genre": "levier",
+   "case": [
+    8,
+    7
+   ],
+   "agit": {
+    "baissé": {
+     "grille B": "ouverte",
+     "grille A": "verrouillée"
+    },
+    "levé": {
+     "grille B": "verrouillée"
+    }
+   }
+  },
+  {
+   "nom": "levier du frêne",
+   "genre": "levier",
+   "case": [
+    8,
+    9
+   ],
+   "agit": {
+    "baissé": {
+     "grille C": "ouverte",
+     "grille A": "ouverte"
+    },
+    "levé": {
+     "grille C": "verrouillée"
+    }
+   }
+  },
+  {
+   "nom": "levier du feu",
+   "genre": "levier",
+   "case": [
+    8,
+    2
+   ],
+   "agit": {
+    "baissé": {
+     "grille D": "ouverte"
+    },
+    "levé": {
+     "grille D": "verrouillée"
+    }
+   }
+  },
+  {
+   "nom": "statue d'Ardéon",
+   "genre": "statue",
+   "case": [
+    14,
+    2
+   ],
+   "note": "bronze, les mains ouvertes, à moitié avalée par les racines ; posée là par les fondateurs pour garder la clé"
+  },
+  {
+   "nom": "dalle devant la statue",
+   "genre": "statue de feu",
+   "case": [
+    14,
+    3
+   ],
+   "note": "indice : la terre brûlée en éventail, un glyphe sur la main de la statue (Perception 10 à côté ; Arcanes 15 ; le gratter désarme)",
+   "source": [
+    14,
+    2
+   ]
+  },
+  {
+   "nom": "racine du rosier",
+   "genre": "fléchettes empoisonnées",
+   "case": [
+    13,
+    9
+   ],
+   "note": "des épines tirées par un rosier sauvage quand on marche sur sa racine ; indice : des épines plantées dans les racines d'en face, une racine plus lisse (Perception 15)"
+  },
+  {
+   "nom": "rosier sauvage",
+   "genre": "caisse",
+   "case": [
+    14,
+    9
+   ],
+   "note": "un rosier aux longues épines ; le couper ou boucher ses bourgeons arrête la racine"
+  },
+  {
+   "nom": "étais de la chambre des bêtes",
+   "genre": "plafond piégé",
+   "case": [
+    12,
+    13
+   ],
+   "note": "un éboulement de terre et de racines retenu par deux étais et un fil (Perception 11)"
+  },
+  {
+   "nom": "mousse du couloir de l'est",
+   "genre": "fosse à pieux",
+   "case": [
+    19,
+    8
+   ],
+   "note": "une vieille fosse de chasse des fées ; indice : la mousse est trop épaisse, pas un champignon dessus (Investigation 15)"
+  }
+ ]
+}

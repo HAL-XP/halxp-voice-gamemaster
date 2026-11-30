@@ -1,0 +1,382 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_maison_des_cles.jpg",
+ "sombre": false,
+ "arrivee": "vestibule",
+ "description": "La Maison des Clés, le grand hall de la Guilde des Serruriers, vue de haut, toits ôtés : au sud, l'escalier et la porte de la rue ; une allée centrale entre deux piliers mène au nord à la salle du coffre ; de part et d'autre de l'allée, l'Atelier des Épreuves en deux ailes, établis, armoires, le coffre d'épreuve et ses trois leviers au mur ouest ; dans la salle du coffre, deux grands coffres contre le mur nord, la statue du premier maître qui tient la vitrine de la Clé de Fer, des dalles gravées de petites clés, et une grille de laiton tiède dans le sol.",
+ "zones": {
+  "vestibule": [
+   12,
+   11
+  ],
+  "porte de la rue": [
+   12,
+   14
+  ],
+  "bancs du vestibule": [
+   6,
+   11
+  ],
+  "atelier": [
+   17,
+   10
+  ],
+  "établis": [
+   16,
+   8
+  ],
+  "devant les leviers": [
+   5,
+   9
+  ],
+  "coffre de l'épreuve": [
+   3,
+   11
+  ],
+  "devant la salle du coffre": [
+   12,
+   6
+  ],
+  "salle du coffre": [
+   12,
+   4
+  ],
+  "vitrine de la Clé de Fer": [
+   9,
+   3
+  ],
+  "grille du sol": [
+   16,
+   4
+  ],
+  "sous la poutre": [
+   11,
+   4
+  ]
+ },
+ "grille": [
+  "########################",
+  "#######....oo..oo.######",
+  "#######....oo.....######",
+  "#######...........######",
+  "#######...........######",
+  "###########..###########",
+  "###########..###########",
+  "##oooo....#..#.ooooo..##",
+  "##o.......#..#.......o##",
+  "##o.......#..#.......o##",
+  "##o.......#..#........##",
+  "##o..................o##",
+  "##o..................o##",
+  "###########..###########",
+  "......o.......o.........",
+  "......o.......o........."
+ ],
+ "decor": [
+  {
+   "nom": "salle du coffre, grandes dalles",
+   "cases": [
+    [
+     7,
+     1,
+     17,
+     4
+    ]
+   ],
+   "note": "certaines dalles portent une petite clé gravée, d'autres non : seules les dalles gravées sont sûres"
+  },
+  {
+   "nom": "deux grands coffres de la guilde, contre le mur nord",
+   "cases": [
+    [
+     11,
+     1,
+     12,
+     2
+    ],
+    [
+     15,
+     1,
+     16,
+     1
+    ]
+   ],
+   "note": "vides : de la montre"
+  },
+  {
+   "nom": "allée centrale entre deux piliers",
+   "cases": [
+    [
+     11,
+     5,
+     12,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "filet roulé dans les poutres au-dessus des leviers",
+   "cases": [
+    [
+     3,
+     8,
+     4,
+     10
+    ]
+   ],
+   "note": "Perception 11 pour le voir"
+  },
+  {
+   "nom": "établis couverts de serrures et d'outils",
+   "cases": [
+    [
+     2,
+     7,
+     5,
+     7
+    ],
+    [
+     15,
+     7,
+     19,
+     7
+    ]
+   ]
+  },
+  {
+   "nom": "armoires et coffres de cadenas",
+   "cases": [
+    [
+     2,
+     8,
+     2,
+     12
+    ],
+    [
+     21,
+     7,
+     21,
+     9
+    ],
+    [
+     20,
+     11,
+     21,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "escalier de la rue",
+   "cases": [
+    [
+     11,
+     13,
+     12,
+     15
+    ]
+   ]
+  },
+  {
+   "nom": "rue des Pênes",
+   "cases": [
+    [
+     0,
+     14,
+     23,
+     15
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de la rue",
+   "genre": "porte",
+   "case": [
+    11,
+    13
+   ],
+   "taille": [
+    2,
+    1
+   ]
+  },
+  {
+   "nom": "porte de la salle du coffre",
+   "genre": "porte",
+   "case": [
+    11,
+    5
+   ],
+   "etat": "verrouillée",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "la clé est dans la poche d'Odon ; crochetage difficulté 15 ; enfoncer, Force 17"
+  },
+  {
+   "nom": "coffre de l'épreuve",
+   "genre": "coffre",
+   "case": [
+    3,
+    11
+   ],
+   "etat": "verrouillé",
+   "note": "s'ouvre seul sur la bonne combinaison ; ou crochetage difficulté 13 ; dedans vingt pièces d'or et une potion de soins",
+   "condition": {
+    "si": {
+     "levier de fer": "levé",
+     "levier d'airain": "baissé",
+     "levier de cuivre": "baissé"
+    },
+    "alors": "ouvert",
+    "sinon": "verrouillé"
+   }
+  },
+  {
+   "nom": "levier de fer",
+   "genre": "levier",
+   "case": [
+    3,
+    8
+   ],
+   "etat": "baissé",
+   "echelle": 0.8
+  },
+  {
+   "nom": "levier d'airain",
+   "genre": "levier",
+   "case": [
+    3,
+    9
+   ],
+   "etat": "baissé",
+   "echelle": 0.8,
+   "agit": {
+    "levé": {
+     "filet de l'épreuve": "déclenché"
+    }
+   }
+  },
+  {
+   "nom": "levier de cuivre",
+   "genre": "levier",
+   "case": [
+    3,
+    10
+   ],
+   "echelle": 0.8
+  },
+  {
+   "nom": "filet de l'épreuve",
+   "genre": "filet piégé",
+   "case": [
+    4,
+    9
+   ],
+   "note": "il ne joue pas au passage : le levier d'airain levé le fait tomber sur celui qui l'a levé, et le MJ peut aussi le déclencher ; indice : un filet roulé dans les poutres au-dessus des leviers (Perception 11)",
+   "manuel": true
+  },
+  {
+   "nom": "statue du premier maître",
+   "genre": "statue",
+   "case": [
+    9,
+    1
+   ],
+   "note": "un vieux serrurier de pierre qui tient la vitrine dans ses mains"
+  },
+  {
+   "nom": "vitrine de la Clé de Fer",
+   "genre": "coffre",
+   "case": [
+    9,
+    2
+   ],
+   "note": "une vitrine de verre sur les mains de la statue ; ouverte de l'intérieur pendant la Minute Noire, empreinte de main tiède",
+   "echelle": 0.7
+  },
+  {
+   "nom": "grille du Souffle",
+   "genre": "trappe",
+   "case": [
+    16,
+    3
+   ],
+   "note": "tiède, vis récemment dévissées, sceau de la petite clé d'argent ; trop étroite pour un adulte",
+   "echelle": 0.8
+  },
+  {
+   "nom": "dalle sans clé (ouest)",
+   "genre": "fléchettes empoisonnées",
+   "case": [
+    8,
+    3
+   ],
+   "note": "indice : la dalle n'a pas de petite clé gravée, trous minuscules dans les murs (Perception 15) ; Crochetout a dit où marcher"
+  },
+  {
+   "nom": "dalle sans clé (est)",
+   "genre": "fléchettes empoisonnées",
+   "case": [
+    14,
+    3
+   ],
+   "note": "indice : la dalle n'a pas de petite clé gravée (Perception 15)"
+  },
+  {
+   "nom": "dalle sans clé (grille)",
+   "genre": "fléchettes empoisonnées",
+   "case": [
+    16,
+    2
+   ],
+   "note": "indice : la dalle n'a pas de petite clé gravée (Perception 15)"
+  },
+  {
+   "nom": "établi de l'ouest",
+   "genre": "table",
+   "case": [
+    2,
+    7
+   ],
+   "taille": [
+    4,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "établi de l'est",
+   "genre": "table",
+   "case": [
+    15,
+    7
+   ],
+   "taille": [
+    5,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "banc",
+   "genre": "banc",
+   "case": [
+    5,
+    11
+   ]
+  },
+  {
+   "nom": "caisse de cadenas",
+   "genre": "caisse",
+   "case": [
+    19,
+    11
+   ]
+  }
+ ]
+}

@@ -213,8 +213,10 @@ const figs = {
       const dead = token.classList.contains("dead"), down = dead || token.classList.contains("down") || token.classList.contains("prone");
       if (dead) fig.base.material.color.setHex(0x2a3036);          // a body has no side any more: its base goes dark
       fig.fall += ((down ? 1 : 0) - fig.fall) * Math.min(1, dt * 5);
-      const hop = fig.walked ? Math.abs(Math.sin(Math.PI * fig.walked)) * 0.15 : 0;
+      const hop = token.classList.contains("leaping") ? token._lift || 0 : fig.walked ? Math.abs(Math.sin(Math.PI * fig.walked)) * 0.15 : 0;          // a jump: the arc's height, in squares
       fig.group.position.set(x + fig.push[0], hop, (y + fig.push[1]) / S);
+      const squash = token._squash || 0;          // landing from a jump
+      fig.body.scale.set(1 + squash * 0.14, 1 - squash * 0.22, 1 + squash * 0.14);
       if (fig.heading !== undefined) {                     // it turns, it does not snap
         const gap = Math.atan2(Math.sin(fig.heading - (fig.yaw ?? fig.heading)), Math.cos(fig.heading - (fig.yaw ?? fig.heading)));
         fig.yaw = (fig.yaw ?? fig.heading) + gap * Math.min(1, dt * 9);

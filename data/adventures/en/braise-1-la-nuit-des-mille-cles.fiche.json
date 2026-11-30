@@ -1,0 +1,20 @@
+{
+ "accroche": "A city of a thousand locks, a festival, and a key entrusted to you for the night.",
+ "resume": "Clavière, the City of a Thousand Locks, celebrates the Night of a Thousand Keys: the old Iron Key of the Locksmiths' Guild is paraded through the streets, then, at midnight, the whole city puts out its lights. The Guild is short of hands and is looking for brave people to escort the key and guard its vault room until dawn. Ten gold pieces each, and the honor of the city.",
+ "duree": "One to two sessions of an hour and a half",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  1,
+  2
+ ],
+ "ambiance": [
+  "City",
+  "Adventure",
+  "Campaign"
+ ],
+ "image": "aventure_braise-1-la-nuit-des-mille-cles.jpg",
+ "cadrage": "50% 50%"
+}

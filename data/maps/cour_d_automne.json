@@ -1,0 +1,244 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_cour_d_automne.jpg",
+ "sombre": true,
+ "arrivee": "allée des érables",
+ "description": "La Cour d'Automne, vue de haut, la nuit : au nord le pied de l'érable géant, ses racines comme des murs, et devant lui, en haut de quelques marches, le trône de la Reine et son tapis rouge ; deux longues tables chargées de fruits et de chandelles de part et d'autre de l'allée de pierre claire qui monte du sud ; à l'est, un chemin de dalles qui serpente sous les arbres jusqu'à la clairière de la danse ; à l'ouest, la pelouse du duel ; des érables rouges, des haies sombres.",
+ "zones": {
+  "allée des érables": [
+   12,
+   15
+  ],
+  "allée centrale": [
+   12,
+   11
+  ],
+  "devant le trône": [
+   12,
+   9
+  ],
+  "trône de la Reine": [
+   12,
+   6
+  ],
+  "place d'Escarbille": [
+   14,
+   9
+  ],
+  "tables de l'ouest": [
+   7,
+   13
+  ],
+  "tables de l'est": [
+   17,
+   13
+  ],
+  "cercle de danse": [
+   19,
+   9
+  ],
+  "lice du duel": [
+   4,
+   10
+  ],
+  "pied de l'érable": [
+   6,
+   4
+  ]
+ },
+ "grille": [
+  "oooooooo########oooooooo",
+  "oooooooo########oooooooo",
+  "oooooooo########oooooooo",
+  "oooooooo########oooooooo",
+  "ooooo...###oo###.....ooo",
+  "ooooo.oooooooooooo...ooo",
+  "ooooo.oooooooooooo...ooo",
+  "ooooo.oooo.....ooo...ooo",
+  "oo#oo.oooo.....ooo...ooo",
+  "..#...oooo.....ooo....#.",
+  ".....oooooo...ooooo.....",
+  "ooooooooooo...ooooo..ooo",
+  "ooooooooooo...ooooo..ooo",
+  "ooooooo..oo...oooooooooo",
+  "ooooooo........ooooooooo",
+  "ooooooo........ooooooooo"
+ ],
+ "decor": [
+  {
+   "nom": "pied de l'érable géant",
+   "cases": [
+    [
+     8,
+     0,
+     15,
+     5
+    ]
+   ]
+  },
+  {
+   "nom": "racines de l'érable",
+   "cases": [
+    [
+     6,
+     5,
+     17,
+     9
+    ]
+   ],
+   "note": "terrain difficile"
+  },
+  {
+   "nom": "trône de racines et ses marches",
+   "cases": [
+    [
+     10,
+     4,
+     13,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "deux longues tables chargées de fruits, chandelles",
+   "cases": [
+    [
+     5,
+     10,
+     10,
+     12
+    ],
+    [
+     14,
+     10,
+     18,
+     12
+    ]
+   ],
+   "note": "on n'y mange rien sans payer (un souvenir, une chanson, un nom)"
+  },
+  {
+   "nom": "chemin de dalles de l'est, vers la danse",
+   "cases": [
+    [
+     18,
+     2,
+     20,
+     14
+    ]
+   ]
+  },
+  {
+   "nom": "pelouse du duel",
+   "cases": [
+    [
+     2,
+     9,
+     6,
+     10
+    ]
+   ]
+  },
+  {
+   "nom": "érables rouges et haies",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     4,
+     8
+    ],
+    [
+     21,
+     4,
+     23,
+     12
+    ],
+    [
+     0,
+     11,
+     6,
+     15
+    ],
+    [
+     15,
+     13,
+     23,
+     15
+    ]
+   ],
+   "note": "terrain difficile, abri"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "table de l'ouest",
+   "genre": "table",
+   "case": [
+    5,
+    10
+   ],
+   "taille": [
+    6,
+    3
+   ],
+   "note": "on n'y mange rien sans payer (un souvenir, une chanson, un nom)",
+   "peint": true
+  },
+  {
+   "nom": "table de l'est",
+   "genre": "table",
+   "case": [
+    14,
+    10
+   ],
+   "taille": [
+    5,
+    3
+   ],
+   "note": "on n'y mange rien sans payer (un souvenir, une chanson, un nom)",
+   "peint": true
+  },
+  {
+   "nom": "lanterne de champignons",
+   "genre": "lanterne",
+   "case": [
+    9,
+    13
+   ]
+  },
+  {
+   "nom": "lanterne de champignons de l'est",
+   "genre": "lanterne",
+   "case": [
+    16,
+    9
+   ],
+   "variante": "b"
+  },
+  {
+   "nom": "lanterne de champignons du trône",
+   "genre": "lanterne",
+   "case": [
+    9,
+    9
+   ],
+   "variante": "c"
+  },
+  {
+   "nom": "lanterne de champignons de la danse",
+   "genre": "lanterne",
+   "case": [
+    20,
+    10
+   ]
+  }
+ ]
+}

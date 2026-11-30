@@ -1,0 +1,20 @@
+{
+ "accroche": "Vos visages sur toutes les affiches, et une nuit pour arriver avant la voleuse.",
+ "resume": "Deuxième chapitre de la campagne de la Braise, à jouer après « La Nuit des Mille Clés ». Le Carillon, quartier des horlogers, ses tours à horloge et ses ruelles qui font tic-tac. Une vieille maîtresse horlogère qui ne reçoit personne, un atelier plein de pendules qui ne sont pas toutes ce qu'elles semblent, et la plus grande horloge de la ville.",
+ "duree": "Une à deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  2,
+  3
+ ],
+ "ambiance": [
+  "Ville",
+  "Cambriolage",
+  "Campagne"
+ ],
+ "image": "aventure_braise-2-l-atelier-des-mille-tic-tac.jpg",
+ "cadrage": "50% 50%"
+}

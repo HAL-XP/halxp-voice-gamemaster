@@ -1,0 +1,262 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_jardin_des_jeux.jpg",
+ "sombre": false,
+ "arrivee": "porte du jardin",
+ "description": "Le jardin des jeux de Pampre, vu de haut, dans une lumière dorée : des haies taillées, des allées de gravier pâle en croix autour d'une pelouse carrée au milieu ; au nord, sous une arche de pierre, le coffre du midi, et de part et d'autre sur la pelouse, les coffres de l'aube et du crépuscule ; à l'est, le banc de Pampre ; à l'ouest, une petite armoire et un pot ; la porte du jardin au sud.",
+ "zones": {
+  "porte du jardin": [
+   12,
+   15
+  ],
+  "allée centrale": [
+   12,
+   12
+  ],
+  "devant les coffres": [
+   12,
+   6
+  ],
+  "coffre de l'aube": [
+   8,
+   5
+  ],
+  "coffre du midi": [
+   12,
+   5
+  ],
+  "coffre du crépuscule": [
+   15,
+   5
+  ],
+  "banc de Pampre": [
+   17,
+   8
+  ],
+  "allée de l'ouest": [
+   4,
+   8
+  ]
+ },
+ "grille": [
+  "oooo.........####ooooooo",
+  "oooo..###########ooooooo",
+  "oooo..###########ooooooo",
+  "oooo..####...####.#####.",
+  ".####.............#####.",
+  ".####.............#####.",
+  "##...................###",
+  "##...................###",
+  "##...................#oo",
+  "######................oo",
+  "######.............##.oo",
+  "######.............ooooo",
+  "ooo###..###...#####ooooo",
+  "ooo.....###...#####ooooo",
+  "ooo.....###...#####ooooo",
+  "ooo.....###...#####ooooo"
+ ],
+ "decor": [
+  {
+   "nom": "haies taillées",
+   "cases": [
+    [
+     6,
+     1,
+     9,
+     3
+    ],
+    [
+     13,
+     0,
+     16,
+     3
+    ],
+    [
+     1,
+     4,
+     4,
+     5
+    ],
+    [
+     0,
+     6,
+     1,
+     9
+    ],
+    [
+     18,
+     3,
+     22,
+     5
+    ],
+    [
+     21,
+     6,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     5,
+     12
+    ],
+    [
+     8,
+     12,
+     10,
+     15
+    ],
+    [
+     14,
+     12,
+     18,
+     15
+    ],
+    [
+     19,
+     10,
+     20,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "arche de pierre du coffre du midi",
+   "cases": [
+    [
+     10,
+     1,
+     13,
+     2
+    ]
+   ]
+  },
+  {
+   "nom": "pelouse carrée du milieu",
+   "cases": [
+    [
+     9,
+     6,
+     15,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "érables rouges",
+   "cases": [
+    [
+     0,
+     0,
+     3,
+     3
+    ],
+    [
+     17,
+     0,
+     23,
+     2
+    ],
+    [
+     0,
+     12,
+     2,
+     15
+    ],
+    [
+     19,
+     11,
+     23,
+     15
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "coffre de l'aube",
+   "genre": "coffre",
+   "case": [
+    8,
+    4
+   ],
+   "note": "gravé : « La feuille n'est pas ici. » (vrai)"
+  },
+  {
+   "nom": "coffre du midi",
+   "genre": "coffre",
+   "case": [
+    11,
+    3
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "gravé : « La feuille est dans le coffre du crépuscule. » (faux) ; c'est le bon coffre par la logique ; mais Pampre a la feuille dans sa manche",
+   "peint": true
+  },
+  {
+   "nom": "coffre du crépuscule",
+   "genre": "coffre",
+   "case": [
+    15,
+    4
+   ],
+   "note": "gravé : « La feuille est ici. » (faux)",
+   "variante": "c"
+  },
+  {
+   "nom": "ronces de la serrure (aube)",
+   "genre": "aiguille empoisonnée",
+   "case": [
+    8,
+    4
+   ],
+   "note": "indice : des ronces gravées autour de la serrure (Perception 15)"
+  },
+  {
+   "nom": "ronces de la serrure (crépuscule)",
+   "genre": "aiguille empoisonnée",
+   "case": [
+    15,
+    4
+   ],
+   "note": "indice : des ronces gravées autour de la serrure (Perception 15)"
+  },
+  {
+   "nom": "mousse trop verte",
+   "genre": "fosse cachée",
+   "case": [
+    11,
+    8
+   ],
+   "note": "indice : un carré de mousse trop vert au milieu de la pelouse (Investigation 15) ; Pampre rit d'avance"
+  },
+  {
+   "nom": "feuilles en l'air",
+   "genre": "filet piégé",
+   "case": [
+    6,
+    9
+   ],
+   "note": "dans la haie ; indice : des feuilles mortes accrochées en l'air, immobiles (Perception 11)"
+  },
+  {
+   "nom": "banc de Pampre",
+   "genre": "banc",
+   "case": [
+    18,
+    6
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  }
+ ]
+}

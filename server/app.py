@@ -1622,7 +1622,8 @@ async def ws_endpoint(ws: WebSocket):
                 # always answer with the real positions: a refused move snaps the token back on every screen
                 turn = (table.state.get("combat") or {}).get("tour")              # in a fight a character moves on its own turn only
                 if str(msg.get("nom", "")) in table.devices.get(ws, {}).get("seat", []) and (not turn or turn == msg.get("nom")):
-                    if table.board.move_player(str(msg.get("nom", "")), msg.get("x"), msg.get("y")):
+                    # "saut": a long jump in a straight line; "elan": the screen saw a run-up of 3 m first (the full jump, else half)
+                    if table.board.move_player(str(msg.get("nom", "")), msg.get("x"), msg.get("y"), bool(msg.get("saut")), msg.get("elan") is not False):
                         if table.board.sprung:
                             table.trap_sprung()
                         elif not turn:

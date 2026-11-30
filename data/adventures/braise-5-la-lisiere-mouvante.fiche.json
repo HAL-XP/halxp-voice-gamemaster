@@ -1,0 +1,20 @@
+{
+ "accroche": "Une forêt qui avance chaque nuit, et quelqu'un à retrouver dedans.",
+ "resume": "Premier chapitre du deuxième tier de la campagne de la Braise, à jouer après « La Clé d'Argent ». Derrière les remparts de Clavière, des milliers d'arbres aux feuilles rouges s'en vont vers le sud-ouest, et la terre est retournée derrière eux. Une compagnie de bûcherons au rire franc fait la route avec vous, une ferme crie à l'aide à la lisière, et très haut dans les arbres vivent des gens qui marchent avec la forêt depuis trois générations.",
+ "duree": "Deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  5,
+  6
+ ],
+ "ambiance": [
+  "Forêt",
+  "Voyage",
+  "Campagne"
+ ],
+ "image": "aventure_braise-5-la-lisiere-mouvante.jpg",
+ "cadrage": "50% 50%"
+}

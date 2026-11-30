@@ -1,0 +1,409 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_cachot_du_guet.jpg",
+ "sombre": true,
+ "arrivee": "couloir des cellules",
+ "description": "Le sous-sol de la Tour du Guet, vu de haut, à la lueur des lanternes : au nord, l'escalier de la tour arrive dans une salle de pierre ouverte sur une large salle de garde qui court d'ouest en est ; au nord-ouest le poste de garde (table, coffre, quatre leviers au mur) ; au sud, les cellules fermées de grilles, I et II chacune la sienne, III et IIII une grande cellule à deux grilles ; au nord-est, derrière une porte vermoulue, la vieille aile condamnée, son oubliette couverte et son conduit à charbon ; au sud, au milieu, un vieil escalier qui descend vers des caves murées.",
+ "zones": {
+  "couloir des cellules": [
+   11,
+   7
+  ],
+  "escalier du Guet": [
+   11,
+   2
+  ],
+  "cellule I": [
+   2,
+   12
+  ],
+  "cellule II": [
+   8,
+   12
+  ],
+  "cellule III": [
+   15,
+   12
+  ],
+  "cellule IIII": [
+   20,
+   12
+  ],
+  "soupirail": [
+   3,
+   13
+  ],
+  "poste de garde": [
+   4,
+   4
+  ],
+  "devant les leviers": [
+   3,
+   3
+  ],
+  "vieille aile": [
+   20,
+   3
+  ],
+  "conduit à charbon": [
+   21,
+   2
+  ]
+ },
+ "grille": [
+  "########################",
+  "###########oo###########",
+  "#....#............#...##",
+  "#.o..#..........o.#...##",
+  "#....#............#...##",
+  "#....##..##..##..##...##",
+  "#.....................##",
+  "#.....................##",
+  "#.....................##",
+  "##..###..##..##..##..###",
+  "#....#....#oo#........##",
+  "#....#....#oo#........##",
+  "#o...#o...#oo#........##",
+  "#o...#o...#oo#oo......##",
+  "#....#o...#oo#........##",
+  "###########oo###########"
+ ],
+ "decor": [
+  {
+   "nom": "poste de garde : table, coffre, râtelier",
+   "cases": [
+    [
+     1,
+     2,
+     4,
+     4
+    ]
+   ],
+   "note": "les quatre leviers au mur du nord"
+  },
+  {
+   "nom": "cellules aux grilles : paille, seau, banc",
+   "cases": [
+    [
+     1,
+     10,
+     4,
+     14
+    ],
+    [
+     6,
+     10,
+     9,
+     14
+    ],
+    [
+     14,
+     10,
+     21,
+     14
+    ]
+   ],
+   "note": "marquées d'un à quatre traits au-dessus des grilles ; III et IIII partagent la grande cellule"
+  },
+  {
+   "nom": "salle de l'escalier",
+   "cases": [
+    [
+     6,
+     2,
+     17,
+     4
+    ]
+   ],
+   "note": "deux arches la relient à la salle de garde"
+  },
+  {
+   "nom": "vieille aile condamnée : poussière, toiles",
+   "cases": [
+    [
+     19,
+     2,
+     21,
+     4
+    ]
+   ],
+   "note": "un carré de dalles plus propres au milieu"
+  },
+  {
+   "nom": "bouche noire du conduit à charbon",
+   "cases": [
+    [
+     21,
+     1,
+     21,
+     2
+    ]
+   ],
+   "note": "une échelle de fer remonte à la cour, puis aux toits"
+  },
+  {
+   "nom": "escalier de la tour",
+   "cases": [
+    [
+     11,
+     0,
+     12,
+     1
+    ]
+   ]
+  },
+  {
+   "nom": "vieil escalier vers les caves murées",
+   "cases": [
+    [
+     11,
+     9,
+     12,
+     15
+    ]
+   ],
+   "note": "il s'arrête sur un mur de briques"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "grille de la cellule I",
+   "genre": "grille",
+   "case": [
+    2,
+    9
+   ],
+   "etat": "verrouillée",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "le levier qui porte le même nombre de traits l'ouvre ; le levier III les ouvre toutes"
+  },
+  {
+   "nom": "grille de la cellule II",
+   "genre": "grille",
+   "case": [
+    7,
+    9
+   ],
+   "etat": "verrouillée",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "le levier II l'ouvre ; le levier III les ouvre toutes"
+  },
+  {
+   "nom": "grille de la cellule III",
+   "genre": "grille",
+   "case": [
+    15,
+    9
+   ],
+   "etat": "verrouillée",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "le levier III l'ouvre, et toutes les autres ; III et IIII partagent la grande cellule"
+  },
+  {
+   "nom": "grille de la cellule IIII",
+   "genre": "grille",
+   "case": [
+    19,
+    9
+   ],
+   "etat": "verrouillée",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "le levier IIII l'ouvre ; le levier III les ouvre toutes"
+  },
+  {
+   "nom": "levier I",
+   "genre": "levier",
+   "case": [
+    1,
+    2
+   ],
+   "echelle": 0.8,
+   "agit": {
+    "baissé": {
+     "grille de la cellule I": "ouverte"
+    },
+    "levé": {
+     "grille de la cellule I": "verrouillée"
+    }
+   }
+  },
+  {
+   "nom": "levier II",
+   "genre": "levier",
+   "case": [
+    2,
+    2
+   ],
+   "echelle": 0.8,
+   "agit": {
+    "baissé": {
+     "grille de la cellule II": "ouverte"
+    },
+    "levé": {
+     "grille de la cellule II": "verrouillée"
+    }
+   }
+  },
+  {
+   "nom": "levier III",
+   "genre": "levier",
+   "case": [
+    3,
+    2
+   ],
+   "note": "cassé : ouvre toutes les grilles à la fois",
+   "echelle": 0.8,
+   "agit": {
+    "baissé": {
+     "grille de la cellule I": "ouverte",
+     "grille de la cellule II": "ouverte",
+     "grille de la cellule III": "ouverte",
+     "grille de la cellule IIII": "ouverte"
+    },
+    "levé": {
+     "grille de la cellule I": "verrouillée",
+     "grille de la cellule II": "verrouillée",
+     "grille de la cellule III": "verrouillée",
+     "grille de la cellule IIII": "verrouillée"
+    }
+   }
+  },
+  {
+   "nom": "levier IIII",
+   "genre": "levier",
+   "case": [
+    4,
+    2
+   ],
+   "echelle": 0.8,
+   "agit": {
+    "baissé": {
+     "grille de la cellule IIII": "ouverte"
+    },
+    "levé": {
+     "grille de la cellule IIII": "verrouillée"
+    }
+   }
+  },
+  {
+   "nom": "table du poste",
+   "genre": "table",
+   "case": [
+    2,
+    3
+   ],
+   "note": "le trousseau de Tourneclé y est « oublié »",
+   "peint": true
+  },
+  {
+   "nom": "chaise du garde",
+   "genre": "chaise",
+   "case": [
+    4,
+    3
+   ]
+  },
+  {
+   "nom": "coffre du poste",
+   "genre": "coffre",
+   "case": [
+    1,
+    4
+   ],
+   "etat": "verrouillé",
+   "note": "les affaires du groupe ; la clé est sur le trousseau ; crochetage 12, forcer Force 14"
+  },
+  {
+   "nom": "porte vermoulue",
+   "genre": "porte",
+   "case": [
+    19,
+    5
+   ],
+   "taille": [
+    3,
+    1
+   ],
+   "note": "Force 10 pour l'ouvrir"
+  },
+  {
+   "nom": "grille du palier (ouest)",
+   "genre": "grille",
+   "case": [
+    7,
+    5
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "entre la salle de l'escalier et la salle de garde ; elle n'a plus de serrure",
+   "peint": true
+  },
+  {
+   "nom": "grille du palier (est)",
+   "genre": "grille",
+   "case": [
+    15,
+    5
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "entre la salle de l'escalier et la salle de garde ; elle n'a plus de serrure",
+   "peint": true
+  },
+  {
+   "nom": "oubliette de Gros-Louis",
+   "genre": "fosse cachée",
+   "case": [
+    20,
+    3
+   ],
+   "taille": [
+    1,
+    1
+   ],
+   "note": "indice : un carré de dalles plus propres, un courant d'air froid (Investigation 15) ; Pipette prévient ; une pointe de fer ou un pied de chaise la bloque"
+  },
+  {
+   "nom": "échelle du conduit",
+   "genre": "echelle",
+   "case": [
+    21,
+    2
+   ],
+   "note": "remonte à la cour, puis aux toits (lieu toits_de_claviere)"
+  },
+  {
+   "nom": "lanterne du couloir",
+   "genre": "lanterne",
+   "case": [
+    6,
+    7
+   ]
+  },
+  {
+   "nom": "lanterne de la salle",
+   "genre": "lanterne",
+   "case": [
+    17,
+    7
+   ]
+  }
+ ]
+}

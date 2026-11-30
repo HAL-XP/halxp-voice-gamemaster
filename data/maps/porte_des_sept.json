@@ -1,0 +1,247 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_porte_des_sept.jpg",
+ "sombre": true,
+ "arrivee": "bas de l'escalier",
+ "description": "Sous la Chancellerie, vue de haut, une grande salle de roche sombre au sol rouge, chaude comme une forge : l'Escalier des Fondateurs arrive au sud-ouest sur un palier rond ; au milieu du sol, la Porte des Sept, un grand disque de métal sombre aux sept serrures en cercle ; au nord, dans une niche qui rougeoie, la cage de la Clé d'Argent ; deux forgerons de pierre de part et d'autre ; un levier près du mur nord-est, une grille du Souffle dans le coin nord-est ; au sud, une vieille porte murée.",
+ "zones": {
+  "bas de l'escalier": [
+   2,
+   13
+  ],
+  "palier de l'escalier": [
+   5,
+   11
+  ],
+  "milieu de la salle": [
+   7,
+   9
+  ],
+  "devant la Porte": [
+   10,
+   5
+  ],
+  "derrière la statue de droite": [
+   15,
+   4
+  ],
+  "derrière la statue de gauche": [
+   8,
+   4
+  ],
+  "sous la cage": [
+   12,
+   4
+  ],
+  "levier de la cage": [
+   17,
+   5
+  ],
+  "sous la grille du Souffle": [
+   19,
+   5
+  ],
+  "fond de la salle (est)": [
+   19,
+   12
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "########################",
+  "##########....##########",
+  "####................####",
+  "####................####",
+  "####................####",
+  "####................####",
+  "####................####",
+  "####................####",
+  "####................####",
+  "#...................####",
+  "....................####",
+  ".....######..###########",
+  ".....######..###########",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "la Porte des Sept, un disque de métal au sol, sept serrures en cercle",
+   "cases": [
+    [
+     9,
+     5,
+     14,
+     10
+    ]
+   ],
+   "note": "fer, airain, cuivre, argent, bois, cendre, et une en forme de main ; au centre, un géant couché aux mains ouvertes"
+  },
+  {
+   "nom": "niche rougeoyante du nord",
+   "cases": [
+    [
+     10,
+     3,
+     13,
+     4
+    ]
+   ],
+   "note": "la cage de la Clé d'Argent y pend à une chaîne"
+  },
+  {
+   "nom": "palier rond de l'Escalier des Fondateurs",
+   "cases": [
+    [
+     0,
+     11,
+     4,
+     14
+    ]
+   ]
+  },
+  {
+   "nom": "grille du Souffle, dans le coin nord-est",
+   "cases": [
+    [
+     20,
+     1,
+     21,
+     1
+    ]
+   ],
+   "note": "Escarbille arrive et repart par là"
+  },
+  {
+   "nom": "vieille porte murée du sud",
+   "cases": [
+    [
+     11,
+     13,
+     12,
+     14
+    ]
+   ]
+  },
+  {
+   "nom": "roche sombre, sol rouge, chaleur de forge",
+   "cases": [
+    [
+     4,
+     4,
+     19,
+     12
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "Porte des Sept",
+   "genre": "coffre",
+   "case": [
+    9,
+    5
+   ],
+   "etat": "verrouillé",
+   "taille": [
+    6,
+    6
+   ],
+   "note": "un disque de métal dans le sol ; ne s'ouvre pas au tier 1 ; une clé tournée y reste prise ; quatre serrures de la ville (fer, airain, cuivre, argent), deux lointaines (bois, cendre), une en forme de main",
+   "peint": true
+  },
+  {
+   "nom": "forgeron de gauche",
+   "genre": "statue",
+   "case": [
+    9,
+    4
+   ],
+   "echelle": 1.3
+  },
+  {
+   "nom": "forgeron de droite",
+   "genre": "statue",
+   "case": [
+    14,
+    4
+   ],
+   "echelle": 1.3
+  },
+  {
+   "nom": "dalle devant la Porte",
+   "genre": "statue de feu",
+   "case": [
+    11,
+    5
+   ],
+   "note": "le piège des fondateurs ; indice : sol vitrifié en éventail, glyphe sur le marteau (Perception 10 à côté) ; Escarbille ne craint pas le feu",
+   "source": [
+    9,
+    4
+   ]
+  },
+  {
+   "nom": "cage de la Clé d'Argent",
+   "genre": "coffre",
+   "case": [
+    11,
+    3
+   ],
+   "etat": "verrouillé",
+   "note": "pendue à une chaîne ; le levier de l'est la descend ; la clé du cadenas est au cou de Mâchefer",
+   "echelle": 0.8
+  },
+  {
+   "nom": "dent du cadenas de la cage",
+   "genre": "aiguille empoisonnée",
+   "case": [
+    11,
+    3
+   ],
+   "note": "indice : petit trou brillant (Perception 15)"
+  },
+  {
+   "nom": "levier de la cage",
+   "genre": "levier",
+   "case": [
+    17,
+    4
+   ]
+  },
+  {
+   "nom": "filet de Grisaille",
+   "genre": "filet piégé",
+   "case": [
+    13,
+    5
+   ],
+   "note": "tendu pour Escarbille ; indice : un fil à la cheville devant la Porte, un filet roulé dans la chaîne de la cage (Perception 11)"
+  },
+  {
+   "nom": "marche qui bascule",
+   "genre": "fosse cachée",
+   "case": [
+    4,
+    12
+   ],
+   "taille": [
+    1,
+    1
+   ],
+   "note": "le piège des fondateurs sur le palier ; indice : ligne fine autour de la dalle, traces de rats qui s'arrêtent net (Investigation 15)"
+  },
+  {
+   "nom": "grille du Souffle",
+   "genre": "trappe",
+   "case": [
+    20,
+    1
+   ],
+   "note": "dans le coin nord-est : Escarbille arrive et repart par là",
+   "peint": true
+  }
+ ]
+}

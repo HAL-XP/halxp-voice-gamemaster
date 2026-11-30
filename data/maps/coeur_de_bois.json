@@ -1,0 +1,228 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_coeur_de_bois.jpg",
+ "sombre": true,
+ "arrivee": "fente de l'ouest",
+ "description": "L'intérieur du chêne creux du Cœur-de-Bois, vu de haut, ouvert vers le ciel : une salle ronde au plancher de cernes de bois, de hauts murs de bois vivant ; au nord, le cœur du tronc, un nœud de racines où bat une lueur rouge-or, la braise de sève et la Clé de Sève ; deux fentes lumineuses dans les murs, au nord-ouest et au nord-est, mènent dehors ; au sud, le mur s'est effondré en gros blocs ; autour, la forêt rouge.",
+ "zones": {
+  "fente de l'ouest": [
+   5,
+   6
+  ],
+  "fente de l'est": [
+   19,
+   6
+  ],
+  "salle du Cœur": [
+   12,
+   11
+  ],
+  "devant les racines": [
+   12,
+   7
+  ],
+  "pied du mur nord": [
+   8,
+   7
+  ],
+  "forêt de l'ouest": [
+   1,
+   2
+  ],
+  "forêt de l'est": [
+   22,
+   13
+  ]
+ },
+ "grille": [
+  "ooooo##############ooooo",
+  "ooooo##############ooooo",
+  "ooooo.#############.oooo",
+  "oooo#.#############.#ooo",
+  "oooo#.#############.#ooo",
+  "oooo#.#############.#ooo",
+  "oooo#.##.........##.#ooo",
+  "oooo##............###ooo",
+  "oooo#..............##ooo",
+  "oooo#..............##ooo",
+  "oooo#..............##ooo",
+  "ooooo..............ooooo",
+  "ooooo..............ooooo",
+  "oooooo............oooooo",
+  "oooooooo.........ooooooo",
+  "ooooooooo#.....#oooooooo"
+ ],
+ "decor": [
+  {
+   "nom": "le nœud de racines où bat la braise de sève",
+   "cases": [
+    [
+     10,
+     2,
+     14,
+     5
+    ]
+   ],
+   "note": "la Clé de Sève est prise dans les racines"
+  },
+  {
+   "nom": "murs de bois vivant",
+   "cases": [
+    [
+     5,
+     0,
+     9,
+     6
+    ],
+    [
+     15,
+     0,
+     19,
+     6
+    ],
+    [
+     2,
+     3,
+     5,
+     11
+    ],
+    [
+     19,
+     3,
+     22,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "fentes lumineuses",
+   "cases": [
+    [
+     5,
+     2,
+     5,
+     6
+    ],
+    [
+     19,
+     2,
+     19,
+     6
+    ]
+   ],
+   "note": "étroites : une créature à la fois"
+  },
+  {
+   "nom": "blocs du mur effondré",
+   "cases": [
+    [
+     3,
+     11,
+     8,
+     15
+    ],
+    [
+     16,
+     11,
+     20,
+     15
+    ]
+   ],
+   "note": "terrain difficile, abri"
+  },
+  {
+   "nom": "forêt rouge",
+   "cases": [
+    [
+     0,
+     0,
+     3,
+     15
+    ],
+    [
+     20,
+     0,
+     23,
+     15
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "racines du Cœur",
+   "genre": "coffre",
+   "case": [
+    11,
+    3
+   ],
+   "etat": "verrouillé",
+   "taille": [
+    3,
+    3
+   ],
+   "note": "la Clé de Sève est dans les racines ; elles ne s'ouvrent pas ; la clé tombe seule dans la main d'Escarbille quand elle a éteint le feu",
+   "peint": true
+  },
+  {
+   "nom": "brasero de poix du nord-ouest",
+   "genre": "brasier",
+   "case": [
+    7,
+    8
+   ],
+   "note": "posé par la Compagnie ; à éteindre, ou à renverser loin du bois ; un brasero qui reste allumé met le feu à deux cases de plus par round"
+  },
+  {
+   "nom": "brasero de poix du nord-est",
+   "genre": "brasier",
+   "case": [
+    17,
+    8
+   ]
+  },
+  {
+   "nom": "brasero de poix du sud-ouest",
+   "genre": "brasier",
+   "case": [
+    7,
+    13
+   ]
+  },
+  {
+   "nom": "brasero de poix du sud-est",
+   "genre": "brasier",
+   "case": [
+    17,
+    13
+   ]
+  },
+  {
+   "nom": "tonneau de poix",
+   "genre": "tonneau",
+   "case": [
+    6,
+    10
+   ]
+  },
+  {
+   "nom": "tonneau de poix de l'est",
+   "genre": "tonneau",
+   "case": [
+    18,
+    10
+   ],
+   "variante": "b"
+  },
+  {
+   "nom": "filet à fées de la fente",
+   "genre": "filet piégé",
+   "case": [
+    19,
+    4
+   ],
+   "note": "posé par la Compagnie pour prendre les fées qui viendraient défendre le Cœur ; indice : un fil à la cheville dans la fente (Perception 11)"
+  }
+ ]
+}

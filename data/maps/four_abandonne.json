@@ -1,0 +1,277 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_four_abandonne.jpg",
+ "sombre": true,
+ "arrivee": "porche de la cour",
+ "description": "Les ruines d'une ancienne poterie des Cheminées, vues de haut, de nuit : à l'ouest un grand four rond en briques, sans toit, ouvert au sud-ouest, avec dedans un hamac, une couverture, une roue de charrette, une armoire de fer et un trou vers les galeries ; une cour en ruine ; au nord, un appentis voûté et son établi, au nord-est un toit de tuiles à moitié écroulé ; trois étagères de pots à l'est ; le porche de la rue au sud.",
+ "zones": {
+  "porche de la cour": [
+   12,
+   15
+  ],
+  "milieu de la cour": [
+   14,
+   8
+  ],
+  "devant le four": [
+   2,
+   11
+  ],
+  "dans le four": [
+   7,
+   8
+  ],
+  "hamac": [
+   5,
+   8
+  ],
+  "trou vers la galerie": [
+   4,
+   9
+  ],
+  "étagères du nord": [
+   18,
+   8
+  ],
+  "étagères du sud": [
+   18,
+   12
+  ],
+  "sous le toit écroulé": [
+   17,
+   5
+  ],
+  "sur le toit écroulé": [
+   21,
+   3
+  ]
+ },
+ "grille": [
+  "##o################ooooo",
+  "#.o..........##...#ooooo",
+  "#....###.....##ooo#ooooo",
+  "#...##..##...##...#ooooo",
+  "#..#.....##........ooooo",
+  "#.#.....o.#........ooooo",
+  "#.#.oo...oo...oo.......#",
+  "#.#.......#............#",
+  "#.#.......#............#",
+  "#..#.....##......ooooo.#",
+  "#....#..##.............#",
+  "#....###........oooooo.#",
+  "#......................#",
+  "#..............ooooooo.#",
+  "#......................#",
+  "###########...##########"
+ ],
+ "decor": [
+  {
+   "nom": "grand four rond en briques, ouvert au sud-ouest",
+   "cases": [
+    [
+     2,
+     2,
+     11,
+     12
+    ]
+   ],
+   "note": "dedans, des dessins de géant au charbon sur les briques"
+  },
+  {
+   "nom": "trou vers la galerie",
+   "cases": [
+    [
+     4,
+     9,
+     4,
+     9
+    ]
+   ],
+   "note": "une échelle descend à la galerie effondrée"
+  },
+  {
+   "nom": "étagères de pots cassés",
+   "cases": [
+    [
+     17,
+     9,
+     21,
+     9
+    ],
+    [
+     16,
+     11,
+     21,
+     11
+    ],
+    [
+     15,
+     13,
+     21,
+     13
+    ]
+   ],
+   "note": "elles brûlent si on y met le feu"
+  },
+  {
+   "nom": "appentis voûté, un établi de potier",
+   "cases": [
+    [
+     13,
+     0,
+     18,
+     3
+    ]
+   ]
+  },
+  {
+   "nom": "toit à moitié écroulé, une grosse poutre",
+   "cases": [
+    [
+     19,
+     0,
+     23,
+     5
+    ]
+   ],
+   "note": "on y monte : terrain difficile"
+  },
+  {
+   "nom": "vieille jarre",
+   "cases": [
+    [
+     2,
+     0,
+     2,
+     1
+    ]
+   ]
+  },
+  {
+   "nom": "porche de la rue",
+   "cases": [
+    [
+     11,
+     15,
+     13,
+     15
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "boîte de fer d'Escarbille",
+   "genre": "coffre",
+   "case": [
+    9,
+    7
+   ],
+   "etat": "verrouillé",
+   "note": "serrure à trois molettes : fer, airain, cuivre (la combinaison est dessinée sur le mur au-dessus du hamac, Investigation 12) ; dedans les clés qu'elle a, un caillou rouge, une poupée brûlée, un petit bonnet roussi",
+   "echelle": 0.8
+  },
+  {
+   "nom": "hamac d'Escarbille",
+   "genre": "couchage",
+   "case": [
+    4,
+    6
+   ],
+   "peint": true
+  },
+  {
+   "nom": "fil du nid",
+   "genre": "filet piégé",
+   "case": [
+    4,
+    10
+   ],
+   "note": "posé par Escarbille, sans méchanceté ; indice : fil de cuivre tendu bas, filet à oiseaux roulé dans le haut du four (Perception 11) ; Pipette prévient"
+  },
+  {
+   "nom": "trou vers la galerie",
+   "genre": "trappe",
+   "case": [
+    4,
+    9
+   ],
+   "etat": "ouverte",
+   "note": "l'échelle vers la galerie effondrée (lieu conduits_du_souffle)",
+   "peint": true
+  },
+  {
+   "nom": "étagères de pots (nord)",
+   "genre": "caisse",
+   "case": [
+    17,
+    9
+   ],
+   "taille": [
+    5,
+    1
+   ],
+   "note": "brûlent à partir du deuxième round de l'attaque : un dé six de feu à qui y entre ou y finit son tour",
+   "peint": true
+  },
+  {
+   "nom": "étagères de pots (milieu)",
+   "genre": "caisse",
+   "case": [
+    16,
+    11
+   ],
+   "taille": [
+    6,
+    1
+   ],
+   "note": "brûlent à partir du deuxième round de l'attaque",
+   "peint": true
+  },
+  {
+   "nom": "étagères de pots (sud)",
+   "genre": "caisse",
+   "case": [
+    15,
+    13
+   ],
+   "taille": [
+    7,
+    1
+   ],
+   "note": "brûlent à partir du deuxième round de l'attaque",
+   "peint": true
+  },
+  {
+   "nom": "poutre maîtresse",
+   "genre": "corde",
+   "case": [
+    19,
+    4
+   ],
+   "note": "Force 14 en tapant dessus : le pan de toit tombe (un dé six à qui est dessus, il tombe)"
+  },
+  {
+   "nom": "tonneau",
+   "genre": "tonneau",
+   "case": [
+    11,
+    11
+   ]
+  },
+  {
+   "nom": "caisse",
+   "genre": "caisse",
+   "case": [
+    14,
+    6
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  }
+ ]
+}

@@ -1,0 +1,182 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_chene_qui_dort.jpg",
+ "sombre": false,
+ "arrivee": "sentier",
+ "description": "Une clairière paisible, vue de haut, au matin : au milieu, un chêne immense aux feuilles rouges et or, le Vieux Marcheur endormi, ses racines étalées comme des pieds ; un creux rond dans son écorce, à droite du tronc ; quelques souches ; des buissons tout autour ; un sentier de terre arrive par le sud.",
+ "zones": {
+  "sentier": [
+   11,
+   15
+  ],
+  "pied du Vieux Marcheur": [
+   12,
+   11
+  ],
+  "racines de l'ouest": [
+   7,
+   9
+  ],
+  "racines de l'est": [
+   16,
+   9
+  ],
+  "sous le nid": [
+   16,
+   5
+  ],
+  "tas de vieilles feuilles": [
+   6,
+   11
+  ],
+  "encoche du marteau": [
+   13,
+   9
+  ]
+ },
+ "grille": [
+  "##oooooooooooooooooooo##",
+  "##oooooooooooooooooooo##",
+  "##oooooooooooooooooooo##",
+  "##oooooooooooooooooooo##",
+  "##oooooooo####oooooooo##",
+  "##........####........##",
+  "oooo......####.....ooooo",
+  "oooo...ooo####ooo..ooooo",
+  "oooo...ooo####ooo..ooooo",
+  "oooo...oooooooooo..ooooo",
+  "oooo...oooooooooo..ooooo",
+  "oooo...............ooooo",
+  "oooooooo.o......oooooooo",
+  "oooooooo.o......oooooooo",
+  "oooooooo........oooooooo",
+  "oooooooo........oooooooo"
+ ],
+ "decor": [
+  {
+   "nom": "tronc du Vieux Marcheur",
+   "cases": [
+    [
+     10,
+     4,
+     13,
+     8
+    ]
+   ],
+   "note": "un creux rond dans l'écorce, comme un œil qui dort"
+  },
+  {
+   "nom": "ramure rouge et or",
+   "cases": [
+    [
+     2,
+     0,
+     21,
+     4
+    ]
+   ],
+   "note": "on peut y grimper"
+  },
+  {
+   "nom": "racines étalées comme des pieds",
+   "cases": [
+    [
+     7,
+     7,
+     16,
+     10
+    ]
+   ],
+   "note": "terrain difficile"
+  },
+  {
+   "nom": "souche",
+   "cases": [
+    [
+     9,
+     12,
+     9,
+     13
+    ]
+   ]
+  },
+  {
+   "nom": "buissons",
+   "cases": [
+    [
+     0,
+     6,
+     3,
+     15
+    ],
+    [
+     4,
+     12,
+     7,
+     15
+    ],
+    [
+     19,
+     6,
+     23,
+     15
+    ],
+    [
+     16,
+     12,
+     18,
+     15
+    ]
+   ],
+   "note": "terrain difficile, abri"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "nid des oiseaux chanteurs",
+   "genre": "sac",
+   "case": [
+    16,
+    4
+   ],
+   "note": "les oiseaux chantent la comptine de Clavière",
+   "echelle": 0.7
+  },
+  {
+   "nom": "tas de vieilles feuilles",
+   "genre": "sac",
+   "case": [
+    6,
+    12
+   ],
+   "note": "elles sentent la cendre (Nature 15)",
+   "variante": "b"
+  },
+  {
+   "nom": "souche",
+   "genre": "banc",
+   "case": [
+    9,
+    12
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "souche de l'est",
+   "genre": "banc",
+   "case": [
+    18,
+    9
+   ],
+   "taille": [
+    1,
+    1
+   ]
+  }
+ ]
+}

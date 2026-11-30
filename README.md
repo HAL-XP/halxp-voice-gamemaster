@@ -27,23 +27,34 @@ as our own table plays.
 
 ## Adventures
 
-![The adventures included: one-shots and the chapters of The Three Waves](docs/screenshots/adventures.jpg)
+![The adventures included: four one-shots, The Ember Beneath and The Three Waves](docs/screenshots/adventures.jpg)
 
 - **The Lighthouse of Mistsalt** (one-shot, levels 1-3): For three nights the lighthouse has been dark, and the fog does not lift.
 - **Master Cadran's Clock** (one-shot, levels 1-2): Every night at midnight, the belfry strikes thirteen, and every clock in town stops.
 - **The Hollow Moon Market** (one-shot, levels 3-5): Six children have been asleep for a week, and nothing wakes them.
 - **The Four Bells of Clearpeak** (one-shot, levels 6-8): For nine days the bells of Clearpeak have been silent, and the storm no longer leaves the valley.
+- **The Ember Beneath, Chapter 1: The Night of a Thousand Keys** (chapter, levels 1-2): A city of a thousand locks, a festival, and a key entrusted to you for the night.
+- **The Ember Beneath, Chapter 2: The Workshop of a Thousand Ticks** (chapter, levels 2-3): Your faces on every poster, and one night to get there before the thief.
+- **The Ember Beneath, Chapter 3: Under the Chimneys** (chapter, levels 3-4): The forges won't catch anymore, and something eats the tools at night.
+- **The Ember Beneath, Chapter 4: The Silver Key** (chapter, levels 4-5): Three days before your trial, and the evidence sleeps in the Chancellor's house.
+- **The Ember Beneath, Chapter 5: The Shifting Edge** (chapter, levels 5-6): A forest that moves on every night, and someone to find inside it.
+- **The Ember Beneath, Chapter 6: The Waterless Ford** (chapter, levels 6-7): A river the forest drank, a bridge guarded by a poet, and bells you have to know how to ring.
+- **The Ember Beneath, Chapter 7: The Autumn Court** (chapter, levels 7-8): A red maple invitation, a banquet where nothing is free, and a queen who answers with questions.
+- **The Ember Beneath, Chapter 8: The Root Labyrinth** (chapter, levels 8-9): A tree that has forgotten why it walks, and four gates of roots under the earth.
+- **The Ember Beneath, Chapter 9: The Heartwood** (chapter, levels 9-10): Smoke above the trees, and the wolf's hour drawing near.
+- **The Ember Beneath, Chapter 10: The Still Garden** (chapter, levels 10-11): The last night of walking, and a winged shadow above the bells.
 - **The Three Waves, Chapter 1: Ashes of the Bay** (chapter, levels 2-3): Letters, one same seal, and a road along the cliff.
 - **The Three Waves, Chapter 2: The Abbey's Silence** (chapter, levels 3-6): An abbey where no one speaks, and a bell tower that never had a bell.
 - **The Three Waves, Chapter 3: The Salt Fair** (chapter, levels 4-7): In the middle of the square is a well whose name no one speaks.
 - **The Three Waves, Chapter 4: The Song of the Bald Mountains** (chapter, levels 5-8): Up there, everyone hums the same tune, and no one sings its words.
 - **The Three Waves, Chapter 5: The Provost's Debt** (chapter, levels 6-9): Tonight in Port Lumen, the lamplighters are putting the lamps out.
 
-A new campaign, *The Ember Beneath* (levels 1 to 20), is being written and painted: its first ten chapters come next.
+*The Ember Beneath* is a campaign for levels 1 to 20: its first ten chapters (levels 1 to 10) are here, the rest is coming.
 
 ## What you get
 
-- Original adventures (above): four one-shots for levels 1 to 8, and *The Three Waves*, a campaign in five chapters.
+- Original adventures (above): four one-shots for levels 1 to 8, *The Ember Beneath* (ten chapters so far, levels 1 to 10, of a
+  campaign that goes to 20) and *The Three Waves* (five chapters).
 - About twenty painted battle maps with objects to use (doors, chests, levers, braziers…), a world map and travel between places.
 - Guided character creation on the SRD options, level-ups, inventory, spells.
 - Fights on a grid: initiative and turns, actions, bonus actions and reactions held by the screen, 3D dice, concentration and death

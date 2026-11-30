@@ -1,0 +1,214 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_clairiere_des_cloches.jpg",
+ "sombre": true,
+ "arrivee": "entrée de la clairière",
+ "description": "Une grande clairière ronde, vue de haut, à la tombée du jour : une terre claire et craquelée au milieu, une haute pierre levée gravée de spirales au centre, couronnée de fleurs rouges ; tout autour des hêtres et des chênes aux branches chargées de cloches de bronze (la grande au nord, celle du milieu à l'ouest, la petite à l'est) ; deux foyers de pierre, un à l'ouest, un au sud ; on entre par le sud.",
+ "zones": {
+  "entrée de la clairière": [
+   14,
+   15
+  ],
+  "centre": [
+   12,
+   10
+  ],
+  "pierre de la comptine": [
+   13,
+   8
+  ],
+  "sous la grande cloche": [
+   8,
+   3
+  ],
+  "sous la cloche du milieu": [
+   4,
+   6
+  ],
+  "sous la petite cloche": [
+   18,
+   4
+  ],
+  "campement": [
+   8,
+   11
+  ],
+  "trou de vase sèche": [
+   18,
+   12
+  ]
+ },
+ "grille": [
+  "oooooooooooooooooooooooo",
+  "ooooooo#oooooooooooooooo",
+  "oo...#.#...#...#........",
+  "oo...#.#...#...#........",
+  "oo...#..........#.......",
+  "oo.................#....",
+  "oo#........##......#.ooo",
+  "oo#........##......#.ooo",
+  "oo.#.......##.......#ooo",
+  "oo.#................#ooo",
+  "oo..................#ooo",
+  "ooooooo.............#ooo",
+  "ooooooo..............ooo",
+  "ooooooo.........oooooooo",
+  "ooooooo.........oooooooo",
+  "ooooooo.........oooooooo"
+ ],
+ "decor": [
+  {
+   "nom": "pierre levée de la comptine, gravée de spirales",
+   "cases": [
+    [
+     11,
+     6,
+     12,
+     8
+    ]
+   ]
+  },
+  {
+   "nom": "la grande cloche, au nord",
+   "cases": [
+    [
+     8,
+     1,
+     8,
+     2
+    ]
+   ],
+   "note": "« la plus grande dort »"
+  },
+  {
+   "nom": "la cloche du milieu, à l'ouest",
+   "cases": [
+    [
+     4,
+     5,
+     4,
+     5
+    ]
+   ],
+   "note": "« celle du milieu répond »"
+  },
+  {
+   "nom": "la petite cloche, à l'est",
+   "cases": [
+    [
+     18,
+     2,
+     18,
+     3
+    ]
+   ],
+   "note": "« la plus petite chante »"
+  },
+  {
+   "nom": "cloche minuscule, tout en haut",
+   "cases": [
+    [
+     9,
+     0,
+     9,
+     0
+    ]
+   ]
+  },
+  {
+   "nom": "foyers de pierre",
+   "cases": [
+    [
+     6,
+     10,
+     7,
+     10
+    ],
+    [
+     11,
+     14,
+     12,
+     14
+    ]
+   ]
+  },
+  {
+   "nom": "hêtres, chênes, buissons",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     1,
+     15
+    ],
+    [
+     2,
+     11,
+     6,
+     15
+    ],
+    [
+     16,
+     13,
+     23,
+     15
+    ],
+    [
+     21,
+     6,
+     23,
+     12
+    ]
+   ],
+   "note": "terrain difficile, abri"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "feu de camp",
+   "genre": "feu",
+   "case": [
+    6,
+    10
+   ],
+   "etat": "éteint",
+   "taille": [
+    2,
+    1
+   ]
+  },
+  {
+   "nom": "terrier effondré",
+   "genre": "fosse cachée",
+   "case": [
+    16,
+    11
+   ],
+   "note": "un vieux terrier de blaireau sous l'herbe ; les feux follets y mènent ; indice : l'herbe arrachée en rond, qui s'enfonce (Investigation 15)"
+  },
+  {
+   "nom": "rondin",
+   "genre": "banc",
+   "case": [
+    8,
+    9
+   ]
+  },
+  {
+   "nom": "rondin du foyer",
+   "genre": "banc",
+   "case": [
+    5,
+    11
+   ],
+   "variante": "b"
+  }
+ ]
+}

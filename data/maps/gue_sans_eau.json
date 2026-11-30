@@ -1,0 +1,224 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_gue_sans_eau.jpg",
+ "sombre": false,
+ "arrivee": "route de l'ouest",
+ "description": "Un lit de rivière à sec, vu de haut, en fin d'après-midi : de la boue grise craquelée et des galets du nord au sud au milieu de la carte, un vieux pont de pierre à parapets qui l'enjambe d'ouest en est ; des chemins de terre pâle qui partent du pont vers le nord-ouest, le sud-ouest et l'est ; un sentier qui descend au gué sous l'arche ; sur la rive est, un grand chêne mort, gris, où dort une dryade ; la forêt rouge autour.",
+ "zones": {
+  "route de l'ouest": [
+   1,
+   14
+  ],
+  "sur le pont": [
+   11,
+   9
+  ],
+  "route de l'est": [
+   23,
+   9
+  ],
+  "arche du pont": [
+   12,
+   11
+  ],
+  "lit de la rivière (nord)": [
+   12,
+   3
+  ],
+  "lit de la rivière (sud)": [
+   12,
+   14
+  ],
+  "sentier du gué": [
+   8,
+   13
+  ],
+  "gué": [
+   11,
+   13
+  ],
+  "chêne de Mère Écorce": [
+   18,
+   7
+  ],
+  "rive est": [
+   16,
+   13
+  ]
+ },
+ "grille": [
+  "ooooooo...o...o.oooooooo",
+  "ooooooo...o...o.oooooooo",
+  "ooooooo...o...o.oooooooo",
+  "ooooooo...o...o....ooooo",
+  "ooooooo...o...o....ooooo",
+  "oo........o...o....##ooo",
+  "oo........o...o.........",
+  "oo........o...o.........",
+  "oo......................",
+  "oo...................ooo",
+  "oo...................ooo",
+  "oo........o...o......ooo",
+  "oo.ooooo..o...o..ooooooo",
+  "oo.ooooo..o...o..ooooooo",
+  "...ooooo..o...o..ooooooo",
+  "...ooooo..o...o..ooooooo"
+ ],
+ "decor": [
+  {
+   "nom": "lit de la rivière à sec, boue grise craquelée",
+   "cases": [
+    [
+     11,
+     0,
+     13,
+     15
+    ]
+   ],
+   "note": "pas une goutte d'eau : la forêt a tout bu"
+  },
+  {
+   "nom": "berges de galets",
+   "cases": [
+    [
+     10,
+     0,
+     10,
+     7
+    ],
+    [
+     14,
+     0,
+     14,
+     7
+    ],
+    [
+     10,
+     11,
+     10,
+     15
+    ],
+    [
+     14,
+     11,
+     14,
+     15
+    ]
+   ],
+   "note": "on y descend : terrain difficile"
+  },
+  {
+   "nom": "vieux pont de pierre, parapets bas",
+   "cases": [
+    [
+     8,
+     8,
+     16,
+     10
+    ]
+   ]
+  },
+  {
+   "nom": "ombre sous l'arche : un tas d'os, une couverture",
+   "cases": [
+    [
+     11,
+     11,
+     13,
+     12
+    ]
+   ],
+   "note": "le coin du troll"
+  },
+  {
+   "nom": "chêne mort de Mère Écorce",
+   "cases": [
+    [
+     18,
+     4,
+     21,
+     7
+    ]
+   ],
+   "note": "ses racines comme des mains"
+  },
+  {
+   "nom": "forêt rouge",
+   "cases": [
+    [
+     0,
+     0,
+     6,
+     4
+    ],
+    [
+     16,
+     0,
+     23,
+     5
+    ],
+    [
+     0,
+     12,
+     7,
+     15
+    ],
+    [
+     17,
+     9,
+     23,
+     15
+    ]
+   ],
+   "note": "terrain difficile, abri"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "feuilles bien rangées",
+   "genre": "fosse à pieux",
+   "case": [
+    8,
+    12
+   ],
+   "note": "posée par les bûcherons pour les bêtes ; indice : des feuilles trop bien rangées, odeur de résine fraîche (Investigation 15)"
+  },
+  {
+   "nom": "racines sous l'arche",
+   "genre": "fosse cachée",
+   "case": [
+    12,
+    12
+   ],
+   "taille": [
+    1,
+    1
+   ],
+   "note": "un ancien trou d'eau couvert de racines ; indice : les racines sonnent creux, le troll n'y marche jamais (Investigation 15, ou observer le troll)"
+  },
+  {
+   "nom": "couverture du troll",
+   "genre": "sac",
+   "case": [
+    11,
+    11
+   ],
+   "note": "son trésor : des boutons, une cuillère d'argent, un recueil de ses poèmes, très mauvais, et cent quarante pièces d'or"
+  },
+  {
+   "nom": "chêne de Mère Écorce",
+   "genre": "statue",
+   "case": [
+    19,
+    5
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "la dryade dort dedans ; une goutte d'eau ou une chanson la réveille",
+   "peint": true
+  }
+ ]
+}

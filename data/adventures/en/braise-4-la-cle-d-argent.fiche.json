@@ -1,0 +1,20 @@
+{
+ "accroche": "Three days before your trial, and the evidence sleeps in the Chancellor's house.",
+ "resume": "Fourth chapter of the Ember campaign, and the end of the first tier, to play after \"Under the Chimneys.\" Everyone you have helped in the city has something to offer you for one night: a pass, a watch, a racket, a prayer. A palace with silver roofs on Key Hill, what it keeps beneath its cellars, and the great Council of Keys on Lantern Square.",
+ "duree": "Two sessions of an hour and a half",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  4,
+  5
+ ],
+ "ambiance": [
+  "City",
+  "Heist",
+  "Campaign"
+ ],
+ "image": "aventure_braise-4-la-cle-d-argent.jpg",
+ "cadrage": "50% 50%"
+}
