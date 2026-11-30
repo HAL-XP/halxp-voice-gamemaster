@@ -1,0 +1,381 @@
+{
+ "note": "Ready-made choices for the quick character maker: ability order (standard array 15 14 13 12 10 8, then +2 and +1 from the background), skills, starting kit and first spells. Names must exist in options.json, equipment.json and spells.json.",
+ "valeurs": [
+  15,
+  14,
+  13,
+  12,
+  10,
+  8
+ ],
+ "noms": [
+  "Aldric",
+  "Bérénice",
+  "Corvin",
+  "Daelia",
+  "Eudes",
+  "Faustine",
+  "Garance",
+  "Hector",
+  "Isaure",
+  "Jorund",
+  "Katell",
+  "Lothaire",
+  "Maëva",
+  "Nérée",
+  "Odile",
+  "Perrin",
+  "Quitterie",
+  "Roland",
+  "Tancrède",
+  "Ursule",
+  "Valère",
+  "Wilhelmine",
+  "Ysolde"
+ ],
+ "classes": {
+  "Barbare": {
+   "ordre": [
+    "FOR",
+    "CON",
+    "DEX",
+    "SAG",
+    "CHA",
+    "INT"
+   ],
+   "historique": "Fermier",
+   "competences": [
+    "Athlétisme",
+    "Perception",
+    "Survie"
+   ],
+   "objets": [
+    "Hache à deux mains",
+    "Hachette",
+    "Javeline",
+    "Sac d'explorateur"
+   ],
+   "sorts": []
+  },
+  "Barde": {
+   "ordre": [
+    "CHA",
+    "DEX",
+    "CON",
+    "SAG",
+    "INT",
+    "FOR"
+   ],
+   "historique": "Artiste",
+   "competences": [
+    "Persuasion",
+    "Représentation",
+    "Tromperie",
+    "Acrobaties"
+   ],
+   "objets": [
+    "Armure de cuir",
+    "Rapière",
+    "Dague",
+    "Luth",
+    "Sac d'artiste"
+   ],
+   "sorts": [
+    "Moquerie cruelle",
+    "Lumières dansantes",
+    "Mot de guérison",
+    "Vague tonnante",
+    "Charme-personne",
+    "Fou rire"
+   ]
+  },
+  "Clerc": {
+   "ordre": [
+    "SAG",
+    "CON",
+    "FOR",
+    "CHA",
+    "DEX",
+    "INT"
+   ],
+   "historique": "Acolyte",
+   "competences": [
+    "Médecine",
+    "Religion",
+    "Perspicacité"
+   ],
+   "objets": [
+    "Chemise de mailles",
+    "Bouclier",
+    "Masse d'armes",
+    "Emblème",
+    "Sac d'ecclésiastique"
+   ],
+   "sorts": [
+    "Flamme sacrée",
+    "Assistance",
+    "Thaumaturgie",
+    "Soins",
+    "Bénédiction",
+    "Éclair guidé",
+    "Bouclier de la foi"
+   ]
+  },
+  "Druide": {
+   "ordre": [
+    "SAG",
+    "CON",
+    "DEX",
+    "INT",
+    "CHA",
+    "FOR"
+   ],
+   "historique": "Ermite",
+   "competences": [
+    "Nature",
+    "Survie",
+    "Médecine"
+   ],
+   "objets": [
+    "Armure de cuir",
+    "Bouclier",
+    "Serpe",
+    "Bâton de combat",
+    "Branche de gui",
+    "Sac d'explorateur"
+   ],
+   "sorts": [
+    "Flammes",
+    "Druidisme",
+    "Soins",
+    "Enchevêtrement",
+    "Vague tonnante",
+    "Lueurs féeriques"
+   ]
+  },
+  "Ensorceleur": {
+   "ordre": [
+    "CHA",
+    "CON",
+    "DEX",
+    "SAG",
+    "INT",
+    "FOR"
+   ],
+   "historique": "Noble",
+   "competences": [
+    "Arcanes",
+    "Persuasion",
+    "Intimidation"
+   ],
+   "objets": [
+    "Dague",
+    "Lance",
+    "Cristal",
+    "Sac d'exploration souterraine"
+   ],
+   "sorts": [
+    "Trait de feu",
+    "Rayon de givre",
+    "Lumière",
+    "Prestidigitation",
+    "Projectile magique",
+    "Bouclier"
+   ]
+  },
+  "Guerrier": {
+   "ordre": [
+    "FOR",
+    "CON",
+    "DEX",
+    "SAG",
+    "CHA",
+    "INT"
+   ],
+   "historique": "Soldat",
+   "competences": [
+    "Athlétisme",
+    "Perception",
+    "Intimidation"
+   ],
+   "objets": [
+    "Cotte de mailles",
+    "Épée longue",
+    "Bouclier",
+    "Javeline",
+    "Sac d'exploration souterraine"
+   ],
+   "sorts": [],
+   "dons": [
+    "Défense"
+   ]
+  },
+  "Magicien": {
+   "ordre": [
+    "INT",
+    "CON",
+    "DEX",
+    "SAG",
+    "CHA",
+    "FOR"
+   ],
+   "historique": "Sage",
+   "competences": [
+    "Arcanes",
+    "Investigation",
+    "Histoire"
+   ],
+   "objets": [
+    "Bâton de combat",
+    "Dague",
+    "Livre",
+    "Sac d'érudit"
+   ],
+   "sorts": [
+    "Trait de feu",
+    "Main de mage",
+    "Lumière",
+    "Projectile magique",
+    "Bouclier",
+    "Armure de mage",
+    "Sommeil",
+    "Détection de la magie",
+    "Mains brûlantes"
+   ]
+  },
+  "Moine": {
+   "ordre": [
+    "DEX",
+    "SAG",
+    "CON",
+    "FOR",
+    "INT",
+    "CHA"
+   ],
+   "historique": "Ermite",
+   "competences": [
+    "Acrobaties",
+    "Discrétion",
+    "Perspicacité"
+   ],
+   "objets": [
+    "Lance",
+    "Dague",
+    "Sac d'explorateur"
+   ],
+   "sorts": []
+  },
+  "Occultiste": {
+   "ordre": [
+    "CHA",
+    "CON",
+    "DEX",
+    "SAG",
+    "INT",
+    "FOR"
+   ],
+   "historique": "Charlatan",
+   "competences": [
+    "Arcanes",
+    "Tromperie",
+    "Intimidation"
+   ],
+   "objets": [
+    "Armure de cuir",
+    "Serpe",
+    "Dague",
+    "Orbe",
+    "Sac d'érudit"
+   ],
+   "sorts": [
+    "Décharge occulte",
+    "Main de mage",
+    "Maléfice",
+    "Représailles infernales"
+   ]
+  },
+  "Paladin": {
+   "ordre": [
+    "FOR",
+    "CHA",
+    "CON",
+    "SAG",
+    "DEX",
+    "INT"
+   ],
+   "historique": "Garde",
+   "competences": [
+    "Athlétisme",
+    "Persuasion",
+    "Religion"
+   ],
+   "objets": [
+    "Cotte de mailles",
+    "Épée longue",
+    "Bouclier",
+    "Javeline",
+    "Emblème",
+    "Sac d'ecclésiastique"
+   ],
+   "sorts": [
+    "Bouclier de la foi",
+    "Soins"
+   ]
+  },
+  "Rôdeur": {
+   "ordre": [
+    "DEX",
+    "SAG",
+    "CON",
+    "FOR",
+    "INT",
+    "CHA"
+   ],
+   "historique": "Guide",
+   "competences": [
+    "Discrétion",
+    "Perception",
+    "Survie",
+    "Nature"
+   ],
+   "objets": [
+    "Armure de cuir clouté",
+    "Arc long",
+    "Flèches",
+    "Épée courte",
+    "Sac d'explorateur"
+   ],
+   "sorts": [
+    "Marque du chasseur",
+    "Soins"
+   ]
+  },
+  "Roublard": {
+   "ordre": [
+    "DEX",
+    "CON",
+    "CHA",
+    "SAG",
+    "INT",
+    "FOR"
+   ],
+   "historique": "Criminel",
+   "competences": [
+    "Discrétion",
+    "Escamotage",
+    "Perception",
+    "Tromperie"
+   ],
+   "objets": [
+    "Armure de cuir",
+    "Épée courte",
+    "Dague",
+    "Arc court",
+    "Flèches",
+    "Outils de voleur",
+    "Sac de cambrioleur"
+   ],
+   "sorts": []
+  }
+ }
+}

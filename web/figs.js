@@ -17,6 +17,59 @@ function tall(name, spec) {
 const BASE = { friend: 0x4b9a7f, foe: 0xc2553a, neutral: 0xb9a36a };
 const wanted = () => new URLSearchParams(location.search).has("figs") || (() => { try { return localStorage.getItem(KEY) === "1"; } catch { return false; } })();
 
+/* The light a figurine holds up in the dark (the server says who carries what: token.dataset.light, "torche" or "lanterne"): a torch, a
+   stick with a burning head, or a lantern hanging from the hand; a flame that breathes (steady when the screen asks for less
+   motion), a warm halo round it and a small warm light on the figurine itself. The map's light is centred on that flame (flameAt). */
+let FLAME = null;
+function flameTex(glow) {                      // a soft teardrop of fire, or a round warm halo, drawn once
+  const c = document.createElement("canvas"); c.width = 64; c.height = glow ? 64 : 96;
+  const g = c.getContext("2d");
+  if (glow) {
+    const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    gr.addColorStop(0, "rgba(255, 214, 140, 1)"); gr.addColorStop(.25, "rgba(255, 160, 60, .55)"); gr.addColorStop(1, "rgba(255, 120, 30, 0)");
+    g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+  } else {
+    const drop = (w, top, col) => { g.fillStyle = col; g.beginPath(); g.moveTo(32, top); g.bezierCurveTo(32 + w * .55, 40, 32 + w, 62, 32 + w * .62, 78);
+      g.arc(32, 72, w * .67, .3, Math.PI - .3); g.bezierCurveTo(32 - w, 62, 32 - w * .55, 40, 32, top); g.fill(); };
+    g.filter = "blur(2px)";
+    drop(26, 4, "rgba(214, 70, 20, .85)"); drop(19, 18, "rgba(255, 150, 40, .95)"); drop(11, 38, "rgba(255, 236, 170, 1)");
+  }
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  return t;
+}
+function makeLight(kind) {
+  FLAME = FLAME || { fire: flameTex(false), glow: flameTex(true) };
+  const hold = new THREE.Group(), add = (geo, mat, x, y, z) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; hold.add(m); return m; };
+  const sprite = (map, sx, sy, opacity) => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending })); sp.scale.set(sx, sy, 1); sp.renderOrder = 3; return sp; };
+  const flame = new THREE.Group();
+  let fire;
+  if (kind === "lanterne") {          // a lantern hangs from the hand: handle, cap, a glass that glows, its base
+    const iron = new THREE.MeshStandardMaterial({ color: 0x3a3226, roughness: .5, metalness: .4 });
+    add(new THREE.TorusGeometry(.055, .009, 6, 16, Math.PI), iron, 0, .2, 0);
+    add(new THREE.ConeGeometry(.075, .06, 8), iron, 0, .15, 0);
+    const glass = add(new THREE.CylinderGeometry(.058, .062, .13, 8), new THREE.MeshStandardMaterial({ color: 0xffd48a, emissive: 0xffa23c, emissiveIntensity: 1.6, roughness: .3, transparent: true, opacity: .92 }), 0, .055, 0);
+    glass.castShadow = false;
+    add(new THREE.CylinderGeometry(.07, .07, .025, 8), iron, 0, -.022, 0);
+    fire = sprite(FLAME.fire, .07, .1, 1); fire.position.y = .01; flame.add(fire);
+    flame.position.set(0, .055, 0);
+    hold.userData.calm = true;
+  } else {                             // a torch: a stick of wood, its head wrapped in pitch-soaked cloth, burning
+    add(new THREE.CylinderGeometry(.022, .028, .44, 8), new THREE.MeshStandardMaterial({ color: 0x6b4423, roughness: .9 }), 0, .1, 0);
+    add(new THREE.CylinderGeometry(.045, .034, .09, 10), new THREE.MeshStandardMaterial({ color: 0x2a1c12, roughness: 1, emissive: 0x7a2a08, emissiveIntensity: .8 }), 0, .34, 0);
+    fire = sprite(FLAME.fire, .28, .42, 1); fire.position.y = .16; flame.add(fire);
+    flame.position.set(0, .37, 0);
+  }
+  const glow = sprite(FLAME.glow, kind === "lanterne" ? .6 : .95, kind === "lanterne" ? .6 : .95, .6);
+  glow.position.y = kind === "lanterne" ? 0 : .08; flame.add(glow);
+  hold.add(flame);
+  const lamp = new THREE.PointLight(0xffa04a, kind === "lanterne" ? 2.2 : 2.6, 3.2, 1.6);
+  lamp.position.y = .1; flame.add(lamp);
+  Object.assign(hold.userData, { kind, flame, fire, glow, lamp, fireY: fire.scale.y, fireX: fire.scale.x });
+  return hold;
+}
+const LIGHTS_MAX = 4;          // a phone keeps its breath: no more than four figurines light themselves up (the others still hold their flame)
+const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
 const figs = {
   on: false, ready: false, list: new Map(), index: {}, models: new Map(), cols: 0, rows: 0,
 
@@ -34,7 +87,7 @@ const figs = {
     this.scene = new THREE.Scene();
     this.camera = new THREE.OrthographicCamera(0, 1, 0, -1, -100, 100);
     this.camera.matrixAutoUpdate = false;
-    this.scene.add(new THREE.HemisphereLight(0xe6f0ff, 0x35454b, 2.3));
+    this.scene.add(this.hemi = new THREE.HemisphereLight(0xe6f0ff, 0x35454b, 2.3));
     const sun = this.sun = new THREE.DirectionalLight(0xffe2b0, 2.4);
     sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048);
     this.scene.add(sun, sun.target);
@@ -180,11 +233,17 @@ const figs = {
   frame(now) {
     if (!this.on || !this.scene) return;
     const map = state.carte, box = document.querySelector("#board");
-    if (!map || box.hidden) { if (this.list.size) { for (const n of [...this.list.keys()]) this.drop(n); this.renderer.clear(); } return; }
+    if (!map || box.hidden) { this.flames.clear(); if (this.list.size) { for (const n of [...this.list.keys()]) this.drop(n); this.renderer.clear(); } return; }
     this.fit(map.cols, map.rows);
     const b = box.getBoundingClientRect(), dt = Math.min(0.1, (now - (this.last || now)) / 1000);
     this.last = now;
     for (const name of [...this.list.keys()]) if (!board.els.has(name)) this.drop(name);
+    let lit = 0;
+    this.v = this.v || new THREE.Vector3();
+    if (this.dark !== !!map.sombre) {          // a dark place: the figurines are lit mostly by the flames they hold, not by the day
+      this.dark = !!map.sombre;
+      this.hemi.intensity = this.dark ? 1.25 : 2.3; this.sun.intensity = this.dark ? 1 : 2.4;
+    }
     const arrived = map.lieu !== this.place, look = map.regard || [0, 1];          // a new place: everybody is put down facing into it
     this.place = map.lieu;
     for (const [name, token] of board.els) {
@@ -250,8 +309,50 @@ const figs = {
           o.material.needsUpdate = true;
         });
       }
+      const kind = token.classList.contains("gone") ? "" : token.dataset.light || "";
+      this.hold(fig, kind, now, !!kind && lit++ < LIGHTS_MAX);
     }
     this.renderer.render(this.scene, this.camera);
+    this.flames.clear();
+    let moved = false;
+    for (const [name, fig] of this.list) if (fig.held && fig.group.visible) {
+      fig.held.userData.flame.getWorldPosition(this.v);
+      const at = [this.v.x, this.v.z * S - this.v.y * C];          // where the flame shows on the painting, in squares from its corner
+      const was = fig.flameAt;
+      if (!was || Math.abs(was[0] - at[0]) + Math.abs(was[1] - at[1]) > .03) moved = true;
+      fig.flameAt = at;
+      this.flames.set(name, at);
+    }
+    if (moved && calm() && map.sombre) board.light();          // with less motion the light does not run by itself: it follows the flame once
+  },
+  flames: new Map(),
+  /* Where the flame a figurine holds shows on the map, in squares from the map's corner, or null. */
+  flameAt(name) { return this.on ? this.flames.get(name) || null : null; },
+  hold(fig, kind, now, glowing) {
+    if ((fig.held?.userData.kind || "") !== kind) {
+      if (fig.held) { fig.group.remove(fig.held.userData.pivot); fig.held.traverse(o => { if (o.material) o.material.dispose(); }); fig.held = null; fig.flameAt = null; }
+      if (kind) {
+        // held out at its side, on the side the table sees (front right), whichever way it looks: the flame is never hidden behind it
+        const h = fig.held = makeLight(kind), pivot = new THREE.Group();
+        pivot.add(h); fig.group.add(pivot); h.userData.pivot = pivot;
+        h.scale.setScalar(kind === "lanterne" ? 1.45 : 1.55);
+      }
+    }
+    const h = fig.held;
+    if (!h) return;
+    const u = h.userData, tall = fig.h || 1.1, card = !fig.faces;          // the model may come after the light: its place in hand is set again each frame
+    const up = 1 - fig.fall * .8;          // a fallen bearer: the light lies on the ground beside it, still burning
+    if (u.kind === "lanterne") h.position.set(card ? .52 : .36, (card ? .34 : tall * .32) * up, card ? .22 : .26);
+    else h.position.set(card ? .5 : .36, (card ? .4 : tall * .36) * up, card ? .22 : .26);
+    if (u.kind !== "lanterne") { h.rotation.z = -.3 - fig.fall * 1.1; h.rotation.x = .15; }
+    const s = now / 1000, still = calm(), soft = u.calm ? .35 : 1, ph = fig.name.length * 1.7;
+    const k = still ? 1 : 1 + soft * (.1 * Math.sin(s * 9.1 + ph) + .07 * Math.sin(s * 15.7 + ph * 2) + .05 * Math.sin(s * 3.3 + ph));
+    u.fire.scale.set(u.fireX * Math.sqrt(2 - k), u.fireY * k, 1);
+    u.fire.material.rotation = still ? 0 : soft * .12 * Math.sin(s * 5.3 + ph);
+    u.glow.material.opacity = .6 * k;
+    u.lamp.visible = glowing;
+    u.lamp.intensity = (u.kind === "lanterne" ? 2.2 : 2.6) * k;
+    if (u.kind === "lanterne") h.rotation.z = !still && fig.walked ? .25 * Math.sin(fig.walked * Math.PI) : h.rotation.z * .9;          // a lantern swings as it walks
   },
 };
 

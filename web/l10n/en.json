@@ -1151,5 +1151,8 @@
  "music.short.boss_b": "Taiko and timpani, more drive",
  "music.short.tension_a": "Marimba and piano, plucked strings",
  "music.short.tension_b": "String tremolo, the calmest",
- "music.yours_amb": "Added"
+ "music.yours_amb": "Added",
+ "board.body": "body",
+ "board.trap_stopped": "A trap stopped the walk.",
+ "proto.touch": "{gesture} \"{thing}\"."
 }

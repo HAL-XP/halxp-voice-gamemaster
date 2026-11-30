@@ -18,6 +18,10 @@ Independent project, not affiliated with Wizards of the Coast.
 
 **▶ [Watch the one-minute demo](https://hal-xp.github.io/halxp-voice-gamemaster/screenshots/demo.mp4)** (sound on: voices, music, dice).
 
+**🎲 [Play a ten-minute demo in your browser](https://hal-xp.github.io/halxp-voice-gamemaster/play/)**: no install, nothing to pay. Its game master
+follows a script (recorded voices); the map, the figurines, the 3D dice, the fog, the light and the trap are the real table's.
+Install it (below) to play with the real AI game master.
+
 🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: 0.3.0: security fix, music and ambience settings, dice you can hear land, two high-level one-shots).
 
 ⭐ **Star the repository to follow it**: we keep adding content (adventures, maps, traps, interactive objects) and fixing bugs
@@ -151,6 +155,10 @@ Un maître du jeu tenu par une IA, qui **parle** la partie (narration, une voix 
 personnages et d'appareils que l'on veut : un joueur peut mener plusieurs personnages, plusieurs joueurs peuvent partager un écran). Règles de la 5e édition
 (2024), partie libre seulement (SRD 5.2.1). Français et anglais : chaque table joue dans sa langue (`"language": "fr"` dans
 `data/config.json`, le défaut), et chaque joueur choisit la langue de son écran dans les Réglages.
+
+**[Essayer la démo dans le navigateur](https://hal-xp.github.io/halxp-voice-gamemaster/play/)** (dix minutes, en anglais, sans rien
+installer) : son maître du jeu suit un script aux voix enregistrées ; la carte, les figurines, les dés 3D, le brouillard, la lumière et le
+piège sont ceux de la vraie table.
 
 Installation : Python 3.11+, `pip install -r requirements.txt`, puis Claude Code connecté à **votre** compte (ou une clé d'API
 Anthropic dans `.credentials`), et `python -m server.app`. Ouvrez l'adresse affichée sur l'ordinateur et sur les téléphones. Pas

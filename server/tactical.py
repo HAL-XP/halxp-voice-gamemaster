@@ -22,6 +22,18 @@ def _cell_of(v) -> list[int] | None:
         return None
 
 
+def _light_kind(text) -> str | None:
+    """What a light is carried in, from the GM's word: a torch or a lantern (anything else is not said)."""
+    t = _key(text or "")
+    return "lanterne" if "lantern" in t or "lampe" in t else "torche" if "torch" in t or "flambeau" in t else None
+
+
+def _carried_light(sheet: dict) -> str:
+    """The light a character holds up in the dark: the lantern of its sheet if it has one, else a torch."""
+    gear = " ".join(str(i.get("nom", "")) if isinstance(i, dict) else str(i) for i in sheet.get("inventaire") or []) + " " + str(sheet.get("equipement") or "")
+    return "lanterne" if "lantern" in _key(gear) else "torche"
+
+
 def _key(text: str) -> str:
     text = unicodedata.normalize("NFD", str(text)).encode("ascii", "ignore").decode().lower()
     return " ".join(text.replace("-", " ").replace("_", " ").split())
@@ -231,7 +243,7 @@ class Board:
             friends = [t for t in self.tokens.values() if t["pj"]]
             x, y = self._free_near(friends[0]["x"], friends[0]["y"], start=1) if friends else self._free_near(*self._zone_cell(self.map.get("arrivee")))
             self.tokens[_key(name)] = {"nom": name, "x": x, "y": y, "img": self._pc_portrait(sheet, self.pcs.index(sheet)), "pj": True,
-                                       "lamp": 4 if self.map.get("sombre") else 0}
+                                       "lamp": 4 if self.map.get("sombre") else 0, "tient": _carried_light(sheet)}
         return not known
 
     def _load(self, place: str) -> dict | None:
@@ -272,7 +284,7 @@ class Board:
             name = sheet.get("nom") or f"Joueur {i + 1}"
             x, y = self._free_near(*self._zone_cell(self.map.get("arrivee")))
             self.tokens[_key(name)] = {"nom": name, "x": x, "y": y, "img": self._pc_portrait(sheet, i), "pj": True,
-                                       "lamp": 4 if self.map.get("sombre") else 0}
+                                       "lamp": 4 if self.map.get("sombre") else 0, "tient": _carried_light(sheet)}
 
     # ---- geometry ----------------------------------------------------------------------------------------------
     def _zone_cell(self, zone: str | None) -> tuple[int, int]:
@@ -448,8 +460,14 @@ class Board:
                     tok["cache"] = bool(p["cache"])
                 if "mort" in p:                                # a body left where it fell: it can be searched, carried, pushed
                     tok["mort"] = bool(p["mort"])
+            if tok:                                         # a light lit, put out or dropped, by anybody, a character too
                 if "lumiere" in p:
-                    tok["lamp"] = max(0, min(12, int(p["lumiere"] or 0)))
+                    try:
+                        tok["lamp"] = max(0, min(12, int(p["lumiere"] or 0)))
+                    except (TypeError, ValueError):
+                        pass
+                if _light_kind(p.get("tient")):
+                    tok["tient"] = _light_kind(p.get("tient"))
             if "case" in p and isinstance(p["case"], list) and len(p["case"]) == 2:
                 target, start = (p["case"][0], p["case"][1]), 0
             elif p.get("pres_de") and _key(p["pres_de"]) in self.tokens and _key(p["pres_de"]) != key:
@@ -480,7 +498,7 @@ class Board:
                 self._walked(key, path, start)
             else:
                 self.tokens[key] = {"nom": str(p["nom"])[:40], "x": x, "y": y, "img": self._portrait(p["nom"], p.get("type")),
-                                    "pj": False, "lamp": max(0, min(12, int(p.get("lumiere") or 0))), "cache": bool(p.get("cache")), "neutre": bool({key, _key(p.get("type") or "")} & set(self.catalog().get("neutres", [])))}
+                                    "pj": False, "lamp": max(0, min(12, int(p.get("lumiere") or 0))), "tient": _light_kind(p.get("tient")) or "lanterne", "cache": bool(p.get("cache")), "neutre": bool({key, _key(p.get("type") or "")} & set(self.catalog().get("neutres", [])))}
 
         if "objets" in patch:
             self._set_things(patch["objets"])
@@ -843,7 +861,9 @@ class Board:
         for t in pcs + others:
             near = [f"{o['nom']} à {self.distance(t, o):g} m" for o in (others if t["pj"] else pcs)]
             unseen = "" if self._seen(t) else (" [caché des joueurs]" if t.get("cache") else " [hors de vue des joueurs]" if self._fog() else " [dans le noir, invisible des joueurs]")
-            parts.append(f"{t['nom']}{' (corps, mort)' if t.get('mort') else ''} [{t['x']},{t['y']}] {self._zone_name(t)}{self._stands(t)}{unseen}" + (f" ({', '.join(near)})" if near else ""))
+            # in the dark, what is not the rule: a character without its torch, a creature holding up a light
+            lit = "" if not self.map.get("sombre") or t.get("mort") else (" (sans lumière)" if not t.get("lamp") else "") if t["pj"] else f" ({t.get('tient') or 'lanterne'} allumée)" if t.get("lamp") else ""
+            parts.append(f"{t['nom']}{' (corps, mort)' if t.get('mort') else ''} [{t['x']},{t['y']}] {self._zone_name(t)}{self._stands(t)}{lit}{unseen}" + (f" ({', '.join(near)})" if near else ""))
         if self.effect:
             parts.append(f"zone d'effet « {self.effect['nom']} » : touche " + (", ".join(self.effect["touches"]) or "personne"))
         if self.objects:

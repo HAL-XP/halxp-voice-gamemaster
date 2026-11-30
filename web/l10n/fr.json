@@ -1164,5 +1164,8 @@
  "music.short.boss_b": "Taïkos et timbales, plus d'élan",
  "music.short.tension_a": "Marimba et piano, cordes pincées",
  "music.short.tension_b": "Trémolo de cordes, la plus calme",
- "music.yours_amb": "Ajouté"
+ "music.yours_amb": "Ajouté",
+ "board.body": "corps",
+ "board.trap_stopped": "Un piège a arrêté la marche.",
+ "proto.touch": "{gesture} « {thing} »."
 }

@@ -26,6 +26,19 @@ assert b.move_player("Brannoc", 19, 8)
 far = max(abs(b.tokens["noye deux"]["x"] - 19), abs(b.tokens["noye deux"]["y"] - 8))
 assert ("Noyé deux" in names()) == (far <= 8), (far, names())
 
+# who holds what light: a character a torch (a lantern if its sheet has one), a creature a lantern unless the GM says a torch;
+# a character's light can be put out and lit again
+pub = {t["nom"]: t for t in b.public()["pions"]}
+assert pub["Brannoc"]["lamp"] == 4 and pub["Brannoc"]["tient"] == "torche", pub["Brannoc"]
+b.apply({"pions": [{"nom": "Brannoc", "lumiere": 0}]})
+assert b.tokens["brannoc"]["lamp"] == 0 and "(sans lumière)" in b.note() and "Lysa (sans" not in b.note(), b.note()
+b.apply({"pions": [{"nom": "Brannoc", "lumiere": 4}, {"nom": "Gobelin", "type": "gobelin", "case": [19, 9], "lumiere": 4, "tient": "torche"}, {"nom": "Noyé deux", "lumiere": 4}]})
+assert b.tokens["brannoc"]["lamp"] == 4 and b.tokens["gobelin"]["tient"] == "torche" and b.tokens["noye deux"]["tient"] == "lanterne"
+assert "(torche allumée)" in b.note() and "(lanterne allumée)" in b.note() and "sans lumière" not in b.note(), b.note()
+b.apply({"pions": [{"nom": "Gobelin", "retire": True}, {"nom": "Noyé deux", "lumiere": 0}]})
+from server.tactical import _carried_light
+assert _carried_light({"inventaire": [{"nom": "Lanterne à capote"}]}) == "lanterne" and _carried_light({"inventaire": [{"nom": "Torche"}]}) == "torche"
+
 # a lit place hides nothing but what the GM hides
 b.apply({"lieu": "taverne", "pions": [{"nom": "Ysolde", "zone": "comptoir"}, {"nom": "Bandit un", "type": "bandit", "zone": "tonneaux", "cache": True}]})
 assert names() == ["Brannoc", "Lysa", "Ysolde"], names()

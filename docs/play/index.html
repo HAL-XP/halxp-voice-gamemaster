@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="fr" data-lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Play a ten-minute scripted demo of the voiced AI game master table in your browser.">
+<title data-l10n="page.index.la_table">La Table</title>
+<link rel="stylesheet" href="./static/fonts/fonts.css">
+<link rel="stylesheet" href="./static/style.css">
+<link rel="stylesheet" href="demo/demo.css">
+<script src="demo/api.js"></script>
+<script src="demo/serverless.js"></script>
+<script src="./static/l10n.js"></script>
+</head>
+<body>
+
+<!-- The table itself: the map of the place, the tokens, the light -->
+<button type="button" id="reveal" hidden><img alt=""><span></span></button>
+<div id="stage">
+  <div id="board" hidden>
+    <canvas id="map" width="1536" height="1024"></canvas>
+    <div id="things"></div>
+    <canvas id="light" width="1536" height="1024"></canvas>
+    <svg id="preview" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <div id="tokens"></div>
+    <svg id="trails" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <svg id="preview-top" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <svg id="vfx" preserveAspectRatio="none" aria-hidden="true"></svg>
+    <canvas id="fx" aria-hidden="true"></canvas>
+    <svg id="path" preserveAspectRatio="none" hidden><line></line></svg>
+    <button id="ghost" class="token ghost" aria-label="Déplacement prévu" data-l10n-aria-label="page.index.deplacement_prevu" hidden><span class="face"><img alt=""></span></button>
+    <div id="effect" hidden></div>
+    <div id="plan" hidden>
+      <b id="plan-dist"></b>
+      <button id="plan-ok" class="primary" data-l10n="page.index.confirmer">Confirmer</button>
+      <button id="plan-cancel" data-l10n="page.index.annuler">Annuler</button>
+    </div>
+  </div>
+  <div id="backdrop"><h1 id="backdrop-title" data-l10n="page.index.la_table">La Table</h1></div>
+</div>
+
+<header id="scene"><i id="scene-moment" hidden></i><b id="scene-title"></b><small id="scene-place"></small></header>
+<nav id="order" aria-label="Ordre d'initiative" data-l10n-aria-label="page.index.ordre_d_initiative" hidden></nav>
+
+<section id="world" aria-label="Carte du monde" data-l10n-aria-label="page.index.carte_du_monde" hidden>
+  <header><div><h2 id="world-name"></h2><p id="world-where"></p></div><button id="world-close" data-l10n="page.index.revenir_a_la_table">Revenir à la table</button></header>
+  <div id="world-body">
+    <div id="world-stage"><div id="world-frame"><img id="world-fog" alt=""><svg id="world-art" preserveAspectRatio="none" aria-hidden="true"></svg><div id="world-pins"></div></div></div>
+    <aside id="world-side"></aside>
+  </div>
+</section>
+
+<div id="topbar">
+  <button id="open-world" hidden data-l10n="page.index.carte_du_monde">Carte du monde</button>
+  <button id="open-history" data-l10n="page.index.historique">Historique</button>
+  <button id="open-sheets" data-l10n="page.index.fiches">Fiches</button>
+  <button id="end-top" hidden data-l10n="page.index.terminer_la_partie">Terminer la partie</button>
+  <button id="open-settings" data-l10n="page.index.reglages">Réglages</button>
+  <span id="conn" class="conn off" title="Connexion au serveur" data-l10n-title="page.index.connexion_au_serveur" data-l10n="page.index.hors_ligne">hors ligne</span>
+</div>
+
+<!-- The GM's voice, as subtitles over the map -->
+<div id="act-dock" aria-live="polite" hidden></div>
+<div id="aim" role="group" aria-label="Zone du sort" data-l10n-aria-label="page.index.zone_du_sort" hidden>
+  <b id="aim-text"></b>
+  <button id="aim-ok" class="primary" data-l10n="page.index.lancer">Lancer</button>
+  <button id="aim-cancel" data-l10n="page.index.annuler">Annuler</button>
+</div>
+<div id="voice" aria-live="polite" hidden>
+  <span class="who" id="voice-who"></span>
+  <p id="voice-prev" hidden></p>
+  <p id="voice-text"></p>
+</div>
+<button id="sound-wake" class="primary" hidden data-l10n="page.index.toucher_ici_pour_remettre_le_son_sur_ce_">Toucher ici pour remettre le son sur ce poste</button>
+<div id="turn-banner" role="status" hidden></div>
+<div id="your-turn" role="status" hidden></div>
+<div id="thinking" hidden data-l10n="page.index.le_maitre_du_jeu_reflechit">Le maître du jeu réfléchit</div>
+
+<aside id="sheet" aria-label="Votre personnage" data-l10n-aria-label="page.index.votre_personnage" hidden></aside>
+
+<div id="talk" hidden>
+  <div id="who" role="radiogroup" aria-label="Qui parle" data-l10n-aria-label="page.index.qui_parle"></div>
+  <div id="ask" aria-live="polite" hidden></div>
+  <div id="tray" aria-label="Dés" data-l10n-aria-label="page.index.des" hidden></div>
+  <div class="talk-row">
+    <button id="mic"><i></i><span class="mic-label" data-l10n="page.index.maintenir_pour_parler">Maintenir pour parler</span></button>
+    <form id="text-form">
+      <input id="text" type="text" autocomplete="off" placeholder="ou écrire ici" data-l10n-placeholder="page.index.ou_ecrire_ici" aria-label="Écrire au maître du jeu" data-l10n-aria-label="page.index.ecrire_au_maitre_du_jeu">
+      <button id="send" data-l10n="page.index.envoyer">Envoyer</button>
+    </form>
+    <button id="hush" title="Arrête tout de suite la voix du maître du jeu, pour reprendre la parole" data-l10n-title="page.index.arrete_tout_de_suite_la_voix_du_maitre_d" hidden data-l10n="page.index.couper_la_voix">Couper la voix</button>
+  </div>
+  <div id="turn-box" hidden></div>
+  <div id="mic-status"></div>
+</div>
+
+<div id="roll" aria-label="Jet du maître du jeu" data-l10n-aria-label="page.index.jet_du_maitre_du_jeu" hidden></div>
+
+<!-- Before the game: who sits here, which device has the speaker -->
+<div id="closing" class="panel" role="status" hidden><p></p></div>
+<section id="start-panel" class="panel">
+  <h1 id="start-title" data-l10n="page.index.qui_s_assoit_a_la_table_ce_soir">Qui s'assoit à la table ce soir ?</h1>
+  <p id="start-chars" class="muted"></p>
+  <button type="button" id="start-sheets" data-l10n="page.index.creer_ou_modifier_les_personnages">Créer ou modifier les personnages</button>
+  <fieldset id="seat-box">
+    <legend data-l10n="page.index.les_personnages_de_ce_poste">Les personnages de ce poste</legend>
+    <div id="seat" class="seat"></div>
+    <p class="muted small" data-l10n="page.index.cochez_le_personnage_joue_sur_cet_appare">Cochez le personnage joué sur cet appareil, ou les deux si deux joueurs partagent l'écran : eux seuls pourront y être joués et déplacés. Rien de coché : ce poste regarde la partie, sans déplacer de pion.</p>
+  </fieldset>
+  <label class="check"><input type="checkbox" id="sound-on"> <span data-l10n="page.index.ce_poste_est_branche_a_l_enceinte_il_jou">Ce poste est branché à l'enceinte : il joue la voix du maître du jeu, la musique et les bruitages</span></label>
+  <p id="sound-warn" class="warn small" hidden></p>
+  <div class="row">
+    <div class="field grow"><span id="campaign-label" data-l10n="page.index.quelle_partie">Quelle partie ?</span><select id="campaign" hidden></select>
+      <div id="campaign-list" role="radiogroup" aria-labelledby="campaign-label"></div></div>
+  </div>
+  <label id="campaign-name-box" hidden><span data-l10n="page.index.nom_de_la_campagne">Nom de la campagne</span> <input id="campaign-name" maxlength="60" autocomplete="off"></label>
+  <p id="campaign-note" class="muted small"></p>
+  <details id="journal" hidden><summary data-l10n="page.index.journal_de_la_campagne">Journal de la campagne</summary><div id="journal-body"></div></details>
+  <div class="field" id="adventure-box"><span id="adventure-label" data-l10n="page.index.quelle_aventure">Quelle aventure ?</span><select id="adventure" hidden></select>
+    <div id="adventure-list" role="radiogroup" aria-labelledby="adventure-label"></div></div>
+  <div id="start-row">
+    <p id="party-note" class="muted small" role="status"></p>
+    <button id="start" class="primary big" data-l10n="page.index.commencer_la_partie">Commencer la partie</button>
+  </div>
+  <button id="close-start" class="quiet" hidden data-l10n="page.index.revenir_a_la_partie">Revenir à la partie</button>
+</section>
+
+<aside id="history" class="drawer" hidden>
+  <header><h2 data-l10n="page.index.ce_qui_s_est_dit">Ce qui s'est dit</h2><button class="close" data-close="history" data-l10n="page.index.fermer">Fermer</button></header>
+  <ol id="log"></ol>
+</aside>
+
+<aside id="settings" class="drawer" hidden>
+  <header><h2 data-l10n="page.index.reglages_de_ce_poste">Réglages de ce poste</h2><button class="close" data-close="settings" data-l10n="page.index.fermer">Fermer</button></header>
+  <h3 data-l10n="page.index.langue">Langue</h3>
+  <label class="field" data-i18n-skip><span data-l10n="page.index.langue_des_ecrans_screen_language">Langue des écrans / Screen language</span> <select id="ui-lang"><option value="fr" data-l10n="page.index.francais">Français</option><option value="en" data-l10n="page.index.english">English</option></select></label>
+  <label class="field"><span data-l10n="page.index.unites">Distances</span> <select id="ui-units"><option value="" data-l10n="page.index.unites_auto">Selon la langue</option><option value="m" data-l10n="page.index.unites_m">Mètres</option><option value="ft" data-l10n="page.index.unites_ft">Pieds</option></select></label>
+  <h3 data-l10n="page.index.son">Son</h3>
+  <label class="check"><input type="checkbox" id="sound-on-2"> <span data-l10n="page.index.ce_poste_joue_le_son">Ce poste joue le son</span></label>
+  <p id="sound-warn-2" class="warn small" hidden></p>
+  <label class="slider"><span data-l10n="page.index.voix">Voix</span> <input type="range" id="vol-voice" min="0" max="100" value="100"></label>
+  <label class="slider"><span data-l10n="page.index.debit_du_recit">Débit du récit</span> <input type="range" id="pace-narrator" min="85" max="140" step="5" value="105"><output id="pace-narrator-value">105 %</output></label>
+  <label class="slider"><span data-l10n="page.index.debit_en_combat">Débit en combat</span> <input type="range" id="pace-fight" min="85" max="160" step="5" value="115"><output id="pace-fight-value">115 %</output></label>
+  <label class="slider"><span data-l10n="page.index.musique">Musique</span> <input type="range" id="vol-music" min="0" max="100" value="35"></label>
+  <label class="slider"><span data-l10n="page.index.ambiance">Ambiance</span> <input type="range" id="vol-amb" min="0" max="100" value="45"></label>
+  <label class="slider"><span data-l10n="page.index.bruitages">Bruitages</span> <input type="range" id="vol-sfx" min="0" max="100" value="70"></label>
+  <div id="now-playing" class="muted small"></div>
+  <button type="button" id="open-music" data-l10n="page.index.musiques_du_jeu">Musiques et ambiances : écouter, choisir, ajouter</button>
+  <h3 data-l10n="page.index.micro">Micro</h3>
+  <label class="field"><span data-l10n="page.index.micro_utilise">Micro utilisé</span> <select id="mic-device"><option value="" data-l10n="page.index.micro_par_defaut_de_cet_appareil">Micro par défaut de cet appareil</option></select></label>
+  <label class="slider"><span data-l10n="page.index.sensibilite">Sensibilité</span> <input type="range" id="mic-gain" min="50" max="400" step="10" value="100"><output id="mic-gain-value">100 %</output></label>
+  <div id="mic-meter" role="img" aria-label="Niveau du micro" data-l10n-aria-label="page.index.niveau_du_micro"><i></i></div>
+  <div class="mic-row"><button type="button" id="mic-listen" data-l10n="page.index.voir_le_niveau">Voir le niveau</button><button type="button" id="mic-test" class="primary" data-l10n="page.index.tester_parler_4_secondes">Tester : parler 4 secondes</button></div>
+  <p id="mic-test-result" class="small muted" data-l10n="page.index.le_test_vous_fait_reecouter_votre_voix_e">Le test vous fait réécouter votre voix et montre ce que la table a compris.</p>
+  <h3 data-l10n="page.index.carte">Carte</h3>
+  <label class="check"><input type="checkbox" id="dice3d-on"> <span data-l10n="page.index.des_en_relief_lances_a_la_main_sur_la_ca">Dés en relief, lancés à la main sur la carte</span></label>
+  <label class="check" id="lamp-row" hidden><input type="checkbox" id="lamp-on" checked> <span data-l10n="page.index.lampe_de_la_piece_pilotee_par_le_jeu_pou">Lampe de la pièce pilotée par le jeu (pour toute la table)</span></label>
+  <label class="check"><input type="checkbox" id="figs-on"> <span data-l10n="page.index.figurines_en_relief_sur_la_carte_essai">Figurines en relief sur la carte (essai)</span></label>
+  <h3 data-l10n="page.index.des_de_secours">Dés de secours</h3>
+  <div id="dice">
+    <button data-d="20">d20</button><button data-d="12">d12</button><button data-d="10">d10</button>
+    <button data-d="8">d8</button><button data-d="6">d6</button><button data-d="4">d4</button>
+  </div>
+  <div id="dice-result" class="muted small" data-l10n="page.index.vos_vrais_des_font_foi_ceux_ci_depannent">Vos vrais dés font foi. Ceux-ci dépannent.</div>
+  <h3 data-l10n="page.index.ce_poste">Ce poste</h3>
+  <button id="change-seat" data-l10n="page.index.changer_les_personnages_de_ce_poste">Changer les personnages de ce poste</button>
+  <a class="button" href="./?vue=projecteur" target="_blank" rel="noopener" data-l10n="page.index.ouvrir_la_vue_projecteur">Ouvrir la vue projecteur</a>
+  <button id="leave-game" hidden data-l10n="page.index.quitter_la_partie">Quitter la partie (les autres continuent)</button>
+  <button id="end-game" class="danger" hidden data-l10n="page.index.terminer_la_partie">Terminer la partie</button>
+</aside>
+
+<dialog id="save-game">
+  <form id="save-form" method="dialog">
+    <h2 data-l10n="page.index.terminer_la_partie">Terminer la partie</h2>
+    <p data-l10n="page.index.sauvegardee_la_partie_devient_une_campag">Sauvegardée, la partie devient une campagne : le maître du jeu écrit son journal (une minute environ) et vous la reprendrez là où vous êtes.</p>
+    <label class="field"><span data-l10n="page.index.nom_de_la_sauvegarde">Nom de la sauvegarde</span> <input id="save-name" maxlength="60"></label>
+    <div class="row">
+      <button class="primary" value="save" data-l10n="page.index.sauvegarder_et_fermer">Sauvegarder et fermer</button>
+      <button value="keep" data-l10n="page.index.continuer_a_jouer">Continuer à jouer</button>
+      <button class="danger" value="drop" data-l10n="page.index.fermer_sans_sauvegarder">Fermer sans sauvegarder</button>
+    </div>
+  </form>
+</dialog>
+
+<main id="view-sheets" hidden>
+  <aside id="sheet-list">
+    <button class="close" data-close="view-sheets" data-l10n="page.index.revenir_a_la_table">Revenir à la table</button>
+    <h2 data-l10n="page.index.personnages">Personnages</h2>
+    <ul id="chars"></ul>
+    <button id="quick-open" class="primary" data-l10n="page.index.personnage_rapide">Personnage rapide</button>
+    <button id="new-char" data-l10n="page.index.nouveau_personnage_fiche_vide">Nouveau personnage, fiche vide</button>
+    <button type="button" id="open-homebrew" data-open-homebrew data-l10n="page.index.contenu_maison">Contenu maison</button>
+    <p class="muted small" data-l10n="page.index.le_maitre_du_jeu_lit_ces_fiches_au_debut">Le maître du jeu lit ces fiches au début de la partie. Modifiez-les avant de commencer.</p>
+  </aside>
+  <form id="sheet-form" autocomplete="off" hidden>
+    <div class="sheet-head">
+      <label class="field grow"><span data-l10n="page.index.nom_du_personnage">Nom du personnage</span> <input name="nom" required></label>
+      <label class="field"><span data-l10n="page.index.joueur">Joueur</span> <input name="joueur"></label>
+      <label class="field narrow"><span data-l10n="page.index.niveau">Niveau</span> <input name="niveau" type="number" min="1" max="20" value="1"></label>
+    </div>
+    <nav id="sheet-tabs" role="tablist" aria-label="Parties de la fiche" data-l10n-aria-label="page.index.parties_de_la_fiche">
+      <button type="button" role="tab" id="tabbtn-perso" data-tab="perso" aria-controls="tab-perso" aria-selected="true" data-l10n="page.index.personnage">Personnage</button>
+      <button type="button" role="tab" id="tabbtn-combat" data-tab="combat" aria-controls="tab-combat" aria-selected="false" data-l10n="page.index.combat_et_magie">Combat et magie</button>
+      <button type="button" role="tab" id="tabbtn-capacites" data-tab="capacites" aria-controls="tab-capacites" aria-selected="false" data-l10n="page.index.capacites">Capacités</button>
+      <button type="button" role="tab" id="tabbtn-progression" data-tab="progression" aria-controls="tab-progression" aria-selected="false" data-l10n="page.index.progression">Progression</button>
+      <button type="button" role="tab" id="tabbtn-inventaire" data-tab="inventaire" aria-controls="tab-inventaire" aria-selected="false" data-l10n="page.index.inventaire">Inventaire</button>
+      <button type="button" role="tab" id="tabbtn-histoire" data-tab="histoire" aria-controls="tab-histoire" aria-selected="false" data-l10n="page.index.histoire">Histoire</button>
+    </nav>
+    <section class="tab-page" id="tab-perso" data-tab="perso" role="tabpanel" aria-labelledby="tabbtn-perso">
+    <fieldset>
+      <legend data-l10n="page.index.portrait">Portrait</legend>
+      <div class="portrait-now">
+        <img id="portrait-big" alt="Portrait choisi">
+        <figure id="fig-view" hidden><canvas aria-label="La figurine de ce portrait, telle qu'elle est posée sur la carte" data-l10n-aria-label="page.index.la_figurine_de_ce_portrait_telle_qu_elle"></canvas><figcaption data-l10n="page.index.sa_figurine">Sa figurine</figcaption></figure>
+        <div class="portrait-ways">
+          <button type="button" id="portrait-edit" aria-expanded="false" aria-controls="portraits" data-l10n="page.index.choisir_un_portrait">Choisir un portrait</button>
+          <button type="button" id="studio-open" aria-expanded="false" aria-controls="studio" data-l10n="page.index.creer_mon_portrait">Créer mon portrait</button>
+          <button type="button" id="fig-redo" aria-controls="studio" data-l10n="page.index.refaire_la_figurine">Refaire la figurine</button>
+        </div>
+      </div>
+      <div id="portraits" class="portraits" hidden></div>
+      <div id="studio" class="studio" hidden>
+        <p class="muted small" id="studio-from"></p>
+        <div class="studio-ask">
+          <div class="studio-sex" role="radiogroup" aria-label="Sexe du personnage" data-l10n-aria-label="page.index.sexe_du_personnage">
+            <label><input type="radio" name="studio_sexe" value="homme" checked> <span data-l10n="page.index.homme">Homme</span></label>
+            <label><input type="radio" name="studio_sexe" value="femme"> <span data-l10n="page.index.femme">Femme</span></label>
+          </div>
+          <label class="field"><span data-l10n="page.index.a_quoi_ressemble_t_il">À quoi ressemble-t-il ?</span> <textarea id="studio-details" rows="2" maxlength="300" placeholder="Cheveux roux tressés, la quarantaine, une cicatrice sur la joue, cape bleue, une hache…" data-l10n-placeholder="page.index.cheveux_roux_tresses_la_quarantaine_une_"></textarea></label>
+        </div>
+        <div class="studio-out" hidden>
+          <img id="studio-face" alt="Portrait proposé">
+          <img id="studio-body" alt="Figurine proposée" hidden>
+        </div>
+        <div id="studio-tries" class="studio-tries" role="radiogroup" aria-label="Les essais" data-l10n-aria-label="page.index.les_essais" hidden></div>
+        <p id="studio-status" class="small" role="status"></p>
+        <div class="studio-go">
+          <button type="button" id="studio-make" class="primary" data-l10n="page.index.creer_le_portrait">Créer le portrait</button>
+          <button type="button" id="studio-keep" hidden data-l10n="page.index.garder_ce_portrait">Garder ce portrait</button>
+          <button type="button" id="studio-close" class="quiet" data-l10n="page.index.fermer">Fermer</button>
+        </div>
+      </div>
+    </fieldset>
+    <div class="row">
+      <label class="field"><span data-l10n="page.index.classe">Classe</span> <input name="classe" list="classes"></label>
+      <label class="field"><span data-l10n="page.index.sous_classe">Sous-classe</span> <input name="sous_classe" list="sous-classes"></label>
+      <label class="field"><span data-l10n="page.index.espece">Espèce</span> <input name="espece" list="especes"></label>
+      <label class="field"><span data-l10n="page.index.historique">Historique</span> <input name="historique" list="historiques"></label>
+    </div>
+    <p class="path-row"><button type="button" id="path-open" data-l10n="page.index.voir_la_progression_de_la_classe">Voir la progression de la classe</button>
+      <button type="button" id="levelup-open" data-l10n="page.index.monter_de_niveau">Monter de niveau</button>
+      <span class="muted small" data-l10n="page.index.ce_que_chaque_niveau_apporte_de_1_a_20_e">Ce que chaque niveau apporte, de 1 à 20, et les sous-classes côte à côte.</span></p>
+    <p id="class-hint" class="hint" hidden><span></span> <button type="button" id="class-apply" data-l10n="page.index.appliquer">Appliquer</button></p>
+    <fieldset>
+      <legend data-l10n="page.index.caracteristiques">Caractéristiques</legend>
+      <div id="abilities" class="abilities"></div>
+      <p class="muted small" data-l10n="page.index.cochez_les_jets_de_sauvegarde_maitrises_">Cochez les jets de sauvegarde maîtrisés. Le modificateur se calcule tout seul.</p>
+    </fieldset>
+    <div class="row">
+      <label class="field narrow"><span data-l10n="page.index.classe_d_armure">Classe d'armure</span> <input name="ca" type="number" min="1" value="10"></label>
+      <label class="field narrow"><span data-l10n="page.index.points_de_vie_max">Points de vie max</span> <input name="pv_max" type="number" min="1" value="10"></label>
+      <label class="field narrow"><span data-l10n="page.index.vitesse_m">Vitesse (m)</span> <input name="vitesse" type="number" min="0" step="1.5" value="9"></label>
+      <label class="field narrow"><span data-l10n="page.index.bonus_de_maitrise">Bonus de maîtrise</span> <input name="maitrise" type="number" min="2" max="6" value="2"></label>
+      <label class="field narrow"><span data-l10n="page.index.initiative">Initiative</span> <input name="initiative" type="number" value="0"></label>
+      <label class="field narrow"><span data-l10n="page.index.perception_passive">Perception passive</span> <input name="perception_passive" type="number" value="10"></label>
+    </div>
+    <p id="calc-hint" class="hint" hidden><span></span> <button type="button" id="calc-apply" data-l10n="page.index.appliquer">Appliquer</button></p>
+    <p class="muted small" data-l10n="page.index.initiative_perception_passive_points_de_">Initiative, perception passive, points de vie, vitesse et attaques des armes se calculent tout seuls. Un chiffre que vous changez à la main est gardé.</p>
+    <fieldset>
+      <legend data-l10n="page.index.competences_maitrisees">Compétences maîtrisées</legend>
+      <div id="skills" class="skills"></div>
+      <p class="muted small" data-l10n="page.index.un_clic_maitrise_deux_clics_expertise_tr">Un clic : maîtrise. Deux clics : expertise. Trois : rien.</p>
+    </fieldset>
+    </section>
+    <section class="tab-page" id="tab-combat" data-tab="combat" hidden role="tabpanel" aria-labelledby="tabbtn-combat">
+    <fieldset>
+      <legend data-l10n="page.index.attaques">Attaques</legend>
+      <p class="muted small" data-l10n="page.index.une_arme_choisie_dans_l_equipement_ajout">Une arme choisie dans l'équipement ajoute sa ligne ici toute seule. Vous pouvez la corriger.</p>
+      <div id="attacks"></div>
+      <button type="button" id="add-attack" data-l10n="page.index.ajouter_une_attaque">Ajouter une attaque</button>
+    </fieldset>
+    <fieldset>
+      <legend data-l10n="page.index.magie">Magie</legend>
+      <div class="row">
+        <label class="field narrow"><span data-l10n="page.index.caracteristique">Caractéristique</span> <select name="sort_carac"><option value="" data-l10n="page.index.aucune">Aucune</option><option value="INT" data-l10n="page.index.int">INT</option><option value="SAG" data-l10n="page.index.sag">SAG</option><option value="CHA" data-l10n="page.index.cha">CHA</option></select></label>
+        <label class="field narrow"><span data-l10n="page.index.dd_des_sorts">DD des sorts</span> <input name="sort_dd" type="number"></label>
+        <label class="field narrow"><span data-l10n="page.index.bonus_d_attaque">Bonus d'attaque</span> <input name="sort_attaque" type="number"></label>
+      </div>
+      <div id="slots" class="slots"></div>
+      <div class="row">
+        <label class="field grow"><span data-l10n="page.index.ajouter_un_sort_officiel">Ajouter un sort officiel</span>
+          <input id="spell-search" type="search" placeholder="Boule de feu, soins, bouclier…" data-l10n-placeholder="page.index.boule_de_feu_soins_bouclier" autocomplete="off" role="combobox" aria-controls="spell-results" aria-expanded="false"></label>
+        <label class="field narrow"><span data-l10n="page.index.niveau">Niveau</span> <select id="spell-level"><option value="" data-l10n="page.index.tous">Tous</option><option value="0" data-l10n="page.index.sorts_mineurs">Sorts mineurs</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option></select></label>
+      </div>
+      <label class="check"><input type="checkbox" id="spell-mine" checked> <span data-l10n="page.index.seulement_les_sorts_de_ma_classe">Seulement les sorts de ma classe</span></label>
+      <p id="spell-note" class="hint" hidden></p>
+      <ul id="spell-results" class="results" hidden></ul>
+      <div id="spells"></div>
+      <label class="field"><span data-l10n="page.index.autres_sorts">Autres sorts</span> <textarea name="sorts" rows="2" placeholder="Ce qui n'est pas dans la liste, un par ligne avec le niveau" data-l10n-placeholder="page.index.ce_qui_n_est_pas_dans_la_liste_un_par_li"></textarea></label>
+      <button type="button" class="link" data-open-homebrew="sort" data-l10n="page.index.creer_ou_modifier_les_sorts_maison">Créer ou modifier les sorts maison</button>
+    </fieldset>
+    </section>
+    <section class="tab-page" id="tab-capacites" data-tab="capacites" hidden role="tabpanel" aria-labelledby="tabbtn-capacites">
+    <div class="row">
+      <label class="field grow"><span data-l10n="page.index.ajouter_un_don_un_style_de_combat_ou_une">Ajouter un don, un style de combat ou une option de classe</span> <input id="feat-pick" list="dons" placeholder="Sentinelle, Défense, Vigueur fiélonne, Sort accéléré…" data-l10n-placeholder="page.index.sentinelle_defense_vigueur_fielonne_sort" autocomplete="off"></label>
+      <button type="button" id="feat-add" data-l10n="page.index.ajouter">Ajouter</button>
+    </div>
+    <datalist id="dons"></datalist>
+    <div id="feature-cards" class="feature-cards"></div>
+    <div class="row" id="feature-own">
+      <label class="field"><span data-l10n="page.index.capacite_ou_trait_a_ajouter_a_la_main">Capacité ou trait à ajouter à la main</span> <input id="own-name" maxlength="80" placeholder="Vision dans le noir" data-l10n-placeholder="page.index.vision_dans_le_noir"></label>
+      <label class="field grow"><span data-l10n="page.index.ce_que_ca_fait">Ce que ça fait</span> <input id="own-effect" maxlength="300" placeholder="voit dans le noir à 18 m" data-l10n-placeholder="page.index.voit_dans_le_noir_a_18_m"></label>
+      <button type="button" id="own-add" data-l10n="page.index.ajouter">Ajouter</button>
+    </div>
+    <p class="muted small" data-l10n="page.index.les_capacites_de_la_classe_et_de_la_sous">Les capacités de la classe et de la sous-classe suivent le niveau toutes seules. Les dons et vos propres lignes se retirent ou se modifient sur leur carte.</p>
+    <label class="field raw-caps" hidden><span data-l10n="page.index.capacites_traits_et_dons_une_par_ligne">Capacités, traits et dons, une par ligne</span> <textarea name="capacites" rows="4" placeholder="Second souffle, Attaque sournoise 1d6, Vision dans le noir…" data-l10n-placeholder="page.index.second_souffle_attaque_sournoise_1d6_vis"></textarea></label>
+    </section>
+    <section class="tab-page" id="tab-progression" data-tab="progression" hidden role="tabpanel" aria-labelledby="tabbtn-progression">
+      <p id="progression-head" class="muted"></p>
+      <ol id="progression" class="progression"></ol>
+    </section>
+    <section class="tab-page" id="tab-inventaire" data-tab="inventaire" hidden role="tabpanel" aria-labelledby="tabbtn-inventaire">
+    <fieldset id="gear">
+      <legend data-l10n="page.index.equipement">Équipement</legend>
+      <label class="field"><span data-l10n="page.index.ajouter_un_objet_officiel">Ajouter un objet officiel</span>
+        <input id="item-search" type="search" placeholder="Épée longue, corde, potion de soins…" data-l10n-placeholder="page.index.epee_longue_corde_potion_de_soins" autocomplete="off" role="combobox" aria-controls="item-results" aria-expanded="false"></label>
+      <ul id="item-results" hidden></ul>
+      <div id="items"></div>
+      <p id="ac-hint" class="hint" hidden><span></span> <button type="button" id="ac-apply" data-l10n="page.index.appliquer">Appliquer</button></p>
+      <div class="row purse">
+        <label class="field narrow"><span data-l10n="page.index.pieces_d_or">Pièces d'or</span> <input name="po" type="number" min="0" value="0"></label>
+        <label class="field narrow"><span data-l10n="page.index.pieces_d_argent">Pièces d'argent</span> <input name="pa" type="number" min="0" value="0"></label>
+        <label class="field narrow"><span data-l10n="page.index.pieces_de_cuivre">Pièces de cuivre</span> <input name="pc" type="number" min="0" value="0"></label>
+        <label class="field" hidden><span data-l10n="page.index.train_de_vie">Train de vie</span> <select name="train_de_vie">
+          <option value="" data-l10n="page.index.non_precise">Non précisé</option><option><span data-l10n="page.index.miserable_gratuit">Misérable (gratuit)</span></option><option><span data-l10n="page.index.sordide_1_pa_par_jour">Sordide (1 pa par jour)</span></option><option><span data-l10n="page.index.pauvre_2_pa_par_jour">Pauvre (2 pa par jour)</span></option>
+          <option><span data-l10n="page.index.modeste_1_po_par_jour">Modeste (1 po par jour)</span></option><option><span data-l10n="page.index.confortable_2_po_par_jour">Confortable (2 po par jour)</span></option><option><span data-l10n="page.index.riche_4_po_par_jour">Riche (4 po par jour)</span></option><option><span data-l10n="page.index.aristocratique_10_po_par_jour_et_plus">Aristocratique (10 po par jour et plus)</span></option>
+        </select></label>
+      </div>
+      <p class="muted small" data-l10n="page.index.la_bourse_est_tenue_par_le_maitre_du_jeu">La bourse est tenue par le maître du jeu pendant la partie et gardée d'une séance à l'autre.</p>
+      <fieldset id="lifestyle-box">
+        <legend data-l10n="page.index.train_de_vie">Train de vie</legend>
+        <p id="lifestyle-rule" class="muted small"></p>
+        <div id="lifestyles" role="radiogroup" aria-label="Train de vie" data-l10n-aria-label="page.index.train_de_vie"></div>
+      </fieldset>
+      <label class="field"><span data-l10n="page.index.autres_objets">Autres objets</span> <textarea name="equipement" rows="2" placeholder="Tout ce qui n'est pas dans la liste : la bague de ma grand-mère, 15 pièces d'or…" data-l10n-placeholder="page.index.tout_ce_qui_n_est_pas_dans_la_liste_la_b"></textarea></label>
+      <button type="button" class="link" data-open-homebrew data-l10n="page.index.creer_ou_modifier_les_objets_maison">Créer ou modifier les objets maison</button>
+    </fieldset>
+    </section>
+    <section class="tab-page" id="tab-histoire" data-tab="histoire" hidden role="tabpanel" aria-labelledby="tabbtn-histoire">
+    <div class="row">
+      <label class="field narrow"><span data-l10n="page.index.age">Âge</span> <input name="age" placeholder="34 ans" data-l10n-placeholder="page.index.34_ans"></label>
+      <label class="field narrow"><span data-l10n="page.index.taille">Taille</span> <input name="taille" placeholder="1,80 m"></label>
+      <label class="field narrow"><span data-l10n="page.index.poids">Poids</span> <input name="poids" placeholder="80 kg" data-l10n-placeholder="page.index.80_kg"></label>
+      <label class="field grow"><span data-l10n="page.index.apparence">Apparence</span> <input name="apparence" placeholder="Cheveux, yeux, signes distinctifs" data-l10n-placeholder="page.index.cheveux_yeux_signes_distinctifs"></label>
+    </div>
+    <label class="field"><span data-l10n="page.index.personnalite_et_notes_pour_le_maitre_du_">Personnalité et notes pour le maître du jeu</span> <textarea name="notes" rows="3" placeholder="Ce que le MJ doit savoir pour bien jouer avec ce personnage" data-l10n-placeholder="page.index.ce_que_le_mj_doit_savoir_pour_bien_jouer"></textarea></label>
+    <label class="field"><span data-l10n="page.index.son_histoire">Son histoire</span> <textarea name="histoire" rows="6" maxlength="3000" placeholder="D'où il vient, ce qui l'a mis sur les routes, ceux qui comptent pour lui. Le maître du jeu la lit et s'en sert." data-l10n-placeholder="page.index.d_ou_il_vient_ce_qui_l_a_mis_sur_les_rou"></textarea></label>
+    <p class="story-open"><button type="button" id="story-open" aria-expanded="false" aria-controls="story" data-l10n="page.index.ecrire_son_histoire_avec_l_assistant">Écrire son histoire avec l'assistant</button>
+      <span class="muted small" data-l10n="page.index.quelques_questions_des_reponses_toutes_p">Quelques questions, des réponses toutes prêtes si l'on veut, puis l'histoire.</span></p>
+    <div id="story" class="story" hidden>
+      <ol id="story-log" aria-live="polite"></ol>
+      <div id="story-picks"></div>
+      <div class="story-say"><input id="story-input" maxlength="600" placeholder="Votre réponse, ou « invente »" data-l10n-placeholder="page.index.votre_reponse_ou_invente" aria-label="Votre réponse à l'assistant" data-l10n-aria-label="page.index.votre_reponse_a_l_assistant"><button type="button" id="story-send" class="primary" data-l10n="page.index.repondre">Répondre</button></div>
+      <p id="story-status" class="small muted" role="status"></p>
+    </div>
+    </section>
+    <div class="sheet-actions">
+      <button class="primary" data-l10n="page.index.enregistrer_la_fiche">Enregistrer la fiche</button>
+      <button type="button" id="delete-char" class="danger" data-l10n="page.index.supprimer">Supprimer</button>
+      <span id="sheet-status" class="muted small"></span>
+    </div>
+  </form>
+  <div id="sheet-empty" class="muted" data-l10n="page.index.choisissez_un_personnage_ou_creez_en_un">Choisissez un personnage, ou créez-en un.</div>
+  <datalist id="classes"><option><span data-l10n="page.index.barbare">Barbare</span><option><span data-l10n="page.index.barde">Barde</span><option><span data-l10n="page.index.clerc">Clerc</span><option><span data-l10n="page.index.druide">Druide</span><option><span data-l10n="page.index.ensorceleur">Ensorceleur</span><option><span data-l10n="page.index.guerrier">Guerrier</span><option><span data-l10n="page.index.magicien">Magicien</span><option><span data-l10n="page.index.moine">Moine</span><option><span data-l10n="page.index.occultiste">Occultiste</span><option><span data-l10n="page.index.paladin">Paladin</span><option><span data-l10n="page.index.rodeur">Rôdeur</span><option><span data-l10n="page.index.roublard">Roublard</span></datalist>
+  <datalist id="sous-classes"></datalist><datalist id="historiques"></datalist>
+  <datalist id="especes"><option><span data-l10n="page.index.humain">Humain</span><option><span data-l10n="page.index.elfe">Elfe</span><option><span data-l10n="page.index.nain">Nain</span><option><span data-l10n="page.index.halfelin">Halfelin</span><option><span data-l10n="page.index.gnome">Gnome</span><option><span data-l10n="page.index.drakeide">Drakéide</span><option><span data-l10n="page.index.orc">Orc</span><option><span data-l10n="page.index.tieffelin">Tieffelin</span><option><span data-l10n="page.index.goliath">Goliath</span></datalist>
+</main>
+<dialog id="quick">
+  <form id="quick-form" method="dialog">
+    <h2 data-l10n="page.index.personnage_rapide">Personnage rapide</h2>
+    <p class="muted" data-l10n="page.index.un_nom_une_classe_une_espece_la_fiche_es">Un nom, une classe, une espèce : la fiche est remplie avec les choix habituels de la classe, prête à jouer. Tout reste modifiable ensuite.</p>
+    <div class="row">
+      <label class="field grow"><span data-l10n="page.index.nom_du_personnage">Nom du personnage</span> <input name="nom" maxlength="40" placeholder="Laisser vide pour un nom au hasard" data-l10n-placeholder="page.index.laisser_vide_pour_un_nom_au_hasard"></label>
+      <button type="button" id="quick-random" data-l10n="page.index.nom_au_hasard">Nom au hasard</button>
+    </div>
+    <div class="row">
+      <label class="field"><span data-l10n="page.index.joueur">Joueur</span> <input name="joueur" maxlength="40"></label>
+      <label class="field"><span data-l10n="page.index.classe">Classe</span> <select name="classe"></select></label>
+      <label class="field"><span data-l10n="page.index.espece">Espèce</span> <select name="espece"></select></label>
+      <label class="field narrow"><span data-l10n="page.index.niveau">Niveau</span> <input name="niveau" type="number" min="1" max="20" value="1"></label>
+    </div>
+    <div class="row">
+      <button class="primary" value="make" data-l10n="page.index.creer_et_enregistrer">Créer et enregistrer</button>
+      <button value="cancel" data-l10n="page.index.annuler">Annuler</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="way" aria-labelledby="way-title">
+  <header>
+    <img id="way-face" alt="" hidden>
+    <div><h2 id="way-title" data-l10n="page.index.progression">Progression</h2><p id="way-sub" class="muted"></p></div>
+    <label class="check" id="way-compare-box" hidden><input type="checkbox" id="way-compare"> <span data-l10n="page.index.comparer_les_sous_classes">Comparer les sous-classes</span></label>
+    <button type="button" id="way-close" data-l10n="page.index.fermer">Fermer</button>
+  </header>
+  <p id="way-note" class="muted small"></p>
+  <ol id="way-levels"></ol>
+</dialog>
+
+<dialog id="levelup" aria-labelledby="levelup-title">
+  <form id="levelup-form" autocomplete="off">
+    <header>
+      <img id="levelup-face" alt="" hidden>
+      <div><h2 id="levelup-title" data-l10n="page.index.monter_de_niveau">Monter de niveau</h2><p id="levelup-sub" class="muted"></p></div>
+      <button type="button" id="levelup-close" data-l10n="page.index.plus_tard">Plus tard</button>
+    </header>
+    <div id="levelup-body"></div>
+    <footer>
+      <p id="levelup-status" class="warn" role="status"></p>
+      <button class="primary big" id="levelup-ok" data-l10n="page.index.monter_de_niveau">Monter de niveau</button>
+    </footer>
+  </form>
+</dialog>
+
+<dialog id="look" aria-labelledby="look-name">
+  <figure id="look-art"><img id="look-img" alt=""></figure>
+  <div id="look-text">
+    <h2 id="look-name"></h2>
+    <p id="look-kind" class="muted"></p>
+    <div id="look-facts"></div>
+    <p id="look-detail"></p>
+    <button type="button" id="look-aim" class="primary" hidden data-l10n="page.index.viser">Viser</button>
+    <button type="button" id="look-close" data-l10n="page.index.fermer">Fermer</button>
+  </div>
+</dialog>
+
+<dialog id="music" aria-labelledby="music-title">
+  <header><h2 id="music-title" data-l10n="page.index.musiques">Musiques et ambiances</h2><button type="button" id="music-close" data-l10n="page.index.fermer">Fermer</button></header>
+  <div id="music-tabs" class="mtabs" role="tablist" aria-labelledby="music-title">
+    <button type="button" role="tab" id="music-tab-music" aria-selected="true" aria-controls="music-list" data-l10n="page.index.onglet_musiques">Musiques</button>
+    <button type="button" role="tab" id="music-tab-ambience" aria-selected="false" aria-controls="amb-list" tabindex="-1" data-l10n="page.index.onglet_ambiances">Ambiances sonores</button>
+  </div>
+  <p id="music-readonly" class="warn small" hidden data-l10n="page.index.musiques_maitre">Seul le maître de table change les musiques et les ambiances : vous pouvez les écouter.</p>
+  <p id="music-status" class="small" role="status" aria-live="polite"></p>
+  <div id="music-list" role="tabpanel" aria-labelledby="music-tab-music"></div>
+  <div id="amb-list" role="tabpanel" aria-labelledby="music-tab-ambience" hidden></div>
+</dialog>
+
+<dialog id="homebrew">
+  <form id="homebrew-form" autocomplete="off" data-genre="arme">
+    <header><h2 data-l10n="page.index.contenu_maison">Contenu maison</h2><button type="button" id="homebrew-close" data-l10n="page.index.fermer">Fermer</button></header>
+    <p class="muted small" data-l10n="page.index.vos_propres_armes_objets_et_sorts_ou_ceu">Vos propres armes, objets et sorts, ou ceux de vos livres. Ils apparaissent dans les recherches de toutes les fiches.</p>
+    <div class="row">
+      <label class="field grow"><span data-l10n="page.index.nom">Nom</span> <input name="nom" required maxlength="80" placeholder="Lame de Brumesel" data-l10n-placeholder="page.index.lame_de_brumesel"></label>
+      <label class="field narrow"><span data-l10n="page.index.genre">Genre</span> <select name="genre"><option value="arme" data-l10n="page.index.arme">Arme</option><option value="armure" data-l10n="page.index.armure">Armure</option><option value="bouclier" data-l10n="page.index.bouclier">Bouclier</option><option value="objet" data-l10n="page.index.objet">Objet</option><option value="sort" data-l10n="page.index.sort">Sort</option></select></label>
+    </div>
+    <div class="row for-arme">
+      <label class="field narrow"><span data-l10n="page.index.degats">Dégâts</span> <input name="degats" placeholder="1d8"></label>
+      <label class="field narrow"><span data-l10n="page.index.type">Type</span> <input name="type" placeholder="tranchant" data-l10n-placeholder="page.index.tranchant" list="damage-types"></label>
+      <label class="field narrow"><span data-l10n="page.index.caracteristique">Caractéristique</span> <select name="carac"><option value="FOR" data-l10n="page.index.force">Force</option><option value="DEX" data-l10n="page.index.dexterite">Dextérité</option><option value="finesse" data-l10n="page.index.la_meilleure_des_deux">La meilleure des deux</option></select></label>
+    </div>
+    <label class="field for-arme"><span data-l10n="page.index.proprietes">Propriétés</span> <input name="proprietes" placeholder="polyvalente (1d10), allonge" data-l10n-placeholder="page.index.polyvalente_1d10_allonge"></label>
+    <div class="row for-armure for-bouclier">
+      <label class="field narrow"><span data-l10n="page.index.classe_d_armure">Classe d'armure</span> <input name="ca" type="number" min="0" max="30" placeholder="14"></label>
+      <label class="field for-armure"><span data-l10n="page.index.dexterite">Dextérité</span> <select name="dex"><option value="oui" data-l10n="page.index.s_ajoute_en_entier">S'ajoute en entier</option><option value="max2" data-l10n="page.index.s_ajoute_2_au_plus">S'ajoute, 2 au plus</option><option value="non" data-l10n="page.index.ne_s_ajoute_pas">Ne s'ajoute pas</option></select></label>
+    </div>
+    <div class="row for-sort">
+      <label class="field narrow"><span data-l10n="page.index.niveau">Niveau</span> <input name="niveau" type="number" min="0" max="9" value="1"></label>
+      <label class="field narrow"><span data-l10n="page.index.zone_d_effet">Zone d'effet</span> <select name="zone_forme"><option value="" data-l10n="page.index.aucune">Aucune</option><option value="sphere" data-l10n="page.index.sphere">Sphère</option><option value="cone" data-l10n="page.index.cone">Cône</option><option value="ligne" data-l10n="page.index.ligne">Ligne</option><option value="cube" data-l10n="page.index.cube">Cube</option></select></label>
+      <label class="field narrow"><span data-l10n="page.index.taille_en_metres">Taille en mètres</span> <input name="zone_taille" type="number" min="0" step="0.5" placeholder="6"></label>
+    </div>
+    <label class="field"><span data-l10n="page.index.ce_que_le_maitre_du_jeu_doit_savoir">Ce que le maître du jeu doit savoir</span> <input name="detail" maxlength="200" placeholder="+1 aux jets d'attaque, brille près des morts-vivants" data-l10n-placeholder="page.index.1_aux_jets_d_attaque_brille_pres_des_mor"></label>
+    <div class="sheet-actions"><button class="primary" data-l10n="page.index.enregistrer">Enregistrer</button><span id="homebrew-status" class="muted small"></span></div>
+    <ul id="homebrew-list"></ul>
+    <datalist id="damage-types"><option><span data-l10n="page.index.contondant">contondant</span></option><option><span data-l10n="page.index.perforant">perforant</span></option><option><span data-l10n="page.index.tranchant">tranchant</span></option><option><span data-l10n="page.index.feu">feu</span></option><option><span data-l10n="page.index.froid">froid</span></option><option><span data-l10n="page.index.foudre">foudre</span></option><option><span data-l10n="page.index.acide">acide</span></option><option><span data-l10n="page.index.poison">poison</span></option><option><span data-l10n="page.index.necrotique">nécrotique</span></option><option><span data-l10n="page.index.radiant">radiant</span></option><option><span data-l10n="page.index.force_2">force</span></option><option><span data-l10n="page.index.psychique">psychique</span></option><option><span data-l10n="page.index.tonnerre">tonnerre</span></option></datalist>
+  </form>
+</dialog>
+
+<script>L10N.apply()</script>
+<script src="./static/fx.js"></script>
+<script src="./static/world.js"></script>
+<script src="./static/app.js"></script>
+<script src="./static/music.js"></script>
+<script type="importmap">{ "imports": { "three": "./static/vendor/three.module.min.js" } }</script>
+<script type="module" src="./static/figs.js"></script>
+<script type="module" src="./static/figview.js"></script>
+<script type="module" src="./static/dice3d.js"></script>
+</body>
+</html>

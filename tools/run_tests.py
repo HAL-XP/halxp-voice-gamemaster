@@ -143,6 +143,7 @@ BROWSER = [
     B("tools/test_board_look_e2e.py", script="tools/test_board_look_script.txt", group="look", chars=E2E),
     B("tools/test_living_light_e2e.py", script="tools/test_board_look_script.txt", group="look", chars=E2E),
     B("tools/test_walk_e2e.py", script="tools/test_board_look_script.txt", chars=E2E),
+    B("tools/test_torch_e2e.py", script="tools/test_torch_script.txt", chars=E2E),
     B("tools/test_leap_e2e.py", script="tools/test_leap_script.txt", chars=E2E),
     B("tools/test_music_e2e.py", script="tools/test_music_script.txt", chars=E2E),          # Settings → Music is being redesigned (30 Nov): a failure here may be that work
 ]

@@ -115,9 +115,22 @@
     alive() { return this.parts.length + this.items.length; },
     carried: [],
     aura(text) { const t = plain(text); return (AURAS.find(([, re]) => re.test(t)) || [null])[0]; },
-    carry(list) { this.carried = list || []; this.go(); },          // also when the list empties: one more frame wipes what the states drew          // [{at: [x, y], kind}], set again whenever the map is drawn
+    carry(list) { this.carried = list || []; this.go(); },
+    puff(at) {                                    // a light put out: a wisp of smoke and two last sparks where the flame was
+      if (!at || !this.ready()) return;
+      for (let i = 0; i < 5; i++) this.emit({ type: "smoke", x: at[0] + rnd(-0.05, 0.05), y: at[1] - i * 0.03, vx: rnd(-0.12, 0.12), vy: rnd(-0.7, -0.35), max: rnd(1, 1.6), size: rnd(0.08, 0.14), grow: 0.22, c0: "#5a5550", alpha: 0.55 });
+      for (let i = 0; i < 2; i++) this.emit({ type: "spark", x: at[0], y: at[1], vx: rnd(-0.5, 0.5), vy: rnd(-1.2, -0.6), max: 0.5, size: 0.025, drag: 0.6, c0: "#fff3c4", c1: "#ff9a2e" });
+    },          // also when the list empties: one more frame wipes what the states drew          // [{at: [x, y], kind}], set again whenever the map is drawn
     breathe(c, dt, now) {                        // a little of its state, every frame, around the creature
+      if (c.where) c.at = c.where() || c.at;          // a carried flame goes where its bearer goes
       const figs = document.body.classList.contains("figs"), [x, y] = c.at, some = rate => Math.random() < rate * dt;
+      if (c.kind === "torch" || c.kind === "embers") {          // a flame sends up an ember now and then, and a little smoke
+        const [a, b] = THEMES.fire, wide = c.kind === "embers" ? 0.16 : 0.05;
+        if (some(c.kind === "embers" ? 2.2 : 1.4)) this.emit({ type: "spark", x: x + rnd(-wide, wide), y: y - 0.04, vx: rnd(-0.35, 0.35), vy: rnd(-1.5, -0.7), max: rnd(0.7, 1.3), size: rnd(0.022, 0.034), drag: 0.4, c0: a, c1: b });
+        if (some(1.2)) this.emit({ x: x + rnd(-wide, wide), y: y - 0.06, vx: rnd(-0.12, 0.12), vy: rnd(-0.9, -0.5), max: rnd(0.4, 0.7), size: rnd(0.035, 0.06), c0: a, c1: b, alpha: 0.8 });
+        if (c.kind === "embers" && some(0.7)) this.emit({ type: "smoke", x: x + rnd(-0.1, 0.1), y: y - 0.25, vx: rnd(-0.1, 0.1), vy: rnd(-0.6, -0.35), max: rnd(1, 1.5), size: 0.16, grow: 0.25, c0: "#241e1a", alpha: 0.22 });
+        return;
+      }
       const head = y - (figs ? 0.78 : 0.42), mid = y - (figs ? 0.36 : 0), feet = y + (figs ? 0.06 : 0.34);          // a figurine stands on its square; a flat token fills it
       if (c.kind === "fire") {
         const [a, b, d] = THEMES.fire;
@@ -174,6 +187,7 @@
     /* What a state draws around its creature every frame, as plain shapes the eye reads at once: stars turning over a stunned head,
        a blindfold, ropes, a halo, a ring on the ground. Drawn over the particles; `front` false is what passes behind the creature. */
     halo(g, s, c, now) {
+      if (c.kind === "torch" || c.kind === "embers") return;          // the flame itself is drawn by the board and the figurine
       const figs = document.body.classList.contains("figs"), [x, y] = c.at, head = y - (figs ? 0.78 : 0.42), mid = y - (figs ? 0.36 : 0), feet = y + (figs ? 0.06 : 0.34), t = now / 1000;
       const ell = (cx, cy, rx, ry, a0, a1) => { g.beginPath(); g.ellipse(cx * s, cy * s, rx * s, ry * s, 0, a0, a1); g.stroke(); };
       g.lineCap = "round"; g.lineJoin = "round"; g.setLineDash([]);

@@ -505,7 +505,7 @@ function rollCard(r, pc, tumble, card) {
   if (!card) {                              // a new roll: on top of the pile, the oldest one beyond the limit leaves
     card = el("div", { className: "roll-card" });
     box.prepend(card);
-    while (box.children.length > (innerHeight < 1000 ? 2 : ROLLS_SHOWN)) box.lastElementChild.remove();          // a shorter screen keeps two: the pile must not hide the map
+    while (box.children.length > (innerWidth <= 900 ? 1 : innerHeight < 1000 ? 2 : ROLLS_SHOWN)) box.lastElementChild.remove();          // a shorter screen keeps two, a phone one: the pile must not hide the map
   }
   clearInterval(card._spin);
   if (tumble && !matchMedia("(prefers-reduced-motion: reduce)").matches) {      // the die tumbles for a moment before it settles
@@ -652,6 +652,7 @@ function showDice(seq) {
 }
 
 /* ---------- The map: painted place, grid, tokens, torchlight ---------- */
+const FLAMES = { brasier: [.47, .4], feu: [.5, .43], torche: [.62, .3], lanterne: [.5, .62] };          // where the flame is on each lit thing's picture (web/art/decor)
 const board = {
   img: new Image(), src: null, els: new Map(), drag: null, plan: null, expect: null, thingEls: new Map(),
   seen: new Map(),        // per place: a canvas remembering where torchlight has already reached
@@ -688,6 +689,11 @@ const board = {
         e.classList.remove("arrive", "changed"); void e.offsetWidth; e.classList.add("changed");
       }
       e.dataset.state = o.etat;
+      const flame = $(".flame", e), at = FLAMES[o.genre] || [.5, .5];          // a light of the place: its flame breathes, warm, over the painted one
+      if (o.lumiere && !flame) { e.append(el("i", { className: "flame" + (o.genre === "lanterne" ? " glass" : "") })); this.fires = null; }
+      else if (!o.lumiere && flame) { flame.remove(); this.fires = null; }
+      const lit = $(".flame", e);
+      if (lit) { lit.style.left = (o.peint ? 50 : at[0] * 100) + "%"; lit.style.top = (o.peint ? 50 : at[1] * 100) + "%"; lit.style.rotate = o.pivot ? `${o.pivot}deg` : ""; }
       e.classList.toggle("painted", !!o.peint);          // already on the painting as it stands: only a place to touch
       e.classList.toggle("doorway", !!o.seuil);          // a door draws the opening it stands in, over whatever wall is painted there
       e.style.setProperty("--depth", 100 / Math.max(o.w, o.h) + "%");
@@ -769,8 +775,11 @@ const board = {
     const cell = cv.width / c.cols, calm = matchMedia("(prefers-reduced-motion: reduce)").matches, s = now / 1000;
     // a flame is never still: its reach and its warmth waver a little, each one in its own time
     const flicker = i => calm ? 1 : 1 + .045 * Math.sin(s * 7.3 + i * 1.7) + .03 * Math.sin(s * 12.9 + i * 4.1) + .025 * Math.sin(s * 2.9 + i * .6);
-    const lamps = [...c.pions.filter(t => t.lamp).map(t => this.local(t)),          // torches carried, and the fires of the place
-      ...(c.objets || []).filter(o => o.lumiere).map(o => ({ x: o.x + o.w / 2 - .5 + o.dx, y: o.y + o.h / 2 - .5 + o.dy, lamp: o.lumiere }))].map((t, i) => ({ ...t, k: flicker(i) }));
+    if (!tick || !this.fires) this.fires = new Map((c.objets || []).filter(o => o.lumiere).map(o => [o.nom, this.thingFlame(o.nom)]));          // the fires of the place stay where they are
+    const lamps = [...c.pions.filter(t => t.lamp).map(t => this.local(t)),          // torches carried, lit from their flame, and the fires of the place
+      ...(c.objets || []).filter(o => o.lumiere).map(o => { const f = this.fires.get(o.nom), cx = o.x + o.w / 2 - .5 + o.dx, cy = o.y + o.h / 2 - .5 + o.dy;
+        return { x: f ? f[0] - .5 : cx, y: f ? f[1] - .5 : cy, cx, cy, lamp: o.lumiere, tient: o.genre === "lanterne" ? "lanterne" : "" }; })]
+      .map((t, i) => ({ ...t, k: t.tient === "lanterne" ? 1 + (flicker(i) - 1) * .4 : flicker(i) }));          // a flame behind glass hardly wavers
     this.flashes = this.flashes.filter(f => now < f.t0 + f.ms);
     const flashes = this.flashes.map(f => ({ ...f, k: now < f.t0 ? 0 : 1 - (now - f.t0) / f.ms })).filter(f => f.k > 0);
     if (this.flashes.length) more = true;
@@ -793,7 +802,7 @@ const board = {
     if (c.sombre) {
       const wall = (x, y) => (c.murs || []).some(([x0, y0, x1, y1]) => x >= x0 && x <= x1 && y >= y0 && y <= y1);
       const sight = t => {             // in a maze a light stops at the rock: the squares it reaches in a straight line, and the wall faces it touches
-        const out = [], reach = t.lamp + 1, x0 = Math.round(t.x), y0 = Math.round(t.y);
+        const out = [], reach = t.lamp + 1, x0 = Math.round(t.cx ?? t.x), y0 = Math.round(t.cy ?? t.y);          // from the square of the one who holds it
         for (let y = y0 - reach; y <= y0 + reach; y++) for (let x = x0 - reach; x <= x0 + reach; x++) {
           if (x < 0 || y < 0 || x >= c.cols || y >= c.rows || Math.hypot(x - x0, y - y0) > reach + .5) continue;
           const n = Math.max(Math.abs(x - x0), Math.abs(y - y0)) * 2;
@@ -912,7 +921,23 @@ const board = {
     label.style.left = (top[0] + .5) / cc.cols * 100 + "%";
     label.style.top = top[1] / cc.rows * 100 + "%";
   },
-  local(t) { return t; },
+  /* Where the flame a character holds shows on the map, in squares from its corner (the middle of square x is x + .5), or null: the
+     figurine's own flame (web/figs.js), else the torch drawn beside the round token, wherever the token walks or leaps. */
+  flameAt(name) {
+    const f = window.figs?.flameAt?.(name);
+    if (f) return f;
+    const e = this.els.get(name), fire = e && e.querySelector(".torch .fire"), c = state.carte;
+    if (!fire || !c) return null;
+    const r = fire.getBoundingClientRect(), b = $("#board").getBoundingClientRect();
+    return r.width && b.width ? [(r.left + r.width / 2 - b.left) / b.width * c.cols, (r.top + r.height * .62 - b.top) / b.height * c.rows] : null;
+  },
+  thingFlame(name) {          // the flame of a fire, a brazier, a torch or a lantern of the place, in squares, or null
+    const e = this.thingEls.get(name)?.querySelector(".flame"), c = state.carte;
+    if (!e || !c) return null;
+    const r = e.getBoundingClientRect(), b = $("#board").getBoundingClientRect();
+    return r.width && b.width ? [(r.left + r.width / 2 - b.left) / b.width * c.cols, (r.top + r.height / 2 - b.top) / b.height * c.rows] : null;
+  },
+  local(t) { const f = this.flameAt(t.nom); return f ? { ...t, x: f[0] - .5, y: f[1] - .5, cx: t.x, cy: t.y } : t; },          // a carried light shines from its flame
   fx(e, kind, ms, text) {                    // a short effect drawn over a token, removed by itself
     const f = el("span", { className: "fx " + kind, textContent: text || "" });
     e.append(f);
@@ -956,8 +981,9 @@ const board = {
     if (!e._walk) return;
     cancelAnimationFrame(e._walk);
     e._walk = 0; e._pos = null; e._lift = 0; e._squash = 0;
-    const face = $(".face", e);
+    const face = $(".face", e), torch = $(".torch", e);
     face.style.translate = face.style.rotate = face.style.scale = "";
+    if (torch) torch.style.translate = "";
     e.classList.remove("walking", "leaping");
   },
   /* A token leaps: it rises and falls along a parabola from where it stood to where it lands, its shadow staying on the ground (the
@@ -977,6 +1003,8 @@ const board = {
       const s = now - t0 - ms, squash = s > 0 ? Math.sin(Math.PI * Math.min(1, s / land)) : 0;
       e._squash = squash;
       face.style.translate = `0 ${(-e._lift * 100).toFixed(2)}%`;
+      const torch = $(".torch", e);
+      if (torch) torch.style.translate = `0 ${(-e._lift * 100 / .84).toFixed(2)}%`;          // the light leaps with its bearer (its box is .84 of the token high)
       face.style.scale = squash ? `${(1 + squash * .14).toFixed(3)} ${(1 - squash * .2).toFixed(3)}` : `${(1 + e._lift * .12).toFixed(3)}`;
       face.style.rotate = `${(Math.sign(b[0] - a[0]) * Math.sin(Math.PI * k) * 10).toFixed(2)}deg`;
       if (s < land) e._walk = requestAnimationFrame(step);
@@ -1002,6 +1030,8 @@ const board = {
       e.style.left = (x + .5) / c.cols * 100 + "%"; e.style.top = (y + .5) / c.rows * 100 + "%";
       face.style.translate = `0 ${(-hop * 12).toFixed(2)}%`;
       face.style.rotate = `${(Math.sign(b[0] - a[0]) * hop * 7).toFixed(2)}deg`;
+      const torch = $(".torch", e);
+      if (torch) torch.style.translate = `0 ${(-hop * 12 / .84).toFixed(2)}%`;
       if (k < 1) e._walk = requestAnimationFrame(step);
       else { this.stopWalk(e); this.place(e, { x: pts[pts.length - 1][0], y: pts[pts.length - 1][1] }); }
     };
@@ -1034,6 +1064,15 @@ const board = {
       const conds = (state.etats || {})[t.nom] || [], has = k => conds.some(x => fold(x).startsWith(k));
       e.classList.toggle("prone", has("a terre") || has("inconscient") || has("endormi"));          // asleep: lying down, with its zzz (fx "sleep")
       if (window.fx && !t.cache && !t.mort) for (const kind of new Set(conds.map(x => fx.aura(x)).filter(Boolean))) carried.push({ at: [t.x + 0.5, t.y + 0.5], kind });
+      const light = t.lamp ? t.tient || (t.pj ? "torche" : "lanterne") : "";          // what it holds up: a torch, a lantern, or nothing
+      if ((e.dataset.light || "") !== light) {
+        if (!light && e.dataset.light) window.fx?.puff(this.flameAt(t.nom));          // put out or dropped: a wisp of smoke where the flame was
+        $(".torch", e)?.remove();
+        if (light) e.append(el("span", { className: "torch " + (light === "lanterne" ? "lantern" : "brand"), ariaHidden: "true" }, el("i", { className: "stick" }), el("i", { className: "fire" })));
+        e.dataset.light = light;
+        this.fires = null;
+      }
+      if (window.fx && light === "torche") { const name = t.nom; carried.push({ at: [t.x + .5, t.y + .1], kind: "torch", where: () => this.flameAt(name) }); }          // embers rising from it now and then
       e.classList.toggle("dead", !!t.mort);
       if (t.mort) e.classList.remove("hurt", "down", "turn");
       e.classList.toggle("faint", has("invisible"));
@@ -1041,7 +1080,7 @@ const board = {
       e.classList.toggle("blind", has("aveugl"));
       e.classList.toggle("spent", has("epuis"));
       e.classList.toggle("focus", has("concentration"));
-      const shown = t.mort ? ["corps"] : conds.filter(x => !fold(x).startsWith("concentration")), saves = !t.mort && (state.mort || {})[t.nom];
+      const shown = t.mort ? [L10N.t("board.body")] : conds.filter(x => !fold(x).startsWith("concentration")), saves = !t.mort && (state.mort || {})[t.nom];
       if (saves) shown.unshift(saves.mort ? "mort" : saves.stable ? "stable" : L10N.t("sheet.death_saves"));          // the death saving throws the table counts
       $(".conds", e).textContent = shown.slice(0, 2).map(rn).join(", ") + (shown.length > 2 ? ` +${shown.length - 2}` : "");
       $(".conds", e).hidden = !shown.length;
@@ -1069,6 +1108,7 @@ const board = {
       e.classList.add("gone");
       setTimeout(() => e.remove(), 900);
     }
+    for (const o of c.objets || []) if (o.lumiere && o.genre !== "lanterne") { const name = o.nom; carried.push({ at: [o.x + o.w / 2 + o.dx, o.y + o.h / 2 + o.dy], kind: "embers", where: () => this.thingFlame(name) }); }          // a fire of the place sends up its sparks too
     window.fx?.carry(carried);
     if (target && !seen.has(target)) { target = null; renderTray(); }
     for (const [name, e] of this.els) e.classList.toggle("target", name === target);
@@ -1227,8 +1267,12 @@ const board = {
   checkPlan() {            // called on every state update
     if (this.expect) {
       const t = this.pion(this.expect.nom);
-      if (t && (t.x !== this.expect.x || t.y !== this.expect.y))
-        $("#mic-status").textContent = L10N.t("board.move_blocked");
+      if (t && (t.x !== this.expect.x || t.y !== this.expect.y)) {
+        const trapped = (state.carte?.objets || []).some(o => o.etat === "déclenché" && t.x >= o.x && t.x < o.x + o.w && t.y >= o.y && t.y < o.y + o.h);
+        const said = L10N.t(trapped ? "board.trap_stopped" : "board.move_blocked");          // a trap that stopped the walk is not a refused move
+        $("#mic-status").textContent = said;
+        setTimeout(() => { if ($("#mic-status").textContent === said) $("#mic-status").textContent = ""; }, 7000);          // said once, then gone
+      }
       this.expect = null;
     }
     if (this.plan) {
@@ -1431,7 +1475,8 @@ function answerAsk(c, ask) {
     return rollFor(c, jet + (/attaque|attack/.test(fold(jet)) ? onTarget(L10N.proto("proto.against")) : ""), bonus ?? 0);
   }
   const attack = (c.attaques || []).find(a => a.nom && (fold(jet).includes(fold(a.nom)) || fold(jet).includes(fold(L10N.pn(a.nom)))));
-  const own = attack && fold(jet).includes("degat") ? attack : null, count = t => [...String(t || "").matchAll(/(\d*)\s*d\s*(\d+)/gi)].reduce((n, m) => n + (+m[1] || 1), 0);
+  const own = attack && /degat|damage/.test(fold(jet)) ? attack : null,          // "Dégâts, Épée longue" or, at an English table, "Damage, Longsword"
+    count = t => [...String(t || "").matchAll(/(\d*)\s*d\s*(\d+)/gi)].reduce((n, m) => n + (+m[1] || 1), 0);
   if (own && count(de) > count(own.degats) * (crits[c.nom] ? 2 : 1)) {          // the GM asks for more than the weapon (its dice plus a superiority die, a smite, a sneak attack): his dice are thrown, as he wrote them, with the weapon's kind of damage
     const kind = String(own.degats || "").replace(/[\d\s+\-d]+/i, "").trim();
     delete crits[c.nom];          // the dice he asks for already count a critical hit
@@ -2503,6 +2548,35 @@ function connect() {
     else if (m.type === "error") { addLine("error", t("misc.problem"), serverText(m), 0, m.ts); $("#mic-status").textContent = serverText(m); }
   };
 }
+/* The notices laid over the top of the map (the order of the fight, "your turn", the turn's announcement, the dice just rolled, the subtitles) each have
+   their place, but on a narrow screen they fall on one another: each one that would cover an earlier one moves down below it. */
+function stackNotices() {
+  const bar = $("#topbar")?.getBoundingClientRect(), placed = bar?.height ? [bar] : [];          // the buttons at the top stay where they are: the rest goes round them
+  for (const id of ["order", "your-turn", "turn-banner", "roll", "voice"]) {          // the subtitles last: at the top of the map when tokens stand at its foot
+    const e = $("#" + id);
+    if (!e) continue;
+    e.style.marginTop = "";
+    if (e.hidden || getComputedStyle(e).display === "none") continue;
+    const narrow = matchMedia("(max-width: 900px)").matches;
+    if (id === "voice" && narrow) continue;          // a phone shows the subtitles under the map, not over it
+    e.style.visibility = id === "turn-banner" && narrow && !$("#your-turn").hidden ? "hidden" : "";          // a phone has no room for both: "your turn" already says it
+    if (e.style.visibility) continue;
+    const box = () => {          // its full size, round its centre: an announcement still growing (scale) takes the room it will take
+      const r = e.getBoundingClientRect(), cx = (r.left + r.right) / 2, cy = (r.top + r.bottom) / 2, w = e.offsetWidth, h = e.offsetHeight;
+      return { left: cx - w / 2, right: cx + w / 2, top: cy - h / 2, bottom: cy + h / 2, height: h, width: w };
+    };
+    let r = box();
+    if (!r.height || !r.width) continue;
+    for (let k = 0, shift = 0; k < 6; k++) {          // moved below one, it may land on another further down: again until it is clear
+      const over = placed.filter(p => r.left < p.right && p.left < r.right && r.top < p.bottom && p.top < r.bottom);
+      if (!over.length) break;
+      shift += Math.max(...over.map(p => p.bottom)) + 6 - r.top;
+      e.style.marginTop = shift + "px";
+      r = box();
+    }
+    placed.push(r);
+  }
+}
 function send(obj) { if (ws?.readyState === 1) ws.send(JSON.stringify(obj)); }
 /* A thing touched on the map: what it is, how it stands, and what this screen's character may do with it. */
 function closeThingMenu() { $("#thing-menu")?.remove(); }
@@ -2514,7 +2588,7 @@ function thingMenu(name, x, y) {
   const menu = el("div", { id: "thing-menu", role: "menu" }, el("b", { textContent: (n => n.charAt(0).toUpperCase() + n.slice(1))(rn(o.nom) || "") }), el("small", { textContent: rn(o.etat) }),
     ...(can ? o.gestes : []).map(g => {
       const b = el("button", { type: "button", role: "menuitem", textContent: rn(g.replace(/ (de|sur|à|derrière|avec|par|dans|sous)$/, "")) });
-      b.onclick = () => { closeThingMenu(); audio.unlock(); say(`${g} « ${o.nom} ».`); };
+      b.onclick = () => { closeThingMenu(); audio.unlock(); say(L10N.proto("proto.touch", {gesture: L10N.pn(g), thing: L10N.pn(o.nom)})); };          // in the table's language, like the other actions
       return b;
     }));
   document.body.append(menu);
@@ -4326,6 +4400,11 @@ async function init() {
   $("#hush").onclick = () => audio.hush();
   new ResizeObserver(() => { document.body.style.setProperty("--talk", $("#talk").offsetHeight + "px"); placeVoice($("#voice").classList.contains("top")); }).observe($("#talk"));
   new ResizeObserver(() => placeVoice($("#voice").classList.contains("top"))).observe($("#stage"));      // subtitles and map stay above it
+  const restack = () => { stackNotices(); clearTimeout(restack.later); restack.later = setTimeout(stackNotices, 500); };          // again once their entrances have played
+  for (const id of ["order", "your-turn", "turn-banner", "roll", "voice"])          // the notices over the top of the map never cover one another
+    new MutationObserver(restack).observe($("#" + id), { attributes: true, attributeFilter: ["hidden", "class"], childList: true, subtree: true, characterData: true });
+  new MutationObserver(restack).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+  addEventListener("resize", restack);
   $("#sound-wake").onclick = () => audio.unlock();
   document.addEventListener("pointerdown", () => { if (device.sound && !PROJECTOR) audio.unlock(); }, true);      // any tap brings the sound back
   for (const id of ["sound-on", "sound-on-2"]) $("#" + id).onchange = e => {
