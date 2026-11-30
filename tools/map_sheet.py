@@ -41,7 +41,7 @@ def sheet(place: str) -> Path:
         pic = ROOT / "web" / "art" / "decor" / state.get("img", "-")
         side = int(max(w, h) * o.get("echelle", 1) * cw)
         cx, cy = (o["case"][0] + w / 2 + o.get("dx", 0)) * cw, (o["case"][1] + h / 2 + o.get("dy", 0)) * ch
-        if pic.exists():
+        if pic.is_file():
             sp = Image.open(pic).convert("RGBA").resize((side, side)).rotate(-(o.get("angle", 0) + state.get("pivot", 0)), expand=False)
             if o.get("cache"):
                 sp.putalpha(sp.getchannel("A").point(lambda a: a // 2))

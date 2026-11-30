@@ -131,6 +131,13 @@ class Board:
         return {"nom": str(spec["nom"])[:60], "genre": kind, "x": x, "y": y, "w": w, "h": h, "etat": state, "peint": state if spec.get("peint") else "",
                 "cache": bool(spec["cache"]) if "cache" in spec else bool(self.kinds()[kind].get("cache")), "angle": look["angle"] % 360, "dx": max(-1, min(1, look["dx"])), "dy": max(-1, min(1, look["dy"])),
                 "echelle": max(.4, min(3, look["echelle"])), "note": str(spec.get("note") or "")[:200],
+                # what this thing does to others when it changes: {"baissé": {"grille du nord": "ouverte"}, "levé": {"grille du nord": "fermée"}}
+                **({"agit": {str(k): {str(n): str(e) for n, e in v.items()} for k, v in spec["agit"].items() if isinstance(v, dict)}}
+                   if isinstance(spec.get("agit"), dict) else {}),
+                # a combination: this thing takes the state "alors" when every named thing stands in its state ("sinon" otherwise, if given)
+                **({"condition": {"si": {str(n): str(e) for n, e in spec["condition"]["si"].items()}, "alors": str(spec["condition"].get("alors") or ""),
+                                  "sinon": str(spec["condition"].get("sinon") or "")}}
+                   if isinstance(spec.get("condition"), dict) and isinstance(spec["condition"].get("si"), dict) else {}),
                 # which of the pictures kept in stock for that kind (tools/gen_kit.py): asked for, or drawn from the thing's own name so that it never changes
                 "face": spec["face"] if spec.get("face") in ("e", "s", "o") else "",          # where its back is: "" the north (the first picture), east, south, west
                 "variante": spec["variante"] if spec.get("variante") in ("", "b", "c") else ("", "b", "c")[zlib.crc32(str(spec["nom"]).encode()) % 3],
@@ -163,6 +170,10 @@ class Board:
                 if self._trap(o) and was == "armé" and o["etat"] == "déclenché":          # the GM sets it off (a lock forced, a lever pulled): the table resolves it
                     o["etat"] = was
                     self._fire(o, spec.get("qui"))
+                elif o["etat"] != was and o.get("agit", {}).get(o["etat"]):          # a lever pulled works its gates, doors or traps by itself
+                    linked = [{"nom": n, "etat": e, **({"qui": spec["qui"]} if spec.get("qui") else {})} for n, e in o["agit"][o["etat"]].items() if _key(n) != _key(o["nom"])]
+                    self._set_things(linked)
+                    self.alerts.append(f"{o['nom']} ({o['etat']}) : " + ", ".join(f"{x['nom']} {x['etat']}" for x in linked))
             if "cache" in spec:
                 o["cache"] = bool(spec["cache"])
             if isinstance(spec.get("case"), list) and len(spec["case"]) == 2:          # a thing pushed, rolled or carried somewhere else
@@ -172,9 +183,34 @@ class Board:
                     continue
                 if 0 <= x and x + o["w"] <= self.map["cols"] and 0 <= y and y + o["h"] <= self.map["rows"]:
                     o["x"], o["y"], o["dx"], o["dy"] = x, y, 0.0, 0.0
+        if not getattr(self, "_combining", False):
+            self._combinations()
         for t in self.tokens.values():          # nobody ends up inside a door that has just been shut
             if any(self._state(o).get("bloque") for o in self._things_at(t["x"], t["y"])):
                 t["x"], t["y"] = self._free_near(t["x"], t["y"], ignore=_key(t["nom"]), start=1)
+
+    def _combinations(self) -> None:
+        """Things with a "condition" follow the state of the things it names (three levers in the right positions open the chest)."""
+        self._combining = True
+        try:
+            for _ in range(4):          # a chain settles in a few rounds; a loop that never settles stops here
+                changed = []
+                states = {_key(x["nom"]): x["etat"] for x in self.objects.values()}
+                for o in self.objects.values():
+                    cond = o.get("condition")
+                    if not cond:
+                        continue
+                    met = all(_key(e) == _key(states.get(_key(n), "")) for n, e in cond["si"].items())
+                    want = cond["alors"] if met else cond["sinon"]
+                    want = self._state_name(o["genre"], want) if want else None
+                    if want and want != o["etat"]:
+                        changed.append({"nom": o["nom"], "etat": want})
+                if not changed:
+                    break
+                self._set_things(changed)
+                self.alerts.append("combinaison : " + ", ".join(f"{x['nom']} {x['etat']}" for x in changed))
+        finally:
+            self._combining = False
 
     def _things_cells(self, flag: str, seen_only: bool = True) -> list[list[int]]:
         return [[o["x"], o["y"], o["x"] + o["w"] - 1, o["y"] + o["h"] - 1] for o in self.objects.values() if self._state(o).get(flag) and not (seen_only and o["cache"])]

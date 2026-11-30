@@ -1,0 +1,20 @@
+{
+ "accroche": "Six enfants dorment depuis une semaine, et rien ne les réveille.",
+ "resume": "Chardonnet, un village de bergers au pied d'une colline creuse. La guérisseuse qui aurait su quoi faire a perdu la mémoire, et sa petite-fille a trouvé dans son tablier une pièce de cuivre frappée d'une lune noire. Au village, on dit qu'une fois par mois, la nuit sans lune, quelque chose s'ouvre sous la colline.",
+ "duree": "Une soirée d'environ deux heures",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  3,
+  5
+ ],
+ "ambiance": [
+  "Conte de fées",
+  "Marchandage",
+  "Cambriolage",
+  "Pour les enfants"
+ ],
+ "image": "aventure_unique-marche-de-la-lune-creuse.jpg"
+}

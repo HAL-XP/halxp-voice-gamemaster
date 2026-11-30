@@ -1,0 +1,20 @@
+{
+ "accroche": "For nine days the bells of Clearpeak have been silent, and the storm no longer leaves the valley.",
+ "resume": "At the very top of the Needle, a mountain monastery rings four bells every morning so that the wind of the summits stays asleep. They have fallen silent, monks have left without saying goodbye, and a little novice has come down to seek help. The road is long, the bridge is narrow, and the night of the full moon is coming.",
+ "duree": "One evening of about two hours",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  6,
+  8
+ ],
+ "ambiance": [
+  "Investigation",
+  "Mountains",
+  "Hidden monster",
+  "Epic final fight"
+ ],
+ "image": "aventure_unique-quatre-cloches-de-cimeclaire.jpg"
+}

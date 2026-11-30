@@ -1,0 +1,448 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_monastere_cimeclaire.jpg",
+ "sombre": false,
+ "arrivee": "chemin du col",
+ "description": "Le monastère de Cimeclaire, vu de haut, toits ôtés, à la fin d'un jour de neige : une cour enneigée autour d'un mât à rubans de prière ; on y entre au sud par un escalier et la porte du monastère ; au nord, sous son toit et son arche, le cellier, où descend l'escalier de la crypte ; au nord-ouest la cellule de la Mère, au nord-est la chapelle et son Miroir ; au sud-ouest le dortoir des hôtes, au sud-est le réfectoire, au fond duquel la porte du Pont du Ciel s'ouvre sur une étroite terrasse au bord du vide. Dehors, la neige est profonde.",
+ "zones": {
+  "chemin du col": [
+   11,
+   15
+  ],
+  "porte du monastère": [
+   12,
+   12
+  ],
+  "cour": [
+   10,
+   10
+  ],
+  "mât aux rubans": [
+   10,
+   8
+  ],
+  "porche de la chapelle": [
+   15,
+   5
+  ],
+  "chapelle": [
+   18,
+   5
+  ],
+  "devant le Miroir": [
+   18,
+   4
+  ],
+  "cellule de la Mère": [
+   5,
+   5
+  ],
+  "porte du cellier": [
+   11,
+   4
+  ],
+  "cellier": [
+   11,
+   2
+  ],
+  "escalier de la crypte": [
+   12,
+   2
+  ],
+  "réfectoire": [
+   18,
+   10
+  ],
+  "dortoir": [
+   2,
+   10
+  ],
+  "niche de Brindille": [
+   9,
+   12
+  ],
+  "porte du Pont du Ciel": [
+   21,
+   10
+  ],
+  "terrasse de l'est": [
+   23,
+   10
+  ],
+  "gouttière nord-ouest": [
+   8,
+   4
+  ],
+  "gouttière nord-est": [
+   15,
+   4
+  ],
+  "gouttière sud-ouest": [
+   8,
+   12
+  ],
+  "gouttière sud-est": [
+   15,
+   12
+  ]
+ },
+ "grille": [
+  "ooooooooo######ooooooooo",
+  "o######################o",
+  "o##########..##########o",
+  "o##########..####oooo##o",
+  "o##....#........#o.oo##o",
+  "o##oo..............oo##o",
+  "o##oo..#........#..oo##.",
+  "o##....#........#######.",
+  "o#######...##...#######.",
+  "o#..o...........#...oo#.",
+  "o#.oo..#............o...",
+  "o#.oo..#........#...o.#o",
+  "o#.....#........#...o.#o",
+  "o##########..##########o",
+  "ooooooooooo..ooooooooooo",
+  "ooooooooooo..ooooooooooo"
+ ],
+ "decor": [
+  {
+   "nom": "mât aux rubans de prière",
+   "cases": [
+    [
+     11,
+     8,
+     12,
+     8
+    ]
+   ],
+   "note": "rubans safran et cramoisi ; deux petites lampes"
+  },
+  {
+   "nom": "cellier, sous son toit et son arche",
+   "cases": [
+    [
+     10,
+     0,
+     13,
+     3
+    ]
+   ],
+   "note": "l'escalier de la crypte y descend, dans le noir ; descend à crypte_cimeclaire"
+  },
+  {
+   "nom": "chapelle : pupitre, armoires, un banc",
+   "cases": [
+    [
+     17,
+     3,
+     20,
+     6
+    ]
+   ],
+   "note": "contre le mur du nord, au-dessus du pupitre, le Miroir de l'Aube"
+  },
+  {
+   "nom": "Miroir de l'Aube",
+   "cases": [
+    [
+     18,
+     3,
+     18,
+     3
+    ]
+   ],
+   "note": "à la lumière du cierge de l'aube, il montre les choses telles qu'elles sont"
+  },
+  {
+   "nom": "cellule de la Mère : un lit, un coffre, une chaise",
+   "cases": [
+    [
+     3,
+     4,
+     6,
+     7
+    ]
+   ]
+  },
+  {
+   "nom": "dortoir des hôtes : une table, un banc",
+   "cases": [
+    [
+     2,
+     9,
+     6,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "réfectoire : une table, un buffet",
+   "cases": [
+    [
+     17,
+     9,
+     21,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "terrasse de l'est",
+   "cases": [
+    [
+     23,
+     6,
+     23,
+     10
+    ]
+   ],
+   "note": "au bord du vide ; le Pont du Ciel part d'ici"
+  },
+  {
+   "nom": "gargouilles aux angles des toits",
+   "cases": [
+    [
+     1,
+     1,
+     1,
+     1
+    ],
+    [
+     22,
+     1,
+     22,
+     1
+    ],
+    [
+     1,
+     13,
+     1,
+     13
+    ],
+    [
+     22,
+     13,
+     22,
+     13
+    ]
+   ]
+  },
+  {
+   "nom": "escalier du chemin du col",
+   "cases": [
+    [
+     11,
+     13,
+     12,
+     15
+    ]
+   ]
+  },
+  {
+   "nom": "neige profonde hors les murs",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     15
+    ]
+   ],
+   "note": "terrain difficile"
+  },
+  {
+   "nom": "dalles enneigées de la cour",
+   "cases": [
+    [
+     8,
+     4,
+     15,
+     12
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte du monastère",
+   "genre": "porte",
+   "case": [
+    11,
+    13
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ]
+  },
+  {
+   "nom": "porte du cellier",
+   "genre": "porte",
+   "case": [
+    11,
+    3
+   ],
+   "etat": "verrouillée",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "clé à la ceinture de frère Bastien ; outils de voleur difficulté 15, Force difficulté 17"
+  },
+  {
+   "nom": "porte de la chapelle",
+   "genre": "porte",
+   "case": [
+    16,
+    5
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "porte de la cellule",
+   "genre": "porte",
+   "case": [
+    7,
+    5
+   ],
+   "etat": "fermée"
+  },
+  {
+   "nom": "porte du réfectoire",
+   "genre": "porte",
+   "case": [
+    16,
+    10
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "porte du dortoir",
+   "genre": "porte",
+   "case": [
+    7,
+    9
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "porte du Pont du Ciel",
+   "genre": "porte",
+   "case": [
+    22,
+    10
+   ],
+   "etat": "fermée",
+   "note": "au fond du réfectoire ; elle s'ouvre sur la terrasse de l'est"
+  },
+  {
+   "nom": "cierge de l'aube",
+   "genre": "torche",
+   "case": [
+    18,
+    4
+   ],
+   "etat": "éteinte",
+   "note": "Mère Aurore le garde ; allumé devant le Miroir, il montre les vraies formes",
+   "echelle": 0.8
+  },
+  {
+   "nom": "banc de la chapelle, à gauche",
+   "genre": "banc",
+   "case": [
+    17,
+    6
+   ]
+  },
+  {
+   "nom": "banc de la chapelle, à droite",
+   "genre": "banc",
+   "case": [
+    19,
+    5
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "registre du cellier",
+   "genre": "livre",
+   "case": [
+    12,
+    2
+   ],
+   "note": "l'écriture change il y a trois mois ; des quartiers de viande montés de la vallée",
+   "echelle": 0.8
+  },
+  {
+   "nom": "tonneaux du cellier",
+   "genre": "tonneau",
+   "case": [
+    11,
+    2
+   ],
+   "echelle": 0.9
+  },
+  {
+   "nom": "brasero de la cour",
+   "genre": "brasier",
+   "case": [
+    14,
+    10
+   ]
+  },
+  {
+   "nom": "table du réfectoire",
+   "genre": "table",
+   "case": [
+    20,
+    10
+   ],
+   "taille": [
+    1,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "seconde table du réfectoire",
+   "genre": "table",
+   "case": [
+    18,
+    12
+   ]
+  },
+  {
+   "nom": "lit de Pio",
+   "genre": "lit",
+   "case": [
+    5,
+    10
+   ]
+  },
+  {
+   "nom": "lit de Dame Isaure",
+   "genre": "lit",
+   "case": [
+    6,
+    11
+   ],
+   "etat": "défait",
+   "note": "vide la nuit : elle descend prier devant la porte de fer"
+  },
+  {
+   "nom": "sac de Maître Fulbert",
+   "genre": "sac",
+   "case": [
+    2,
+    12
+   ],
+   "note": "carnets, baromètre, le traité sur les gourdes de fer"
+  }
+ ]
+}

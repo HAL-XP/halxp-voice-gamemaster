@@ -1,0 +1,20 @@
+{
+ "accroche": "Six children have been asleep for a week, and nothing wakes them.",
+ "resume": "Thistlewick, a shepherds' village at the foot of a hollow hill. The healer who would have known what to do has lost her memory, and her granddaughter found in her apron a copper coin stamped with a black moon. In the village they say that once a month, on the moonless night, something opens under the hill.",
+ "duree": "One evening of about two hours",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  3,
+  5
+ ],
+ "ambiance": [
+  "Fairy tale",
+  "Haggling",
+  "Heist",
+  "For children"
+ ],
+ "image": "aventure_unique-marche-de-la-lune-creuse.jpg"
+}

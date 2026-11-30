@@ -1,0 +1,20 @@
+{
+ "accroche": "Chaque nuit à minuit, le beffroi sonne treize coups, et toutes les horloges du bourg s'arrêtent.",
+ "resume": "Vermeil, un bourg de vignerons, fête demain les cent ans de son horloge. Mais le vieil horloger ne sort plus de sa boutique depuis quatre jours, les volets sont clos, et des lueurs y bougent la nuit. La boulangère cherche des gens qui n'ont pas peur du noir pour aller voir avant midi.",
+ "duree": "Une soirée d'environ deux heures",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  1,
+  2
+ ],
+ "ambiance": [
+  "Mystère",
+  "Énigme",
+  "Conte",
+  "Pour les enfants"
+ ],
+ "image": "aventure_unique-horloge-de-maitre-cadran.jpg"
+}

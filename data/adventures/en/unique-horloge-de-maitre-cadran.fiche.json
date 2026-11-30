@@ -1,0 +1,20 @@
+{
+ "accroche": "Every night at midnight, the belfry strikes thirteen, and every clock in town stops.",
+ "resume": "Vermeil, a winegrowers' town, celebrates the hundredth birthday of its clock tomorrow. But the old clockmaker has not left his shop for four days, the shutters are closed, and lights move inside at night. The baker is looking for people who are not afraid of the dark to go and see before noon.",
+ "duree": "One evening of about two hours",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  1,
+  2
+ ],
+ "ambiance": [
+  "Mystery",
+  "Puzzle",
+  "Fairy tale",
+  "For children"
+ ],
+ "image": "aventure_unique-horloge-de-maitre-cadran.jpg"
+}

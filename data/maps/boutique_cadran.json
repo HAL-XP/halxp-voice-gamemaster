@@ -1,0 +1,450 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_boutique_cadran.jpg",
+ "sombre": true,
+ "arrivee": "rue des Horlogers",
+ "description": "La boutique d'horloger À l'Heure Juste, vue de haut, toit ôté, de nuit : au sud la rue pavée ; au nord, tout le long, l'atelier, ses établis couverts de rouages et, contre le mur ouest, le Grand Régulateur, une haute horloge noire aux trois leviers de cuivre ; une cloison et sa porte le séparent du salon, au milieu, où donne la porte de la rue ; à l'ouest du salon, la pièce de la vitrine et son grand tapis rouge, reliée à l'atelier par trois marches ; à l'est, la réserve, sa porte de la cour et une vieille grille sur la ruelle.",
+ "zones": {
+  "rue des Horlogers": [
+   11,
+   15
+  ],
+  "ruelle de la cour": [
+   20,
+   15
+  ],
+  "porte de la boutique": [
+   11,
+   12
+  ],
+  "comptoir": [
+   12,
+   10
+  ],
+  "mur aux coucous": [
+   10,
+   9
+  ],
+  "porte de l'atelier": [
+   11,
+   8
+  ],
+  "vitrine": [
+   3,
+   12
+  ],
+  "tapis du salon": [
+   4,
+   10
+  ],
+  "marches de l'atelier": [
+   5,
+   8
+  ],
+  "établi du maître": [
+   10,
+   3
+  ],
+  "devant le Régulateur": [
+   6,
+   4
+  ],
+  "coffret des pièces fines": [
+   21,
+   3
+  ],
+  "sous la lucarne": [
+   17,
+   5
+  ],
+  "réserve": [
+   18,
+   11
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "########################",
+  "#####.............oo..##",
+  "#####..oooooooooo..ooo##",
+  "#####..oooooooooo..ooo##",
+  "##.................oo.##",
+  "#####..####.############",
+  "##......#.....#.......##",
+  "##.....o#oo.....oooo..##",
+  "##.....o#oo..o#o.....o##",
+  "##...........o#o.....o##",
+  "##......#.....#.......##",
+  "###########.###..###.###",
+  "........................",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "le Grand Régulateur, haute horloge noire à rouages de laiton",
+   "cases": [
+    [
+     2,
+     3,
+     4,
+     5
+    ]
+   ],
+   "note": "trois leviers de cuivre sur son flanc est ; une plaque de cuivre à demi effacée : « Re… ba… so… »"
+  },
+  {
+   "nom": "bulle d'heure figée autour de l'établi du maître",
+   "cases": [
+    [
+     9,
+     2,
+     11,
+     4
+    ]
+   ],
+   "note": "le temps y est presque arrêté : quatre cases de déplacement par case ; qui y finit son tour, Constitution DD 10 ou figé jusqu'à la fin de son prochain tour"
+  },
+  {
+   "nom": "établi du maître, couvert de rouages minuscules",
+   "cases": [
+    [
+     7,
+     4,
+     12,
+     5
+    ]
+   ],
+   "note": "terrain difficile ; on y monte"
+  },
+  {
+   "nom": "second établi, ressorts, loupes et burettes",
+   "cases": [
+    [
+     13,
+     4,
+     16,
+     5
+    ]
+   ]
+  },
+  {
+   "nom": "établi de l'est et ses tiroirs",
+   "cases": [
+    [
+     19,
+     4,
+     21,
+     6
+    ]
+   ]
+  },
+  {
+   "nom": "centaines de petits tiroirs et deux portes peintes contre le mur du nord",
+   "cases": [
+    [
+     2,
+     1,
+     21,
+     2
+    ]
+   ],
+   "note": "les portes peintes sont des trompe-l'œil d'Ambroise"
+  },
+  {
+   "nom": "lucarne du plafond",
+   "cases": [
+    [
+     16,
+     4,
+     18,
+     6
+    ]
+   ],
+   "note": "on la devine au clair de lune ; un petit corps peut y passer"
+  },
+  {
+   "nom": "trois marches entre l'atelier et la pièce de la vitrine",
+   "cases": [
+    [
+     5,
+     7,
+     6,
+     8
+    ]
+   ]
+  },
+  {
+   "nom": "grand tapis rouge à franges",
+   "cases": [
+    [
+     2,
+     10,
+     4,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "vitrine et son armure",
+   "cases": [
+    [
+     2,
+     12,
+     6,
+     12
+    ]
+   ],
+   "note": "Sire Boulon y monte la garde, tout petit chevalier"
+  },
+  {
+   "nom": "comptoir, pendules posées dessus",
+   "cases": [
+    [
+     13,
+     10,
+     13,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "caisses vitrées de montres",
+   "cases": [
+    [
+     9,
+     9,
+     10,
+     10
+    ]
+   ],
+   "note": "abri bas"
+  },
+  {
+   "nom": "étagères de la réserve, boîtes et bobines de fil de laiton",
+   "cases": [
+    [
+     16,
+     9,
+     19,
+     9
+    ],
+    [
+     21,
+     10,
+     21,
+     11
+    ],
+    [
+     15,
+     10,
+     15,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "cloison de bois entre l'atelier et le salon",
+   "cases": [
+    [
+     0,
+     7,
+     23,
+     7
+    ]
+   ]
+  },
+  {
+   "nom": "rue pavée et mouillée",
+   "cases": [
+    [
+     0,
+     14,
+     23,
+     15
+    ]
+   ],
+   "note": "le caniveau luit sous la lune"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de la boutique",
+   "genre": "porte",
+   "case": [
+    11,
+    13
+   ],
+   "etat": "verrouillée",
+   "note": "la clé d'Honorine l'ouvre ; outils de voleur difficulté 12"
+  },
+  {
+   "nom": "porte de l'atelier",
+   "genre": "porte",
+   "case": [
+    11,
+    7
+   ],
+   "etat": "fermée"
+  },
+  {
+   "nom": "porte de la vitrine",
+   "genre": "porte",
+   "case": [
+    8,
+    11
+   ],
+   "etat": "ouverte",
+   "note": "entre le salon et la pièce de la vitrine"
+  },
+  {
+   "nom": "porte de la réserve",
+   "genre": "porte",
+   "case": [
+    14,
+    9
+   ],
+   "etat": "fermée"
+  },
+  {
+   "nom": "porte de la cour",
+   "genre": "porte",
+   "case": [
+    20,
+    13
+   ],
+   "etat": "verrouillée",
+   "note": "outils de voleur difficulté 13 ; les hommes de Gaspard la crochètent"
+  },
+  {
+   "nom": "grille de la ruelle",
+   "genre": "grille",
+   "case": [
+    15,
+    13
+   ],
+   "etat": "verrouillée",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "vieille grille cadenassée sur la ruelle : Force difficulté 18 ; Ambroise n'en a plus la clé"
+  },
+  {
+   "nom": "levier du remontoir",
+   "genre": "levier",
+   "case": [
+    5,
+    3
+   ],
+   "note": "premier levier : on remonte",
+   "echelle": 0.8
+  },
+  {
+   "nom": "levier du balancier",
+   "genre": "levier",
+   "case": [
+    5,
+    4
+   ],
+   "note": "deuxième levier : on balance",
+   "echelle": 0.8
+  },
+  {
+   "nom": "levier de la sonnerie",
+   "genre": "levier",
+   "case": [
+    5,
+    5
+   ],
+   "note": "troisième levier : on chante",
+   "echelle": 0.8
+  },
+  {
+   "nom": "carnet d'Ambroise",
+   "genre": "livre",
+   "case": [
+    13,
+    4
+   ],
+   "note": "sa dernière page parle de Gaspard ; plus haut : « On remonte, on balance, puis on chante »",
+   "echelle": 0.8
+  },
+  {
+   "nom": "lampe de l'établi",
+   "genre": "lanterne",
+   "case": [
+    8,
+    4
+   ],
+   "echelle": 0.8
+  },
+  {
+   "nom": "coffret des pièces fines",
+   "genre": "coffre",
+   "case": [
+    20,
+    3
+   ],
+   "etat": "verrouillé",
+   "note": "serrure difficulté 13 ; clé à la chaîne de montre d'Ambroise ; dedans : quarante roues, une potion de soins, dix pièces d'or",
+   "echelle": 0.9
+  },
+  {
+   "nom": "aiguille du coffret",
+   "genre": "aiguille empoisonnée",
+   "case": [
+    20,
+    3
+   ],
+   "note": "indice : un dard gravé sur la serrure, « Qui n'a pas la clé se pique »"
+  },
+  {
+   "nom": "filet de la réserve",
+   "genre": "filet piégé",
+   "case": [
+    16,
+    10
+   ],
+   "note": "fil de laiton à hauteur de cheville ; écriteau « Attention, petit voleur, le filet est pour toi »"
+  },
+  {
+   "nom": "filet déchiré",
+   "genre": "sac",
+   "case": [
+    17,
+    12
+   ],
+   "note": "le filet qui a pris un homme de Gaspard la nuit dernière ; un bouton de veste arraché dedans",
+   "cache": true
+  },
+  {
+   "nom": "caisse de ressorts",
+   "genre": "caisse",
+   "case": [
+    19,
+    12
+   ]
+  },
+  {
+   "nom": "caisse de cadrans",
+   "genre": "caisse",
+   "case": [
+    21,
+    12
+   ],
+   "variante": "b"
+  },
+  {
+   "nom": "tabouret d'Ambroise",
+   "genre": "chaise",
+   "case": [
+    9,
+    3
+   ],
+   "echelle": 0.9,
+   "variante": "b"
+  }
+ ]
+}

@@ -1,0 +1,344 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_crypte_cimeclaire.jpg",
+ "sombre": true,
+ "arrivee": "bas de l'escalier",
+ "description": "Sous le monastère, vu de haut, dans le noir : l'escalier descend du nord, étroit, entre deux murs, jusqu'à une porte de fer ; derrière, une grande salle voûtée où le givre couvre tout : à l'ouest, la glacière, trois paillasses alignées sous le givre ; au sud, les tombeaux des moines ; au nord-est, dans une niche, la statue de Mère Sigrune qui tient une lampe de pierre ; une ligne de pas gravés monte vers elle en se courbant ; à l'est, au pied de l'estrade, le reliquaire de la fondatrice ; contre le mur de l'est, un coffre noir sur un socle.",
+ "zones": {
+  "bas de l'escalier": [
+   12,
+   5
+  ],
+  "devant la glacière": [
+   12,
+   7
+  ],
+  "glacière": [
+   6,
+   8
+  ],
+  "paille des frères": [
+   6,
+   6
+  ],
+  "entrée de la crypte": [
+   14,
+   9
+  ],
+  "pas gravés": [
+   17,
+   9
+  ],
+  "devant la statue": [
+   16,
+   7
+  ],
+  "reliquaire": [
+   20,
+   5
+  ],
+  "tombeaux": [
+   8,
+   10
+  ],
+  "tombe du frère d'Isaure": [
+   5,
+   10
+  ]
+ },
+ "grille": [
+  "############.###########",
+  "############.###########",
+  "############.###########",
+  "############.###########",
+  "############.###########",
+  "###.o...oo.#.#...##..###",
+  "###.o...oo.#.#......o###",
+  "...........#.#......o###",
+  "...........#.#.......###",
+  "###..................###",
+  "###................oo###",
+  "###.o.oo.oo........oo###",
+  "###.o.oo.oo..........###",
+  "############.###########",
+  "############.###########",
+  "############.###########"
+ ],
+ "decor": [
+  {
+   "nom": "escalier de la crypte",
+   "cases": [
+    [
+     12,
+     0,
+     12,
+     7
+    ]
+   ],
+   "note": "il monte au cellier"
+  },
+  {
+   "nom": "statue de Mère Sigrune, sur son estrade, une lampe de pierre dans les mains",
+   "cases": [
+    [
+     17,
+     3,
+     18,
+     5
+    ]
+   ],
+   "note": "épitaphe : « Marche dans mes pas, et ma lampe t'éclaire. Marche à côté, et ma lampe te brûle. » ; un glyphe minuscule sur la lampe"
+  },
+  {
+   "nom": "pas gravés dans les dalles",
+   "cases": [
+    [
+     13,
+     12,
+     13,
+     12
+    ],
+    [
+     15,
+     11,
+     15,
+     11
+    ],
+    [
+     16,
+     10,
+     16,
+     10
+    ],
+    [
+     17,
+     9,
+     17,
+     9
+    ],
+    [
+     18,
+     8,
+     18,
+     8
+    ],
+    [
+     18,
+     7,
+     18,
+     7
+    ],
+    [
+     19,
+     6,
+     19,
+     6
+    ]
+   ],
+   "note": "qui les suit ne marche pas sur la dalle de la lampe"
+  },
+  {
+   "nom": "dalles devant la statue, brûlures en éventail",
+   "cases": [
+    [
+     16,
+     6,
+     18,
+     7
+    ]
+   ],
+   "note": "le reliquaire est au pied de l'estrade, à droite de la statue"
+  },
+  {
+   "nom": "coffre noir des offrandes, sur son socle",
+   "cases": [
+    [
+     19,
+     10,
+     20,
+     11
+    ]
+   ],
+   "note": "vide : les offrandes des pèlerins, il y a longtemps"
+  },
+  {
+   "nom": "trois paillasses de la glacière, sous le givre",
+   "cases": [
+    [
+     4,
+     5,
+     9,
+     6
+    ]
+   ]
+  },
+  {
+   "nom": "tombeaux des moines, couvercles sculptés",
+   "cases": [
+    [
+     4,
+     11,
+     10,
+     12
+    ]
+   ],
+   "note": "obstacles bas ; celui de l'ouest est le plus récent : le frère d'Isaure"
+  },
+  {
+   "nom": "trois petites caisses",
+   "cases": [
+    [
+     20,
+     6,
+     20,
+     7
+    ]
+   ]
+  },
+  {
+   "nom": "soupirail de l'ouest",
+   "cases": [
+    [
+     0,
+     7,
+     1,
+     8
+    ]
+   ],
+   "note": "un conduit d'air glacé ; trop étroit pour un humain"
+  },
+  {
+   "nom": "ancien passage du sud",
+   "cases": [
+    [
+     12,
+     13,
+     12,
+     15
+    ]
+   ],
+   "note": "éboulé un peu plus loin"
+  },
+  {
+   "nom": "givre sur les dalles",
+   "cases": [
+    [
+     3,
+     5,
+     20,
+     12
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de la glacière",
+   "genre": "porte",
+   "case": [
+    12,
+    8
+   ],
+   "etat": "verrouillée",
+   "note": "une porte de fer au bas de l'escalier ; clé de Bastien ; outils de voleur difficulté 16 ; Force difficulté 18"
+  },
+  {
+   "nom": "statue de Mère Sigrune",
+   "genre": "statue",
+   "case": [
+    17,
+    3
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "note": "la lampe de pierre ; un glyphe minuscule dessus",
+   "peint": true
+  },
+  {
+   "nom": "dalle de la lampe",
+   "genre": "statue de feu",
+   "case": [
+    17,
+    6
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "indices : l'épitaphe, les pas gravés qui l'évitent, les brûlures en éventail",
+   "source": [
+    17,
+    4
+   ]
+  },
+  {
+   "nom": "reliquaire de la fondatrice",
+   "genre": "coffre",
+   "case": [
+    19,
+    5
+   ],
+   "note": "le battant de la cloche du Nord et l'anneau de feuille morte",
+   "variante": "c"
+  },
+  {
+   "nom": "bloc de glace",
+   "genre": "caisse",
+   "case": [
+    3,
+    9
+   ],
+   "note": "abri"
+  },
+  {
+   "nom": "second bloc de glace",
+   "genre": "caisse",
+   "case": [
+    10,
+    8
+   ],
+   "note": "abri",
+   "variante": "b"
+  },
+  {
+   "nom": "paille de frère Côme",
+   "genre": "couchage",
+   "case": [
+    4,
+    5
+   ],
+   "peint": true
+  },
+  {
+   "nom": "paille de sœur Agathe",
+   "genre": "couchage",
+   "case": [
+    8,
+    5
+   ],
+   "peint": true
+  },
+  {
+   "nom": "paille de frère Lucas",
+   "genre": "couchage",
+   "case": [
+    9,
+    5
+   ],
+   "peint": true
+  },
+  {
+   "nom": "torche de la crypte",
+   "genre": "torche",
+   "case": [
+    3,
+    8
+   ],
+   "etat": "éteinte",
+   "peint": true
+  }
+ ]
+}

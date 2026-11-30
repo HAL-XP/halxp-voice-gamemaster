@@ -1,0 +1,413 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_marche_lune_creuse.jpg",
+ "sombre": true,
+ "arrivee": "porte de l'Oreille",
+ "description": "Le Marché de la Lune Creuse, vu de haut, de nuit : une grande salle ronde de carrière taillée dans la roche, dallée, ses étals à auvents rouges et bleus tout autour, des lanternes ; au sud l'entrée, un passage sous l'Oreille de pierre ; au nord, un passage qui monte au Puits de Lune ; à côté, l'estrade de la criée ; au nord-est, le grand étal de Grignote et son comptoir ; à l'ouest, l'étal des rêves et ses bocaux qui brillent ; à l'est, Plumes et Lucioles et le marchand de noms.",
+ "zones": {
+  "porte de l'Oreille": [
+   12,
+   14
+  ],
+  "devant Bourru": [
+   13,
+   12
+  ],
+  "allée du milieu": [
+   11,
+   9
+  ],
+  "premier rang de la criée": [
+   10,
+   7
+  ],
+  "estrade de la criée": [
+   9,
+   5
+  ],
+  "étal de Grignote": [
+   15,
+   7
+  ],
+  "derrière le comptoir de Grignote": [
+   15,
+   4
+  ],
+  "étal des rêves": [
+   8,
+   6
+  ],
+  "jeu des gobelets": [
+   9,
+   11
+  ],
+  "Plumes et Lucioles": [
+   17,
+   8
+  ],
+  "marchand de noms": [
+   18,
+   11
+  ],
+  "météo en bouteille": [
+   7,
+   10
+  ],
+  "Puits de Lune": [
+   12,
+   1
+  ],
+  "bouche du boyau": [
+   11,
+   2
+  ]
+ },
+ "grille": [
+  "########################",
+  "###########..###########",
+  "###########..###########",
+  "###########..#....######",
+  "#####ooooooo.#....######",
+  "#####ooooooo..oooooo####",
+  "####oooo......oooooo####",
+  "####ooo...........ooo###",
+  "####ooo...........ooo###",
+  "####ooo...........ooo###",
+  "####oo..........oo.oo###",
+  "####ooo.......o.oo.oo###",
+  "####ooo.ooo...o....oo###",
+  "############..##########",
+  "############..##########",
+  "############..##########"
+ ],
+ "decor": [
+  {
+   "nom": "passage du Puits de Lune",
+   "cases": [
+    [
+     11,
+     1,
+     12,
+     4
+    ]
+   ],
+   "note": "il monte au Puits de Lune, un vieux puits de carrière ouvert sur le ciel : le seul coin du Marché sous le ciel ; un bocal de rêve qu'on y ouvre s'envole vers le village ; une échelle de corde monte au flanc de la colline"
+  },
+  {
+   "nom": "l'Oreille de pierre, l'entrée",
+   "cases": [
+    [
+     12,
+     13,
+     13,
+     15
+    ]
+   ],
+   "note": "un vrai secret pour entrer ; un mensonge, et elle éternue : soufflé de trois mètres, À terre"
+  },
+  {
+   "nom": "estrade de la criée, une haute table et sa lampe",
+   "cases": [
+    [
+     8,
+     4,
+     10,
+     5
+    ]
+   ],
+   "note": "on y monte ; Grignote y frappe le gong"
+  },
+  {
+   "nom": "grand étal de Grignote, auvent rouge, bocaux et flacons",
+   "cases": [
+    [
+     14,
+     3,
+     17,
+     6
+    ]
+   ],
+   "note": "le comptoir fait deux cases de profondeur ; derrière, sous l'auvent, la trappe de la réserve"
+  },
+  {
+   "nom": "étal des rêves, auvent rouge, bocaux qui brillent",
+   "cases": [
+    [
+     5,
+     4,
+     7,
+     6
+    ]
+   ]
+  },
+  {
+   "nom": "étal aux auvents rouges de l'ouest",
+   "cases": [
+    [
+     4,
+     6,
+     6,
+     12
+    ]
+   ],
+   "note": "météo en bouteille, babioles"
+  },
+  {
+   "nom": "étal de Plumes et Lucioles",
+   "cases": [
+    [
+     19,
+     7,
+     20,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "étal du marchand de noms, auvent bleu",
+   "cases": [
+    [
+     19,
+     10,
+     20,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "chaudron de soupe aux champignons",
+   "cases": [
+    [
+     16,
+     10,
+     17,
+     11
+    ]
+   ],
+   "note": "abri bas"
+  },
+  {
+   "nom": "grand tonneau",
+   "cases": [
+    [
+     14,
+     11,
+     14,
+     12
+    ]
+   ],
+   "note": "abri"
+  },
+  {
+   "nom": "caisses du Marché",
+   "cases": [
+    [
+     8,
+     12,
+     10,
+     12
+    ]
+   ],
+   "note": "abri bas"
+  },
+  {
+   "nom": "passage et boyau du nord",
+   "cases": [
+    [
+     11,
+     1,
+     11,
+     3
+    ]
+   ],
+   "note": "le boyau des contrebandiers débouche là, sous les dalles"
+  },
+  {
+   "nom": "roche de la carrière",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     15
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "trappe de la réserve",
+   "genre": "trappe",
+   "case": [
+    16,
+    4
+   ],
+   "note": "derrière le comptoir de Grignote, sous un tapis ; mène à reserve_de_grignote",
+   "cache": true,
+   "trouver": {
+    "comp": "Investigation",
+    "dd": 12
+   }
+  },
+  {
+   "nom": "comptoir de Grignote",
+   "genre": "table",
+   "case": [
+    14,
+    5
+   ],
+   "taille": [
+    4,
+    2
+   ],
+   "note": "le flacon de souvenirs est sur l'étagère du haut",
+   "peint": true
+  },
+  {
+   "nom": "flacon de souvenirs",
+   "genre": "lanterne",
+   "case": [
+    17,
+    4
+   ],
+   "note": "« Souvenirs d'une herbière, soixante-dix ans, très bon état » : une lueur bleue",
+   "echelle": 0.6
+  },
+  {
+   "nom": "étal des rêves",
+   "genre": "table",
+   "case": [
+    5,
+    4
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "bocaux de rêves",
+   "genre": "lanterne",
+   "case": [
+    7,
+    5
+   ],
+   "note": "six grands bocaux qui brillent, « Lot pour la grande criée »",
+   "peint": true
+  },
+  {
+   "nom": "panier de bocaux",
+   "genre": "sac",
+   "case": [
+    9,
+    8
+   ],
+   "note": "le panier d'Ortie, à montrer au final",
+   "cache": true
+  },
+  {
+   "nom": "table des gobelets",
+   "genre": "table ronde",
+   "case": [
+    10,
+    11
+   ],
+   "note": "le jeu de Gros-Pouce",
+   "variante": "b"
+  },
+  {
+   "nom": "étal Plumes et Lucioles",
+   "genre": "table",
+   "case": [
+    19,
+    7
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "cage des lucioles",
+   "genre": "lanterne",
+   "case": [
+    18,
+    9
+   ],
+   "note": "trois esprits follets ; serrure difficulté 13 ; « brisée » quand on l'ouvre",
+   "echelle": 0.8
+  },
+  {
+   "nom": "étal du marchand de noms",
+   "genre": "table",
+   "case": [
+    19,
+    10
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "caisse de météo en bouteille",
+   "genre": "caisse",
+   "case": [
+    7,
+    11
+   ],
+   "note": "un orage, du brouillard, un arc-en-ciel",
+   "echelle": 0.9
+  },
+  {
+   "nom": "gong de la criée",
+   "genre": "lanterne",
+   "case": [
+    10,
+    6
+   ],
+   "etat": "éteinte",
+   "note": "faute d'un genre « gong » : Grignote le frappe pour ouvrir la criée",
+   "echelle": 0.8
+  },
+  {
+   "nom": "tonneau de cidre de fée",
+   "genre": "tonneau",
+   "case": [
+    18,
+    7
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "caisses du Marché",
+   "genre": "caisse",
+   "case": [
+    8,
+    12
+   ],
+   "taille": [
+    3,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lanterne de Bourru",
+   "genre": "lanterne",
+   "case": [
+    13,
+    13
+   ],
+   "echelle": 0.8
+  }
+ ]
+}

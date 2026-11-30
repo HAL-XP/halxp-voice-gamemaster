@@ -1,0 +1,227 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_beffroi_vermeil.jpg",
+ "sombre": false,
+ "arrivee": "haut de l'échelle",
+ "description": "La chambre de l'horloge du Grand Beffroi, vue de haut, à midi : un plancher de bois entre d'épais murs de pierre ; au centre, sous la grosse cloche de bronze, la couronne de rouages du mécanisme et son berceau ; de part et d'autre de la cloche, le plancher des deux jacquemarts ; du mécanisme descend vers le sud le grand balancier ; au sud, le dos du cadran où le jour passe ; la trappe et son échelle au sud-ouest, le levier de l'heure tout près, le coffre du sonneur à l'est.",
+ "zones": {
+  "haut de l'échelle": [
+   5,
+   13
+  ],
+  "lucarne": [
+   3,
+   8
+  ],
+  "estrade de Jacot": [
+   8,
+   5
+  ],
+  "estrade de Jacotte": [
+   15,
+   5
+  ],
+  "sous la cloche": [
+   12,
+   5
+  ],
+  "mécanisme": [
+   10,
+   8
+  ],
+  "berceau de la montre": [
+   12,
+   9
+  ],
+  "balancier": [
+   10,
+   13
+  ],
+  "dos du cadran": [
+   15,
+   14
+  ],
+  "levier de l'heure": [
+   7,
+   13
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "########################",
+  "########################",
+  "###........##........###",
+  "###..................###",
+  "###.......o##o.......###",
+  "###.......o##o.......###",
+  "###.......oooo.......###",
+  "###.......oo.o...ooo.###",
+  "###....o.........ooo.###",
+  "###....o...oo....ooo.###",
+  "###........oo........###",
+  "###..................###",
+  "###........oo........###",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "grosse cloche de bronze, pendue à son joug",
+   "cases": [
+    [
+     11,
+     4,
+     12,
+     7
+    ]
+   ],
+   "note": "quand elle sonne midi, tout tremble"
+  },
+  {
+   "nom": "rouages du mécanisme, en couronne sous la cloche",
+   "cases": [
+    [
+     10,
+     6,
+     13,
+     9
+    ]
+   ],
+   "note": "terrain difficile ; qui y entre, Dextérité DD 12 ou pincé, un dé six contondants"
+  },
+  {
+   "nom": "berceau de la montre, au cœur du mécanisme",
+   "cases": [
+    [
+     12,
+     9,
+     12,
+     9
+    ]
+   ],
+   "note": "on y pose la Montre d'Arrêt, une action"
+  },
+  {
+   "nom": "grand balancier, sa tige et sa boîte",
+   "cases": [
+    [
+     11,
+     10,
+     12,
+     14
+    ]
+   ],
+   "note": "à la fin de chaque round, il balaie la rangée 13, des colonnes 8 à 16 : Dextérité DD 12 ou poussé d'une case et À terre"
+  },
+  {
+   "nom": "plancher des jacquemarts, de part et d'autre de la cloche",
+   "cases": [
+    [
+     7,
+     4,
+     9,
+     6
+    ],
+    [
+     14,
+     4,
+     16,
+     6
+    ]
+   ],
+   "note": "Jacot à l'ouest, Jacotte à l'est : ils ne quittent pas leur rail, ces neuf cases chacun"
+  },
+  {
+   "nom": "treuil des poids et sa conduite",
+   "cases": [
+    [
+     5,
+     10,
+     7,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "lucarne du mur ouest",
+   "cases": [
+    [
+     2,
+     8,
+     2,
+     8
+    ]
+   ],
+   "note": "rubans et fanions de la fête dehors ; la place est en bas, très bas"
+  },
+  {
+   "nom": "dos du cadran, le jour passe à travers les chiffres",
+   "cases": [
+    [
+     3,
+     14,
+     20,
+     14
+    ]
+   ]
+  },
+  {
+   "nom": "plancher de chêne",
+   "cases": [
+    [
+     3,
+     4,
+     20,
+     14
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "trappe du beffroi",
+   "genre": "trappe",
+   "case": [
+    4,
+    13
+   ],
+   "etat": "ouverte",
+   "note": "l'échelle descend aux étages du beffroi"
+  },
+  {
+   "nom": "levier de l'heure",
+   "genre": "levier",
+   "case": [
+    6,
+    13
+   ],
+   "note": "baissé : le balancier et les rouages s'arrêtent un round",
+   "peint": true
+  },
+  {
+   "nom": "caisse à outils du sonneur",
+   "genre": "caisse",
+   "case": [
+    17,
+    9
+   ],
+   "taille": [
+    3,
+    3
+   ],
+   "note": "burettes d'huile, clés, une corde",
+   "peint": true
+  },
+  {
+   "nom": "lanterne du sonneur",
+   "genre": "lanterne",
+   "case": [
+    18,
+    8
+   ],
+   "etat": "éteinte",
+   "peint": true
+  }
+ ]
+}

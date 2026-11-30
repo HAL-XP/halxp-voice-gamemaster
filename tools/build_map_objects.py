@@ -25,7 +25,7 @@ def thing(nom, genre, case, etat=None, taille=None, note="", peint=False, cache=
     if variante is not None:          # which picture of the stock: "" the first, "b" or "c" (otherwise drawn from the thing's name)
         out["variante"] = variante
     for k, v in more.items():          # a trap's "source" / "vers" (squares), "manuel"; a hidden thing's "trouver": {"comp": "Perception" or "Investigation", "dd": N}
-        assert k in ("source", "vers", "manuel", "trouver"), (nom, k)
+        assert k in ("source", "vers", "manuel", "trouver", "agit"), (nom, k)
         out[k] = list(v) if isinstance(v, tuple) else v
     return out
 
@@ -277,6 +277,102 @@ OBJECTS = {
         thing("tonneau d'huile", "tonneau", (12, 4), cache=True, echelle=1.1, variante="b", note="celui que le groupe a monté : montre-le quand il arrive en haut de l'escalier"),
         thing("briquet du gardien", "sac", (9, 7), echelle=.6, note="une sacoche tombée près de la lampe : un briquet, de l'amadou sec dans une boîte de fer"),
         thing("caisse de mèches", "caisse", (15, 11), echelle=1.0, variante="b"),
+    ],
+    # ---- L'Horloge de Maître Cadran ----
+    "boutique_cadran": [
+        thing("porte de la boutique", "porte", (11, 13), etat="verrouillée", note="la clé d'Honorine l'ouvre ; outils de voleur difficulté 12"),
+        thing("porte de l'atelier", "porte", (11, 7), etat="fermée"),
+        thing("porte de la vitrine", "porte", (8, 11), etat="ouverte", note="entre le salon et la pièce de la vitrine"),
+        thing("porte de la réserve", "porte", (14, 9), etat="fermée"),
+        thing("porte de la cour", "porte", (20, 13), etat="verrouillée", note="outils de voleur difficulté 13 ; les hommes de Gaspard la crochètent"),
+        thing("grille de la ruelle", "grille", (15, 13), etat="verrouillée", taille=(2, 1), note="vieille grille cadenassée sur la ruelle : Force difficulté 18 ; Ambroise n'en a plus la clé"),
+        thing("levier du remontoir", "levier", (5, 3), echelle=.8, note="premier levier : on remonte"),
+        thing("levier du balancier", "levier", (5, 4), echelle=.8, note="deuxième levier : on balance"),
+        thing("levier de la sonnerie", "levier", (5, 5), echelle=.8, note="troisième levier : on chante"),
+        thing("carnet d'Ambroise", "livre", (13, 4), echelle=.8, note="sa dernière page parle de Gaspard ; plus haut : « On remonte, on balance, puis on chante »"),
+        thing("lampe de l'établi", "lanterne", (8, 4), echelle=.8),
+        thing("coffret des pièces fines", "coffre", (20, 3), etat="verrouillé", echelle=.9, note="serrure difficulté 13 ; clé à la chaîne de montre d'Ambroise ; dedans : quarante roues, une potion de soins, dix pièces d'or"),
+        thing("aiguille du coffret", "aiguille empoisonnée", (20, 3), note="indice : un dard gravé sur la serrure, « Qui n'a pas la clé se pique »"),
+        thing("filet de la réserve", "filet piégé", (16, 10), note="fil de laiton à hauteur de cheville ; écriteau « Attention, petit voleur, le filet est pour toi »"),
+        thing("filet déchiré", "sac", (17, 12), cache=True, note="le filet qui a pris un homme de Gaspard la nuit dernière ; un bouton de veste arraché dedans"),
+        thing("caisse de ressorts", "caisse", (19, 12)),
+        thing("caisse de cadrans", "caisse", (21, 12), variante="b"),
+        thing("tabouret d'Ambroise", "chaise", (9, 3), echelle=.9, variante="b"),
+    ],
+    "beffroi_vermeil": [
+        thing("trappe du beffroi", "trappe", (4, 13), etat="ouverte", note="l'échelle descend aux étages du beffroi"),
+        thing("levier de l'heure", "levier", (6, 13), peint=True, note="baissé : le balancier et les rouages s'arrêtent un round"),
+        thing("caisse à outils du sonneur", "caisse", (17, 9), taille=(3, 3), peint=True, note="burettes d'huile, clés, une corde"),
+        thing("lanterne du sonneur", "lanterne", (18, 8), etat="éteinte", peint=True),
+    ],
+    # ---- Le Marché de la Lune Creuse ----
+    "marche_lune_creuse": [
+        thing("trappe de la réserve", "trappe", (16, 4), cache=True, trouver={"comp": "Investigation", "dd": 12},
+              note="derrière le comptoir de Grignote, sous un tapis ; mène à reserve_de_grignote"),
+        thing("comptoir de Grignote", "table", (14, 5), taille=(4, 2), peint=True, note="le flacon de souvenirs est sur l'étagère du haut"),
+        thing("flacon de souvenirs", "lanterne", (17, 4), echelle=.6, note="« Souvenirs d'une herbière, soixante-dix ans, très bon état » : une lueur bleue"),
+        thing("étal des rêves", "table", (5, 4), taille=(3, 2), peint=True),
+        thing("bocaux de rêves", "lanterne", (7, 5), peint=True, note="six grands bocaux qui brillent, « Lot pour la grande criée »"),
+        thing("panier de bocaux", "sac", (9, 8), cache=True, note="le panier d'Ortie, à montrer au final"),
+        thing("table des gobelets", "table ronde", (10, 11), variante="b", note="le jeu de Gros-Pouce"),
+        thing("étal Plumes et Lucioles", "table", (19, 7), taille=(2, 3), peint=True),
+        thing("cage des lucioles", "lanterne", (18, 9), echelle=.8, note="trois esprits follets ; serrure difficulté 13 ; « brisée » quand on l'ouvre"),
+        thing("étal du marchand de noms", "table", (19, 10), taille=(2, 3), peint=True),
+        thing("caisse de météo en bouteille", "caisse", (7, 11), echelle=.9, note="un orage, du brouillard, un arc-en-ciel"),
+        thing("gong de la criée", "lanterne", (10, 6), etat="éteinte", echelle=.8, note="faute d'un genre « gong » : Grignote le frappe pour ouvrir la criée"),
+        thing("tonneau de cidre de fée", "tonneau", (18, 7), taille=(1, 2), peint=True),
+        thing("caisses du Marché", "caisse", (8, 12), taille=(3, 1), peint=True),
+        thing("lanterne de Bourru", "lanterne", (13, 13), echelle=.8),
+    ],
+    "reserve_de_grignote": [
+        thing("fosse du couloir", "fosse à pieux", (7, 7), note="couvre deux cases sur deux ; la rangée du nord, le long du mur, reste sûre ; indices : les traces de pas filent en rang le long du mur, « PAS LÀ, IDIOT » à la craie"),
+        thing("dalle qui chante", "fléchettes empoisonnées", (14, 7), note="la dalle du milieu du seuil de la chambre forte ; indices : dalle propre et brillante, trous bourrés de toiles d'araignée, une fléchette dans une poutre"),
+        thing("coffre de Grignote", "coffre", (16, 3), etat="verrouillé", note="serrure difficulté 15 ; clé à la ceinture de Grignote ; cent quatre-vingts pièces d'or et des pierres fines"),
+        thing("aiguille du coffre", "aiguille empoisonnée", (16, 3), note="indice : une tête de mort souriante peinte sur la serrure, « Bisou piquant »"),
+        thing("vieux coffre ventru", "coffre", (16, 12), variante="c", note="c'est une mimique : le MJ retire l'objet et pose le pion quand on le touche"),
+        thing("caisse des consignes", "caisse", (21, 3), taille=(1, 3), peint=True, note="sous une bâche : les six bocaux de rêves et les autres lots de la criée"),
+        thing("étagère des fioles", "caisse", (17, 3), taille=(2, 1), peint=True),
+        thing("tonneau de vin de mûres", "tonneau", (20, 6), taille=(2, 2), peint=True),
+        thing("bout de chandelle", "lanterne", (4, 5), etat="éteinte", echelle=.6),
+    ],
+    # ---- Les Quatre Cloches de Cimeclaire ----
+    "monastere_cimeclaire": [
+        thing("porte du monastère", "porte", (11, 13), etat="ouverte", taille=(2, 1)),
+        thing("porte du cellier", "porte", (11, 3), etat="verrouillée", taille=(2, 1), note="clé à la ceinture de frère Bastien ; outils de voleur difficulté 15, Force difficulté 17"),
+        thing("porte de la chapelle", "porte", (16, 5), etat="ouverte"),
+        thing("porte de la cellule", "porte", (7, 5), etat="fermée"),
+        thing("porte du réfectoire", "porte", (16, 10), etat="ouverte"),
+        thing("porte du dortoir", "porte", (7, 9), etat="ouverte"),
+        thing("porte du Pont du Ciel", "porte", (22, 10), etat="fermée", note="au fond du réfectoire ; elle s'ouvre sur la terrasse de l'est"),
+        thing("cierge de l'aube", "torche", (18, 4), etat="éteinte", echelle=.8, note="Mère Aurore le garde ; allumé devant le Miroir, il montre les vraies formes"),
+        thing("banc de la chapelle, à gauche", "banc", (17, 6)),
+        thing("banc de la chapelle, à droite", "banc", (19, 5), taille=(2, 2), peint=True),
+        thing("registre du cellier", "livre", (12, 2), echelle=.8, note="l'écriture change il y a trois mois ; des quartiers de viande montés de la vallée"),
+        thing("tonneaux du cellier", "tonneau", (11, 2), echelle=.9),
+        thing("brasero de la cour", "brasier", (14, 10)),
+        thing("table du réfectoire", "table", (20, 10), taille=(1, 3), peint=True),
+        thing("seconde table du réfectoire", "table", (18, 12)),
+        thing("lit de Pio", "lit", (5, 10)),
+        thing("lit de Dame Isaure", "lit", (6, 11), etat="défait", note="vide la nuit : elle descend prier devant la porte de fer"),
+        thing("sac de Maître Fulbert", "sac", (2, 12), note="carnets, baromètre, le traité sur les gourdes de fer"),
+    ],
+    "crypte_cimeclaire": [
+        thing("porte de la glacière", "porte", (12, 8), etat="verrouillée", note="une porte de fer au bas de l'escalier ; clé de Bastien ; outils de voleur difficulté 16 ; Force difficulté 18"),
+        thing("statue de Mère Sigrune", "statue", (17, 3), taille=(2, 3), peint=True, note="la lampe de pierre ; un glyphe minuscule dessus"),
+        thing("dalle de la lampe", "statue de feu", (17, 6), taille=(2, 1), source=(17, 4), note="indices : l'épitaphe, les pas gravés qui l'évitent, les brûlures en éventail"),
+        thing("reliquaire de la fondatrice", "coffre", (19, 5), variante="c", note="le battant de la cloche du Nord et l'anneau de feuille morte"),
+        thing("bloc de glace", "caisse", (3, 9), note="abri"),
+        thing("second bloc de glace", "caisse", (10, 8), variante="b", note="abri"),
+        thing("paille de frère Côme", "couchage", (4, 5), peint=True),
+        thing("paille de sœur Agathe", "couchage", (8, 5), peint=True),
+        thing("paille de frère Lucas", "couchage", (9, 5), peint=True),
+        thing("torche de la crypte", "torche", (3, 8), etat="éteinte", peint=True),
+    ],
+    "pont_du_ciel": [
+        thing("corde de la cloche du Nord", "corde", (18, 3), echelle=.7, note="la cloche est sans battant tant qu'on ne l'a pas remis (Athlétisme difficulté 13)"),
+        thing("corde de la cloche de l'Est", "corde", (22, 8), echelle=.7),
+        thing("corde de la cloche du Sud", "corde", (18, 12), echelle=.7),
+        thing("corde de la cloche de l'Ouest", "corde", (15, 5), echelle=.7),
     ],
 }
 

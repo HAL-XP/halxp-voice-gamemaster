@@ -102,6 +102,9 @@ def prompt_lines() -> list[str]:
            "Une chute (sauter d'une falaise, tomber d'un toit, d'une échelle) : dans `pions`, {\"nom\": \"…\", \"chute\": <mètres>} (et la `case` où il atterrit). "
            "La table lance 1d6 contondants par 3 m de chute (20d6 au plus), retire les points de vie et met À terre ; pour tes créatures elle te donne les dés. "
            "Sauter en longueur ou en hauteur coûte du déplacement, pas une action : le joueur a ses distances sur son écran (bouton Sauter).",
+           "Un levier (ou tout objet) peut agir sur d'autres quand il change d'état : \"agit\": {\"baissé\": {\"grille du nord\": \"ouverte\", \"filet\": \"déclenché\"}, \"levé\": {\"grille du nord\": \"fermée\"}}. "
+           "Tu changes seulement le levier (avec \"qui\") : la table fait le reste et te le dit. "
+           "Une combinaison : \"condition\": {\"si\": {\"levier A\": \"baissé\", \"levier B\": \"levé\"}, \"alors\": \"ouvert\", \"sinon\": \"fermé\"} sur l'objet qui en dépend.",
            "Pas trop de pièges : un piège est une surprise brève ou une énigme à résoudre ensemble, jamais un piège impossible à voir et à éviter.",
            "Un autre objet caché qu'une fouille trouve toute seule (une porte secrète, un coffre sous une dalle) : \"cache\": true, \"trouver\": {\"comp\": \"Perception\" ou \"Investigation\", \"dd\": 15} ; "
            "la table le montre quand un personnage à 3 m au plus atteint ce DD. Le genre « porte secrète » se pose dans un mur comme une porte, caché d'office.", ""]

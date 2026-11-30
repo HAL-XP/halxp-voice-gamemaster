@@ -1,0 +1,218 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_pont_du_ciel.jpg",
+ "sombre": true,
+ "arrivee": "terrasse du monastère",
+ "description": "Le Pont du Ciel, vu de haut, de nuit, dans la tempête : à l'ouest l'étroite terrasse du monastère ; un pont de pierre large de deux cases, bordé d'un simple rebord, traverse le vide vers l'est ; le Rocher des Cloches, un grand plateau rond couvert de neige, porte une cloche de bronze au nord, à l'est, au sud et à l'ouest, et une cinquième, fendue, au sud-ouest ; au centre, un berceau de pierre où la neige tourne en spirale. Partout ailleurs, le vide.",
+ "zones": {
+  "terrasse du monastère": [
+   2,
+   8
+  ],
+  "tête du pont": [
+   4,
+   8
+  ],
+  "milieu du pont": [
+   8,
+   7
+  ],
+  "bout du pont": [
+   12,
+   8
+  ],
+  "berceau du Dormeur": [
+   18,
+   8
+  ],
+  "cloche du Nord": [
+   17,
+   3
+  ],
+  "cloche de l'Est": [
+   21,
+   8
+  ],
+  "cloche du Sud": [
+   17,
+   12
+  ],
+  "cloche de l'Ouest": [
+   15,
+   4
+  ],
+  "bord du rocher, au sud-ouest": [
+   15,
+   12
+  ],
+  "bord du rocher, au nord-est": [
+   21,
+   4
+  ]
+ },
+ "grille": [
+  "xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxx.##.xxxx",
+  "xxxxxxxxxxxxxx........xx",
+  "xxxxxxxxxxxxx.#........x",
+  "x...xxxxxxxxx..........x",
+  "x...xxxxxxxx............",
+  "x......................#",
+  "x......................#",
+  "x...xxxxxxxx............",
+  "x...xxxxxxxxx..........x",
+  "x...xxxxxxxxx.#........x",
+  "xxxxxxxxxxxxxx........xx",
+  "xxxxxxxxxxxxxxxx.##.xxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "decor": [
+  {
+   "nom": "Pont du Ciel",
+   "cases": [
+    [
+     4,
+     7,
+     12,
+     8
+    ]
+   ],
+   "note": "deux cases de large, un rebord bas pour tout garde-fou ; rafales au début de chaque round, Force DD 13 ou poussé de trois mètres"
+  },
+  {
+   "nom": "berceau du Dormeur, un bassin de pierre où la neige tourne",
+   "cases": [
+    [
+     17,
+     7,
+     18,
+     8
+    ]
+   ],
+   "note": "le vent qui dort ; la gourde de fer de l'oni l'aspire au bout de trois rounds"
+  },
+  {
+   "nom": "cloche du Nord",
+   "cases": [
+    [
+     17,
+     2,
+     18,
+     2
+    ]
+   ],
+   "note": "sans battant tant qu'on ne l'a pas remis"
+  },
+  {
+   "nom": "cloche de l'Est",
+   "cases": [
+    [
+     23,
+     7,
+     23,
+     8
+    ]
+   ]
+  },
+  {
+   "nom": "cloche du Sud",
+   "cases": [
+    [
+     17,
+     13,
+     18,
+     13
+    ]
+   ]
+  },
+  {
+   "nom": "cloche de l'Ouest",
+   "cases": [
+    [
+     14,
+     4,
+     14,
+     4
+    ]
+   ]
+  },
+  {
+   "nom": "vieille cloche fendue, muette",
+   "cases": [
+    [
+     14,
+     11,
+     14,
+     11
+    ]
+   ],
+   "note": "tombée de son arche il y a longtemps ; elle ne compte pas parmi les quatre"
+  },
+  {
+   "nom": "terrasse du monastère",
+   "cases": [
+    [
+     1,
+     5,
+     3,
+     11
+    ]
+   ],
+   "note": "la porte du Pont du Ciel est derrière, hors de la carte"
+  },
+  {
+   "nom": "le vide",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     15
+    ]
+   ],
+   "note": "deux cents mètres ; qui tombe se rattrape, Dextérité DD 13 ; sinon le Dormeur le rejette sur le rocher, quatre dés six, À terre"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "corde de la cloche du Nord",
+   "genre": "corde",
+   "case": [
+    18,
+    3
+   ],
+   "note": "la cloche est sans battant tant qu'on ne l'a pas remis (Athlétisme difficulté 13)",
+   "echelle": 0.7
+  },
+  {
+   "nom": "corde de la cloche de l'Est",
+   "genre": "corde",
+   "case": [
+    22,
+    8
+   ],
+   "echelle": 0.7
+  },
+  {
+   "nom": "corde de la cloche du Sud",
+   "genre": "corde",
+   "case": [
+    18,
+    12
+   ],
+   "echelle": 0.7
+  },
+  {
+   "nom": "corde de la cloche de l'Ouest",
+   "genre": "corde",
+   "case": [
+    15,
+    5
+   ],
+   "echelle": 0.7
+  }
+ ]
+}

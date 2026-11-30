@@ -1,0 +1,20 @@
+{
+ "accroche": "Depuis neuf jours, les cloches de Cimeclaire se taisent, et la tempête ne quitte plus la vallée.",
+ "resume": "Tout en haut de l'Aiguille, un monastère de montagne sonne chaque matin quatre cloches pour que le vent des cimes reste endormi. Elles se sont tues, des moines sont partis sans dire au revoir, et un petit novice est descendu chercher de l'aide. Le chemin est long, le pont est étroit, et la nuit de pleine lune approche.",
+ "duree": "Une soirée d'environ deux heures",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  6,
+  8
+ ],
+ "ambiance": [
+  "Enquête",
+  "Montagne",
+  "Monstre caché",
+  "Combat final épique"
+ ],
+ "image": "aventure_unique-quatre-cloches-de-cimeclaire.jpg"
+}

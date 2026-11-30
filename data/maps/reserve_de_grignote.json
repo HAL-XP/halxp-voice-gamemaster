@@ -1,0 +1,257 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_reserve_de_grignote.jpg",
+ "sombre": true,
+ "arrivee": "pied de l'échelle",
+ "description": "La réserve de Grignote, vue de haut, dans le noir : au nord-ouest une petite cave au pied d'une échelle ; de là, un couloir de pierre de trois cases de large file vers l'est jusqu'au seuil de la chambre forte, qui tient tout l'est, encombrée de caisses et de tonneaux ; au sud de la cave, le boyau des contrebandiers s'enfonce dans la roche.",
+ "zones": {
+  "pied de l'échelle": [
+   4,
+   4
+  ],
+  "cave": [
+   2,
+   5
+  ],
+  "entrée du couloir": [
+   4,
+   7
+  ],
+  "couloir": [
+   5,
+   7
+  ],
+  "passage étroit": [
+   13,
+   7
+  ],
+  "chambre forte": [
+   18,
+   8
+  ],
+  "coffre de Grignote": [
+   16,
+   4
+  ],
+  "coin du vieux coffre": [
+   17,
+   12
+  ],
+  "caisse des consignes": [
+   20,
+   5
+  ],
+  "boyau des contrebandiers": [
+   3,
+   14
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "##ooo###################",
+  "##ooo##########..ooooo##",
+  "##.o.##########......o##",
+  "##...##########......o##",
+  "##...oo..ooo.o......oo##",
+  "##..................oo##",
+  "##....................##",
+  "###..##########.......##",
+  "###..##########.......##",
+  "###..##########.......##",
+  "###..##########....o..##",
+  "###..##########.......##",
+  "###..###################",
+  "###..###################"
+ ],
+ "decor": [
+  {
+   "nom": "échelle de la trappe",
+   "cases": [
+    [
+     2,
+     2,
+     3,
+     3
+    ]
+   ],
+   "note": "elle monte à la trappe, derrière le comptoir de Grignote"
+  },
+  {
+   "nom": "couloir, gribouillis à la craie",
+   "cases": [
+    [
+     2,
+     6,
+     14,
+     8
+    ]
+   ],
+   "note": "« PAS LÀ, IDIOT » à la craie au-dessus de la fosse ; les traces de petits pieds filent en rang le long du mur du nord"
+  },
+  {
+   "nom": "niche et banc de bois dans le mur du couloir",
+   "cases": [
+    [
+     9,
+     6,
+     11,
+     6
+    ]
+   ],
+   "note": "on passe dessus"
+  },
+  {
+   "nom": "seuil de la chambre forte",
+   "cases": [
+    [
+     14,
+     6,
+     14,
+     8
+    ]
+   ],
+   "note": "la dalle du milieu est propre et brillante ; trous bourrés de toiles d'araignée dans les murs ; une fléchette fichée dans une poutre"
+  },
+  {
+   "nom": "caisses et tonneaux de la chambre forte",
+   "cases": [
+    [
+     17,
+     3,
+     21,
+     8
+    ],
+    [
+     19,
+     12,
+     19,
+     13
+    ]
+   ]
+  },
+  {
+   "nom": "boyau des contrebandiers",
+   "cases": [
+    [
+     3,
+     9,
+     4,
+     15
+    ]
+   ],
+   "note": "il remonte en rampant jusqu'au Puits de Lune"
+  },
+  {
+   "nom": "roche",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     15
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "fosse du couloir",
+   "genre": "fosse à pieux",
+   "case": [
+    7,
+    7
+   ],
+   "note": "couvre deux cases sur deux ; la rangée du nord, le long du mur, reste sûre ; indices : les traces de pas filent en rang le long du mur, « PAS LÀ, IDIOT » à la craie"
+  },
+  {
+   "nom": "dalle qui chante",
+   "genre": "fléchettes empoisonnées",
+   "case": [
+    14,
+    7
+   ],
+   "note": "la dalle du milieu du seuil de la chambre forte ; indices : dalle propre et brillante, trous bourrés de toiles d'araignée, une fléchette dans une poutre"
+  },
+  {
+   "nom": "coffre de Grignote",
+   "genre": "coffre",
+   "case": [
+    16,
+    3
+   ],
+   "etat": "verrouillé",
+   "note": "serrure difficulté 15 ; clé à la ceinture de Grignote ; cent quatre-vingts pièces d'or et des pierres fines"
+  },
+  {
+   "nom": "aiguille du coffre",
+   "genre": "aiguille empoisonnée",
+   "case": [
+    16,
+    3
+   ],
+   "note": "indice : une tête de mort souriante peinte sur la serrure, « Bisou piquant »"
+  },
+  {
+   "nom": "vieux coffre ventru",
+   "genre": "coffre",
+   "case": [
+    16,
+    12
+   ],
+   "note": "c'est une mimique : le MJ retire l'objet et pose le pion quand on le touche",
+   "variante": "c"
+  },
+  {
+   "nom": "caisse des consignes",
+   "genre": "caisse",
+   "case": [
+    21,
+    3
+   ],
+   "taille": [
+    1,
+    3
+   ],
+   "note": "sous une bâche : les six bocaux de rêves et les autres lots de la criée",
+   "peint": true
+  },
+  {
+   "nom": "étagère des fioles",
+   "genre": "caisse",
+   "case": [
+    17,
+    3
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "tonneau de vin de mûres",
+   "genre": "tonneau",
+   "case": [
+    20,
+    6
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "bout de chandelle",
+   "genre": "lanterne",
+   "case": [
+    4,
+    5
+   ],
+   "etat": "éteinte",
+   "echelle": 0.6
+  }
+ ]
+}

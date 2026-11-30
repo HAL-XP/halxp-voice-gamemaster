@@ -25,9 +25,25 @@ as our own table plays.
 
 ![Every condition of the rules, as the table draws it on a figurine](docs/screenshots/conditions.jpg)
 
+## Adventures
+
+![The adventures included: one-shots and the chapters of The Three Waves](docs/screenshots/adventures.jpg)
+
+- **The Lighthouse of Mistsalt** (one-shot, levels 1-3): For three nights the lighthouse has been dark, and the fog does not lift.
+- **Master Cadran's Clock** (one-shot, levels 1-2): Every night at midnight, the belfry strikes thirteen, and every clock in town stops.
+- **The Hollow Moon Market** (one-shot, levels 3-5): Six children have been asleep for a week, and nothing wakes them.
+- **The Four Bells of Clearpeak** (one-shot, levels 6-8): For nine days the bells of Clearpeak have been silent, and the storm no longer leaves the valley.
+- **The Three Waves, Chapter 1: Ashes of the Bay** (chapter, levels 2-3): Letters, one same seal, and a road along the cliff.
+- **The Three Waves, Chapter 2: The Abbey's Silence** (chapter, levels 3-6): An abbey where no one speaks, and a bell tower that never had a bell.
+- **The Three Waves, Chapter 3: The Salt Fair** (chapter, levels 4-7): In the middle of the square is a well whose name no one speaks.
+- **The Three Waves, Chapter 4: The Song of the Bald Mountains** (chapter, levels 5-8): Up there, everyone hums the same tune, and no one sings its words.
+- **The Three Waves, Chapter 5: The Provost's Debt** (chapter, levels 6-9): Tonight in Port Lumen, the lamplighters are putting the lamps out.
+
+A new campaign, *The Ember Beneath* (levels 1 to 20), is being written and painted: its first ten chapters come next.
+
 ## What you get
 
-- An original one-shot to start, *The Lighthouse of Mistsalt*, and a campaign in five chapters that follows it, *The Three Waves*.
+- Original adventures (above): four one-shots for levels 1 to 8, and *The Three Waves*, a campaign in five chapters.
 - About twenty painted battle maps with objects to use (doors, chests, levers, braziers…), a world map and travel between places.
 - Guided character creation on the SRD options, level-ups, inventory, spells.
 - Fights on a grid: initiative and turns, actions, bonus actions and reactions held by the screen, 3D dice, concentration and death
