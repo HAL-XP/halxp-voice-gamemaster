@@ -230,6 +230,15 @@
    ],
    "note": "posée au sol près de la corde",
    "echelle": 0.8
+  },
+  {
+   "nom": "dalle des gargouilles",
+   "genre": "fléchettes empoisonnées",
+   "case": [
+    12,
+    13
+   ],
+   "note": "au fond de la crypte, les gargouilles crachent des fléchettes quand on marche sur cette dalle (indice : les becs des gargouilles sont noircis, des fléchettes rouillées traînent au sol)"
   }
  ]
 }

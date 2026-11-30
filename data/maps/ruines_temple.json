@@ -250,6 +250,15 @@
    ],
    "note": "sous une dalle descellée au pied de l'autel : une potion de soins et une perle ; à montrer quand on fouille l'autel",
    "cache": true
+  },
+  {
+   "nom": "aiguille des offrandes",
+   "genre": "aiguille empoisonnée",
+   "case": [
+    9,
+    9
+   ],
+   "note": "les gardiens du cercle ont piégé le coffret des offrandes : l'aiguille pique qui l'ouvre sans la trouver (indice : une tache brune séchée sur le fermoir)"
   }
  ]
 }

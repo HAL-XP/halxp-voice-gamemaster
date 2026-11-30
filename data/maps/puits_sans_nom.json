@@ -367,6 +367,15 @@
    ],
    "note": "au fond de la galerie de l'ouest : les offrandes qu'on jetait au puits autrefois, ramassées par quelqu'un",
    "cache": true
+  },
+  {
+   "nom": "puisard de la galerie",
+   "genre": "fosse à pieux",
+   "case": [
+    1,
+    8
+   ],
+   "note": "qui a ramassé les offrandes garde le chemin : une fosse à pieux sous une croûte de sel, devant le coffre (indice : des traces de pas qui la contournent toutes)"
   }
  ]
 }

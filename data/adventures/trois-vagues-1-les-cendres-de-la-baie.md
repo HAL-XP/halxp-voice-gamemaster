@@ -129,3 +129,7 @@ La suite de la campagne quitte la côte (décision de la table) : chaque chapitr
 ## Minutage
 
 Si à une heure de jeu le groupe n'est pas monté aux pierres, Soazig arrive en courant : « Grand-père est monté tout seul. Ils chantent. »
+
+## Pièges (la table les tient)
+
+- `ruines_temple` : l'**aiguille des offrandes**, sur le coffret caché sous la dalle de l'autel. Indice : une tache brune séchée sur le fermoir. Un personnage qui l'examine (Sagesse (Perception) DD 15) la trouve ; Escamotage DD 15 la désarme.

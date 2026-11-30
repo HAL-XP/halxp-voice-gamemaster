@@ -136,3 +136,7 @@ Règle-toi sur le niveau le plus haut des fiches et sur le nombre de personnages
 ## Minutage
 
 Première séance : scènes 1 et 2 ; arrête-toi quand le groupe quitte la Halle aux Huiles avec son tonneau. Seconde séance : scène 3 et la fin. Garde vingt vraies minutes pour la fin : c'est la dernière de la campagne.
+
+## Pièges (la table les tient)
+
+- `hotel_de_la_prevote` : l'**aiguille de la serrure** du coffre de la Prévôté : elle pique qui l'ouvre sans la clef du Prévôt. Indice : un trou d'épingle sous le trou de la serrure. Forcer le coffre réveille aussi le gardien de bouclier.

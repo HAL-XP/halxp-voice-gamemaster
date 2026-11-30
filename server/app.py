@@ -20,7 +20,7 @@ from fastapi import FastAPI, HTTPException, Request, UploadFile, WebSocket, WebS
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from . import names, accounts, backup, balance, content, engines, rules, studio, tables, treasure, tts
+from . import names, accounts, backup, balance, content, engines, rules, studio, tables, traps, treasure, tts
 from .brain import Brain, ask as brain_ask
 from .lights import Lights
 from .campaign import Campaigns
@@ -308,6 +308,39 @@ class Table:
             self.given["po"] += gained
             self.notes_due = [n for n in self.notes_due if not n.startswith('(butin')] + [treasure.line(self.party(), self.given)]          # told once, the latest count
 
+    def trap_roll(self, who: str | None, roll: dict | None) -> list[str]:
+        """A roll that answers a trap: a saving throw against it (damage and condition applied), a search that finds one, a Sleight of
+        Hand that disarms a needle (or sets it off). Damage taken that way asks the Concentration save like any other."""
+        if not roll:
+            return []
+        before = {"pv": dict(self.state.get("pv") or {}), "combat": self.state.get("combat")}
+        lines = traps.on_roll(self.state, who, roll)
+        if self.board.active:
+            lines += self.board.search(str(roll.get("qui") or who or ""), traps.skill_of(roll.get("jet")), roll.get("total", roll.get("resultat")))
+            lines += self.trap_sprung(tell=False)
+        if lines:
+            lines += rules.on_state(self.state, before, self.turn_no, self.war_casters(), self.lang)
+            self.state["carte"] = self.board.public()
+        return lines
+
+    def trap_sprung(self, tell: bool = True) -> list[str]:
+        """Traps the board saw go off: the table asks the saves and rolls the falls. Outside the GM's own turn (a player's walk), the
+        GM is asked to narrate it at once."""
+        if not self.board.sprung:
+            return []
+        before = {"pv": dict(self.state.get("pv") or {}), "combat": self.state.get("combat")}
+        events, self.board.sprung = self.board.sprung, []
+        level = traps.party_level(self.board.pcs)
+        lines = [line for ev in events for line in traps.spring(self.state, ev, level, self.lang, self.turn_no)]
+        lines += rules.on_state(self.state, before, self.turn_no, self.war_casters(), self.lang)
+        self.state["carte"] = self.board.public()
+        if tell and lines and self.state.get("started"):
+            self.rule_notes += lines
+            asyncio.create_task(self.play("(Hors jeu : un piège vient de partir sur la carte. Raconte-le maintenant, d'après les règles tenues par la table "
+                                          "ci-dessous : ne relance rien, la table a déjà demandé les sauvegardes et lancé les dégâts.)", who=None))
+            return []
+        return lines
+
     def walked(self, name: str) -> None:
         """A player has moved a character outside a fight. The GM only reads the map when somebody speaks, so a walk that should set
         something off (stepping towards the chest, into the water, through a door) would pass unseen: when a character ends up in
@@ -500,6 +533,7 @@ class Table:
         async with self.busy:
             self.turn_no += 1
             ruled = rules.on_roll(self.state, who, roll) + rules.on_cast(self.state, who or "", text, roll, self.concentration_spells())
+            ruled += self.trap_roll(who, roll)
             self.rule_notes += ruled
             if self.settle(who, roll) or ruled:                # that player answered, or the request is too old: it goes away
                 await self.send({"type": "state", "state": self.state}, log=False)
@@ -574,6 +608,7 @@ class Table:
                             self.sheets_given.add(beast["nom"])
                             self.sheets_due.append(beast)
                     self.board.apply(ev["patch"])
+                    self.trap_sprung()          # a trap set off by the GM: the table resolves it, and the GM narrates the outcome right after
                     self.state["carte"] = self.board.public()
                     self.seq += 1
                     await self.send({"type": "state", "state": self.state, "seq": self.seq})
@@ -1530,8 +1565,11 @@ async def ws_endpoint(ws: WebSocket):
                 # always answer with the real positions: a refused move snaps the token back on every screen
                 turn = (table.state.get("combat") or {}).get("tour")              # in a fight a character moves on its own turn only
                 if str(msg.get("nom", "")) in table.devices.get(ws, {}).get("seat", []) and (not turn or turn == msg.get("nom")):
-                    if table.board.move_player(str(msg.get("nom", "")), msg.get("x"), msg.get("y")) and not turn:
-                        table.walked(str(msg.get("nom", "")))
+                    if table.board.move_player(str(msg.get("nom", "")), msg.get("x"), msg.get("y")):
+                        if table.board.sprung:
+                            table.trap_sprung()
+                        elif not turn:
+                            table.walked(str(msg.get("nom", "")))
                 table.state["carte"] = table.board.public()
                 await table.send({"type": "state", "state": table.state}, log=False)
             elif kind == "aim":

@@ -88,7 +88,7 @@ Beneath the cellar, corridors carved in salt, a man's width wide, turning and cr
 
 - Time counts: announce, when they enter, that you hear the crier starting the lots above. About every ten moves the group makes, give the time by a sound: applause, a bell, "going once!" If they dawdle really (more than twenty minutes of play), scene 4 begins with one call already cried.
 - The **salt gallery grate** blocks the path to the back. It opens only by the **rusted lever**, at the end of a dead end: when a character presses it down, write both together, `[CARTE] {"objets": [{"nom": "levier rouillé", "etat": "baissé"}, {"nom": "grille des galeries", "etat": "ouverte"}]}`, and make the grate grind far off.
-- The **hidden trapdoor** is a smugglers' trap: see its note. Reveal it when it is seen or it opens under someone.
+- Two smugglers' traps, kept by the table: the **hollow slab** (a hidden pit in a corridor; the salt sounds hollow there) and the **props of room 2** (a tripwire that brings the salt ceiling down; it glints in the light). Describe the clue when a character passes close; the table asks for the rolls.
 - In one of the chambers, the four locked salt makers, including Nolwenn's father, **Erwan**. Freed, they go up on their own, and if they reach the square before midnight, they remove one call from scene 4 (the salt makers believe them).
 - In another chamber, two of the Weigher's men play dice by a brazier: two **thugs** (stat block "Tough"). They surrender if surprised two to one.
 - The chests at dead ends: in one, old bronze weights and thirty gold pieces; in the other, locked (DC 13), a **pearl of power** (stat block "Pearl of Power") rolled in oilcloth.
@@ -143,3 +143,8 @@ Adjust to the highest level on the character sheets and the number of characters
 ## Timing
 
 First session: scenes 1 and 2; stop when the cellar trapdoor opens. Second session: scenes 3 and 4. If after forty minutes of scene 2 the party has not found the trapdoor, Nolwenn runs back: she saw the Weigher go down there, "and they shut it behind her."
+
+## Traps (kept by the table)
+
+- `galeries_de_sel`: the **hollow slab** (hidden pit) and the **props of room 2** (collapsing roof), see the galleries scene.
+- `puits_sans_nom`: the **gallery sump**, a spiked pit under a salt crust in front of the salt-workers' chest. Clue: footprints that all walk around it.

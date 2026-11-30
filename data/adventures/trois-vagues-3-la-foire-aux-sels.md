@@ -88,7 +88,7 @@ Sous la cave, des couloirs taillés dans le sel, larges d'un homme, qui tournent
 
 - Le temps compte : annonce, quand ils entrent, qu'on entend là-haut le crieur commencer les lots. Tous les dix déplacements du groupe environ, donne l'heure par un bruit : des applaudissements, une sonnette, « adjugé ! ». S'ils traînent vraiment (plus de vingt minutes de jeu), la scène 4 commence avec un appel déjà crié.
 - La **grille des galeries** barre le chemin du fond. Elle ne s'ouvre que par le **levier rouillé**, au bout d'un cul-de-sac : quand un personnage l'abaisse, écris les deux ensemble, `[CARTE] {"objets": [{"nom": "levier rouillé", "etat": "baissé"}, {"nom": "grille des galeries", "etat": "ouverte"}]}`, et fais entendre la grille grincer au loin.
-- La **trappe dissimulée** est un piège à contrebandiers : voir sa note. Révèle-la quand elle est vue ou qu'elle s'ouvre sous quelqu'un.
+- Deux pièges de contrebandiers, tenus par la table : la **dalle creuse** (une fosse cachée dans un couloir ; le sel y sonne creux) et les **étais de la salle 2** (un fil qui fait tomber le plafond de sel ; il brille à la lumière). Décris l'indice quand un personnage passe près ; la table demande les jets.
 - Dans une des salles, les quatre sauniers enfermés, dont le père de Nolwenn, **Erwan**. Délivrés, ils remontent seuls et, s'ils arrivent à la place avant minuit, ils retirent un appel de la scène 4 (les sauniers les croient, eux).
 - Dans une autre salle, deux hommes de la Peseuse jouent aux dés près d'un brasier : deux **gros bras** (fiche « Tough »). Ils se rendent si on les surprend à deux contre un.
 - Les coffres des culs-de-sac : dans l'un, de vieux poids de bronze et trente pièces d'or ; dans l'autre, verrouillé (difficulté 13), une **perle de puissance** (fiche « Pearl of Power ») roulée dans une toile cirée.
@@ -143,3 +143,8 @@ Règle-toi sur le niveau le plus haut des fiches et sur le nombre de personnages
 ## Minutage
 
 Première séance : scènes 1 et 2 ; arrête-toi quand la trappe de la cave s'ouvre. Seconde séance : scènes 3 et 4. Si à quarante minutes de la scène 2 le groupe n'a pas trouvé la trappe, Nolwenn revient en courant : elle a vu descendre la Peseuse par là, « et ils ont fermé derrière elle ».
+
+## Pièges (la table les tient)
+
+- `galeries_de_sel` : **dalle creuse** (fosse cachée) et **étais de la salle 2** (plafond piégé), voir la scène des galeries.
+- `puits_sans_nom` : **puisard de la galerie**, une fosse à pieux sous une croûte de sel devant le coffre des sauniers. Indice : des traces de pas qui la contournent toutes.

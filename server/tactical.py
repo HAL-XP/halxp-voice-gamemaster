@@ -10,9 +10,16 @@ import os
 import unicodedata
 from pathlib import Path
 
-from . import treasure
+from . import traps, treasure
 
 METRES_PER_CELL = 1.5
+
+
+def _cell_of(v) -> list[int] | None:
+    try:
+        return [int(v[0]), int(v[1])] if isinstance(v, list) and len(v) == 2 else None
+    except (TypeError, ValueError):
+        return None
 
 
 def _key(text: str) -> str:
@@ -34,6 +41,7 @@ class Board:
         self.objects: dict[str, dict] = {}    # the things of this place that change: key -> {nom, genre, x, y, w, h, etat, cache, angle, dx, dy, echelle, note}
         self.kept: dict[str, dict] = {}       # per place already visited in this game: its things as they were left
         self.alerts: list[str] = []           # what a move set off (somebody left an enemy's reach), told to the GM with the next note
+        self.sprung: list[dict] = []          # traps that went off since the table last looked: {piege, objet, qui, pj, autres} (server/traps.py)
 
     # ---- setup -------------------------------------------------------------------------------------------------
     @property
@@ -52,6 +60,7 @@ class Board:
 
     def reset(self, sheets: list[dict]) -> None:
         self.pcs = sheets
+        self.sprung = []
         self.place, self.map, self.tokens, self.effect = None, None, {}, None
         self.objects, self.kept = {}, {}
 
@@ -115,11 +124,16 @@ class Board:
         state = self._state_name(kind, spec.get("etat")) or self.kinds()[kind]["defaut"]
         # "peint": the thing is already painted on the map in this first state; its own picture shows only once it has changed
         return {"nom": str(spec["nom"])[:60], "genre": kind, "x": x, "y": y, "w": w, "h": h, "etat": state, "peint": state if spec.get("peint") else "",
-                "cache": bool(spec.get("cache")), "angle": look["angle"] % 360, "dx": max(-1, min(1, look["dx"])), "dy": max(-1, min(1, look["dy"])),
+                "cache": bool(spec["cache"]) if "cache" in spec else bool(self.kinds()[kind].get("cache")), "angle": look["angle"] % 360, "dx": max(-1, min(1, look["dx"])), "dy": max(-1, min(1, look["dy"])),
                 "echelle": max(.4, min(3, look["echelle"])), "note": str(spec.get("note") or "")[:200],
                 # which of the pictures kept in stock for that kind (tools/gen_kit.py): asked for, or drawn from the thing's own name so that it never changes
                 "face": spec["face"] if spec.get("face") in ("e", "s", "o") else "",          # where its back is: "" the north (the first picture), east, south, west
-                "variante": spec["variante"] if spec.get("variante") in ("", "b", "c") else ("", "b", "c")[zlib.crc32(str(spec["nom"]).encode()) % 3]}
+                "variante": spec["variante"] if spec.get("variante") in ("", "b", "c") else ("", "b", "c")[zlib.crc32(str(spec["nom"]).encode()) % 3],
+                # a trap: the square of the statue that breathes fire or of the niche the stone rolls from, where the stone rolls to, how often it went off
+                **({"source": _cell_of(spec.get("source")), "vers": _cell_of(spec.get("vers")), "fois": 0} if self.kinds()[kind].get("piege") else {}),
+                # a hidden thing a search can find (a secret door, a chest under a slab): {"comp": "Perception" or "Investigation", "dd": 15}
+                **({"trouver": {"comp": "Investigation" if str(spec["trouver"].get("comp", "")).casefold().startswith("inv") else "Perception",
+                                "dd": int(spec["trouver"].get("dd") or 15)}} if isinstance(spec.get("trouver"), dict) else {})}
 
     def _things_at(self, x: int, y: int):
         return [o for o in self.objects.values() if o["x"] <= x < o["x"] + o["w"] and o["y"] <= y < o["y"] + o["h"]]
@@ -139,7 +153,10 @@ class Board:
                     self.objects[key] = made
                 continue
             if "etat" in spec:
-                o["etat"] = self._state_name(o["genre"], spec["etat"]) or o["etat"]
+                was, o["etat"] = o["etat"], self._state_name(o["genre"], spec["etat"]) or o["etat"]
+                if self._trap(o) and was == "armé" and o["etat"] == "déclenché":          # the GM sets it off (a lock forced, a lever pulled): the table resolves it
+                    o["etat"] = was
+                    self._fire(o, spec.get("qui"))
             if "cache" in spec:
                 o["cache"] = bool(spec["cache"])
             if isinstance(spec.get("case"), list) and len(spec["case"]) == 2:          # a thing pushed, rolled or carried somewhere else
@@ -308,6 +325,8 @@ class Board:
         mover = self.tokens[key]
         cols, rows = self.map["cols"], self.map["rows"]
         held = {(t["x"], t["y"]): t for k, t in self.tokens.items() if k != key}
+        seen_traps = {(cx, cy) for o in self.objects.values() if self._trap(o) and o["etat"] == "armé" and not o["cache"]
+                      for cx in range(o["x"], o["x"] + o["w"]) for cy in range(o["y"], o["y"] + o["h"])}
         start = (mover["x"], mover["y"])
         best, came, heap = {start: 0}, {}, [(0, start)]
         while heap:
@@ -326,7 +345,7 @@ class Board:
                         continue
                     if to in held and held[to]["pj"] != mover["pj"]:
                         continue
-                    step = cost + (1 if self._cell(*to) == "." else 2) + (0.001 if dx and dy else 0)      # straight before diagonal, for a natural walk
+                    step = cost + (1 if self._cell(*to) == "." else 2) + (0.001 if dx and dy else 0) + (8 if to in seen_traps else 0)      # straight before diagonal, for a natural walk; around a trap one has seen
                     if step < best.get(to, 1e9):
                         best[to], came[to] = step, at
                         heapq.heappush(heap, (step, to))
@@ -400,7 +419,7 @@ class Board:
                 else:
                     path = self._route(key, lambda cx, cy: (cx, cy) == (x, y))
                 self._watch(tok, path)
-                tok["x"], tok["y"] = x, y
+                tok["x"], tok["y"] = self._spring(tok, path) or (x, y)
             else:
                 self.tokens[key] = {"nom": str(p["nom"])[:40], "x": x, "y": y, "img": self._portrait(p["nom"], p.get("type")),
                                     "pj": False, "lamp": max(0, min(12, int(p.get("lumiere") or 0))), "cache": bool(p.get("cache")), "neutre": bool({key, _key(p.get("type") or "")} & set(self.catalog().get("neutres", [])))}
@@ -502,9 +521,123 @@ class Board:
             return False
         if not (0 <= x < self.map["cols"] and 0 <= y < self.map["rows"]) or self._blocked(x, y) or self._taken(x, y, _key(name)):
             return False
-        self._watch(tok, self._route(_key(name), lambda cx, cy: (cx, cy) == (x, y)))
-        tok["x"], tok["y"] = x, y
+        path = self._route(_key(name), lambda cx, cy: (cx, cy) == (x, y))
+        self._watch(tok, path)
+        tok["x"], tok["y"] = self._spring(tok, path or [(tok["x"], tok["y"]), (x, y)]) or (x, y)
         return True
+
+    # ---- traps (server/traps.py holds their rules) ------------------------------------------------------------------
+    def _trap(self, o: dict) -> str | None:
+        return self.kinds().get(o["genre"], {}).get("piege")
+
+    def _spring(self, mover: dict, path: list[tuple[int, int]] | None) -> tuple[int, int] | None:
+        """A character's walk crosses an armed trap: it goes off. A wire one has seen is stepped over. Where the walk ends when the
+        trap stops it (the pit one falls into, the net), else None."""
+        if not mover.get("pj") or not path or len(path) < 2:
+            return None
+        for x, y in path[1:]:
+            for o in self._things_at(x, y):
+                kind = self._trap(o)
+                trap = traps.catalog().get(kind or "")
+                if not trap or o["etat"] != "armé" or trap["declencheur"] == "serrure" or (trap["declencheur"] == "fil" and not o["cache"]):
+                    continue
+                self._fire(o, mover["nom"], (x, y))
+                if trap["cible"] in ("chute",) or kind == "filet":
+                    return x, y
+        return None
+
+    def _fire(self, o: dict, who: str | None, at: tuple[int, int] | None = None) -> None:
+        """The trap goes off: it shows, changes state, and those it catches are noted for the table (self.sprung)."""
+        kind = self._trap(o)
+        trap = traps.catalog().get(kind or "")
+        if not trap:
+            return
+        level = traps.party_level(self.pcs)
+        o["cache"] = False
+        o["fois"] = o.get("fois", 0) + 1
+        if not trap.get("rearme") or (trap.get("fois_max") and o["fois"] >= trap["fois_max"]):
+            o["etat"] = "déclenché"
+        foot = {(cx, cy) for cx in range(o["x"], o["x"] + o["w"]) for cy in range(o["y"], o["y"] + o["h"])}
+        live = {k: t for k, t in self.tokens.items() if not t.get("mort")}
+        who_tok = live.get(_key(who)) if who else None
+        if not who_tok:          # set off by the GM: whoever stands on it, else the nearest character next to it
+            near = sorted((t for t in live.values() if t["pj"] and min(max(abs(t["x"] - cx), abs(t["y"] - cy)) for cx, cy in foot) <= 1),
+                          key=lambda t: min(max(abs(t["x"] - cx), abs(t["y"] - cy)) for cx, cy in foot))
+            who_tok = near[0] if near else None
+        at = at or ((who_tok["x"], who_tok["y"]) if who_tok else (o["x"], o["y"]))
+        caught: list[dict] = []
+        if trap["cible"] == "zone":
+            caught = [t for t in live.values() if (t["x"], t["y"]) in foot]
+            if who_tok and who_tok not in caught:
+                caught.append(who_tok)
+        elif trap["cible"] in ("premier", "chute"):
+            caught = [who_tok] if who_tok else []
+        elif trap["cible"] == "cone":
+            src = o.get("source") or [o["x"], o["y"]]
+            self._set_effect({"nom": trap["nom"], "forme": "cone", "taille": trap["cone_m"][traps.tier(level)], "origine": src, "vers": list(at)})
+            hit = {tuple(c) for c in (self.effect or {}).get("cells", [])}
+            caught = [t for t in live.values() if (t["x"], t["y"]) in hit or t is who_tok]
+        elif trap["cible"] == "ligne":
+            src = o.get("source") or [o["x"], o["y"]]
+            aim = o.get("vers") or list(at)
+            dx, dy = (aim[0] > src[0]) - (aim[0] < src[0]), (aim[1] > src[1]) - (aim[1] < src[1])
+            cells, cx, cy = [], src[0], src[1]
+            for _ in range(40):          # 18 m a turn, but its first run goes to the wall: the table plays that one
+                if dx == dy == 0 or self._blocked(cx + dx, cy + dy):
+                    break
+                cx, cy = cx + dx, cy + dy
+                cells.append((cx, cy))
+            caught = [t for t in live.values() if (t["x"], t["y"]) in cells or t is who_tok]
+            end = cells[-1] if cells else tuple(src)
+            stone = self._thing({"nom": f"Rocher de {o['nom']}"[:60], "genre": "rocher", "case": [max(0, min(self.map["cols"] - 2, end[0])), max(0, min(self.map["rows"] - 2, end[1]))]})
+            if stone:
+                self.objects[_key(stone["nom"])] = stone
+        self.sprung.append({"piege": kind, "objet": o["nom"], "qui": who_tok["nom"] if who_tok else None,
+                            "pj": [t["nom"] for t in caught if t["pj"]], "autres": [t["nom"] for t in caught if not t["pj"]]})
+
+    def search(self, name: str, skill: str | None, total) -> list[str]:
+        """A character's Perception or Investigation roll near a hidden trap that reaches its DC finds it; a Sleight of Hand roll next to
+        a needle one has found disarms it, or sets it off when it fails."""
+        tok = self.tokens.get(_key(name)) if self.map else None
+        try:
+            total = int(total)
+        except (TypeError, ValueError):
+            return []
+        if not tok or not skill:
+            return []
+        lines = []
+        level = traps.party_level(self.pcs)
+        for o in list(self.objects.values()):
+            find = o.get("trouver")
+            if o["cache"] and find and not self._trap(o):          # a secret door, a hidden chest: found by the skill it asks, within 3 m
+                reach = min(max(abs(tok["x"] - cx), abs(tok["y"] - cy)) for cx in range(o["x"], o["x"] + o["w"]) for cy in range(o["y"], o["y"] + o["h"]))
+                if skill == find["comp"] and total >= find["dd"] and reach <= 2:
+                    o["cache"] = False
+                    lines.append(f"TROUVÉ : {name} ({skill} {total} contre DD {find['dd']}) découvre « {o['nom']} » ({o['genre']}), maintenant visible sur la carte."
+                                 + (f" {o['note']}" if o.get("note") else ""))
+                continue
+            trap = traps.catalog().get(self._trap(o) or "")
+            if not trap or o["etat"] != "armé":
+                continue
+            reach = min(max(abs(tok["x"] - cx), abs(tok["y"] - cy)) for cx in range(o["x"], o["x"] + o["w"]) for cy in range(o["y"], o["y"] + o["h"]))
+            if o["cache"]:
+                for d in trap["detecte"]:
+                    src = o.get("source")
+                    near = max(abs(tok["x"] - src[0]), abs(tok["y"] - src[1])) <= 1 if d.get("pres_de_source") and src else reach <= 2
+                    if d["comp"] == skill and total >= d["dd"] and near:
+                        o["cache"] = False
+                        lines.append(f"PIÈGE TROUVÉ : {name} ({skill} {total} contre DD {d['dd']}) repère {d['quoi']} : « {o['nom']} » ({trap['nom']}), "
+                                     f"maintenant visible sur la carte. Le désamorcer : {trap['desamorce']}.")
+                        break
+            elif trap.get("desarme_jet") and skill == trap["desarme_jet"]["comp"] and reach <= 1:
+                dd = trap["desarme_jet"]["dd"]
+                if total >= dd:
+                    o["etat"] = "désamorcé"
+                    lines.append(f"PIÈGE DÉSAMORCÉ : {name} ({skill} {total} contre DD {dd}) désarme « {o['nom']} » ({trap['nom']}).")
+                else:
+                    lines.append(f"{name} rate le désamorçage de « {o['nom']} » ({skill} {total} contre DD {dd}) : le piège part.")
+                    self._fire(o, name)
+        return lines
 
     # ---- views -------------------------------------------------------------------------------------------------
     def facing(self) -> list[float]:
@@ -532,7 +665,7 @@ class Board:
                 "sombre": bool(self.map.get("sombre")), "labyrinthe": bool(self.map.get("labyrinthe")), "pions": [t for t in self.tokens.values() if self._seen(t)],
                 "effet": self.effect and {k: self.effect[k] for k in ("nom", "forme", "cells")},
                 "objets": [{**{k: o[k] for k in ("nom", "genre", "x", "y", "w", "h", "etat", "angle", "dx", "dy", "echelle")}, "img": "decor/" + self._picture(o),
-                            "lumiere": self._state(o).get("lumiere", 0), "pivot": self._state(o).get("pivot", 0), "seuil": bool(self.kinds().get(o["genre"], {}).get("mur")), "peint": bool(o.get("peint")) and o["peint"] == o["etat"], "gestes": self._state(o).get("gestes", [])} for o in self.objects.values() if not o["cache"]],
+                            "lumiere": self._state(o).get("lumiere", 0), "pivot": self._state(o).get("pivot", 0), "seuil": bool(self.kinds().get(o["genre"], {}).get("mur")), "peint": bool(o.get("peint")) and o["peint"] == o["etat"], "gestes": self._state(o).get("gestes", [])} for o in self.objects.values() if not o["cache"] and self._picture(o)],
                 # for the previews on the players' screens: where nobody can stand, and which of those places also hide what is behind
                 # "lent": squares that cost double (something to climb on, water)
                 **({"bloque": self._runs("#x") + self._things_cells("bloque"), "murs": self._runs("#") + self._things_cells("opaque"), "lent": self._runs("o~") + self._things_cells("lent")}
@@ -552,7 +685,8 @@ class Board:
         if self.effect:
             parts.append(f"zone d'effet « {self.effect['nom']} » : touche " + (", ".join(self.effect["touches"]) or "personne"))
         if self.objects:
-            parts.append("objets : " + ", ".join(f"{o['nom']} [{o['x']},{o['y']}] {o['etat']}" + (" [caché des joueurs]" if o["cache"] else "") for o in self.objects.values()))
+            parts.append("objets : " + ", ".join(f"{o['nom']} [{o['x']},{o['y']}] {o['etat']}" + (f" (piège : {o['genre']})" if self._trap(o) else "")
+                                                 + (" [caché des joueurs]" if o["cache"] else "") for o in self.objects.values()))
         told, self.alerts = list(dict.fromkeys(self.alerts)), []
         text = "(carte : " + " ; ".join(parts) + ")" if parts else "(carte : aucun pion)"
         return text + "".join(f"\n(déplacement : {a})" for a in told)
@@ -564,7 +698,9 @@ class Board:
                  *(["Créatures qui ont leur propre image, à écrire telles quelles dans `type` : " + ", ".join(cat["liste"]) + "."] if cat.get("liste") else []), ""]
         if self.kinds():
             lines += ["Objets qui changent, pour `objets` (genre : états possibles, le premier est celui d'un objet neuf) : "
-                      + " ; ".join(f"{k} : {', '.join([v['defaut']] + [e for e in v['etats'] if e != v['defaut']])}" for k, v in self.kinds().items()) + ".", ""]
+                      + " ; ".join(f"{k} : {', '.join([v['defaut']] + [e for e in v['etats'] if e != v['defaut']])}" for k, v in self.kinds().items() if not v.get("piege")) + ".", ""]
+            if any(v.get("piege") for v in self.kinds().values()):
+                lines += traps.prompt_lines()
         for path in sorted(self.maps_dir.glob("*.json")):
             m = json.loads(path.read_text(encoding="utf-8"))
             zones = "; ".join(f"{n} [{c[0]},{c[1]}]" for n, c in m.get("zones", {}).items())

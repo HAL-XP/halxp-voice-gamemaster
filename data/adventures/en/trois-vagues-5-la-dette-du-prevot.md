@@ -136,3 +136,7 @@ Adjust to the highest level on the character sheets and the number of characters
 ## Timing
 
 First session: scenes 1 and 2; stop when the party leaves the Oil Hall with its barrel. Second session: scene 3 and the end. Keep twenty real minutes for the end: it is the last of the campaign.
+
+## Traps (kept by the table)
+
+- `hotel_de_la_prevote`: the **lock needle** of the Provost's chest: it pricks whoever opens it without the Provost's key. Clue: a pinhole under the keyhole. Forcing the chest also wakes the shield guardian.

@@ -1,0 +1,93 @@
+{
+ "note": "The eight example traps of the System Reference Document 5.2.1 (pages 199-201, CC-BY-4.0), their numbers as printed, the words our own. Each list of four goes with the party's levels 1-4, 5-10, 11-16, 17-20. Read by server/traps.py; the map objects that carry them are the trap kinds of data/objets_carte.json (their \"piege\" field).",
+ "pieges": {
+  "plafond": {
+   "nom": "Plafond qui s'effondre", "en": "Collapsing Roof", "gravite": "mortel", "niveaux": [1, 4],
+   "declencheur": "fil", "cible": "zone",
+   "sauvegarde": {"carac": "Dextérité", "dd": [13, 15, 17, 19]}, "moitie": true,
+   "degats": [[["2d10", "contondants"]], [["4d10", "contondants"]], [["10d10", "contondants"]], [["18d10", "contondants"]]],
+   "apres": "les gravats font de la zone un terrain difficile",
+   "detecte": [{"comp": "Perception", "dd": 11, "action": "Fouille", "quoi": "le fil tendu et le plafond fragile"}],
+   "desamorce": "une fois repéré, le fil se coupe ou s'enjambe sans jet",
+   "regle": "Un fil tendu à hauteur de cheville fait tomber deux étais : le premier qui le franchit fait s'effondrer le plafond au-dessus de la zone."
+  },
+  "filet": {
+   "nom": "Filet qui tombe", "en": "Falling Net", "gravite": "gênant", "niveaux": [1, 4],
+   "declencheur": "fil", "cible": "premier",
+   "sauvegarde": {"carac": "Dextérité", "dd": [10, 12, 14, 16]}, "moitie": false,
+   "degats": [[], [], [], []],
+   "rate": "Entravé",
+   "apres": "entravé jusqu'à ce qu'il se libère : une action et un jet de Force (Athlétisme) au même DD le libère, lui ou une créature à sa portée ; une créature Très grande ou plus réussit d'office",
+   "detecte": [{"comp": "Perception", "dd": 11, "action": "Fouille", "quoi": "le fil tendu et le filet suspendu"}],
+   "desamorce": "une fois repéré, le fil se coupe ou s'enjambe sans jet",
+   "regle": "Un fil tendu entre deux colonnes ou deux arbres lâche un filet lesté de 3 mètres de côté sur le premier qui le franchit."
+  },
+  "statue": {
+   "nom": "Statue qui crache le feu", "en": "Fire-Casting Statue", "gravite": "mortel", "niveaux": [1, 4],
+   "declencheur": "plaque", "cible": "cone", "rearme": true,
+   "sauvegarde": {"carac": "Dextérité", "dd": [15, 15, 15, 15]}, "moitie": true,
+   "degats": [[["2d10", "de feu"]], [["4d10", "de feu"]], [["10d10", "de feu"]], [["18d10", "de feu"]]],
+   "cone_m": [4.5, 9, 18, 36],
+   "detecte": [{"comp": "Perception", "dd": 15, "action": "Fouille", "quoi": "la plaque de pression"},
+               {"comp": "Perception", "dd": 10, "action": "Fouille", "quoi": "un glyphe minuscule sur la statue (à 1,5 m de la statue)", "pres_de_source": true}],
+   "desamorce": "une pointe de fer coincée sous la plaque l'empêche de jouer ; le glyphe se lit avec une action Étude et un jet d'Intelligence (Arcanes) DD 15 (il veut dire « feu »), et se gratte avec un outil pointu en une action, ce qui désarme le piège ; Détection de la magie montre une aura d'Évocation autour de la statue",
+   "regle": "Quand une créature entre sur la plaque pour la première fois d'un tour, ou y commence son tour, une statue voisine souffle un cône de flammes. Le piège se réarme au début du tour suivant."
+  },
+  "fosse": {
+   "nom": "Fosse cachée", "en": "Hidden Pit", "gravite": "gênant", "niveaux": [1, 4],
+   "declencheur": "couvercle", "cible": "chute",
+   "sauvegarde": null, "moitie": false,
+   "degats": [[["1d6", "contondants"]], [["3d6", "contondants"]], [["6d6", "contondants"]], [["12d6", "contondants"]]],
+   "profondeur_m": [3, 9, 18, 36],
+   "apres": "au fond de la fosse ; le couvercle reste ouvert ; ses parois lisses ne se grimpent qu'avec une vitesse d'escalade, du matériel d'escalade ou une magie comme Pattes d'araignée",
+   "detecte": [{"comp": "Investigation", "dd": 15, "action": "Étude", "quoi": "le couvercle de la fosse"}],
+   "desamorce": "une fois repérée, une pointe de fer coincée entre le couvercle et le sol l'empêche de s'ouvrir, et on traverse sans risque ; Verrou magique ou une magie semblable la tient fermée aussi",
+   "regle": "Un couvercle à charnière, fait de la même matière que le sol, bascule sous la première créature qui marche dessus."
+  },
+  "pieux": {
+   "nom": "Fosse à pieux", "en": "Spiked Pit", "gravite": "mortel", "niveaux": [1, 4],
+   "declencheur": "couvercle", "cible": "chute",
+   "sauvegarde": null, "moitie": false,
+   "degats": [[["1d6", "contondants"], ["2d8", "perforants"]], [["3d6", "contondants"], ["3d8", "perforants"]],
+              [["6d6", "contondants"], ["8d8", "perforants"]], [["12d6", "contondants"], ["13d8", "perforants"]]],
+   "profondeur_m": [3, 9, 18, 36],
+   "apres": "au fond de la fosse, parmi les pieux ; le couvercle reste ouvert ; ses parois lisses ne se grimpent qu'avec une vitesse d'escalade, du matériel d'escalade ou une magie comme Pattes d'araignée",
+   "detecte": [{"comp": "Investigation", "dd": 15, "action": "Étude", "quoi": "le couvercle de la fosse"}],
+   "desamorce": "une fois repérée, une pointe de fer coincée entre le couvercle et le sol l'empêche de s'ouvrir ; Verrou magique la tient fermée aussi",
+   "regle": "Comme la fosse cachée, mais des pieux de bois ou de métal garnissent le fond."
+  },
+  "flechettes": {
+   "nom": "Fléchettes empoisonnées", "en": "Poisoned Darts", "gravite": "mortel", "niveaux": [1, 4],
+   "declencheur": "plaque", "cible": "premier", "rearme": true, "fois_max": 3,
+   "sauvegarde": {"carac": "Dextérité", "dd": [13, 13, 13, 13]}, "moitie": false,
+   "flechettes": "1d3",
+   "degats": [[["1d6", "de poison"]], [["2d6", "de poison"]], [["4d6", "de poison"]], [["7d6", "de poison"]]],
+   "detecte": [{"comp": "Perception", "dd": 15, "action": "Fouille", "quoi": "les trous dans les murs"},
+               {"comp": "Perception", "dd": 15, "action": "Fouille", "quoi": "la plaque de pression"}],
+   "desamorce": "boucher tous les trous (cire, tissu, débris) empêche les tirs ; une pointe de fer coincée sous la plaque l'empêche de jouer",
+   "regle": "Quand une créature entre sur la plaque pour la première fois d'un tour, des fléchettes empoisonnées jaillissent des murs ; sur une sauvegarde ratée, 1d3 fléchettes la touchent, chacune avec ses dégâts. Le piège se réarme au début du tour suivant s'il a joué moins de trois fois."
+  },
+  "aiguille": {
+   "nom": "Aiguille empoisonnée", "en": "Poisoned Needle", "gravite": "gênant", "niveaux": [1, 4],
+   "declencheur": "serrure", "cible": "premier",
+   "sauvegarde": {"carac": "Constitution", "dd": [11, 13, 15, 17]}, "moitie": true,
+   "degats": [[["1d10", "de poison"]], [["2d10", "de poison"]], [["4d10", "de poison"]], [["10d10", "de poison"]]],
+   "rate": "Empoisonné", "rate_duree": "1 heure",
+   "detecte": [{"comp": "Perception", "dd": 15, "action": "Fouille", "quoi": "l'aiguille cachée dans la serrure"}],
+   "desarme_jet": {"comp": "Escamotage", "dd": 15},
+   "desamorce": "une fois repérée, une action et un jet de Dextérité (Escamotage) DD 15 la désarme ; raté, l'aiguille pique ; ne joue pas si la serrure s'ouvre avec sa clé ou par Déblocage",
+   "regle": "Une aiguille cachée dans une serrure pique qui l'ouvre avec autre chose que sa clé."
+  },
+  "rocher": {
+   "nom": "Rocher qui roule", "en": "Rolling Stone", "gravite": "mortel", "niveaux": [11, 16],
+   "declencheur": "plaque", "cible": "ligne",
+   "sauvegarde": {"carac": "Dextérité", "dd": [15, 15, 15, 15]}, "moitie": false,
+   "degats": [[["10d10", "contondants"]], [["10d10", "contondants"]], [["10d10", "contondants"]], [["10d10", "contondants"]]],
+   "rate": "À terre",
+   "apres": "le rocher (objet Grand, CA 17, 100 points de vie, seuil de dégâts 10, immunité au poison et aux dégâts psychiques) roule 18 m par tour, à l'initiative +8, à travers les créatures, jusqu'à un mur ; il compte comme terrain difficile ; une action et un jet de Force (Athlétisme) DD 20 le ralentit de 4,5 m",
+   "detecte": [{"comp": "Investigation", "dd": 15, "action": "Étude", "quoi": "la plaque de pression"}],
+   "desamorce": "une pointe de fer coincée sous la plaque l'empêche de jouer",
+   "regle": "Une plaque cachée libère une boule de pierre de 1,5 m de rayon : mortel aux niveaux 11 à 16, gênant aux niveaux 17 à 20. La table joue son premier passage ; ses tours suivants sont à toi."
+  }
+ }
+}

@@ -273,6 +273,15 @@
    "variante": "c"
   },
   {
+   "nom": "aiguille de la serrure",
+   "genre": "aiguille empoisonnée",
+   "case": [
+    18,
+    12
+   ],
+   "note": "la serrure du coffre cache une aiguille : elle pique qui l'ouvre sans la clef du Prévôt (indice : un trou d'épingle sous le trou de la serrure)"
+  },
+  {
    "nom": "gardien de bouclier",
    "genre": "statue",
    "case": [

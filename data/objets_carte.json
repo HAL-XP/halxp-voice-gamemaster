@@ -634,6 +634,301 @@
      ]
     }
    }
+  },
+  "fosse cachée": {
+   "taille": [
+    2,
+    2
+   ],
+   "defaut": "armé",
+   "cache": true,
+   "piege": "fosse",
+   "etats": {
+    "armé": {
+     "img": "piege_plaque.png",
+     "gestes": [
+      "J'examine",
+      "Je coince une pointe sous",
+      "J'évite"
+     ]
+    },
+    "désamorcé": {
+     "img": "piege_bloque.png",
+     "gestes": [
+      "J'examine"
+     ]
+    },
+    "déclenché": {
+     "img": "fosse_ouverte.png",
+     "lent": true,
+     "gestes": [
+      "Je regarde dans",
+      "Je descends dans",
+      "Je tends une corde dans"
+     ]
+    }
+   }
+  },
+  "fosse à pieux": {
+   "taille": [
+    2,
+    2
+   ],
+   "defaut": "armé",
+   "cache": true,
+   "piege": "pieux",
+   "etats": {
+    "armé": {
+     "img": "piege_plaque.png",
+     "gestes": [
+      "J'examine",
+      "Je coince une pointe sous",
+      "J'évite"
+     ]
+    },
+    "désamorcé": {
+     "img": "piege_bloque.png",
+     "gestes": [
+      "J'examine"
+     ]
+    },
+    "déclenché": {
+     "img": "fosse_pieux.png",
+     "lent": true,
+     "gestes": [
+      "Je regarde dans",
+      "Je descends dans",
+      "Je tends une corde dans"
+     ]
+    }
+   }
+  },
+  "plafond piégé": {
+   "taille": [
+    2,
+    2
+   ],
+   "defaut": "armé",
+   "cache": true,
+   "piege": "plafond",
+   "etats": {
+    "armé": {
+     "img": "piege_fil.png",
+     "gestes": [
+      "Je coupe",
+      "J'enjambe",
+      "J'examine"
+     ]
+    },
+    "désamorcé": {
+     "img": "piege_fil_coupe.png",
+     "gestes": [
+      "J'examine"
+     ]
+    },
+    "déclenché": {
+     "img": "gravats.png",
+     "lent": true,
+     "gestes": [
+      "Je fouille",
+      "Je dégage"
+     ]
+    }
+   }
+  },
+  "filet piégé": {
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "armé",
+   "cache": true,
+   "piege": "filet",
+   "etats": {
+    "armé": {
+     "img": "piege_fil.png",
+     "gestes": [
+      "Je coupe",
+      "J'enjambe",
+      "J'examine"
+     ]
+    },
+    "désamorcé": {
+     "img": "piege_fil_coupe.png",
+     "gestes": [
+      "J'examine"
+     ]
+    },
+    "déclenché": {
+     "img": "filet.png",
+     "gestes": [
+      "Je découpe",
+      "Je soulève"
+     ]
+    }
+   }
+  },
+  "statue de feu": {
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "armé",
+   "cache": true,
+   "piege": "statue",
+   "etats": {
+    "armé": {
+     "img": "piege_plaque.png",
+     "gestes": [
+      "J'examine",
+      "Je coince une pointe sous",
+      "J'évite"
+     ]
+    },
+    "désamorcé": {
+     "img": "piege_bloque.png",
+     "gestes": [
+      "J'examine"
+     ]
+    },
+    "déclenché": {
+     "img": "piege_plaque.png",
+     "gestes": [
+      "J'examine"
+     ]
+    }
+   }
+  },
+  "fléchettes empoisonnées": {
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "armé",
+   "cache": true,
+   "piege": "flechettes",
+   "etats": {
+    "armé": {
+     "img": "piege_plaque.png",
+     "gestes": [
+      "J'examine",
+      "Je coince une pointe sous",
+      "J'évite"
+     ]
+    },
+    "désamorcé": {
+     "img": "piege_bloque.png",
+     "gestes": [
+      "J'examine"
+     ]
+    },
+    "déclenché": {
+     "img": "piege_plaque.png",
+     "gestes": [
+      "J'examine"
+     ]
+    }
+   }
+  },
+  "aiguille empoisonnée": {
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "armé",
+   "cache": true,
+   "piege": "aiguille",
+   "etats": {
+    "armé": {
+     "img": "",
+     "gestes": []
+    },
+    "désamorcé": {
+     "img": "",
+     "gestes": []
+    },
+    "déclenché": {
+     "img": "",
+     "gestes": []
+    }
+   }
+  },
+  "rocher roulant": {
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "armé",
+   "cache": true,
+   "piege": "rocher",
+   "etats": {
+    "armé": {
+     "img": "piege_plaque.png",
+     "gestes": [
+      "J'examine",
+      "Je coince une pointe sous",
+      "J'évite"
+     ]
+    },
+    "désamorcé": {
+     "img": "piege_bloque.png",
+     "gestes": [
+      "J'examine"
+     ]
+    },
+    "déclenché": {
+     "img": "piege_plaque.png",
+     "gestes": [
+      "J'examine"
+     ]
+    }
+   }
+  },
+  "rocher": {
+   "taille": [
+    2,
+    2
+   ],
+   "defaut": "immobile",
+   "etats": {
+    "immobile": {
+     "img": "rocher.png",
+     "lent": true,
+     "gestes": [
+      "Je pousse",
+      "J'examine"
+     ]
+    }
+   }
+  },
+  "porte secrète": {
+   "mur": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "fermée",
+   "cache": true,
+   "etats": {
+    "fermée": {
+     "img": "porte_derobee.png",
+     "bloque": true,
+     "opaque": true,
+     "gestes": [
+      "J'ouvre",
+      "Je pousse",
+      "J'écoute à"
+     ]
+    },
+    "ouverte": {
+     "img": "porte_derobee.png",
+     "pivot": -78,
+     "gestes": [
+      "Je referme",
+      "Je passe"
+     ]
+    }
+   }
   }
  }
 }

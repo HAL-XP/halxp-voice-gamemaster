@@ -129,3 +129,7 @@ The campaign sequel leaves the coast (table's decision): each following chapter 
 ## Timing
 
 If at one hour of play the group has not climbed to the stones, Soazig arrives running: "Grandfather climbed up alone. They are singing."
+
+## Traps (kept by the table)
+
+- `ruines_temple`: the **offerings needle**, on the small chest hidden under the altar slab. Clue: a dried brown stain on the clasp. A character who examines it (Wisdom (Perception) DC 15) finds it; Sleight of Hand DC 15 disarms it.

@@ -33,6 +33,10 @@ as our own table plays.
 - Fights on a grid: initiative and turns, actions, bonus actions and reactions held by the screen, 3D dice, concentration and death
   saving throws kept by the table itself (the GM narrates, the code keeps the rules).
 - Conditions drawn on the figurines, spell and weapon effects, figurines left on the ground.
+- **Traps kept by the table**: the eight SRD traps (hidden pit, spiked pit, collapsing roof, falling net, fire-casting statue,
+  poisoned darts, poisoned needle, rolling stone) laid on the maps, hidden until a Perception or Investigation check finds them.
+  Walking onto one sets it off; the table asks the saving throw with its DC, rolls the damage and applies the condition, scaled to
+  the party's level from 1 to 20. Secret doors and hidden chests are found the same way.
 - **The room's lights follow the story**: the game master drives the real lamps of the room (WiZ smart bulbs on the home wifi,
   `data/lights.json`) with 13 moods (night outside, fog, tavern, campfire, torch, cave, tension, combat, ghost, lighthouse,
   dawn, darkness, and a lightning flash that comes back to the scene's light). The lamps are put back as they were when the game

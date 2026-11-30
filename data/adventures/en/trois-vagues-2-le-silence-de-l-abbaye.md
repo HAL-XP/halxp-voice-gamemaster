@@ -131,3 +131,7 @@ Adjust to the highest level on the character sheets and the number of characters
 ## Timing
 
 If after an hour of play the party has not gone down, Théau comes looking for them in the guest hall, white as a sheet: "They are all beneath the tower. And Brother Malo found the abbot's cell empty." If the party sleeps, it is the first bell peal that wakes them, and scene 3 begins on the third round.
+
+## Traps (kept by the table)
+
+- `crypte_cloche`: the **gargoyles' slab**, at the back of the crypt: poisoned darts shoot from the gargoyles' mouths. Clue: blackened mouths, rusty darts on the floor. An iron spike wedged under the slab, or the mouths plugged, stops it.

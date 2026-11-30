@@ -49,6 +49,14 @@ BASE = {
     "couchage_roule": "A rolled-up bedroll: a grey wool blanket rolled tight into a cylinder and tied with two leather straps, lying on its side.",
     "couchage_deplie": "An unrolled bedroll laid flat on the ground seen from directly above, vertical in the frame, twice as tall as wide: a long grey wool blanket on a brown leather ground sheet, a small folded cloak as a pillow at the top.",
     "statue": "A stone statue of a robed figure standing on a square stone plinth, seen from directly above: the top of the head, the shoulders and the square base.",
+    "porte_derobee": "A thick block of grey stone wall seen from directly above as a long horizontal slab, carved like rough masonry with mortar lines, a faint straight seam across it and a small iron pivot pin at its left end.",
+    # traps (data/pieges.json): what the players see once one is found or has gone off
+    "piege_plaque": "A single square grey flagstone pressure plate, very slightly sunken, a thin dark gap all around its edges, a small worn carved rune in its centre, dust disturbed on it.",
+    "piege_fil": "A thin taut tripwire stretched straight across the frame from left to right between two small iron pegs hammered at each end, a tiny brass bell hanging from its middle.",
+    "fosse_ouverte": "A square pit dug in the ground seen from directly above: a deep dark shaft with rough stone walls fading into black, its hinged stone lid swung open and hanging against one edge.",
+    "gravats": "A heap of fallen rubble seen from above: broken grey stones, chunks of plaster, two broken wooden roof beams and dust, spread in a rough square.",
+    "filet": "A heavy rope net lying spread flat on the ground in a rough square, thick knotted hemp mesh, small round lead weights tied along its edges.",
+    "rocher": "A huge perfectly round boulder of solid grey granite seen from directly above, rough chiselled surface, a few cracks and moss, deep shadow around it.",
 }
 # name: (the picture it is drawn from, what changes)
 EDIT = {
@@ -74,6 +82,9 @@ EDIT = {
     "statue_renversee": ("statue", "The statue has toppled: it lies broken in three pieces on the ground beside its plinth."),
     "lit_defait": ("lit_fait", "The bed is unmade: the blanket is thrown back and rumpled in a heap at the foot of the bed, the sheet is creased and the pillow is dented."),
     "echelle_a_terre": ("echelle", "Keep the ladder exactly the same but turn it so it lies horizontal in the frame."),
+    "piege_bloque": ("piege_plaque", "A thick iron spike is wedged firmly into the gap at one edge of the plate, jamming it."),
+    "piege_fil_coupe": ("piege_fil", "The wire is cut in its middle: two loose slack ends curl on the ground, the little bell lies on its side."),
+    "fosse_pieux": ("fosse_ouverte", "Sharp wooden stakes stick up from the bottom of the pit, their pale pointed tips visible in the dark shaft."),
 }
 
 
@@ -119,7 +130,7 @@ def bar(name):
 
 
 def after(name):
-    if name in ("porte_fermee", "porte_brisee", "grille_fermee"):
+    if name in ("porte_fermee", "porte_brisee", "grille_fermee", "porte_derobee"):
         bar(name)
     if name in ("chaise", "chaise_c"):          # its three other faces. The model paints a chair seen from its side in three-quarter view, which does not sit
         im = Image.open(OUT / f"{name}.png")          # with the rest: the side faces are the first picture given a quarter turn, the west one the east one mirrored

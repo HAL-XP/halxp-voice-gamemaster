@@ -165,8 +165,7 @@ def build(place, theme, seed, name):
         lay("coffre du fond" if n == 0 else "vieux coffre", "coffre", c, **({"etat": "verrouillé"} if n == 0 else {}), note="le butin du lieu : à remplir selon l'aventure")
     trap = next((c for c in path[len(path) // 3: len(path) // 2] if not in_room(c) and c not in used), None)
     if trap:
-        lay("trappe dissimulée", "trappe", trap, cache=True, note="un piège : qui marche dessus sans l'avoir vue fait un jet de sauvegarde de Dextérité difficulté 13 ou tombe de trois mètres (un dé six, À terre) ; "
-                                                               "Perception passive 14 ou une fouille la découvre")
+        lay("dalle creuse", "fosse cachée", trap, taille=[1, 1], note="la table tient le piège (data/pieges.json) : la fosse s'ouvre sous qui marche dessus sans l'avoir trouvée")
     for n, r in enumerate(rooms):                # a brazier in the middle of each room, a torch at the way in
         x0, y0 = cell(r)
         lay(f"brasier de la salle {n + 1}", "brasier", (x0 + 1, y0 + 1), etat="allumé" if n == 0 else "éteint")

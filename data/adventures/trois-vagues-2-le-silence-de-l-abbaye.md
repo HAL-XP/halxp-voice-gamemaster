@@ -131,3 +131,7 @@ Règle-toi sur le niveau le plus haut des fiches et sur le nombre de personnages
 ## Minutage
 
 Si à une heure de jeu le groupe n'est pas descendu, Théau vient le chercher dans la salle des hôtes, blanc comme un linge : « Ils sont tous sous la tour. Et frère Malo a trouvé la cellule de l'abbé vide. » Si le groupe dort, c'est le premier coup de cloche qui le réveille, et la scène 3 commence au troisième round.
+
+## Pièges (la table les tient)
+
+- `crypte_cloche` : la **dalle des gargouilles**, au fond de la crypte : des fléchettes empoisonnées jaillissent des becs des gargouilles. Indice : des becs noircis, des fléchettes rouillées au sol. Une pointe de fer coincée sous la dalle, ou les becs bouchés, l'empêchent de jouer.

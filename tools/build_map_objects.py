@@ -133,6 +133,7 @@ OBJECTS = {
         thing("brasier du rite", "brasier", (10, 9), peint=True, note="le renverser demande une action et un test de Force difficulté 12 ; le feu se répand sur deux cases autour"),
         thing("porte scellée", "porte", (7, 4), etat="verrouillée", peint=True, note="pas de serrure : un creux rond où l'anneau aux trois vagues s'enfonce et tourne ; derrière, l'escalier de la crique (lieu crique_promontoire)"),
         thing("offrandes sous la dalle", "coffre", (9, 9), cache=True, note="sous une dalle descellée au pied de l'autel : une potion de soins et une perle ; à montrer quand on fouille l'autel"),
+        thing("aiguille des offrandes", "aiguille empoisonnée", (9, 9), note="les gardiens du cercle ont piégé le coffret des offrandes : l'aiguille pique qui l'ouvre sans la trouver (indice : une tache brune séchée sur le fermoir)"),
     ],
     "crique_promontoire": [
         thing("globe de la lueur", "lanterne", (16, 9), peint=True, note="un globe de verre scellé à la cire noire, au fond de l'eau : il appelle les noyés ; le briser (CA 12, 5 PV) ou le sortir de l'eau les fait retomber"),
@@ -175,6 +176,7 @@ OBJECTS = {
     "crypte_cloche": [
         thing("corde de la cloche", "corde", (11, 3), taille=(2, 2), peint=True, note="la couper : une attaque contre une classe d'armure 11, 8 points de vie ; coupée, la cloche ne sonne plus"),
         thing("lanterne d'Anselme", "lanterne", (14, 3), echelle=.8, note="posée au sol près de la corde"),
+        thing("dalle des gargouilles", "fléchettes empoisonnées", (12, 13), note="au fond de la crypte, les gargouilles crachent des fléchettes quand on marche sur cette dalle (indice : les becs des gargouilles sont noircis, des fléchettes rouillées traînent au sol)"),
     ],
     # ---- Les Trois Vagues, chapitre 3 ----
     "chaussee_noyee": [
@@ -204,6 +206,7 @@ OBJECTS = {
         thing("brasero des hommes de la Peseuse", "brasier", (15, 5), note="le renverser répand des braises sur deux cases"),
         thing("échelle de la corniche", "echelle", (19, 7), taille=(2, 2), peint=True, note="retirée, on ne monte plus à la corniche"),
         thing("coffre des sauniers", "coffre", (1, 7), cache=True, note="au fond de la galerie de l'ouest : les offrandes qu'on jetait au puits autrefois, ramassées par quelqu'un"),
+        thing("puisard de la galerie", "fosse à pieux", (1, 8), note="qui a ramassé les offrandes garde le chemin : une fosse à pieux sous une croûte de sel, devant le coffre (indice : des traces de pas qui la contournent toutes)"),
     ],
     # ---- Les Trois Vagues, chapitre 4 : Le Chant des Monts-Chauves ----
     "pont_de_corde": [
@@ -257,6 +260,7 @@ OBJECTS = {
         thing("chandelles du bureau", "lanterne", (14, 7), echelle=.5, dx=.5, dy=-.2, variante="c"),
         thing("registre des feux", "livre", (6, 11), etat="ouvert", echelle=1.1, note="sur son lutrin : les comptes de la Prévôté ; dernière ligne, « Reste dû : rien. Reste en caisse : rien. »"),
         thing("coffre de la Prévôté", "coffre", (18, 12), etat="verrouillé", echelle=1.4, dx=-.2, variante="c", note="serrure difficulté 15, la clef est au cou du Prévôt : le Plan des feux, deux potions, une gemme dans un écrin"),
+        thing("aiguille de la serrure", "aiguille empoisonnée", (18, 12), note="la serrure du coffre cache une aiguille : elle pique qui l'ouvre sans la clef du Prévôt (indice : un trou d'épingle sous le trou de la serrure)"),
         thing("gardien de bouclier", "statue", (18, 6), echelle=1.3, variante="b", note="une armure d'apparat entre les fenêtres : il s'éveille si on force le coffre, le bureau ou la petite porte ; retire-le alors de la carte et pose son pion"),
         thing("porte du réduit", "porte", (11, 14), etat="verrouillée", note="serrure difficulté 13 ; on entend frapper derrière : Azenor"),
         thing("lit de camp", "lit", (10, 15), etat="défait", taille=(1, 1), echelle=1.3, angle=90, note="dans le réduit"),
