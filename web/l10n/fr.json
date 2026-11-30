@@ -1062,5 +1062,8 @@
  "page.index.unites": "Distances",
  "page.index.unites_auto": "Selon la langue",
  "page.index.unites_m": "Mètres",
- "page.index.unites_ft": "Pieds"
+ "page.index.unites_ft": "Pieds",
+ "fight.basic_jump": "Sauter",
+ "fight.basic_jump_cost": "Déplacement",
+ "fight.basic_jump_effect": "en longueur {long} avec élan ({long2} sans), en hauteur {high} ; coûte autant de déplacement"
 }

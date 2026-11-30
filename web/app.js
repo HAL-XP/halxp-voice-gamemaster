@@ -1534,7 +1534,15 @@ const BASICS = [
   { id: "etudier", nom: t("fight.basic_study"), effet: t("fight.basic_study_effect"), dit: () => "J'étudie (action Étudier)." },
   { id: "influencer", nom: t("fight.basic_influence"), effet: t("fight.basic_influence_effect"), dit: t => `J'essaie d'influencer ${t || "quelqu'un"} (action Influencer).` },
   { id: "objet", nom: t("fight.basic_utilize"), effet: t("fight.basic_utilize_effect"), dit: () => "J'utilise un objet (action Utiliser un objet)." },
+  // not an action: a jump costs movement, one metre per metre jumped. Long jump: the Strength score in feet after a 3 m run-up, half
+  // standing; high jump: 3 + the Strength modifier in feet (at least 0), half standing
+  { id: "sauter", mouvement: true, nom: t("fight.basic_jump"), effet: "", dit: (_t, c) => { const j = jumps(c); return `Je saute (saut en longueur : jusqu'à ${jumpM(j.long)} m avec 3 m d'élan, ${jumpM(j.long / 2)} m sans élan ; saut en hauteur : ${jumpM(j.high)} m avec élan, ${jumpM(j.high / 2)} m sans ; chaque mètre sauté coûte un mètre de déplacement). Je dis où.`; } },
 ];
+function jumps(c) {          // in metres (5 feet = 1.5 m)
+  const score = Number((c.caracteristiques || {}).FOR) || 10 + 2 * (Number((c.modificateurs || {}).FOR) || 0), mod = Math.floor((score - 10) / 2);
+  return { long: score * .3, high: Math.max(0, 3 + mod) * .3 };
+}
+const jumpM = m => (Math.round(m * 10) / 10).toLocaleString("fr-FR");
 /* The Battle Master's maneuvers, read in the 2024 Player's Handbook (Fighter, Battle Master, "Maneuver Options") and told in our own
    words. quand: when it is used; cout: what it takes besides the superiority die; js: the save it asks of the target, if any. */
 const MANEUVERS = [
@@ -1661,12 +1669,14 @@ function basicsMenu(c) {             // the list itself, above the bar; each lin
   const sly = /\bruse\b/.test(fold(c.capacites || ""));          // a rogue dashes, disengages and hides with the bonus action
   return el("div", { id: "basics", role: "menu" }, ...BASICS.map(a => {
     const swing = a.coup ? { kind: "attack" } : undefined;          // shoving and grappling take one attack of the Attack action, not all of it
-    const cost = a.ruse && sly && economy.has(c.nom, "bonus") ? "bonus" : "action", can = economy.has(c.nom, cost, swing) && !outOfTurn(c, cost);
+    const cost = a.mouvement ? "move" : a.ruse && sly && economy.has(c.nom, "bonus") ? "bonus" : "action";
+    const can = a.mouvement ? !outOfTurn(c, "action") : economy.has(c.nom, cost, swing) && !outOfTurn(c, cost);
+    const j = a.id === "sauter" ? jumps(c) : null, effet = j ? t("fight.basic_jump_effect", {long: L10N.len(j.long), long2: L10N.len(j.long / 2), high: L10N.len(j.high)}) : a.effet;
     const b = el("button", { type: "button", role: "menuitem", disabled: !can, title: can ? "" : outOfTurn(c, cost) ? notYours(c) : t("economy.spent", {name: economy.NAMES[cost]}) },
-      el("b", { textContent: a.nom }), el("small", { className: "cost " + cost, textContent: economy.NAMES[cost] }), el("span", { textContent: a.effet }));
+      el("b", { textContent: a.nom }), el("small", { className: "cost " + cost, textContent: a.mouvement ? t("fight.basic_jump_cost") : economy.NAMES[cost] }), el("span", { textContent: effet }));
     b.dataset.id = a.id;
     b.onclick = () => {
-      economy.spend(c.nom, cost, swing);
+      if (!a.mouvement) economy.spend(c.nom, cost, swing);
       if (a.id === "foncer") economy.used[c.nom].dash = (economy.used[c.nom].dash || 0) + 1;
       basicsOpen = false; who = c.nom; renderWho();
       say(a.dit(target, c));

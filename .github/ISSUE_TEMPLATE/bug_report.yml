@@ -1,0 +1,26 @@
+name: Bug report
+description: Something at the table does not work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How to make it happen again
+      description: The adventure and scene, the screen (laptop, phone, TV), the steps.
+  - type: input
+    id: setup
+    attributes:
+      label: Setup
+      description: "Operating system, browser, table language (en/fr), engine (claude-cli or anthropic-api), voices (Edge or ElevenLabs)."
+  - type: textarea
+    id: logs
+    attributes:
+      label: Server log or screenshot
+      description: The last lines of the server's output, or a screenshot. Remove any key or personal data first.

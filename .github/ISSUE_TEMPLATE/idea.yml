@@ -1,0 +1,16 @@
+name: Idea or request
+description: A feature, a rule the table should keep, an adventure idea
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What you would like at your table, and why.
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Rules reference
+      description: For a rules change, the SRD 5.2.1 section it comes from (only the SRD can be used in this repository).

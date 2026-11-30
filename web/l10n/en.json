@@ -1049,5 +1049,8 @@
  "page.index.unites": "Distances",
  "page.index.unites_auto": "By language",
  "page.index.unites_m": "Metres",
- "page.index.unites_ft": "Feet"
+ "page.index.unites_ft": "Feet",
+ "fight.basic_jump": "Jump",
+ "fight.basic_jump_cost": "Movement",
+ "fight.basic_jump_effect": "long {long} with a run-up ({long2} standing), high {high}; costs as much movement"
 }

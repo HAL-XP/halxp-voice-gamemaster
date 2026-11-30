@@ -333,12 +333,14 @@ class Table:
     def trap_sprung(self, tell: bool = True) -> list[str]:
         """Traps the board saw go off: the table asks the saves and rolls the falls. Outside the GM's own turn (a player's walk), the
         GM is asked to narrate it at once."""
-        if not self.board.sprung:
+        if not self.board.sprung and not self.board.falls:
             return []
         before = {"pv": dict(self.state.get("pv") or {}), "combat": self.state.get("combat")}
         events, self.board.sprung = self.board.sprung, []
+        falls, self.board.falls = self.board.falls, []
         level = traps.party_level(self.board.pcs)
         lines = [line for ev in events for line in traps.spring(self.state, ev, level, self.lang, self.turn_no)]
+        lines += [line for name, metres, pc in falls if (line := traps.fall(self.state, name, metres, pc))]
         lines += rules.on_state(self.state, before, self.turn_no, self.war_casters(), self.lang)
         self.state["carte"] = self.board.public()
         if tell and lines and self.state.get("started"):

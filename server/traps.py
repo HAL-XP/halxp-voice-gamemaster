@@ -99,6 +99,9 @@ def prompt_lines() -> list[str]:
            "Demande ce jet quand un joueur fouille ou examine ; un indice dans ta description (poussière dérangée, fil qui brille, trous dans le mur) récompense les joueurs attentifs.",
            "Pour poser un piège : dans `objets`, {\"nom\": \"…\", \"genre\": \"<genre>\", \"case\": [col, ligne]} (caché d'office ; \"source\": [col, ligne] pour la statue qui crache le feu ou la niche du rocher, \"vers\": [col, ligne] pour la direction du rocher). "
            "Pour le désamorcer (pointe coincée, fil coupé, glyphe gratté) : \"etat\": \"désamorcé\". Pour qu'il parte sans qu'on marche dessus (serrure forcée, levier) : \"etat\": \"déclenché\", et \"qui\": le nom de celui qui l'a fait partir.",
+           "Une chute (sauter d'une falaise, tomber d'un toit, d'une échelle) : dans `pions`, {\"nom\": \"…\", \"chute\": <mètres>} (et la `case` où il atterrit). "
+           "La table lance 1d6 contondants par 3 m de chute (20d6 au plus), retire les points de vie et met À terre ; pour tes créatures elle te donne les dés. "
+           "Sauter en longueur ou en hauteur coûte du déplacement, pas une action : le joueur a ses distances sur son écran (bouton Sauter).",
            "Pas trop de pièges : un piège est une surprise brève ou une énigme à résoudre ensemble, jamais un piège impossible à voir et à éviter.",
            "Un autre objet caché qu'une fouille trouve toute seule (une porte secrète, un coffre sous une dalle) : \"cache\": true, \"trouver\": {\"comp\": \"Perception\" ou \"Investigation\", \"dd\": 15} ; "
            "la table le montre quand un personnage à 3 m au plus atteint ce DD. Le genre « porte secrète » se pose dans un mur comme une porte, caché d'office.", ""]
@@ -217,6 +220,25 @@ def on_roll(state: dict, who: str | None, roll_in: dict | None, rng=random) -> l
         lines.append(f"{name} est {cond.lower()}" + (f" pendant {trap['rate_duree']}" if trap.get("rate_duree") else "")
                      + (f" ({trap['apres']})" if trap.get("apres") and trap["cible"] == "premier" and not trap.get("flechettes") else "") + ".")
     return lines
+
+
+def fall(state: dict, name: str, metres, pc: bool, rng=random) -> str:
+    """A creature falls: the table rolls 1d6 Bludgeoning per 3 m (10 feet) fallen, 20d6 at most, and lays it Prone unless the fall did no
+    damage. A character's hit points and conditions are changed here; for the GM's creatures the line gives the dice to roll."""
+    try:
+        metres = float(metres)
+    except (TypeError, ValueError):
+        return ""
+    dice = min(20, int(metres // 3 + 1e-9))
+    if dice <= 0:
+        return f"{name} saute ou tombe de {metres:g} m : moins de 3 m, aucun dégât."
+    if not pc:
+        return f"{name} (ta créature) tombe de {metres:g} m : {dice}d6 dégâts contondants, à lancer toi-même, et À terre s'il en subit."
+    n, faces = roll(f"{dice}d6", rng)
+    left = _hurt(state, name, n)
+    if n > 0 and not any(fold(c) == fold("À terre") for c in _conds(state, name)):
+        _set_conds(state, name, _conds(state, name) + ["À terre"])
+    return f"CHUTE : {name} tombe de {metres:g} m : {dice}d6 = {n} dégâts contondants, à terre" + (f" ; {left}" if left else "") + "."
 
 
 def skill_of(label: str) -> str | None:

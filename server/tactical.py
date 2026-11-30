@@ -42,6 +42,7 @@ class Board:
         self.kept: dict[str, dict] = {}       # per place already visited in this game: its things as they were left
         self.alerts: list[str] = []           # what a move set off (somebody left an enemy's reach), told to the GM with the next note
         self.sprung: list[dict] = []          # traps that went off since the table last looked: {piege, objet, qui, pj, autres} (server/traps.py)
+        self.falls: list[tuple] = []          # creatures the GM said fell, since the table last looked: (name, metres, is a character)
         self.memory: dict[str, set] = {}      # fog of war on a lit map: per place, every square the party has had in sight in this game
         self._sight: tuple = (None, None)     # (what the sight was worked out from, the squares in sight): worked out again only when that changes
         self.walks: dict[str, list] = {}      # the way each token walked in the last move, square by square, so that every screen shows the same walk
@@ -403,6 +404,8 @@ class Board:
                 self.tokens.pop(key, None)
                 continue
             tok = self.tokens.get(key)
+            if p.get("chute"):                              # it fell: the table rolls the fall (server/traps.py)
+                self.falls.append((tok["nom"] if tok else str(p["nom"])[:40], p["chute"], bool(tok and tok["pj"])))
             if tok and not tok["pj"]:                       # the GM may reveal, hide or light an existing token
                 if "cache" in p:
                     tok["cache"] = bool(p["cache"])

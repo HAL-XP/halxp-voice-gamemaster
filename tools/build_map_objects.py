@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 KINDS = json.loads((ROOT / "data" / "objets_carte.json").read_text(encoding="utf-8"))["genres"]
 
 
-def thing(nom, genre, case, etat=None, taille=None, note="", peint=False, cache=False, angle=0, dx=0, dy=0, echelle=1, variante=None):
+def thing(nom, genre, case, etat=None, taille=None, note="", peint=False, cache=False, angle=0, dx=0, dy=0, echelle=1, variante=None, **more):
     out = {"nom": nom, "genre": genre, "case": list(case)}
     if genre == "table ronde" or (genre == "chaise" and variante == "b"):          # painted in perspective and round: never turned
         angle = 0
@@ -24,6 +24,9 @@ def thing(nom, genre, case, etat=None, taille=None, note="", peint=False, cache=
         out["echelle"] = echelle
     if variante is not None:          # which picture of the stock: "" the first, "b" or "c" (otherwise drawn from the thing's name)
         out["variante"] = variante
+    for k, v in more.items():          # a trap's "source" / "vers" (squares), "manuel"; a hidden thing's "trouver": {"comp": "Perception" or "Investigation", "dd": N}
+        assert k in ("source", "vers", "manuel", "trouver"), (nom, k)
+        out[k] = list(v) if isinstance(v, tuple) else v
     return out
 
 
