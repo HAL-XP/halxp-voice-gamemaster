@@ -358,7 +358,10 @@ function setPace(key, percent) {            // changed in the middle of a senten
 }
 function voicePace(speaker) { return state.combat ? VOICE_PACE.fight : speaker === "MJ" || !speaker ? VOICE_PACE.narrator : 1; }
 function addLine(cls, speaker, text, seq, ts) {
-  const li = el("li", { className: cls }, el("span", { className: "who" }, speaker, el("time", { textContent: clock(ts) })), el("p", { textContent: text }));
+  // who speaks, with their face: the GM's emblem, a character's or creature's portrait (the unknown face when there is none)
+  const face = cls === "gm" ? "tok_mj.jpg" : cls === "npc" || cls === "player" ? portraitOf(speaker) : "";
+  const li = el("li", { className: cls }, el("span", { className: "who" }, ...(face ? [el("img", { className: "face", alt: "", src: ART + face, loading: "lazy" })] : []), speaker,
+    el("time", { textContent: clock(ts) })), el("p", { textContent: text }));
   if (seq) {                      // a line still to be spoken stays out of the history until its subtitle shows: nobody reads ahead of the voice
     li.dataset.seq = seq; li.classList.add("pending");
     setTimeout(() => showLine(li), 120000);          // whatever happens to the voice, nothing stays hidden for good
@@ -571,6 +574,10 @@ const vfx = {
   play(text, by, on) {
     const B = on && board.pion(on), A = by && board.pion(by);
     if (by && / lance |je lance/i.test(text)) this.caster = by;          // remembered: the area of its spell starts on its side
+    if (window.fx && B && fx.theme(text) === "fire" && /lance|sort|trait|boule|flamme|mains|rayon/.test(fold(text))) {          // fire lights the place where it bursts
+      board.flash([B.x + 0.5, B.y + 0.5], A ? 750 + 40 * Math.hypot(B.x - A.x, B.y - A.y) : 800, 3);
+      if (A) board.flash([A.x + 0.5, A.y + 0.5], 0, 1.6, 500);
+    }
     if (window.fx && B) return fx.play(text, A ? [A.x + 0.5, A.y + 0.5] : null, [B.x + 0.5, B.y + 0.5]);      // the real thing (web/fx.js); what follows is the plain version, when there is no canvas
     const c = state.carte, kind = this.kind(text), b = on && board.pion(on), a = by && board.pion(by);
     if (!c || !kind || !b || !$("#vfx") || matchMedia("(prefers-reduced-motion: reduce)").matches) return null;
@@ -703,15 +710,83 @@ const board = {
     for (let i = 1; i < c.rows; i++) { g.moveTo(0, Math.round(i * ch) + .5); g.lineTo(cv.width, Math.round(i * ch) + .5); }
     g.stroke();
   },
-  light() {               // night and fog cover the map; each torch cuts a warm hole in it
+  /* The fog of war of a lit place (the server says what the party sees now, "vue", and what it saw before, "vu"): black where nobody
+     has looked yet, dim where the party looked before, clear where it looks now. Drawn once each time that changes, soft at its edges;
+     a change fades in instead of snapping. */
+  fogOf(c, w, h) {
+    const key = [c.lieu, w, h, JSON.stringify(c.vu), JSON.stringify(c.vue)].join("|");
+    if (this.fog?.key === key) return this.fog;
+    const cv = Object.assign(document.createElement("canvas"), { width: w, height: h }), g = cv.getContext("2d");
+    const cw = w / c.cols, ch = h / c.rows;
+    g.fillStyle = "rgba(5, 10, 13, .95)";
+    g.fillRect(0, 0, w, h);
+    g.globalCompositeOperation = "destination-out";
+    g.filter = `blur(${Math.max(2, Math.round(cw * .32))}px)`;
+    const cut = (runs, alpha) => {            // a run on the edge of the map goes past it: the blur must not leave a dark rim there
+      g.fillStyle = `rgba(0,0,0,${alpha})`;
+      for (const [x0, y0, x1, y1] of runs || []) {
+        const l = x0 === 0 ? -cw : x0 * cw, t = y0 === 0 ? -ch : y0 * ch, r = x1 === c.cols - 1 ? w + cw : (x1 + 1) * cw, b = y1 === c.rows - 1 ? h + ch : (y1 + 1) * ch;
+        g.fillRect(l - .5, t - .5, r - l + 1, b - t + 1);
+      }
+    };
+    cut(c.vu, .5);                            // seen before: the place shows, dimmed
+    cut(c.vue, 1);                            // in sight now: clear
+    const was = this.fog;
+    this.fog = { key, lieu: c.lieu, cv };
+    if (was && was.lieu === c.lieu && !matchMedia("(prefers-reduced-motion: reduce)").matches) { this.fogWas = was; this.fogAt = performance.now(); }
+    else this.fogWas = null;
+    return this.fog;
+  },
+  FOG_FADE: 450,
+  flashes: [],
+  frame() {                  // one more frame of the light while something in it moves; nothing runs when nothing moves or when the page is not seen
+    if (this.raf || document.hidden) return;
+    this.raf = requestAnimationFrame(now => {
+      this.raf = 0;
+      if (now - (this.drawn || 0) < 32 && !this.fogWas && !this.flashes.length) return this.frame();          // a flame needs no more than 30 frames a second: an old laptop keeps its breath
+      this.light(now);
+    });
+  },
+  /* A burst of fire lights the place for a moment: a warm flash where it lands, that cuts the night on a dark map. */
+  flash(at, delay = 0, size = 4, ms = 650) {
+    if (!at || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    this.flashes.push({ x: at[0] - .5, y: at[1] - .5, t0: performance.now() + delay, ms, size });
+    this.frame();
+  },
+  light(now) {               // night and fog cover the map; each torch cuts a warm hole in it, and every flame breathes
     const c = state.carte, cv = $("#light"), g = cv.getContext("2d");
     g.globalCompositeOperation = "source-over";
     g.clearRect(0, 0, cv.width, cv.height);
-    if (!c) return;
-    const cell = cv.width / c.cols;
+    if (!c) { this.flashes = []; return; }
+    const tick = typeof now === "number";          // a frame of the flames, not a change of the map: what was seen is not written again
+    now = tick ? now : performance.now();
+    this.drawn = now;
+    let more = false;
+    const cell = cv.width / c.cols, calm = matchMedia("(prefers-reduced-motion: reduce)").matches, s = now / 1000;
+    // a flame is never still: its reach and its warmth waver a little, each one in its own time
+    const flicker = i => calm ? 1 : 1 + .045 * Math.sin(s * 7.3 + i * 1.7) + .03 * Math.sin(s * 12.9 + i * 4.1) + .025 * Math.sin(s * 2.9 + i * .6);
+    const lamps = [...c.pions.filter(t => t.lamp).map(t => this.local(t)),          // torches carried, and the fires of the place
+      ...(c.objets || []).filter(o => o.lumiere).map(o => ({ x: o.x + o.w / 2 - .5 + o.dx, y: o.y + o.h / 2 - .5 + o.dy, lamp: o.lumiere }))].map((t, i) => ({ ...t, k: flicker(i) }));
+    this.flashes = this.flashes.filter(f => now < f.t0 + f.ms);
+    const flashes = this.flashes.map(f => ({ ...f, k: now < f.t0 ? 0 : 1 - (now - f.t0) / f.ms })).filter(f => f.k > 0);
+    if (this.flashes.length) more = true;
+    const warm = (t, alpha, reach) => {          // the warm pool of light round a flame
+      const x = (t.x + .5) * cell, y = (t.y + .5) * cell, r = reach * cell, gr = g.createRadialGradient(x, y, 0, x, y, r), w = Math.round(176 + 40 * (t.k - 1) * 10);
+      gr.addColorStop(0, `rgba(255, ${Math.max(140, Math.min(215, w))}, 80, ${alpha})`); gr.addColorStop(.45, `rgba(242, 160, 60, ${alpha * .45})`); gr.addColorStop(1, "rgba(242, 150, 50, 0)");
+      g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+    };
+    if (!c.sombre) {          // by day a fire still glows warm round itself, under the fog
+      for (const t of lamps) warm(t, .3 * (1 + (t.k - 1) * 4), (t.lamp + 2) * t.k);
+      if (lamps.length && !calm) more = true;
+    }
+    if (c.brume && !c.sombre) {
+      const fog = this.fogOf(c, cv.width, cv.height);
+      g.drawImage(fog.cv, 0, 0);
+      const k = this.fogWas ? (now - this.fogAt) / this.FOG_FADE : 1;
+      if (k < 1) { g.globalAlpha = 1 - k; g.drawImage(this.fogWas.cv, 0, 0); g.globalAlpha = 1; more = true; }
+      else this.fogWas = null;
+    }
     if (c.sombre) {
-      const lamps = [...c.pions.filter(t => t.lamp).map(t => this.local(t)),          // torches carried, and the fires of the place
-        ...(c.objets || []).filter(o => o.lumiere).map(o => ({ x: o.x + o.w / 2 - .5 + o.dx, y: o.y + o.h / 2 - .5 + o.dy, lamp: o.lumiere }))];
       const wall = (x, y) => (c.murs || []).some(([x0, y0, x1, y1]) => x >= x0 && x <= x1 && y >= y0 && y <= y1);
       const sight = t => {             // in a maze a light stops at the rock: the squares it reaches in a straight line, and the wall faces it touches
         const out = [], reach = t.lamp + 1, x0 = Math.round(t.x), y0 = Math.round(t.y);
@@ -736,7 +811,7 @@ const board = {
           ctx.restore();
           return;
         }
-        const x = (t.x + .5) * cell, y = (t.y + .5) * cell, r = (t.lamp + 2.5) * cell, gr = ctx.createRadialGradient(x, y, cell * .4, x, y, r);
+        const x = (t.x + .5) * cell, y = (t.y + .5) * cell, r = (t.lamp + 2.5) * cell * (ctx === g ? t.k : 1), gr = ctx.createRadialGradient(x, y, cell * .4, x, y, r);
         gr.addColorStop(0, `rgba(0,0,0,${strength})`); gr.addColorStop(.55, `rgba(0,0,0,${strength * .85})`); gr.addColorStop(1, "rgba(0,0,0,0)");
         ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
       };
@@ -747,7 +822,7 @@ const board = {
         this.seen.set(c.lieu, memory);
       }
       const mg = memory.getContext("2d");
-      for (const t of lamps) hole(mg, t, 1);
+      if (!tick) for (const t of lamps) hole(mg, t, 1);
       g.fillStyle = c.labyrinthe ? "rgb(3, 8, 11)" : "rgba(4, 10, 14, .93)";          // a maze nobody has walked shows nothing at all
       g.fillRect(0, 0, cv.width, cv.height);
       g.globalCompositeOperation = "destination-out";
@@ -755,14 +830,14 @@ const board = {
       g.drawImage(memory, 0, 0);
       g.globalAlpha = 1;
       for (const t of lamps) hole(g, t, 1);
+      for (const f of flashes) if (!c.labyrinthe) hole(g, { x: f.x, y: f.y, lamp: f.size, k: .6 + .4 * f.k }, .9 * f.k);          // a burst of fire lights the dark round it for a moment
       g.globalCompositeOperation = "source-over";
-      for (const t of c.labyrinthe ? [] : lamps) {
-        const x = (t.x + .5) * cell, y = (t.y + .5) * cell, r = (t.lamp + 1) * cell, gr = g.createRadialGradient(x, y, 0, x, y, r);
-        gr.addColorStop(0, "rgba(242, 181, 68, .2)"); gr.addColorStop(1, "rgba(242, 181, 68, 0)");
-        g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
-      }
+      for (const t of c.labyrinthe ? [] : lamps) warm(t, .2 * (1 + (t.k - 1) * 4), (t.lamp + 1) * t.k);
+      if (lamps.length && !calm && !c.labyrinthe) more = true;
     }
+    for (const f of flashes) warm({ ...f, k: 1 }, .42 * f.k, f.size * (.7 + .3 * (1 - f.k)));
     this.effect(g, cell);
+    if (more) this.frame();
   },
   /* A player aims a spell: the area follows the pointer on this screen only, and is placed for everyone on "Lancer". */
   aim(sheet, spell) {
@@ -852,17 +927,57 @@ const board = {
     const t = fold(text || "");
     return [...this.els.keys()].sort((a, b) => b.length - a.length).find(n => t.includes(fold(n))) || null;
   },
-  trail(from, to, time, friend) {
+  trail(pts, time, friend) {          // the way walked, drawn behind the walker for a moment
     const c = state.carte, svg = $("#trails");
     svg.setAttribute("viewBox", `0 0 ${c.cols} ${c.rows}`);
-    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
-    line.setAttribute("x1", from[0] + .5); line.setAttribute("y1", from[1] + .5); line.setAttribute("x2", to[0] + .5); line.setAttribute("y2", to[1] + .5);
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+    line.setAttribute("points", pts.map(q => `${q[0] + .5},${q[1] + .5}`).join(" "));
     line.setAttribute("class", friend ? "friend" : "foe");
     line.style.animationDuration = time + 1.2 + "s";
     svg.append(line);
     setTimeout(() => line.remove(), (time + 1.2) * 1000);
   },
   place(e, t) { const c = state.carte; e.style.left = (t.x + .5) / c.cols * 100 + "%"; e.style.top = (t.y + .5) / c.rows * 100 + "%"; },
+  /* A token walks the way the server says it went, square by square: a small hop on each square, leaning the way it goes
+     (a figurine follows the token and turns to face its way, web/figs.js). About 6 squares a second, never more than 2 seconds. */
+  way(from, t) {
+    const way = t.chemin, end = way?.[way.length - 1];
+    if (!way || way.length < 2 || end[0] !== t.x || end[1] !== t.y) return null;
+    const i = way.findIndex(q => q[0] === from[0] && q[1] === from[1]);
+    const pts = i >= 0 ? way.slice(i) : [from, ...way];
+    return pts.length > 1 ? pts : null;
+  },
+  stopWalk(e) {
+    if (!e._walk) return;
+    cancelAnimationFrame(e._walk);
+    e._walk = 0; e._pos = null;
+    const face = $(".face", e);
+    face.style.translate = face.style.rotate = "";
+    e.classList.remove("walking");
+  },
+  walk(e, pts, friend) {
+    const c = state.carte, face = $(".face", e), legs = [];
+    this.stopWalk(e);
+    for (let i = 1; i < pts.length; i++) legs.push(Math.max(1, Math.max(Math.abs(pts[i][0] - pts[i - 1][0]), Math.abs(pts[i][1] - pts[i - 1][1]))));          // a square a step, a diagonal too, as the rules count it
+    const len = legs.reduce((a, b) => a + b, 0), ms = Math.max(200, Math.min(2000, len / 6 * 1000)), t0 = performance.now();
+    e.classList.add("walking");
+    this.trail(pts, ms / 1000, friend);
+    const step = now => {
+      if (state.carte !== c && state.carte?.lieu !== c.lieu) return this.stopWalk(e);          // the party went somewhere else meanwhile
+      const k = Math.min(1, Math.max(0, now - t0) / ms);
+      let at = k * len, i = 0;
+      while (i < legs.length - 1 && at > legs[i]) { at -= legs[i]; i++; }
+      const f = legs[i] ? Math.min(1, at / legs[i]) : 1, a = pts[i], b = pts[i + 1];
+      const x = a[0] + (b[0] - a[0]) * f, y = a[1] + (b[1] - a[1]) * f, hop = Math.sin(Math.PI * f);
+      e._pos = [x, y];
+      e.style.left = (x + .5) / c.cols * 100 + "%"; e.style.top = (y + .5) / c.rows * 100 + "%";
+      face.style.translate = `0 ${(-hop * 12).toFixed(2)}%`;
+      face.style.rotate = `${(Math.sign(b[0] - a[0]) * hop * 7).toFixed(2)}deg`;
+      if (k < 1) e._walk = requestAnimationFrame(step);
+      else { this.stopWalk(e); this.place(e, { x: pts[pts.length - 1][0], y: pts[pts.length - 1][1] }); }
+    };
+    e._walk = requestAnimationFrame(step);
+  },
   tokens() {
     const c = state.carte, layer = $("#tokens"), seen = new Set(), hp = state.pv || {}, turn = turnView.rolling || shownTurn(), jump = this.jump;
     this.jump = false;
@@ -906,13 +1021,19 @@ const board = {
       $(".hp", e).hidden = !t.pj;
       $(".hp i", e).style.width = pct + "%";
       e.style.width = 100 / c.cols + "%";
-      if (e.at && (e.at[0] !== t.x || e.at[1] !== t.y)) {          // a walk takes time: about a third of a second per square, with a trail behind
-        const cells = Math.max(Math.abs(e.at[0] - t.x), Math.abs(e.at[1] - t.y)), time = Math.min(2.4, Math.max(0.7, cells * 0.32));
-        e.style.transitionDuration = (jump ? 0 : time) + "s";
-        if (!jump) this.trail(e.at, [t.x, t.y], time, t.pj);
+      let walking = false;
+      if (e.at && (e.at[0] !== t.x || e.at[1] !== t.y)) {          // a walk takes time, with a trail behind: along the way the server says, else straight
+        const from = e._pos ? e._pos.map(Math.round) : e.at, way = !jump && !matchMedia("(prefers-reduced-motion: reduce)").matches && this.way(from, t);
+        if (way) { walking = true; this.walk(e, way, t.pj); }
+        else {
+          this.stopWalk(e);
+          const cells = Math.max(Math.abs(e.at[0] - t.x), Math.abs(e.at[1] - t.y)), time = Math.min(2.4, Math.max(0.7, cells * 0.32));
+          e.style.transitionDuration = (jump ? 0 : time) + "s";
+          if (!jump) this.trail([e.at, [t.x, t.y]], time, t.pj);
+        }
       }
       e.at = [t.x, t.y];
-      this.place(e, t);
+      if (!walking && !e._walk) this.place(e, t);
     }
     for (const [name, e] of this.els) if (!seen.has(name)) {       // somebody leaves the map: fades out instead of vanishing
       this.els.delete(name);
@@ -1807,6 +1928,10 @@ function applyState(next) {
     const from = vfx.caster && board.pion(vfx.caster), o = from && [from.x + 0.5, from.y + 0.5];
     const near = o && area.cells.some(q => Math.hypot(q[0] + 0.5 - o[0], q[1] + 0.5 - o[1]) < 2.2);
     if (fx.area(area.cells, fx.theme(area.nom), near ? o : null, o || null)) audio.cue("sfx", "sort_magie");
+    if (fx.theme(area.nom) === "fire") {          // a fire filling an area lights the place as it spreads
+      const mid = area.cells.reduce((m, q) => [m[0] + (q[0] + .5) / area.cells.length, m[1] + (q[1] + .5) / area.cells.length], [0, 0]);
+      board.flash(mid, 1000, 2 + Math.sqrt(area.cells.length), 900);
+    }
   }
   applyState.area = areaKey;
   if (before.started && state.started) {
@@ -4236,3 +4361,4 @@ async function init() {
   };
 }
 init();
+document.addEventListener("visibilitychange", () => { if (!document.hidden && state.carte) board.light(); });

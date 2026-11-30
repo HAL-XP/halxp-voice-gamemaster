@@ -1,7 +1,7 @@
 # Sounds: provenance and licences
 
 Every sound was generated for this project; no third-party recording. Most were made with weights that allow any use.
-**8 of them were made with weights for NON-COMMERCIAL use only** (marked NC below): fine for playing at home, to be replaced
+**3 of them were made with weights for NON-COMMERCIAL use only** (marked NC below): fine for playing at home, to be replaced
 before any commercial use.
 
 | type | id | NC | engine and licence |
@@ -37,24 +37,24 @@ before any commercial use.
 | sfx | sort_magie |  | Generated with Stable Audio Open 1.0 (Stability AI Community License: free use incl. commercial under USD 1M annual revenue; output owned by the user) |
 | sfx | tonnerre | NC | Generated with AudioLDM2 large (CVSSP; weights CC-BY-NC-SA 4.0: NON-COMMERCIAL use only) |
 | sfx | verre_brise |  | Generated with Stable Audio Open 1.0 (Stability AI Community License: free use incl. commercial under USD 1M annual revenue; output owned by the user) |
-| music | combat | NC | Generated with MusicGen stereo large (Meta; weights CC-BY-NC 4.0: NON-COMMERCIAL use only) |
+| music | combat |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) (piece combat_b_ace, played as the main combat) |
 | music | combat_b_ace |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |
 | music | combat_epic |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |
 | music | combat_epic3 |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |
-| music | boss | NC | Generated with MusicGen stereo large (Meta; weights CC-BY-NC 4.0: NON-COMMERCIAL use only) |
+| music | boss |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) (piece boss_a, played as the main boss) |
 | music | boss_a |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |
 | music | boss_b |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |
 | music | boss_epic |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |
 | music | boss_epic2 |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |
 | music | boss_epic3 |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |
-| music | tension | NC | Generated with MusicGen stereo large (Meta; weights CC-BY-NC 4.0: NON-COMMERCIAL use only) |
+| music | tension |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) (piece tension_a, played as the main tension) |
 | music | tension_a |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |
 | music | tension_b |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |
 | music | tension_epic |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |
-| music | mystere | NC | Generated with MusicGen stereo large (Meta; weights CC-BY-NC 4.0: NON-COMMERCIAL use only) |
+| music | mystere |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) (piece mystere_epic, played as the main mystere) |
 | music | mystere_epic |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |
 | music | mystere_epic3 |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |
-| music | triste | NC | Generated with MusicGen stereo large (Meta; weights CC-BY-NC 4.0: NON-COMMERCIAL use only) |
+| music | triste |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) (piece triste_epic, played as the main triste) |
 | music | triste_epic |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |
 | music | triste_epic2 |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |
 | music | triste_epic3 |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |

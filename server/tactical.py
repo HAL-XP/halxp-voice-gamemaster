@@ -42,6 +42,9 @@ class Board:
         self.kept: dict[str, dict] = {}       # per place already visited in this game: its things as they were left
         self.alerts: list[str] = []           # what a move set off (somebody left an enemy's reach), told to the GM with the next note
         self.sprung: list[dict] = []          # traps that went off since the table last looked: {piege, objet, qui, pj, autres} (server/traps.py)
+        self.memory: dict[str, set] = {}      # fog of war on a lit map: per place, every square the party has had in sight in this game
+        self._sight: tuple = (None, None)     # (what the sight was worked out from, the squares in sight): worked out again only when that changes
+        self.walks: dict[str, list] = {}      # the way each token walked in the last move, square by square, so that every screen shows the same walk
 
     # ---- setup -------------------------------------------------------------------------------------------------
     @property
@@ -63,6 +66,7 @@ class Board:
         self.sprung = []
         self.place, self.map, self.tokens, self.effect = None, None, {}, None
         self.objects, self.kept = {}, {}
+        self.memory, self._sight, self.walks = {}, (None, None), {}
 
     # ---- things that change: chests, doors, trapdoors, levers, fires, furniture ------------------------------------
     def kinds(self) -> dict:
@@ -374,7 +378,18 @@ class Board:
         return min(zones, key=lambda n: max(abs(zones[n][0] - t["x"]), abs(zones[n][1] - t["y"])))
 
     # ---- GM and player moves -----------------------------------------------------------------------------------
+    def _walked(self, key: str, path, start: tuple[int, int]) -> None:
+        """Keep the way a token walked, cut where it stopped (a trap can stop it on its way)."""
+        tok = self.tokens[key]
+        end = (tok["x"], tok["y"])
+        path = [tuple(c) for c in path or []]
+        if end == start or not path or end not in path:
+            self.walks.pop(key, None)
+            return
+        self.walks[key] = [list(c) for c in path[:path.index(end) + 1]]
+
     def apply(self, patch: dict) -> None:
+        self.walks = {}
         place = patch.get("lieu")
         if place and (place != self.place or not self.map):
             self._enter(place)
@@ -420,7 +435,9 @@ class Board:
                 else:
                     path = self._route(key, lambda cx, cy: (cx, cy) == (x, y))
                 self._watch(tok, path)
+                start = (tok["x"], tok["y"])
                 tok["x"], tok["y"] = self._spring(tok, path) or (x, y)
+                self._walked(key, path, start)
             else:
                 self.tokens[key] = {"nom": str(p["nom"])[:40], "x": x, "y": y, "img": self._portrait(p["nom"], p.get("type")),
                                     "pj": False, "lamp": max(0, min(12, int(p.get("lumiere") or 0))), "cache": bool(p.get("cache")), "neutre": bool({key, _key(p.get("type") or "")} & set(self.catalog().get("neutres", [])))}
@@ -489,12 +506,72 @@ class Board:
         return cells
 
     # ---- what the players can see ---------------------------------------------------------------------------------
+    def _fog(self) -> bool:
+        """A lit place drawn on a grid hides what the party has no line of sight to (the dark places have their own night)."""
+        return bool(self.map and self.map.get("grille") and not self.map.get("sombre") and any(t["pj"] for t in self.tokens.values()))
+
+    def vision(self) -> set | None:
+        """The squares the party sees now on a lit map: those in a straight line from a character with no wall or shut door between
+        (the walls themselves show where one looks at them). Every square seen is remembered for the place. None when the place has no fog."""
+        if not self._fog():
+            return None
+        eyes = sorted({(t["x"], t["y"]) for t in self.tokens.values() if t["pj"] and not t.get("mort")})
+        shut = sorted((o["x"], o["y"], o["w"], o["h"]) for o in self.objects.values() if self._state(o).get("opaque"))
+        key = (self.place, tuple(eyes), tuple(shut))
+        if self._sight[0] == key:
+            return self._sight[1]
+        cols, rows = self.map["cols"], self.map["rows"]
+        opaque = {(x, y) for y in range(rows) for x in range(cols) if self._cell(x, y) == "#"}
+        opaque |= {(x, y) for x0, y0, w, h in shut for x in range(x0, x0 + w) for y in range(y0, y0 + h)}
+
+        def clear(x0, y0, x1, y1):          # the same line as _clear(), against the squares worked out once
+            n = max(abs(x1 - x0), abs(y1 - y0)) * 2
+            for i in range(1, n):
+                c = (round(x0 + (x1 - x0) * i / n), round(y0 + (y1 - y0) * i / n))
+                if c != (x0, y0) and c != (x1, y1) and c in opaque:
+                    return False
+            return True
+
+        seen = set(eyes)
+        for y in range(rows):
+            for x in range(cols):
+                if (x, y) not in seen and any(clear(ex, ey, x, y) for ex, ey in eyes):
+                    seen.add((x, y))
+        self._sight = (key, seen)
+        self.memory.setdefault(self.place, set()).update(seen)
+        return seen
+
+    @staticmethod
+    def _cell_runs(cells: set) -> list[list[int]]:
+        """Squares as rectangles one row high [x0, y, x1, y], for the screens."""
+        out = []
+        for x, y in sorted(cells, key=lambda c: (c[1], c[0])):
+            if out and out[-1][1] == y and out[-1][2] == x - 1:
+                out[-1][2] = x
+            else:
+                out.append([x, y, x, y])
+        return out
+
+    def _shown(self, key: str, t: dict, sight: set | None) -> dict:
+        """A token as the screens get it: with the way it just walked, from where the party could first see it (a walk out of sight stays unknown)."""
+        way = self.walks.get(key)
+        if not way:
+            return t
+        if sight is not None:
+            out = [i for i, c in enumerate(way) if tuple(c) not in sight]
+            way = way[out[-1] + 1:] if out else way
+        return {**t, "chemin": way} if len(way) > 1 else t
+
     def _seen(self, t: dict) -> bool:
-        """Hidden tokens stay hidden; in the dark, others are seen only within 12 m of a light (bright then dim)."""
+        """Hidden tokens stay hidden; in the dark, others are seen only within 12 m of a light (bright then dim); on a lit place with
+        fog, only on a square the party has in sight."""
         if t["pj"]:
             return True
         if t.get("cache"):
             return False
+        sight = self.vision()
+        if sight is not None:
+            return (t["x"], t["y"]) in sight
         if not self.map.get("sombre") or t.get("lamp"):
             return True
         if self.map.get("labyrinthe"):          # in a maze a light stops at the rock: seen only in a straight line from a light, with nothing opaque between
@@ -524,7 +601,10 @@ class Board:
             return False
         path = self._route(_key(name), lambda cx, cy: (cx, cy) == (x, y))
         self._watch(tok, path)
+        self.walks = {}
+        start = (tok["x"], tok["y"])
         tok["x"], tok["y"] = self._spring(tok, path or [(tok["x"], tok["y"]), (x, y)]) or (x, y)
+        self._walked(_key(name), path, start)
         return True
 
     # ---- traps (server/traps.py holds their rules) ------------------------------------------------------------------
@@ -662,11 +742,16 @@ class Board:
     def public(self) -> dict | None:
         if not self.map:
             return None
-        return {"lieu": self.place, "image": self.map["image"], "cols": self.map["cols"], "rows": self.map["rows"], "regard": self.facing(),
-                "sombre": bool(self.map.get("sombre")), "labyrinthe": bool(self.map.get("labyrinthe")), "pions": [t for t in self.tokens.values() if self._seen(t)],
+        sight = self.vision()
+        known = self.memory.get(self.place, set()) if sight is not None else None
+        # fog of war: what is in sight now and what was seen before, the same on every screen and after a reload; a thing never seen is not sent
+        fog = {"brume": True, "vue": self._cell_runs(sight), "vu": self._cell_runs(known)} if sight is not None else {"brume": False}
+        unknown = (lambda o: not any((x, y) in known for x in range(o["x"], o["x"] + o["w"]) for y in range(o["y"], o["y"] + o["h"]))) if known is not None else (lambda o: False)
+        return {"lieu": self.place, **fog, "image": self.map["image"], "cols": self.map["cols"], "rows": self.map["rows"], "regard": self.facing(),
+                "sombre": bool(self.map.get("sombre")), "labyrinthe": bool(self.map.get("labyrinthe")), "pions": [self._shown(k, t, sight) for k, t in self.tokens.items() if self._seen(t)],
                 "effet": self.effect and {k: self.effect[k] for k in ("nom", "forme", "cells")},
                 "objets": [{**{k: o[k] for k in ("nom", "genre", "x", "y", "w", "h", "etat", "angle", "dx", "dy", "echelle")}, "img": "decor/" + self._picture(o),
-                            "lumiere": self._state(o).get("lumiere", 0), "pivot": self._state(o).get("pivot", 0), "seuil": bool(self.kinds().get(o["genre"], {}).get("mur")), "peint": bool(o.get("peint")) and o["peint"] == o["etat"], "gestes": self._state(o).get("gestes", [])} for o in self.objects.values() if not o["cache"] and self._picture(o)],
+                            "lumiere": self._state(o).get("lumiere", 0), "pivot": self._state(o).get("pivot", 0), "seuil": bool(self.kinds().get(o["genre"], {}).get("mur")), "peint": bool(o.get("peint")) and o["peint"] == o["etat"], "gestes": self._state(o).get("gestes", [])} for o in self.objects.values() if not o["cache"] and self._picture(o) and not unknown(o)],
                 # for the previews on the players' screens: where nobody can stand, and which of those places also hide what is behind
                 # "lent": squares that cost double (something to climb on, water)
                 **({"bloque": self._runs("#x") + self._things_cells("bloque"), "murs": self._runs("#") + self._things_cells("opaque"), "lent": self._runs("o~") + self._things_cells("lent")}
@@ -681,7 +766,7 @@ class Board:
         parts = []
         for t in pcs + others:
             near = [f"{o['nom']} à {self.distance(t, o):g} m" for o in (others if t["pj"] else pcs)]
-            unseen = "" if self._seen(t) else (" [caché des joueurs]" if t.get("cache") else " [dans le noir, invisible des joueurs]")
+            unseen = "" if self._seen(t) else (" [caché des joueurs]" if t.get("cache") else " [hors de vue des joueurs]" if self._fog() else " [dans le noir, invisible des joueurs]")
             parts.append(f"{t['nom']}{' (corps, mort)' if t.get('mort') else ''} [{t['x']},{t['y']}] {self._zone_name(t)}{self._stands(t)}{unseen}" + (f" ({', '.join(near)})" if near else ""))
         if self.effect:
             parts.append(f"zone d'effet « {self.effect['nom']} » : touche " + (", ".join(self.effect["touches"]) or "personne"))

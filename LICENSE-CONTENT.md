@@ -13,7 +13,7 @@ It covers what was written, painted or generated for this project:
 You may share and adapt it for non-commercial use, giving credit ("halxp-voice-gamemaster, https://github.com/HAL-XP/halxp-voice-gamemaster") and sharing your
 adaptations under the same licence. Commercial use needs the maintainer's written permission (open an issue: https://github.com/HAL-XP/halxp-voice-gamemaster/issues)
 
-The code is under the GNU AGPL v3 (`LICENSE`); versions published before 30 November 2026 were released under the MIT licence.
+The code is under the GNU AGPL v3 (`LICENSE`).
 For a commercial licence of the code or the content, contact the maintainer by opening an issue: https://github.com/HAL-XP/halxp-voice-gamemaster/issues
 
 Not covered: the rules content of the SRD 5.2.1 (Creative Commons Attribution 4.0, see `NOTICE.md`), the code (GNU AGPL v3,

@@ -266,7 +266,9 @@ legend { padding: 0 8px; color: var(--fog); }
 #dice button { padding: 6px 0; }
 #log { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 #log li { display: grid; gap: 1px; }
-#log .who { font-weight: 600; color: var(--fog); font-size: .9rem; }
+#log .who { font-weight: 600; color: var(--fog); font-size: .9rem; display: flex; align-items: center; gap: 7px; }
+#log .who .face { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; flex: none; box-shadow: 0 0 0 1.5px rgba(239, 232, 216, .25); }
+#log .gm .who .face { box-shadow: 0 0 0 1.5px rgba(242, 181, 68, .6); }
 #log p { margin: 0; font: 400 1.08rem/1.45 var(--tale); }
 #log .npc p { font-style: italic; }
 #log .npc .who { color: var(--kelp); }
@@ -515,8 +517,8 @@ body.playing #voice, body.playing #thinking, body.playing:has(#ask:not([hidden])
 .token { transition: left .9s ease-in-out, top .9s ease-in-out, opacity .8s ease, transform .8s ease; }
 .token.gone { opacity: 0; transform: translate(-50%, -50%) scale(.4); pointer-events: none; }
 #trails { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-#trails line { stroke-width: .16; stroke-linecap: round; stroke-dasharray: .3 .3; animation: trail linear forwards; }
-#trails line.friend { stroke: var(--kelp); } #trails line.foe { stroke: var(--rust); }
+#trails line, #trails polyline { fill: none; stroke-width: .16; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: .3 .3; animation: trail linear forwards; }
+#trails .friend { stroke: var(--kelp); } #trails .foe { stroke: var(--rust); }
 @keyframes trail { 0% { opacity: 0; } 15% { opacity: .9; } 70% { opacity: .7; } 100% { opacity: 0; } }
 .fx { position: absolute; pointer-events: none; }
 .fx.arrive { inset: -10%; border-radius: 50%; border: 3px solid var(--bone); animation: ring .9s ease-out forwards; }
@@ -538,7 +540,7 @@ body.playing #voice, body.playing #thinking, body.playing:has(#ask:not([hidden])
 #turn-banner.show { animation: announce 2.2s ease forwards; }
 @keyframes announce { 0% { opacity: 0; transform: translate(-50%, -50%) scale(.85); } 12% { opacity: 1; transform: translate(-50%, -50%) scale(1); } 78% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -60%) scale(1); } }
 @media (min-width: 1101px) { body.playing #turn-banner { left: calc(50% - 170px); } body.playing.has-sheet #turn-banner { left: calc(50% - 12px); } }
-@media (prefers-reduced-motion: reduce) { .fx, #turn-banner.show, #trails line { animation-duration: .01s !important; } }
+@media (prefers-reduced-motion: reduce) { .fx, #turn-banner.show, #trails line, #trails polyline { animation-duration: .01s !important; } }
 
 /* ---- Bottom bar: dice on the left, speech in the middle, the fight on the right; subtitles stay inside the map ---- */
 #voice { padding: 8px 18px 10px; border-radius: 14px; background: radial-gradient(ellipse at center, rgba(6, 12, 16, .72), rgba(6, 12, 16, .5) 70%, rgba(6, 12, 16, 0)); }
@@ -1418,3 +1420,6 @@ body.demo #tokens .token .conds { font-size: .82rem; padding: 2px 9px 3px; }
 /* ---- demonstration of the effects: a button per effect under the map ---- */
 #demo-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 10px 14px 12px; background: rgba(7, 13, 16, .92); box-shadow: 0 -10px 18px -10px #000; }
 #demo-bar button { padding: 7px 12px; font-size: .9rem; }
+
+/* a token walking its way square by square (board.walk): its place is set at each frame, only its fading and turning still ease */
+#tokens .token.walking { transition: opacity .8s ease, transform .8s ease; }

@@ -104,7 +104,6 @@ changes, test on a scripted table first).
 - Code: GNU AGPL v3 (`LICENSE`). Anyone may use, change and share it; whoever runs a changed version for others, online
   included, must publish its source under the same licence. A commercial licence is available from the maintainer.
 - Original content (adventures, campaigns, maps, pictures, figurines, music): CC BY-NC-SA 4.0 (`LICENSE-CONTENT.md`).
-- Versions published before 30 November 2026 were MIT.
 - Rules content: SRD 5.2.1, Creative Commons Attribution 4.0 (`NOTICE.md`).
 - Pictures, maps and figurines were generated for this project (FLUX and TRELLIS through fal.ai); the adventures, the world and the
   characters are original.
