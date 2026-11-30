@@ -1,0 +1,32 @@
+# The fast tests (no server, no browser, no model, no network) on every push and pull request.
+name: tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  fast:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Install (without speech recognition, which no fast test uses)
+        run: |
+          grep -viE '^faster-whisper' requirements.txt > "$RUNNER_TEMP/requirements-ci.txt"
+          python -m pip install --upgrade pip
+          pip install -r "$RUNNER_TEMP/requirements-ci.txt"
+      - name: Fast tests
+        env:
+          PYTHONIOENCODING: utf-8
+        run: python tools/run_tests.py --fast

@@ -58,12 +58,21 @@ for adv in ids:
         check(f"[{adv}] the {len(named)} maps it hands out are maps of its world « {t.world.data['nom']} »", named and all(t.world._card(n) for n in named), str([n for n in named if not t.world._card(n)]))
         goes = sorted(set(re.findall(r'"voyage": \{"vers": "([^"]+)"\}', text)))
         t.world.known["lieux"] = list(t.world.data["lieux"]); t.world.known["routes"] = [r["id"] for r in t.world.data["routes"]]
+        put = re.search(r'\[MONDE\] \{"lieu": "([^"]+)"\}', text)        # a chapter of a campaign world says where it starts
+        if put:
+            t.world.apply({"lieu": put.group(1)})
         start = dict(t.world.party)
+        froms = [start] + [{"lieu": t.world.place(g)} for g in goes]    # and its journeys may go on from one another
         moved = []
         for g in goes:
-            t.world.party = dict(start)
-            t.world.apply({"voyage": {"vers": g}})
-            moved.append(t.world.party != start)
+            ok = False
+            for here in froms:
+                if here.get("lieu") == t.world.place(g):
+                    continue
+                t.world.party = dict(here)
+                t.world.apply({"voyage": {"vers": g}})
+                ok = ok or t.world.party.get("a") == t.world.place(g)
+            moved.append(ok)
         check(f"[{adv}] its journeys ({', '.join(goes) or 'none'}) leave from where the party starts", all(moved), str(moved))
         check(f"[{adv}] the picture of its world is there", (ROOT / "web" / t.world.data["image"].replace("/static/", "")).exists())
     follows = re.search(r"^Suite de : (.+)$", text, re.M)

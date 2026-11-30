@@ -56,7 +56,7 @@ Laisse les joueurs se piéger un peu (c'est drôle et ça fait peur), mais jamai
 
 ## La carte du monde
 
-Le groupe a la **Carte des Saisons** (et peut-être la **Carte du Comte**). La Cour est au centre de la forêt, à une nuit de marche de la Clairière des Cloches : `[MONDE] {"voyage": {"vers": "La Cour d'Automne"}}` au départ, puis `[MONDE] {"jour": 1}` à l'arrivée. Dehors, cette nuit, la forêt a traversé une lande de bruyère grise ; au matin, on voit au sud, très loin, une ligne de montagnes noires qui fument : les Hautes-Cendres. À la Cour, le temps est étrange : une heure dans le cercle de danse est une nuit dehors (voir la scène 2).
+Si le groupe n'est pas déjà à la Clairière des Cloches sur la carte du monde (partie neuve) : `[MONDE] {"lieu": "La Clairière des Cloches"}` avant tout. Le groupe a la **Carte des Saisons** (et peut-être la **Carte du Comte**). S'il n'a plus la première (partie neuve) : `[MONDE] {"carte": "Carte des Saisons"}`. La Cour est au centre de la forêt, à une nuit de marche de la Clairière des Cloches : `[MONDE] {"voyage": {"vers": "La Cour d'Automne"}}` au départ, puis `[MONDE] {"jour": 1}` à l'arrivée. Dehors, cette nuit, la forêt a traversé une lande de bruyère grise ; au matin, on voit au sud, très loin, une ligne de montagnes noires qui fument : les Hautes-Cendres. À la Cour, le temps est étrange : une heure dans le cercle de danse est une nuit dehors (voir la scène 2).
 
 ## Scène 1 — L'allée des érables (10 minutes)
 

@@ -34,7 +34,7 @@ C'est le final du tier 1 : un cambriolage, puis un combat, puis un procès. Lais
 ## Personnages non joueurs
 
 - **Ottilie Verrouard**, Chancelière des Clés. Cinquante ans, élégante, gantée de gris perle. Voix de velours, lente, d'une politesse parfaite, ne hausse jamais le ton. Tic : fait tourner à son doigt une bague de clés d'argent. Elle veut la braise, et elle a toujours un coup d'avance. Elle n'apparaît qu'au Conseil (scène 4). Profil **noble** (fiche « Noble ») pour ce qu'on voit d'elle ; c'est en vérité une magicienne, mais elle ne lance aucun sort en public. Type de pion « dame noble ».
-- **Lambert Grisaille**, greffier de la Chancellerie. « Navré, navré », et il renifle. Ce soir, il a peur, donc il est dangereux. Profil **espion** (fiche « Spy »). Type de pion « érudit ».
+- **Lambert Grisaille**, greffier de la Chancellerie. « Navré, navré », et il renifle. Ce soir, il a peur, donc il est dangereux. Profil **espion** (fiche « Spy »). Type de pion « erudit ».
 - **Sergent Mâchefer**, chef des gardes de la Chancellerie : un mur de muscles en cuirasse d'argent terni, qui mâche toujours quelque chose et ne finit jamais ses phrases. Il obéit à qui le paie. Profil **chef malfrat** (fiche « Tough Boss »). Type de pion « mercenaire ».
 - **Capitaine Mathurine Tourneclé**, du Guet (déjà connue). Quatre mots par phrase, le trousseau qui sonne. Profil **capitaine de la garde** (fiche « Guard Captain »). Type de pion « capitaine femme ».
 - **Escarbille**, la voleuse (déjà connue). Depuis qu'elle sait ce qu'elle est, elle a moins peur et plus de chagrin. Profil **espionne** (fiche « Spy »), elle ne frappe pas, elle résiste au feu. Type de pion « voleuse ».
@@ -47,7 +47,7 @@ C'est le final du tier 1 : un cambriolage, puis un combat, puis un procès. Lais
 
 ## La carte de la ville
 
-Le groupe a le Plan de Clavière, le Plan des Allumeurs et le Plan du Souffle. La Chancellerie est en haut de la Colline des Clés : `[MONDE] {"voyage": {"vers": "La Colline des Clés"}}` pour s'y rendre la nuit du coup ; `[MONDE] {"voyage": {"vers": "Place des Lanternes"}}` le lendemain pour le Conseil.
+Si le groupe n'est pas déjà à la Chapelle Froide sur la carte du monde (partie neuve) : `[MONDE] {"lieu": "La Chapelle Froide"}` avant tout. Le groupe a le Plan de Clavière, le Plan des Allumeurs et le Plan du Souffle. S'il ne les a plus (partie neuve) : `[MONDE] {"carte": "Plan de Clavière"}`, `[MONDE] {"carte": "Plan des Allumeurs"}`, `[MONDE] {"carte": "Plan du Souffle"}`. La Chancellerie est en haut de la Colline des Clés ; de la Chapelle, on y monte par les Cheminées et les conduits du Plan du Souffle : `[MONDE] {"voyage": {"vers": "Les Cheminées"}}`, puis `[MONDE] {"voyage": {"vers": "La Colline des Clés"}}` pour s'y rendre la nuit du coup ; `[MONDE] {"voyage": {"vers": "Place des Lanternes"}}` le lendemain pour le Conseil.
 
 ## Scène 1 — Le plan (20 minutes)
 

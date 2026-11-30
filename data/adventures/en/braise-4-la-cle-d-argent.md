@@ -34,7 +34,7 @@ This is the finale of tier 1: a heist, then a fight, then a trial. Let the playe
 ## Non-player characters
 
 - **Ottilie Verrouard**, Chancellor of the Chancery of Keys. Fifty, elegant, in pearl-grey gloves. Velvet voice, slow, perfectly polite, never raises her tone. Tic: twirls a ring of silver keys on her finger. She wants the Ember, and she is always one move ahead. She appears only at the Council (scene 4). Stat block **noble** (stat block "Noble") for what anyone sees of her; in truth she is a wizard, but she casts no spell in public. Token type « dame noble ».
-- **Lambert Grisaille**, clerk of the Chancery. "Sorry, so sorry," and he sniffs. Tonight he is afraid, which makes him dangerous. Stat block **spy** (stat block "Spy"). Token type « érudit ».
+- **Lambert Grisaille**, clerk of the Chancery. "Sorry, so sorry," and he sniffs. Tonight he is afraid, which makes him dangerous. Stat block **spy** (stat block "Spy"). Token type « erudit ».
 - **Sergeant Mâchefer**, head of the Chancery guards: a wall of muscle in a breastplate of tarnished silver, always chewing something, never finishing his sentences. He obeys whoever pays him. Stat block **tough boss** (stat block "Tough Boss"). Token type « mercenaire ».
 - **Captain Mathurine Tourneclé**, of the Watch (already known). Four words per sentence, the jingling key ring. Stat block **guard captain** (stat block "Guard Captain"). Token type « capitaine femme ».
 - **Escarbille**, the thief (already known). Since she learned what she is, she is less afraid and more sorrowful. Stat block **spy** (stat block "Spy"); she never strikes, and she resists fire. Token type « voleuse ».
@@ -47,7 +47,7 @@ This is the finale of tier 1: a heist, then a fight, then a trial. Let the playe
 
 ## The city map
 
-The party has the Plan of Clavière, the Lamplighters' Plan and the Plan of the Breath. The Chancery is at the top of Key Hill: `[MONDE] {"voyage": {"vers": "La Colline des Clés"}}` to get there on the night of the job; `[MONDE] {"voyage": {"vers": "Place des Lanternes"}}` the next day for the Council.
+If the party is not already at the Cold Chapel on the world map (new game): `[MONDE] {"lieu": "La Chapelle Froide"}` first. The party has the Plan of Clavière, the Lamplighters' Plan and the Plan of the Breath. If it no longer has them (new game): `[MONDE] {"carte": "Plan de Clavière"}`, `[MONDE] {"carte": "Plan des Allumeurs"}`, `[MONDE] {"carte": "Plan du Souffle"}`. The Chancery is at the top of Key Hill; from the Chapel, the way up goes through the Chimneys and the ducts of the Plan of the Breath: `[MONDE] {"voyage": {"vers": "Les Cheminées"}}`, then `[MONDE] {"voyage": {"vers": "La Colline des Clés"}}` to get there on the night of the job; `[MONDE] {"voyage": {"vers": "Place des Lanternes"}}` the next day for the Council.
 
 ## Scene 1 — The Plan (20 minutes)
 

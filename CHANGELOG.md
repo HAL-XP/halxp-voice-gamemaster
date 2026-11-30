@@ -2,6 +2,29 @@
 
 Newest first. Each entry is also a release on GitHub (Releases, on the right of the repository page).
 
+## 0.3.0 — 30 November 2026
+
+### Security
+- `POST /api/unlock` answered with the table master's code, and any code unlocked free editing of the sheets. Fixed: it checks the
+  code and returns nothing. Update if you run a table others can reach.
+
+### Adventures
+- Two high-level one-shots: *The Fall of High Dawn* (levels 10-12) and *The Dream of Orogrand* (15-17), with their maps.
+
+### Sound
+- **Music and ambiences in Settings**: every category grouped by family, saying when the game master plays it and in which
+  adventures; listen, switch pieces on or off, add your own files or YouTube links (Spotify and Deezer cannot be driven from a page).
+- **Dice you can hear land**: each bounce of the 3D dice plays a recorded knock at the moment of the impact, its strength matching
+  the blow, a different voice per die; a rolling sound follows the dice and stops with them.
+- More than fifty new ambiences, music pieces and sound effects (Stable Audio Open and ACE-Step, commercial use allowed).
+
+### At the table
+- Each line of the conversation log shows who speaks, with their face.
+
+### Tests
+- `python tools/run_tests.py` runs every test (fast ones, then browser tests on scripted tables, muted); GitHub runs the fast ones on
+  every push and pull request. Running them found and fixed several bugs (the unlock above, invitations naming no table, two texts).
+
 ## 0.2.0 — 30 November 2026
 
 ### New adventures

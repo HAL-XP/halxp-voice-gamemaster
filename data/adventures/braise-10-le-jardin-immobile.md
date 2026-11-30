@@ -45,11 +45,11 @@ La forêt arrive au pied des Hautes-Cendres. Cette nuit est la dernière où ell
 
 ## Lieux (identifiants pour `lieu`)
 
-`clairiere_des_cloches`, `jardin_immobile`, `pied_des_hautes_cendres` (sans carte : la fin se joue en narration, ou sur `clairiere_des_cloches` si tu veux poser les pions pour la fête)
+`clairiere_des_cloches`, `jardin_immobile` (le pied des Hautes-Cendres n'a pas de carte de combat : la fin se joue en narration, ou sur `clairiere_des_cloches` si tu veux poser les pions pour la fête)
 
 ## La carte du monde
 
-La forêt marche une dernière nuit : `[MONDE] {"jour": 1}` au début de la scène 1. Dehors, la lande de cendre s'arrête net contre les pentes noires des Hautes-Cendres, couvertes de verre qui brille sous la lune, et des fumées montent des cratères. Le Jardin Immobile est juste au-dessus de la lisière du sud, sur la première pente.
+Si le groupe n'est pas déjà au Cœur-de-Bois sur la carte du monde (partie neuve) : `[MONDE] {"lieu": "Le Cœur-de-Bois"}` avant tout. Si rien n'est connu, le groupe a encore ses deux cartes : `[MONDE] {"carte": "Carte des Saisons"}`, `[MONDE] {"carte": "Carte du Comte"}`. La forêt marche une dernière nuit : `[MONDE] {"jour": 1}` au début de la scène 1. Dehors, la lande de cendre s'arrête net contre les pentes noires des Hautes-Cendres, couvertes de verre qui brille sous la lune, et des fumées montent des cratères. Le Jardin Immobile est juste au-dessus de la lisière du sud, sur la première pente.
 - Par la route des Marcheurs : `[MONDE] {"voyage": {"vers": "Le Jardin Immobile"}}`.
 - Par le raccourci de la Carte du Comte : `[MONDE] {"voyage": {"vers": "Le Bois Noir"}}`, puis `[MONDE] {"voyage": {"vers": "Le Jardin Immobile"}}`.
 - À la fin : `[MONDE] {"voyage": {"vers": "Le Pied des Hautes-Cendres"}}`.
@@ -127,7 +127,7 @@ Quand le combat est fini, le jardin se réchauffe d'un coup. Les arbres de pierr
 
 ## Scène 4 — Le pied des Hautes-Cendres (20 minutes)
 
-Lieu `pied_des_hautes_cendres` (sans carte), ambiance `foret_jour`, musique `foret_theme`, puis `feerie`, puis `braise_theme`.
+Pas de carte de combat : narration (ou lieu `clairiere_des_cloches` pour poser les pions de la fête), ambiance `foret_jour`, musique `foret_theme`, puis `feerie`, puis `braise_theme`.
 
 Au matin, la forêt arrive au pied des Hautes-Cendres et s'arrête. Pour de bon : elle ne peut pas monter sur la cendre et le verre. Le Vieux Marcheur pose ses racines dans la cendre noire, lève la tête vers les fumées des cratères, et met une longue minute à dire : « Nous... sommes... arrivés. » Tout autour, d'un coup, les arbres s'enracinent avec un bruit énorme et doux, comme mille personnes qui s'assoient.
 

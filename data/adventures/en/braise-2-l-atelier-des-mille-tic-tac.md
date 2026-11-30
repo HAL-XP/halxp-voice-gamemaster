@@ -46,7 +46,7 @@ Clues in this chapter, one piece each: the glove comes from the Chancery; Mister
 
 ## The city map
 
-The party has the **Plan of Clavière** and the **Lamplighters' Plan**. The Chime is an hour's walk from the Cold Chapel in normal times, two hours when hiding: `[MONDE] {"voyage": {"vers": "Le Carillon"}}` at the start of scene 2.
+If the party is not already at the Cold Chapel on the world map (new game): `[MONDE] {"lieu": "La Chapelle Froide"}` first. The party has the **Plan of Clavière** and the **Lamplighters' Plan**. If it no longer has them (new game): `[MONDE] {"carte": "Plan de Clavière"}`, `[MONDE] {"carte": "Plan des Allumeurs"}`. The Chime is an hour's walk from the Cold Chapel in normal times, two hours when hiding: `[MONDE] {"voyage": {"vers": "Le Carillon"}}` at the start of scene 2.
 
 ## Scene 1 — The Cold Chapel (15 minutes)
 

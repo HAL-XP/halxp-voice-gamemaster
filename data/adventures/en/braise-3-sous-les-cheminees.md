@@ -34,7 +34,7 @@ Then Grisaille's men, who have followed the party, attack the kiln.
 - **Martel**, azer, guardian of the Ducts. A bronze dwarf with hair and beard of flame, hammer in hand. Voice like a cracked bell, speaks of himself in the third person, very old, very literal. Tic: taps his hammer on his palm before every answer. He wants to serve the Master and does not know the Master is being robbed. Stat block **azer sentinel** (stat block "Azer Sentinel").
 - **Escarbille**, the thief (already known). Here, at home, she is less cheeky and younger: she tidies her drawings away when people come in, she is ashamed of her hammock. Stat block **spy** (stat block "Spy"); she never strikes, and she resists fire. Token type « voleuse ».
 - **Pipette**, chief of the Lamplighters (already known). She knows where Escarbille lives. She will only tell people who have proved they mean her no harm. Token type « fillette ».
-- **Brother Cendrin**, priest of the Cold Chapel (already known). He can come to the kiln with the party, or hear the story afterward. Stat block **priest acolyte** (stat block "Priest Acolyte"). Token type « prêtre ».
+- **Brother Cendrin**, priest of the Cold Chapel (already known). He can come to the kiln with the party, or hear the story afterward. Stat block **priest acolyte** (stat block "Priest Acolyte"). Token type « pretre ».
 - **The Companions**: **Jacquot**, tall, red-haired and shy, and **Berthe**, a small woman with arms covered in old burns, who laughs at anything. Token types « forgeron » and « artisane ».
 - **Brosse**, leader of Grisaille's hired muscle (already known, if he is free; otherwise his sister **Brossette**, who also talks about herself in the plural). Stat block **tough** (stat block "Tough"). Token type « homme de main ».
 
@@ -44,7 +44,7 @@ Then Grisaille's men, who have followed the party, attack the kiln.
 
 ## The city map
 
-The Chimneys are next to the Cold Chapel, a quarter of an hour on foot: `[MONDE] {"voyage": {"vers": "Les Cheminées"}}`. At the end of the chapter, Martel or the ducts' logbook gives the party the **Plan of the Breath**, engraved on a brass plate: `[MONDE] {"carte": "Plan du Souffle"}`. It shows the ducts, the Chancery, and a round room under the Hill marked only with a circle of seven dots.
+If the party is not already at the Cold Chapel on the world map (new game): `[MONDE] {"lieu": "La Chapelle Froide"}` first. The Chimneys are next to the Cold Chapel, a quarter of an hour on foot: `[MONDE] {"voyage": {"vers": "Les Cheminées"}}`. At the end of the chapter, Martel or the ducts' logbook gives the party the **Plan of the Breath**, engraved on a brass plate: `[MONDE] {"carte": "Plan du Souffle"}`. It shows the ducts, the Chancery, and a round room under the Hill marked only with a circle of seven dots.
 
 ## Scene 1 — The Companions' Forge (25 minutes, fight)
 

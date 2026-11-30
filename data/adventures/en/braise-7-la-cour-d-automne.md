@@ -56,7 +56,7 @@ Let the players trap themselves a little (it is funny and scary), but never in s
 
 ## The world map
 
-The party has the **Map of Seasons** (and perhaps the Count's Map). The Court is at the centre of the forest, one night's walk from the Clearing of Bells: `[MONDE] {"voyage": {"vers": "La Cour d'Automne"}}` on departure, then `[MONDE] {"jour": 1}` on arrival. Outside, tonight, the forest crossed a moor of grey heather; in the morning, far to the south, you can see a line of black mountains smoking: the Ashen Heights. At the Court, time is strange: an hour in the dancing ring is a whole night outside (see scene 2).
+If the party is not already at the Clearing of Bells on the world map (new game): `[MONDE] {"lieu": "La Clairière des Cloches"}` first. The party has the **Map of Seasons** (and perhaps the Count's Map). If it no longer has the first (new game): `[MONDE] {"carte": "Carte des Saisons"}`. The Court is at the centre of the forest, one night's walk from the Clearing of Bells: `[MONDE] {"voyage": {"vers": "La Cour d'Automne"}}` on departure, then `[MONDE] {"jour": 1}` on arrival. Outside, tonight, the forest crossed a moor of grey heather; in the morning, far to the south, you can see a line of black mountains smoking: the Ashen Heights. At the Court, time is strange: an hour in the dancing ring is a whole night outside (see scene 2).
 
 ## Scene 1 — The Avenue of Maples (10 minutes)
 

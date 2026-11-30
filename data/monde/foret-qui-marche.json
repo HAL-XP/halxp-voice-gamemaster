@@ -254,6 +254,60 @@
    "genre": "sentier",
    "trace": [],
    "note": "sur la cendre noire, hors de la forêt"
+  },
+  {
+   "id": "ferme-village",
+   "de": "ferme",
+   "a": "village",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [],
+   "note": "les sentiers que la forêt laisse ouverts aux amis ; Tiloup les connaît"
+  },
+  {
+   "id": "creux-cloches",
+   "de": "creux",
+   "a": "cloches",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [],
+   "note": "une demi-journée, entre les hêtres"
+  },
+  {
+   "id": "chene-labyrinthe",
+   "de": "chene",
+   "a": "labyrinthe",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [],
+   "note": "une heure, sous les racines du Vieux Marcheur"
+  },
+  {
+   "id": "labyrinthe-camp",
+   "de": "labyrinthe",
+   "a": "camp",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [],
+   "note": "en contournant le Cœur-de-Bois"
+  },
+  {
+   "id": "coeur-jardin",
+   "de": "coeur",
+   "a": "jardin",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [],
+   "note": "la route des Marcheurs : la racine-pont du Vieux Marcheur par-dessus la cendre"
+  },
+  {
+   "id": "bois_noir-jardin",
+   "de": "bois_noir",
+   "a": "jardin",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [],
+   "note": "le raccourci de la Carte du Comte, qui tourne en rond"
   }
  ],
  "cartes": {
@@ -281,7 +335,10 @@
     "cloches-cour",
     "cour-chene",
     "cour-labyrinthe",
-    "labyrinthe-coeur"
+    "labyrinthe-coeur",
+    "ferme-village",
+    "creux-cloches",
+    "chene-labyrinthe"
    ],
    "note": "L'intérieur de la forêt, et où chaque lieu sera demain par rapport au dehors."
   },
@@ -292,19 +349,21 @@
     "gue",
     "bois_noir",
     "coeur",
-    "cour"
+    "cour",
+    "jardin"
    ],
    "routes": [
     "gue-bois_noir",
     "bois_noir-coeur",
-    "cloches-cour"
+    "cloches-cour",
+    "bois_noir-jardin"
    ],
    "note": "Un raccourci du Gué au Cœur-de-Bois par le Bois Noir.",
    "faux": "le raccourci mène tout droit au repaire de Sinople, le jeune dragon vert, dans le Bois Noir"
   }
  },
  "depart": {
-  "lieu": "lisiere",
+  "lieu": "claviere",
   "cartes": []
  }
 }

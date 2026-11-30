@@ -18,7 +18,7 @@ Independent project, not affiliated with Wizards of the Coast.
 
 **▶ [Watch the one-minute demo](https://hal-xp.github.io/halxp-voice-gamemaster/screenshots/demo.mp4)** (sound on: voices, music, dice).
 
-🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: 0.2.0, 30 November 2026: The Ember Beneath, five one-shots, traps, fog of war, jumps).
+🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: 0.3.0: security fix, music and ambience settings, dice you can hear land, two high-level one-shots).
 
 ⭐ **Star the repository to follow it**: we keep adding content (adventures, maps, traps, interactive objects) and fixing bugs
 as our own table plays.

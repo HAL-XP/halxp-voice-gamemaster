@@ -45,11 +45,11 @@ The forest is arriving at the foot of the Ashen Heights. Tonight is the last nig
 
 ## Places (identifiers for `lieu`)
 
-`clairiere_des_cloches`, `jardin_immobile`, `pied_des_hautes_cendres` (no map: the ending is played in narration, or on `clairiere_des_cloches` if you want to place tokens for the feast)
+`clairiere_des_cloches`, `jardin_immobile` (the foot of the Ashen Heights has no battle map: the ending is played in narration, or on `clairiere_des_cloches` if you want to place tokens for the feast)
 
 ## The World Map
 
-The forest walks one last night: `[MONDE] {"jour": 1}` at the start of scene 1. Outside, the ash moor ends sharply against the black slopes of the Ashen Heights, covered in glass that glitters in the moonlight, with smoke rising from the craters. The Still Garden is just above the southern edge, on the first slope.
+If the party is not already at the Heartwood on the world map (new game): `[MONDE] {"lieu": "Le Cœur-de-Bois"}` first. If nothing is known, the party still has both maps: `[MONDE] {"carte": "Carte des Saisons"}`, `[MONDE] {"carte": "Carte du Comte"}`. The forest walks one last night: `[MONDE] {"jour": 1}` at the start of scene 1. Outside, the ash moor ends sharply against the black slopes of the Ashen Heights, covered in glass that glitters in the moonlight, with smoke rising from the craters. The Still Garden is just above the southern edge, on the first slope.
 - By the Walkers' road: `[MONDE] {"voyage": {"vers": "Le Jardin Immobile"}}`.
 - By the Grey Count's shortcut: `[MONDE] {"voyage": {"vers": "Le Bois Noir"}}`, then `[MONDE] {"voyage": {"vers": "Le Jardin Immobile"}}`.
 - At the end: `[MONDE] {"voyage": {"vers": "Le Pied des Hautes-Cendres"}}`.
@@ -127,7 +127,7 @@ When the fight is over, the garden warms all at once. The stone trees shed their
 
 ## Scene 4 — The Foot of the Ashen Heights (20 minutes)
 
-Place `pied_des_hautes_cendres` (no map), ambiance `foret_jour`, music `foret_theme`, then `feerie`, then `braise_theme`.
+No battle map: narration (or place `clairiere_des_cloches` to put down tokens for the feast), ambiance `foret_jour`, music `foret_theme`, then `feerie`, then `braise_theme`.
 
 In the morning the forest reaches the foot of the Ashen Heights and stops. For good: it cannot climb onto the ash and glass. The Old Walker sets his roots into the black ash, raises his head toward the craters' smoke, and takes a long minute to say: "We... have... arrived." All around, at once, the trees take root with a huge, soft sound, like a thousand people sitting down.
 

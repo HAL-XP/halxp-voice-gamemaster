@@ -34,7 +34,7 @@ Puis les hommes de Grisaille, qui ont suivi le groupe, attaquent le four.
 - **Martel**, azer, gardien des Conduits. Un nain de bronze aux cheveux et à la barbe de flammes, marteau en main. Voix de cloche fêlée, parle de lui à la troisième personne, très vieux, très littéral. Tic : frappe son marteau sur sa paume avant chaque réponse. Il veut servir le Maître et ne sait pas qu'on le vole. Profil **azer sentinelle** (fiche « Azer Sentinel »).
 - **Escarbille**, la voleuse (déjà connue). Ici, chez elle, elle est moins gouailleuse et plus jeune : elle range ses dessins quand on entre, elle a honte de son hamac. Profil **espionne** (fiche « Spy »), elle ne frappe pas, elle résiste au feu. Type de pion « voleuse ».
 - **Pipette**, cheffe des Allumeurs (déjà connue). Elle sait où vit Escarbille. Elle ne le dira qu'à des gens qui ont prouvé qu'ils ne lui veulent pas de mal. Type de pion « fillette ».
-- **Frère Cendrin**, prêtre de la Chapelle Froide (déjà connu). Il peut venir au four avec le groupe, ou recevoir l'histoire après. Profil **prêtre acolyte** (fiche « Priest Acolyte »). Type de pion « prêtre ».
+- **Frère Cendrin**, prêtre de la Chapelle Froide (déjà connu). Il peut venir au four avec le groupe, ou recevoir l'histoire après. Profil **prêtre acolyte** (fiche « Priest Acolyte »). Type de pion « pretre ».
 - **Les Compagnons** : **Jacquot**, grand roux timide, et **Berthe**, petite femme aux bras couverts de brûlures anciennes, qui rit pour un rien. Types de pion « forgeron » et « artisane ».
 - **Brosse**, chef des hommes de main de Grisaille (déjà connu, s'il est libre ; sinon, sa sœur **Brossette**, qui parle aussi au pluriel). Profil **malfrat** (fiche « Tough »). Type de pion « homme de main ».
 
@@ -44,7 +44,7 @@ Puis les hommes de Grisaille, qui ont suivi le groupe, attaquent le four.
 
 ## La carte de la ville
 
-Les Cheminées sont à côté de la Chapelle Froide, un quart d'heure à pied : `[MONDE] {"voyage": {"vers": "Les Cheminées"}}`. À la fin du chapitre, Martel ou le carnet des conduits donne au groupe le **Plan du Souffle**, gravé sur une plaque de laiton : `[MONDE] {"carte": "Plan du Souffle"}`. Il montre les conduits, la Chancellerie, et une salle ronde sous la Colline marquée seulement d'un cercle de sept points.
+Si le groupe n'est pas déjà à la Chapelle Froide sur la carte du monde (partie neuve) : `[MONDE] {"lieu": "La Chapelle Froide"}` avant tout. Les Cheminées sont à côté de la Chapelle Froide, un quart d'heure à pied : `[MONDE] {"voyage": {"vers": "Les Cheminées"}}`. À la fin du chapitre, Martel ou le carnet des conduits donne au groupe le **Plan du Souffle**, gravé sur une plaque de laiton : `[MONDE] {"carte": "Plan du Souffle"}`. Il montre les conduits, la Chancellerie, et une salle ronde sous la Colline marquée seulement d'un cercle de sept points.
 
 ## Scène 1 — La forge des Compagnons (25 minutes, combat)
 

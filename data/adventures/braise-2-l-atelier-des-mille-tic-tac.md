@@ -33,10 +33,10 @@ Indices de ce chapitre, un morceau chacun : le gant vient de la Chancellerie ; M
 
 - **Dame Philomène Rouage**, maîtresse horlogère, quatre-vingts ans, petite, voûtée, lunettes à trois verres. Parle en mesure, avec des pauses. Tic : compte « tic... tac... » entre deux phrases. Elle ne fait confiance à personne, encore moins à des visages d'affiche, mais elle aime qu'on respecte le travail bien fait. Elle veut qu'on ne touche pas à ses horloges. Type de pion « vieille femme ».
 - **Pipette**, onze ans, cheffe des Allumeurs (déjà connue). « T'inquiète, j'connais un passage. » Elle aide le groupe, mais si on veut faire du mal à Escarbille, elle se fâche et s'en va. Type de pion « fillette ».
-- **Frère Cendrin**, prêtre de la Chapelle Froide (déjà connu). Répond à côté, puis dit une chose juste. Type de pion « prêtre ».
+- **Frère Cendrin**, prêtre de la Chapelle Froide (déjà connu). Répond à côté, puis dit une chose juste. Type de pion « pretre ».
 - **Gaspard le Matou**, couvreur (déjà connu). « Mmmh... par en haut, c'est plus court. » Une tourte par personne transportée. Type de pion « artisan ».
 - **Escarbille**, la voleuse (déjà connue). Gouailleuse, rieuse, souffle sur ses doigts quand elle a peur. Ce soir, elle est plus grave : elle a rêvé que le vieux pleurait. Profil **espionne** (fiche « Spy »), elle ne frappe pas, elle résiste au feu. Type de pion « voleuse ».
-- **Lambert Grisaille**, greffier de la Chancellerie (déjà connu). « Navré, navré. » Il ne vient pas en personne ce soir ; il attend dans un fiacre au bas du Carillon (scène 5). Profil **espion** (fiche « Spy »). Type de pion « érudit ».
+- **Lambert Grisaille**, greffier de la Chancellerie (déjà connu). « Navré, navré. » Il ne vient pas en personne ce soir ; il attend dans un fiacre au bas du Carillon (scène 5). Profil **espion** (fiche « Spy »). Type de pion « erudit ».
 - **Monsieur Bouton**, l'homoncule aux yeux de nacre (déjà connu). Il couine. Profil **homoncule** (fiche « Homunculus »).
 - **Brosse**, le chef des hommes de main de Grisaille ce soir : un colosse chauve qui parle de lui au pluriel (« On est pas content »). Profil **malfrat** (fiche « Tough »). Type de pion « homme de main ».
 
@@ -46,7 +46,7 @@ Indices de ce chapitre, un morceau chacun : le gant vient de la Chancellerie ; M
 
 ## La carte de la ville
 
-Le groupe a le **Plan de Clavière** et le **Plan des Allumeurs**. Le Carillon est à une heure à pied de la Chapelle Froide en temps normal, deux heures en se cachant : `[MONDE] {"voyage": {"vers": "Le Carillon"}}` au départ de la scène 2.
+Si le groupe n'est pas déjà à la Chapelle Froide sur la carte du monde (partie neuve) : `[MONDE] {"lieu": "La Chapelle Froide"}` avant tout. Le groupe a le **Plan de Clavière** et le **Plan des Allumeurs**. S'il ne les a plus (partie neuve) : `[MONDE] {"carte": "Plan de Clavière"}`, `[MONDE] {"carte": "Plan des Allumeurs"}`. Le Carillon est à une heure à pied de la Chapelle Froide en temps normal, deux heures en se cachant : `[MONDE] {"voyage": {"vers": "Le Carillon"}}` au départ de la scène 2.
 
 ## Scène 1 — La Chapelle Froide (15 minutes)
 

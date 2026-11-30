@@ -37,8 +37,12 @@ const HIT = {                         // what is hit: below `min` it is only a d
   wall:  { min: 0.15, ref: 6,   weight: 0.72, pitch: 0.82 },          // the dice fly fast across the map but hit its frame on the slant
   die:   { min: 0.2,  ref: 6,   weight: 0.66, pitch: 1.28 },
 };
+/* Recorded knocks (audio/sfx/des/, AudioTracks, Stable Audio Open): one blow per file, numbered from the softest to the hardest.
+   With them a knock is a real die on a real table; until they are loaded (or if they fail), the knock is made from noise as before. */
+const PACK = { bois: 12, dede: 8, bord: 6, d4: 6, roule: 2 };
+const RATE = { 4: 1.25, 6: 1, 8: 1.06, 10: 0.96, 12: 0.9, 20: 0.8, 100: 0.86 };          // a bigger die sounds a little lower
 const rattle = {
-  ctx: null, buf: null, loading: null, log: [], voices: [], scrape: null,
+  ctx: null, buf: null, loading: null, log: [], voices: [], scrape: null, pack: null, packing: null,
   wake() {
     try {
       this.ctx ||= new (window.AudioContext || window.webkitAudioContext)();
@@ -46,7 +50,29 @@ const rattle = {
       this.loading ||= fetch("/audio/sfx/des.mp3").then(r => r.arrayBuffer()).then(b => new Promise((ok, ko) => this.ctx.decodeAudioData(b, ok, ko)))
         .then(b => { this.buf = b; }).catch(() => { this.loading = null; });
       this.chain(this.ctx);
+      this.packing ||= this.loadPack(this.ctx);
     } catch { /* no audio context: the plain sound element is used */ }
+  },
+  loadPack(ctx) {
+    const get = name => fetch(`/audio/sfx/des/${name}.ogg`).then(r => { if (!r.ok) throw new Error(name); return r.arrayBuffer(); })
+      .then(b => new Promise((ok, ko) => ctx.decodeAudioData(b, ok, ko)));
+    const jobs = Object.entries(PACK).map(([kind, n]) => Promise.all(Array.from({ length: n }, (_, i) => get(`${kind}_${i + 1}`))).then(list => [kind, list]));
+    return Promise.all(jobs).then(all => { this.pack = Object.fromEntries(all); this.note({ pack: true }); })
+      .catch(() => { this.packing = null; this.note({ pack: false }); });
+  },
+  /* A recorded knock: the take of that surface whose strength matches the blow, a little higher or lower each time. */
+  sample(ctx, t, d, what, speed, x, other, into, gain, hard) {
+    const kind = what === "die" ? "dede" : what === "wall" ? "bord" : +d === 4 ? "d4" : "bois", list = this.pack[kind];
+    const pick = Math.max(0, Math.min(list.length - 1, Math.round(hard * (list.length - 1) + (Math.random() * 2 - 1))));
+    const src = ctx.createBufferSource(), vg = ctx.createGain(), rnd = (a, z) => a + Math.random() * (z - a);
+    src.buffer = list[pick];
+    src.playbackRate.value = (RATE[d] || 1) * (other ? ((RATE[other] || 1) + (RATE[d] || 1)) / 2 / (RATE[d] || 1) : 1) * rnd(0.95, 1.05);
+    vg.gain.value = Math.min(1.4, gain * 1.6 * rnd(0.9, 1.1));
+    src.connect(vg).connect(this.pan(ctx, x, into || this.chain(ctx).bus));
+    src.start(t);
+    const dur = src.buffer.duration / src.playbackRate.value;
+    const cut = at => { vg.gain.setValueAtTime(vg.gain.value, at); vg.gain.linearRampToValueAtTime(0, at + 0.004); try { src.stop(at + 0.005); } catch { /* over */ } };
+    return { gain, dur, cut, take: `${kind}_${pick + 1}` };
   },
   on() { return typeof audio !== "undefined" && !audio.silent && this.ctx?.state === "running"; },
   note(e) { this.log.push(e); if (this.log.length > 600) this.log.splice(0, 200); },          // what was played, for the tests
@@ -87,6 +113,7 @@ const rattle = {
     const h = HIT[what], b = BODY[d] || BODY[6], o = other && (BODY[other] || BODY[6]), gain = this.loudness(d, what, speed);
     if (!gain) return { gain: 0 };
     const hard = Math.max(0, Math.min(1, (speed - h.min) / (h.ref - h.min))), srcs = [];
+    if (this.pack && this.pack.bois) return this.sample(ctx, t, d, what, speed, x, other, into, gain, hard);
     const { noise } = this.chain(ctx), rnd = (a, z) => a + Math.random() * (z - a), vg = ctx.createGain(), out = vg;
     vg.connect(this.pan(ctx, x, into || this.chain(ctx).bus));
     const pitch = h.pitch * rnd(0.9, 1.1) * (1 + 0.08 * hard), dur = Math.max(b.decay / 2.2, b.ring / 2.5) * 1.25 * 7 + 0.012;          // until it is 60 dB down
@@ -139,6 +166,7 @@ const rattle = {
       }
       const k = this.knock(ctx, t, h.d, h.what, h.speed, h.x, h.other);
       e.end = t + k.dur;
+      if (k.take) e.take = k.take;
       this.voices.push({ end: e.end, gain, cut: k.cut, e });
       e.voices = this.voices.length;
     }
@@ -149,13 +177,14 @@ const rattle = {
     if (!this.scrape) {
       if (over || !this.on()) return;
       const src = ctx.createBufferSource(), hp = ctx.createBiquadFilter(), band = ctx.createBiquadFilter(), g = ctx.createGain();
-      src.buffer = this.chain(ctx).noise[0]; src.loop = true;
-      hp.type = "highpass"; hp.frequency.value = 500; band.type = "bandpass"; band.frequency.value = 1500; band.Q.value = 0.7; g.gain.value = 0;
+      const rec = this.pack?.roule;
+      src.buffer = rec ? rec[Math.floor(Math.random() * rec.length)] : this.chain(ctx).noise[0]; src.loop = true;
+      hp.type = "highpass"; hp.frequency.value = rec ? 120 : 500; band.type = rec ? "peaking" : "bandpass"; band.frequency.value = 1500; band.Q.value = 0.7; g.gain.value = 0;
       const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null, bus = this.chain(ctx).bus;
       if (pan) pan.connect(bus);
       src.connect(hp).connect(band).connect(g).connect(pan || bus);
       src.start(ctx.currentTime, Math.random());
-      this.scrape = { src, band, g, pan };
+      this.scrape = { src, band, g, pan, rec: !!rec };
     }
     const s = this.scrape, now = ctx.currentTime;
     let sum = 0, at = 0;
@@ -164,9 +193,10 @@ const rattle = {
       const v = Math.hypot(die.vel[0], die.vel[1]), w = (BODY[die.d] || BODY[6]).level * Math.min(1, v / 2.5) ** 1.3;
       sum += w; at += w * die.pos[0];
     }
-    const target = over ? 0 : Math.min(0.16, 0.085 * sum);
+    const target = over ? 0 : Math.min(s.rec ? 0.5 : 0.16, (s.rec ? 0.3 : 0.085) * sum);          // a recorded roll is quieter by itself than raw noise
     s.g.gain.setTargetAtTime(target, now, target < s.last ? 0.07 : 0.03);
-    s.band.frequency.setTargetAtTime(900 + 1600 * Math.min(1, sum), now, 0.05);
+    if (s.rec) s.src.playbackRate.setTargetAtTime(0.85 + 0.35 * Math.min(1, sum), now, 0.05);
+    else s.band.frequency.setTargetAtTime(900 + 1600 * Math.min(1, sum), now, 0.05);
     if (s.pan && sum > 0) s.pan.pan.setTargetAtTime(Math.max(-0.8, Math.min(0.8, (at / sum - 0.5) * 1.5)), now, 0.05);
     if (target !== s.last) this.note({ scrape: Math.round(target * 1e4) / 1e4, now, perf: performance.now(), moving: set.filter(d => !d.stopped).length });
     s.last = target;

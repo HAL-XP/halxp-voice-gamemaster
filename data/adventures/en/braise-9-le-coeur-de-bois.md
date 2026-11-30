@@ -62,7 +62,7 @@ Do not let Escarbille die, whatever the dice do. She falls, she barely breathes,
 
 ## The World Map
 
-The party has the Walkers' **Map of Seasons**: the Company's Camp and the Heartwood sit side by side on it, an hour's walk apart. Leaving the Root Labyrinth, `[MONDE] {"voyage": {"vers": "Le Camp de la Compagnie"}}` if the party goes to the camp first, or `[MONDE] {"voyage": {"vers": "Le Cœur-de-Bois"}}` if it goes straight to the Heartwood. Tonight the forest does not walk: it stands still and tense, like an animal smelling smoke. No `[MONDE] {"jour": 1}` before the end of the chapter.
+If the party is not already at the Root Labyrinth on the world map (new game): `[MONDE] {"lieu": "Le Labyrinthe des Racines"}` first. If it no longer has the map (new game): `[MONDE] {"carte": "Carte des Saisons"}`. The party has the Walkers' **Map of Seasons**: the Company's Camp and the Heartwood sit side by side on it, an hour's walk apart. Leaving the Root Labyrinth, `[MONDE] {"voyage": {"vers": "Le Camp de la Compagnie"}}` if the party goes to the camp first, or `[MONDE] {"voyage": {"vers": "Le Cœur-de-Bois"}}` if it goes straight to the Heartwood. Tonight the forest does not walk: it stands still and tense, like an animal smelling smoke. No `[MONDE] {"jour": 1}` before the end of the chapter.
 
 ## Scene 1 — The Company's Camp (35 minutes)
 
