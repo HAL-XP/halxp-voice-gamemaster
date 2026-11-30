@@ -164,7 +164,8 @@ def spring(state: dict, event: dict, level: int, lang: str, turn_no: int, rng=ra
     if not trap:
         return []
     pcs, others = event.get("pj", []), event.get("autres", [])
-    head = f"PIÈGE : {event.get('objet') or trap['nom']} ({trap['nom']}) se déclenche" + (f" sous {event['qui']}" if event.get("qui") else "")
+    head = (f"PIÈGE : {event['qui']} tombe dans {event.get('objet') or trap['nom']} ({trap['nom']}), déjà ouverte" if event.get("ouverte") and event.get("qui") else
+            f"PIÈGE : {event.get('objet') or trap['nom']} ({trap['nom']}) se déclenche" + (f" sous {event['qui']}" if event.get("qui") else ""))
     if not pcs and not others:
         return [head + " ; personne n'est pris dedans."]
     lines = [head + " : " + ", ".join(pcs + others) + (" pris dedans." if len(pcs + others) > 1 else " est pris dedans.")]
@@ -177,11 +178,16 @@ def spring(state: dict, event: dict, level: int, lang: str, turn_no: int, rng=ra
             lines.append(f"La table a demandé à {name} une sauvegarde de {save['carac']} DD {dc(trap, level)} ; elle appliquera le résultat elle-même.")
         else:          # a fall: no save
             n, words = _apply_damage(state, trap, level, name, False, rng)
+            event.setdefault("degats", {})[name] = n
             lines.append(f"{name} tombe dans la fosse ({trap['profondeur_m'][tier(level)]:g} m) : {n} dégâts ({words}). {trap.get('apres', '')}".strip())
     for name in others:
         if save:
             lines.append(f"{name} (ta créature) : sauvegarde de {save['carac']} DD {dc(trap, level)} ; ratée : {damage_words(trap, level)}"
                          + (f", {trap['rate'].lower()}" if trap.get("rate") else "") + (" ; réussie : moitié." if trap.get("moitie") else " ; réussie : rien.") + " Lance-la toi-même.")
+        elif event.get("roule"):          # pushed in by a character (server/shove.py): the table rolls the fall for the GM's creature too
+            n, words = _apply_damage(state, trap, level, name, False, rng)
+            event.setdefault("degats", {})[name] = n
+            lines.append(f"{name} (ta créature) tombe dans la fosse ({trap['profondeur_m'][tier(level)]:g} m) : {n} dégâts ({words}), lancés par la table, à terre.")
         else:
             lines.append(f"{name} (ta créature) tombe dans la fosse : {damage_words(trap, level)}, à lancer toi-même.")
     if trap.get("apres") and save:

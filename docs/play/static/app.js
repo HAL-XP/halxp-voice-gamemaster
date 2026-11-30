@@ -1808,6 +1808,14 @@ function basicsMenu(c) {             // the list itself, above the bar; each lin
       el("b", { textContent: a.nom }), el("small", { className: "cost " + cost, textContent: a.mouvement ? t("fight.basic_jump_cost") : economy.NAMES[cost] }), el("span", { textContent: effet }));
     b.dataset.id = a.id;
     b.onclick = () => {
+      if (a.id === "bousculer" && !PROJECTOR && state.carte && board.pion(c.nom)) {          // on the map: aim it like an attack; the bar then offers to push or to knock down, the table does it
+        if (board.aiming) board.cancelAim();
+        const action = { kind: "attack", name: a.nom, shove: true };
+        basicsOpen = false; who = c.nom; renderWho();
+        scout.armed = { key: "basic:bousculer", who: c.nom, action, fire: null }; scout.shown = action;
+        scout.draw(); renderTray(); renderSheet();
+        return;
+      }
       if (!a.mouvement) economy.spend(c.nom, cost, swing);
       if (a.id === "foncer") economy.used[c.nom].dash = (economy.used[c.nom].dash || 0) + 1;
       basicsOpen = false; who = c.nom; renderWho();
@@ -1817,6 +1825,42 @@ function basicsMenu(c) {             // the list itself, above the bar; each lin
     };
     return b;
   }), ...(climbs.can(c) ? climbs.buttons(c.nom) : []));          // down the ladder, up the drainpipe: it costs movement, the table moves the character
+}
+/* Shove chosen on the map: the bar over the map asks what to do with the target if its save fails, push it 1.5 m or knock it Prone.
+   The server rolls the save, moves the token or lays it down, and tells the GM (server/shove.py); one attack of the Attack action is spent here. */
+const shoveSent = {};            // per character, its economy before the last shove, given back if the table refuses it
+function shoveDock(c, ready) {
+  const drop = () => { scout.armed = null; scout.shown = null; scout.draw(); renderTray(); renderSheet(); };
+  const me = board.pion(c.nom), aim = target && board.pion(target), swing = { kind: "attack" };
+  const v = aim && aim.nom !== c.nom ? scout.verdict(ready.action, c) : null;
+  const gone = outOfTurn(c, "action") ? notYours(c) : !aim || aim.nom === c.nom ? t("fight.choose_target_first") : aim.mort ? t("fight.shove_body")
+    : !me || scout.metres(me, aim) > 1.5 ? t("fight.shove_reach") : state.combat && !economy.has(c.nom, "action", swing) ? t("economy.spent_no_action", {action: economy.NAMES.action}) : "";
+  const go = (choix, label) => {
+    const b = el("button", { type: "button", className: "confirm-go shove-" + choix, disabled: !!gone }, el("b", { textContent: label }));
+    b.dataset.choix = choix;
+    b.onclick = () => {
+      shoveSent[c.nom] = JSON.parse(JSON.stringify(economy.used[c.nom] || {}));
+      economy.spend(c.nom, "action", swing);
+      audio.unlock(); send({ type: "shove", nom: c.nom, cible: target, choix });
+      drop();
+    };
+    return b;
+  };
+  const no = el("button", { type: "button", className: "confirm-no", textContent: t("misc.cancel") });
+  no.onclick = drop;
+  const end = aim && me && !gone ? scout.shove(me, aim, 1.5) : null;
+  return el("div", { className: "confirm shove" },
+    el("div", { className: "confirm-what" }, el("b", { textContent: rn(ready.action.name) + (aim ? t("fight.on_target", {target}) : "") }),
+      el("small", { className: gone ? "verdict warn" : "muted", textContent: gone || t("fight.shove_how", {dc: shoveDC(c)}) + (end ? " " + t("fight.shove_push_end", {end: end.note}) : "") }),
+      ...(v && v.cls === "no" && !gone ? [el("small", { className: "verdict no", textContent: v.text })] : [])),
+    el("span", { className: "confirm-row" }, go("pousser", t("fight.shove_push", {dist: L10N.len(1.5)})), go("terre", t("fight.shove_prone")), no));
+}
+function shoveRefused(m) {           // the table would not do it (too big, out of reach): the attack is given back and the screen says why
+  if (shoveSent[m.nom]) economy.used[m.nom] = shoveSent[m.nom];
+  delete shoveSent[m.nom];
+  const why = { too_big: t("fight.shove_too_big"), reach: t("fight.shove_reach"), target: t("fight.shove_body") }[m.refused] || t("fight.shove_refused");
+  addLine("error", t("misc.problem"), why, 0, Date.now());
+  renderTray();
 }
 function renderTray() {
   const tray = $("#tray"), side = $("#turn-box"), c = device.mine().find(x => x.nom === who);
@@ -1849,7 +1893,8 @@ function renderTray() {
   const dock = $("#act-dock");
   document.body.classList.toggle("docked", !!ready);
   dock.hidden = !ready;
-  if (ready) {                         // an attack or a spell was chosen: it is thrown only from here, over the map, away from the end of the turn
+  if (ready && ready.action.shove) dock.replaceChildren(shoveDock(c, ready));          // Shove: push or knock down, the table rolls and moves
+  else if (ready) {                    // an attack or a spell was chosen: it is thrown only from here, over the map, away from the end of the turn
     const strike = state.combat && ready.action.kind === "attack" && !(mineNow && mineNow.nom === c.nom);          // a blow outside one's turn is an opportunity attack: it takes the reaction
     const v = scout.verdict(ready.action, c), spell = ready.action.kind === "spell", cost = strike ? "reaction" : economy.cost(ready.action);
     const go = el("button", { type: "button", className: "confirm-go" }, el("b", { textContent: spell ? t("spells.cast") : strike ? t("fight.oppy_attack") : t("fight.attack") }));
@@ -1904,6 +1949,7 @@ function renderTray() {
   for (const b of whoBox.children) b.classList.toggle("now", !!(turnView.rolling || turn) && fold(b.textContent) === fold(turnView.rolling || turn));
 }
 /* ---------- Before acting: reach, line of sight, where a walk can go, where a shove ends ---------- */
+const TRAP_KINDS = ["fosse cachée", "fosse à pieux", "plafond piégé", "filet piégé", "statue de feu", "fléchettes empoisonnées", "aiguille empoisonnée", "rocher roulant"];          // data/objets_carte.json, the kinds with "piege"
 const scout = {
   shown: null,          // the attack or spell being looked at: {kind: "attack" | "spell", name, detail}
   armed: null,          // the attack or spell chosen and not yet thrown: {key, who, action, fire}; the bar asks to confirm it
@@ -1921,6 +1967,7 @@ const scout = {
   foes() { return (state.carte?.pions || []).filter(p => !p.pj && !p.neutre); },
   reach(action) {       // metres: {melee, normal, long, ranged, self, push}
     const num = t => parseFloat(String(t).replace(",", "."));
+    if (action.shove) return { melee: 1.5, normal: 1.5, long: 1.5, ranged: false, push: 1.5 };          // Shove: an unarmed strike, in contact; the table pushes 1.5 m
     if (action.kind === "attack") {
       const item = catalog.find(i => i.genre === "arme" && fold(i.nom) === fold(action.name)), props = fold(item?.proprietes || "");
       const far = /(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)\s*m/.exec(item?.proprietes || ""), ranged = props.includes("munitions");
@@ -1944,15 +1991,17 @@ const scout = {
     if (d <= r.long) return { cls: "warn", text: t("board.verdict_long_range") };
     return { cls: "no", text: t("board.too_far", {dist: L10N.len(d - r.long)}) };
   },
-  shove(me, aim, metres) {      // where a pushed creature ends: straight away from the pusher, stopped by a wall, lost over an edge
-    const dx = Math.sign(aim.x - me.x), dy = Math.sign(aim.y - me.y);
+  shove(me, aim, metres) {      // where a pushed creature ends: straight away from the pusher, stopped by a wall or somebody, lost over an edge, onto a trap. The same as the server's (server/tactical.py Board.shove)
+    const dx = Math.sign(aim.x - me.x), dy = Math.sign(aim.y - me.y), c = state.carte;
     let x = aim.x, y = aim.y, note = "";
     for (let i = 0; i < Math.round(metres / METRES); i++) {
-      const nx = x + dx, ny = y + dy;
-      if (this.wall(nx, ny) || nx < 0 || ny < 0 || nx >= state.carte.cols || ny >= state.carte.rows) { note = t("board.hits_obstacle"); break; }
-      if ((state.carte.pions || []).some(p => p.x === nx && p.y === ny)) { note = t("board.stopped_by"); break; }
+      const nx = x + dx, ny = y + dy, edge = this.inside(c.vide, nx, ny);
+      if (nx < 0 || ny < 0 || nx >= c.cols || ny >= c.rows || this.wall(nx, ny) || (this.blocked(nx, ny) && !edge)) { note = t("board.hits_obstacle"); break; }
+      if ((c.pions || []).some(p => p.x === nx && p.y === ny && !p.mort && p.nom !== aim.nom)) { note = t("board.stopped_by"); break; }          // one is pushed over a body
       x = nx; y = ny;
-      if (this.blocked(x, y)) { note = t("board.falls_off"); break; }
+      if (edge) { note = t("board.falls_off"); break; }
+      const pit = (c.objets || []).find(o => TRAP_KINDS.includes(o.genre) && (o.etat === "armé" || (o.etat === "déclenché" && /^fosse/.test(o.genre))) && x >= o.x && x < o.x + (o.w || 1) && y >= o.y && y < o.y + (o.h || 1));
+      if (pit) { note = t("board.onto_trap", {thing: rn(pit.nom)}); break; }
     }
     return { x, y, note: note || t("board.pushed", {dist: L10N.num(this.metres({ x, y }, aim))}) };
   },
@@ -2616,6 +2665,7 @@ function connect() {
       $("#log").replaceChildren(); $("#start").disabled = false; $("#voice").hidden = true; $("#roll").replaceChildren(); $("#roll").hidden = true;
     }
     else if (m.type === "thinking") $("#thinking").hidden = !m.on;
+    else if (m.type === "shove" && m.refused) shoveRefused(m);
     else if (m.type === "error") { addLine("error", t("misc.problem"), serverText(m), 0, m.ts); $("#mic-status").textContent = serverText(m); }
   };
 }

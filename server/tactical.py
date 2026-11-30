@@ -7,6 +7,7 @@ import zlib
 import heapq
 from contextlib import contextmanager
 import json
+import random
 import os
 import unicodedata
 from pathlib import Path
@@ -14,6 +15,7 @@ from pathlib import Path
 from . import traps, treasure
 
 METRES_PER_CELL = 1.5
+VOID_FALL_M = 9               # a creature shoved into the void of a map that says nothing of its depth: a fall of 9 m (3d6)
 
 
 def _cell_of(v) -> list[int] | None:
@@ -274,6 +276,9 @@ class Board:
             self.kept[other] = lv["objects"]
         self.levels = {}
         self.map = self._load(place)
+        if self.map and self.map.get("variantes"):          # the same place painted several ways: one picture per visit, the grid is the same
+            shown = [self.map["image"]] + [v for v in self.map["variantes"] if (self.art_dir / v).exists()]
+            self.map = {**self.map, "image": random.choice(shown)}
         self.place = place
         self.tokens = {}
         self.alerts = []
@@ -722,6 +727,54 @@ class Board:
         tok["x"], tok["y"] = self._spring(tok, path or [(tok["x"], tok["y"]), (x, y)]) or (x, y)
         self._walked(_key(name), path, start)
         return True
+
+    def shove(self, pusher: str, target: str) -> dict:
+        """A failed save against a Shove: the target goes one square (1.5 m) straight away from the pusher, the same square the players'
+        screens preview (web/app.js scout.shove). A wall, a shut door or anything that blocks: it does not move. Somebody standing
+        there (a body is stepped over): it does not move. The void: it goes over the edge, a fall of the height of the map's jump
+        there ("saut" link), else of the map's "vide_m", else VOID_FALL_M; a creature of the GM leaves the map, a character holds on
+        at the edge. An armed trap there goes off under it (self.sprung), an open pit makes it fall. Returns {"how": "moved",
+        "obstacle", "occupied", "void", "edge", "trap", "pit", "x", "y", "fall": metres, "line": for the GM}."""
+        with self._at(self.where(pusher)):
+            me, it = self.tokens.get(_key(pusher)), self.tokens.get(_key(target))
+            if not me or not it:
+                return {"how": "none", "line": ""}
+            dx, dy = (it["x"] > me["x"]) - (it["x"] < me["x"]), (it["y"] > me["y"]) - (it["y"] < me["y"])
+            x0, y0, nx, ny = it["x"], it["y"], it["x"] + dx, it["y"] + dy
+            name, out = it["nom"], {"x": it["x"], "y": it["y"]}
+            inside = 0 <= nx < self.map["cols"] and 0 <= ny < self.map["rows"]
+            if not inside or self._cell(nx, ny) == "#" or any(self._state(o).get("bloque") for o in self._things_at(nx, ny)):
+                return {**out, "how": "obstacle", "line": f"{name} heurte un obstacle derrière lui et ne bouge pas, en [{x0},{y0}]."}
+            if self._taken(nx, ny, _key(target)):
+                return {**out, "how": "occupied", "line": f"quelqu'un se tient derrière {name} : il ne bouge pas, en [{x0},{y0}]."}
+            if self._cell(nx, ny) == "x":
+                link = next((k for k in self.links() if k.get("moyen") == "saut" and (nx, ny) in {tuple(c) for c in k["cells"]}), None)
+                try:
+                    metres = float((link or {}).get("hauteur") or self.map.get("vide_m") or VOID_FALL_M)
+                except (TypeError, ValueError):
+                    metres = VOID_FALL_M
+                if it["pj"]:
+                    return {**out, "how": "edge", "line": f"{name} bascule au bord du vide mais s'y agrippe : il reste en [{x0},{y0}]."}
+                del self.tokens[_key(target)]
+                self.walks.pop(_key(target), None)
+                return {"how": "void", "x": nx, "y": ny, "fall": metres,
+                        "line": f"{name} passe par-dessus le bord, en [{nx},{ny}], et tombe dans le vide ({metres:g} m) : son pion quitte la carte."}
+            it["x"], it["y"] = nx, ny
+            self.walks, self.leaps = {_key(target): [[x0, y0], [nx, ny]]}, set()
+            line = f"{name} est repoussé de [{x0},{y0}] à [{nx},{ny}]."
+            for o in self._things_at(nx, ny):
+                kind = self._trap(o)
+                trap = traps.catalog().get(kind or "")
+                if not trap:
+                    continue
+                if o["etat"] == "armé" and not o.get("manuel") and trap["declencheur"] != "serrure":          # pushed onto it: no stepping over a wire
+                    self._fire(o, name, (nx, ny))
+                    return {"how": "trap", "x": nx, "y": ny, "line": line + f" Il atterrit sur « {o['nom']} », qui se déclenche."}
+                if o["etat"] == "déclenché" and trap["cible"] == "chute":          # the pit is open: it falls in, as if it had just opened
+                    self.sprung.append({"piege": kind, "objet": o["nom"], "qui": name, "ouverte": True,
+                                        "pj": [name] if it["pj"] else [], "autres": [] if it["pj"] else [name]})
+                    return {"how": "pit", "x": nx, "y": ny, "line": line + f" Il tombe dans « {o['nom']} », déjà ouverte."}
+            return {"how": "moved", "x": nx, "y": ny, "line": line}
 
     # ---- places linked to each other: a ladder down to the street, a drainpipe, a jump into the alley ------------------
     # A map may list "liens": squares from which one goes to another map, and the square one lands on there:

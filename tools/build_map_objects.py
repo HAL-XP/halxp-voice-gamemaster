@@ -438,7 +438,7 @@ OBJECTS = {
         thing("planche", "corde", (7, 2), peint=True, note="une planche jetée sur la ruelle ; Acrobaties 10 pour y courir ; raté, chute de trois mètres sur un appentis (un dé six)"),
         thing("tuiles neuves", "fosse cachée", (12, 8), note="un puits de lumière bouché d'une bâche goudronnée, chute de trois mètres dans un grenier ; indice : tuiles d'une autre couleur, aucun pigeon dessus (Perception 12) ; Gaspard le sait"),
         thing("filet du Matou", "filet piégé", (18, 10), note="un fil à la cheville, un filet à pigeons roulé au-dessus (Perception 11) ; on peut y faire passer les poursuivants"),
-        thing("nid de Gaspard", "couchage", (19, 12), taille=(3, 2), peint=True),
+        thing("nid de Gaspard", "couchage", (19, 11), taille=(3, 3), peint=True),
         thing("pigeonnier", "caisse", (10, 4)),
         thing("pigeonnier du sud", "caisse", (14, 13), variante="b"),
         thing("échelle de la cour", "echelle", (1, 15)),

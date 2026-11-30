@@ -21,7 +21,7 @@ from fastapi import FastAPI, Form, HTTPException, Request, UploadFile, WebSocket
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from . import names, accounts, backup, balance, content, engines, rules, studio, tables, traps, treasure, tts
+from . import names, accounts, backup, balance, content, engines, rules, shove, studio, tables, traps, treasure, tts
 from .brain import Brain, ask as brain_ask
 from .lights import Lights
 from .campaign import Campaigns
@@ -398,6 +398,30 @@ class Table:
         await self.send({"type": "state", "state": self.state}, log=False)
         if res.get("ok") and not res.get("ask"):
             self.told_climb(lines)
+
+    async def shove(self, ws: WebSocket, name: str, target: str, choice: str) -> None:
+        """A player's Shove (server/shove.py): the table rolls the target's save, shows it like any roll, pushes the token or lays it
+        Prone, rolls what a fall or a trap does, and tells the GM: at once outside a fight, with the next message in one."""
+        sheet = next((s for s in self.board.pcs if s.get("nom") == name), None)
+        if not sheet or not self.board.active:
+            return
+        before = {"pv": dict(self.state.get("pv") or {}), "combat": self.state.get("combat")}
+        beast_of = lambda n: self.bestiary.find(self.foe_sheets.get(token_key(n), "")) or self.bestiary.find(n)          # noqa: E731
+        res = shove.resolve(self.board, self.state, sheet, target, choice, beast_of, self.foes, self.lang, self.turn_no)
+        if not res.get("ok"):
+            await ws.send_json({"type": "shove", "nom": name, "refused": res.get("reason"), "size": res.get("size")})
+            return
+        lines = res["lines"] + rules.on_state(self.state, before, self.turn_no, self.war_casters(), self.lang)
+        self.note({"type": "shove", "who": name, "target": target, "choice": choice, "how": res.get("how"), "roll": res["roll"]})
+        self.seq += 1
+        await self.send({"type": "dice", "seq": self.seq, "roll": res["roll"]})
+        self.state["carte"] = self.board.public()
+        self.seq += 1
+        await self.send({"type": "state", "state": self.state, "seq": self.seq}, log=False)          # the token moves once the die is seen
+        self.rule_notes += lines
+        if self.state.get("started") and not self.state.get("combat"):
+            asyncio.create_task(self.play("(Hors jeu, carte : un personnage vient d'en bousculer un autre. Raconte-le en une ou deux phrases, d'après les règles "
+                                          "tenues par la table ci-dessous : ne relance rien, la table a déjà lancé la sauvegarde, déplacé le pion et lancé la chute.)", who=None))
 
     def told_climb(self, lines: list[str]) -> None:
         """The GM hears of a climb: at once outside a fight (it narrates it, or what it sets off), else with the next message."""
@@ -2063,6 +2087,12 @@ async def ws_endpoint(ws: WebSocket):
                 name = str(msg.get("nom", ""))
                 if name in table.devices.get(ws, {}).get("seat", []) and (not turn or turn == name):
                     await table.climb(name, msg.get("lien"), msg.get("case"))
+            elif kind == "shove":
+                # Shove: a character of this screen, outside a fight or on its own turn, pushes or knocks down somebody in contact
+                turn = (table.state.get("combat") or {}).get("tour")
+                name = str(msg.get("nom", ""))
+                if name in table.devices.get(ws, {}).get("seat", []) and (not turn or turn == name):
+                    await table.shove(ws, name, str(msg.get("cible", ""))[:40], str(msg.get("choix", "")))
             elif kind == "aim":
                 # a player aims a spell's area: previews go back to that screen only, a confirmed area is placed for everyone
                 caster, target = str(msg.get("origine", ""))[:40], msg.get("cible")

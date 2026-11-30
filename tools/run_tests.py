@@ -60,6 +60,8 @@ FAST = {
     "bench/route_test.py": [],
     "bench/rules_test.py": [],
     "bench/settle_test.py": [],
+    "bench/shove_test.py": [],
+    "bench/map_variants_test.py": [],
     "bench/sheet_lock_test.py": [],
     "bench/test_brain_parse.py": [],
     "bench/test_fog.py": [],
@@ -148,6 +150,7 @@ BROWSER = [
     B("tools/test_units_e2e.py", script="tools/test_units_script.txt", chars=E2E),
     B("tools/test_leap_e2e.py", script="tools/test_leap_script.txt", chars=E2E),
     B("tools/test_climb_e2e.py", script="tools/test_climb_script.txt", chars=E2E),
+    B("tools/test_shove_e2e.py", script="tools/test_shove_script.txt", chars=E2E),
     B("tools/test_music_e2e.py", script="tools/test_music_script.txt", chars=E2E),          # Settings → Music is being redesigned (30 Nov): a failure here may be that work
 ]
 
@@ -291,9 +294,14 @@ def kill(proc):
 def start_table(port, env_extra=None, script=None, log=None):
     """A scripted test table as tools/test_server.sh makes it, on this port. Returns the process once /api/health answers."""
     CHARS.mkdir(parents=True, exist_ok=True)
+    # The pieces a test added as the table's own (tools/test_music_e2e.py: a file, a YouTube link) do not outlive it: left over,
+    # the next table would play them (a YouTube bed has no file: bench/audio_test.py cannot check it).
+    (ROOT / "runtime" / "test" / "musiques_perso.json").unlink(missing_ok=True)
+    shutil.rmtree(ROOT / "runtime" / "test" / "musique_perso", ignore_errors=True)
     env = {**os.environ, "DND_EDIT": "free", "DND_PORT": str(port), "DND_CHARS": "runtime/test/characters",
            "DND_TABLES_DIR": "runtime/test/tables", "DND_VOICE_NOTES": "runtime/test/voix_avis.json",
-           "DND_MUSIC": "runtime/test/music", "DND_MUSIC_NOTES": "runtime/test/musiques_avis.json",
+           "DND_MUSIC_NOTES": "runtime/test/musiques_avis.json",          # the house's music is read from audio/music, as tools/test_server.sh does;
+           "DND_MUSIC_OWN_DIR": "runtime/test/musique_perso",          # the table's own files go here, never into the family's data/musique_perso
            "DND_TTS": "off", "DND_LIGHTS": "off", "DND_ART": "off", "DND_ENGINE": "script", "PYTHONIOENCODING": "utf-8"}
     env.pop("DND_SCRIPT", None)
     env.update(env_extra or {})

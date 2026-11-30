@@ -3,3 +3,4 @@ Second paint, 30 Nov 2026, tools/repaint_toits.py (the first, tools/gen_braise_a
 2. FLUX Fill touches (fal-ai/flux-pro/v1/fill): the plank across the west alley (row 2), the nest emptied of the sleeper the paint put in it, three skylights.
 3. The newer tiles over the hidden pit (13,6)-(14,7): the paint's own tiles made brighter (repaint_toits.py newtiles).
 Then data/maps/toits_de_claviere.json fitted to the picture (the inn yard in the middle is void, chimneys moved). Candidates and contact sheets in runtime/toits/.
+4. Gaspard's nest redone as a thief's hideout (1 Dec 2026, owner's request): fal-ai/flux-pro/v1/fill over (1160,660)-(1432,920), prompt FILL['hideout2'] of repaint_toits.py (candidate nid_e; others nid_a..nid_f in runtime/toits/).

@@ -2,6 +2,12 @@
  "cols": 24,
  "rows": 16,
  "image": "map_toits_de_claviere.jpg",
+ "variantes": [
+  "map_toits_de_claviere_b.jpg",
+  "map_toits_de_claviere_c.jpg",
+  "map_toits_de_claviere_d.jpg",
+  "map_toits_de_claviere_f.jpg"
+ ],
  "sombre": true,
  "arrivee": "haut de l'échelle",
  "description": "Les toits de Clavière, vus de haut, avant l'aube : trois pâtés de maisons aux toits de tuiles rouges séparés par deux ruelles (le vide), une planche jetée sur la ruelle de l'ouest tout au nord, de grosses cheminées de briques, quelques lucarnes allumées, des pigeons ; au milieu, la cour d'une auberge éclairée de deux lanternes, trois étages plus bas ; à l'est, un pignon qui tombe d'un étage sur un toit plus bas, la cheminée du Matou, et plus bas sur le toit, le nid de Gaspard.",
@@ -154,7 +160,7 @@
    "note": "terrain difficile"
   },
   {
-   "nom": "nid de Gaspard, brindilles et couvertures",
+   "nom": "nid de Gaspard : une bâche tendue contre une souche de cheminée, une paillasse, une caisse, des babioles volées",
    "cases": [
     [
      18,
