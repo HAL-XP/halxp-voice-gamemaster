@@ -78,6 +78,8 @@
       this.s = w / map.cols;
       return true;
     },
+    /* When what was just let loose strikes (a missile in flight, a blade being swung): the wound it causes waits for it (web/app.js earlyHits). */
+    lands(seconds) { this.landsAt = Math.max(this.landsAt || 0, performance.now() + seconds * 1000); },
     note(kind, theme) {
       this.log.push({ kind, theme, at: performance.now() }); if (this.log.length > 60) this.log.shift();
       if (kind === "struck" || kind === "heal" || kind === "shield") return;
@@ -87,7 +89,7 @@
     struck(at, name) {
       if (!this.ready()) return false;
       const [a, b, c] = THEMES[name] || THEMES.arcane, x = at[0], y = at[1];
-      this.flash(at, b, 1.2, 0.25); this.ring(at, b, 0.75, 0.4, 0.08);
+      if (performance.now() - (this.landsAt || -1e9) > 1500) { this.flash(at, b, 1.2, 0.25); this.ring(at, b, 0.75, 0.4, 0.08); }          // right after its missile's own burst, no second burst: only the matter that clings
       this.add({ d: 1.6, tick: k => {
         const heat = k < 0.65 ? 1 : (1 - k) / 0.35;
         if (name === "fire") {
@@ -426,6 +428,7 @@
       const len = kind === "bolt" ? 0.7 : kind === "javelin" ? 1.4 : kind === "blade" ? 0.55 : 1.05, dx = to[0] - from[0], dy = to[1] - from[1], ang = Math.atan2(dy, dx), at = [from[0], from[1]];
       const ux = dx / (far || 1), uy = dy / (far || 1), pull = kind === "blade" ? 1.2 : 1.36, draw = pull * 1000 / (pull * 1000 + ms);          // the share of the time spent drawing back
       let spin = 0;
+      this.lands(pull + ms / 1000);
       this.add({ d: pull + ms / 1000, tick: (k, dt) => {
           if (k < draw) { const q = k / draw, back = 0.32 * (1 - (1 - q) * (1 - q)), shake = q > 0.6 ? rnd(-0.012, 0.012) : 0; at[0] = from[0] - ux * back - uy * shake; at[1] = from[1] - uy * back + ux * shake; return; }      // held back, trembling
           const e = (k - draw) / (1 - draw); at[0] = from[0] + dx * e; at[1] = from[1] + dy * e - Math.sin(Math.PI * e) * Math.min(0.5, far * 0.05); spin += dt * 26;
@@ -472,6 +475,7 @@
       const [a, b, c] = THEMES[name] || THEMES.arcane, far = Math.hypot(to[0] - from[0], to[1] - from[1]), ms = Math.max(pace > 80 ? 380 : 220, Math.min(pace > 80 ? 1150 : 640, far * pace));
       const dx = to[0] - from[0], dy = to[1] - from[1], ux = dx / (far || 1), uy = dy / (far || 1), at = [from[0], from[1]], tail = [];
       if (lead) this.add({ wait: delay, d: 0.01, done: () => this.charge(from, name, lead, power) });
+      this.lands(delay + lead + ms / 1000);
       this.add({ wait: delay + lead, d: ms / 1000,
         tick: k => { const e = k < 0.25 ? k * k * 2 : 0.125 + (k - 0.25) * 1.1667, side = Math.sin(Math.PI * e) * bend;          // it leaves slowly, then flies
           at[0] = from[0] + dx * e - uy * side; at[1] = from[1] + dy * e + ux * side;
@@ -585,7 +589,7 @@
     /* ---- blows at arm's length ---- */
     melee(kind, from, to, arm = null) {
       this.note(kind, "weapon");
-      if (arm) { const wait = this.swing(arm, from, to, arm === "fist" ? 1.6 : 0.8); this.add({ wait, d: 0.01, done: () => this.blow(kind, from, to) }); }
+      if (arm) { const wait = this.swing(arm, from, to, arm === "fist" ? 1.6 : 0.8); this.lands(wait); this.add({ wait, d: 0.01, done: () => this.blow(kind, from, to) }); }
       else this.blow(kind, from, to);
     },
     blow(kind, from, to) {

@@ -181,7 +181,7 @@ const audio = {
       this.waiting = setTimeout(() => { this.waiting = null; this.advance(); }, state.combat ? 1300 : 350);
       return;
     }
-    if (item.type === "say") this.lastDie = null;
+    if (item.type === "say") { this.lastDie = null; this.earlyHits(this.next); }
     if (this.silent) {                      // no sound on this screen
       if (performance.now() - (this.ledAt ?? -1e9) < 180000) {          // another screen plays the voice: the subtitle waits for it, line by line (see beat)
         if (this.heard === this.next) { markSpeaking(this.next, true); this.waiting = setTimeout(() => { this.waiting = null; this.finish(); }, 45000); }
@@ -208,6 +208,31 @@ const audio = {
     this.duck(true);
     a.onended = a.onerror = () => this.finish();
     a.play().catch(() => this.finish());
+  },
+  /* A blow lands as its sentence begins: the GM writes the wounds ([ETAT] pv) after telling them, so the lost hit points that come
+     next in this reply (before another die) are shown a moment after the line starts, not after the whole telling. Only the hit points:
+     a death, a move or a new turn still wait for their place in the story. */
+  earlyHits(seq) {
+    for (const k of [...this.timeline.keys()].filter(k => k > seq).sort((a, b) => a - b)) {
+      const it = this.timeline.get(k);
+      if (it.type === "dice") return;
+      if (it.type !== "state") continue;
+      const pv = it.state.pv || {}, cur = state.pv || {};
+      const hurt = Object.keys(pv).filter(n => cur[n] && pv[n] && Number.isFinite(pv[n].pv) && pv[n].pv < cur[n].pv);
+      if (!hurt.length) continue;          // a map change or a turn before the wounds: look further
+      const show = () => {
+        const flying = (window.fx?.landsAt || 0) - performance.now();          // a missile still in the air, a blade still swinging: the wound waits for the blow
+        if (flying > 0) return void setTimeout(show, flying + 120);
+        const now = state.pv || {};
+        if (!hurt.some(n => now[n] && pv[n].pv < now[n].pv)) return;          // already shown (the line was cut short)
+        const shown = Object.fromEntries(hurt.map(n => [n, pv[n]]));
+        for (const later of this.timeline.values())          // the pictures still waiting (a map change sent before the wounds) carry the old hit points: given the new ones, so the wound is not shown again
+          if (later.type === "state" && later.state.pv) later.state = { ...later.state, pv: { ...later.state.pv, ...shown } };
+        applyState({ ...state, pv: { ...now, ...shown } });
+      };
+      setTimeout(show, 600);
+      return;
+    }
   },
   /* The screen that plays the voice starts or ends a line: a silent screen follows it. What comes before that line is done at once
      (a token moved, a die shown), so that two screens never drift apart for long. */
@@ -286,6 +311,9 @@ const audio = {
     if (kind === "light") { send({ type: "light", id }); return; }   // the room lamps, switched by the server
     if (kind === "sfx") {
       if (!(id in cues.sfx)) return;
+      const now = performance.now(); this.lastSfx ||= {};
+      if (now - (this.lastSfx[id] || -1e9) < 1500) return;          // the same sound asked twice at once (the screen's own and the GM's): heard once
+      this.lastSfx[id] = now;
       const a = new Audio(`/audio/sfx/${id}.mp3`);
       a.volume = this.vol.sfx;
       a.play().catch(() => {});
@@ -1128,10 +1156,12 @@ const board = {
       this.grab(ev, e, name);
     };
     e.oncontextmenu = ev => { ev.preventDefault(); if (this.heldOn !== name) tokenCard(name); this.heldOn = null; };
-    e.onclick = () => {                      // a tap on somebody else's token shows its card; once an attack or a spell is chosen, the tap aims
+    e.onclick = () => {                      // a tap on somebody else's token shows its card; in a fight, or once an attack or a spell is chosen, the tap aims
       if (this.heldOn === name) { this.heldOn = null; return; }      // that tap was the long press that opened the card
       if (this.aiming || PROJECTOR || e.classList.contains("mine")) return;
-      if (!device.mine().length || !scout.armed) return tokenCard(name);
+      const t = this.pion(name);
+      const fight = !!state.combat && device.mine().length && t && !t.pj && !t.mort;          // in a fight a click on a creature aims at it; its card is a right click or a long press
+      if (!fight && (!device.mine().length || !scout.armed)) return tokenCard(name);
       this.aimToken(target === name ? null : name);
     };
   },
@@ -2230,8 +2260,9 @@ function applyState(next) {
   if (state.started) $("#closing").hidden = true;
   const spots = p => JSON.stringify((p?.pions || []).map(t => [t.nom, t.x, t.y]));
   const moved = before.carte?.lieu === state.carte?.lieu && spots(before.carte) !== spots(state.carte);
-  if (before.started && before.carte && state.carte) {            // somebody new steps into the scene: their picture is shown large for a moment, once per picture
-    const had = new Set(before.carte.pions.map(t => t.nom));
+  const arriving = !reveal.ready; reveal.ready = true;          // the first picture of the table this screen gets (a load, a reload)
+  if (!arriving && state.started && state.carte) {            // somebody new steps into the scene: their picture is shown large for a moment, once per picture
+    const had = new Set(before.carte && before.started ? before.carte.pions.map(t => t.nom) : []);          // the first map of a game counts too (it comes at once now)
     for (const t of state.carte.pions) if (!t.pj && !had.has(t.nom) && t.img && t.img !== "tok_inconnu.jpg" && !reveal.seen.has(t.img)) { reveal.seen.add(t.img); reveal.queue.push(t); }
     reveal.next();
   } else if (state.carte) for (const t of state.carte.pions) reveal.seen.add(t.img);      // already there when this screen arrived
