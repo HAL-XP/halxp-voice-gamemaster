@@ -2,6 +2,30 @@
 
 Newest first. Each entry is also a release on GitHub (Releases, on the right of the repository page).
 
+## 0.4.0 — 1 December 2026
+
+### Try it
+- **A demo you play in your browser** (GitHub Pages, no install): ten minutes with a scripted game master and the real board
+  rules running in the page, dice and sound effects included; an arrival card says what the demo does and what the real table adds.
+- **A new two-minute trailer**: a player types what her wizard does, the game master answers aloud, a Fire Bolt, a natural twenty.
+
+### Fights
+- **Shove**: push a creature in a fight (its save, the push, falls and traps on the way, prone), done by the table.
+- **Blows land when they land**: the hit points come off when a spell's missile, an arrow or a blade reaches its target, once,
+  not before the effect and not twice.
+- In a fight a click on a creature aims at it (a second click lets go); its card opens on the right click or a long press.
+- The game master tells a death where the body lies (no "falls into the water" when its token stays on the quay).
+
+### Maps
+- The rooftops of Claviere repainted, and you can climb down to the streets (ladder, drainpipe, or a fall) and back up.
+- A map can have several pictures, one picked per visit; Gaspard's hideout repainted.
+- The map shows from the game master's first word; people on the first map get their large portrait as they arrive.
+- Figurines hold their torches.
+
+### Screens
+- Metres or feet switch live, without leaving the game; the plain dice rattle is back; the browser tab names the adventure;
+  object actions fully in English at an English table.
+
 ## 0.3.0 — 30 November 2026
 
 ### Security
