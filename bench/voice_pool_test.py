@@ -47,8 +47,30 @@ try:
                 break
         else:
             check(True, f"{lang}: each voice the GM names is the one it gets")
+    # the table's choices (Settings → Voices): the narrator given a pool voice, voices turned off, never all of them
+    mine = {"en": {"edge": {"speakers": {"MJ": "Andrew"}, "off": ["Brian", "Eric"]}}}
+    v = tts.load_voices("en", mine)
+    names = [p["name"] for p in v["edge"]["pool"]]
+    check(tts.voice_for("MJ", v)["voice"] == "en-US-AndrewNeural", "the narrator speaks with the voice the table chose for it")
+    check(not {"Andrew", "Brian", "Eric"} & set(names), "that voice and the voices turned off leave the pool")
+    section = tts.casting_section("en", mine)
+    check("- Andrew :" not in section and "- Brian :" not in section and "- Jenny :" in section, "the GM's list follows the table's choices")
+    told = tts.casting_section("en", {"en": {"edge": {"desc": {"Jenny": "a sharp-tongued innkeeper"}}}})
+    check("- Jenny : a sharp-tongued innkeeper" in told and "- Aria : woman, adult, confident, crisp" in told,
+          "the GM casts by the table's own words when it wrote some, by the platform's otherwise")
+    every = [p["name"] for p in tts.load_voices("en")["edge"]["pool"]]
+    check(tts.load_voices("en", {"en": {"edge": {"off": every}}})["edge"]["pool"], "turning every voice off leaves the pool as it was")
+    shown = tts.setup("en", mine)
+    check(shown["engine"] == "edge" and not shown["eleven_key"] and shown["roles"][0]["voice"] == "Andrew"
+          and next(p for p in shown["pool"] if p["name"] == "Andrew")["role"] == "MJ"
+          and not next(p for p in shown["pool"] if p["name"] == "Brian")["on"], "the panel shows the engine, the narrator's voice and the voices off")
+    check([r["role"] for r in shown["roles"]] == ["MJ"] and tts.setup_voice("en", "edge", "Maëlle") is None,
+          "the panel never names the adventure's characters, nor plays their voices")
+    check(tts.load_voices("en", {"engine": "eleven"})["engine"] == "eleven" and tts.engine_in_use(tts.load_voices("en", {"engine": "eleven"})) == "edge",
+          "ElevenLabs chosen without its key still speaks Edge")
     tts.credential = lambda name: "key" if name == "ELEVENLABS_API_KEY" else None
     check(tts.engine_in_use(tts.load_voices("en")) == "eleven", "with the key, the table speaks ElevenLabs")
+    check(tts.engine_in_use(tts.load_voices("en", {"engine": "edge"})) == "edge", "with the key, the table may still choose the free voices")
 finally:
     tts.credential = real
 

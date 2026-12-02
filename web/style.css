@@ -1453,12 +1453,27 @@ body.demo #tokens .token .conds { font-size: .82rem; padding: 2px 9px 3px; }
 
 /* ---- Settings → Music: the pieces of each mood, on or off, and the table's own ---- */
 #open-music { justify-self: start; margin-top: 4px; }
-#music { width: min(880px, 96vw); max-height: 92vh; border: 1px solid var(--line); border-radius: 14px; background: var(--abyss); color: var(--bone); padding: 18px 20px 26px; overflow-y: auto; }
-#music::backdrop { background: rgba(0, 0, 0, .6); }
-#music > header { display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: -18px; z-index: 2; background: var(--abyss); padding: 6px 0; }
-#music h2 { margin: 0; font: 600 1.4rem/1.2 var(--tale); }
-#music > p { margin: 6px 0; max-width: 70ch; }
-#music-status:empty { display: none; }
+#music, #voices { width: min(880px, 96vw); max-height: 92vh; border: 1px solid var(--line); border-radius: 14px; background: var(--abyss); color: var(--bone); padding: 18px 20px 26px; overflow-y: auto; }
+#music::backdrop, #voices::backdrop { background: rgba(0, 0, 0, .6); }
+#music > header, #voices > header { display: flex; justify-content: space-between; align-items: center; gap: 12px; position: sticky; top: -18px; z-index: 2; background: var(--abyss); padding: 6px 0; }
+#music h2, #voices h2 { margin: 0; font: 600 1.4rem/1.2 var(--tale); }
+#music > p, #voices > p { margin: 6px 0; max-width: 70ch; }
+#music-status:empty, #voices-status:empty { display: none; }
+#voices-status { color: var(--lamp); }
+.vengine { display: grid; gap: 8px; margin: 12px 0 4px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; }
+.vengine legend { padding: 0 6px; color: var(--lamp); font: 700 .8rem/1.2 var(--ui); letter-spacing: .08em; text-transform: uppercase; }
+.vradio { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; min-height: 40px; }
+.vradio input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--lamp); flex: none; }
+.vradio span { display: grid; gap: 2px; }
+.vradio small { color: var(--fog); }
+.vradio:has(input:disabled) { cursor: default; opacity: .7; }
+.vpart { margin-top: 18px; }
+.vpart > p { margin: 0 0 8px; max-width: 70ch; }
+.vkids { margin-top: 12px !important; }
+.vrole select { max-width: 260px; min-height: 40px; }
+.vdesc { width: 100%; resize: vertical; min-height: 2.6em; font-size: .9rem; margin-top: 2px; }
+.vorigin:empty { display: none; }
+.vorigin { color: var(--fog); font-size: .8rem; }
 #music-status { color: var(--lamp); }
 .mtabs { display: flex; gap: 4px; margin: 10px 0 4px; border-bottom: 1px solid var(--line); }
 .mtabs [role=tab] { flex: 1 1 0; min-height: 44px; background: none; border-radius: 8px 8px 0 0; color: var(--fog); font-size: 1.05rem; font-weight: 700; border-bottom: 3px solid transparent; margin-bottom: -1px; }
@@ -1514,8 +1529,10 @@ body.demo #tokens .token .conds { font-size: .82rem; padding: 2px 9px 3px; }
 .madd .mhint:not(.warn) { color: var(--fog); }
 .yt-bed { position: fixed; left: -10000px; top: 0; width: 220px; height: 124px; overflow: hidden; pointer-events: none; }
 @media (max-width: 640px) {
-  #music { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; margin: 0; border-radius: 0; border: 0; padding: 12px 14px 24px; }
-  #music > header { top: -12px; }
+  #music, #voices { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; margin: 0; border-radius: 0; border: 0; padding: 12px 14px 24px; }
+  #music > header, #voices > header { top: -12px; }
+  .vrole { grid-template-columns: 44px minmax(0, 1fr); }
+  .vrole select { grid-column: 1 / -1; max-width: none; width: 100%; }
   .mpiece { grid-template-columns: 44px minmax(0, 1fr) auto; }
   .mpiece .mwhat { grid-column: 2; grid-row: 1; }
   .mpiece .mswitch { grid-column: 3; grid-row: 1; }

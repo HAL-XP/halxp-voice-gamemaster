@@ -89,6 +89,19 @@ class Table:
             cfg["language"] = os.environ["DND_LANGUAGE"]
         return {**cfg, **{k: v for k, v in self.settings.items() if k in ("model", "engine", "effort", "archivist", "language") and v}}
 
+    def voice_file(self) -> Path:
+        """The table's own choices of voices (Settings → Voices: engine, the narrator's voice, voices on or off), kept out of git."""
+        if not self.folder and os.environ.get("DND_VOICE_CHOICES"):          # a test table keeps its own
+            return Path(os.environ["DND_VOICE_CHOICES"])
+        return (self.folder or DATA) / "voix_choix.json"
+
+    def voice_choices(self) -> dict:
+        try:
+            got = json.loads(self.voice_file().read_text(encoding="utf-8"))
+            return got if isinstance(got, dict) else {}
+        except (OSError, ValueError):
+            return {}
+
     @property
     def lang(self) -> str:
         """The language the table plays in: "fr" (the default) or "en"."""
@@ -155,8 +168,9 @@ class Table:
         audio = json.loads((DATA / "audio_cues.json").read_text(encoding="utf-8"))
         parts.append("# REPÈRES AUDIO DISPONIBLES\n\n" + "\n".join(
             f"- {kind} : {', '.join(sorted(audio[kind]))}" for kind in ("ambience", "music", "sfx")))
-        if tts.casting_section(self.lang):
-            parts.append(tts.casting_section(self.lang))
+        casting = tts.casting_section(self.lang, self.voice_choices())
+        if casting:
+            parts.append(casting)
         chars = self.party()
         parts.append(balance.prompt_section(chars))
         parts.append(treasure.prompt_section(chars))
@@ -816,7 +830,7 @@ class Table:
             await self.send({"type": "audio", "seq": seq, "speaker": speaker, "url": None})
             return
         try:
-            path = await tts.synth(text, speaker, chosen=self.voice_cast.get(speaker), mood=mood, lang=self.lang)
+            path = await tts.synth(text, speaker, chosen=self.voice_cast.get(speaker), mood=mood, lang=self.lang, choices=self.voice_choices())
             await self.send({"type": "audio", "seq": seq, "speaker": speaker, "url": f"/tts/{path.name}"})
         except Exception as e:
             await self.send({"type": "audio", "seq": seq, "speaker": speaker, "url": None, "error": str(e)[:200]})
@@ -1987,6 +2001,92 @@ async def voice_note(voice: str, body: dict):
         notes.pop(voice, None)
     VOICE_NOTES.write_text(json.dumps(notes, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return {"ok": True}
+
+
+@app.get("/api/voice-setup")
+async def voice_setup(request: Request):
+    """Settings → Voices (web/voices.js): the engine, the named roles' voices, the pool's voices on or off (tts.setup), and whether
+    this browser may change them (the table's master with accounts, anyone at a home table, as for the music)."""
+    try:
+        _music_may_change(request)
+        edit = True
+    except HTTPException:
+        edit = False
+    return {**tts.setup(table.lang, table.voice_choices()), "edit": edit}
+
+
+@app.post("/api/voice-setup")
+async def voice_setup_change(request: Request, body: dict):
+    """One change: {"engine": "edge" | "eleven"}, {"role": role, "voice": pool voice name or "" for the adventure's own},
+    {"voice": pool voice name, "on": bool}, or {"voice": pool voice name, "description": the table's words for it, "" for the
+    platform's}. A game in progress hears it at once; the GM gets its new list of voices."""
+    _music_may_change(request)
+    lang, choices = table.lang, table.voice_choices()
+    now = tts.setup(lang, choices)
+    names = {p["name"] for p in now["pool"]}
+    mine = choices.setdefault(lang, {}).setdefault(now["engine"], {})
+    tell_gm = False
+    if "engine" in body:
+        if body["engine"] not in tts.ENGINES:
+            raise HTTPException(400, {"key": "engine", "text": "moteur inconnu"})
+        if body["engine"] == "eleven" and not now["eleven_key"]:
+            raise HTTPException(400, {"key": "no_key", "text": "ELEVENLABS_API_KEY absent de .credentials"})
+        choices["engine"], tell_gm = body["engine"], True
+    elif "role" in body:
+        role, name = body["role"], str(body.get("voice") or "")
+        if role not in {r["role"] for r in now["roles"]} or (name and name not in names):
+            raise HTTPException(400, {"key": "voice", "text": "voix ou rôle inconnu"})
+        speakers = mine.setdefault("speakers", {})
+        for other in [r for r, n in speakers.items() if n == name and r != role]:
+            speakers.pop(other)                                  # one voice, one role
+        if name:
+            speakers[role] = name
+        else:
+            speakers.pop(role, None)
+        tell_gm = True
+    elif "voice" in body and isinstance(body.get("description"), str):
+        name, said = body["voice"], " ".join(body["description"].split())[:240]
+        if name not in names:
+            raise HTTPException(400, {"key": "voice", "text": "voix inconnue"})
+        desc = mine.setdefault("desc", {})
+        default = next(p["default"] for p in now["pool"] if p["name"] == name)
+        if said and said != default:
+            desc[name] = said
+        else:
+            desc.pop(name, None)                                 # empty, or the platform's own words: back to them
+        tell_gm = True
+    elif "voice" in body and isinstance(body.get("on"), bool):
+        name = body["voice"]
+        if name not in names:
+            raise HTTPException(400, {"key": "voice", "text": "voix inconnue"})
+        off = set(mine.get("off") or [])
+        (off.discard if body["on"] else off.add)(name)
+        usual = [p for p in now["pool"] if not p["child"] and not p["role"] and p["name"] not in off]
+        if not usual:
+            raise HTTPException(400, {"key": "last", "text": "il faut au moins une voix pour les personnages de passage"})
+        mine["off"], tell_gm = sorted(off), True
+    else:
+        raise HTTPException(400, {"key": "what", "text": "rien à changer"})
+    path = table.voice_file()
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(choices, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    if tell_gm and table.state.get("started"):
+        table.notes_due = [n for n in table.notes_due if not n.startswith("# VOIX DES")] + [tts.casting_section(lang, choices)]
+    return {**tts.setup(lang, choices), "edit": True}
+
+
+@app.get("/api/voice-setup/sample")
+async def voice_setup_sample(who: str, engine: str = ""):
+    """One line in the table's language, said by a voice of the pool (by name) or a named role's own voice."""
+    lang = table.lang
+    engine = engine if engine in tts.ENGINES else tts.setup(lang, table.voice_choices())["engine"]
+    if engine == "eleven" and not tts.credential("ELEVENLABS_API_KEY"):
+        raise HTTPException(400, {"key": "no_key", "text": "ELEVENLABS_API_KEY absent de .credentials"})
+    voice = tts.setup_voice(lang, engine, who)
+    if not voice:
+        raise HTTPException(404)
+    path = await tts.synth(tts.sample_line(lang, who), who, {k: voice[k] for k in ("voice", "settings", "rate", "pitch") if k in voice}, lang=lang, engine=engine)
+    return FileResponse(path, media_type="audio/mpeg")
 
 
 @app.post("/api/stt")

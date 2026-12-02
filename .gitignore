@@ -52,6 +52,8 @@ web/art/fig/perso_*
 # the other tables of a multi-table server: their sheets, campaigns and journals are theirs (server/tables.py)
 data/tables/
 
+data/voix_choix.json
+
 # the players' own data
 data/characters/
 data/campaigns/

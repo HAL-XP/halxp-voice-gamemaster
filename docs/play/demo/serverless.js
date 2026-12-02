@@ -16,7 +16,8 @@ rules.py) run in the browser by Pyodide, and the /api/ answers are the ones the 
   document.documentElement.dataset.lang = lang;
   const API = (lang === "fr" ? window.DEMO_API_FR : window.DEMO_API) || window.DEMO_API || {};
   const T = {
-    en: { banner: "Demo with a scripted game master: install it to play with the real AI GM.", install: "Install", loading: "Setting up the table",
+    en: { banner: "The game master follows a script and knows only a few actions. The real table's AI GM improvises, voices everyone and hears you.",
+          short: "A script, not the real AI GM.", tag: "Scripted demo", gm: "The GM (scripted)", install: "Install", loading: "Setting up the table",
           loadingNote: "The table's own code is loading into your browser (about 15 MB the first time).", failed: "The demo could not start in this browser.",
           endTitle: "The end of the demo", endText: "This game master followed a script. At the real table an AI game master answers whatever you say or do, voices every character, keeps the rules and runs whole campaigns, at home, with your friends.",
           again: "Play again", installLong: "Install the real table",
@@ -24,7 +25,8 @@ rules.py) run in the browser by Pyodide, and the /api/ answers are the ones the 
           introTitle: "A ten-minute demo", introList: ["The game master follows a script: no AI here, it answers a few actions only.", "No voice from you: you type what you do (the GM's voices are recorded).", "The map, figurines, 3D dice, fog, light, traps and rules are the real table's code, running in your browser."],
           introReal: "The real table runs on your computer with Claude: an AI game master that answers anything, voices every character and understands you when you speak.",
           introGo: "Play the demo", otherLang: "Version française" },
-    fr: { banner: "Démo avec un maître du jeu scripté : installez-la pour jouer avec le vrai MJ IA.", install: "Installer", loading: "La table se prépare",
+    fr: { banner: "Le maître du jeu suit un script et ne connaît que quelques actions. Le vrai MJ IA improvise, fait parler chacun et vous entend.",
+          short: "Un script, pas le vrai MJ IA.", tag: "Démo scriptée", gm: "Le maître du jeu (scripté)", install: "Installer", loading: "La table se prépare",
           loadingNote: "Le code de la table se charge dans votre navigateur (environ 15 Mo la première fois).", failed: "La démo n'a pas pu démarrer dans ce navigateur.",
           endTitle: "Fin de la démo", endText: "Ce maître du jeu suivait un script. À la vraie table, un maître du jeu IA répond à tout ce que vous dites ou faites, donne une voix à chaque personnage, tient les règles et mène des campagnes entières, chez vous, entre amis.",
           again: "Rejouer", installLong: "Installer la vraie table",
@@ -120,6 +122,7 @@ _table = DemoTable(lambda text: deliver(text), Path("/demo/data"), Path("/demo/w
       if (method !== "GET") return json({ ok: false, detail: "demo" }, 403);          // nothing else is kept: a demo has no server to write to
       if (bare in API) return json(API[bare]);
       if (bare === "/api/music-tracks") return json({});
+      if (bare === "/api/voice-setup") return json({ detail: { key: "demo" } }, 404);          // the demo's lines are recorded: no voice to choose
       return json([], 200);
     }
     if (/^\/(static|audio|l10n)\//.test(path)) return realFetch(ROOT + path.slice(1), options);          // an address written for the server, served next to the page
@@ -155,10 +158,13 @@ _table = DemoTable(lambda text: deliver(text), Path("/demo/data"), Path("/demo/w
     new MutationObserver(() => { if (res.textContent !== T.micNote) res.textContent = T.micNote; }).observe(res, { childList: true, characterData: true, subtree: true });
   }
   function banner() {
-    const bar = Object.assign(document.createElement("div"), { id: "demo-banner" });
-    const p = Object.assign(document.createElement("span"), { textContent: T.banner });
+    const bar = Object.assign(document.createElement("div"), { id: "demo-banner", role: "note" });
+    const tag = Object.assign(document.createElement("b"), { className: "demo-tag", textContent: T.tag });
+    const p = Object.assign(document.createElement("span"), { className: "demo-long", textContent: T.banner });
+    const brief = Object.assign(document.createElement("span"), { className: "demo-short", textContent: T.short });          // a phone: one line, never over the buttons
     const a = Object.assign(document.createElement("a"), { href: INSTALL, target: "_blank", rel: "noopener", textContent: T.install });
-    bar.append(p, a);
+    bar.append(tag, p, brief, a);
+    if (window.L10N_TABLE) window.L10N_TABLE["world.the_gm"] = T.gm;          // every line of the GM says it is the scripted one (Alex, 2 Dec)
     document.body.prepend(bar);
     document.body.classList.add("pages-demo");
     // on a phone the game's bar fills the bottom and the subtitles sit right above it: in play the banner joins that bar, so the

@@ -69,7 +69,7 @@ FAST = {
     "bench/turn_over_test.py": [],
     "bench/walk_note_test.py": [],
     "bench/walk_path_test.py": [],
-    "bench/voice_cast_test.py": [],
+    "bench/voice_pool_test.py": [],
     "bench/backup_test.py": ["--no-server"],        # its second part, on a table, is in BROWSER
     "bench/items_test.py": ["unit"],                 # its second part needs the real GM
     "tools/test_jump.py": [],
@@ -137,6 +137,7 @@ BROWSER = [
     B("bench/subtitle_test.py"),
     B("bench/tabs_test.py"),
     B("bench/talk_height_test.py"),
+    B("bench/voice_setup_test.py", env={"DND_VOICE_CHOICES": "runtime/test/voix_choix.json"}),
     B("bench/temp_hp_test.py"),
     B("bench/things_test.py", script="bench/things_script.txt"),
     B("bench/turn_dock_test.py"),

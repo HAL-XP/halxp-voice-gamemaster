@@ -3,34 +3,58 @@
  "edge": {
   "speakers": {
    "MJ": {
+    "name": "Henri",
     "voice": "fr-FR-HenriNeural",
     "rate": "-4%",
-    "pitch": "-6Hz"
+    "pitch": "-6Hz",
+    "genre": "homme",
+    "age": "adulte",
+    "ton": "grave, conteur"
    },
    "Maëlle": {
+    "name": "Denise",
     "voice": "fr-FR-DeniseNeural",
     "rate": "+0%",
-    "pitch": "-4Hz"
+    "pitch": "-4Hz",
+    "genre": "femme",
+    "age": "adulte",
+    "ton": "calme, nette"
    },
    "Corentin": {
+    "name": "Thierry",
     "voice": "fr-CA-ThierryNeural",
     "rate": "+6%",
-    "pitch": "+8Hz"
+    "pitch": "+8Hz",
+    "genre": "homme",
+    "age": "jeune",
+    "ton": "inquiet, rapide"
    },
    "Ysolde": {
+    "name": "Éloïse",
     "voice": "fr-FR-EloiseNeural",
     "rate": "-8%",
-    "pitch": "-10Hz"
+    "pitch": "-10Hz",
+    "genre": "femme",
+    "age": "adulte",
+    "ton": "douce, feutrée"
    },
    "Gwenaël": {
+    "name": "Gérard",
     "voice": "fr-BE-GerardNeural",
     "rate": "-12%",
-    "pitch": "-22Hz"
+    "pitch": "-22Hz",
+    "genre": "homme",
+    "age": "âgé",
+    "ton": "grave, hanté"
    },
    "Le Gardien": {
+    "name": "Fabrice",
     "voice": "fr-CH-FabriceNeural",
     "rate": "-18%",
-    "pitch": "-30Hz"
+    "pitch": "-30Hz",
+    "genre": "homme",
+    "age": "âgé",
+    "ton": "très grave, solennel"
    }
   },
   "pool": [

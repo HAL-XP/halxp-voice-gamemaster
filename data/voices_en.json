@@ -3,12 +3,12 @@
  "engine": "eleven",
  "edge": {
   "speakers": {
-   "MJ": {"voice": "en-GB-RyanNeural", "rate": "-4%", "pitch": "-4Hz"},
-   "Maëlle": {"voice": "en-GB-SoniaNeural", "rate": "+0%", "pitch": "-2Hz"},
-   "Corentin": {"voice": "en-US-GuyNeural", "rate": "+6%", "pitch": "+6Hz"},
-   "Ysolde": {"voice": "en-GB-LibbyNeural", "rate": "-8%", "pitch": "-8Hz"},
-   "Gwenaël": {"voice": "en-GB-ThomasNeural", "rate": "-12%", "pitch": "-18Hz"},
-   "Le Gardien": {"voice": "en-US-ChristopherNeural", "rate": "-18%", "pitch": "-26Hz"}
+   "MJ": {"name": "Ryan", "voice": "en-GB-RyanNeural", "rate": "-4%", "pitch": "-4Hz", "genre": "man", "age": "adult", "ton": "British, warm storyteller"},
+   "Maëlle": {"name": "Sonia", "voice": "en-GB-SoniaNeural", "rate": "+0%", "pitch": "-2Hz", "genre": "woman", "age": "adult", "ton": "British, calm"},
+   "Corentin": {"name": "Guy", "voice": "en-US-GuyNeural", "rate": "+6%", "pitch": "+6Hz", "genre": "man", "age": "young", "ton": "nervous, quick"},
+   "Ysolde": {"name": "Libby", "voice": "en-GB-LibbyNeural", "rate": "-8%", "pitch": "-8Hz", "genre": "woman", "age": "adult", "ton": "soft, low"},
+   "Gwenaël": {"name": "Thomas", "voice": "en-GB-ThomasNeural", "rate": "-12%", "pitch": "-18Hz", "genre": "man", "age": "old", "ton": "deep, haunted"},
+   "Le Gardien": {"name": "Christopher", "voice": "en-US-ChristopherNeural", "rate": "-18%", "pitch": "-26Hz", "genre": "man", "age": "old", "ton": "very deep, solemn"}
   },
   "pool": [
    {"name": "Andrew", "voice": "en-US-AndrewNeural", "rate": "+0%", "pitch": "+0Hz", "genre": "man", "age": "adult", "ton": "warm, steady"},

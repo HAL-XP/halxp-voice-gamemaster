@@ -31,10 +31,93 @@ def credential(name: str) -> str | None:
     return None
 
 
-def load_voices(lang: str = "fr") -> dict:
-    """The voice table of the table's language: data/voices.json (French), data/voices_<lang>.json for another one."""
+def load_voices(lang: str = "fr", choices: dict | None = None) -> dict:
+    """The voice table of the table's language: data/voices.json (French), data/voices_<lang>.json for another one; with the table's
+    own choices over it when given (apply_choices)."""
     other = VOICES_FILE.with_name(f"voices_{lang}.json")
-    return json.loads((other if lang != "fr" and other.exists() else VOICES_FILE).read_text(encoding="utf-8"))
+    voices = json.loads((other if lang != "fr" and other.exists() else VOICES_FILE).read_text(encoding="utf-8"))
+    return apply_choices(voices, choices, lang) if choices else voices
+
+
+ENGINES = ("edge", "eleven")
+
+
+def apply_choices(voices: dict, choices: dict, lang: str) -> dict:
+    """The table's choices from Settings → Voices (the table's voix_choix.json):
+    {"engine": "edge" | "eleven", "<lang>": {"<engine>": {"speakers": {role: pool voice name}, "off": [pool voice names],
+    "desc": {pool voice name: the table's own description}}}}.
+    The engine chosen (ElevenLabs still needs its key, engine_in_use); a named role (the narrator "MJ" first) given a voice of the pool,
+    that voice then left out of the pool so no passing character shares it; the voices turned off left out of the pool (never all)."""
+    out = json.loads(json.dumps(voices))
+    if choices.get("engine") in ENGINES:
+        out["engine"] = choices["engine"]
+    engine = engine_in_use(out)
+    mine = ((choices.get(lang) or {}).get(engine) or {})
+    table = out[engine]
+    by_name = {v["name"]: v for v in table["pool"] if v.get("name")}
+    taken = set()
+    for role, name in (mine.get("speakers") or {}).items():
+        if role in table["speakers"] and name in by_name:
+            table["speakers"][role] = dict(by_name[name])
+            taken.add(name)
+    off = set(mine.get("off") or []) | taken
+    table["pool"] = [v for v in table["pool"] if v.get("name") not in off] or table["pool"]
+    for v in table["pool"]:                          # the table's own words for a voice, which the GM casts by
+        said = str((mine.get("desc") or {}).get(v.get("name"), "")).strip()
+        if said:
+            v["description"] = said
+    return out
+
+
+def traits(v: dict) -> str:
+    """A voice as its platform describes it (gender, age, tone): what the table reads first and may rewrite."""
+    return ", ".join(x for x in (v.get("genre"), v.get("age"), v.get("ton")) if x)
+
+
+SAMPLES = {          # what each voice says on the Voices panel, in the table's language
+    "fr": {"MJ": "La brume monte du port, et quelque part sous vos pieds, quelque chose gratte.",
+           "pool": ["Halte ! Personne ne passe sans l'accord du capitaine.", "Trois pièces d'argent la nuit, la soupe est comprise.",
+                    "J'ai vu des lanternes dans la crique, mais je n'ai rien dit à personne.", "Vous cherchez des ennuis, étrangers ? Vous êtes au bon endroit.",
+                    "Ah, de mon temps, la marée ne montait pas si haut, ça non.", "Prenez ce que vous voulez, mais laissez-moi la vie sauve !"]},
+    "en": {"MJ": "Mist rises from the harbour, and somewhere beneath your feet, something is scratching.",
+           "pool": ["Halt! Nobody passes without the captain's word.", "Three silver a night, and the soup comes with it.",
+                    "I saw lanterns down in the cove, but I told no one.", "Looking for trouble, strangers? You've come to the right place.",
+                    "Ah, in my day the tide never came up this high, no sir.", "Take whatever you want, just let me live!"]},
+}
+
+
+def sample_line(lang: str, who: str) -> str:
+    lines = SAMPLES["en" if lang == "en" else "fr"]
+    if who in lines:
+        return lines[who]
+    return lines["pool"][int(hashlib.sha1(who.encode("utf-8")).hexdigest(), 16) % len(lines["pool"])]
+
+
+def setup(lang: str, choices: dict) -> dict:
+    """What Settings → Voices shows: the engine in use and whether ElevenLabs can be chosen (its key), the narrator with the voice
+    chosen for it ("" = its own), and every voice of the pool with its traits, on or off. Never the adventure's named characters."""
+    raw = load_voices(lang)
+    wanted = choices.get("engine") if choices.get("engine") in ENGINES else raw["engine"]
+    engine = engine_in_use({**raw, "engine": wanted})
+    mine = (choices.get(lang) or {}).get(engine) or {}
+    speakers, off, desc = mine.get("speakers") or {}, set(mine.get("off") or []), mine.get("desc") or {}
+    table = raw[engine]
+    names = {v.get("name") for v in table["pool"]}
+    roles = [{"role": r, "voice": speakers.get(r, "") if speakers.get(r) in names else "", "default": v.get("name") or v["voice"],
+              **{k: v.get(k, "") for k in ("genre", "age", "ton")}} for r, v in table["speakers"].items() if r == "MJ"]          # only the narrator:
+    # the adventure's named characters are its secret (Alex, 2 Dec: their names on the panel spoil the story)
+    held = {r["voice"]: r["role"] for r in roles if r["voice"]}
+    pool = [{"name": v["name"], "genre": v.get("genre", ""), "age": v.get("age", ""), "ton": v.get("ton", ""), "on": v["name"] not in off,
+             "child": bool(v.get("sur_demande")), "role": held.get(v["name"], ""), "default": traits(v), "description": str(desc.get(v["name"], ""))}
+            for v in table["pool"] if v.get("name")]
+    return {"engine": engine, "wanted": wanted, "eleven_key": bool(credential("ELEVENLABS_API_KEY")), "lang": lang, "roles": roles, "pool": pool}
+
+
+def setup_voice(lang: str, engine: str, who: str) -> dict | None:
+    """The voice a sample of the panel plays: a voice of the pool by its name, or the narrator's own ("MJ")."""
+    table = load_voices(lang)[engine]
+    hit = next((v for v in table["pool"] if v.get("name") == who), None)
+    return hit or (table["speakers"].get("MJ") if who == "MJ" else None)
 
 
 def engine_in_use(voices: dict) -> str:
@@ -64,15 +147,15 @@ def voice_for(speaker: str, voices: dict, chosen: str | None = None) -> dict:
     return usual[idx]
 
 
-def casting_section(lang: str = "fr") -> str:
+def casting_section(lang: str = "fr", choices: dict | None = None) -> str:
     """For the GM's instructions: the voices a passing character can be given, by name."""
-    voices = load_voices(lang)
-    pool = [v for v in voices[engine_in_use(voices)]["pool"] if v.get("name") and v.get("genre")]
+    voices = load_voices(lang, choices)
+    pool = [v for v in voices[engine_in_use(voices)]["pool"] if v.get("name") and (v.get("description") or v.get("genre"))]
     if not pool:
         return ""
-    lines = [f"- {v['name']} : {v['genre']}, {v['age']}, {v['ton']}" for v in pool]
+    lines = [f"- {v['name']} : {v.get('description') or traits(v)}" for v in pool]          # the table's words when it wrote some (Settings → Voices)
     return ("# VOIX DES PERSONNAGES NON JOUEURS\n\nLes personnages nommés dans l'aventure ont déjà leur voix. Pour tout autre personnage qui parle, choisis sa voix dans cette liste "
-            "selon son sexe, son âge et son caractère, et donne-la dans `[ETAT]` avec la clé `voix`, AVANT sa première ligne `[PNJ]` : "
+            "d'après sa description (sexe, âge, caractère, ce que la table en dit), et donne-la dans `[ETAT]` avec la clé `voix`, AVANT sa première ligne `[PNJ]` : "
             '`[ETAT] {"voix": {"Brunehaut": "Mamie Clo"}}`. Une voix choisie reste celle du personnage jusqu\'à la fin. Deux personnages d\'une même scène ne partagent pas une voix. '
             "Sans choix de ta part, une voix est tirée au hasard, sans tenir compte du sexe.\n\n" + "\n".join(lines))
 
@@ -131,13 +214,15 @@ def level(path: Path, target: float = -16.0) -> bool:
     return False
 
 
-async def synth(text: str, speaker: str = "MJ", voice: dict | None = None, chosen: str | None = None, mood: str | None = None, lang: str = "fr") -> Path:
+async def synth(text: str, speaker: str = "MJ", voice: dict | None = None, chosen: str | None = None, mood: str | None = None, lang: str = "fr",
+                choices: dict | None = None, engine: str | None = None) -> Path:
     """Return the audio file for this line, generating it if it is not cached. Falls back to Edge TTS.
 
-    `voice` forces one voice of the table (the page that auditions them); otherwise the speaker's own."""
+    `voice` forces one voice of the table (the page that auditions them), `engine` the engine it belongs to; otherwise the speaker's
+    own, with the table's `choices` (apply_choices)."""
     text = clean(text)
-    voices = load_voices(lang)
-    engine = engine_in_use(voices)
+    voices = load_voices(lang, choices)
+    engine = engine if engine in ENGINES and voice is not None else engine_in_use(voices)
     forced = voice is not None
     voice = voice or voice_for(speaker, voices, chosen)
     # "combat": faster and livelier, for everyone; "base": the narrator's everyday pace, a touch faster than the voice's own (data/voices.json)
