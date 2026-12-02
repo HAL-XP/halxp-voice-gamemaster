@@ -51,6 +51,27 @@
     drop(g, r, col) { g.beginPath(); g.moveTo(0, -r * 1.5); g.bezierCurveTo(r * 1.1, -r * 0.1, r * 0.9, r, 0, r); g.bezierCurveTo(-r * 0.9, r, -r * 1.1, -r * 0.1, 0, -r * 1.5); g.closePath();
       g.fillStyle = col; g.fill(); g.strokeStyle = "rgba(20, 50, 80, .7)"; g.lineWidth = Math.max(1, r * 0.2); g.stroke(); },
   };
+  /* The weapons as realistic pictures (tools/gen_weapons.py: web/art/fx/<kind>.png, laid horizontal, handle or nock on the left, and
+     weapons.json with each one's size and the height its shaft runs at). Each is drawn over the span its drawn shape had, the hand at 0
+     (a hand weapon) or the point at 0 (a missile); until a picture has loaded, or without one, the drawn shape stands in. */
+  const WEAPON_SPAN = { sword: [-0.24, 0.98], dagger: [-0.2, 0.54], axe: [-0.16, 0.92], hammer: [-0.16, 0.94], mace: [-0.16, 0.96], spear: [-0.6, 1.04],
+    staff: [-0.5, 0.92], arrow: [-1.08, 0.02], bolt: [-0.74, 0.02], javelin: [-1.44, 0.02] };
+  const weaponArt = { meta: null, img: {}, asked: false };
+  function weaponPicture(g, s, kind) {
+    if (!weaponArt.asked) {
+      weaponArt.asked = true;
+      fetch("/static/art/fx/weapons.json").then(r => (r.ok ? r.json() : null)).then(meta => {
+        if (!meta) return;
+        for (const k of Object.keys(meta)) { const im = new Image(); im.src = "/static/art/fx/" + k + ".png"; weaponArt.img[k] = im; }
+        weaponArt.meta = meta;
+      }).catch(() => { /* no pictures: the drawn shapes */ });
+    }
+    const meta = weaponArt.meta?.[kind], im = weaponArt.img[kind], span = WEAPON_SPAN[kind];
+    if (!meta || !span || !im || !im.complete || !im.naturalWidth) return false;
+    const w = (span[1] - span[0]) * s, h = w * meta.h / meta.w;
+    g.drawImage(im, span[0] * s, -meta.shaft * h, w, h);
+    return true;
+  }
   const sprites = new Map();
   function sprite(color) {                      // a soft round light of one colour
     if (!sprites.has(color)) {
@@ -322,6 +343,7 @@
 
     /* ---- a small weapon, drawn along x from the hand that holds it (at 0,0) ---- */
     arm(g, s, kind) {
+      if (kind !== "fist" && weaponPicture(g, s, WEAPON_SPAN[kind] ? kind : "staff")) return;
       const steel = "#e4ebf0", edge = "#7f909c", wood = "#7a5530", gold = "#c9a36a";
       const bar = (x0, x1, w, col) => { g.strokeStyle = col; g.lineWidth = Math.max(1.5, w * s); g.lineCap = "round"; g.beginPath(); g.moveTo(x0 * s, 0); g.lineTo(x1 * s, 0); g.stroke(); };
       const shape = (pts, col) => { g.fillStyle = col; g.strokeStyle = edge; g.lineWidth = Math.max(1, 0.018 * s); g.lineJoin = "round"; g.beginPath(); pts.forEach((q, i) => g[i ? "lineTo" : "moveTo"](q[0] * s, q[1] * s)); g.closePath(); g.fill(); g.stroke(); };
@@ -449,6 +471,7 @@
           g.rotate(ang);
           if (k >= draw) { const grad = g.createLinearGradient(-len * s * 2.4, 0, -len * s, 0); grad.addColorStop(0, "#fff6dc00"); grad.addColorStop(1, "#fff6dc88"); g.strokeStyle = grad; g.lineWidth = Math.max(1.5, 0.05 * s); g.beginPath(); g.moveTo(-len * s * 2.4, 0); g.lineTo(-len * s, 0); g.stroke(); }          // the streak behind it
           g.globalAlpha = 1;
+          if (weaponPicture(g, s, kind)) { g.restore(); return; }
           const thick = kind === "javelin" ? 0.06 : 0.034, head = kind === "javelin" ? 1.5 : kind === "bolt" ? 0.85 : 1;
           g.strokeStyle = "#4a3018"; g.lineWidth = Math.max(2, (thick + 0.022) * s); g.beginPath(); g.moveTo(-len * s, 0); g.lineTo(-0.12 * s, 0); g.stroke();          // the shaft: dark edge, wood, a light along it
           g.strokeStyle = "#a9793f"; g.lineWidth = Math.max(1.2, thick * s); g.beginPath(); g.moveTo(-len * s, 0); g.lineTo(-0.12 * s, 0); g.stroke();

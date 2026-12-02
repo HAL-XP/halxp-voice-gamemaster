@@ -24,6 +24,8 @@ Install it (below) to play with the real AI game master. Also in French: **[joue
 
 🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: [0.5.0](https://github.com/HAL-XP/halxp-voice-gamemaster/releases/tag/v0.5.0): voices you choose, a game master that follows you off script, realistic maps).
 
+💬 **Questions, ideas, play reports**: [Discussions](https://github.com/HAL-XP/halxp-voice-gamemaster/discussions). Bugs go in Issues.
+
 ⭐ **Star the repository to follow it**: we keep adding content (adventures, maps, traps, interactive objects) and fixing bugs
 as our own table plays.
 
