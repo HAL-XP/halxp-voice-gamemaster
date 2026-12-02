@@ -22,7 +22,7 @@ Independent project, not affiliated with Wizards of the Coast.
 follows a script (recorded voices); the map, the figurines, the 3D dice, the fog, the light and the trap are the real table's.
 Install it (below) to play with the real AI game master. Also in French: **[jouer la démo en français](https://hal-xp.github.io/halxp-voice-gamemaster/play/?lang=fr)**.
 
-🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: 0.3.0: security fix, music and ambience settings, dice you can hear land, two high-level one-shots).
+🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: [0.5.0](https://github.com/HAL-XP/halxp-voice-gamemaster/releases/tag/v0.5.0): voices you choose, a game master that follows you off script, realistic maps).
 
 ⭐ **Star the repository to follow it**: we keep adding content (adventures, maps, traps, interactive objects) and fixing bugs
 as our own table plays.
