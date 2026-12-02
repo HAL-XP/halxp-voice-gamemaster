@@ -29,7 +29,7 @@ as our own table plays.
 
 ![A player's screen: her character sheet on the left, and the d20 the game master asked for, ready to throw on the map](docs/screenshots/roll.jpg)
 
-![Every condition of the rules, as the table draws it on a figurine](docs/screenshots/conditions.jpg)
+![The fifteen conditions of the rules landing one by one on the figurines: prone, grappled, deafened, blinded, charmed, frightened, poisoned, restrained, stunned, unconscious, invisible, incapacitated, paralyzed, petrified, exhaustion](docs/screenshots/conditions.gif)
 
 ## Adventures
 
