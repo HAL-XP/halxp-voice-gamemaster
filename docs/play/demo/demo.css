@@ -29,3 +29,5 @@ body.pages-demo #mic, body.pages-demo #mic-device, body.pages-demo label:has(#mi
 #demo-intro ul { margin: 0 0 12px; padding-left: 20px; font: 16px/1.45 "Sofia Sans Condensed", system-ui, sans-serif; }
 #demo-intro li { margin-bottom: 6px; }
 #demo-intro .demo-end-row a { align-self: center; color: #7a3d14; }
+
+#demo-intro .demo-lang { display: block; margin-top: 14px; text-align: center; font-size: .92rem; color: var(--fog); }

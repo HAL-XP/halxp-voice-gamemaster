@@ -6,9 +6,15 @@ rules.py) run in the browser by Pyodide, and the /api/ answers are the ones the 
 (demo/api.js). Every file comes from the same static host: nothing else is called. */
 (() => {
   const ROOT = new URL("./", location.href).href;
-  const API = window.DEMO_API || {};
+
   const INSTALL = "https://github.com/HAL-XP/halxp-voice-gamemaster#install";
-  const lang = (() => { try { return localStorage.getItem("dnd-lang") || "en"; } catch { return "en"; } })() === "fr" ? "fr" : "en";
+  // the demo's language: ?lang=fr or ?lang=en in the address (kept for the next visit), else the last one chosen, else English;
+  // the screen and the table speak it (web/l10n.js reads the table's language from <html data-lang>)
+  const asked = new URLSearchParams(location.search).get("lang");
+  if (asked === "fr" || asked === "en") try { localStorage.setItem("dnd-lang", asked); } catch { /* not kept */ }
+  const lang = (asked || (() => { try { return localStorage.getItem("dnd-lang") || "en"; } catch { return "en"; } })()) === "fr" ? "fr" : "en";
+  document.documentElement.dataset.lang = lang;
+  const API = (lang === "fr" ? window.DEMO_API_FR : window.DEMO_API) || window.DEMO_API || {};
   const T = {
     en: { banner: "Demo with a scripted game master: install it to play with the real AI GM.", install: "Install", loading: "Setting up the table",
           loadingNote: "The table's own code is loading into your browser (about 15 MB the first time).", failed: "The demo could not start in this browser.",
@@ -17,7 +23,7 @@ rules.py) run in the browser by Pyodide, and the /api/ answers are the ones the 
           micNote: "Speaking to the game master works at the real table: your voice is understood on the computer that runs it. In this demo, type what you do.",
           introTitle: "A ten-minute demo", introList: ["The game master follows a script: no AI here, it answers a few actions only.", "No voice from you: you type what you do (the GM's voices are recorded).", "The map, figurines, 3D dice, fog, light, traps and rules are the real table's code, running in your browser."],
           introReal: "The real table runs on your computer with Claude: an AI game master that answers anything, voices every character and understands you when you speak.",
-          introGo: "Play the demo" },
+          introGo: "Play the demo", otherLang: "Version française" },
     fr: { banner: "Démo avec un maître du jeu scripté : installez-la pour jouer avec le vrai MJ IA.", install: "Installer", loading: "La table se prépare",
           loadingNote: "Le code de la table se charge dans votre navigateur (environ 15 Mo la première fois).", failed: "La démo n'a pas pu démarrer dans ce navigateur.",
           endTitle: "Fin de la démo", endText: "Ce maître du jeu suivait un script. À la vraie table, un maître du jeu IA répond à tout ce que vous dites ou faites, donne une voix à chaque personnage, tient les règles et mène des campagnes entières, chez vous, entre amis.",
@@ -25,7 +31,7 @@ rules.py) run in the browser by Pyodide, and the /api/ answers are the ones the 
           micNote: "Parler au maître du jeu marche à la vraie table : votre voix y est comprise par l'ordinateur qui la fait tourner. Dans cette démo, écrivez ce que vous faites.",
           introTitle: "Une démo de dix minutes", introList: ["Le maître du jeu suit un script : pas d'IA ici, il ne répond qu'à quelques actions.", "Pas de voix de votre côté : vous écrivez ce que vous faites (les voix du MJ sont enregistrées).", "La carte, les figurines, les dés 3D, le brouillard, la lumière, les pièges et les règles sont le vrai code de la table, dans votre navigateur."],
           introReal: "La vraie table tourne sur votre ordinateur avec Claude : un maître du jeu IA qui répond à tout, donne une voix à chaque personnage et vous comprend quand vous parlez.",
-          introGo: "Jouer la démo" },
+          introGo: "Jouer la démo", otherLang: "English version" },
   }[lang];
 
   // the demo's screen: both characters sit here (one player runs the fighter and the wizard) and this screen plays the sound,
@@ -45,13 +51,14 @@ rules.py) run in the browser by Pyodide, and the /api/ answers are the ones the 
     const zip = await (await fetch(ROOT + "demo/table.zip")).arrayBuffer();
     py.unpackArchive(zip, "zip", { extractDir: "/demo" });
     py.globals.set("deliver", text => deliver(text));
+    py.globals.set("demo_lang", lang);
     py.runPython(`
 import sys, json
 from pathlib import Path
 sys.path[:0] = ["/demo", "/demo/tools/pages_demo"]
 from demo_table import DemoTable
 _sheets = [json.loads(Path("/demo/tools/pages_demo/" + n).read_text(encoding="utf-8")) for n in ("character.json", "character_wizard.json")]
-_table = DemoTable(lambda text: deliver(text), Path("/demo/data"), Path("/demo/web/art"), _sheets, lang="en")
+_table = DemoTable(lambda text: deliver(text), Path("/demo/data"), Path("/demo/web/art"), _sheets, lang=demo_lang)
 `);
     table = { receive: py.globals.get("_table").receive, connected: py.runPythonAsync.bind(py, "await _table.connected()") };
   })();
@@ -156,6 +163,8 @@ _table = DemoTable(lambda text: deliver(text), Path("/demo/data"), Path("/demo/w
     go.textContent = T.introGo;
     go.onclick = () => { try { audio.unlock?.(); } catch { /* not there yet */ } card.remove(); };
     Object.assign(card.querySelector("a"), { href: INSTALL, target: "_blank", rel: "noopener", textContent: T.installLong });
+    const other = Object.assign(document.createElement("a"), { className: "demo-lang", href: "?lang=" + (lang === "fr" ? "en" : "fr"), textContent: T.otherLang });
+    card.querySelector(".demo-end-card").append(other);          // the same demo in the other language
     document.body.append(card);
     go.focus();
   }
