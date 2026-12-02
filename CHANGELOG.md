@@ -2,6 +2,41 @@
 
 Newest first. Each entry is also a release on GitHub (Releases, on the right of the repository page).
 
+## 0.5.0 — 2 December 2026
+
+### Thanks
+- To **u/Ambitious-Amoeba7380** on Reddit, who installed the table, played it and wrote down what felt off. Most of the voice and
+  game master changes below come from those notes. Thank you!
+
+### Voices
+- **Settings → Voices**: choose free Edge voices or ElevenLabs (with your key), the game master's own voice, and which voices passing
+  characters may get. Every voice has a sample, an on/off switch and a description you can rewrite in your own words ("tired harbour
+  guard, dry and curt"): the game master casts each character from those descriptions. The adventure's characters are never listed,
+  so nothing is spoiled.
+- **Free voices cast properly**: without an ElevenLabs key the table speaks Edge, and those voices had no gender or age, so a passing
+  character got a random one (an adult guard could speak as a little girl). They are now labelled, with more men's voices, and a
+  child's voice is only given when the game master voices a child.
+- "Hm" is no longer spelt out as the letters H, M, and the game master stops opening lines with it.
+
+### Game master
+- **Follows the table off script**: the adventure is a situation, not a path. An idea the adventure did not plan is played for real,
+  no invisible walls, the threat keeps moving on its own, and the world brings the story back. The adventure's timing is a guide.
+
+### Maps
+- Every battle map in a realistic style: night aerial photographs of the same layouts, every wall, door and prop where it was.
+
+### Demo
+- A party of two, Wren the fighter and Ansel the wizard (Fire Bolt, Magic Missile), both rolling initiative and taking turns.
+- **In French** too (`?lang=fr`), with French voices.
+- Choose your spells on the sheet: it saves for the game.
+- It says plainly that it is scripted: a "Scripted demo" tag on the banner, what the real table does that the demo cannot, and the
+  game master named "The GM (scripted)".
+
+### Screens
+- The map keeps its height whatever the bar under it shows; a roll asked for sits in the bar.
+- With figurines on, a click anywhere on a figure reaches it, the one in front where two overlap.
+- The README trailer redone on the realistic quay.
+
 ## 0.4.0 — 1 December 2026
 
 ### Try it
