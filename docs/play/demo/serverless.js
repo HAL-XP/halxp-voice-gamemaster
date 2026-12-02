@@ -60,7 +60,8 @@ from demo_table import DemoTable
 _sheets = [json.loads(Path("/demo/tools/pages_demo/" + n).read_text(encoding="utf-8")) for n in ("character.json", "character_wizard.json")]
 _table = DemoTable(lambda text: deliver(text), Path("/demo/data"), Path("/demo/web/art"), _sheets, lang=demo_lang)
 `);
-    table = { receive: py.globals.get("_table").receive, connected: py.runPythonAsync.bind(py, "await _table.connected()") };
+    table = { receive: py.globals.get("_table").receive, connected: py.runPythonAsync.bind(py, "await _table.connected()"), sheet: py.globals.get("_table").sheet_saved };
+    for (const c of API["/api/characters"] || []) table.sheet(JSON.stringify(c));          // sheets saved while the table was loading
   })();
 
   function deliver(text) {
@@ -90,6 +91,23 @@ _table = DemoTable(lambda text: deliver(text), Path("/demo/data"), Path("/demo/w
   window.WebSocket = function (url, ...rest) { return /\/ws$/.test(String(url)) ? new DemoSocket(url) : new RealSocket(url, ...rest); };
   Object.assign(window.WebSocket, { CONNECTING: 0, OPEN: 1, CLOSING: 2, CLOSED: 3 });
 
+  /* ---------- a sheet saved (spells chosen, notes, the bag): kept in this page for the game, as server/app.py save_character keeps it
+     on disk, with its rules: what the class, the level and the books decide, and the purse, stay as they were ---------- */
+  const LOCKED = ["niveau", "classe", "espece", "historique", "sauvegardes", "emplacements", "caracteristiques", "modificateurs", "pv_max", "maitrise", "po", "pa", "pc"];
+  function saveSheet(id, body) {
+    let sheet;
+    try { sheet = JSON.parse(body || "{}"); } catch { return json({ detail: "invalid sheet" }, 400); }
+    delete sheet._avant; delete sheet._code;
+    sheet.id = id;
+    const list = API["/api/characters"] || (API["/api/characters"] = []), i = list.findIndex(c => c.id === id), before = list[i];
+    if (before) for (const k of [...LOCKED, ...(String(before.sous_classe || "").trim() ? ["sous_classe"] : [])]) {
+      if (k in before) sheet[k] = before[k]; else delete sheet[k];
+    }
+    if (i >= 0) list[i] = sheet; else list.push(sheet);
+    try { table?.sheet?.(JSON.stringify(sheet)); } catch { /* the table is not up yet: it reads the list when it starts */ }
+    return json(sheet);
+  }
+
   /* ---------- what the server's other addresses answer ---------- */
   const realFetch = window.fetch.bind(window);
   const json = (body, status = 200) => Promise.resolve(new Response(JSON.stringify(body), { status, headers: { "Content-Type": "application/json" } }));
@@ -98,7 +116,8 @@ _table = DemoTable(lambda text: deliver(text), Path("/demo/data"), Path("/demo/w
     const path = u.startsWith(location.origin) ? u.slice(location.origin.length) : u;
     if (path.startsWith("/api/")) {
       const bare = path.split("?")[0], method = (options.method || "GET").toUpperCase();
-      if (method !== "GET") return json({ ok: false, detail: "demo" }, 403);          // nothing is kept: a demo has no server to write to
+      if (method === "PUT" && /^\/api\/characters\/[\w-]+$/.test(bare)) return saveSheet(bare.split("/").pop(), options.body);
+      if (method !== "GET") return json({ ok: false, detail: "demo" }, 403);          // nothing else is kept: a demo has no server to write to
       if (bare in API) return json(API[bare]);
       if (bare === "/api/music-tracks") return json({});
       return json([], 200);
