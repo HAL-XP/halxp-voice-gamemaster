@@ -80,6 +80,12 @@ as our own table plays.
 
 ![Settings of a device: screen language, sound, narration pace, microphone, map, room lamp](docs/screenshots/settings.jpg)
 
+- **Voices you choose** (Settings → Voices): free Edge voices or ElevenLabs with your key, the game master's own voice, and every
+  voice for passing characters with a sample, an on/off switch and a description you can rewrite in your own words
+  ("tired harbour guard, dry and curt"). The game master casts each character from those descriptions.
+
+![Settings → Voices: the voice engine, the game master's voice, and the passing characters' voices with their descriptions, one rewritten](docs/screenshots/voices.jpg)
+
 ## Services used and what they cost
 
 Everything runs on one PC at home (we use Windows with an NVIDIA card). Only the game master's brain and, if you want them, the
