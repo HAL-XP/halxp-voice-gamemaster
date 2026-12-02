@@ -183,6 +183,25 @@ const figs = {
     fig.body.clear(); fig.body.add(shape);
     fig.faint = fig.guise = undefined;    // the new shape takes what the creature carries (invisible, turned to stone...) at the next frame
   },
+  /* Which figurine is under this point of the screen: the whole figure counts, not only its base, and of two that overlap the one in
+     front wins (the nearest along the camera's ray). Its name, or null. */
+  pick(cx, cy) {
+    if (!this.on || !this.renderer || !this.list.size || !this.cols) return null;
+    const box = this.canvas.getBoundingClientRect();
+    if (!box.width || cx < box.left || cx > box.right || cy < box.top || cy > box.bottom) return null;
+    const nx = (cx - box.left) / box.width * 2 - 1, ny = 1 - (cy - box.top) / box.height * 2;
+    const a = new THREE.Vector3(nx, ny, -1).applyMatrix4(this.camera.projectionMatrixInverse);
+    const b = new THREE.Vector3(nx, ny, 1).applyMatrix4(this.camera.projectionMatrixInverse);
+    this.ray ||= new THREE.Raycaster();
+    this.ray.set(a, b.sub(a).normalize());
+    const meshes = [], owner = new Map();
+    for (const [name, fig] of this.list) {
+      if (!fig.group.visible) continue;
+      fig.group.traverseVisible(o => { if (o.isMesh && o !== fig.ring && o.material?.side !== THREE.BackSide) { meshes.push(o); owner.set(o, name); } });
+    }
+    const hit = this.ray.intersectObjects(meshes, false)[0];
+    return hit ? owner.get(hit.object) : null;
+  },
   drop(name) {
     const fig = this.list.get(name);
     if (fig) { this.scene.remove(fig.group); this.list.delete(name); }

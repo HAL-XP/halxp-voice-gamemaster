@@ -4552,6 +4552,22 @@ async function init() {
   $("#campaign").onchange = renderCampaign;
   $("#text-form").onsubmit = e => { e.preventDefault(); audio.unlock(); say($("#text").value); $("#text").value = ""; };
   $("#hush").onclick = () => audio.hush();
+  /* With figurines on, the whole figure answers a press, not only its base; where two overlap, the one in front (web/figs.js pick). */
+  for (const type of ["pointerdown", "click", "contextmenu"]) $("#board").addEventListener(type, ev => {
+    if (!window.figs?.on || PROJECTOR || ev.target.closest("button:not(.token), input, select, a, label, #plan")) return;
+    const was = board.figPress, near = was && type !== "pointerdown" && Math.hypot(ev.clientX - was.x, ev.clientY - was.y) < 10 && performance.now() - was.t < 1500;
+    const name = near ? was.name : window.figs.pick(ev.clientX, ev.clientY), el = name && board.els.get(name);          // the click goes to the figure that was pressed (a press may stir the figures)
+    if (type === "pointerdown") board.figPress = name ? { name, x: ev.clientX, y: ev.clientY, t: performance.now() } : null;
+    if (!el || el.contains(ev.target)) return;
+    ev.stopPropagation();
+    if (type === "contextmenu") ev.preventDefault();
+    el["on" + type]?.(ev);
+  }, true);
+  $("#board").addEventListener("pointermove", ev => {          // the hand shows over a figure
+    if (!window.figs?.on || ev.pointerType !== "mouse" || board.drag) return;
+    cancelAnimationFrame(board.hoverAsk);
+    board.hoverAsk = requestAnimationFrame(() => { $("#board").classList.toggle("over-fig", !!window.figs.pick(ev.clientX, ev.clientY)); });
+  });
   new ResizeObserver(() => { document.body.style.setProperty("--talk", $("#talk").offsetHeight + "px"); placeVoice($("#voice").classList.contains("top")); }).observe($("#talk"));
   new ResizeObserver(() => placeVoice($("#voice").classList.contains("top"))).observe($("#stage"));      // subtitles and map stay above it
   const restack = () => { stackNotices(); clearTimeout(restack.later); restack.later = setTimeout(stackNotices, 500); };          // again once their entrances have played

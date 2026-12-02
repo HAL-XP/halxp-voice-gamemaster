@@ -28,8 +28,12 @@ rules.py) run in the browser by Pyodide, and the /api/ answers are the ones the 
           introGo: "Jouer la démo" },
   }[lang];
 
-  // the demo's screen: this character sits here and this screen plays the sound, unless the visitor chose otherwise before
-  try { if (!localStorage.getItem("dnd-device")) localStorage.setItem("dnd-device", JSON.stringify({ seat: ["wren"], sound: true, watch: false })); } catch { /* storage blocked: the start panel asks */ }
+  // the demo's screen: both characters sit here (one player runs the fighter and the wizard) and this screen plays the sound,
+  // unless the visitor chose otherwise before (a seat kept from the one-character demo gets the wizard too)
+  try {
+    const was = JSON.parse(localStorage.getItem("dnd-device") || "null");
+    if (!was || JSON.stringify(was.seat) === '["wren"]') localStorage.setItem("dnd-device", JSON.stringify({ ...(was || { sound: true, watch: false }), seat: ["wren", "ansel"] }));
+  } catch { /* storage blocked: the start panel asks */ }
 
   /* ---------- the table, in Python ---------- */
   let table = null, socket = null;
@@ -46,7 +50,7 @@ import sys, json
 from pathlib import Path
 sys.path[:0] = ["/demo", "/demo/tools/pages_demo"]
 from demo_table import DemoTable
-_sheets = [json.loads(Path("/demo/tools/pages_demo/character.json").read_text(encoding="utf-8"))]
+_sheets = [json.loads(Path("/demo/tools/pages_demo/" + n).read_text(encoding="utf-8")) for n in ("character.json", "character_wizard.json")]
 _table = DemoTable(lambda text: deliver(text), Path("/demo/data"), Path("/demo/web/art"), _sheets, lang="en")
 `);
     table = { receive: py.globals.get("_table").receive, connected: py.runPythonAsync.bind(py, "await _table.connected()") };
