@@ -69,6 +69,7 @@ FAST = {
     "bench/turn_over_test.py": [],
     "bench/walk_note_test.py": [],
     "bench/walk_path_test.py": [],
+    "bench/voice_cast_test.py": [],
     "bench/backup_test.py": ["--no-server"],        # its second part, on a table, is in BROWSER
     "bench/items_test.py": ["unit"],                 # its second part needs the real GM
     "tools/test_jump.py": [],

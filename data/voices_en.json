@@ -11,13 +11,24 @@
    "Le Gardien": {"voice": "en-US-ChristopherNeural", "rate": "-18%", "pitch": "-26Hz"}
   },
   "pool": [
-   {"voice": "en-US-JennyNeural", "rate": "+0%", "pitch": "+0Hz"},
-   {"voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "-4Hz"},
-   {"voice": "en-GB-MaisieNeural", "rate": "+0%", "pitch": "+0Hz"},
-   {"voice": "en-IE-ConnorNeural", "rate": "+0%", "pitch": "-6Hz"},
-   {"voice": "en-IE-EmilyNeural", "rate": "+0%", "pitch": "+0Hz"},
-   {"voice": "en-US-EricNeural", "rate": "+0%", "pitch": "-8Hz"},
-   {"voice": "en-AU-NatashaNeural", "rate": "+0%", "pitch": "+0Hz"}
+   {"name": "Andrew", "voice": "en-US-AndrewNeural", "rate": "+0%", "pitch": "+0Hz", "genre": "man", "age": "adult", "ton": "warm, steady"},
+   {"name": "Brian", "voice": "en-US-BrianNeural", "rate": "+0%", "pitch": "+0Hz", "genre": "man", "age": "young", "ton": "casual, easygoing"},
+   {"name": "Eric", "voice": "en-US-EricNeural", "rate": "+0%", "pitch": "+0Hz", "genre": "man", "age": "adult", "ton": "dry, matter-of-fact"},
+   {"name": "Steffan", "voice": "en-US-SteffanNeural", "rate": "+0%", "pitch": "+0Hz", "genre": "man", "age": "adult", "ton": "calm, measured"},
+   {"name": "Connor", "voice": "en-IE-ConnorNeural", "rate": "+0%", "pitch": "-6Hz", "genre": "man", "age": "adult", "ton": "Irish lilt, friendly"},
+   {"name": "Liam", "voice": "en-CA-LiamNeural", "rate": "+0%", "pitch": "+0Hz", "genre": "man", "age": "young", "ton": "eager, quick"},
+   {"name": "Mitchell", "voice": "en-NZ-MitchellNeural", "rate": "+0%", "pitch": "-8Hz", "genre": "man", "age": "adult", "ton": "rough, plain-spoken"},
+   {"name": "Roger", "voice": "en-US-RogerNeural", "rate": "-8%", "pitch": "-10Hz", "genre": "man", "age": "old", "ton": "gravelly, slow"},
+   {"name": "William", "voice": "en-US-SteffanNeural", "rate": "-12%", "pitch": "-18Hz", "genre": "man", "age": "old", "ton": "deep, weary"},
+   {"name": "Jenny", "voice": "en-US-JennyNeural", "rate": "+0%", "pitch": "+0Hz", "genre": "woman", "age": "adult", "ton": "kind, warm"},
+   {"name": "Aria", "voice": "en-US-AriaNeural", "rate": "+0%", "pitch": "-4Hz", "genre": "woman", "age": "adult", "ton": "confident, crisp"},
+   {"name": "Emma", "voice": "en-US-EmmaNeural", "rate": "+0%", "pitch": "+0Hz", "genre": "woman", "age": "young", "ton": "bright, chatty"},
+   {"name": "Michelle", "voice": "en-US-MichelleNeural", "rate": "+0%", "pitch": "+0Hz", "genre": "woman", "age": "adult", "ton": "pleasant, polite"},
+   {"name": "Emily", "voice": "en-IE-EmilyNeural", "rate": "+0%", "pitch": "+0Hz", "genre": "woman", "age": "young", "ton": "Irish lilt, lively"},
+   {"name": "Natasha", "voice": "en-AU-NatashaNeural", "rate": "+0%", "pitch": "+0Hz", "genre": "woman", "age": "adult", "ton": "brisk, no-nonsense"},
+   {"name": "Molly", "voice": "en-NZ-MollyNeural", "rate": "-8%", "pitch": "-8Hz", "genre": "woman", "age": "old", "ton": "dry, knowing"},
+   {"name": "Maisie", "voice": "en-GB-MaisieNeural", "rate": "+0%", "pitch": "+0Hz", "genre": "girl", "age": "child", "ton": "a little girl", "sur_demande": true},
+   {"name": "Ana", "voice": "en-US-AnaNeural", "rate": "+0%", "pitch": "+0Hz", "genre": "girl", "age": "child", "ton": "a small child", "sur_demande": true}
   ]
  },
  "eleven": {

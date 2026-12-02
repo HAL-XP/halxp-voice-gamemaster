@@ -35,29 +35,76 @@
   },
   "pool": [
    {
+    "name": "Antoine",
     "voice": "fr-CA-AntoineNeural",
     "rate": "+0%",
-    "pitch": "-8Hz"
+    "pitch": "-8Hz",
+    "genre": "homme",
+    "age": "adulte",
+    "ton": "posé, chaleureux"
    },
    {
+    "name": "Yves",
+    "voice": "fr-FR-YvesNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "genre": "homme",
+    "age": "adulte",
+    "ton": "sec, direct"
+   },
+   {
+    "name": "Rémy",
+    "voice": "fr-FR-RemyMultilingualNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "genre": "homme",
+    "age": "jeune",
+    "ton": "vif, détendu"
+   },
+   {
+    "name": "Jean",
+    "voice": "fr-CA-JeanNeural",
+    "rate": "-8%",
+    "pitch": "-14Hz",
+    "genre": "homme",
+    "age": "âgé",
+    "ton": "grave, lent"
+   },
+   {
+    "name": "Sylvie",
     "voice": "fr-CA-SylvieNeural",
     "rate": "+0%",
-    "pitch": "+0Hz"
+    "pitch": "+0Hz",
+    "genre": "femme",
+    "age": "adulte",
+    "ton": "franche, chaleureuse"
    },
    {
+    "name": "Charline",
     "voice": "fr-BE-CharlineNeural",
-    "rate": "+4%",
-    "pitch": "+6Hz"
+    "rate": "+0%",
+    "pitch": "+6Hz",
+    "genre": "femme",
+    "age": "jeune",
+    "ton": "vive, enjouée"
    },
    {
-    "voice": "fr-CA-JeanNeural",
-    "rate": "-6%",
-    "pitch": "-14Hz"
+    "name": "Yvette",
+    "voice": "fr-FR-YvetteNeural",
+    "rate": "+0%",
+    "pitch": "+0Hz",
+    "genre": "femme",
+    "age": "adulte",
+    "ton": "nette, polie"
    },
    {
+    "name": "Ariane",
     "voice": "fr-CH-ArianeNeural",
-    "rate": "-4%",
-    "pitch": "-6Hz"
+    "rate": "-6%",
+    "pitch": "-6Hz",
+    "genre": "femme",
+    "age": "âgée",
+    "ton": "lente, sage"
    }
   ]
  },

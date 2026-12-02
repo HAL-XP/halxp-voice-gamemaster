@@ -37,10 +37,20 @@ def load_voices(lang: str = "fr") -> dict:
     return json.loads((other if lang != "fr" and other.exists() else VOICES_FILE).read_text(encoding="utf-8"))
 
 
+def engine_in_use(voices: dict) -> str:
+    """The engine the table really speaks with: ElevenLabs only when its key is there, Edge (free) otherwise. The GM's list of voices
+    and every pick come from that engine's table, so a table without the key never gets a voice chosen in a list it cannot play
+    (Reddit, 2 Dec: without the key, the voices fell back to a random Edge pick, an adult guard spoke with a little girl's voice)."""
+    if voices["engine"] == "eleven" and not credential("ELEVENLABS_API_KEY"):
+        return "edge"
+    return voices["engine"]
+
+
 def voice_for(speaker: str, voices: dict, chosen: str | None = None) -> dict:
     """Named speakers keep their voice. Any other character speaks with the voice the GM chose for it by name;
-    without a choice it gets a stable pick among the ordinary voices of the pool (those not kept for a special use)."""
-    engine = voices["engine"]
+    without a choice it gets a stable pick among the ordinary voices of the pool (those not kept for a special use: a child's voice
+    is given only when the GM asks for it)."""
+    engine = engine_in_use(voices)
     table = voices[engine]
     if speaker in table["speakers"]:
         return table["speakers"][speaker]
@@ -57,7 +67,7 @@ def voice_for(speaker: str, voices: dict, chosen: str | None = None) -> dict:
 def casting_section(lang: str = "fr") -> str:
     """For the GM's instructions: the voices a passing character can be given, by name."""
     voices = load_voices(lang)
-    pool = [v for v in voices[voices["engine"]]["pool"] if v.get("name") and v.get("genre")]
+    pool = [v for v in voices[engine_in_use(voices)]["pool"] if v.get("name") and v.get("genre")]
     if not pool:
         return ""
     lines = [f"- {v['name']} : {v['genre']}, {v['age']}, {v['ton']}" for v in pool]
@@ -69,6 +79,7 @@ def casting_section(lang: str = "fr") -> str:
 
 def clean(text: str) -> str:
     text = re.sub(r"[*_`#]", "", text)
+    text = re.sub(r"\b([Hh])m\b", r"\1mm", text)          # "Hm" is spelt out as the letters H, M by Edge voices; "Hmm" is heard as a hum
     return re.sub(r"\s+", " ", text).strip()
 
 
@@ -126,7 +137,7 @@ async def synth(text: str, speaker: str = "MJ", voice: dict | None = None, chose
     `voice` forces one voice of the table (the page that auditions them); otherwise the speaker's own."""
     text = clean(text)
     voices = load_voices(lang)
-    engine = voices["engine"]
+    engine = engine_in_use(voices)
     forced = voice is not None
     voice = voice or voice_for(speaker, voices, chosen)
     # "combat": faster and livelier, for everyone; "base": the narrator's everyday pace, a touch faster than the voice's own (data/voices.json)
@@ -158,7 +169,7 @@ async def synth(text: str, speaker: str = "MJ", voice: dict | None = None, chose
 def cast() -> list[dict]:
     """Every voice the table can use, named speakers first, then the pool given to passing NPCs."""
     voices = load_voices()
-    table = voices[voices["engine"]]
+    table = voices[engine_in_use(voices)]
     named = [{"role": who, "pool": False, **v} for who, v in table["speakers"].items()]
     return named + [{"role": "", "pool": True, **v} for v in table["pool"]]
 
@@ -176,7 +187,7 @@ def candidates() -> list[dict]:
 async def warm_up() -> None:
     """Library voices take about 10 s on their first call: load every named voice before the game starts."""
     voices = load_voices()
-    if voices["engine"] != "eleven":
+    if engine_in_use(voices) != "eleven":
         return
     names = list(voices["eleven"]["speakers"])
     await asyncio.gather(*(synth("Bonsoir.", n) for n in names), return_exceptions=True)
