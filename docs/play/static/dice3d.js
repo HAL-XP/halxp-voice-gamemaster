@@ -7,6 +7,9 @@
 let THREE;
 
 const KEY = "dnd-dice3d", H = 2 / 3, R = 0.03, STEP = 1 / 120;          // R: half the size of a die, in map widths
+// drawn bigger on a small map (a phone: dice of 20 px were hard to read, Alex 3 Dec 2026); the throw itself, shared by every screen
+// through its seed, keeps R: only the picture grows
+const look = () => { const w = document.querySelector("#board")?.clientWidth || 1000; return w < 700 ? Math.min(1.7, 700 / w * 0.95) : 1; };
 const off = () => {              // a choice of this screen; automated browsers keep the plain dice unless the address asks for these
   if (navigator.webdriver && !new URLSearchParams(location.search).has("dice3d")) return true;
   try { return localStorage.getItem(KEY) === "0"; } catch { return false; }
@@ -412,11 +415,11 @@ const dice3d = {
   draw() {
     this.place();
     for (const die of this.set) {
-      const lift = 1 + die.z * 0.55, s = R * die.scale * lift;
+      const lift = 1 + die.z * 0.55, s = R * die.scale * lift * look();
       die.group.position.set(die.pos[0], -die.pos[1], 1);
       die.group.scale.setScalar(s);
       die.shadow.position.set(die.pos[0] + R * (0.25 + die.z * 0.9), -die.pos[1] - R * (0.3 + die.z * 0.9), 0);
-      die.shadow.scale.setScalar(R * die.scale * (1.5 + die.z * 0.5));
+      die.shadow.scale.setScalar(R * die.scale * (1.5 + die.z * 0.5) * look());
       die.shadow.material.opacity = die.alpha * (0.85 - Math.min(0.5, die.z * 0.5));
       for (const m of die.mats) m.opacity = die.alpha * (m.isLineBasicMaterial ? 0.55 : 1);
     }

@@ -41,6 +41,15 @@ const voices = {
           box.onchange = () => this.change({ engine: id });
           return el("label", { className: "vradio" }, box, el("span", {}, el("b", { textContent: name }), el("small", { textContent: hint })));
         }));
+    if (d.engine === "eleven") {          // expressive voices (Eleven v3): whispers, cries, laughs, slower to make; narrator and characters apart
+      const v3 = d.v3 || { MJ: true, pnj: true };
+      engine.append(el("div", { className: "vexpress" }, el("p", { className: "muted small", textContent: L10N.t("voices.v3_hint") }),
+        ...[["MJ", L10N.t("voices.v3_mj")], ["pnj", L10N.t("voices.v3_pnj")]].map(([k, label]) => {
+          const box = el("input", { type: "checkbox", checked: v3[k] !== false, disabled: !edit });
+          box.onchange = () => this.change({ v3: { [k]: box.checked } });
+          return el("label", { className: "vcheck" }, box, el("span", { textContent: label }));
+        })));
+    }
     const roles = el("section", { className: "vpart" }, el("h3", { className: "mfam", textContent: L10N.t("voices.roles") }),
       el("p", { className: "muted small", textContent: L10N.t("voices.roles_hint") }),
       el("ul", { className: "mpieces" }, ...d.roles.map(r => this.roleRow(r))));

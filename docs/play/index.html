@@ -53,7 +53,7 @@
 
 <div id="topbar">
   <button id="open-world" hidden data-l10n="page.index.carte_du_monde">Carte du monde</button>
-  <button id="open-history" data-l10n="page.index.historique">Historique</button>
+  <button id="open-history" data-l10n="page.index.historique_log">Historique</button>
   <button id="open-sheets" data-l10n="page.index.fiches">Fiches</button>
   <button id="end-top" hidden data-l10n="page.index.terminer_la_partie">Terminer la partie</button>
   <button id="open-settings" data-l10n="page.index.reglages">Réglages</button>
@@ -64,6 +64,7 @@
 <div id="act-dock" aria-live="polite" hidden></div>
 <div id="aim" role="group" aria-label="Zone du sort" data-l10n-aria-label="page.index.zone_du_sort" hidden>
   <b id="aim-text"></b>
+  <button id="aim-shape" type="button" hidden></button>
   <button id="aim-ok" class="primary" data-l10n="page.index.lancer">Lancer</button>
   <button id="aim-cancel" data-l10n="page.index.annuler">Annuler</button>
 </div>
@@ -118,10 +119,11 @@
   <p id="campaign-note" class="muted small"></p>
   <details id="journal" hidden><summary data-l10n="page.index.journal_de_la_campagne">Journal de la campagne</summary><div id="journal-body"></div></details>
   <div class="field" id="adventure-box"><span id="adventure-label" data-l10n="page.index.quelle_aventure">Quelle aventure ?</span><select id="adventure" hidden></select>
+    <div id="adv-filters"></div>
     <div id="adventure-list" role="radiogroup" aria-labelledby="adventure-label"></div></div>
+  <p id="party-note" class="muted small" role="status"></p>
   <div id="start-row">
-    <p id="party-note" class="muted small" role="status"></p>
-    <button id="start" class="primary big" data-l10n="page.index.commencer_la_partie">Commencer la partie</button>
+    <small id="start-pick"></small><button id="start" class="primary big" data-l10n="page.index.commencer_la_partie">Commencer la partie</button>
   </div>
   <button id="close-start" class="quiet" hidden data-l10n="page.index.revenir_a_la_partie">Revenir à la partie</button>
 </section>
@@ -140,8 +142,8 @@
   <label class="check"><input type="checkbox" id="sound-on-2"> <span data-l10n="page.index.ce_poste_joue_le_son">Ce poste joue le son</span></label>
   <p id="sound-warn-2" class="warn small" hidden></p>
   <label class="slider"><span data-l10n="page.index.voix">Voix</span> <input type="range" id="vol-voice" min="0" max="100" value="100"></label>
-  <label class="slider"><span data-l10n="page.index.debit_du_recit">Débit du récit</span> <input type="range" id="pace-narrator" min="85" max="140" step="5" value="105"><output id="pace-narrator-value">105 %</output></label>
-  <label class="slider"><span data-l10n="page.index.debit_en_combat">Débit en combat</span> <input type="range" id="pace-fight" min="85" max="160" step="5" value="115"><output id="pace-fight-value">115 %</output></label>
+  <label class="slider"><span data-l10n="page.index.debit_du_recit">Débit du récit</span> <input type="range" id="pace-narrator" min="85" max="140" step="5" value="115"><output id="pace-narrator-value">115 %</output></label>
+  <label class="slider"><span data-l10n="page.index.debit_en_combat">Débit en combat</span> <input type="range" id="pace-fight" min="85" max="160" step="5" value="125"><output id="pace-fight-value">125 %</output></label>
   <label class="slider"><span data-l10n="page.index.musique">Musique</span> <input type="range" id="vol-music" min="0" max="100" value="35"></label>
   <label class="slider"><span data-l10n="page.index.ambiance">Ambiance</span> <input type="range" id="vol-amb" min="0" max="100" value="45"></label>
   <label class="slider"><span data-l10n="page.index.bruitages">Bruitages</span> <input type="range" id="vol-sfx" min="0" max="100" value="70"></label>
@@ -158,12 +160,6 @@
   <label class="check"><input type="checkbox" id="dice3d-on"> <span data-l10n="page.index.des_en_relief_lances_a_la_main_sur_la_ca">Dés en relief, lancés à la main sur la carte</span></label>
   <label class="check" id="lamp-row" hidden><input type="checkbox" id="lamp-on" checked> <span data-l10n="page.index.lampe_de_la_piece_pilotee_par_le_jeu_pou">Lampe de la pièce pilotée par le jeu (pour toute la table)</span></label>
   <label class="check"><input type="checkbox" id="figs-on"> <span data-l10n="page.index.figurines_en_relief_sur_la_carte_essai">Figurines en relief sur la carte (essai)</span></label>
-  <h3 data-l10n="page.index.des_de_secours">Dés de secours</h3>
-  <div id="dice">
-    <button data-d="20">d20</button><button data-d="12">d12</button><button data-d="10">d10</button>
-    <button data-d="8">d8</button><button data-d="6">d6</button><button data-d="4">d4</button>
-  </div>
-  <div id="dice-result" class="muted small" data-l10n="page.index.vos_vrais_des_font_foi_ceux_ci_depannent">Vos vrais dés font foi. Ceux-ci dépannent.</div>
   <h3 data-l10n="page.index.ce_poste">Ce poste</h3>
   <button id="change-seat" data-l10n="page.index.changer_les_personnages_de_ce_poste">Changer les personnages de ce poste</button>
   <a class="button" href="./?vue=projecteur" target="_blank" rel="noopener" data-l10n="page.index.ouvrir_la_vue_projecteur">Ouvrir la vue projecteur</a>
@@ -492,6 +488,7 @@
 <script src="./static/app.js"></script>
 <script src="./static/music.js"></script>
 <script src="./static/voices.js"></script>
+<script src="./static/phone.js"></script>
 <script type="importmap">{ "imports": { "three": "./static/vendor/three.module.min.js" } }</script>
 <script type="module" src="./static/figs.js"></script>
 <script type="module" src="./static/figview.js"></script>

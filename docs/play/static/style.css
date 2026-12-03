@@ -273,11 +273,10 @@ legend { padding: 0 8px; color: var(--fog); }
 
 .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(430px, 100vw); background: var(--glass); backdrop-filter: blur(10px); padding: 18px 20px; overflow-y: auto;
   display: grid; gap: 10px; align-content: start; box-shadow: -20px 0 60px rgba(0, 0, 0, .6); z-index: 20; }
+.drawer > a.button { text-align: center; }          /* a link drawn as a button reads like the buttons around it */
 .drawer header { display: flex; justify-content: space-between; align-items: center; }
 .slider { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 8px; }
 .slider input { padding: 0; accent-color: var(--lamp); border: 0; background: none; }
-#dice { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
-#dice button { padding: 6px 0; }
 #log { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
 #log li { display: grid; gap: 1px; }
 #log .who { font-weight: 600; color: var(--fog); font-size: .9rem; display: flex; align-items: center; gap: 7px; }
@@ -491,8 +490,8 @@ body.playing #voice.top, body.playing:has(#ask:not([hidden])) #voice.top { botto
 #tray .end-turn { padding: 5px 14px; border-radius: 99px; }
 
 /* The talk area grows with the speaker chips, the roll request and the dice: the map and the subtitles always sit above it */
-body.playing #stage, body.playing.has-sheet #stage { bottom: calc(var(--talk, 150px) + 22px); }
-body.playing #voice, body.playing #thinking, body.playing:has(#ask:not([hidden])) #voice, body.playing:has(#ask:not([hidden])) #thinking { bottom: calc(var(--talk, 150px) + 34px); }
+body.playing #stage, body.playing.has-sheet #stage { bottom: calc(var(--talk, 150px) + 22px + var(--tabs, 0px)); }
+body.playing #voice, body.playing #thinking, body.playing:has(#ask:not([hidden])) #voice, body.playing:has(#ask:not([hidden])) #thinking { bottom: calc(var(--talk, 150px) + 34px + var(--tabs, 0px)); }
 
 /* Names of neighbours no longer run into each other: a name is cut to its square, shown whole for one's own token, the target, the turn and under the pointer */
 .token .name { max-width: 118%; overflow: hidden; text-overflow: ellipsis; }
@@ -872,7 +871,7 @@ body.figs #tokens .token.mine .face, body.figs #tokens .token.target .face { opa
 
 /* The turn, second pass. Throwing an attack is confirmed over the map (#act-dock), in the colour of the lamp; the end of the turn stays in the bar,
    quiet, and cannot be pressed while something is about to be thrown. Above it, what the character has left this turn. */
-#act-dock { position: fixed; left: 50%; bottom: calc(var(--talk, 150px) + 60px); transform: translateX(-50%); z-index: 30; width: max-content; max-width: min(620px, 94vw); }
+#act-dock { position: fixed; left: 50%; bottom: calc(var(--talk, 150px) + 60px + var(--tabs, 0px)); transform: translateX(-50%); z-index: 30; width: max-content; max-width: min(620px, 94vw); }
 #act-dock .confirm { display: flex; align-items: center; gap: 18px; padding: 10px 12px 10px 20px; border-radius: 16px; background: rgba(9, 17, 21, .94);
   box-shadow: 0 0 0 1.5px rgba(242, 181, 68, .75), 0 10px 34px rgba(0, 0, 0, .65); backdrop-filter: blur(6px); animation: dock-in .18s ease-out; }
 #act-dock .confirm-what { display: grid; gap: 1px; min-width: 0; }
@@ -886,7 +885,7 @@ body.figs #tokens .token.mine .face, body.figs #tokens .token.target .face { opa
 #act-dock .confirm-no { background: none; color: var(--fog); padding: 10px 12px; }
 #act-dock .confirm-no:hover { background: var(--raise); color: var(--bone); }
 @keyframes dock-in { from { opacity: 0; transform: translateY(8px); } }
-body.docked #voice:not(.top) { bottom: calc(var(--talk, 150px) + 152px) !important; }
+body.docked #voice:not(.top) { bottom: calc(var(--talk, 150px) + 152px + var(--tabs, 0px)) !important; }
 @media (max-width: 700px) { #act-dock .confirm { flex-direction: column; align-items: stretch; text-align: center; gap: 8px; padding: 10px 12px; } #act-dock .confirm-row { justify-content: center; } }
 
 #turn-box .economy { display: grid; gap: 5px; justify-items: center; }
@@ -1055,13 +1054,13 @@ body:not(.my-turn) #board { box-shadow: 0 0 0 1px var(--edge); }
 #log li.pending { display: none; }
 
 /* A spell with an area: its confirmation sits over the map above the bar, like an attack's, never under the order of the fight */
-#aim { position: fixed; top: auto; left: 50%; bottom: calc(var(--talk, 150px) + 60px); transform: translateX(-50%); z-index: 30; width: max-content; max-width: min(620px, 94vw);
+#aim { position: fixed; top: auto; left: 50%; bottom: calc(var(--talk, 150px) + 60px + var(--tabs, 0px)); transform: translateX(-50%); z-index: 30; width: max-content; max-width: min(620px, 94vw);
   gap: 14px; padding: 10px 12px 10px 20px; border-radius: 16px; background: rgba(9, 17, 21, .94); border: 0; box-shadow: 0 0 0 2px var(--lamp), 0 6px 22px rgba(0, 0, 0, .6); }
 #aim b { font-size: 1.1rem; }
 #aim #aim-ok { background: var(--lamp); color: #1a1408; padding: 12px 30px; border-radius: 12px; font-size: 1.3rem; font-weight: 800; line-height: 1; }
 #aim #aim-ok:hover:not(:disabled) { background: #ffc85c; }
 #aim #aim-cancel { background: none; color: var(--fog); padding: 10px 12px; }
-body:has(#aim:not([hidden])) #voice:not(.top) { bottom: calc(var(--talk, 150px) + 152px) !important; }
+body:has(#aim:not([hidden])) #voice:not(.top) { bottom: calc(var(--talk, 150px) + 152px + var(--tabs, 0px)) !important; }
 @media (min-width: 1101px) { body.playing #aim { left: calc(50% - 170px); } body.playing.has-sheet #aim { left: calc(50% - 12px); } }
 @media (max-width: 700px) { #aim { flex-wrap: wrap; justify-content: center; text-align: center; } }
 
@@ -1165,12 +1164,45 @@ body.world-open #topbar #open-world { background: var(--bone); color: #17242a; f
 .adv-card.on { box-shadow: 0 0 0 2px var(--lamp); background: var(--raise); }
 .adv-card:disabled { opacity: .42; }
 .adv-card img { display: block; width: 100%; height: 100%; min-height: 150px; object-fit: cover; background: var(--abyss); }
-@media (max-width: 560px) { .adv-card { grid-template-columns: 1fr; } .adv-card img { height: auto; min-height: 0; aspect-ratio: 16 / 8; } }
+/* the adventure picker (Alex, 3 Dec 2026): filters, a campaign's chapters on one card, the saved games folded, Start always in sight */
+#adv-filters { display: grid; gap: 6px; margin-top: 6px; }
+.adv-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.adv-chip { padding: 6px 13px; border-radius: 99px; background: var(--deep); box-shadow: inset 0 0 0 1px var(--line); color: var(--fog); font-size: .92rem; min-height: 34px; }
+.adv-chip.on { background: var(--lamp); color: #1a1408; box-shadow: none; font-weight: 600; }
+.adv-card .adv-kind { color: var(--lamp); font-size: .85rem; }
+.adv-camp { cursor: pointer; }
+.adv-camp.off { opacity: .42; }
+.adv-chapters { display: flex; flex-wrap: wrap; gap: 5px; }
+.adv-ch { min-width: 32px; min-height: 30px; padding: 3px 9px; border-radius: 8px; background: var(--abyss); box-shadow: inset 0 0 0 1px var(--line); color: var(--fog); font-size: .88rem; }
+.adv-ch.on { background: var(--lamp); color: #1a1408; box-shadow: none; font-weight: 600; }
+.adv-ch:disabled { opacity: .35; }
+.adv-ch.on:hover:not(:disabled), .adv-chip.on:hover:not(:disabled) { background: var(--lamp); }
+.saved-games { grid-column: 1 / -1; background: var(--deep); border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); }
+.saved-games > summary { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; cursor: pointer; color: var(--bone); min-height: 44px; }
+.saved-games > summary b { color: var(--lamp); }
+.saved-games .saved-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 10px; padding: 4px 8px 10px; }
+#start-row { position: sticky; bottom: -28px; z-index: 3; margin: 0 -30px -28px; padding: 12px 30px 16px; background: var(--glass); backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line); display: flex; flex-direction: row; align-items: center; gap: 14px; border-radius: 0 0 18px 18px; }
+#start-pick { flex: 1; min-width: 0; color: var(--fog); line-height: 1.25; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+#start-row #start { white-space: nowrap; flex: none; }
 .adv-card .adv-text { display: grid; gap: 6px; align-content: start; padding: 12px 15px 14px; }
 .adv-card b { font: 600 1.3rem/1.15 var(--tale); }
 .adv-card.on b { color: var(--lamp); }
 .adv-card em { font: italic 400 1.05rem/1.3 var(--tale); color: var(--bone); }
 .adv-card small { color: var(--fog); line-height: 1.4; font-size: .9rem; }
+@media (max-width: 560px) {          /* a phone: compact cards, the picture on the left */
+  .adv-card { grid-template-columns: 96px 1fr; }
+  .adv-card img { height: 100%; min-height: 96px; aspect-ratio: auto; }
+  .adv-card .adv-text { padding: 9px 10px 10px; gap: 4px; }
+  .adv-card b { font-size: 1.08rem; }
+  .adv-card em { font-size: .92rem; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .adv-card small, .adv-card .adv-facts { display: none; }
+  #start-row { padding: 8px 30px 12px; flex-direction: column; align-items: stretch; gap: 6px; }
+  #start-pick { -webkit-line-clamp: 1; text-align: center; font-size: .85rem; }
+  #start-row #start { min-height: 50px; }
+  .panel#start-panel { top: 62px; bottom: 0; transform: translateX(-50%); max-height: none; border-radius: 18px 18px 0 0; }          /* under the top buttons, never over them */
+}
+
 .adv-facts { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 0; padding: 8px 0 0; border-top: 1px solid var(--line); color: var(--bone); font-size: .9rem; }
 .adv-facts span { white-space: nowrap; }
 .adv-facts span.mood { color: var(--fog); }
@@ -1465,6 +1497,10 @@ body.demo #tokens .token .conds { font-size: .82rem; padding: 2px 9px 3px; }
 .vradio { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; min-height: 40px; }
 .vradio input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--lamp); flex: none; }
 .vradio span { display: grid; gap: 2px; }
+.vexpress { display: grid; gap: 6px; margin: 6px 0 0 30px; }
+.vexpress p { margin: 0; }
+.vcheck { display: flex; gap: 10px; align-items: center; cursor: pointer; min-height: 36px; }
+.vcheck input { width: 18px; height: 18px; margin: 0; accent-color: var(--lamp); flex: none; }
 .vradio small { color: var(--fog); }
 .vradio:has(input:disabled) { cursor: default; opacity: .7; }
 .vpart { margin-top: 18px; }
@@ -1599,3 +1635,101 @@ body.figs #tokens .token .torch { display: none; }
   body.playing .talk-row { align-self: start; }
   body.playing:not(:has(#ask:not([hidden]))) .talk-row { grid-row: 2 / 4; align-self: center; }
 }
+
+/* The table on a phone (web/phone.js, Alex 3 Dec 2026): tabs at the bottom, the sheet as a drawer over the map, the map zoomed. */
+#phone-tabs, #zoom-ctl { display: none; }
+body.phone-ui { --tabs: 58px; }
+body.phone-ui #phone-tabs { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; height: 58px; z-index: 45;
+  background: #0b1113; border-top: 1px solid var(--line); padding-bottom: env(safe-area-inset-bottom); }
+.ptab { display: grid; place-items: center; align-content: center; gap: 1px; background: none; border-radius: 0; color: var(--fog); font-size: .82rem; min-height: 58px; }
+.ptab i { font-style: normal; font-size: 1.25rem; line-height: 1; }
+.ptab.on { color: var(--lamp); box-shadow: inset 0 3px 0 var(--lamp); }
+.ptab:disabled { opacity: .35; }
+.ptab:hover:not(:disabled) { background: rgba(255, 255, 255, .04); }
+body.phone-ui #talk { bottom: calc(10px + var(--tabs)); }
+body.phone-ui.sheet-open #sheet:not([hidden]) { display: block; position: fixed; left: 0; right: 0; top: 36vh; bottom: var(--tabs); width: auto; max-height: none; z-index: 44;
+  border-radius: 18px 18px 0 0; padding: 14px 16px 18px; overflow-y: auto; box-shadow: 0 -12px 40px rgba(0, 0, 0, .55); }
+body.phone-ui.sheet-open #talk, body.phone-ui.sheet-open #voice, body.phone-ui.sheet-open #thinking { visibility: hidden; }
+body.phone-ui.sheet-open #ask:not([hidden]) { visibility: visible; }
+body.phone-ui #stage { touch-action: none; }
+body.zoomed #stage { overflow: hidden; }
+#board { transform-origin: 50% 50%; }
+body.phone-ui #zoom-ctl { display: grid; gap: 6px; position: fixed; left: 10px; top: 120px; z-index: 20; }          /* left: the roll card shows on the right */
+body.phone-ui.sheet-open #zoom-ctl { display: none; }
+body.phone-ui:has(#order:not([hidden])) #zoom-ctl { top: 58px; }          /* a fight's map is shorter: the buttons stay on it, left of the initiative row */
+#zoom-ctl button { width: 42px; height: 42px; padding: 0; border-radius: 11px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--line); font-size: 1.35rem; line-height: 1; }
+body.phone-ui #tray .die { min-width: 50px; padding: 4px 6px; }
+body.phone-ui #tray .die svg { width: 46px; height: 46px; }
+body.phone-ui:has(#start-panel:not([hidden])) #phone-tabs, body.phone-ui:has(#start-panel:not([hidden])) #zoom-ctl,
+body.phone-ui:has(#view-sheets:not([hidden])) #phone-tabs, body.phone-ui:has(#view-sheets:not([hidden])) #zoom-ctl { display: none; }          /* the seat panel and the sheet editor first */
+body.phone-ui #stage, body.phone-ui.has-sheet #stage { bottom: calc(var(--talk, 150px) + 22px + var(--tabs) + 110px); }          /* room for the subtitle under the map: a phone's map is as wide as the screen, so it keeps its size */
+/* A wide screen (Alex, 3 Dec 2026, a 4K screen: "ça fait vide"): the table and the game on the left, the adventures on the right in
+   a grid of their own that scrolls; Start along the bottom of both. */
+@media (min-width: 1280px) {
+  #start-panel:not(.choosing) { width: min(1480px, 92vw); grid-template-columns: minmax(360px, 440px) 1fr; column-gap: 28px; align-content: start; }
+  #start-panel:not(.choosing) > * { grid-column: 1; }
+  #start-panel:not(.choosing) > #adventure-box { grid-column: 2; grid-row: 1 / span 14; align-self: start; }          /* one scroll, the panel's (Alex: no scroll inside a scroll) */
+  #start-panel:not(.choosing) > #start-row { grid-column: 1 / -1; }
+  #start-panel:not(.choosing) #adventure-list { grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); align-items: start; }
+  #start-panel:not(.choosing) #adv-filters { position: sticky; top: 0; z-index: 2; background: var(--glass); padding: 4px 0 8px; backdrop-filter: blur(6px); }
+  #start-panel:not(.choosing) #campaign-list { grid-template-columns: 1fr; max-height: none; }
+  #start-panel:not(.choosing) .saved-games .saved-list { grid-template-columns: 1fr; }
+}
+body.phone-ui:not(.dice-open) #tray .die, body.phone-ui:not(.dice-open) #tray .edge { display: none; }          /* the dice on their own tab */
+/* A 4K screen (2200 px wide and more): bigger text through the root size (every font is in rem), the side panels wider to match
+   (Alex, 3 Dec 2026). Not a CSS zoom: the map's code places subtitles and menus from positions on screen, which a zoom shifts. */
+@media (min-width: 2200px) {
+  html, body { font-size: 22px; }
+  #tray .die svg { width: 46px; height: 46px; }
+  #order .slot img { width: 56px; height: 56px; } #order .slot.now img { width: 78px; height: 78px; }
+  #sheet { width: 380px; }
+  body.playing.has-sheet #stage { left: 404px; }
+}
+@media (min-width: 2200px) and (min-width: 1101px) {
+  body.playing #history, body.playing #history[hidden] { width: 440px; }
+  body.playing #stage { right: 440px; }
+  body.playing.has-sheet #stage { right: 440px; left: 404px; }
+  body.playing #topbar { right: 454px; }
+  body.playing #roll { right: 454px; }
+  body.playing #talk, body.playing.has-sheet #talk { right: 452px; }
+  body.playing.has-sheet #talk { left: 404px; }
+}
+@media (min-width: 3200px) { html, body { font-size: 28px; } }
+/* phone: the zoom buttons stay off the drawers */
+body.phone-ui:has(#settings:not([hidden])) #zoom-ctl, body.phone-ui:has(#history:not([hidden])) #zoom-ctl { display: none; }
+@media (max-width: 560px) {          /* a phone: portrait and figurine side by side, their buttons on a row underneath */
+  .portrait-now { flex-wrap: wrap; gap: 12px; }
+  #portrait-big { width: 110px; height: 110px; }
+  #fig-view canvas { width: 120px; height: 160px; }
+  .portrait-ways { flex-direction: row; flex-wrap: wrap; flex-basis: 100%; }
+}
+/* the end of the turn calls once the action is played (Alex, 3 Dec 2026) */
+#turn-box .end-turn.due { display: grid; gap: 1px; animation: due-call 1.5s ease-in-out infinite; box-shadow: 0 0 0 0 rgba(242, 181, 68, .75); }
+#turn-box .end-turn.due small { font-size: .78rem; font-weight: 600; opacity: .8; }
+#turn-box .end-turn:not(.due) small { display: none; }
+@keyframes due-call { 0%, 100% { box-shadow: 0 0 0 0 rgba(242, 181, 68, .75); transform: scale(1); } 50% { box-shadow: 0 0 0 9px rgba(242, 181, 68, 0); transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { #turn-box .end-turn.due { animation: none; box-shadow: 0 0 0 3px var(--lamp); } }
+/* Scrollbars in the table's colours, thin, everywhere (Alex, 3 Dec 2026: "j'aime pas les barres de scroll par défaut") */
+html, * { scrollbar-width: thin; scrollbar-color: rgba(159, 176, 173, .38) transparent; }
+*:hover { scrollbar-color: rgba(242, 181, 68, .6) transparent; }
+@media (max-width: 900px) {          /* a phone's sheet editor: the bar at the top on two short rows, the characters as a strip (it took a third of the screen) */
+  #sheet-list { grid-template-columns: auto auto 1fr; padding: 8px 10px; gap: 6px; align-items: center; }
+  #sheet-list > button { padding: 6px 11px; font-size: .9rem; min-height: 36px; white-space: nowrap; }
+  #sheet-list > .close { grid-column: 1; grid-row: 1; }
+  #sheet-list > #quick-open { grid-column: 2; grid-row: 1; }
+  #sheet-list > #new-char { grid-column: 3; grid-row: 1; justify-self: start; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  #sheet-list #chars { grid-row: 2; }
+  #chars button { min-height: 38px; }
+}
+/* A fight on a phone (Alex, 3 Dec 2026: the map was hidden under the initiative bar, the turn banner and the place's name):
+   a thin initiative strip under the top buttons, the place's name gone while it shows, the turn banner said then faded. */
+body.phone-ui #scene b { font-size: 1.02rem; }
+body.phone-ui:has(#order:not([hidden])) #scene { display: none; }
+body.phone-ui #order { top: 46px; padding: 3px 8px 4px; gap: 5px; border-radius: 12px; }
+body.phone-ui #order .slot img { width: 28px; height: 28px; }
+body.phone-ui #order .slot.now img { width: 36px; height: 36px; box-shadow: 0 0 0 2px var(--lamp), 0 0 12px rgba(242, 181, 68, .6); }
+body.phone-ui #order .slot span { display: none; }
+body.phone-ui #order .round { padding-right: 6px; font-size: .7rem; }
+body.phone-ui #order .round b { font-size: 1.05rem; }
+body.phone-ui #your-turn { top: 96px; animation: turn-said 3.2s ease-in forwards; }
+@keyframes turn-said { 0%, 70% { opacity: 1; } 100% { opacity: 0; visibility: hidden; } }

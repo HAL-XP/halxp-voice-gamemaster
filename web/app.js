@@ -114,7 +114,9 @@ const screenId = (() => {              // this screen, the same after a reload: 
   try { let id = localStorage.getItem("dnd-screen"); if (!id) { id = Math.random().toString(36).slice(2) + Date.now().toString(36); localStorage.setItem("dnd-screen", id); } return id; }
   catch { return ""; }
 })();
-function hello(take = []) { send({ type: "hello", id: screenId, sound: device.sound && !PROJECTOR, seat: device.mine().map(c => c.nom), ...(take.length ? { take } : {}) }); }
+/* the projector view opened from a player's browser (Settings: "Ouvrir la vue projecteur") shares that browser's screen id and seats: it says
+   it is another screen and takes no seat, or the server would take the player's characters from the player's own tab */
+function hello(take = []) { send({ type: "hello", id: PROJECTOR ? screenId + ":projecteur" : screenId, sound: device.sound && !PROJECTOR, seat: PROJECTOR ? [] : device.mine().map(c => c.nom), ...(take.length && !PROJECTOR ? { take } : {}) }); }
 
 /* ---------- Audio: speech in order, looping beds, one-shot effects ---------- */
 const VOICE_CHANGE_PAUSE = 950;          // milliseconds of silence between two lines spoken by different voices
@@ -380,7 +382,7 @@ function showPlaying() {
 const clock = ts => new Date(ts || Date.now()).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
 /* How fast a voice is played, exactly, whatever the voice engine made of it: the narrator a touch faster than its own pace,
    everyone faster in a fight. The pitch does not change. */
-const VOICE_PACE = { narrator: 1.05, fight: 1.15 };          // this screen's own choice (Réglages), kept between games
+const VOICE_PACE = { narrator: 1.15, fight: 1.25 };          // this screen's own choice (Réglages), kept between games; Alex 3 Dec 2026: 115 % and 125 %
 try { const kept = JSON.parse(localStorage.getItem("dnd-pace") || "{}"); for (const k of ["narrator", "fight"]) if (kept[k] >= 0.5 && kept[k] <= 2) VOICE_PACE[k] = kept[k]; } catch { /* the defaults */ }
 function setPace(key, percent) {            // changed in the middle of a sentence: heard at once
   VOICE_PACE[key] = Math.round(percent) / 100;
@@ -881,44 +883,88 @@ const board = {
     if (more) this.frame();
   },
   /* A player aims a spell: the area follows the pointer on this screen only, and is placed for everyone on "Lancer". */
-  aim(sheet, spell) {
+  aim(sheet, spell, zone = zoneOf(spell), moving = null) {
     const caster = sheet.nom;
     this.cancelPlan();
-    const d = fold(spell.detail);
-    const mode = d.includes("emanation") ? "soi" : spell.zone.forme === "cone" || spell.zone.forme === "ligne" || d.includes("portee personnelle") ? "depuis" : "centre";
-    this.aiming = { caster, sheet, spell, mode, target: null, cells: [] };
+    const d = fold(spell.detail), other = moving ? null : zoneOf(spell, true);
+    /* a wall (Mur de feu, Barrière de lames...) is laid on the ground, not aimed at somebody: a tap where it starts, then which way it
+       runs, up to its length; its other form, when it has one (a ring, a dome), on the button next to it (Alex, 3 Dec 2026) */
+    const mode = moving ? "centre" : zone.forme === "mur" ? "mur" : d.includes("emanation") ? "soi" : zone.forme === "cone" || zone.forme === "ligne" || d.includes("portee personnelle") ? "depuis" : "centre";
+    this.aiming = { caster, sheet, spell, zone, mode, moving, target: null, toward: null, cells: [] };
     $("#aim").hidden = false;
-    $("#aim-ok").disabled = mode !== "soi" || !!aimBlock(sheet, spell);
-    $("#aim-text").textContent = aimBlock(sheet, spell) || (mode === "soi" ? t("board.area_around", {spell: rn(spell.nom), caster}) : t("board.tap_map_to_aim", {spell: rn(spell.nom)}));
+    const shape = $("#aim-shape");
+    shape.hidden = !other;
+    if (other) {
+      const alt = other === zone ? zoneOf(spell) : other;
+      shape.textContent = t("board.shape_" + alt.forme, {size: L10N.len(alt.taille)});
+      shape.onclick = () => { const keep = this.aiming?.target; this.aim(sheet, spell, alt); if (keep && this.aiming) this.aimAt(keep); };
+    }
+    const blocked = moving ? "" : aimBlock(sheet, spell);
+    $("#aim-ok").disabled = mode !== "soi" || !!blocked;
+    $("#aim-text").textContent = blocked || (moving ? t("board.move_area_tap", {spell: rn(spell.nom), dist: L10N.len(moving.bouge.m)}) : mode === "soi" ? t("board.area_around", {spell: rn(spell.nom), caster})
+      : mode === "mur" ? t("board.wall_start", {spell: rn(spell.nom), size: L10N.len(zone.taille)}) : t("board.tap_map_to_aim", {spell: rn(spell.nom)}));
     document.body.classList.add("aiming");
     if (mode === "soi") this.aimAt(null);
   },
   aimAt(target, confirme = false) {
     const a = this.aiming;
     if (!a) return;
-    if (target && aimBlock(a.sheet, a.spell)) { $("#aim-ok").disabled = true; $("#aim-text").textContent = aimBlock(a.sheet, a.spell); }
-    else if (target) { a.target = target; a.locked = confirme || a.locked; $("#aim-ok").disabled = false; $("#aim-text").textContent = t("board.cast_to_confirm", {spell: rn(a.spell.nom)}); }
-    send({ type: "aim", nom: a.spell.nom, forme: a.spell.zone.forme, taille: a.spell.zone.taille, origine: a.caster, mode: a.mode, cible: a.target, confirme });
+    const far = a.moving && target && Math.max(Math.abs(target[0] - a.moving.centre[0]), Math.abs(target[1] - a.moving.centre[1])) * METRES > a.moving.bouge.m + 1e-6;
+    if (target && !a.moving && aimBlock(a.sheet, a.spell)) { $("#aim-ok").disabled = true; $("#aim-text").textContent = aimBlock(a.sheet, a.spell); }
+    else if (far) { a.target = null; $("#aim-ok").disabled = true; $("#aim-text").textContent = t("board.move_area_far", {spell: rn(a.spell.nom), dist: L10N.len(a.moving.bouge.m)}); }
+    else if (target) {
+      a.target = target; a.locked = confirme || a.locked; $("#aim-ok").disabled = false;
+      $("#aim-text").textContent = a.mode === "mur" && !a.locked ? t("board.wall_way", {spell: rn(a.spell.nom)}) : t("board.cast_to_confirm", {spell: rn(a.spell.nom)});
+    }
+    if (far) return;
+    const facts = grimoire.find(g => fold(g.nom) === fold(a.spell.nom)) || {};
+    // a spell that lasts leaves its area on the map (an emanation then follows its caster), and says how it may be moved later
+    const lasting = facts.duree ? !fold(facts.duree).startsWith("instantan") : /duree|concentration/.test(fold(a.spell.detail)) && !/instantan/.test(fold(a.spell.detail));
+    a.zone ||= zoneOf(a.spell);          // an aim set up without its area (an older caller): the spell's own
+    send({ type: "aim", nom: a.spell.nom, forme: a.zone?.forme, taille: a.zone?.taille, origine: a.caster, mode: a.mode, cible: a.target, confirme,
+           ...(a.mode === "mur" && a.toward ? { vers: a.toward } : {}), ...(a.moving ? { deplace: true } : {}),
+           ...(confirme && lasting && !a.moving ? { dure: true, ...(facts.zone_bouge ? { bouge: facts.zone_bouge } : {}) } : {}) });
+  },
+  /* A lasting area its caster moves (Rayon de lune: an action, Sphère de feu: a bonus action, Invocation d'animaux: as he walks):
+     the same aim, no farther than the spell allows from where the area is now. */
+  moveArea(sheet, area) {
+    const spell = (sheet.sorts_connus || []).find(x => fold(x.nom) === fold(area.nom)) || { nom: area.nom, detail: "" };
+    this.aim(sheet, spell, { forme: area.forme, taille: area.taille }, area);
   },
   aimFrom(ev) {
     const c = state.carte, b = $("#board").getBoundingClientRect();
     if (!this.aiming || this.aiming.mode === "soi" || !c) return;
     const x = Math.floor((ev.clientX - b.left) / b.width * c.cols), y = Math.floor((ev.clientY - b.top) / b.height * c.rows);
     if (x < 0 || y < 0 || x >= c.cols || y >= c.rows) return;
-    const t = this.aiming.target;
-    if (ev.type === "pointermove" && this.aiming.locked) return;      // a tap fixes the target: the pointer may then travel to the button
-    if (ev.type === "pointerdown") this.aiming.locked = true;
-    if (!t || t[0] !== x || t[1] !== y) this.aimAt([x, y]);
+    const a = this.aiming, t = a.target;
+    if (a.mode === "mur" && a.started) {          // the wall's start is set: the pointer gives its way, a tap fixes it
+      if (ev.type === "pointermove" && a.locked) return;
+      if (ev.type === "pointerdown") { if (t && t[0] === x && t[1] === y) { a.started = false; a.toward = null; a.locked = false; return this.aimAt([x, y]); } a.locked = true; }
+      if (t && (t[0] !== x || t[1] !== y) && (!a.toward || a.toward[0] !== x || a.toward[1] !== y || ev.type === "pointerdown")) { a.toward = [x, y]; this.aimAt(t); }
+      return;
+    }
+    if (ev.type === "pointermove" && a.locked) return;      // a tap fixes the target: the pointer may then travel to the button
+    if (ev.type === "pointerdown") { if (a.mode === "mur") { a.started = true; a.toward = null; a.target = null; } else a.locked = true; }
+    if (!t || t[0] !== x || t[1] !== y || ev.type === "pointerdown") this.aimAt([x, y]);
   },
   cancelAim() {
     this.aiming = null;
     $("#aim").hidden = true;
+    $("#aim-shape").hidden = true;
     document.body.classList.remove("aiming");
     this.light();
   },
   confirmAim() {
     const a = this.aiming;
-    if (!a || (a.mode !== "soi" && !a.target) || aimBlock(a.sheet, a.spell)) return;
+    if (!a || (a.mode !== "soi" && !a.target)) return;
+    if (a.moving) {
+      this.aimAt(null, true);
+      this.cancelAim();
+      if (a.moving.bouge.mode !== "avec") { economy.spend(a.caster, a.moving.bouge.mode); renderTray(); }
+      say(L10N.proto("proto.moves_area", {name: a.caster, spell: L10N.pn(a.spell.nom)}));
+      return;
+    }
+    if (aimBlock(a.sheet, a.spell)) return;
     this.aimAt(null, true);
     this.cancelAim();
     economy.spend(a.caster, economy.cost({ kind: "spell", detail: a.spell.detail || "" })); renderTray();
@@ -926,6 +972,25 @@ const board = {
     else say(`${a.caster} lance ${a.spell.nom}.`);
   },
   effect(g, cell) {       // a spell's area, drawn over the map: every square it covers
+    const moving = this.aiming?.moving;
+    for (const a of state.carte?.effets || []) {          // lasting areas, each with its name (the one being moved, left out)
+      if (!a.cells.length || (moving && moving.nom === a.nom && moving.lanceur === a.lanceur)) continue;
+      g.fillStyle = "rgba(150, 110, 220, .24)"; g.strokeStyle = "rgba(196, 168, 255, .85)"; g.lineWidth = 2;
+      const own = new Set(a.cells.map(c => c[0] + "," + c[1]));
+      for (const [x, y] of a.cells) g.fillRect(x * cell, y * cell, cell, cell);
+      g.beginPath();
+      for (const [x, y] of a.cells) {
+        if (!own.has(`${x},${y - 1}`)) { g.moveTo(x * cell, y * cell); g.lineTo((x + 1) * cell, y * cell); }
+        if (!own.has(`${x},${y + 1}`)) { g.moveTo(x * cell, (y + 1) * cell); g.lineTo((x + 1) * cell, (y + 1) * cell); }
+        if (!own.has(`${x - 1},${y}`)) { g.moveTo(x * cell, y * cell); g.lineTo(x * cell, (y + 1) * cell); }
+        if (!own.has(`${x + 1},${y}`)) { g.moveTo((x + 1) * cell, y * cell); g.lineTo((x + 1) * cell, (y + 1) * cell); }
+      }
+      g.stroke();
+      const top = a.cells.reduce((p, c) => (c[1] < p[1] ? c : p));
+      g.font = `600 ${Math.max(11, cell * .34)}px system-ui, sans-serif`; g.textAlign = "center"; g.textBaseline = "bottom";
+      g.lineWidth = 3; g.strokeStyle = "rgba(9, 17, 21, .85)"; g.strokeText(rn(a.nom), (top[0] + .5) * cell, top[1] * cell - 2);
+      g.fillStyle = "rgb(222, 208, 255)"; g.fillText(rn(a.nom), (top[0] + .5) * cell, top[1] * cell - 2);
+    }
     const aimed = this.aiming?.cells.length ? { nom: this.aiming.spell.nom, cells: this.aiming.cells } : null;
     const e = aimed || state.carte?.effet, label = $("#effect");
     label.hidden = !e;
@@ -1332,7 +1397,7 @@ function renderState() {
   $("#start-title").textContent = started ? t("start.choose_char") : t("start.who_sits");
   $("#start").hidden = started; $("#close-start").hidden = !started;
   $("#talk").hidden = !started || PROJECTOR;
-  $("#end-game").hidden = $("#end-top").hidden = !started;
+  $("#end-game").hidden = !started; $("#end-top").hidden = true;          // ending the game: in Settings only (Alex, 3 Dec 2026)
   $("#leave-game").hidden = !started || PROJECTOR || !device.mine().length;          // this screen's characters leave; the game goes on for the others
   $("#end-top").textContent = state.campagne ? t("start.end_session") : t("start.end_game");
   $("#end-game").textContent = state.campagne ? t("start.end_session_log") : t("start.end_game");
@@ -1806,7 +1871,7 @@ function ecoMenu(c, what) {
     const rspx = L10N.rspell(x.nom); line(rn(x.nom), slotFree(c, x) ? (rspx?.detail || spellGist(x) || t("spells.spell_word")) : noSlot(x), () => {
       who = c.nom; renderWho();
       if (!slotFree(c, x)) return;          // the line says why
-      if (x.zone && state.carte) return board.aim(c, x);
+      if (zoneOf(x) && state.carte) return board.aim(c, x);
       economy.spend(c.nom, what);
       if (x.attaque) rollFor(c, L10N.proto("proto.i_cast", {spell: L10N.pn(x.nom), target: onTarget(L10N.proto("proto.on"))}), c.sort_attaque || 0); else say(L10N.proto("proto.casts", {name: c.nom, spell: L10N.pn(x.nom), target: onTarget(L10N.proto("proto.on"))}));
     });
@@ -1945,7 +2010,9 @@ function renderTray() {
   } else dock.replaceChildren();
   if (mineNow) {                       // the turn lasts until the player says so: what is left to do, then this button, kept quiet while something is about to be thrown
     const spent = economy.state(mineNow.nom, "action") === "spent";
-    const done = el("button", { type: "button", className: "end-turn" + (spent && !ready ? " due" : ""), textContent: t("fight.end_turn") });
+    // the action played: the button calls (Alex, 3 Dec 2026: "il arrive souvent qu'on oublie de cliquer"), with a word of why
+    const due = spent && !ready;
+    const done = el("button", { type: "button", className: "end-turn" + (due ? " due" : "") }, el("b", { textContent: t("fight.end_turn") }), ...(due ? [el("small", { textContent: t("fight.end_turn_hint") })] : []));
     done.title = t("fight.end_turn_of", {name: mineNow.nom});
     done.disabled = !!ready;
     done.onclick = () => {
@@ -1960,7 +2027,7 @@ function renderTray() {
     feats.onclick = () => { featsOpen = !featsOpen; basicsOpen = false; ecoOpen = null; renderTray(); };
     parts.push(el("div", { className: "economy" },
       el("div", { className: "eco-row" }, economy.pill(mineNow.nom, "action"), economy.pill(mineNow.nom, "bonus"), economy.pill(mineNow.nom, "reaction")), economy.walk(mineNow)),
-      ...(basicsOpen && !ready ? [basicsMenu(mineNow)] : []), ...(ecoOpen && !ready ? [ecoMenu(mineNow, ecoOpen)] : []), ...(featsOpen && !ready ? [featsMenu(mineNow)] : []), more, feats, done);
+      ...(basicsOpen && !ready ? [basicsMenu(mineNow)] : []), ...(ecoOpen && !ready ? [ecoMenu(mineNow, ecoOpen)] : []), ...(featsOpen && !ready ? [featsMenu(mineNow)] : []), ...(ready ? [] : areaMoves(mineNow)), more, feats, done);
   } else if ((turn || waiting) && device.mine().length) {
     basicsOpen = false; featsOpen = false;
     if (ecoOpen === "bonus") ecoOpen = null;
@@ -1968,6 +2035,7 @@ function renderTray() {
       : el("span", { className: "others-turn" }, el("small", { textContent: t("fight.turn_of") }), el("b", { textContent: turn })));
     if (c && state.combat) parts.push(el("div", { className: "economy idle" }, el("div", { className: "eco-row" }, economy.pill(c.nom, "reaction"))), ...(ecoOpen === "reaction" ? [ecoMenu(c, "reaction")] : []));      // a reaction is played on somebody else's turn
   }
+  if (!state.combat && c) parts.push(...areaMoves(c));          // outside a fight: moved whenever the player wants
   side.replaceChildren(...parts);
   const call = $("#your-turn"), asked = !mineNow && state.combat && turnView.asked && device.mine().find(x => x.nom === turnView.asked);
   call.hidden = !mineNow && !asked && !roller;
@@ -2079,20 +2147,23 @@ const scout = {
       + (state.combat ? L10N.t("board.left_after", {left: L10N.len(left - j.metres)}) : "");
   },
   walk(name) {                  // every square the token can walk to, with the length of the way around what blocks it (cheapest way first)
-    const from = board.pion(name), out = new Map([[`${from.x},${from.y}`, { cost: 0, prev: null }]]), queue = [[0, from.x, from.y]];
+    // A diagonal costs one square like a straight step, so many ways tie: among them the one nearest a straight line is kept
+    // (len, its length on the ground), not a zig-zag (Alex, 3 Dec 2026: "pourquoi le perso fait un détour ?").
+    const from = board.pion(name), out = new Map([[`${from.x},${from.y}`, { cost: 0, len: 0, prev: null }]]), queue = [[0, 0, from.x, from.y]];
     const others = (state.carte.pions || []).filter(p => p.nom !== name), limit = 14;
+    const better = (c, l, seen) => !seen || c < seen.cost || (c === seen.cost && l < seen.len - 1e-9);
     while (queue.length) {
-      queue.sort((a, b) => a[0] - b[0]);
-      const [cost, x, y] = queue.shift(), here = out.get(`${x},${y}`);
-      if (cost > here.cost || cost >= limit) continue;
+      queue.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+      const [cost, len, x, y] = queue.shift(), here = out.get(`${x},${y}`);
+      if (cost > here.cost || (cost === here.cost && len > here.len + 1e-9) || cost >= limit) continue;
       for (let dx = -1; dx <= 1; dx++) for (let dy = -1; dy <= 1; dy++) {
         const nx = x + dx, ny = y + dy, key = `${nx},${ny}`;
         if ((!dx && !dy) || this.blocked(nx, ny)) continue;
         if (others.some(p => p.x === nx && p.y === ny && !p.pj)) continue;            // nobody walks through an enemy or a bystander
-        const next = cost + (this.slow(nx, ny) ? 2 : 1), seen = out.get(key);
-        if (seen && seen.cost <= next) continue;
-        out.set(key, { cost: next, prev: `${x},${y}`, taken: others.some(p => p.x === nx && p.y === ny), slow: this.slow(nx, ny) });
-        queue.push([next, nx, ny]);
+        const next = cost + (this.slow(nx, ny) ? 2 : 1), far = len + (dx && dy ? Math.SQRT2 : 1), seen = out.get(key);
+        if (!better(next, far, seen)) continue;
+        out.set(key, { cost: next, len: far, prev: `${x},${y}`, taken: others.some(p => p.x === nx && p.y === ny), slow: this.slow(nx, ny) });
+        queue.push([next, far, nx, ny]);
       }
     }
     return out;
@@ -2370,6 +2441,23 @@ function tip(node, title, text, foot) {
   node.addEventListener("pointerenter", show); node.addEventListener("focus", show);
   node.addEventListener("pointerleave", hide); node.addEventListener("blur", hide); node.addEventListener("click", hide);
 }
+/* lasting areas this character may move (Rayon de lune, Sphère de feu, Invocation d'animaux): one button each, with what it costs */
+function areaMoves(c) {
+  if (!c || !state.carte || PROJECTOR) return [];
+  return (state.carte.effets || []).filter(a => a.lanceur === c.nom && a.centre && ["action", "bonus", "avec"].includes(a.bouge?.mode)).map(a => {
+    const cost = a.bouge.mode === "avec" ? "" : a.bouge.mode;
+    const b = el("button", { type: "button", className: "area-move", textContent: t("board.move_area", {spell: rn(a.nom), dist: L10N.len(a.bouge.m)}) + (cost ? " · " + t("board.cost_" + cost) : "") });
+    b.disabled = !!(state.combat && cost && !economy.has(c.nom, cost));
+    b.onclick = () => board.moveArea(c, a);
+    return b;
+  });
+}
+/* a spell's area: the sheet's copy, else the spell list's (web/spells.json; a sheet made before an area was added has none);
+   other: the other form it may take instead (a wall's ring or dome) */
+const zoneOf = (x, other = false) => {
+  const key = other ? "zone_autre" : "zone";
+  return x?.[key] || (typeof grimoire !== "undefined" && grimoire.find(g => fold(g.nom) === fold(x?.nom || ""))?.[key]) || null;
+};
 const spellEffect = x => L10N.rspell(x.nom)?.effect || rn(x.effet || grimoire.find(g => fold(g.nom) === fold(x.nom))?.effet || "");          // what the spell does, in one sentence (web/spells.json)
 /* Spells still to choose: what the class gives at this level (prepared spells, cantrips) against what the sheet lists. Spells that
    come from a feat or a species are counted too, so the number may run one or two short: the sheet's form has the last word. */
@@ -2497,7 +2585,7 @@ function renderSheet() {
       ...Array.from({ length: max }, (_, i) => el("i", { className: i < left ? "full" : "" })), el("b", { textContent: `${left}/${max}` }));
   };
   const known = c.sorts_connus || [], levels = [...new Set([...known.map(x => Number(x.niveau) || 0), ...Object.keys(slots).map(Number)])].sort((a, b) => a - b);
-  const cast = x => x.zone && state.carte ? board.aim(c, x) : x.attaque ? rollFor(c, L10N.proto("proto.i_cast", {spell: L10N.pn(x.nom), target: onTarget(L10N.proto("proto.on"))}), c.sort_attaque || 0) : say(L10N.proto("proto.casts", {name: c.nom, spell: L10N.pn(x.nom), target: onTarget(L10N.proto("proto.on"))}));
+  const cast = x => zoneOf(x) && state.carte ? board.aim(c, x) : x.attaque ? rollFor(c, L10N.proto("proto.i_cast", {spell: L10N.pn(x.nom), target: onTarget(L10N.proto("proto.on"))}), c.sort_attaque || 0) : say(L10N.proto("proto.casts", {name: c.nom, spell: L10N.pn(x.nom), target: onTarget(L10N.proto("proto.on"))}));
   const conds = ((state.etats || {})[c.nom] || []).map(rn).join(", ");
   card.replaceChildren(
     el("header", {}, (() => { const b = el("button", { type: "button", className: "face-open", title: t("sheet.view_portrait"), ariaLabel: t("sheet.view_big", {name: c.nom}) }, el("img", { src: ART + portraitOf(c.nom), alt: "" }));
@@ -2574,7 +2662,7 @@ function renderSheet() {
       }))] : []),
       ...levels.filter(n => lvl === "" || String(n) === lvl).flatMap(n => [
         el("div", { className: "slots-left level" }, el("small", { textContent: n ? t("spells.level_label", {level: n}) : t("spells.cantrips") }), ...(slots[n] ? [pips(n)] : [])),
-        ...known.filter(x => (Number(x.niveau) || 0) === n).map(x => { const rsp = L10N.rspell(x.nom), row = look(act(rn(x.nom), rsp?.detail || spellGist(x), "", () => cast(x), spellIcon(x)), { kind: "spell", name: x.nom, detail: rsp?.detail || x.detail || "", direct: !!(x.zone && state.carte) });
+        ...known.filter(x => (Number(x.niveau) || 0) === n).map(x => { const rsp = L10N.rspell(x.nom), row = look(act(rn(x.nom), rsp?.detail || spellGist(x), "", () => cast(x), spellIcon(x)), { kind: "spell", name: x.nom, detail: rsp?.detail || x.detail || "", direct: !!(zoneOf(x) && state.carte) });
           row.removeAttribute("title");
           if (rsp?.effect || spellEffect(x)) tip(row, rn(x.nom), rsp?.effect || spellEffect(x), rsp?.detail || rn(x.detail) || "");      // the whole description when the pointer is on the spell (or it has the focus); the line stays short
           return row; })]))] : []),
@@ -2667,7 +2755,7 @@ function connect() {
         const cast = / lance (.+?) sur (.+?)\.$/.exec(said);
         if (cast && vfx.play(said, m.who, board.named(cast[2]))) audio.cue("sfx", vfx.kind(said) === "heal" ? "soin" : "sort_magie");
         else if (!cast && / lance .+\.$/.test(said) && !/ sur /.test(said) && window.fx && board.pion(m.who)
-          && !(characters.find(c => c.nom === m.who)?.sorts_connus || []).some(x => x.zone && fold(said).includes(fold(x.nom)))) {          // not a spell laid as an area: that one fills its own shape          // a spell with no target (Thaumaturgie, Lumière, Bouclier): it shows on the one who casts it
+          && !(characters.find(c => c.nom === m.who)?.sorts_connus || []).some(x => zoneOf(x) && fold(said).includes(fold(x.nom)))) {          // not a spell laid as an area: that one fills its own shape          // a spell with no target (Thaumaturgie, Lumière, Bouclier): it shows on the one who casts it
           setTimeout(() => {                   // the area, if there is one, comes right behind the words
             const me = board.pion(m.who), laid = state.carte?.effet?.nom;
             if (!me || (laid && fold(said).includes(fold(laid)))) return;
@@ -3200,7 +3288,7 @@ function formWhere(it) {
   box.draw = () => {
     const slots = catalog.length ? slotsFor(it) : [];
     if (!slots.length) return void box.replaceChildren();
-    const f = $("#sheet-form"), ok = trained({ classe: f.elements.classe?.value || "", capacites: f.elements.capacites?.value || "" }, it);
+    const f = $("#sheet-form"), ok = trained({ classe: fieldFr(f, "classe") || "", capacites: f.elements.capacites?.value || "" }, it);
     const sel = el("select", { ariaLabel: t("sheet.where_worn", {item: rn(it.nom)}) }, el("option", { value: "", textContent: t("sheet.in_bag") }),
       ...slots.map(k => el("option", { value: k, textContent: SLOTS.find(x => x[0] === k)[1].toLowerCase() })));
     sel.value = it.porte || "";
@@ -3233,7 +3321,7 @@ function formWear(item, slot) {
 }
 function weaponAttack(i) {
   const a = i.carac === "DEX" ? abilityMod("DEX") : i.carac === "finesse" ? Math.max(abilityMod("FOR"), abilityMod("DEX")) : abilityMod("FOR");
-  const f = $("#sheet-form"), fit = trained({ classe: f.elements.classe?.value || "", capacites: f.elements.capacites?.value || "" }, i);
+  const f = $("#sheet-form"), fit = trained({ classe: fieldFr(f, "classe") || "", capacites: f.elements.capacites?.value || "" }, i);
   const prof = fit === false ? 0 : Number(f.elements.maitrise.value) || 2;      // no proficiency bonus with a weapon one is not trained for
   return { nom: i.nom, bonus: signed(a + prof), degats: `${i.degats || ""}${a ? signed(a) : ""} ${i.type || ""}`.trim() };
 }
@@ -3271,7 +3359,7 @@ function armorHint(touched) {            // touched: the player has just put arm
   const said = items.some(i => i.porte);            // the sheet says what is worn (the play sheet's « Ce que je porte »): only that counts
   const G = i => catalog.length ? gearOf(i) : i;          // the catalogue's numbers when the sheet's line does not carry them
   const armor = items.find(i => i.genre === "armure" && G(i).ca && (!said || i.porte === "armure")), shield = items.find(i => i.genre === "bouclier" && (!said || i.porte === "bouclier"));
-  const feats = fold(f.elements.capacites.value), cls = fold(f.elements.classe.value.trim()), owns = n => items.some(i => fold(i.nom) === fold(n));
+  const feats = fold(f.elements.capacites.value), cls = fold(fieldFr(f, "classe").trim()), owns = n => items.some(i => fold(i.nom) === fold(n));
   const parts = [];                                  // what the proposal is made of, named in the hint
   let ca;
   if (armor) {
@@ -3281,7 +3369,7 @@ function armorHint(touched) {            // touched: the player has just put arm
   } else if (cls === "barbare" && feats.includes("defense sans armure")) { ca = 10 + dex + abilityMod("CON"); parts.push(t("sheet.unarmored_defense_hint")); }
   else if (cls === "moine" && feats.includes("defense sans armure") && !shield) { ca = 10 + dex + abilityMod("SAG"); parts.push(t("sheet.unarmored_defense_hint")); }
   else ca = 10 + dex;
-  if (shield && !(said && catalog.length && trained({ classe: f.elements.classe.value, capacites: f.elements.capacites.value }, shield) === false)) { ca += Number(G(shield).ca ?? 2); parts.push(rn(shield.nom).toLowerCase()); }
+  if (shield && !(said && catalog.length && trained({ classe: fieldFr(f, "classe"), capacites: f.elements.capacites.value }, shield) === false)) { ca += Number(G(shield).ca ?? 2); parts.push(rn(shield.nom).toLowerCase()); }
   for (const n of ["Anneau de protection", "Cape de protection"]) if (owns(n)) { ca += 1; parts.push(rn(n).toLowerCase()); }
   if (!armor && !shield && owns("Bracelets de défense")) { ca += 2; parts.push(t("sheet.bracers_hint")); }
   if (!parts.length) { if (touched === true && !editFree) f.elements.ca.value = ca; hint.hidden = true; return; }      // nothing worn any more: back to 10 + Dexterity
@@ -3301,7 +3389,7 @@ async function loadOptions() {
   try { featAbilities = (await (await fetch("/static/feat_abilities.json")).json()).dons; } catch { featAbilities = {}; }
   try { classFeatures = (await (await fetch("/static/class_features.json")).json()).classes; } catch { classFeatures = {}; }
   for (const [id, list] of [["classes", options.classes], ["especes", options.especes], ["historiques", options.historiques]])
-    $("#" + id).replaceChildren(...list.map(o => el("option", { value: o.nom })));
+    $("#" + id).replaceChildren(...list.map(o => el("option", { value: rn(o.nom) })));
   $("#dons").replaceChildren(...(options.dons || []).flatMap(g => g.noms.map(n => el("option", { value: n, label: g.groupe }))),
     ...(options.options_classe || []).flatMap(g => g.options.map(([n]) => el("option", { value: n, label: g.groupe }))));
   classHint();
@@ -3338,32 +3426,92 @@ function campaignCards() {
     };
     return b;
   };
-  $("#campaign-list").replaceChildren(
-    ...campaigns.map(c => {
+  const saved = campaigns.map(c => {
       const last = c.seances[c.seances.length - 1], adv = adventureList.find(a => a.id === c.aventure), who = last?.joueurs || [];
       return el("div", { className: "camp-slot" }, erase(c), card(c.id, c.nom, [adv ? adv.title : "", last ? tn("campaign.sessions_last_date_display", c.seances.length, {date: day(last.date)}) : t("campaign.not_yet_played"),
         c.a_rattraper ? t("campaign.unclosed_session") : last?.ou_on_en_est || ""],
         who.length ? [el("span", { className: "camp-cast" }, ...who.map(p => el("span", { className: "camp-who", title: [rn(p.classe), rn(p.espece), p.niveau && t("sheet.level_label", {level: p.niveau})].filter(Boolean).join(", ") },
           el("img", { alt: "", src: ART + (p.portrait || "tok_inconnu.jpg") }), el("span", {}, el("b", { textContent: p.nom }), ...(p.joueur ? [el("small", { textContent: p.joueur })] : [])))))] : []));
-    }),
+    });
+  // the saved games folded under one line (Alex, 3 Dec 2026: nine of them pushed the adventures down); open when one of them is chosen
+  const fold = saved.length > 2 ? el("details", { className: "saved-games", open: campaigns.some(c => c.id === sel.value) || !!campaignCards.open },
+    el("summary", {}, el("span", { textContent: t("campaign.saved_games") }), el("b", { textContent: String(saved.length) })), el("div", { className: "saved-list" }, ...saved)) : null;
+  if (fold) fold.ontoggle = () => { campaignCards.open = fold.open; };
+  $("#campaign-list").replaceChildren(
+    ...(fold ? [fold] : saved),
     card("", t("campaign.single_game_title"), [t("campaign.no_memory")]),
     card("+", t("campaign.new_campaign_title"), [t("campaign.journal_each_session")]));
 }
 /* The adventures as cards. The advised party is a suggestion: the GM scales the fights to who really sits down. */
 const span = (r, one, many) => !Array.isArray(r) ? "" : r[0] === r[1] ? `${r[0]} ${r[0] > 1 ? many : one}` : `${r[0]} à ${r[1]} ${many}`;
+/* Mobile and desktop (Alex, 3 Dec 2026): the adventures filtered by kind and level, a campaign's chapters on one card. */
+const ADV_FILTER = { kind: "all", lvl: "all" };
+try { Object.assign(ADV_FILTER, JSON.parse(localStorage.getItem("dnd-adv-filter") || "{}")); } catch { /* the defaults */ }
+const LEVEL_BANDS = { "1-4": [1, 4], "5-10": [5, 10], "11-20": [11, 20] };
+function chapterOf(title) {          // "La Braise d'En-Dessous, chapitre 5 : La Lisière mouvante" -> the campaign, the chapter, its own name
+  const m = /^(.*?),\s*(?:chapitre|chapter)\s+(\d+)\s*:\s*(.*)$/i.exec(title || "");
+  return m ? { camp: m[1].trim(), n: +m[2], name: m[3].trim() } : null;
+}
+function advFilters() {
+  const chip = (group, value, label) => {
+    const b = el("button", { type: "button", className: "adv-chip" + (ADV_FILTER[group] === value ? " on" : ""), textContent: label });
+    b.setAttribute("aria-pressed", String(ADV_FILTER[group] === value));
+    b.onclick = () => { ADV_FILTER[group] = value; try { localStorage.setItem("dnd-adv-filter", JSON.stringify(ADV_FILTER)); } catch { /* not kept */ } adventureCards(); };
+    return b;
+  };
+  const row = (label, ...chips) => { const r = el("div", { className: "adv-chips", role: "group" }, ...chips); r.setAttribute("aria-label", label); return r; };
+  $("#adv-filters").replaceChildren(row(t("adv.kind"), chip("kind", "all", t("adv.all")), chip("kind", "one", t("adv.oneshots")), chip("kind", "camp", t("adv.campaigns"))),
+    row(t("adv.levels"), chip("lvl", "all", t("adv.all_levels")), ...Object.entries(LEVEL_BANDS).map(([k, [lo, hi]]) => chip("lvl", k, t("adv.level_band", {lo, hi})))));
+}
 function adventureCards() {
   const sel = $("#adventure");
-  $("#adventure-list").replaceChildren(...[...sel.options].map(o => {
-    const a = adventureList.find(x => x.id === o.value) || {}, f = a.fiche || {}, on = sel.value === o.value;
-    const facts = [f.duree, (!Array.isArray(f.joueurs) ? "" : f.joueurs[0] === f.joueurs[1] ? tn("campaign.players_n", f.joueurs[0]) : t("campaign.players_range", {lo: f.joueurs[0], hi: f.joueurs[1]})), f.niveaux && (f.niveaux[0] === f.niveaux[1] ? t("campaign.level_n", {level: f.niveaux[0]}) : t("campaign.levels_range", {lo: f.niveaux[0], hi: f.niveaux[1]}))].filter(Boolean);
-    const b = el("button", { type: "button", className: "adv-card" + (on ? " on" : ""), role: "radio", disabled: o.disabled || sel.disabled && !on },
-      ...(f.image ? [Object.assign(el("img", { src: ART + f.image, alt: "", loading: "lazy" }), { style: f.cadrage ? `object-position: ${f.cadrage}` : "" })] : []),
-      el("span", { className: "adv-text" }, el("b", { textContent: a.title || o.textContent }), ...(f.accroche ? [el("em", { textContent: f.accroche })] : []), ...(f.resume ? [el("small", { textContent: f.resume })] : []),
-        ...(facts.length || f.ambiance ? [el("span", { className: "adv-facts" }, ...facts.map(t => el("span", { textContent: t })), ...(f.ambiance ? [el("span", { className: "mood", textContent: f.ambiance.join(", ") })] : []))] : [])));
+  advFilters();
+  const items = [...sel.options].map(o => { const a = adventureList.find(x => x.id === o.value) || {}; return { o, a, f: a.fiche || {}, ch: chapterOf(a.title) }; });
+  const band = LEVEL_BANDS[ADV_FILTER.lvl], fits = f => !band || !Array.isArray(f.niveaux) || (f.niveaux[0] <= band[1] && f.niveaux[1] >= band[0]);
+  const levelsOf = f => !Array.isArray(f.niveaux) ? "" : f.niveaux[0] === f.niveaux[1] ? t("campaign.level_n", {level: f.niveaux[0]}) : t("campaign.levels_range", {lo: f.niveaux[0], hi: f.niveaux[1]});
+  const picture = f => f.image ? [Object.assign(el("img", { src: ART + f.image, alt: "", loading: "lazy" }), { style: f.cadrage ? `object-position: ${f.cadrage}` : "" })] : [];
+  const pick = v => { sel.value = v; adventureCards(); nameCampaign(); };
+  const groups = new Map(), singles = [];
+  for (const it of items) if (it.ch) { if (!groups.has(it.ch.camp)) groups.set(it.ch.camp, []); groups.get(it.ch.camp).push(it); } else singles.push(it);
+  const cards = [];
+  if (ADV_FILTER.kind !== "one") for (const [camp, chs] of groups) {
+    chs.sort((x, y) => x.ch.n - y.ch.n);
+    const mine = chs.find(x => x.o.value === sel.value);
+    if (!mine && !chs.some(x => fits(x.f))) continue;
+    const off = x => x.o.disabled || (sel.disabled && x.o.value !== sel.value);
+    const shown = mine || chs.find(x => !off(x) && fits(x.f)) || chs[0], f = shown.f;
+    const lo = Math.min(...chs.map(x => x.f.niveaux?.[0] || 99)), hi = Math.max(...chs.map(x => x.f.niveaux?.[1] || 0));
+    const pills = el("span", { className: "adv-chapters", role: "radiogroup" }, ...chs.map(x => {
+      const on = x.o.value === sel.value, b = el("button", { type: "button", className: "adv-ch" + (on ? " on" : ""), role: "radio", disabled: off(x), textContent: on ? `${x.ch.n} · ${x.ch.name}` : String(x.ch.n), title: x.a.title });
+      b.setAttribute("aria-checked", String(on)); b.dataset.id = x.o.value;
+      b.onclick = ev => { ev.stopPropagation(); pick(x.o.value); };
+      return b;
+    }));
+    pills.setAttribute("aria-label", t("adv.chapters_of", {name: camp}));
+    const card = el("div", { className: "adv-card adv-camp" + (mine ? " on" : "") + (chs.every(off) ? " off" : "") }, ...picture(f),
+      el("span", { className: "adv-text" }, el("b", { textContent: camp }), el("span", { className: "adv-kind", textContent: t("adv.campaign_levels", {lo, hi, n: chs.length}) }),
+        pills, ...(f.accroche ? [el("em", { textContent: f.accroche })] : []), ...(f.resume ? [el("small", { textContent: f.resume })] : [])));
+    card.dataset.camp = camp;
+    card.onclick = () => { if (!mine && !off(shown)) pick(shown.o.value); };
+    cards.push(card);
+  }
+  const trialFirst = it => it.o.value.startsWith("essai-") ? 0 : 1;
+  if (ADV_FILTER.kind !== "camp") for (const it of singles.sort((x, y) => trialFirst(x) - trialFirst(y) || (x.f.niveaux?.[0] || 0) - (y.f.niveaux?.[0] || 0))) {
+    const { o, a, f } = it, on = sel.value === o.value;
+    if (!on && !fits(f)) continue;
+    const facts = [f.duree, (!Array.isArray(f.joueurs) ? "" : f.joueurs[0] === f.joueurs[1] ? tn("campaign.players_n", f.joueurs[0]) : t("campaign.players_range", {lo: f.joueurs[0], hi: f.joueurs[1]}))].filter(Boolean);
+    const b = el("button", { type: "button", className: "adv-card" + (on ? " on" : ""), role: "radio", disabled: o.disabled || (sel.disabled && !on) },
+      ...picture(f),
+      el("span", { className: "adv-text" }, el("b", { textContent: a.title || o.textContent }), el("span", { className: "adv-kind", textContent: [t("adv.oneshot"), levelsOf(f)].filter(Boolean).join(" · ") }),
+        ...(f.accroche ? [el("em", { textContent: f.accroche })] : []), ...(f.resume ? [el("small", { textContent: f.resume })] : []),
+        ...(facts.length || f.ambiance ? [el("span", { className: "adv-facts" }, ...facts.map(x => el("span", { textContent: x })), ...(f.ambiance ? [el("span", { className: "mood", textContent: f.ambiance.join(", ") })] : []))] : [])));
     b.dataset.id = o.value; b.setAttribute("aria-checked", String(on));
-    b.onclick = () => { sel.value = o.value; adventureCards(); nameCampaign(); };
-    return b;
-  }));
+    b.onclick = () => pick(o.value);
+    cards.push(b);
+  }
+  $("#adventure-list").replaceChildren(...(cards.length ? cards : [el("p", { className: "muted", textContent: t("adv.none") })]));
+  const chosen = adventureList.find(x => x.id === sel.value);
+  $("#start-pick").textContent = chosen ? chosen.title : "";
   // the party sitting at the table, set against what the chosen adventure advises
   const f = (adventureList.find(x => x.id === sel.value) || {}).fiche || {}, party = characters.filter(c => device.seat.includes(c.id) || device.taken.includes(c.nom));
   const note = $("#party-note"), levels = party.map(c => +c.niveau || 1), lo = Math.min(...levels), hi = Math.max(...levels);
@@ -3445,13 +3593,13 @@ let calcPrev = {};
 // hit points gained at every level besides the hit die and Constitution: the Tough feat, a dwarf, a draconic sorcerer
 function hpExtra() {
   const f = $("#sheet-form"), tough = fold(f.elements.capacites.value).split(NL).some(l => l.trim().startsWith("robuste"));
-  return (tough ? 2 : 0) + (fold(f.elements.espece.value) === "nain" ? 1 : 0) + (fold(f.elements.sous_classe.value) === "sorcellerie draconique" ? 1 : 0);
+  return (tough ? 2 : 0) + (fold(fieldFr(f, "espece")) === "nain" ? 1 : 0) + (fold(fieldFr(f, "sous_classe")) === "sorcellerie draconique" ? 1 : 0);
 }
 function computed() {
   const f = $("#sheet-form"), caps = fold(f.elements.capacites.value), prof = Number(f.elements.maitrise.value) || 2;
   const level = Math.min(20, Math.max(1, Number(f.elements.niveau.value) || 1)), con = abilityMod("CON");
-  const cls = options.classes.find(c => fold(c.nom) === fold(f.elements.classe.value.trim()));
-  const species = (options.especes || []).find(s => fold(s.nom) === fold(f.elements.espece.value.trim()));
+  const cls = options.classes.find(c => fold(c.nom) === fold(fieldFr(f, "classe").trim()));
+  const species = (options.especes || []).find(s => fold(s.nom) === fold(fieldFr(f, "espece").trim()));
   const perception = Number($('#skills button[data-skill="Perception"]')?.dataset.level || 0);
   const hasLine = k => caps.split(NL).some(l => l.trim().startsWith(k));
   const out = { initiative: abilityMod("DEX") + (hasLine("vigilant") ? prof : 0), perception_passive: 10 + abilityMod("SAG") + prof * perception };
@@ -3543,7 +3691,7 @@ function quickSheet({ nom, joueur, classe, espece, niveau }) {
 }
 // what the chosen class gives: saving throws, casting ability, spell numbers, proficiency bonus for the level
 function classFacts() {
-  const f = $("#sheet-form"), cls = options.classes.find(c => fold(c.nom) === fold(f.elements.classe.value.trim()));
+  const f = $("#sheet-form"), cls = options.classes.find(c => fold(c.nom) === fold(fieldFr(f, "classe").trim()));
   if (!cls) return null;
   const prof = 2 + Math.floor((Math.min(20, Math.max(1, Number(f.elements.niveau.value) || 1)) - 1) / 4);
   const ability = cls.incantation || (spellFeats().length ? f.elements.sort_carac.value : "");      // a feat's spells use the ability the player picked
@@ -3559,7 +3707,7 @@ function classFacts() {
     lines = [`${cls.nom} niveau ${level} : ${feats.join(", ")}`, ...(rows[level].ressources ? [`Ressources de ${cls.nom} : ${rows[level].ressources}`] : [])];
     if (Object.keys(rows[20].emplacements).length) slots = rows[level].emplacements;
   }
-  const sub = Object.entries(subclassLevels).find(([n, d]) => fold(n) === fold(f.elements.sous_classe.value.trim()) && d.classe === cls.nom);
+  const sub = Object.entries(subclassLevels).find(([n, d]) => fold(n) === fold(fieldFr(f, "sous_classe").trim()) && d.classe === cls.nom);
   if (sub) for (let l = 1; l <= level; l++) for (const [n, effect] of sub[1].niveaux[l] || []) lines.push(n + subclassTag(...sub) + effect);
   return { cls, prof, dd, ability, lines, slots, count: lines.length ? lines[0].split(" : ")[1].split(", ").length : 0 };
 }
@@ -3570,7 +3718,7 @@ const sheetLines = () => $("#sheet-form").elements.capacites.value.split(NL).map
 function classHint() {
   const f = $("#sheet-form"), facts = classFacts(), hint = $("#class-hint");
   spellNote();
-  $("#sous-classes").replaceChildren(...(facts?.cls.sous_classes || []).map(o => el("option", { value: o.nom })));
+  $("#sous-classes").replaceChildren(...(facts?.cls.sous_classes || []).map(o => el("option", { value: rn(o.nom) })));
   if (!facts) { hint.hidden = true; return; }
   const { cls, prof, dd, ability, lines, slots, count } = facts, name = k => ABILITIES.find(a => a[0] === k)[1], have = sheetLines();
   const same = lines.every(l => have.includes(l)) && !have.some(l => managedLine(l) && !lines.includes(l)) && (!slots || [1, 2, 3, 4, 5, 6, 7, 8, 9].every(n => Number(f.elements["slot_" + n].value || 0) === (slots[n] || 0)))
@@ -3834,7 +3982,7 @@ async function applyLevelUp() {
   fillSheet(c);
   const f = $("#sheet-form"), before = hpExtra(), fitted = $("#ac-hint").hidden;
   f.elements.niveau.value = to;
-  if (lv.sub) f.elements.sous_classe.value = lv.sub;
+  if (lv.sub) f.elements.sous_classe.value = rn(lv.sub);
   if (a?.mode === "two") f.elements["car_" + a.a].value = Number(f.elements["car_" + a.a].value) + 2;
   if (a?.mode === "feat" && a.plus) f.elements["car_" + a.plus].value = Number(f.elements["car_" + a.plus].value) + 1;
   if (a?.mode === "split") for (const k of [a.a, a.b]) f.elements["car_" + k].value = Number(f.elements["car_" + k].value) + 1;
@@ -3873,9 +4021,9 @@ function showTab(key) {
 /* Progression: what each level of the class and of the subclass brings, from 1 to 20; what is already gained, the level reached, what is to come. */
 function renderProgression() {
   const f = $("#sheet-form"), list = $("#progression"), head = $("#progression-head");
-  const cls = Object.keys(classLevels).find(n => fold(n) === fold(f.elements.classe.value.trim())), level = Math.min(20, Math.max(1, Number(f.elements.niveau.value) || 1));
+  const cls = Object.keys(classLevels).find(n => fold(n) === fold(fieldFr(f, "classe").trim())), level = Math.min(20, Math.max(1, Number(f.elements.niveau.value) || 1));
   if (!cls) { head.textContent = t("progression.choose_class"); list.replaceChildren(); return; }
-  const subName = f.elements.sous_classe.value.trim(), sub = Object.entries(subclassLevels).find(([n, d]) => fold(n) === fold(subName) && d.classe === cls);
+  const subName = fieldFr(f, "sous_classe").trim(), sub = Object.entries(subclassLevels).find(([n, d]) => fold(n) === fold(subName) && d.classe === cls);
   const told = classFeatures[cls] || {}, base = x => x.replace(/ \(.*\)$/, ""), rows = classLevels[cls];
   head.textContent = t("progression.head", {cls: rn(cls), sub: sub ? ", " + rn(sub[0]) : "", level}) + (sub ? "" : level >= 3 ? t("progression.no_subclass") : t("progression.subclass_at_level_3"));
   list.replaceChildren(...Array.from({ length: 20 }, (_, i) => {
@@ -3970,7 +4118,7 @@ function setCapacities(lines) {             // the list is kept as lines in the 
   box.dispatchEvent(new Event("input", { bubbles: true }));
 }
 function renderFeatureCards() {
-  const f = $("#sheet-form"), list = featureList({ classe: f.elements.classe.value, capacites: f.elements.capacites.value }), box = $("#feature-cards");
+  const f = $("#sheet-form"), list = featureList({ classe: fieldFr(f, "classe"), capacites: f.elements.capacites.value }), box = $("#feature-cards");
   const card = x => {
     const tools = x.auto ? [] : [el("span", { className: "card-tools" },
       el("button", { type: "button", className: "quiet", textContent: t("features.edit"), ariaLabel: t("features.edit_this", {name: rn(x.name)}), onclick: () => {
@@ -4322,10 +4470,10 @@ const itemCard = i => showCard({ name: i.qte > 1 ? `${rn(i.nom)} × ${i.qte}` : 
   iconKind: itemIcon(i), detail: i.detail || t("sheet.no_special_rules") });
 let grimoire = [];
 const levelShown = n => Number(n) ? t("sheet.level_label", {level: n}) : t("spells.cantrip"), levelLabel = n => Number(n) ? `niveau ${n}` : "sort mineur";          // stored on the sheet: always French
-const sheetClass = () => fold($("#sheet-form").elements.classe.value).replace(/[^a-z]/g, "");
+const sheetClass = () => fold(fieldFr($("#sheet-form"), "classe")).replace(/[^a-z]/g, "");
 function formCharacter() {             // the big sheet as it stands, enough of it to count its spells
   const f = $("#sheet-form");
-  return { nom: f.elements.nom?.value || t("sheet.this_character"), classe: f.elements.classe?.value || "", niveau: Number(f.elements.niveau?.value) || 1, sorts_connus: $$("#spells .spell").map(r => r.spell) };
+  return { nom: f.elements.nom?.value || t("sheet.this_character"), classe: fieldFr(f, "classe") || "", niveau: Number(f.elements.niveau?.value) || 1, sorts_connus: $$("#spells .spell").map(r => r.spell) };
 }
 function renderFormOwed() {
   const host = $("#spells"), old = $("#spells-owed-form");
@@ -4397,6 +4545,22 @@ function renderHomebrew() {
     } }))));
 }
 
+/* Class, subclass, species and background: a sheet keeps the French names the rules data uses; an English screen shows and takes the
+   English ones (DND-7qv, 3 Dec 2026: "Guerrier", "Humain" on an English sheet editor). */
+const RULE_FIELDS = ["classe", "sous_classe", "espece", "historique"];
+let ruleBack = null;
+function ruleFr(v) {
+  if (L10N.lang === "fr" || !v || !options.classes.length) return v;          // the lists not loaded yet: nothing to map with
+  if (!ruleBack) {
+    ruleBack = new Map();
+    const add = n => { if (n) ruleBack.set(fold(rn(n)), n); };
+    for (const o of [...(options.classes || []), ...(options.especes || []), ...(options.historiques || [])]) add(o.nom);
+    for (const c of options.classes || []) for (const sc of c.sous_classes || []) add(sc.nom);
+    for (const n of Object.keys(subclassLevels || {})) add(n);
+  }
+  return ruleBack.get(fold(v)) ?? v;
+}
+const fieldFr = (form, k) => ruleFr(form.elements[k]?.value ?? "");
 const SHEET_FIELDS = ["nom", "joueur", "niveau", "classe", "sous_classe", "espece", "historique", "age", "taille", "poids", "apparence", "ca", "pv_max", "vitesse",
   "maitrise", "initiative", "perception_passive", "sort_carac", "sort_dd", "sort_attaque", "sorts", "capacites", "equipement", "notes", "histoire", "po", "pa", "pc", "train_de_vie"];
 function fillSheet(c) {
@@ -4405,7 +4569,7 @@ function fillSheet(c) {
   const f = $("#sheet-form");
   f.hidden = false; $("#sheet-empty").hidden = true;
   f.reset();
-  for (const k of SHEET_FIELDS) if (c[k] !== undefined && c[k] !== null) f.elements[k].value = c[k];
+  for (const k of SHEET_FIELDS) if (c[k] !== undefined && c[k] !== null) f.elements[k].value = RULE_FIELDS.includes(k) ? rn(c[k]) : c[k];
   for (const [k] of ABILITIES) {
     f.elements["car_" + k].value = c.caracteristiques?.[k] ?? 10;
     f.elements["save_" + k].checked = (c.sauvegardes || []).includes(k);
@@ -4434,8 +4598,8 @@ function fillSheet(c) {
 }
 function readSheet() {
   const f = $("#sheet-form"), num = k => f.elements[k].value === "" ? null : Number(f.elements[k].value), txt = k => f.elements[k].value.trim();
-  const c = { nom: txt("nom"), joueur: txt("joueur"), niveau: num("niveau") || 1, classe: txt("classe"), sous_classe: txt("sous_classe"),
-    espece: txt("espece"), historique: txt("historique"), age: txt("age"), taille: txt("taille"), poids: txt("poids"), apparence: txt("apparence"), ca: num("ca"), pv_max: num("pv_max"), vitesse: num("vitesse"),
+  const c = { nom: txt("nom"), joueur: txt("joueur"), niveau: num("niveau") || 1, classe: ruleFr(txt("classe")), sous_classe: ruleFr(txt("sous_classe")),
+    espece: ruleFr(txt("espece")), historique: ruleFr(txt("historique")), age: txt("age"), taille: txt("taille"), poids: txt("poids"), apparence: txt("apparence"), ca: num("ca"), pv_max: num("pv_max"), vitesse: num("vitesse"),
     maitrise: num("maitrise"), initiative: num("initiative"), perception_passive: num("perception_passive"),
     portrait: $('#portraits button[aria-pressed="true"]')?.dataset.portrait || null,
     caracteristiques: {}, modificateurs: {}, sauvegardes: [], competences: {}, attaques: [], emplacements: {},
@@ -4591,6 +4755,8 @@ async function init() {
     $("#settings").hidden = true; renderWho(); renderSeat(); renderState();
   };
   $("#close-start").onclick = () => { seatOpen = false; if (!device.mine().length) { device.watch = true; device.save(); } renderState(); };
+  // closing the tab in a game: the browser's own "leave this page?" (it cannot offer a choice of ours); ending is in Settings
+  addEventListener("beforeunload", e => { if (state.started && !PROJECTOR && !document.body.classList.contains("demo")) { e.preventDefault(); e.returnValue = ""; } });
   $("#end-game").onclick = $("#end-top").onclick = () => {
     const camp = state.campagne;
     if (!camp) {
@@ -4627,11 +4793,6 @@ async function init() {
   $("#board").addEventListener("pointermove", e => { if (e.pointerType === "mouse") board.leaping ? board.leapFrom(e) : board.aimFrom(e); });
   $("#board").addEventListener("pointerdown", e => { if (board.leaping) board.leapFrom(e); else if (board.aiming && !e.target.closest("#aim")) board.aimFrom(e); });
 
-  $$("#dice button").forEach(b => b.onclick = () => {
-    const d = Number(b.dataset.d), r = 1 + Math.floor(Math.random() * d);
-    $("#dice-result").replaceChildren(el("strong", { textContent: `d${d} : ${r}` }), "  ",
-      el("button", { type: "button", textContent: t("dice.tell_gm"), onclick: () => say(L10N.proto("proto.die_says", {d, r})) }));
-  });
   for (const [id, key] of [["vol-voice", "voice"], ["vol-music", "music"], ["vol-amb", "amb"], ["vol-sfx", "sfx"]])
     $("#" + id).oninput = e => audio.setVol(key, e.target.value / 100);
   fetch("/api/health").then(r => r.json()).then(h => { const lamp = h.lamp || { available: h.lampe?.dispo, active: h.lampe?.active }; $("#lamp-row").hidden = !lamp.available; $("#lamp-on").checked = lamp.active !== false; }).catch(() => {});
@@ -4687,10 +4848,10 @@ async function init() {
   $("#way-close").onclick = () => $("#way").close();
   $("#way-compare").onchange = () => renderPath($("#way").pathOf, $("#way").pathPick, $("#way").pathClimb);
   $("#path-open").onclick = () => {
-    const f = $("#sheet-form"), read = () => ({ nom: f.elements.nom.value.trim(), classe: f.elements.classe.value, sous_classe: f.elements.sous_classe.value, niveau: f.elements.niveau.value,
+    const f = $("#sheet-form"), read = () => ({ nom: f.elements.nom.value.trim(), classe: fieldFr(f, "classe"), sous_classe: fieldFr(f, "sous_classe"), niveau: f.elements.niveau.value,
       portrait: $('#portraits button[aria-pressed="true"]')?.dataset.portrait });
     const climb = current?.id ? () => $("#levelup-open").click() : null;
-    const pick = name => { f.elements.sous_classe.value = name; classHint(); $("#way-compare").checked = false; renderPath(read(), pick, climb); };
+    const pick = name => { f.elements.sous_classe.value = rn(name); classHint(); $("#way-compare").checked = false; renderPath(read(), pick, climb); };
     openPath(read(), pick, climb);
   };
   $("#levelup-open").onclick = () => {

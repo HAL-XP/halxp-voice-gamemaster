@@ -1027,8 +1027,12 @@
    "duree": "1 minute",
    "composantes": "VSM",
    "sauvegarde": "Dextérité",
-   "detail": "niveau 1, action, portée 18 m, sauvegarde de Dextérité, durée 1 minute",
-   "effet": "Une flaque glissante couvre un carré de 3 m : terrain difficile, et ceux qui ratent leur sauvegarde, en y entrant ou en y finissant leur tour, tombent à terre."
+   "detail": "niveau 1, action, portée 18 m, carré de 3 m de côté, sauvegarde de Dextérité, durée 1 minute",
+   "effet": "Une flaque glissante couvre un carré de 3 m : terrain difficile, et ceux qui ratent leur sauvegarde, en y entrant ou en y finissant leur tour, tombent à terre.",
+   "zone": {
+    "forme": "cube",
+    "taille": 3.0
+   }
   },
   {
    "nom": "Grande foulée",
@@ -2455,7 +2459,11 @@
    "degats": "2d10",
    "type": "radiant",
    "detail": "niveau 2, action, portée 36 m, cylindre de 1,5 m de rayon, sauvegarde de Constitution, 2d10 radiant, durée concentration, jusqu'à 1 minute",
-   "effet": "Un rayon de lune inflige 2d10 radiants (moitié si réussite) à qui y est, y entre ou y finit son tour, et rend sa forme à un métamorphe ; action Magie : déplacement de 18 m."
+   "effet": "Un rayon de lune inflige 2d10 radiants (moitié si réussite) à qui y est, y entre ou y finit son tour, et rend sa forme à un métamorphe ; action Magie : déplacement de 18 m.",
+   "zone_bouge": {
+    "mode": "action",
+    "m": 18.0
+   }
   },
   {
    "nom": "Restauration partielle",
@@ -2542,7 +2550,15 @@
    "degats": "2d6",
    "type": "feu",
    "detail": "niveau 2, action, portée 18 m, sauvegarde de Dextérité, 2d6 feu, durée concentration, jusqu'à 1 minute",
-   "effet": "Une boule de feu de 1,5 m inflige 2d6 feu (moitié si réussite) à qui finit son tour à 1,5 m d'elle ; par action bonus vous la roulez de 9 m, et elle frappe qui elle percute."
+   "effet": "Une boule de feu de 1,5 m inflige 2d6 feu (moitié si réussite) à qui finit son tour à 1,5 m d'elle ; par action bonus vous la roulez de 9 m, et elle frappe qui elle percute.",
+   "zone_bouge": {
+    "mode": "bonus",
+    "m": 9.0
+   },
+   "zone": {
+    "forme": "sphere",
+    "taille": 1.5
+   }
   },
   {
    "nom": "Suggestion",
@@ -3124,7 +3140,15 @@
    "concentration": true,
    "sauvegarde": "Force",
    "detail": "niveau 3, action, portée 18 m, sauvegarde de Force, durée concentration, jusqu'à 10 minutes",
-   "effet": "Une meute spectrale vous suit (9 m par tour) ; toute créature passant à 3 m d'elle subit 3d10 tranchants si elle rate une sauvegarde de Dextérité, une fois par tour."
+   "effet": "Une meute spectrale vous suit (9 m par tour) ; toute créature passant à 3 m d'elle subit 3d10 tranchants si elle rate une sauvegarde de Dextérité, une fois par tour.",
+   "zone_bouge": {
+    "mode": "avec",
+    "m": 9.0
+   },
+   "zone": {
+    "forme": "sphere",
+    "taille": 4.5
+   }
   },
   {
    "nom": "Lenteur",
@@ -3304,8 +3328,12 @@
    "sauvegarde": "Force",
    "degats": "4d8",
    "type": "contondant",
-   "detail": "niveau 3, action, portée 36 m, sauvegarde de Force, 4d8 contondant, durée concentration, jusqu'à 1 minute",
-   "effet": "Mur de vent (15 m de long, 4,5 m de haut) : 4d8 contondants à l'apparition (moitié si réussite) ; il dévie flèches et projectiles ordinaires, bloque gaz et petits volants."
+   "detail": "niveau 3, action, portée 36 m, mur de 15 m, sauvegarde de Force, 4d8 contondant, durée concentration, jusqu'à 1 minute",
+   "effet": "Mur de vent (15 m de long, 4,5 m de haut) : 4d8 contondants à l'apparition (moitié si réussite) ; il dévie flèches et projectiles ordinaires, bloque gaz et petits volants.",
+   "zone": {
+    "forme": "mur",
+    "taille": 15.0
+   }
   },
   {
    "nom": "Nuage puant",
@@ -3940,8 +3968,16 @@
    "sauvegarde": "Dextérité",
    "degats": "5d8",
    "type": "feu",
-   "detail": "niveau 4, action, portée 36 m, sauvegarde de Dextérité, 5d8 feu, durée concentration, jusqu'à 1 minute",
-   "effet": "Mur opaque (18 m de long ou anneau de 6 m) : 5d8 de feu à l'apparition (moitié si réussite), puis 5d8 à qui finit son tour à 3 m du côté choisi ou entre dedans."
+   "detail": "niveau 4, action, portée 36 m, mur de 18 m ou anneau de 6 m de diamètre, sauvegarde de Dextérité, 5d8 feu, durée concentration, jusqu'à 1 minute",
+   "effet": "Mur opaque (18 m de long ou anneau de 6 m) : 5d8 de feu à l'apparition (moitié si réussite), puis 5d8 à qui finit son tour à 3 m du côté choisi ou entre dedans.",
+   "zone": {
+    "forme": "mur",
+    "taille": 18.0
+   },
+   "zone_autre": {
+    "forme": "anneau",
+    "taille": 6.0
+   }
   },
   {
    "nom": "Métamorphose",
@@ -4601,8 +4637,16 @@
    "duree": "concentration, jusqu'à 10 minutes",
    "composantes": "VSM",
    "concentration": true,
-   "detail": "niveau 5, action, portée 36 m, durée concentration, jusqu'à 10 minutes",
-   "effet": "Un mur invisible infranchissable (dix panneaux de 3 m ou dôme de 3 m de rayon), immunisé aux dégâts et à la dissipation ; seule une désintégration le détruit."
+   "detail": "niveau 5, action, portée 36 m, mur de 30 m ou dôme de 3 m de rayon, durée concentration, jusqu'à 10 minutes",
+   "effet": "Un mur invisible infranchissable (dix panneaux de 3 m ou dôme de 3 m de rayon), immunisé aux dégâts et à la dissipation ; seule une désintégration le détruit.",
+   "zone": {
+    "forme": "mur",
+    "taille": 30.0
+   },
+   "zone_autre": {
+    "forme": "sphere",
+    "taille": 3.0
+   }
   },
   {
    "nom": "Mur de pierre",
@@ -4621,8 +4665,12 @@
    "composantes": "VSM",
    "concentration": true,
    "sauvegarde": "Dextérité",
-   "detail": "niveau 5, action, portée 36 m, sauvegarde de Dextérité, durée concentration, jusqu'à 10 minutes",
-   "effet": "Un mur de pierre de dix panneaux de 3 m sur 3 bloque le passage ou forme pont et rampe ; chaque panneau peut être brisé. Maintenu toute la durée, il devient permanent."
+   "detail": "niveau 5, action, portée 36 m, mur de 30 m, sauvegarde de Dextérité, durée concentration, jusqu'à 10 minutes",
+   "effet": "Un mur de pierre de dix panneaux de 3 m sur 3 bloque le passage ou forme pont et rampe ; chaque panneau peut être brisé. Maintenu toute la durée, il devient permanent.",
+   "zone": {
+    "forme": "mur",
+    "taille": 30.0
+   }
   },
   {
    "nom": "Mythes et légendes",
@@ -4663,7 +4711,11 @@
    "degats": "5d8",
    "type": "poison",
    "detail": "niveau 5, action, portée 36 m, sphère de 6 m de rayon, sauvegarde de Constitution, 5d8 poison, durée concentration, jusqu'à 10 minutes",
-   "effet": "Un brouillard toxique très obscurci inflige 5d8 dégâts de poison (moitié sur une réussite) à qui s'y trouve, et s'éloigne de vous de 3 m à chaque tour ; un vent fort le dissipe."
+   "effet": "Un brouillard toxique très obscurci inflige 5d8 dégâts de poison (moitié sur une réussite) à qui s'y trouve, et s'éloigne de vous de 3 m à chaque tour ; un vent fort le dissipe.",
+   "zone_bouge": {
+    "mode": "vent",
+    "m": 3.0
+   }
   },
   {
    "nom": "Passage par les arbres",
@@ -4889,8 +4941,16 @@
    "sauvegarde": "Dextérité",
    "degats": "6d10",
    "type": "force",
-   "detail": "niveau 6, action, portée 27 m, sauvegarde de Dextérité, 6d10 force, durée concentration, jusqu'à 10 minutes",
-   "effet": "Un mur de lames tournoyantes (ligne de 30 m ou anneau de 18 m) donne un abri aux trois quarts ; y entrer ou y rester inflige 6d10 dégâts de force, moitié sur une réussite."
+   "detail": "niveau 6, action, portée 27 m, mur de 30 m ou anneau de 18 m de diamètre, sauvegarde de Dextérité, 6d10 force, durée concentration, jusqu'à 10 minutes",
+   "effet": "Un mur de lames tournoyantes (ligne de 30 m ou anneau de 18 m) donne un abri aux trois quarts ; y entrer ou y rester inflige 6d10 dégâts de force, moitié sur une réussite.",
+   "zone": {
+    "forme": "mur",
+    "taille": 30.0
+   },
+   "zone_autre": {
+    "forme": "anneau",
+    "taille": 18.0
+   }
   },
   {
    "nom": "Cercle de mort",
@@ -5225,8 +5285,16 @@
    "sauvegarde": "Dextérité",
    "degats": "7d8",
    "type": "perforant",
-   "detail": "niveau 6, action, portée 36 m, sauvegarde de Dextérité, 7d8 perforant, durée concentration, jusqu'à 10 minutes",
-   "effet": "Un mur de ronces bloque la vue et inflige 7d8 perforants à l'apparition ; le traverser coûte 4 fois le déplacement et inflige 7d8 tranchants, moitié sur une réussite."
+   "detail": "niveau 6, action, portée 36 m, mur de 18 m ou anneau de 6 m de diamètre, sauvegarde de Dextérité, 7d8 perforant, durée concentration, jusqu'à 10 minutes",
+   "effet": "Un mur de ronces bloque la vue et inflige 7d8 perforants à l'apparition ; le traverser coûte 4 fois le déplacement et inflige 7d8 tranchants, moitié sur une réussite.",
+   "zone": {
+    "forme": "mur",
+    "taille": 18.0
+   },
+   "zone_autre": {
+    "forme": "anneau",
+    "taille": 6.0
+   }
   },
   {
    "nom": "Mur de glace",
@@ -5244,8 +5312,16 @@
    "sauvegarde": "Dextérité",
    "degats": "10d6",
    "type": "froid",
-   "detail": "niveau 6, action, portée 36 m, sauvegarde de Dextérité, 10d6 froid, durée concentration, jusqu'à 10 minutes",
-   "effet": "Un mur ou dôme de glace inflige 10d6 froid à qui il repousse en apparaissant ; une section brisée laisse un air glacial à 5d6 froid pour qui le traverse (moitié si réussite)."
+   "detail": "niveau 6, action, portée 36 m, mur de 30 m ou dôme de 3 m de rayon, sauvegarde de Dextérité, 10d6 froid, durée concentration, jusqu'à 10 minutes",
+   "effet": "Un mur ou dôme de glace inflige 10d6 froid à qui il repousse en apparaissant ; une section brisée laisse un air glacial à 5d6 froid pour qui le traverse (moitié si réussite).",
+   "zone": {
+    "forme": "mur",
+    "taille": 30.0
+   },
+   "zone_autre": {
+    "forme": "sphere",
+    "taille": 3.0
+   }
   },
   {
    "nom": "Orientation",
@@ -5612,7 +5688,11 @@
    "type": "radiant",
    "soins": "4d12",
    "detail": "niveau 7, action, portée 27 m, cylindre de 3 m de rayon, sauvegarde de Dextérité, 6d12 radiant, rend 4d12 points de vie, durée concentration, jusqu'à 10 minutes",
-   "effet": "Une colonne de lumière soigne (4d12 + modificateur) ou brûle (6d12 radiants, moitié si réussite) chaque créature choisie ; vous la déplacez de 9 m en bougeant, une fois par tour et par créature."
+   "effet": "Une colonne de lumière soigne (4d12 + modificateur) ou brûle (6d12 radiants, moitié si réussite) chaque créature choisie ; vous la déplacez de 9 m en bougeant, une fois par tour et par créature.",
+   "zone_bouge": {
+    "mode": "avec",
+    "m": 9.0
+   }
   },
   {
    "nom": "Manoir somptueux",
@@ -6045,7 +6125,11 @@
    "degats": "10d8",
    "type": "feu",
    "detail": "niveau 8, action, portée 45 m, sphère de 6 m de rayon, sauvegarde de Dextérité, 10d8 feu, durée concentration, jusqu'à 1 minute",
-   "effet": "Nuage de braises opaque : 10d8 feu (moitié si réussite) à qui s'y trouve, y entre ou y finit son tour, une fois par tour. Il dérive de 3 m dans la direction voulue à chacun de vos tours."
+   "effet": "Nuage de braises opaque : 10d8 feu (moitié si réussite) à qui s'y trouve, y entre ou y finit son tour, une fois par tour. Il dérive de 3 m dans la direction voulue à chacun de vos tours.",
+   "zone_bouge": {
+    "mode": "vent",
+    "m": 3.0
+   }
   },
   {
    "nom": "Tremblement de terre",
@@ -6249,8 +6333,16 @@
    "duree": "10 minutes",
    "composantes": "VS",
    "sauvegarde": "Constitution",
-   "detail": "niveau 9, action, portée 18 m, sauvegarde de Constitution, durée 10 minutes",
-   "effet": "Mur ou globe de lumière à sept couches, que vous et vos alliés franchissez sans mal. L'approcher peut aveugler, et chaque couche traversée impose une sauvegarde de Dextérité contre son effet."
+   "detail": "niveau 9, action, portée 18 m, mur de 27 m ou globe de 4,5 m de rayon, sauvegarde de Constitution, durée 10 minutes",
+   "effet": "Mur ou globe de lumière à sept couches, que vous et vos alliés franchissez sans mal. L'approcher peut aveugler, et chaque couche traversée impose une sauvegarde de Dextérité contre son effet.",
+   "zone": {
+    "forme": "mur",
+    "taille": 27.0
+   },
+   "zone_autre": {
+    "forme": "sphere",
+    "taille": 4.5
+   }
   },
   {
    "nom": "Métamorphose suprême",

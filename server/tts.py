@@ -8,6 +8,7 @@ import hashlib
 import shutil
 import subprocess
 import json
+import os
 import re
 from pathlib import Path
 
@@ -110,7 +111,8 @@ def setup(lang: str, choices: dict) -> dict:
     pool = [{"name": v["name"], "genre": v.get("genre", ""), "age": v.get("age", ""), "ton": v.get("ton", ""), "on": v["name"] not in off,
              "child": bool(v.get("sur_demande")), "role": held.get(v["name"], ""), "default": traits(v), "description": str(desc.get(v["name"], ""))}
             for v in table["pool"] if v.get("name")]
-    return {"engine": engine, "wanted": wanted, "eleven_key": bool(credential("ELEVENLABS_API_KEY")), "lang": lang, "roles": roles, "pool": pool}
+    v3 = {"MJ": True, "pnj": True, **((choices or {}).get("v3") or {})}
+    return {"engine": engine, "wanted": wanted, "eleven_key": bool(credential("ELEVENLABS_API_KEY")), "lang": lang, "roles": roles, "pool": pool, "v3": v3}
 
 
 def setup_voice(lang: str, engine: str, who: str) -> dict | None:
@@ -160,6 +162,27 @@ def casting_section(lang: str = "fr", choices: dict | None = None) -> str:
             "Sans choix de ta part, une voix est tirée au hasard, sans tenir compte du sexe.\n\n" + "\n".join(lines))
 
 
+TAG = re.compile(r"\[[a-z][a-z' -]{1,29}\]")          # an audio tag of Eleven v3, lower-case English: [whispers], [laughs], [angry]...
+
+
+def strip_tags(text: str) -> str:
+    """The text without its audio tags: what a screen shows, and what a voice that cannot act them reads."""
+    text = re.sub(r"\s*" + TAG.pattern + r"(?=[.,…])", "", text)          # "Enfin [sighs]." -> "Enfin." (French spaces before ! ? : stay)
+    return re.sub(r"\s{2,}", " ", TAG.sub("", text)).strip()
+
+
+EXPRESSIVE = "eleven_v3"          # the ElevenLabs model that acts the tags
+
+
+def acts_tags(voices: dict, engine: str, speaker: str = "MJ", choices: dict | None = None) -> bool:
+    """Eleven v3 plays the tags (a whisper, a laugh); Flash and Edge would read them out. Per the table's choice in Settings → Voices
+    ("v3": {"MJ": narrator, "pnj": the other characters}), both on unless turned off (Alex, 3 Dec 2026)."""
+    if engine != "eleven":
+        return False
+    v3 = {"MJ": True, "pnj": True, **((choices or {}).get("v3") or {})}
+    return bool(v3["MJ" if speaker == "MJ" else "pnj"])
+
+
 def clean(text: str) -> str:
     text = re.sub(r"[*_`#]", "", text)
     text = re.sub(r"\b([Hh])m\b", r"\1mm", text)          # "Hm" is spelt out as the letters H, M by Edge voices; "Hmm" is heard as a hum
@@ -172,6 +195,20 @@ async def _edge(text: str, voice: dict, out: Path) -> None:
     await com.save(str(out))
 
 
+# ElevenLabs takes only so many lines at once (Starter plan: 3); the rest were refused ("concurrent_limit_exceeded") and fell back to
+# Edge, so the narrator changed voice from one sentence to the next (Alex, 3 Dec 2026). The lines of a reply wait their turn instead.
+ELEVEN_AT_ONCE = max(1, int(os.environ.get("DND_ELEVEN_CONCURRENT", "3")))
+_eleven_gates: dict[int, asyncio.Semaphore] = {}
+
+
+def _gate() -> asyncio.Semaphore:          # one per event loop (the server has one; scripts and tests may run several)
+    loop = id(asyncio.get_running_loop())
+    if loop not in _eleven_gates:
+        _eleven_gates.clear()
+        _eleven_gates[loop] = asyncio.Semaphore(ELEVEN_AT_ONCE)
+    return _eleven_gates[loop]
+
+
 async def _eleven(text: str, voice: dict, out: Path, model: str, lang: str = "fr") -> None:
     key = credential("ELEVENLABS_API_KEY")
     if not key:
@@ -182,8 +219,12 @@ async def _eleven(text: str, voice: dict, out: Path, model: str, lang: str = "fr
     if voice.get("settings"):
         body["voice_settings"] = voice["settings"]
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice['voice']}?output_format=mp3_44100_128"
-    async with httpx.AsyncClient(timeout=60) as client:
-        r = await client.post(url, json=body, headers={"xi-api-key": key})
+    async with _gate(), httpx.AsyncClient(timeout=60) as client:
+        for wait in (0.6, 1.5, 3.0, None):          # still refused for too many at once (another table, the auditions): a moment, then again
+            r = await client.post(url, json=body, headers={"xi-api-key": key})
+            if r.status_code != 429 or wait is None:
+                break
+            await asyncio.sleep(wait)
         r.raise_for_status()
         out.write_bytes(r.content)
 
@@ -229,7 +270,16 @@ async def synth(text: str, speaker: str = "MJ", voice: dict | None = None, chose
     tuned = voices[engine].get(mood) if mood else (voices[engine].get("base") if speaker == "MJ" and not forced else None)
     if tuned:
         voice = {**voice, "settings": {**voice.get("settings", {}), **tuned}}
-    key = hashlib.sha1(json.dumps([engine, voice["voice"], voice.get("rate"), voice.get("pitch"), text] + ([voice["settings"]] if voice.get("settings") else []),
+    tagged = acts_tags(voices, engine, speaker, choices)
+    if not tagged:
+        text = strip_tags(text)
+    if tagged:          # v3 takes only three stabilities
+        st = dict(voice.get("settings", {}))
+        if "stability" in st:
+            st["stability"] = min((0.0, 0.5, 1.0), key=lambda x: abs(x - float(st["stability"])))
+        voice = {**voice, "settings": st} if st else voice
+    key = hashlib.sha1(json.dumps([engine, voice["voice"], voice.get("rate"), voice.get("pitch"), text] + ([voice["settings"]] if voice.get("settings") else [])
+                                  + ([EXPRESSIVE] if tagged else []),
                                   ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:20]
     CACHE.mkdir(parents=True, exist_ok=True)
     out = CACHE / f"{key}.mp3"
@@ -238,14 +288,23 @@ async def synth(text: str, speaker: str = "MJ", voice: dict | None = None, chose
     tmp = out.with_suffix(".part")
     try:
         if engine == "eleven":
-            await _eleven(text, voice, tmp, voices["eleven"].get("model", "eleven_flash_v2_5"), lang)
+            await _eleven(text, voice, tmp, EXPRESSIVE if tagged else voices["eleven"].get("model", "eleven_flash_v2_5"), lang)
         else:
             await _edge(text, voice, tmp)
-    except Exception:
+    except Exception as e:
         if engine == "edge":
             raise
+        # ElevenLabs out of reach: Edge says this line, kept under Edge's own name, so the next time it is ElevenLabs' again
+        print(f"[tts] ElevenLabs refused a line ({str(e)[:120]}): Edge for this one", flush=True)
         fallback = voice_for(speaker, {**voices, "engine": "edge"})
-        await _edge(text, fallback, tmp)
+        plain = strip_tags(text)
+        alt = CACHE / (hashlib.sha1(json.dumps(["edge", fallback["voice"], fallback.get("rate"), fallback.get("pitch"), plain],
+                                               ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:20] + ".mp3")
+        if alt.exists() and alt.stat().st_size > 0:
+            tmp.unlink(missing_ok=True)
+            return alt
+        await _edge(plain, fallback, tmp)
+        out = alt
     await asyncio.to_thread(level, tmp)
     tmp.replace(out)
     return out

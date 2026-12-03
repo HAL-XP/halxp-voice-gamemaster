@@ -285,6 +285,29 @@ class Table:
             self._conc = rules.concentration_spells(spells, self.party())
         return self._conc
 
+    def sync_areas(self, turn_before: str | None = None) -> bool:
+        """Lasting areas after a change of the game: those whose spell has ended go (concentration broken or moved to another spell), and
+        a drifting cloud moves 3 m away from its caster when the caster's turn begins. True when something changed on the map."""
+        conc = self.concentration_spells()
+
+        def alive(caster: str, spell: str) -> bool:
+            a = self.board.area(caster, spell) or {}
+            if rules.fold(spell) not in conc or int(a.get("depuis", 0)) >= self.turn_no:          # not a concentration spell, or laid just now
+                return True
+            now = rules.concentrating(self.state, caster)
+            return now is not None and (now == "" or rules.fold(conc.get(rules.fold(now), now)) == rules.fold(conc.get(rules.fold(spell), spell)))
+
+        changed = bool(self.board.prune_areas(alive))
+        turn = (self.state.get("combat") or {}).get("tour")
+        if turn and turn != turn_before:
+            drifted = self.board.drift(turn)
+            if drifted:
+                changed = True
+                self.rule_notes.append(f"Début du tour de {turn} : {', '.join(drifted)} s'éloigne de 3 m de {turn} (le sort le veut).")
+        if changed:
+            self.state["carte"] = self.board.public()
+        return changed
+
     def war_casters(self) -> set:
         """Characters with the War Caster feat: advantage on the saves that keep Concentration."""
         return {sh.get("nom") for sh in self.party() if re.search(r"mage de guerre|war caster", json.dumps(sh, ensure_ascii=False), re.I)}
@@ -676,6 +699,8 @@ class Table:
             ruled = rules.on_roll(self.state, who, roll) + rules.on_cast(self.state, who or "", text, roll, self.concentration_spells())
             ruled += self.link_roll(who, roll) + self.trap_roll(who, roll)
             self.rule_notes += ruled
+            if ruled:
+                self.sync_areas((self.state.get("combat") or {}).get("tour"))          # a spell cast or a concentration broken: its area too
             if self.settle(who, roll) or ruled:                # that player answered, or the request is too old: it goes away
                 await self.send({"type": "state", "state": self.state}, log=False)
             combat = self.state.get("combat")
@@ -712,7 +737,7 @@ class Table:
                 if kind == "say":
                     self.seq += 1
                     seq = self.seq
-                    await self.send({"type": "say", "seq": seq, "speaker": ev["speaker"], "text": ev["text"]})
+                    await self.send({"type": "say", "seq": seq, "speaker": ev["speaker"], "text": tts.strip_tags(ev["text"])})          # the voice acts the [tags], the screen does not show them
                     pending.append(asyncio.create_task(self._voice(seq, ev["speaker"], ev["text"], "combat" if self.state.get("combat") else None)))
                 elif kind in ("ambience", "music", "sfx", "light"):
                     if kind in ("ambience", "music"):           # remembered, so a screen that reloads gets the scene's sound back
@@ -807,6 +832,7 @@ class Table:
                     before = {"pv": dict(self.state.get("pv") or {}), "combat": dict(was) if isinstance(was, dict) else None}
                     self.state.update(ev["patch"])
                     self.rule_notes += rules.on_state(self.state, before, self.turn_no, self.war_casters(), self.lang)          # concentration saves, death saves
+                    self.sync_areas((before["combat"] or {}).get("tour"))          # lasting areas: ended with their spell, drifting clouds
                     if "combat" in ev["patch"] and not self.state.get("combat"):          # the fight is over: the ledger is closed
                         self.foes = {}
                     first = not self.board.place
@@ -2044,6 +2070,11 @@ async def voice_setup_change(request: Request, body: dict):
         else:
             speakers.pop(role, None)
         tell_gm = True
+    elif isinstance(body.get("v3"), dict):          # expressive ElevenLabs voices (Eleven v3), for the narrator and for the other characters
+        v3 = choices.setdefault("v3", {})
+        for k in ("MJ", "pnj"):
+            if isinstance(body["v3"].get(k), bool):
+                v3[k] = body["v3"][k]
     elif "voice" in body and isinstance(body.get("description"), str):
         name, said = body["voice"], " ".join(body["description"].split())[:240]
         if name not in names:
@@ -2085,7 +2116,7 @@ async def voice_setup_sample(who: str, engine: str = ""):
     voice = tts.setup_voice(lang, engine, who)
     if not voice:
         raise HTTPException(404)
-    path = await tts.synth(tts.sample_line(lang, who), who, {k: voice[k] for k in ("voice", "settings", "rate", "pitch") if k in voice}, lang=lang, engine=engine)
+    path = await tts.synth(tts.sample_line(lang, who), who, {k: voice[k] for k in ("voice", "settings", "rate", "pitch") if k in voice}, lang=lang, engine=engine, choices=table.voice_choices())
     return FileResponse(path, media_type="audio/mpeg")
 
 
@@ -2205,10 +2236,24 @@ async def ws_endpoint(ws: WebSocket):
                     area["centre"] = caster
                 elif isinstance(target, list) and len(target) == 2 and all(isinstance(v, int) for v in target):
                     area.update({"origine": caster, "vers": target} if mode == "depuis" else {"centre": target})
+                    toward = msg.get("vers")          # a wall: laid from the square chosen towards this one
+                    if mode == "mur" and isinstance(toward, list) and len(toward) == 2 and all(isinstance(v, int) for v in toward) and toward != target:
+                        area["vers"] = toward
                 else:
                     continue
-                if msg.get("confirme"):
-                    table.board._set_effect(area)
+                if msg.get("deplace"):          # a lasting area moved by its caster (Rayon de lune, Sphère de feu...)
+                    if not msg.get("confirme"):
+                        await ws.send_json({"type": "aim", "cells": table.board.effect_cells({**(table.board.area(caster, area["nom"]) or {}), **area})})
+                    elif table.board.move_area(caster, area["nom"], target):
+                        table.rule_notes.append(f"{caster} déplace la zone de {area['nom']}.")
+                        table.state["carte"] = table.board.public()
+                        await table.send({"type": "state", "state": table.state}, log=False)
+                elif msg.get("confirme"):
+                    if msg.get("dure"):          # a spell that lasts: its area stays, follows its caster when centred on him, may be moved
+                        table.board.lay_area(area, caster, msg.get("bouge") if isinstance(msg.get("bouge"), dict) else None)
+                        table.board.areas[table.board._area_key(caster, area["nom"])]["depuis"] = table.turn_no
+                    else:
+                        table.board._set_effect(area)
                     table.state["carte"] = table.board.public()
                     await table.send({"type": "state", "state": table.state}, log=False)
                 else:

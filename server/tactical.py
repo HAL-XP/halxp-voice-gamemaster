@@ -52,6 +52,9 @@ class Board:
         self.map: dict | None = None
         self.tokens: dict[str, dict] = {}     # key -> {nom, x, y, img, pj, lamp, cache}
         self.effect: dict | None = None        # area of effect shown on the map: {nom, forme, cells, touches}
+        # lasting areas (a spell with a duration): per caster and spell, the way they were laid, worked out again whenever shown, so an area
+        # centred on its caster follows him; "bouge": how it may be moved afterwards ({"mode": "action"|"bonus"|"avec"|"vent", "m": metres})
+        self.areas: dict[str, dict] = {}
         self.things_file = data_dir / "objets_carte.json"
         self.objects: dict[str, dict] = {}    # the things of this place that change: key -> {nom, genre, x, y, w, h, etat, cache, angle, dx, dy, echelle, note}
         self.kept: dict[str, dict] = {}       # per place already visited in this game: its things as they were left
@@ -84,7 +87,7 @@ class Board:
     def reset(self, sheets: list[dict]) -> None:
         self.pcs = sheets
         self.sprung = []
-        self.place, self.map, self.tokens, self.effect = None, None, {}, None
+        self.place, self.map, self.tokens, self.effect, self.areas = None, None, {}, None, {}
         self.objects, self.kept = {}, {}
         self.memory, self._sight, self.walks, self.leaps = {}, (None, None), {}, set()
         self.levels = {}
@@ -283,6 +286,7 @@ class Board:
         self.tokens = {}
         self.alerts = []
         self.effect = None
+        self.areas = {}
         self.objects = {}
         if not self.map:
             return
@@ -413,7 +417,9 @@ class Board:
                         continue
                     if to in held and held[to]["pj"] != mover["pj"]:
                         continue
-                    step = cost + (1 if self._cell(*to) == "." else 2) + (0.001 if dx and dy else 0) + (8 if to in seen_traps else 0)      # straight before diagonal, for a natural walk; around a trap one has seen
+                    step = cost + (1 if self._cell(*to) == "." else 2) + 0.001 * (1.41421356 if dx and dy else 1) + (8 if to in seen_traps else 0)
+                    # among ways of the same cost, the shortest on the ground: near a straight line, no zig-zag, the same rule as the screens'
+                    # preview (web/app.js scout.walk; Alex, 3 Dec 2026: "pourquoi le perso fait un détour ?"); around a trap one has seen
                     if step < best.get(to, 1e9):
                         best[to], came[to] = step, at
                         heapq.heappush(heap, (step, to))
@@ -572,6 +578,11 @@ class Board:
                     inside = 1e-6 < along <= size + 1e-6 and across <= along / 2 + 1e-6
                 elif shape == "ligne":
                     inside = 1e-6 < along <= size + 1e-6 and across <= .5 + 1e-6
+                elif shape == "mur":                                   # a wall laid on the ground: from the square chosen, towards the aim, one square thick,
+                    # its length counted in squares as a walk is (a diagonal square is one square)
+                    inside = -.5 - 1e-6 <= along * max(abs(dx), abs(dy)) <= size - .5 + 1e-6 and across <= .5 + 1e-6
+                elif shape == "anneau":                                # a ringed wall, its size the diameter: the squares on the circle
+                    inside = abs((px * px + py * py) ** .5 - size / 2) <= .5 + 1e-6
                 else:
                     inside = False
                 if inside:
@@ -582,10 +593,77 @@ class Board:
 
     def effect_cells(self, e) -> list:
         """The squares an area would cover, without placing it: a player's private preview."""
+        return (self._shaped(e) or {}).get("cells", [])
+
+    def _shaped(self, e) -> dict | None:
         keep = self.effect
         self._set_effect(e)
-        cells, self.effect = (self.effect or {}).get("cells", []), keep
-        return cells
+        out, self.effect = self.effect, keep
+        return out
+
+    # ---- lasting areas: laid by a spell with a duration, moved afterwards as the spell allows (SRD 5.2.1) ---------------------------------
+    @staticmethod
+    def _area_key(caster: str, spell: str) -> str:
+        return f"{_key(caster)}|{_key(spell)}"
+
+    def lay_area(self, e: dict, caster: str, moves: dict | None = None) -> None:
+        """A spell that lasts: its area stays on the map, one per caster and spell (cast again, it replaces the old one)."""
+        keep = {k: e[k] for k in ("nom", "forme", "taille", "centre", "vers", "origine") if k in e}
+        mode = (moves or {}).get("mode")
+        bouge = {"mode": mode, "m": float((moves or {}).get("m") or 0)} if mode in ("action", "bonus", "avec", "vent") else {}
+        self.areas[self._area_key(caster, e.get("nom") or "")] = {**keep, "lanceur": caster, "bouge": bouge}
+        self.effect = None
+
+    def area(self, caster: str, spell: str) -> dict | None:
+        return self.areas.get(self._area_key(caster, spell))
+
+    def move_area(self, caster: str, spell: str, to) -> bool:
+        """The caster moves a lasting area laid on a square (Rayon de lune, Sphère de feu...), no farther than the spell allows."""
+        a = self.area(caster, spell)
+        if not a or not a.get("bouge") or a["bouge"]["mode"] == "vent" or not isinstance(a.get("centre"), list):
+            return False
+        if not (isinstance(to, list) and len(to) == 2 and all(isinstance(v, int) for v in to)):
+            return False
+        if not (0 <= to[0] < self.map["cols"] and 0 <= to[1] < self.map["rows"]):
+            return False
+        far = max(abs(to[0] - a["centre"][0]), abs(to[1] - a["centre"][1])) * METRES_PER_CELL
+        if far > a["bouge"]["m"] + 1e-6:
+            return False
+        a["centre"] = list(to)
+        return True
+
+    def drift(self, caster: str) -> list[str]:
+        """At the start of its caster's turn, a cloud that drifts (Nuage mortel, Nuage incendiaire) moves 3 m away from him."""
+        moved = []
+        me = self.tokens.get(_key(caster))
+        for a in self.areas.values():
+            if _key(a.get("lanceur") or "") != _key(caster) or (a.get("bouge") or {}).get("mode") != "vent" or not isinstance(a.get("centre"), list) or not me:
+                continue
+            dx, dy = a["centre"][0] - me["x"], a["centre"][1] - me["y"]
+            n = max(abs(dx), abs(dy)) or 1
+            step = max(1, round(a["bouge"]["m"] / METRES_PER_CELL))
+            sx, sy = (round(dx / n * step), round(dy / n * step)) if (dx or dy) else (step, 0)
+            a["centre"] = [max(0, min(self.map["cols"] - 1, a["centre"][0] + sx)), max(0, min(self.map["rows"] - 1, a["centre"][1] + sy))]
+            moved.append(a["nom"])
+        return moved
+
+    def prune_areas(self, keep) -> list[str]:
+        """Areas whose spell has ended (keep(caster, spell) says no: its concentration was broken, its caster fell): taken off the map."""
+        gone = [k for k, a in self.areas.items() if not keep(a.get("lanceur") or "", a.get("nom") or "")]
+        names = [self.areas[k]["nom"] for k in gone]
+        for k in gone:
+            del self.areas[k]
+        return names
+
+    def _areas_now(self) -> list[dict]:
+        out = []
+        for a in self.areas.values():
+            if isinstance(a.get("centre"), str) and _key(a["centre"]) not in self.tokens:
+                continue          # following a caster who is not on this map
+            shaped = self._shaped(a)
+            if shaped:
+                out.append({**shaped, "taille": a.get("taille"), "lanceur": a["lanceur"], "bouge": a.get("bouge") or {}, "centre": a.get("centre") if isinstance(a.get("centre"), list) else None})
+        return out
 
     # ---- what the players can see ---------------------------------------------------------------------------------
     def _fog(self) -> bool:
@@ -784,10 +862,11 @@ class Board:
     # "saut": the character jumps into the void and falls the whole height. A character uses a link standing on one of its squares or next
     # to it. Characters may then stand on two maps at once: the board plays one (self.map, the GM's), the others wait in self.levels.
     def _level(self) -> dict:
-        return {"place": self.place, "map": self.map, "tokens": self.tokens, "objects": self.objects, "effect": self.effect}
+        return {"place": self.place, "map": self.map, "tokens": self.tokens, "objects": self.objects, "effect": self.effect, "areas": self.areas}
 
     def _use(self, lv: dict) -> None:
         self.place, self.map, self.tokens, self.objects, self.effect = lv["place"], lv["map"], lv["tokens"], lv["objects"], lv["effect"]
+        self.areas = lv.get("areas", {})
 
     @contextmanager
     def _at(self, place: str | None):
@@ -919,7 +998,7 @@ class Board:
         """A token comes onto a place: the one played, one where characters wait, or a new one opened for it (its things as they were left)."""
         if _key(place).replace(" ", "_") != _key(self.place or "").replace(" ", "_") and not self._level_of(place):
             home = self._level()
-            self._use({"place": place, "map": self._load(place), "tokens": {}, "objects": {}, "effect": None})
+            self._use({"place": place, "map": self._load(place), "tokens": {}, "objects": {}, "effect": None, "areas": {}})
             if place in self.kept:
                 self.objects = self.kept.pop(place)
             else:
@@ -1108,6 +1187,7 @@ class Board:
         return {"lieu": self.place, **fog, "image": self.map["image"], "cols": self.map["cols"], "rows": self.map["rows"], "regard": self.facing(),
                 "sombre": bool(self.map.get("sombre")), "labyrinthe": bool(self.map.get("labyrinthe")), "pions": [self._shown(k, t, sight) for k, t in self.tokens.items() if self._seen(t)],
                 "effet": self.effect and {k: self.effect[k] for k in ("nom", "forme", "cells")},
+                "effets": [{k: a[k] for k in ("nom", "forme", "taille", "cells", "lanceur", "bouge", "centre")} for a in self._areas_now()],
                 "liens": [{"i": k["i"], "nom": k["nom"], "en": k.get("en") or "", "cases": [list(c) for c in k["cells"]], "vers": k["vers"], "sens": "haut" if k.get("sens") == "haut" else "bas",
                            "moyen": str(k.get("moyen") or ""), "hauteur": k.get("hauteur") or 0, **({"test": k["test"]} if isinstance(k.get("test"), dict) else {})} for k in self.links()],
                 "objets": [{**{k: o[k] for k in ("nom", "genre", "x", "y", "w", "h", "etat", "angle", "dx", "dy", "echelle")}, "img": "decor/" + self._picture(o),
@@ -1133,6 +1213,8 @@ class Board:
             parts.append(f"{t['nom']}{' (corps, mort)' if t.get('mort') else ''} [{t['x']},{t['y']}] {self._zone_name(t)}{self._stands(t)}{lit}{unseen}" + (f" ({', '.join(near)})" if near else ""))
         if self.effect:
             parts.append(f"zone d'effet « {self.effect['nom']} » : touche " + (", ".join(self.effect["touches"]) or "personne"))
+        for a in self._areas_now():
+            parts.append(f"zone de « {a['nom']} » ({a['lanceur']}, dure) : touche " + (", ".join(a["touches"]) or "personne"))
         if self.objects:
             parts.append("objets : " + ", ".join(f"{o['nom']} [{o['x']},{o['y']}] {o['etat']}" + (f" (piège : {o['genre']})" if self._trap(o) else "")
                                                  + (" [caché des joueurs]" if o["cache"] else "") for o in self.objects.values()))

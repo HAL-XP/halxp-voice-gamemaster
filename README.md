@@ -22,7 +22,7 @@ Independent project, not affiliated with Wizards of the Coast.
 follows a script (recorded voices); the map, the figurines, the 3D dice, the fog, the light and the trap are the real table's.
 Install it (below) to play with the real AI game master. Also in French: **[jouer la démo en français](https://hal-xp.github.io/halxp-voice-gamemaster/play/?lang=fr)**.
 
-🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: [0.5.0](https://github.com/HAL-XP/halxp-voice-gamemaster/releases/tag/v0.5.0): voices you choose, a game master that follows you off script, realistic maps).
+🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: [0.6.0](https://github.com/HAL-XP/halxp-voice-gamemaster/releases/tag/v0.6.0): the table on a phone, walls and moving spell areas, expressive voices).
 
 💬 **Questions, ideas, play reports**: [Discussions](https://github.com/HAL-XP/halxp-voice-gamemaster/discussions). Bugs go in Issues.
 
@@ -32,6 +32,15 @@ as our own table plays.
 ![A player's screen: her character sheet on the left, and the d20 the game master asked for, ready to throw on the map](docs/screenshots/roll.jpg)
 
 ![The fifteen conditions of the rules landing one by one on the figurines: prone, grappled, deafened, blinded, charmed, frightened, poisoned, restrained, stunned, unconscious, invisible, incapacitated, paralyzed, petrified, exhaustion](docs/screenshots/conditions.gif)
+
+**On a phone**: the map, the character sheet and the dice each on their own tab, the map zoomed with two fingers, and the dice thrown
+with a flick of the finger.
+
+<p>
+<img src="docs/screenshots/phone_map.jpg" width="260" alt="On a phone: the map with the figurines, the game master's narration under it, push-to-talk, and the tabs Map, Sheet, Dice, Log">
+<img src="docs/screenshots/phone_sheet.jpg" width="260" alt="On a phone: the character sheet open as a drawer over the map, on the spells, with the spell slots left">
+<img src="docs/screenshots/phone_crit.jpg" width="260" alt="On a phone, in a fight: a natural twenty, and the two d8 of the doubled damage rolling on the map">
+</p>
 
 ## Adventures
 
@@ -66,7 +75,11 @@ as our own table plays.
 - Original adventures (above): six one-shots for levels 1 to 17, *The Ember Beneath* (ten chapters so far, levels 1 to 10, of a
   campaign that goes to 20) and *The Three Waves* (five chapters).
 - About twenty painted battle maps with objects to use (doors, chests, levers, braziers…), a world map and travel between places.
-- Guided character creation on the SRD options, level-ups, inventory, spells.
+- Guided character creation on the SRD options, level-ups, inventory, spells, a painted portrait and a 3D figurine made from a few
+  words.
+
+![The character editor on a computer: the portrait, the 3D figurine made for it, « Create portrait » open with a few words to describe the character, class, subclass, species and background](docs/screenshots/character_editor.jpg)
+
 - Fights on a grid: initiative and turns, actions, bonus actions and reactions held by the screen, 3D dice, concentration and death
   saving throws kept by the table itself (the GM narrates, the code keeps the rules).
 - Conditions drawn on the figurines, spell and weapon effects, figurines left on the ground.

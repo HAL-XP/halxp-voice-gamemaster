@@ -2,6 +2,39 @@
 
 Newest first. Each entry is also a release on GitHub (Releases, on the right of the repository page).
 
+## 0.6.0 — 3 December 2026
+
+### On a phone
+- **The table fits a phone**: tabs at the bottom (Map, Sheet, Dice, Log), the character sheet opens as a drawer over the map with the
+  attacks and spells, the map zooms with two fingers or the buttons, and the 3D dice are drawn bigger on a small screen.
+- **Choosing an adventure** on a phone or a computer: filters (one-shots, campaigns, levels), one card per campaign with its chapters,
+  saved games folded away, and the Start button always in sight.
+
+### Spells
+- **Walls are laid on the ground**: Wall of Fire, Wall of Thorns, Blade Barrier, Wind Wall, Wall of Stone, Wall of Ice, Wall of Force
+  and Prismatic Wall. A tap where the wall starts, a tap for which way it runs; one square thick, as long as the spell says (sizes
+  from the SRD 5.2.1). A button next to it gives the spell's other form: a ring or a dome. Grease gets its 3 m square.
+- **Areas that last stay on the map**, several at once, and go when the caster's concentration ends. An area around its caster (Spirit
+  Guardians, the auras) follows the caster. Moonbeam (an action, 18 m), Flaming Sphere (a bonus action, 9 m) and the conjured animals
+  or celestial (as the caster moves, 9 m) get a "Move" button; Cloudkill and Incendiary Cloud drift 3 m away from their caster at
+  the start of the caster's turn.
+
+### Voices
+- **Expressive ElevenLabs voices** (Eleven v3): the game master's lines may whisper, laugh or sigh. On or off for the narrator and for
+  the other characters in Settings → Voices.
+- The narrator keeps one voice: with a small ElevenLabs plan, lines sent too many at once were refused and silently spoken by an Edge
+  voice instead, sentence by sentence. Lines now wait their turn.
+- Narration a little faster by default (115 %), faster still in a fight (125 %); both in Settings.
+
+### Screens
+- **A move takes the straight way**: among ways of the same length, the one nearest a straight line, on the screen and on the map.
+- The end-of-turn button calls once the action is spent, so a turn is not forgotten.
+- Ending the game is in Settings only; closing the tab during a game asks first.
+- The projector view opened from a player's browser no longer takes that player's characters away from their own tab.
+- A pass over every page on a phone, a laptop and a 4K screen: one scroll per page, themed scrollbars, the subtitle centred, wider
+  panels on a big screen. The English sheet editor shows class, species and background in English.
+- Attack effects with painted weapons (swords, axes, spears, arrows, bolts, javelins), and adventure covers in the realistic style.
+
 ## 0.5.0 — 2 December 2026
 
 ### Thanks

@@ -36,4 +36,22 @@ w = way("Guetteur")
 sight = b.vision()
 assert w is None or all(tuple(c) in sight for c in w), w
 assert tuple(b.walks["guetteur"][0]) not in sight, "it started out of sight"
+
+# no detour (Alex, 3 Dec 2026): among ways of the same cost, the one nearest a straight line; never wider than the move itself
+b.apply({"lieu": "taverne", "pions": [{"nom": "Brannoc", "case": [10, 12]}, {"nom": "Lysa", "case": [11, 12]}]})
+cols, rows = b.map["cols"], b.map["rows"]
+held = {(t["x"], t["y"]) for t in b.tokens.values()}
+free = lambda x, y: 0 <= x < cols and 0 <= y < rows and not b._blocked(x, y) and b._cell(x, y) == "." and (x, y) not in held
+spot = next(((x, y) for y in range(rows) for x in range(1, cols - 2)
+             if all(free(x + dx, y - dy) for dx in (-2, -1, 0, 1, 2) for dy in range(6))), None)
+assert spot, "an open patch of floor"
+x0, y0 = spot
+b.apply({"pions": [{"nom": "Brannoc", "case": [x0, y0]}]})
+assert b.move_player("Brannoc", x0, y0 - 5)
+w = way("Brannoc")
+assert all(c[0] == x0 for c in w), ("straight up, in a line", w)
+b.apply({"pions": [{"nom": "Brannoc", "case": [x0, y0]}]})
+assert b.move_player("Brannoc", x0 - 1, y0 - 5)
+w = way("Brannoc")
+assert all(x0 - 1 <= c[0] <= x0 for c in w), ("one square aside: no wider than that", w)
 print("PASS", w)
