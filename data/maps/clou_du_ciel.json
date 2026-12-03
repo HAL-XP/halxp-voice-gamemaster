@@ -318,6 +318,20 @@
     16,
     10
    ]
+  },
+  {
+   "nom": "puits de la chaîne",
+   "genre": "puits",
+   "case": [
+    12,
+    8
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
   }
  ]
 }

@@ -209,6 +209,68 @@
     11
    ],
    "variante": "b"
+  },
+  {
+   "nom": "pierre levée de la comptine",
+   "genre": "pierre levée",
+   "case": [
+    11,
+    6
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  },
+  {
+   "nom": "la grande cloche",
+   "genre": "cloche",
+   "case": [
+    8,
+    1
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  },
+  {
+   "nom": "la cloche du milieu",
+   "genre": "cloche",
+   "case": [
+    4,
+    5
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  },
+  {
+   "nom": "la petite cloche",
+   "genre": "cloche",
+   "case": [
+    18,
+    2
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  },
+  {
+   "nom": "cloche minuscule",
+   "genre": "cloche",
+   "case": [
+    9,
+    0
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
   }
  ]
 }

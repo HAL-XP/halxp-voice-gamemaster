@@ -336,6 +336,20 @@
     9
    ],
    "echelle": 0.9
+  },
+  {
+   "nom": "fontaine ronde à margelle de pierre",
+   "genre": "bassin",
+   "case": [
+    4,
+    8
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
   }
  ]
 }

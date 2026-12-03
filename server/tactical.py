@@ -45,6 +45,8 @@ def _key(text: str) -> str:
 class Board:
     def __init__(self, data_dir: Path, art_dir: Path):
         self.maps_dir = data_dir / "maps"
+        # maps calibrated on their painted floor play on that grid; off by default until every map is calibrated (DND_FLOOR=1 turns it on)
+        self.floor = os.environ.get("DND_FLOOR", "") == "1"
         self.art_dir = art_dir
         self.tokens_file = data_dir / "tokens.json"
         self.pcs: list[dict] = []
@@ -257,8 +259,17 @@ class Board:
         return not known
 
     def _load(self, place: str) -> dict | None:
-        path = self.maps_dir / f"{_key(place).replace(' ', '_')}.json"
-        return json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+        return self._read(self.maps_dir / f"{_key(place).replace(' ', '_')}.json")
+
+    def _read(self, path: Path) -> dict | None:
+        if not path.exists():
+            return None
+        m = json.loads(path.read_text(encoding="utf-8"))
+        if self.floor and m.get("sol") and m.get("sol_grille"):          # the grid laid on the painted floor (DND-9j9, tools/floor_grid.py)
+            m.update({k: m[f"sol_{k}"] for k in ("grille", "zones", "objets", "decor") if f"sol_{k}" in m})
+        else:
+            m.pop("sol", None)
+        return m
 
     def _portrait(self, name: str, kind: str | None) -> str:
         cat = self.catalog()
@@ -435,6 +446,23 @@ class Board:
                 self.alerts.append(f"en se déplaçant, {mover['nom']} est sorti de la portée de {foe['nom']} : en combat, {foe['nom']} a droit à une attaque "
                                    f"d'opportunité s'il lui reste sa réaction et si {mover['nom']} ne s'est pas désengagé. Si elle n'a pas été jouée, "
                                    + (f"demande à {foe['nom']} s'il la veut" if foe["pj"] else "joue-la") + " avant de continuer")
+
+    def far_things(self, who: str, text: str) -> list[tuple[str, float]]:
+        """The things of the map a player's words name while the character is not next to them, with how far (metres): the GM is
+        told the character has to go there first (Alex, 3 Dec 2026: the story walked the character to the table, the token stayed)."""
+        me = self.tokens.get(_key(who or ""))
+        if not me or not text:
+            return []
+        said = _key(text)
+        out = []
+        for o in self.objects.values():
+            name = _key(o.get("nom") or "")
+            if len(name) < 4 or name not in said or o.get("cache"):
+                continue
+            gap = max(max(o["x"] - me["x"], 0, me["x"] - (o["x"] + o["w"] - 1)), max(o["y"] - me["y"], 0, me["y"] - (o["y"] + o["h"] - 1)))
+            if gap > 1:
+                out.append((o["nom"], gap * METRES_PER_CELL))
+        return out
 
     @staticmethod
     def distance(a: dict, b: dict) -> float:
@@ -1185,13 +1213,18 @@ class Board:
         fog = {"brume": True, "vue": self._cell_runs(sight), "vu": self._cell_runs(known)} if sight is not None else {"brume": False}
         unknown = (lambda o: not any((x, y) in known for x in range(o["x"], o["x"] + o["w"]) for y in range(o["y"], o["y"] + o["h"]))) if known is not None else (lambda o: False)
         return {"lieu": self.place, **fog, "image": self.map["image"], "cols": self.map["cols"], "rows": self.map["rows"], "regard": self.facing(),
+                **({"sol": self.map["sol"], "sol_pins": self.map.get("sol_pins") or []} if self.map.get("sol") else {}),
                 "sombre": bool(self.map.get("sombre")), "labyrinthe": bool(self.map.get("labyrinthe")), "pions": [self._shown(k, t, sight) for k, t in self.tokens.items() if self._seen(t)],
                 "effet": self.effect and {k: self.effect[k] for k in ("nom", "forme", "cells")},
                 "effets": [{k: a[k] for k in ("nom", "forme", "taille", "cells", "lanceur", "bouge", "centre")} for a in self._areas_now()],
                 "liens": [{"i": k["i"], "nom": k["nom"], "en": k.get("en") or "", "cases": [list(c) for c in k["cells"]], "vers": k["vers"], "sens": "haut" if k.get("sens") == "haut" else "bas",
                            "moyen": str(k.get("moyen") or ""), "hauteur": k.get("hauteur") or 0, **({"test": k["test"]} if isinstance(k.get("test"), dict) else {})} for k in self.links()],
                 "objets": [{**{k: o[k] for k in ("nom", "genre", "x", "y", "w", "h", "etat", "angle", "dx", "dy", "echelle")}, "img": "decor/" + self._picture(o),
-                            "lumiere": self._state(o).get("lumiere", 0), "pivot": self._state(o).get("pivot", 0), "seuil": bool(self.kinds().get(o["genre"], {}).get("mur")), "peint": bool(o.get("peint")) and o["peint"] == o["etat"], "gestes": self._state(o).get("gestes", [])} for o in self.objects.values() if not o["cache"] and self._picture(o) and not unknown(o)],
+                            "lumiere": self._state(o).get("lumiere", 0), "pivot": self._state(o).get("pivot", 0), "seuil": bool(self.kinds().get(o["genre"], {}).get("mur")), "peint": bool(o.get("peint")) and o["peint"] == o["etat"], "gestes": self._state(o).get("gestes", []),
+                            # a light painted on a wall, put out: the painting still glows there; the screens darken it (DND-hhs)
+                            **({"suie": True} if o.get("peint") and self._state(o).get("suie") else {})} for o in self.objects.values() if not o["cache"] and self._picture(o) and not unknown(o)],
+                # a place lit by its own lamps (a tavern at night): how many of them are lit, for the dimness that comes when they go out
+                **({"lampes": self._lamps()} if self.map.get("lampes") else {}),
                 # for the previews on the players' screens: where nobody can stand, and which of those places also hide what is behind
                 # "lent": squares that cost double (something to climb on, water)
                 **({"bloque": self._runs("#x") + self._things_cells("bloque"), "murs": self._runs("#") + self._things_cells("opaque"), "lent": self._runs("o~") + self._things_cells("lent"),
@@ -1199,6 +1232,11 @@ class Board:
                    if self.map.get("grille") else
                    {"bloque": self.map.get("interdit_zones", []) + [[x, y, x, y] for x, y in self.map.get("interdit", [])], "lent": [],
                     "murs": [z for i, z in enumerate(self.map.get("interdit_zones", [])) if i in self.map.get("opaque", [])]})}
+
+    def _lamps(self) -> list[int]:
+        """[lit, all] of the things of this place that give light (lanterns, candles, fires), seen or not."""
+        lights = [o for o in self.objects.values() if any(e.get("lumiere") for e in self.kinds().get(o["genre"], {}).get("etats", {}).values())]
+        return [sum(1 for o in lights if self._state(o).get("lumiere")), len(lights)]
 
     def note(self) -> str:
         """What the GM needs each turn: where everyone is and how far apart, in metres."""
@@ -1237,7 +1275,7 @@ class Board:
             if any(v.get("piege") for v in self.kinds().values()):
                 lines += traps.prompt_lines()
         for path in sorted(self.maps_dir.glob("*.json")):
-            m = json.loads(path.read_text(encoding="utf-8"))
+            m = self._read(path)
             zones = "; ".join(f"{n} [{c[0]},{c[1]}]" for n, c in m.get("zones", {}).items())
             lines.append(f"- Lieu `{path.stem}` ({m['cols']} colonnes sur {m['rows']} lignes, colonne 0 à gauche, ligne 0 en haut). "
                          f"{m.get('description', '')} Zones : {zones}. Entrée des joueurs : {m.get('arrivee')}.")

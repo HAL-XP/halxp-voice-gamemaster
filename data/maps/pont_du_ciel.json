@@ -213,6 +213,68 @@
     5
    ],
    "echelle": 0.7
+  },
+  {
+   "nom": "cloche du Nord",
+   "genre": "cloche",
+   "case": [
+    17,
+    2
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  },
+  {
+   "nom": "cloche de l'Est",
+   "genre": "cloche",
+   "case": [
+    23,
+    7
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  },
+  {
+   "nom": "cloche du Sud",
+   "genre": "cloche",
+   "case": [
+    17,
+    13
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  },
+  {
+   "nom": "cloche de l'Ouest",
+   "genre": "cloche",
+   "case": [
+    14,
+    4
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  },
+  {
+   "nom": "vieille cloche fendue",
+   "genre": "cloche",
+   "case": [
+    14,
+    11
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
   }
  ]
 }

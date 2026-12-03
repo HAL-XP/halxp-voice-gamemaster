@@ -276,6 +276,20 @@
     8,
     13
    ]
+  },
+  {
+   "nom": "étals à auvents rayés",
+   "genre": "étal",
+   "case": [
+    5,
+    3
+   ],
+   "taille": [
+    6,
+    2
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
   }
  ]
 }

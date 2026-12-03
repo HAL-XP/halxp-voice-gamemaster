@@ -316,6 +316,462 @@
    "dy": 0.2,
    "echelle": 0.85,
    "variante": "c"
+  },
+  {
+   "nom": "barque tirée au sec",
+   "genre": "barque",
+   "case": [
+    13,
+    7
+   ],
+   "taille": [
+    5,
+    2
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  },
+  {
+   "nom": "seconde barque tirée au sec",
+   "genre": "barque",
+   "case": [
+    9,
+    8
+   ],
+   "taille": [
+    4,
+    3
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
   }
+ ],
+ "sol": [
+  [
+   0.0312,
+   0.3965
+  ],
+  [
+   0.5046,
+   -0.1807
+  ],
+  [
+   0.9961,
+   0.2227
+  ],
+  [
+   0.5208,
+   0.7861
+  ]
+ ],
+ "sol_grille": [
+  "########################",
+  "########################",
+  "########################",
+  "#####.##################",
+  "###.......##############",
+  "............############",
+  ".............###########",
+  "............############",
+  "............############",
+  "...o........############",
+  "..oo........############",
+  "..oo....o...############",
+  "..oo....oo........######",
+  "..o......oo..........###",
+  "..........o...........##",
+  "........................"
+ ],
+ "sol_zones": {
+  "quai": [
+   6,
+   9
+  ],
+  "devant la maison éclairée": [
+   5,
+   5
+  ],
+  "barques échouées": [
+   5,
+   11
+  ],
+  "ponton": [
+   3,
+   15
+  ],
+  "caisses": [
+   10,
+   6
+  ],
+  "escalier du quai": [
+   0,
+   6
+  ],
+  "seuil de la maison éclairée": [
+   5,
+   3
+  ]
+ },
+ "sol_objets": [
+  {
+   "nom": "caisses de l'entrepôt",
+   "genre": "caisse",
+   "case": [
+    11,
+    6
+   ],
+   "note": "on peut grimper dessus ou s'abriter derrière",
+   "echelle": 1.3,
+   "variante": ""
+  },
+  {
+   "nom": "cages à homards",
+   "genre": "caisse",
+   "case": [
+    11,
+    10
+   ],
+   "angle": 18,
+   "echelle": 1.15,
+   "variante": "c"
+  },
+  {
+   "nom": "caisse de sel",
+   "genre": "caisse",
+   "case": [
+    9,
+    5
+   ],
+   "echelle": 1.1,
+   "variante": "b"
+  },
+  {
+   "nom": "tonneau de saumure",
+   "genre": "tonneau",
+   "case": [
+    11,
+    7
+   ],
+   "echelle": 1.15,
+   "variante": "b"
+  },
+  {
+   "nom": "tonneau d'eau de pluie",
+   "genre": "tonneau",
+   "case": [
+    8,
+    5
+   ],
+   "note": "sous la gouttière",
+   "echelle": 1.1,
+   "variante": "c"
+  },
+  {
+   "nom": "sacs de grain",
+   "genre": "sac",
+   "case": [
+    16,
+    12
+   ],
+   "echelle": 1.05,
+   "variante": "b"
+  },
+  {
+   "nom": "cordages lovés",
+   "genre": "corde",
+   "case": [
+    14,
+    14
+   ],
+   "echelle": 0.9
+  },
+  {
+   "nom": "filets en tas",
+   "genre": "corde",
+   "case": [
+    1,
+    12
+   ],
+   "etat": "coupée",
+   "note": "des filets à ravauder"
+  },
+  {
+   "nom": "caisse du coin ouest",
+   "genre": "caisse",
+   "case": [
+    3,
+    5
+   ],
+   "echelle": 1.05,
+   "variante": ""
+  },
+  {
+   "nom": "banc des vieux",
+   "genre": "banc",
+   "case": [
+    7,
+    4
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "devant la maison éclairée",
+   "variante": "c"
+  },
+  {
+   "nom": "lanterne du quai",
+   "genre": "lanterne",
+   "case": [
+    0,
+    9
+   ],
+   "note": "posée par terre près des barques",
+   "echelle": 0.8,
+   "variante": "b"
+  },
+  {
+   "nom": "sac à dos de pêcheur",
+   "genre": "sac",
+   "case": [
+    19,
+    14
+   ],
+   "echelle": 0.85,
+   "variante": "c"
+  },
+  {
+   "nom": "barque tirée au sec",
+   "genre": "barque",
+   "case": [
+    8,
+    11
+   ],
+   "taille": [
+    3,
+    4
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  },
+  {
+   "nom": "seconde barque tirée au sec",
+   "genre": "barque",
+   "case": [
+    2,
+    9
+   ],
+   "taille": [
+    2,
+    5
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  }
+ ],
+ "sol_decor": [
+  {
+   "nom": "maison à la porte ouverte, lumière chaude qui déborde sur les pavés",
+   "cases": [
+    [
+     3,
+     2,
+     8,
+     3
+    ]
+   ],
+   "note": "seule porte ouverte du quai"
+  },
+  {
+   "nom": "maisons aux fenêtres éclairées, volets clos, toits d'ardoise",
+   "cases": [
+    [
+     0,
+     0,
+     11,
+     3
+    ],
+    [
+     13,
+     0,
+     23,
+     3
+    ]
+   ],
+   "note": "portes fermées ; une porte rouge tout au nord-est"
+  },
+  {
+   "nom": "entrepôt à double porte de bois et petit perron de trois marches",
+   "cases": [
+    [
+     12,
+     6,
+     15,
+     11
+    ]
+   ],
+   "note": "fermé"
+  },
+  {
+   "nom": "barque tirée au sec, rames posées à côté",
+   "cases": [
+    [
+     8,
+     11,
+     10,
+     14
+    ]
+   ],
+   "note": "coque retournable, abri possible"
+  },
+  {
+   "nom": "seconde barque tirée au sec, avec ses rames",
+   "cases": [
+    [
+     2,
+     9,
+     3,
+     13
+    ]
+   ]
+  },
+  {
+   "nom": "petit ponton de planches qui avance sur l'eau",
+   "cases": [
+    [
+     1,
+     15,
+     4,
+     15
+    ]
+   ]
+  },
+  {
+   "nom": "escaliers de pierre qui descendent du quai jusqu'à l'eau",
+   "cases": [
+    [
+     0,
+     6,
+     0,
+     7
+    ]
+   ],
+   "note": "seuls accès faciles pour sortir de l'eau"
+  },
+  {
+   "nom": "pieux d'amarrage le long du bord du quai",
+   "cases": [
+    [
+     0,
+     6,
+     0,
+     15
+    ],
+    [
+     1,
+     15,
+     23,
+     15
+    ]
+   ]
+  },
+  {
+   "nom": "eau du port, noire et froide, deux mètres en contrebas du quai",
+   "cases": [
+    [
+     0,
+     6,
+     0,
+     15
+    ],
+    [
+     0,
+     15,
+     23,
+     15
+    ]
+   ],
+   "note": "on y nage ; remonter demande un escalier ou un test"
+  }
+ ],
+ "sol_pins": [
+  [
+   0,
+   0,
+   0.03125,
+   0.39648
+  ],
+  [
+   24,
+   0,
+   0.50456,
+   -0.18066
+  ],
+  [
+   24,
+   16,
+   0.99609,
+   0.22266
+  ],
+  [
+   0,
+   16,
+   0.52083,
+   0.78613
+  ],
+  [
+   0,
+   8,
+   0.27758,
+   0.59253
+  ],
+  [
+   12,
+   0,
+   0.26597,
+   0.11027
+  ],
+  [
+   12,
+   16,
+   0.75655,
+   0.50667
+  ],
+  [
+   24,
+   8,
+   0.7519,
+   0.02229
+  ],
+  [
+   12,
+   6.95,
+   0.47852,
+   0.28613
+  ],
+  [
+   12,
+   12,
+   0.65104,
+   0.41016
+  ],
+  [
+   15.72,
+   12,
+   0.72917,
+   0.33691
+  ],
+  [
+   5.19,
+   4,
+   0.26042,
+   0.37598
+  ],
+  [
+   7.61,
+   4,
+   0.3125,
+   0.32227
+  ]
  ]
 }

@@ -259,6 +259,20 @@
     9
    ],
    "note": "les gardiens du cercle ont piégé le coffret des offrandes : l'aiguille pique qui l'ouvre sans la trouver (indice : une tache brune séchée sur le fermoir)"
+  },
+  {
+   "nom": "pierre d'autel dressée au centre",
+   "genre": "autel",
+   "case": [
+    9,
+    7
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
   }
  ]
 }

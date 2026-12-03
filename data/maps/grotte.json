@@ -269,6 +269,312 @@
    ],
    "note": "cerclé de fer, à demi enfoui près de la barque : il ne sert que dans « La Cave du Fanal », où on le montre quand le groupe arrive sur la plage",
    "cache": true
+  },
+  {
+   "nom": "barque à fond plat tirée sur le sable",
+   "genre": "barque",
+   "case": [
+    11,
+    6
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  }
+ ],
+ "sol": [
+  [
+   -0.2773,
+   0.6123
+  ],
+  [
+   0.582,
+   0.0596
+  ],
+  [
+   1.1237,
+   0.4814
+  ],
+  [
+   0.2643,
+   1.0342
+  ]
+ ],
+ "sol_grille": [
+  "##############..########",
+  "#############..##oo#####",
+  "###########....oo#######",
+  "##########.....#########",
+  "##########.......#######",
+  "#########...........####",
+  "#######.........o.....~#",
+  "#####...o.....oo....~~~#",
+  "####...oo...oo......~~.#",
+  "###................~~.~#",
+  "###...........~.~~~~~~##",
+  "###.........~~~~~~~~~~##",
+  "###.....~~~~~~~~~~~~~###",
+  "####~~~~~~~~~~~~~~~~####",
+  "####..~~~~~~~~~~~~~#####",
+  "#####~~~~~~~~~~~~~######"
+ ],
+ "sol_zones": {
+  "bas de l'escalier": [
+   14,
+   3
+  ],
+  "porte éclairée": [
+   13,
+   1
+  ],
+  "plage": [
+   11,
+   5
+  ],
+  "barque": [
+   12,
+   7
+  ],
+  "caisses": [
+   9,
+   5
+  ],
+  "lanterne": [
+   7,
+   9
+  ],
+  "bord de l'eau": [
+   9,
+   10
+  ],
+  "sortie vers la mer": [
+   16,
+   13
+  ]
+ },
+ "sol_objets": [
+  {
+   "nom": "lanterne des naufrageurs",
+   "genre": "lanterne",
+   "case": [
+    8,
+    8
+   ],
+   "note": "la seule lumière de la plage : éteinte ou brisée, tout le monde est dans le noir",
+   "peint": true
+  },
+  {
+   "nom": "caisses du butin",
+   "genre": "caisse",
+   "case": [
+    10,
+    4
+   ],
+   "note": "le butin des naufrages : étoffes, vaisselle d'étain",
+   "echelle": 1.15,
+   "variante": ""
+  },
+  {
+   "nom": "caisse d'huile de lampe",
+   "genre": "caisse",
+   "case": [
+    8,
+    6
+   ],
+   "note": "ça brûle",
+   "angle": 14,
+   "echelle": 1.1,
+   "variante": "c"
+  },
+  {
+   "nom": "sac de vaisselle d'étain",
+   "genre": "sac",
+   "case": [
+    9,
+    6
+   ],
+   "echelle": 0.95,
+   "variante": "b"
+  },
+  {
+   "nom": "tonnelets de l'escalier",
+   "genre": "tonneau",
+   "case": [
+    14,
+    2
+   ],
+   "note": "huile de lampe : ça brûle",
+   "echelle": 1.05,
+   "variante": "b"
+  },
+  {
+   "nom": "tonnelet d'eau douce",
+   "genre": "tonneau",
+   "case": [
+    14,
+    4
+   ],
+   "echelle": 0.9,
+   "variante": "c"
+  },
+  {
+   "nom": "barils du rivage",
+   "genre": "tonneau",
+   "case": [
+    16,
+    5
+   ],
+   "echelle": 1.1,
+   "variante": ""
+  },
+  {
+   "nom": "cordages mouillés",
+   "genre": "corde",
+   "case": [
+    17,
+    6
+   ],
+   "echelle": 0.9
+  },
+  {
+   "nom": "sac de voile",
+   "genre": "sac",
+   "case": [
+    9,
+    8
+   ],
+   "echelle": 0.9,
+   "variante": ""
+  },
+  {
+   "nom": "coffre de Morvan",
+   "genre": "coffre",
+   "case": [
+    11,
+    9
+   ],
+   "note": "cerclé de fer, à demi enfoui près de la barque : il ne sert que dans « La Cave du Fanal », où on le montre quand le groupe arrive sur la plage",
+   "cache": true
+  },
+  {
+   "nom": "barque à fond plat tirée sur le sable",
+   "genre": "barque",
+   "case": [
+    12,
+    7
+   ],
+   "taille": [
+    4,
+    2
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  }
+ ],
+ "sol_decor": [
+  {
+   "nom": "escalier taillé dans la roche, qui monte vers le phare",
+   "cases": [
+    [
+     15,
+     2,
+     15,
+     2
+    ],
+    [
+     16,
+     2,
+     16,
+     2
+    ],
+    [
+     17,
+     1,
+     17,
+     1
+    ],
+    [
+     18,
+     1,
+     18,
+     1
+    ]
+   ],
+   "note": "seul chemin vers le haut"
+  },
+  {
+   "nom": "porte cintrée dans la paroi, lumière orange derrière",
+   "cases": [
+    [
+     13,
+     1,
+     13,
+     1
+    ]
+   ],
+   "note": "entrée par la cave"
+  },
+  {
+   "nom": "barque à fond plat tirée sur le sable",
+   "cases": [
+    [
+     12,
+     7,
+     15,
+     8
+    ]
+   ],
+   "note": "peut être mise à l'eau à deux"
+  },
+  {
+   "nom": "lanterne allumée posée sur une caisse",
+   "cases": [
+    [
+     8,
+     8,
+     8,
+     8
+    ]
+   ],
+   "note": "si elle tombe ou s'éteint, la plage est dans le noir"
+  },
+  {
+   "nom": "piliers et éboulis de roche",
+   "cases": [
+    [
+     0,
+     0,
+     6,
+     15
+    ]
+   ],
+   "note": "bloquent la vue"
+  },
+  {
+   "nom": "eau de mer, peu profonde au bord puis noire",
+   "cases": [
+    [
+     12,
+     10,
+     22,
+     15
+    ]
+   ],
+   "note": "on y nage ; elle sort vers la mer par le sud-est"
+  },
+  {
+   "nom": "stalactites et parois ruisselantes au-dessus de l'eau",
+   "cases": [
+    [
+     20,
+     6,
+     23,
+     9
+    ]
+   ]
   }
  ]
 }

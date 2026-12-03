@@ -206,6 +206,20 @@
    ],
    "note": "sous les casseroles de la charrette de Jos : une lueur bleue qui ne chauffe pas ; à montrer quand un personnage la trouve",
    "cache": true
+  },
+  {
+   "nom": "pierre levée",
+   "genre": "pierre levée",
+   "case": [
+    13,
+    6
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
   }
  ]
 }

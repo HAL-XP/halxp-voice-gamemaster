@@ -333,6 +333,266 @@
     11
    ],
    "note": "indice : une épine brillante dans la serrure (Perception 15)"
+  },
+  {
+   "nom": "bassin rond à sec",
+   "genre": "bassin",
+   "case": [
+    7,
+    9
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  }
+ ],
+ "sol": [
+  [
+   -0.1406,
+   0.8438
+  ],
+  [
+   0.5469,
+   -0.0703
+  ],
+  [
+   1.1823,
+   0.3672
+  ],
+  [
+   0.4948,
+   1.2812
+  ]
+ ],
+ "sol_grille": [
+  "########........########",
+  "#######....ooo...#######",
+  "#######o.oo.......######",
+  "######........o...######",
+  "######...#.....o..######",
+  "######..###...o..#######",
+  "######...##.....########",
+  "#####...........#.######",
+  "####............########",
+  "######...........#######",
+  "######.oo..o..oo..######",
+  "#######o..oo..o..#######",
+  "#######o..oo.###########",
+  "#########..o#.##########",
+  "########################",
+  "########################"
+ ],
+ "sol_zones": {
+  "seuil du jardin": [
+   6,
+   8
+  ],
+  "allée": [
+   12,
+   7
+  ],
+  "bassin sec": [
+   8,
+   6
+  ],
+  "coin du nord-ouest": [
+   12,
+   2
+  ],
+  "coin du nord-est": [
+   15,
+   11
+  ],
+  "coin du sud-ouest": [
+   7,
+   3
+  ],
+  "coin du sud-est": [
+   12,
+   12
+  ],
+  "dans la serre": [
+   17,
+   7
+  ],
+  "devant le trône": [
+   15,
+   8
+  ],
+  "coffre de Sinople": [
+   10,
+   10
+  ]
+ },
+ "sol_objets": [
+  {
+   "nom": "brasero du nord-ouest",
+   "genre": "brasier",
+   "case": [
+    12,
+    2
+   ],
+   "etat": "éteint",
+   "note": "allumer un brasero brise l'immobilité dans son quart du jardin : les arbres pétrifiés s'y réveillent et se battent contre la sorcière ; Escarbille retrouve un peu de lumière à chaque brasero"
+  },
+  {
+   "nom": "brasero du nord-est",
+   "genre": "brasier",
+   "case": [
+    16,
+    10
+   ],
+   "etat": "éteint"
+  },
+  {
+   "nom": "brasero du sud-ouest",
+   "genre": "brasier",
+   "case": [
+    8,
+    2
+   ],
+   "etat": "éteint"
+  },
+  {
+   "nom": "brasero du sud-est",
+   "genre": "brasier",
+   "case": [
+    13,
+    11
+   ],
+   "etat": "éteint"
+  },
+  {
+   "nom": "statue de bête (renard)",
+   "genre": "statue",
+   "case": [
+    9,
+    2
+   ],
+   "note": "de vraies bêtes changées en pierre ; elles se réveillent avec les braseros, affolées, et s'enfuient",
+   "peint": true
+  },
+  {
+   "nom": "statue de bête (créature)",
+   "genre": "statue",
+   "case": [
+    14,
+    10
+   ],
+   "peint": true
+  },
+  {
+   "nom": "statue de bête (sanglier)",
+   "genre": "statue",
+   "case": [
+    16,
+    11
+   ],
+   "peint": true
+  },
+  {
+   "nom": "statue de bête (cerf)",
+   "genre": "statue",
+   "case": [
+    7,
+    10
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "trône de racines mortes",
+   "genre": "statue",
+   "case": [
+    15,
+    7
+   ],
+   "note": "Escarbille y dort, enchaînée de lierre (une action pour couper, Force 12)",
+   "peint": true
+  },
+  {
+   "nom": "porte de la serre",
+   "genre": "porte",
+   "case": [
+    17,
+    7
+   ],
+   "etat": "fermée"
+  },
+  {
+   "nom": "verrière de la serre",
+   "genre": "plafond piégé",
+   "case": [
+    15,
+    6
+   ],
+   "taille": [
+    1,
+    1
+   ],
+   "note": "la verrière tombe quand on franchit le seuil de la serre, retenue par un fil ; indice : un fil de lierre gelé tendu au ras du seuil, des éclats de verre déjà tombés (Perception 11)"
+  },
+  {
+   "nom": "socle aux épines",
+   "genre": "fléchettes empoisonnées",
+   "case": [
+    7,
+    8
+   ],
+   "note": "des épines pétrifiées qui partent des piliers de la grille ; indice : des trous dans les deux piliers (Perception 15)"
+  },
+  {
+   "nom": "dalle sans givre",
+   "genre": "fosse cachée",
+   "case": [
+    12,
+    5
+   ],
+   "taille": [
+    1,
+    1
+   ],
+   "note": "au milieu de l'allée ; indice : la seule dalle sans givre (Investigation 15)"
+  },
+  {
+   "nom": "coffre de Sinople",
+   "genre": "coffre",
+   "case": [
+    11,
+    11
+   ],
+   "etat": "verrouillé",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "des pots de fleurs empilés ; dedans, le vrai trésor du dragon (voir le chapitre) ; la clé pend à une corne de Sinople, et la clé de bronze tordue de la bourse de Lichen l'ouvre aussi",
+   "peint": true
+  },
+  {
+   "nom": "épine du coffre de Sinople",
+   "genre": "aiguille empoisonnée",
+   "case": [
+    9,
+    11
+   ],
+   "note": "indice : une épine brillante dans la serrure (Perception 15)"
+  },
+  {
+   "nom": "bassin rond à sec",
+   "genre": "bassin",
+   "case": [
+    8,
+    6
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
   }
  ]
 }

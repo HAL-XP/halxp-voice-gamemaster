@@ -377,7 +377,14 @@ const dice3d = {
 
   /* ---- one throw ---- */
   place() {          // the dice are drawn above the whole screen, but in the map's own frame: the canvas follows the map wherever it is
-    const r = document.querySelector("#board").getBoundingClientRect(), cv = this.canvas.style, hint = this.hint.style;
+    const b = document.querySelector("#board");
+    let r = b.getBoundingClientRect();
+    const cv = this.canvas.style, hint = this.hint.style;
+    if (document.body.classList.contains("zoomed")) {          // a phone zoomed on the map: the board goes past the screen; the dice stay on the part one sees (Alex, 3 Dec 2026)
+      const s = document.querySelector("#stage").getBoundingClientRect(), k = Math.min(s.width / b.clientWidth, s.height / b.clientHeight);
+      const w = b.clientWidth * k, h = b.clientHeight * k;
+      r = { left: s.left + (s.width - w) / 2, top: s.top + (s.height - h) / 2, width: w, height: h };
+    }
     if (cv.left !== r.left + "px" || cv.top !== r.top + "px" || cv.width !== r.width + "px" || cv.height !== r.height + "px")
       Object.assign(cv, { left: r.left + "px", top: r.top + "px", width: r.width + "px", height: r.height + "px" });
     Object.assign(hint, { left: r.left + r.width / 2 + "px", top: r.top + r.height * 0.62 + "px" });

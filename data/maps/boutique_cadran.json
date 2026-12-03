@@ -445,6 +445,48 @@
    ],
    "echelle": 0.9,
    "variante": "b"
+  },
+  {
+   "nom": "établi de l'est et ses tiroirs",
+   "genre": "établi",
+   "case": [
+    19,
+    4
+   ],
+   "taille": [
+    3,
+    3
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  },
+  {
+   "nom": "grand tapis rouge à franges",
+   "genre": "tapis",
+   "case": [
+    2,
+    10
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  },
+  {
+   "nom": "étagères de la réserve",
+   "genre": "étagères",
+   "case": [
+    16,
+    9
+   ],
+   "taille": [
+    4,
+    1
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
   }
  ]
 }

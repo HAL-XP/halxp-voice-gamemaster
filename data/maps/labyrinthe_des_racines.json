@@ -306,6 +306,20 @@
     8
    ],
    "note": "une vieille fosse de chasse des fées ; indice : la mousse est trop épaisse, pas un champignon dessus (Investigation 15)"
+  },
+  {
+   "nom": "puits de racines tressées",
+   "genre": "puits",
+   "case": [
+    10,
+    1
+   ],
+   "taille": [
+    3,
+    3
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
   }
  ]
 }

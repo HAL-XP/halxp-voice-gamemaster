@@ -230,7 +230,8 @@
      "gestes": [
       "J'allume",
       "Je fouille les cendres de"
-     ]
+     ],
+     "suie": true
     }
    }
   },
@@ -284,6 +285,32 @@
     "brisée": {
      "img": "lanterne_brisee.png",
      "gestes": []
+    }
+   }
+  },
+  "lanterne murale": {
+   "mural": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "allumée",
+   "etats": {
+    "allumée": {
+     "img": "lanterne_allumee.png",
+     "lumiere": 2,
+     "gestes": [
+      "J'éteins",
+      "Je décroche"
+     ]
+    },
+    "éteinte": {
+     "img": "lanterne_eteinte.png",
+     "suie": true,
+     "gestes": [
+      "J'allume",
+      "Je décroche"
+     ]
     }
    }
   },
@@ -926,6 +953,369 @@
      "gestes": [
       "Je referme",
       "Je passe"
+     ]
+    }
+   }
+  },
+  "puits": {
+   "peint_seul": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "là",
+   "etats": {
+    "là": {
+     "img": "caisse.png",
+     "gestes": [
+      "Je regarde dans",
+      "Je tire de l'eau de",
+      "Je descends dans"
+     ]
+    }
+   }
+  },
+  "cloche": {
+   "peint_seul": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "là",
+   "etats": {
+    "là": {
+     "img": "caisse.png",
+     "gestes": [
+      "Je sonne",
+      "J'examine"
+     ]
+    }
+   }
+  },
+  "corde de cloche": {
+   "peint_seul": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "là",
+   "etats": {
+    "là": {
+     "img": "caisse.png",
+     "gestes": [
+      "Je tire sur"
+     ]
+    }
+   }
+  },
+  "barque": {
+   "peint_seul": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "là",
+   "etats": {
+    "là": {
+     "img": "caisse.png",
+     "gestes": [
+      "Je monte dans",
+      "Je pousse à l'eau",
+      "Je fouille",
+      "Je me cache derrière"
+     ]
+    }
+   }
+  },
+  "charrette": {
+   "peint_seul": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "là",
+   "etats": {
+    "là": {
+     "img": "caisse.png",
+     "gestes": [
+      "Je fouille",
+      "Je pousse",
+      "Je me cache derrière"
+     ]
+    }
+   }
+  },
+  "établi": {
+   "peint_seul": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "là",
+   "etats": {
+    "là": {
+     "img": "caisse.png",
+     "gestes": [
+      "Je fouille",
+      "J'examine"
+     ]
+    }
+   }
+  },
+  "autel": {
+   "peint_seul": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "là",
+   "etats": {
+    "là": {
+     "img": "caisse.png",
+     "gestes": [
+      "J'examine",
+      "Je prie devant",
+      "Je fouille"
+     ]
+    }
+   }
+  },
+  "étal": {
+   "peint_seul": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "là",
+   "etats": {
+    "là": {
+     "img": "caisse.png",
+     "gestes": [
+      "Je fouille",
+      "J'examine"
+     ]
+    }
+   }
+  },
+  "tas de bois": {
+   "peint_seul": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "là",
+   "etats": {
+    "là": {
+     "img": "caisse.png",
+     "gestes": [
+      "Je prends du bois de",
+      "Je fouille"
+     ]
+    }
+   }
+  },
+  "tonneau de poix": {
+   "peint_seul": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "là",
+   "etats": {
+    "là": {
+     "img": "caisse.png",
+     "gestes": [
+      "J'examine",
+      "Je perce",
+      "J'enflamme"
+     ]
+    }
+   }
+  },
+  "tapis": {
+   "peint_seul": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "là",
+   "etats": {
+    "là": {
+     "img": "caisse.png",
+     "gestes": [
+      "Je soulève",
+      "J'examine"
+     ]
+    }
+   }
+  },
+  "bassin": {
+   "peint_seul": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "là",
+   "etats": {
+    "là": {
+     "img": "caisse.png",
+     "gestes": [
+      "Je regarde dans",
+      "Je bois à",
+      "J'examine"
+     ]
+    }
+   }
+  },
+  "tombeau": {
+   "peint_seul": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "là",
+   "etats": {
+    "là": {
+     "img": "caisse.png",
+     "gestes": [
+      "J'ouvre",
+      "J'examine"
+     ]
+    }
+   }
+  },
+  "treuil": {
+   "peint_seul": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "là",
+   "etats": {
+    "là": {
+     "img": "caisse.png",
+     "gestes": [
+      "Je tourne",
+      "J'examine"
+     ]
+    }
+   }
+  },
+  "pierre levée": {
+   "peint_seul": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "là",
+   "etats": {
+    "là": {
+     "img": "caisse.png",
+     "gestes": [
+      "J'examine",
+      "Je touche"
+     ]
+    }
+   }
+  },
+  "trône": {
+   "peint_seul": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "là",
+   "etats": {
+    "là": {
+     "img": "caisse.png",
+     "gestes": [
+      "Je m'assieds sur",
+      "J'examine"
+     ]
+    }
+   }
+  },
+  "four": {
+   "peint_seul": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "là",
+   "etats": {
+    "là": {
+     "img": "caisse.png",
+     "gestes": [
+      "Je regarde dans",
+      "J'allume",
+      "Je fouille"
+     ]
+    }
+   }
+  },
+  "étagères": {
+   "peint_seul": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "là",
+   "etats": {
+    "là": {
+     "img": "caisse.png",
+     "gestes": [
+      "Je fouille"
+     ]
+    }
+   }
+  },
+  "paillasse": {
+   "peint_seul": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "là",
+   "etats": {
+    "là": {
+     "img": "caisse.png",
+     "gestes": [
+      "Je fouille",
+      "Je me couche sur"
+     ]
+    }
+   }
+  },
+  "râtelier": {
+   "peint_seul": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "là",
+   "etats": {
+    "là": {
+     "img": "caisse.png",
+     "gestes": [
+      "Je prends une arme de",
+      "J'examine"
+     ]
+    }
+   }
+  },
+  "enclume": {
+   "peint_seul": true,
+   "taille": [
+    1,
+    1
+   ],
+   "defaut": "là",
+   "etats": {
+    "là": {
+     "img": "caisse.png",
+     "gestes": [
+      "J'examine",
+      "Je frappe sur"
      ]
     }
    }

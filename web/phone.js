@@ -60,6 +60,11 @@ const phone = {
     const on = this.mq.matches && document.body.classList.contains("playing");
     if (document.body.classList.contains("phone-ui") !== on) document.body.classList.toggle("phone-ui", on);
     if (!on && document.body.classList.contains("sheet-open")) document.body.classList.remove("sheet-open");
+    // an attack or a spell chosen on the sheet: the drawer gives way to the map, where the target is tapped and the bar offers to strike
+    // (Alex, 3 Dec 2026: "on ne voit plus le bouton Attaquer qui est caché derrière")
+    const docked = document.body.classList.contains("docked");
+    if (on && docked && !this.docked && document.body.classList.contains("sheet-open")) document.body.classList.remove("sheet-open");
+    this.docked = docked;
     const mine = document.body.classList.contains("has-sheet");
     this.tabs.querySelector('[data-tab="sheet"]').disabled = !mine;
     if (!mine && document.body.classList.contains("sheet-open")) document.body.classList.remove("sheet-open");
@@ -87,6 +92,7 @@ const phone = {
     const w = b.offsetWidth * z, h = b.offsetHeight * z, mx = Math.max(0, (w - s.width) / 2), my = Math.max(0, (h - s.height) / 2);
     this.z = z; this.x = z === 1 ? 0 : Math.min(mx, Math.max(-mx, x)); this.y = z === 1 ? 0 : Math.min(my, Math.max(-my, y));
     b.style.transform = this.z === 1 ? "" : `translate(${this.x}px, ${this.y}px) scale(${this.z})`;
+    b.style.setProperty("--unzoom", String(1 / this.z));          // the panel to confirm a move, the area's name: their own size
     document.body.classList.toggle("zoomed", this.z > 1);
     this.ctl.dataset.zoom = this.z.toFixed(1);
   },

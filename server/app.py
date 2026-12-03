@@ -21,7 +21,7 @@ from fastapi import FastAPI, Form, HTTPException, Request, UploadFile, WebSocket
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from . import names, accounts, backup, balance, content, engines, rules, shove, studio, tables, traps, treasure, tts
+from . import floorgrid, opportunity, names, accounts, backup, balance, content, engines, rules, shove, studio, tables, traps, treasure, tts
 from .brain import Brain, ask as brain_ask
 from .lights import Lights
 from .campaign import Campaigns
@@ -436,6 +436,112 @@ class Table:
         if res.get("ok") and not res.get("ask"):
             self.told_climb(lines)
 
+    def sneak_heard(self, who: str, text: str) -> None:
+        """Outside a fight a character goes quietly ("je me faufile", "discrètement", "je me cache"): its walks near the creatures of
+        the map ask its Stealth against their passive Perception (sneak_walk). Something loud, or a fight, ends it."""
+        said = rules.fold(text)
+        self.sneaking = getattr(self, "sneaking", set())
+        if not who or self.state.get("combat"):
+            self.sneaking.discard(rules.fold(who))
+        elif opportunity.SNEAK_WORDS.search(said):
+            self.sneaking.add(rules.fold(who)); self.sneak_seen = {k for k in getattr(self, "sneak_seen", set()) if k[0] != rules.fold(who)}
+        elif opportunity.LOUD_WORDS.search(said):
+            self.sneaking.discard(rules.fold(who))
+
+    def sneak_walk(self, name: str) -> None:
+        """A sneaking character walked, outside a fight: the creatures it came near (and has not passed unseen already) are listed,
+        and its Stealth check is asked; the table weighs it when it comes in (sneak_roll)."""
+        if rules.fold(name) not in getattr(self, "sneaking", set()) or self.state.get("combat"):
+            return
+        place = self.board.where(name)
+        with self.board._at(place):
+            tok = self.board.tokens.get(token_key(name))
+            path = [tuple(c) for c in self.board.walks.get(token_key(name)) or []]
+            if not tok or len(path) < 2:
+                return
+            beast_of = lambda n: self.bestiary.find(self.foe_sheets.get(token_key(n), "")) or self.bestiary.find(n)          # noqa: E731
+            sees = lambda foe, sq: self.board.leap_line(foe["x"], foe["y"], sq[0], sq[1]) is not False          # noqa: E731
+            near = opportunity.watchers(path, tok, list(self.board.tokens.values()), beast_of, sees)
+        self.sneak_seen = getattr(self, "sneak_seen", set())
+        near = [(n, pp) for n, pp in near if (rules.fold(name), rules.fold(n)) not in self.sneak_seen]
+        if not near:
+            return
+        asked = next((a for a in self.state.get("jets") or [] if a.get("regle") == "discretion" and a.get("qui") == name), None)
+        against = {n: pp for n, pp in (asked or {}).get("contre", [])} | dict(near)
+        jet = "Stealth" if self.lang == "en" else "Discrétion"
+        ask = {"qui": name, "jet": jet, "de": "d20", "t": self.turn_no, "regle": "discretion", "contre": [[n, pp] for n, pp in against.items()]}
+        self.state["jets"] = [a for a in self.state.get("jets") or [] if a is not asked] + [ask]
+
+    def sneak_roll(self, who: str | None, roll: dict | None) -> list[str]:
+        """The Stealth check a sneaking walk asked came in: judged against each watcher's passive Perception, for the GM."""
+        if not roll:
+            return []
+        name = str(roll.get("qui") or who or "")
+        asked = next((a for a in self.state.get("jets") or [] if a.get("regle") == "discretion" and a.get("qui") == name), None)
+        if not asked or not re.search(r"discr|stealth", rules.fold(roll.get("jet"))):
+            return []
+        try:
+            total = int(roll.get("total", roll.get("resultat")))
+        except (TypeError, ValueError):
+            return []
+        self.state["jets"] = [a for a in self.state.get("jets") or [] if a is not asked]
+        self.sneak_seen = getattr(self, "sneak_seen", set()) | {(rules.fold(name), rules.fold(n)) for n, pp in asked["contre"] if total >= pp}
+        return [opportunity.judge(name, total, asked["contre"])]
+
+    def disengage_heard(self, who: str, text: str) -> None:
+        """A character takes the Disengage action on its turn (the button "Se désengager", or said): its walks this turn provoke no
+        opportunity attack (2024 rules)."""
+        fight = self.state.get("combat") or {}
+        if fight.get("tour") and rules.fold(fight.get("tour")) == rules.fold(who) and re.search(r"desengag|disengag", rules.fold(text)):
+            self.disengaged = (rules.fold(who), fight.get("round"))
+
+    async def walk_in_fight(self, name: str, x, y, jump: bool, run_up: bool) -> bool:
+        """A character walks on its own turn: a creature whose reach it leaves strikes it first with its Reaction, rolled by the table
+        (server/opportunity.py), then the walk goes on; dropped to 0 Hit Points, the character stays where it was struck. Returns
+        whether the character moved."""
+        fight = self.state.get("combat") or {}
+        place = self.board.where(name)
+        sheet = next((s for s in self.board.pcs if s.get("nom") == name), None)
+        if not place or not sheet:
+            return self.board.move_player(name, x, y, jump, run_up)
+        with self.board._at(place):
+            tok = self.board.tokens.get(token_key(name))
+            try:
+                to = (int(x), int(y))
+            except (TypeError, ValueError):
+                return False
+            if not tok or not (0 <= to[0] < self.board.map["cols"] and 0 <= to[1] < self.board.map["rows"]) or self.board._blocked(*to) or self.board._taken(*to, token_key(name)):
+                return False
+            path = [(tok["x"], tok["y"]), to] if jump else self.board._route(token_key(name), lambda cx, cy: (cx, cy) == to)
+            foes = list(self.board.tokens.values())
+        if getattr(self, "reacted_round", None) != fight.get("round"):
+            self.reacted, self.reacted_round = set(), fight.get("round")
+        free = getattr(self, "disengaged", None) == (rules.fold(name), fight.get("round"))
+        beast_of = lambda n: self.bestiary.find(self.foe_sheets.get(token_key(n), "")) or self.bestiary.find(n)          # noqa: E731
+        strikes = [s for s in opportunity.strikes(path or [], tok, foes, beast_of, self.state, self.reacted, free) if s["attack"]]
+        stop, handled = None, []
+        before = {"pv": dict(self.state.get("pv") or {}), "combat": self.state.get("combat")}
+        for st in strikes:
+            res = opportunity.resolve(self.state, name, int(sheet.get("ca") or 10), st, self.foes, self.lang)
+            self.reacted.add(rules.fold(st["foe"]["nom"]))
+            handled.append(st["foe"]["nom"])
+            self.note({"type": "opportunity", "who": st["foe"]["nom"], "target": name, "roll": res["roll"], "damage": res["damage"]})
+            self.seq += 1
+            await self.send({"type": "dice", "seq": self.seq, "roll": res["roll"]})
+            self.rule_notes.append(res["line"])
+            if res["down"]:
+                stop = path[st["at"]]
+                break
+        if handled:
+            self.rule_notes += rules.on_state(self.state, before, self.turn_no, self.war_casters(), self.lang)
+        if stop is not None:
+            moved = stop != path[0] and self.board.move_player(name, stop[0], stop[1])
+        else:
+            moved = self.board.move_player(name, x, y, jump, run_up)
+        if handled:          # the table played them: the GM is not asked to play them again
+            self.board.alerts = [a for a in self.board.alerts if not any(f"de la portée de {n} :" in a for n in handled)]
+        return moved
+
     async def shove(self, ws: WebSocket, name: str, target: str, choice: str) -> None:
         """A player's Shove (server/shove.py): the table rolls the target's save, shows it like any roll, pushes the token or lays it
         Prone, rolls what a fall or a trap does, and tells the GM: at once outside a fight, with the next message in one."""
@@ -697,7 +803,10 @@ class Table:
         async with self.busy:
             self.turn_no += 1
             ruled = rules.on_roll(self.state, who, roll) + rules.on_cast(self.state, who or "", text, roll, self.concentration_spells())
-            ruled += self.link_roll(who, roll) + self.trap_roll(who, roll)
+            ruled += self.link_roll(who, roll) + self.trap_roll(who, roll) + self.sneak_roll(who, roll)
+            for thing, far in self.board.far_things(who or "", text):          # words about a thing out of reach: the token goes there first
+                self.rule_notes.append(f"{who} n'est pas à côté de « {thing} » (à {far:g} m). S'il agit dessus, fais-le d'abord y aller : "
+                                       f"déplace son pion à côté avec [CARTE] avant de raconter le geste ; s'il n'y a pas de chemin à pied, dis-le.")
             self.rule_notes += ruled
             if ruled:
                 self.sync_areas((self.state.get("combat") or {}).get("tour"))          # a spell cast or a concentration broken: its area too
@@ -1479,6 +1588,82 @@ async def story_help(ask: dict):
             "histoire": str(story)[:3000] if story else None}
 
 
+# ---- the floor of a map's painting (DND-9j9): the calibration page web/calage.html, on the trial and test tables only ----------------
+def _sol_allowed() -> None:
+    if not (os.environ.get("DND_ESSAI") or os.environ.get("DND_EDIT") == "free"):
+        raise HTTPException(403, "le calage des cartes se fait sur la table d'essai")
+
+
+def _sol_map(nom: str) -> tuple[Path, dict]:
+    path = DATA / "maps" / f"{nom}.json"
+    if not re.fullmatch(r"[a-z0-9_]+", nom or "") or not path.exists():
+        raise HTTPException(404, "carte inconnue")
+    return path, json.loads(path.read_text(encoding="utf-8"))
+
+
+@app.get("/api/sol")
+async def sol_list():
+    _sol_allowed()
+    out = []
+    for path in sorted((DATA / "maps").glob("*.json")):
+        m = json.loads(path.read_text(encoding="utf-8"))
+        if m.get("image"):
+            out.append({"nom": path.stem, "image": m["image"], "cale": bool(m.get("sol") and m.get("sol_grille"))})
+    return out
+
+
+@app.get("/api/sol/{nom}")
+async def sol_get(nom: str):
+    _sol_allowed()
+    _, m = _sol_map(nom)
+    cols, rows = m["cols"], m["rows"]
+    return {"nom": nom, "image": m["image"], "cols": cols, "rows": rows, "sol": m.get("sol") or [[0, 0], [1, 0], [1, 1], [0, 1]],
+            "sol_pins": m.get("sol_pins") or [], "sol_grille": m.get("sol_grille") or m.get("grille") or ["." * cols] * rows,
+            "sol_zones": m.get("sol_zones") or m.get("zones") or {}, "sol_objets": [{"nom": o["nom"], "case": o.get("case")} for o in (m.get("sol_objets") or m.get("objets") or [])],
+            "cale": bool(m.get("sol") and m.get("sol_grille"))}
+
+
+def _sol_shape(ask: dict, m: dict) -> tuple[list, list]:
+    sol, pins = ask.get("sol"), ask.get("sol_pins") or []
+    ok = lambda v: isinstance(v, (int, float)) and -5 < v < 5
+    if not (isinstance(sol, list) and len(sol) == 4 and all(isinstance(p, list) and len(p) == 2 and all(map(ok, p)) for p in sol)):
+        raise HTTPException(400, "sol: quatre coins")
+    if not (isinstance(pins, list) and len(pins) <= 60 and all(isinstance(p, list) and len(p) == 4 and all(isinstance(v, (int, float)) for v in p) for p in pins)):
+        raise HTTPException(400, "sol_pins")
+    return [[round(float(v), 5) for v in p] for p in sol], [[round(float(v), 5) for v in p] for p in pins]
+
+
+@app.post("/api/sol/{nom}/brouillon")
+async def sol_draft(nom: str, ask: dict):
+    """The walls read from the flat grid through this calibration: a first draft to correct by hand."""
+    _sol_allowed()
+    _, m = _sol_map(nom)
+    sol, pins = _sol_shape(ask, m)
+    draft = floorgrid.convert({k: v for k, v in m.items() if not k.startswith("sol")} | {"sol_pins": pins}, sol)
+    return {"sol_grille": draft["sol_grille"]}
+
+
+@app.post("/api/sol/{nom}")
+async def sol_save(nom: str, ask: dict):
+    _sol_allowed()
+    path, m = _sol_map(nom)
+    sol, pins = _sol_shape(ask, m)
+    cols, rows, grid = m["cols"], m["rows"], ask.get("sol_grille")
+    if not (isinstance(grid, list) and len(grid) == rows and all(isinstance(r, str) and len(r) == cols and set(r) <= set(".#o~x") for r in grid)):
+        raise HTTPException(400, "sol_grille")
+    m.update({"sol": sol, "sol_pins": pins, "sol_grille": grid})
+    inside = lambda c: isinstance(c, list) and len(c) == 2 and 0 <= c[0] < cols and 0 <= c[1] < rows
+    zones = ask.get("sol_zones")
+    if isinstance(zones, dict) and all(inside(v) for v in zones.values()):
+        m["sol_zones"] = {k: [int(v[0]), int(v[1])] for k, v in zones.items() if k in (m.get("zones") or {}) or k in (m.get("sol_zones") or {})}
+    moved = {o.get("nom"): o.get("case") for o in ask.get("sol_objets") or [] if isinstance(o, dict) and inside(o.get("case"))}
+    if moved and m.get("sol_objets"):
+        m["sol_objets"] = [{**o, "case": [int(moved[o["nom"]][0]), int(moved[o["nom"]][1])]} if o["nom"] in moved else o for o in m["sol_objets"]]
+    m = floorgrid.convert(m, None, places=False)          # what is still missing (places, things, decor) carried over from the flat map
+    path.write_text(json.dumps(m, ensure_ascii=False, indent=1) + chr(10), encoding="utf-8")
+    return {"ok": True}
+
+
 @app.post("/api/studio")
 async def studio_create(ask: dict):
     """A portrait made for one character: a first try, from the sheet's species, class, sex and the player's own words."""
@@ -2205,10 +2390,12 @@ async def ws_endpoint(ws: WebSocket):
                 turn = (table.state.get("combat") or {}).get("tour")              # in a fight a character moves on its own turn only
                 if str(msg.get("nom", "")) in table.devices.get(ws, {}).get("seat", []) and (not turn or turn == msg.get("nom")):
                     # "saut": a long jump in a straight line; "elan": the screen saw a run-up of 3 m first (the full jump, else half)
-                    if table.board.move_player(str(msg.get("nom", "")), msg.get("x"), msg.get("y"), bool(msg.get("saut")), msg.get("elan") is not False):
+                    walk = table.walk_in_fight if turn else (lambda *a: asyncio.sleep(0, table.board.move_player(*a)))
+                    if await walk(str(msg.get("nom", "")), msg.get("x"), msg.get("y"), bool(msg.get("saut")), msg.get("elan") is not False):
                         if table.board.sprung:
                             table.trap_sprung()
                         elif not turn:
+                            table.sneak_walk(str(msg.get("nom", "")))
                             table.walked(str(msg.get("nom", "")))
                 table.state["carte"] = table.board.public()
                 await table.send({"type": "state", "state": table.state}, log=False)
@@ -2301,6 +2488,8 @@ async def ws_endpoint(ws: WebSocket):
                 if roll:
                     roll = {k: (v if isinstance(v, (int, float)) else str(v)[:60]) for k, v in roll.items() if k in ("qui", "jet", "de", "resultat", "bonus", "total")}
                 speaker = str(msg.get("who") or "")
+                table.disengage_heard(speaker if speaker in seat else seat[0] if seat else "", str(msg["text"]))
+                table.sneak_heard(speaker if speaker in seat else seat[0] if seat else "", str(msg["text"]))
                 asyncio.create_task(table.play(str(msg["text"]).strip()[:2000], speaker if speaker in seat else seat[0] if seat else "Table", roll))
     except WebSocketDisconnect:
         pass

@@ -682,7 +682,39 @@ function showDice(seq) {
 }
 
 /* ---------- The map: painted place, grid, tokens, torchlight ---------- */
-const FLAMES = { brasier: [.47, .4], feu: [.5, .43], torche: [.62, .3], lanterne: [.5, .62] };          // where the flame is on each lit thing's picture (web/art/decor)
+const FLAMES = { brasier: [.47, .4], feu: [.5, .43], torche: [.62, .3], lanterne: [.5, .62] };
+/* The props in 3D (tools/gen_props3d.py, Alex 3 Dec 2026): each picture seen at the figurines' angle, standing on its base, one picture
+   for each way it faces instead of a top-down picture turned. index: name -> [ground x, ground y (fractions of the picture), share of
+   its width the footprint spans, height / width]. A thing with no 3D picture (a door across a wall) keeps its top-down one; ?objets=2d
+   shows the old ones. */
+const props3d = {
+  index: null,
+  load() {
+    if (new URLSearchParams(location.search).get("objets") === "2d") return;
+    fetch(ART + "decor3d/index.json").then(r => r.ok ? r.json() : null).then(d => { this.index = d; if (d && state.carte) board.things(); }).catch(() => {});
+  },
+  /* the picture for this thing: its own face for the way the map turns it (0, 90, 180, 270 degrees: as painted, east, south, west) */
+  pick(img, angle) {
+    if (!this.index || !img) return null;
+    const base = img.replace(/^decor\//, "").replace(/\.png$/, "");
+    const q = Math.round((((angle || 0) % 360) + 360) % 360 / 90) % 4;
+    const faced = /_(e|s|o)$/.test(base) ? base : base + ["", "_e", "_s", "_o"][q];
+    const name = this.index[faced] ? faced : this.index[base] ? base : null;
+    return name ? { name, m: this.index[name] } : null;
+  },
+};
+props3d.load();          // where the flame is on each lit thing's picture (web/art/decor)
+/* The grid laid on the painted floor (web/floor.js, DND-9j9): a point of the grid -> where it shows on the board, and back for a tap.
+   Without a calibration, the flat grid as before. */
+const spot = (e, x, y) => { const [fx, fy] = floor.toBoard(x, y); e.style.left = fx * 100 + "%"; e.style.top = fy * 100 + "%"; };
+const cellAt = ev => { const b = $("#board").getBoundingClientRect(); return b.width ? floor.cell((ev.clientX - b.left) / b.width, (ev.clientY - b.top) / b.height) : null; };
+if (window.fx) {          // the effects are drawn in flat squares over the board: given the flat place of each point of the floor
+  const F = p => p && floor.on ? floor.flat(p[0], p[1]) : p, play = fx.play.bind(fx), struck = fx.struck.bind(fx), area = fx.area.bind(fx), carry = fx.carry.bind(fx);
+  fx.play = (text, a, b) => play(text, F(a), F(b));
+  fx.struck = (at, theme) => struck(F(at), theme);
+  fx.area = (cells, name, origin, caster) => area(floor.on ? cells.map(q => F([q[0] + .5, q[1] + .5]).map(v => v - .5)) : cells, name, F(origin), F(caster));
+  fx.carry = list => carry((list || []).map(c => floor.on ? { ...c, at: F(c.at), ...(c.where ? { where: () => F(c.where()) } : {}) } : c));
+}
 const board = {
   img: new Image(), src: null, els: new Map(), drag: null, plan: null, expect: null, thingEls: new Map(),
   seen: new Map(),        // per place: a canvas remembering where torchlight has already reached
@@ -690,6 +722,9 @@ const board = {
     const c = state.carte, box = $("#board");
     box.hidden = !c;
     if (!c) { this.src = null; for (const e of this.els.values()) e.remove(); this.els.clear(); for (const e of this.thingEls.values()) e.remove(); this.thingEls.clear(); this.cancelPlan(); return; }
+    const was = floor.key;
+    floor.set(c);
+    if (was !== floor.key) { this.fog = this.fogWas = null; this.seen.clear(); if (this.src === c.image && this.img.complete) this.paint(); }
     if (this.src !== c.image) {
       this.jump = !!this.src;               // another place: everybody is simply there, nobody walked across the map
       this.src = c.image;
@@ -724,16 +759,30 @@ const board = {
       else if (!o.lumiere && flame) { flame.remove(); this.fires = null; }
       const lit = $(".flame", e);
       if (lit) { lit.style.left = (o.peint ? 50 : at[0] * 100) + "%"; lit.style.top = (o.peint ? 50 : at[1] * 100) + "%"; lit.style.rotate = o.pivot ? `${o.pivot}deg` : ""; }
-      e.classList.toggle("painted", !!o.peint);          // already on the painting as it stands: only a place to touch
+      e.classList.toggle("painted", !!o.peint || !!o.suie);          // already on the painting as it stands: only a place to touch
+      e.classList.toggle("snuffed", !!o.suie);          // a light painted on the wall, put out: the painted glow is darkened (DND-hhs)
       e.classList.toggle("doorway", !!o.seuil);          // a door draws the opening it stands in, over whatever wall is painted there
       e.style.setProperty("--depth", 100 / Math.max(o.w, o.h) + "%");
-      const img = $("img", e);
-      if (!img.getAttribute("src")?.endsWith(o.img)) img.src = ART + o.img;
-      img.style.transform = o.pivot ? `rotate(${o.pivot}deg)` : "";
-      e.style.left = (o.x + o.w / 2 + o.dx) / c.cols * 100 + "%";
-      e.style.top = (o.y + o.h / 2 + o.dy) / c.rows * 100 + "%";
-      e.style.width = Math.max(o.w, o.h) * o.echelle / c.cols * 100 + "%";
-      e.style.setProperty("--turn", o.angle + "deg");
+      const img = $("img", e), solid = !o.peint && !o.suie && !o.seuil && props3d.pick(o.img, o.angle);
+      e.classList.toggle("solid", !!solid);
+      const mx = o.x + o.w / 2 + (o.dx || 0), my = o.y + o.h / 2 + (o.dy || 0), size = floor.scale(mx, my);
+      spot(e, mx, my);
+      if (solid) {          // standing on its base at the middle of its footprint; as wide as its footprint across the map; the nearer in front
+        const [gx, gy, span, tall] = solid.m, src = ART + "decor3d/" + solid.name + ".webp";
+        if (img.getAttribute("src") !== src) img.src = src;
+        img.style.transform = "";
+        e.style.width = (o.w * o.echelle / Math.max(.2, span)) * size / c.cols * 100 + "%";
+        e.style.aspectRatio = String(1 / tall);
+        e.style.setProperty("--gx", gx * 100 + "%"); e.style.setProperty("--gy", gy * 100 + "%");
+        e.style.zIndex = String(floor.on ? Math.round(floor.toBoard(mx, o.y + o.h)[1] * 1000) : Math.round((o.y + o.h + o.dy) * 10));
+        e.style.setProperty("--turn", "0deg");
+      } else {
+        if (!img.getAttribute("src")?.endsWith(o.img)) img.src = ART + o.img;
+        img.style.transform = o.pivot ? `rotate(${o.pivot}deg)` : "";
+        e.style.width = Math.max(o.w, o.h) * o.echelle * size / c.cols * 100 + "%";
+        e.style.aspectRatio = ""; e.style.zIndex = "";
+        e.style.setProperty("--turn", o.angle + "deg");
+      }
       e.setAttribute("aria-label", `${rn(o.nom)}, ${rn(o.etat)}`);
       e.title = `${rn(o.nom)} (${rn(o.etat)})` ;
     }
@@ -743,6 +792,19 @@ const board = {
     const c = state.carte, cv = $("#map"), g = cv.getContext("2d");
     if (!c) return;
     g.drawImage(this.img, 0, 0, cv.width, cv.height);
+    if (floor.on) {          // on the floor: the sides of the squares one can stand on, bent with it
+      const free = (x, y) => x >= 0 && y >= 0 && x < c.cols && y < c.rows && !scout.blocked(x, y);
+      const at = (x, y) => { const [u, v] = floor.toBoard(x, y); return [u * cv.width, v * cv.height]; };
+      const side = (a, b) => { for (let k = 0; k <= 4; k++) { const [x, y] = at(a[0] + (b[0] - a[0]) * k / 4, a[1] + (b[1] - a[1]) * k / 4); k ? g.lineTo(x, y) : g.moveTo(x, y); } };
+      g.strokeStyle = "rgba(239, 232, 216, .16)"; g.lineWidth = 1;
+      g.beginPath();
+      for (let y = 0; y <= c.rows; y++) for (let x = 0; x <= c.cols; x++) {
+        if (x < c.cols && (free(x, y) || free(x, y - 1))) side([x, y], [x + 1, y]);
+        if (y < c.rows && (free(x, y) || free(x - 1, y))) side([x, y], [x, y + 1]);
+      }
+      g.stroke();
+      return;
+    }
     const cw = cv.width / c.cols, ch = cv.height / c.rows;
     g.strokeStyle = "rgba(239, 232, 216, .13)"; g.lineWidth = 1;
     g.beginPath();
@@ -794,10 +856,20 @@ const board = {
     this.frame();
   },
   light(now) {               // night and fog cover the map; each torch cuts a warm hole in it, and every flame breathes
-    const c = state.carte, cv = $("#light"), g = cv.getContext("2d");
+    const shown = $("#light"), c = state.carte;
+    let cv = shown;
+    if (c && floor.on) {          // on a calibrated floor: drawn in squares on a flat canvas of the same size, then bent onto the floor
+      this.flatCv ||= document.createElement("canvas");
+      if (this.flatCv.width !== shown.width || this.flatCv.height !== shown.height) Object.assign(this.flatCv, { width: shown.width, height: shown.height });
+      cv = this.flatCv;
+      const sg = shown.getContext("2d");
+      sg.setTransform(1, 0, 0, 1, 0, 0); sg.globalCompositeOperation = "source-over"; sg.clearRect(0, 0, shown.width, shown.height);
+    }
+    const g = cv.getContext("2d");
     g.globalCompositeOperation = "source-over";
     g.clearRect(0, 0, cv.width, cv.height);
     if (!c) { this.flashes = []; return; }
+    if (cv !== shown) queueMicrotask(() => this.bend(shown, cv, c));
     const tick = typeof now === "number";          // a frame of the flames, not a change of the map: what was seen is not written again
     now = tick ? now : performance.now();
     this.drawn = now;
@@ -821,6 +893,22 @@ const board = {
     if (!c.sombre) {          // by day a fire still glows warm round itself, under the fog
       for (const t of lamps) warm(t, .3 * (1 + (t.k - 1) * 4), (t.lamp + 2) * t.k);
       if (lamps.length && !calm) more = true;
+    }
+    if (c.lampes && !c.sombre && c.lampes[1]) {          // a place lit by its own lamps: as they go out it grows dim, never black (Alex, 3 Dec 2026)
+      const dark = .62 * (1 - c.lampes[0] / c.lampes[1]);
+      if (dark > .01) {
+        g.save();
+        g.fillStyle = `rgba(4, 10, 14, ${dark})`;
+        g.fillRect(0, 0, cv.width, cv.height);
+        g.globalCompositeOperation = "destination-out";
+        for (const t of lamps) {          // what still burns keeps its pool of light
+          const x = (t.x + .5) * cell, y = (t.y + .5) * cell, r = (t.lamp + 3) * cell * t.k, gr = g.createRadialGradient(x, y, cell * .3, x, y, r);
+          gr.addColorStop(0, "rgba(0,0,0,1)"); gr.addColorStop(.5, "rgba(0,0,0,.7)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+          g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
+        }
+        g.restore();
+        for (const t of lamps) warm(t, .22 * (1 + (t.k - 1) * 4), (t.lamp + 2) * t.k);
+      }
     }
     if (c.brume && !c.sombre) {
       const fog = this.fogOf(c, cv.width, cv.height);
@@ -882,6 +970,17 @@ const board = {
     this.effect(g, cell);
     if (more) this.frame();
   },
+  bend(shown, flat, c) {          // the light drawn in squares, laid on the floor; off the grid (roofs, the sea) the night or the fog as at the grid's edge
+    const g = shown.getContext("2d"), W = shown.width, H = shown.height;
+    g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "source-over"; g.clearRect(0, 0, W, H);
+    if (c.sombre || c.brume) {
+      g.fillStyle = c.labyrinthe ? "rgb(3, 8, 11)" : c.sombre ? "rgba(4, 10, 14, .93)" : "rgba(5, 10, 13, .95)";
+      g.beginPath(); g.rect(0, 0, W, H);
+      floor.edge(.5).forEach(([u, v], i) => i ? g.lineTo(u * W, v * H) : g.moveTo(u * W, v * H));
+      g.closePath(); g.fill("evenodd");
+    }
+    floor.warpCanvas(g, flat);
+  },
   /* A player aims a spell: the area follows the pointer on this screen only, and is placed for everyone on "Lancer". */
   aim(sheet, spell, zone = zoneOf(spell), moving = null) {
     const caster = sheet.nom;
@@ -934,9 +1033,9 @@ const board = {
   aimFrom(ev) {
     const c = state.carte, b = $("#board").getBoundingClientRect();
     if (!this.aiming || this.aiming.mode === "soi" || !c) return;
-    const x = Math.floor((ev.clientX - b.left) / b.width * c.cols), y = Math.floor((ev.clientY - b.top) / b.height * c.rows);
-    if (x < 0 || y < 0 || x >= c.cols || y >= c.rows) return;
-    const a = this.aiming, t = a.target;
+    const at = cellAt(ev);
+    if (!at) return;
+    const [x, y] = at, a = this.aiming, t = a.target;
     if (a.mode === "mur" && a.started) {          // the wall's start is set: the pointer gives its way, a tap fixes it
       if (ev.type === "pointermove" && a.locked) return;
       if (ev.type === "pointerdown") { if (t && t[0] === x && t[1] === y) { a.started = false; a.toward = null; a.locked = false; return this.aimAt([x, y]); } a.locked = true; }
@@ -1011,8 +1110,7 @@ const board = {
     g.stroke();
     const top = e.cells.reduce((a, c) => (c[1] < a[1] ? c : a)), cc = state.carte;
     label.textContent = rn(e.nom);
-    label.style.left = (top[0] + .5) / cc.cols * 100 + "%";
-    label.style.top = top[1] / cc.rows * 100 + "%";
+    spot(label, top[0] + .5, top[1]);
   },
   /* Where the flame a character holds shows on the map, in squares from its corner (the middle of square x is x + .5), or null: the
      figurine's own flame (web/figs.js), else the torch drawn beside the round token, wherever the token walks or leaps. */
@@ -1022,13 +1120,13 @@ const board = {
     const e = this.els.get(name), fire = e && e.querySelector(".torch .fire"), c = state.carte;
     if (!fire || !c) return null;
     const r = fire.getBoundingClientRect(), b = $("#board").getBoundingClientRect();
-    return r.width && b.width ? [(r.left + r.width / 2 - b.left) / b.width * c.cols, (r.top + r.height * .62 - b.top) / b.height * c.rows] : null;
+    return r.width && b.width ? floor.toGrid((r.left + r.width / 2 - b.left) / b.width, (r.top + r.height * .62 - b.top) / b.height) : null;
   },
   thingFlame(name) {          // the flame of a fire, a brazier, a torch or a lantern of the place, in squares, or null
     const e = this.thingEls.get(name)?.querySelector(".flame"), c = state.carte;
     if (!e || !c) return null;
     const r = e.getBoundingClientRect(), b = $("#board").getBoundingClientRect();
-    return r.width && b.width ? [(r.left + r.width / 2 - b.left) / b.width * c.cols, (r.top + r.height / 2 - b.top) / b.height * c.rows] : null;
+    return r.width && b.width ? floor.toGrid((r.left + r.width / 2 - b.left) / b.width, (r.top + r.height / 2 - b.top) / b.height) : null;
   },
   local(t) { const f = this.flameAt(t.nom); return f ? { ...t, x: f[0] - .5, y: f[1] - .5, cx: t.x, cy: t.y } : t; },          // a carried light shines from its flame
   fx(e, kind, ms, text) {                    // a short effect drawn over a token, removed by itself
@@ -1058,9 +1156,11 @@ const board = {
     line.setAttribute("class", (friend ? "friend" : "foe") + (high ? " leap" : ""));
     line.style.animationDuration = time + 1.2 + "s";
     svg.append(line);
-    setTimeout(() => line.remove(), (time + 1.2) * 1000);
+    if (floor.on) floor.warpEl(line);          // bent on the floor: the element may be a new one
+    const drawn = svg.lastElementChild;
+    setTimeout(() => drawn.remove(), (time + 1.2) * 1000);
   },
-  place(e, t) { const c = state.carte; e.style.left = (t.x + .5) / c.cols * 100 + "%"; e.style.top = (t.y + .5) / c.rows * 100 + "%"; },
+  place(e, t) { spot(e, t.x + .5, t.y + .5); },
   /* A token walks the way the server says it went, square by square: a small hop on each square, leaning the way it goes
      (a figurine follows the token and turns to face its way, web/figs.js). About 6 squares a second, never more than 2 seconds. */
   way(from, t) {
@@ -1091,7 +1191,7 @@ const board = {
       if (state.carte !== c && state.carte?.lieu !== c.lieu) return this.stopWalk(e);
       const k = Math.min(1, Math.max(0, now - t0) / ms), x = a[0] + (b[0] - a[0]) * k, y = a[1] + (b[1] - a[1]) * k;
       e._pos = [x, y];
-      e.style.left = (x + .5) / c.cols * 100 + "%"; e.style.top = (y + .5) / c.rows * 100 + "%";
+      spot(e, x + .5, y + .5);
       e._lift = 4 * high * k * (1 - k);
       const s = now - t0 - ms, squash = s > 0 ? Math.sin(Math.PI * Math.min(1, s / land)) : 0;
       e._squash = squash;
@@ -1120,7 +1220,7 @@ const board = {
       const f = legs[i] ? Math.min(1, at / legs[i]) : 1, a = pts[i], b = pts[i + 1];
       const x = a[0] + (b[0] - a[0]) * f, y = a[1] + (b[1] - a[1]) * f, hop = Math.sin(Math.PI * f);
       e._pos = [x, y];
-      e.style.left = (x + .5) / c.cols * 100 + "%"; e.style.top = (y + .5) / c.rows * 100 + "%";
+      spot(e, x + .5, y + .5);
       face.style.translate = `0 ${(-hop * 12).toFixed(2)}%`;
       face.style.rotate = `${(Math.sign(b[0] - a[0]) * hop * 7).toFixed(2)}deg`;
       const torch = $(".torch", e);
@@ -1181,7 +1281,7 @@ const board = {
       e.title = conds.map(rn).join(", ");
       $(".hp", e).hidden = !t.pj;
       $(".hp i", e).style.width = pct + "%";
-      e.style.width = 100 / c.cols + "%";
+      e.style.width = 100 * floor.scale(t.x + .5, t.y + .5) / c.cols + "%";
       let walking = false;
       if (e.at && (e.at[0] !== t.x || e.at[1] !== t.y)) {          // a walk takes time, with a trail behind: along the way the server says, else straight
         const from = e._pos ? e._pos.map(Math.round) : e.at, way = !jump && !matchMedia("(prefers-reduced-motion: reduce)").matches && this.way(from, t);
@@ -1227,7 +1327,10 @@ const board = {
       const t = this.pion(name);
       const fight = !!state.combat && device.mine().length && t && !t.pj && !t.mort;          // in a fight a click on a creature aims at it; its card is a right click or a long press
       if (!fight && (!device.mine().length || !scout.armed)) return tokenCard(name);
-      this.aimToken(target === name ? null : name);
+      const again = target === name;
+      this.aimToken(again ? null : name);
+      // nothing chosen yet: what one can do to it, right there (Alex, 3 Dec 2026: "quand on clique sur un ennemi, on ait l'option d'attaquer, pousser")
+      if (!again && fight && !scout.armed) { const r = e.getBoundingClientRect(); foeMenu(name, r.left + r.width / 2, r.top + r.height / 2); }
     };
   },
   aimToken(name) {            // this screen's target: attacks, spells and maneuvers name it
@@ -1249,9 +1352,9 @@ const board = {
     const start = this.plan?.nom === name ? this.plan : t;
     this.drag = { nom: name, x: start.x, y: start.y, moved: false };
     handle.onpointermove = mv => {
-      const c = state.carte, b = $("#board").getBoundingClientRect();
-      this.drag.x = Math.max(0, Math.min(c.cols - 1, Math.floor((mv.clientX - b.left) / b.width * c.cols)));
-      this.drag.y = Math.max(0, Math.min(c.rows - 1, Math.floor((mv.clientY - b.top) / b.height * c.rows)));
+      const at = cellAt(mv);
+      if (!at) return;
+      [this.drag.x, this.drag.y] = at;
       this.drag.moved = true;
       this.preview(name, this.drag.x, this.drag.y, true);
     };
@@ -1269,7 +1372,7 @@ const board = {
     const c = state.carte, t = this.pion(name), ghost = $("#ghost"), path = $("#path"), panel = $("#plan");
     if (!c || !t) return this.cancelPlan();
     ghost.hidden = false;
-    ghost.style.width = 100 / c.cols + "%";
+    ghost.style.width = 100 * floor.scale(x + .5, y + .5) / c.cols + "%";
     this.place(ghost, { x, y });
     $("img", ghost).src = ART + t.img;
     ghost.onpointerdown = ev => this.grab(ev, ghost, name);
@@ -1302,8 +1405,9 @@ const board = {
     panel.classList.toggle("dragging", dragging);
     panel.hidden = false;
     const wide = $("#board").clientWidth, half = panel.offsetWidth / 2;          // kept inside the map near its edges
-    panel.style.left = (half * 2 + 8 < wide ? Math.max(half + 4, Math.min(wide - half - 4, (x + .5) / c.cols * wide)) / wide * 100 : (x + .5) / c.cols * 100) + "%";
-    panel.style.top = (y + .5) / c.rows * 100 + "%";
+    const [px, py] = floor.toBoard(x + .5, y + .5);
+    panel.style.left = (half * 2 + 8 < wide ? Math.max(half + 4, Math.min(wide - half - 4, px * wide)) / wide * 100 : px * 100) + "%";
+    panel.style.top = py * 100 + "%";
     panel.classList.toggle("below", leaping ? y < c.rows - 3 : y < 2);          // a jump's arc rises above: its panel goes under the landing square
   },
   cancelPlan() {
@@ -1341,8 +1445,9 @@ const board = {
   leapFrom(ev) {
     const c = state.carte, b = $("#board").getBoundingClientRect(), name = this.leaping;
     if (!name || !c || ev.target.closest("#plan, #aim")) return;
-    const x = Math.floor((ev.clientX - b.left) / b.width * c.cols), y = Math.floor((ev.clientY - b.top) / b.height * c.rows), me = this.pion(name);
-    if (x < 0 || y < 0 || x >= c.cols || y >= c.rows || !me) return;
+    const at = cellAt(ev), me = this.pion(name);
+    if (!at || !me) return;
+    const [x, y] = at;
     if (ev.type === "pointermove") {          // the mouse looks around; once a square is tapped the plan stays until another is
       if (this.plan) return;
       if (x === me.x && y === me.y) { $("#plan").hidden = true; scout.draw(); return; }
@@ -1599,7 +1704,8 @@ const askedOf = c => c && liveAsks.find(a => fold(a.qui) === fold(c.nom) && askO
 function settleAsks(name, jet) {          // dice thrown for a character: they answer the request they name, else the oldest one asked of it
   const mine = liveAsks.filter(a => fold(a.qui) === fold(name) && askOpen(a));
   const hit = mine.find(a => a.jet && fold(jet || "").includes(fold(a.jet))) || mine[0];
-  if (hit) askSettled.add(askKey(hit));
+  // the same roll asked twice (the GM said it again while the dice were out: Alex's initiative, 3 Dec 2026) is answered by one throw
+  if (hit) for (const a of mine) if (a === hit || fold(a.jet || "") === fold(hit.jet || "")) askSettled.add(askKey(a));
   renderAsk();
 }
 /* A die of the tray pressed while the GM waits for a roll of that character: the roll asked for leaves, with its right dice. */
@@ -1620,6 +1726,8 @@ function renderAsk() {
   const parts = [];
   for (const mine of asks.filter(sheetOf)) {
     const c = sheetOf(mine), key = askKey(mine);
+    const twin = [...askDone].some(k => k !== key && k.startsWith([mine.qui, mine.jet, mine.de].join("|") + "|"));          // the same roll already out on the map
+    if (twin) askDone.add(key);
     if (askDone.has(key)) { parts.push(el("small", { className: "muted", textContent: t("dice.on_map", {name: c.nom, jet: mine.jet || t("dice.roll_word_lower")}) })); continue; }
     if (state.started && !PROJECTOR && state.carte && window.dice3d?.able()) {          // with dice in relief nothing to press: they come out by themselves, ready to be thrown
       askDone.add(key);
@@ -1892,6 +2000,32 @@ function ecoMenu(c, what) {
   fix.onclick = () => { economy.toggle(c.nom, what); ecoOpen = null; renderTray(); };
   return el("div", { id: "eco-menu", role: "menu" }, el("p", { className: "eco-title", textContent: none ? t("economy.nothing_to_do", {name: c.nom, action: what === "bonus" ? t("economy.their_bonus_action") : t("economy.their_reaction")}) : t("economy.action_of", {action: name, name: c.nom}) }), ...lines, fix);
 }
+function armShove(c) {          // Shove, aimed like an attack: the bar then offers to push or to knock down
+  if (board.aiming) board.cancelAim();
+  const action = { kind: "attack", name: (BASICS.find(a => a.id === "bousculer") || {}).nom || "Bousculer", shove: true };
+  basicsOpen = false; who = c.nom; renderWho();
+  scout.armed = { key: "basic:bousculer", who: c.nom, action, fire: null }; scout.shown = action;
+  scout.draw(); renderTray(); renderSheet();
+}
+/* A creature tapped in a fight, nothing chosen yet: its name, then the chosen character's attacks, Shove and the creature's card. An
+   attack is chosen as from the sheet (the same row, pressed): the bar over the map then offers to strike. */
+function foeMenu(name, x, y) {
+  closeThingMenu();
+  const c = device.mine().find(x => x.nom === who) || device.mine()[0];
+  if (!c || PROJECTOR) return;
+  const rows = [...document.querySelectorAll("#sheet .attack-row > .act")];
+  const pick = a => rows.find(r => $(".label", r)?.textContent === rn(a.nom));
+  const item = (label, detail, fn) => { const b = el("button", { type: "button", role: "menuitem" }, el("b", { textContent: label }), ...(detail ? [el("small", { textContent: detail })] : [])); b.onclick = () => { closeThingMenu(); audio.unlock(); fn(); }; return b; };
+  const menu = el("div", { id: "thing-menu", role: "menu", className: "foe-menu" }, el("b", { textContent: name }),
+    ...(c.attaques || []).filter(pick).map(a => item(rn(a.nom), signed(parseInt(String(a.bonus).replace("+", ""), 10) || 0) + (a.degats ? " · " + String(a.degats).split(/\s/)[0] : ""), () => pick(a)?.click())),
+    item((BASICS.find(a => a.id === "bousculer") || {}).nom || "Bousculer", t("fight.shove_short"), () => armShove(c)),
+    item(t("fight.foe_card"), "", () => tokenCard(name)));
+  document.body.append(menu);
+  const r = menu.getBoundingClientRect();
+  menu.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x + 14)) + "px";
+  menu.style.top = Math.max(8, Math.min(innerHeight - r.height - 8, y - r.height / 2)) + "px";
+  setTimeout(() => addEventListener("pointerdown", function away(ev) { if (!menu.contains(ev.target)) { closeThingMenu(); removeEventListener("pointerdown", away); } }), 0);
+}
 function basicsMenu(c) {             // the list itself, above the bar; each line says what it costs right now
   const sly = /\bruse\b/.test(fold(c.capacites || ""));          // a rogue dashes, disengages and hides with the bonus action
   return el("div", { id: "basics", role: "menu" }, ...BASICS.map(a => {
@@ -1903,14 +2037,7 @@ function basicsMenu(c) {             // the list itself, above the bar; each lin
       el("b", { textContent: a.nom }), el("small", { className: "cost " + cost, textContent: a.mouvement ? t("fight.basic_jump_cost") : economy.NAMES[cost] }), el("span", { textContent: effet }));
     b.dataset.id = a.id;
     b.onclick = () => {
-      if (a.id === "bousculer" && !PROJECTOR && state.carte && board.pion(c.nom)) {          // on the map: aim it like an attack; the bar then offers to push or to knock down, the table does it
-        if (board.aiming) board.cancelAim();
-        const action = { kind: "attack", name: a.nom, shove: true };
-        basicsOpen = false; who = c.nom; renderWho();
-        scout.armed = { key: "basic:bousculer", who: c.nom, action, fire: null }; scout.shown = action;
-        scout.draw(); renderTray(); renderSheet();
-        return;
-      }
+      if (a.id === "bousculer" && !PROJECTOR && state.carte && board.pion(c.nom)) return armShove(c);          // on the map: aim it like an attack; the bar then offers to push or to knock down, the table does it
       if (!a.mouvement) economy.spend(c.nom, cost, swing);
       if (a.id === "foncer") economy.used[c.nom].dash = (economy.used[c.nom].dash || 0) + 1;
       basicsOpen = false; who = c.nom; renderWho();
@@ -2146,11 +2273,11 @@ const scout = {
     return L10N.t("board.jump", {dist: L10N.len(j.metres)}) + (j.runup ? (state.combat ? L10N.t("board.jump_run") : "") : L10N.t("board.jump_standing"))
       + (state.combat ? L10N.t("board.left_after", {left: L10N.len(left - j.metres)}) : "");
   },
-  walk(name) {                  // every square the token can walk to, with the length of the way around what blocks it (cheapest way first)
+  walk(name, limit = 14) {      // every square the token can walk to, with the length of the way around what blocks it (cheapest way first)
     // A diagonal costs one square like a straight step, so many ways tie: among them the one nearest a straight line is kept
     // (len, its length on the ground), not a zig-zag (Alex, 3 Dec 2026: "pourquoi le perso fait un détour ?").
     const from = board.pion(name), out = new Map([[`${from.x},${from.y}`, { cost: 0, len: 0, prev: null }]]), queue = [[0, 0, from.x, from.y]];
-    const others = (state.carte.pions || []).filter(p => p.nom !== name), limit = 14;
+    const others = (state.carte.pions || []).filter(p => p.nom !== name);
     const better = (c, l, seen) => !seen || c < seen.cost || (c === seen.cost && l < seen.len - 1e-9);
     while (queue.length) {
       queue.sort((a, b) => a[0] - b[0] || a[1] - b[1]);
@@ -2181,6 +2308,7 @@ const scout = {
     const top = $("#preview-top");              // the words are drawn over the tokens, the lines and squares under them
     svg.replaceChildren(); top.replaceChildren();
     if (!c || PROJECTOR) return;
+    if (floor.on) queueMicrotask(() => { floor.warpSvg(svg); floor.warpSvg(top); });          // drawn in squares, bent on the floor
     svg.setAttribute("viewBox", `0 0 ${c.cols} ${c.rows}`); top.setAttribute("viewBox", `0 0 ${c.cols} ${c.rows}`);
     const add = (tag, attrs, text) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); if (text) e.textContent = text; svg.append(e); return e; };
     const label = (x, y, text, cls) => { top.append(add("text", { x, y, class: "halo" }, text), add("text", { x, y, class: cls || "" }, text)); };
@@ -2297,10 +2425,9 @@ const climbs = {
         el("span", { textContent: up ? "↑" : "↓", ariaHidden: "true" }));
       b.setAttribute("aria-label", b.title);
       const me = board.pion(c.nom), on = me && me.x === x.cell[0] && me.y === x.cell[1];          // under the character's own feet: at the square's corner, not over the figurine
-      b.style.left = (x.cell[0] + (on ? .88 : .5)) / state.carte.cols * 100 + "%";
-      b.style.top = (x.cell[1] + (on ? .82 : .5)) / state.carte.rows * 100 + "%";
+      spot(b, x.cell[0] + (on ? .88 : .5), x.cell[1] + (on ? .82 : .5));
       b.dataset.cell = x.cell.join(",");
-      b.style.width = 100 / state.carte.cols * .62 + "%";
+      b.style.width = 100 * floor.scale(x.cell[0] + .5, x.cell[1] + .5) / state.carte.cols * .62 + "%";
       b.onclick = ev => { ev.stopPropagation(); this.menu(c.nom, x.cell, ev.clientX, ev.clientY); };
       return b;
     }));
@@ -2828,7 +2955,7 @@ function thingMenu(name, x, y) {
   const menu = el("div", { id: "thing-menu", role: "menu" }, el("b", { textContent: (n => n.charAt(0).toUpperCase() + n.slice(1))(rn(o.nom) || "") }), el("small", { textContent: rn(o.etat) }),
     ...(can ? o.gestes : []).map(g => {
       const b = el("button", { type: "button", role: "menuitem", textContent: rn(g).replace(/ (de|sur|à|derrière|avec|par|dans|sous|of|on|at|to|behind|with|by|into|in|under|through|from)$/, "") });          // the whole gesture is translated, then its dangling word dropped
-      b.onclick = () => { closeThingMenu(); audio.unlock(); say(L10N.proto("proto.touch", {gesture: L10N.pn(g), thing: L10N.pn(o.nom)})); };          // in the table's language, like the other actions
+      b.onclick = () => { closeThingMenu(); audio.unlock(); reachThing(o, () => say(L10N.proto("proto.touch", {gesture: L10N.pn(g), thing: L10N.pn(o.nom)}))); };          // in the table's language, like the other actions
       return b;
     }),
     // the ladder (a drainpipe...) is a way to another map: the chosen character, within reach, takes it from here
@@ -2840,6 +2967,39 @@ function thingMenu(name, x, y) {
   setTimeout(() => addEventListener("pointerdown", function away(ev) { if (!menu.contains(ev.target)) { closeThingMenu(); removeEventListener("pointerdown", away); } }), 0);
 }
 addEventListener("keydown", e => { if (e.key === "Escape") closeThingMenu(); });
+/* A gesture on a thing is made standing next to it (Alex, 3 Dec 2026: "depuis l'entrée j'ai cliqué pour renverser la table, tout le récit
+   dit que je bouge jusqu'à la table... mais le perso n'a pas bougé"). The character first walks there by the shortest way on foot, then
+   the gesture goes to the GM. No way on foot (a gap to jump, a wall to climb), or not enough movement left in a fight: nothing moves,
+   nothing is sent, the screen says why. */
+function reachThing(o, then) {
+  const name = who, me = name && board.pion(name), c = state.carte, status = $("#mic-status");
+  if (!me || !c) return then();
+  const gap = (x, y) => Math.max(Math.max(o.x - x, 0, x - (o.x + o.w - 1)), Math.max(o.y - y, 0, y - (o.y + o.h - 1)));
+  if (gap(me.x, me.y) <= 1) return then();          // within reach already
+  const turn = state.combat?.tour;
+  if (turn && fold(turn) !== fold(name)) { status.textContent = t("thing.not_your_turn", {name, thing: rn(o.nom)}); return; }
+  const steps = scout.walk(name, state.combat ? 14 : 80);
+  let best = null;
+  for (const [key, s] of steps) {
+    const [x, y] = key.split(",").map(Number);
+    if (s.taken || gap(x, y) !== 1) continue;
+    if (!best || s.cost < best.s.cost || (s.cost === best.s.cost && s.len < best.s.len)) best = { x, y, s };
+  }
+  if (!best) { status.textContent = t("thing.no_way", {name, thing: rn(o.nom)}); return; }
+  const metres = best.s.cost * METRES, left = scout.left(name);
+  if (state.combat && metres > left + 1e-6) { status.textContent = t("thing.too_far", {name, thing: rn(o.nom), dist: L10N.len(metres), left: L10N.len(left)}); return; }
+  const way = [];
+  for (let k = `${best.x},${best.y}`; k && steps.has(k); k = steps.get(k).prev) way.unshift(k.split(",").map(Number));
+  scout.runFrom(name, way);
+  if (state.combat) { scout.moved[name] = (scout.moved[name] || 0) + metres; renderTray(); }
+  send({ type: "move", nom: name, x: best.x, y: best.y });
+  const until = Date.now() + 4000;          // the gesture once the character stands there (the server walks it), or anyway after a moment
+  (function wait() {
+    const now = board.pion(name);
+    if ((now && now.x === best.x && now.y === best.y) || Date.now() > until) return then();
+    setTimeout(wait, 120);
+  })();
+}
 function say(text) {
   text = text.trim();
   if (!text) return;

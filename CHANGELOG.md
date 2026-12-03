@@ -2,6 +2,33 @@
 
 Newest first. Each entry is also a release on GitHub (Releases, on the right of the repository page).
 
+## 0.7.0 — 3 December 2026
+
+### Fights
+- **Enemies strike when you leave their reach**: walking out of a creature's reach on your turn, the table rolls its opportunity
+  attack from its stat block (its best melee attack, a 10 ft reach too, Advantage and Disadvantage from conditions), takes the damage
+  off and tells the game master. Dropped to 0 Hit Points, the character stops where it was struck. Once a round per creature, none
+  after Disengage, none from a creature that cannot act.
+- **Sneaking past creatures**, outside a fight: say you go quietly ("je me faufile", "discrètement", "I sneak"), and a walk within sight
+  of creatures asks your Stealth; the table weighs it against each one's passive Perception and tells the game master who saw you.
+- **A tap on an enemy** in a fight aims at it and offers your attacks, Shove and its card, right there on the map.
+- On a phone, an attack chosen on the sheet closes the drawer, so the Attack button over the map is in sight; zoomed in, the dice stay
+  on the part of the map you see. The same roll asked twice is answered by one throw.
+
+### The map
+- **Props in 3D**: the 99 props of the maps redrawn from 3D models at the figurines' angle, each with its four facings; the nearer one
+  drawn in front. `?objets=2d` in the address brings back the old pictures.
+- **Touching a thing walks there first**: the character goes next to it by the shortest way on foot, then the gesture goes to the game
+  master; no way on foot, or not enough movement left in a fight: nothing moves and the screen says why.
+- **Things painted on the maps are usable**: wells, bells, boats, a cart, workbenches, an altar, standing stones, stalls, basins,
+  tombs, winches and more (37 on 22 maps), each with its gestures (ring the bell, draw water, push the boat into the water).
+- **Lights one can put out**: the tavern's lanterns painted on the walls and its fireplace; a painted light put out is darkened, and a
+  room lit by its own lamps grows dim as they go out, never black.
+- The abbey cloister's painted doors are its real doors now.
+- **Preview, off by default — a grid that follows the painted floor**: on maps painted at an angle, the squares lie on the floor instead
+  of flat on the picture (the tokens, props, taps, light and spell areas follow it). Six maps are set; `DND_FLOOR=1` turns it on, and
+  a page (`/static/calage.html`, on a trial table) sets the grid of a map: its corners, pins on the floor, its squares.
+
 ## 0.6.0 — 3 December 2026
 
 ### On a phone

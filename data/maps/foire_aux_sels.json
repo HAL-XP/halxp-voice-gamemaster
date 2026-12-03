@@ -404,6 +404,20 @@
    ],
    "note": "sous une natte, au seuil de la maison du poids : l'escalier de la cave, qui donne sur les vieilles galeries de sel",
    "cache": true
+  },
+  {
+   "nom": "gueule du puits",
+   "genre": "puits",
+   "case": [
+    11,
+    8
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
   }
  ]
 }

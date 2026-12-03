@@ -217,6 +217,20 @@
     11
    ],
    "variante": "b"
+  },
+  {
+   "nom": "coffre du treuil à huile",
+   "genre": "treuil",
+   "case": [
+    5,
+    1
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
   }
  ]
 }

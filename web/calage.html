@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calage des cartes</title>
+<!-- The grid laid on a map's painted floor (DND-9j9): four corners, pins that bend it onto the foot of the walls and the edges of the
+     floor, the squares one can stand on, the places and things on it. Trial and test tables only (server/app.py /api/sol). -->
+<style>
+  :root { --bg: #0e1517; --panel: #172124; --line: #2c3a3e; --text: #e9e3d4; --dim: #9fa9a6; --gold: #f0b54a; --green: #5fd38a; --red: #e0614a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.4 system-ui, sans-serif; }
+  header { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; }
+  h1 { font: 600 17px/1 Georgia, serif; margin: 0 8px 0 0; }
+  select, button { font: inherit; color: var(--text); background: #223034; border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; }
+  button { cursor: pointer; }
+  button[aria-pressed="true"] { background: var(--gold); color: #1b1407; border-color: var(--gold); }
+  button.save { background: var(--green); color: #08200f; border-color: var(--green); font-weight: 600; }
+  .group { display: flex; gap: 4px; align-items: center; }
+  #status { color: var(--dim); font-size: 14px; flex: 1 1 220px; }
+  #help { color: var(--dim); font-size: 14px; padding: 8px 16px 0; max-width: 1100px; }
+  main { padding: 10px 16px 24px; }
+  #stage { position: relative; width: 100%; max-width: 1500px; touch-action: none; user-select: none; }
+  #stage img { display: block; width: 100%; height: auto; }
+  #stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Calage des cartes</h1>
+  <select id="map" aria-label="Carte"></select>
+  <div class="group" role="group" aria-label="Mode">
+    <button type="button" data-mode="coins">Coins</button>
+    <button type="button" data-mode="ancres">Ancres</button>
+    <button type="button" data-mode="cases">Cases</button>
+    <button type="button" data-mode="lieux">Lieux</button>
+  </div>
+  <div class="group" id="brushes" role="group" aria-label="Pinceau">
+    <button type="button" data-brush=".">Sol</button>
+    <button type="button" data-brush="#">Mur</button>
+    <button type="button" data-brush="o">À grimper</button>
+    <button type="button" data-brush="~">Eau</button>
+    <button type="button" data-brush="x">Vide</button>
+  </div>
+  <button type="button" id="draft">Relire les murs de la carte plate</button>
+  <button type="button" id="save" class="save">Enregistrer</button>
+  <span id="status" role="status"></span>
+</header>
+<p id="help"></p>
+<main><div id="stage"><img id="pic" alt=""><canvas id="over"></canvas></div></main>
+<script src="/static/floor.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const HELP = {
+  coins: "Faites glisser les quatre coins orange : ce sont les coins de la grille, posés sur le sol (ils peuvent sortir de l'image).",
+  ancres: "Touchez un point du sol pour y planter une ancre, puis faites-la glisser là où ce point doit tomber (pied d'une façade, bord d'un ponton). Double-clic sur une ancre : l'enlever.",
+  cases: "Choisissez un pinceau, puis touchez ou balayez les cases. Les lignes ne sont tracées que sur les cases où l'on peut se tenir.",
+  lieux: "Faites glisser un lieu (étiquette) ou un objet (point) vers une autre case.",
+};
+const COLORS = { "#": "rgba(224, 97, 74, .38)", o: "rgba(90, 140, 230, .38)", "~": "rgba(60, 190, 220, .32)", x: "rgba(0, 0, 0, .6)" };
+let M = null, mode = "coins", brush = "#", drag = null, dirty = false;
+const cv = $("#over"), g = cv.getContext("2d"), pic = $("#pic");
+
+const say = t => { $("#status").textContent = t; };
+const setFloor = () => floor.set({ cols: M.cols, rows: M.rows, sol: M.sol, sol_pins: M.sol_pins });
+const px = ([u, v]) => [u * cv.width, v * cv.height];
+const at = ev => { const b = cv.getBoundingClientRect(); return [(ev.clientX - b.left) / b.width, (ev.clientY - b.top) / b.height]; };
+const near = (p, q, r) => Math.hypot((p[0] - q[0]) * cv.width, (p[1] - q[1]) * cv.height) < r;
+
+async function load(nom) {
+  const r = await fetch("/api/sol/" + nom);
+  if (!r.ok) { say(r.status === 403 ? "Le calage se fait sur la table d'essai." : "Carte introuvable."); return; }
+  M = await r.json();
+  M.sol_grille = M.sol_grille.map(r => r.split(""));
+  dirty = false;
+  pic.onload = () => { cv.width = pic.naturalWidth; cv.height = pic.naturalHeight; setFloor(); draw(); };
+  pic.src = "/static/art/" + M.image;
+  say(M.cale ? "Carte déjà calée." : "Pas encore calée : la grille couvre toute l'image.");
+  history.replaceState(null, "", "?carte=" + nom);
+}
+
+function draw() {
+  if (!M) return;
+  setFloor();
+  g.clearRect(0, 0, cv.width, cv.height);
+  const free = (x, y) => x >= 0 && y >= 0 && x < M.cols && y < M.rows && !"#x".includes(M.sol_grille[y][x]);
+  const quad = (x, y) => { const pts = []; for (const [a, b] of [[x, y], [x + 1, y], [x + 1, y + 1], [x, y + 1]]) pts.push(px(floor.toBoard(a, b))); return pts; };
+  for (let y = 0; y < M.rows; y++) for (let x = 0; x < M.cols; x++) {
+    const c = COLORS[M.sol_grille[y][x]];
+    if (!c) continue;
+    g.fillStyle = c; g.beginPath(); quad(x, y).forEach((p, i) => i ? g.lineTo(...p) : g.moveTo(...p)); g.closePath(); g.fill();
+  }
+  const side = (a, b) => { for (let k = 0; k <= 4; k++) { const p = px(floor.toBoard(a[0] + (b[0] - a[0]) * k / 4, a[1] + (b[1] - a[1]) * k / 4)); k ? g.lineTo(...p) : g.moveTo(...p); } };
+  g.strokeStyle = "rgba(255, 232, 160, .75)"; g.lineWidth = Math.max(1, cv.width / 900); g.beginPath();
+  for (let y = 0; y <= M.rows; y++) for (let x = 0; x <= M.cols; x++) {
+    if (x < M.cols && (free(x, y) || free(x, y - 1))) side([x, y], [x + 1, y]);
+    if (y < M.rows && (free(x, y) || free(x - 1, y))) side([x, y], [x, y + 1]);
+  }
+  g.stroke();
+  g.strokeStyle = "rgba(240, 181, 74, .9)"; g.lineWidth = Math.max(2, cv.width / 500); g.beginPath();          // the grid's outline
+  floor.edge(.5).forEach((p, i) => i ? g.lineTo(...px(p)) : g.moveTo(...px(p))); g.closePath(); g.stroke();
+  const dot = (p, r, fill, line) => { g.beginPath(); g.arc(...px(p), r, 0, 7); g.fillStyle = fill; g.fill(); g.lineWidth = 2; g.strokeStyle = line; g.stroke(); };
+  const R = cv.width / 110;
+  if (mode === "coins") M.sol.forEach(p => dot(p, R, "rgba(240, 181, 74, .85)", "#1b1407"));
+  if (mode === "ancres" || mode === "coins") M.sol_pins.forEach(p => dot([p[2], p[3]], R * .6, mode === "ancres" ? "rgba(95, 211, 138, .9)" : "rgba(95, 211, 138, .4)", "#08200f"));
+  if (mode === "lieux") {
+    g.font = `600 ${Math.round(cv.width / 90)}px system-ui, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle";
+    for (const o of M.sol_objets) if (o.case) dot(floor.toBoard(o.case[0] + .5, o.case[1] + .5), R * .45, "rgba(255, 255, 255, .9)", "#222");
+    for (const [name, c] of Object.entries(M.sol_zones)) {
+      const p = px(floor.toBoard(c[0] + .5, c[1] + .5)), w = g.measureText(name).width + 14;
+      g.fillStyle = "rgba(14, 21, 23, .85)"; g.fillRect(p[0] - w / 2, p[1] - R * .9, w, R * 1.8);
+      g.fillStyle = "#f0b54a"; g.fillText(name, ...p);
+    }
+  }
+}
+
+function paintAt(f) {
+  const c = floor.cell(...f);
+  if (!c || M.sol_grille[c[1]][c[0]] === brush) return;
+  M.sol_grille[c[1]][c[0]] = brush; dirty = true; draw();
+}
+
+cv.addEventListener("pointerdown", ev => {
+  if (!M) return;
+  const f = at(ev);
+  cv.setPointerCapture(ev.pointerId);
+  if (mode === "coins") { const i = M.sol.findIndex(p => near(p, f, 30)); if (i >= 0) drag = { kind: "coin", i }; }
+  else if (mode === "ancres") {
+    const i = M.sol_pins.findIndex(p => near([p[2], p[3]], f, 24));
+    if (i >= 0) drag = { kind: "pin", i };
+    else {          // a new pin: the point of the grid under the finger, on a line of the grid when it is close to one
+      const snap = v => Math.abs(v - Math.round(v)) < .2 ? Math.round(v) : Math.round(v * 100) / 100, [x, y] = floor.toGrid(...f).map(snap);
+      M.sol_pins.push([x, y, f[0], f[1]]); drag = { kind: "pin", i: M.sol_pins.length - 1 }; dirty = true; draw();
+    }
+  }
+  else if (mode === "cases") { drag = { kind: "paint" }; paintAt(f); }
+  else if (mode === "lieux") {
+    const z = Object.entries(M.sol_zones).find(([, c]) => near(floor.toBoard(c[0] + .5, c[1] + .5), f, 26));
+    const o = !z && M.sol_objets.find(o => o.case && near(floor.toBoard(o.case[0] + .5, o.case[1] + .5), f, 18));
+    if (z) drag = { kind: "zone", name: z[0] }; else if (o) drag = { kind: "objet", o };
+  }
+});
+cv.addEventListener("pointermove", ev => {
+  if (!drag) return;
+  const f = at(ev);
+  if (drag.kind === "coin") M.sol[drag.i] = [Math.round(f[0] * 1e5) / 1e5, Math.round(f[1] * 1e5) / 1e5];
+  else if (drag.kind === "pin") { M.sol_pins[drag.i][2] = Math.round(f[0] * 1e5) / 1e5; M.sol_pins[drag.i][3] = Math.round(f[1] * 1e5) / 1e5; }
+  else if (drag.kind === "paint") return paintAt(f);
+  else { const c = floor.cell(...f); if (!c) return; if (drag.kind === "zone") M.sol_zones[drag.name] = c; else drag.o.case = c; }
+  dirty = true; draw();
+});
+cv.addEventListener("pointerup", () => { drag = null; });
+cv.addEventListener("dblclick", ev => {
+  if (mode !== "ancres" || !M) return;
+  const f = at(ev), i = M.sol_pins.findIndex(p => near([p[2], p[3]], f, 24));
+  if (i >= 0) { M.sol_pins.splice(i, 1); dirty = true; draw(); }
+});
+
+function setMode(m) {
+  mode = m;
+  document.querySelectorAll("[data-mode]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mode === m));
+  $("#brushes").hidden = m !== "cases";
+  $("#help").textContent = HELP[m];
+  draw();
+}
+document.querySelectorAll("[data-mode]").forEach(b => b.onclick = () => setMode(b.dataset.mode));
+document.querySelectorAll("[data-brush]").forEach(b => b.onclick = () => { brush = b.dataset.brush; document.querySelectorAll("[data-brush]").forEach(x => x.setAttribute("aria-pressed", x === b)); });
+document.querySelector('[data-brush="#"]').setAttribute("aria-pressed", "true");
+
+$("#draft").onclick = async () => {
+  if (!M) return;
+  const r = await fetch(`/api/sol/${M.nom}/brouillon`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ sol: M.sol, sol_pins: M.sol_pins }) });
+  if (!r.ok) return say("Brouillon impossible.");
+  M.sol_grille = (await r.json()).sol_grille.map(r => r.split("")); dirty = true; draw();
+  say("Murs relus depuis la carte plate : à corriger case par case.");
+};
+$("#save").onclick = async () => {
+  if (!M) return;
+  const body = { sol: M.sol, sol_pins: M.sol_pins, sol_grille: M.sol_grille.map(r => r.join("")), sol_zones: M.sol_zones, sol_objets: M.sol_objets };
+  const r = await fetch("/api/sol/" + M.nom, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  if (r.ok) { dirty = false; M.cale = true; say("Enregistré. La carte se joue sur son sol au prochain passage."); const o = $("#map").selectedOptions[0]; if (o) o.textContent = "✓ " + M.nom; }
+  else say("Échec de l'enregistrement (" + r.status + ").");
+};
+$("#map").onchange = () => { if (dirty && !confirm("Changements non enregistrés : les abandonner ?")) return; load($("#map").value); };
+window.addEventListener("resize", draw);
+
+(async () => {
+  const r = await fetch("/api/sol");
+  if (!r.ok) { say("Le calage se fait sur la table d'essai."); return; }
+  const list = await r.json(), want = new URLSearchParams(location.search).get("carte") || list[0]?.nom;
+  for (const m of list) $("#map").append(Object.assign(document.createElement("option"), { value: m.nom, textContent: (m.cale ? "✓ " : "") + m.nom }));
+  $("#map").value = want;
+  setMode("coins");
+  load(want);
+})();
+</script>
+</body>
+</html>

@@ -38,7 +38,7 @@ body.playing.has-sheet #stage { inset: 0 0 128px 316px; }
 #light, #fx, #vfx, #tokens { pointer-events: none; }
 .token { pointer-events: auto; }
 /* Things laid on the painted map: chests, doors, trapdoors, fires, furniture. Under the night, so that the dark hides them too. */
-#things { position: absolute; inset: 0; }
+#things { position: absolute; inset: 0; isolation: isolate; }          /* the props sort among themselves (nearer in front), never over the layers above */
 .thing { position: absolute; aspect-ratio: 1; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; cursor: pointer;
   transform: translate(-50%, -50%) rotate(var(--turn, 0deg)); transition: left .5s ease-in-out, top .5s ease-in-out, opacity .5s ease, filter .2s ease; }
 /* a thing under the pointer is lit along its own outline: the glow follows the picture's transparent edge, never a square (the plain button:hover rule must not paint behind it) */
@@ -50,7 +50,13 @@ body.playing.has-sheet #stage { inset: 0 0 128px 316px; }
   background: linear-gradient(90deg, #6b6f6c 0 7%, transparent 7% 93%, #6b6f6c 93%), linear-gradient(#15191b, #23292b 50%, #15191b);
   box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .65), inset 0 6px 9px rgba(0, 0, 0, .55), inset 0 -6px 9px rgba(0, 0, 0, .55); }
 .thing.doorway img { position: relative; }
+/* a prop in 3D (props3d in web/app.js): placed by the point where it stands, never turned (it has a picture for each way it faces) */
+.thing.solid { transform: translate(calc(-1 * var(--gx, 50%)), calc(-1 * var(--gy, 50%))); }
+.thing.solid img { object-fit: fill; transform-origin: 50% 100%; filter: drop-shadow(0 4px 5px rgba(0, 0, 0, .5)); }
 .thing.painted img { opacity: 0; }
+/* a light painted on a wall, put out: soot over its painted glow (DND-hhs) */
+.thing.snuffed::after { content: ""; position: absolute; inset: -60%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(circle, rgba(8, 10, 12, .88) 0 18%, rgba(8, 10, 12, .55) 34%, rgba(8, 10, 12, 0) 70%); }
 #things .thing.painted:hover, #things .thing.painted:focus-visible { filter: none; box-shadow: inset 0 0 0 2px rgba(242, 181, 68, .75); border-radius: 10px; }
 .thing.arrive { animation: thing-in .7s ease-out; }
 .thing.changed { animation: thing-pop .55s ease-out; }
@@ -64,6 +70,9 @@ body.aiming .thing { pointer-events: none; }
 #thing-menu small { color: var(--fog); padding: 0 6px 6px; }
 #thing-menu button { text-align: left; padding: 8px 10px; border-radius: 8px; background: none; }
 #thing-menu button:hover { background: var(--raise); }
+#thing-menu.foe-menu button { display: grid; gap: 1px; }
+#thing-menu.foe-menu button b { font: 600 1rem/1.2 system-ui, sans-serif; padding: 0; }
+#thing-menu.foe-menu button small { padding: 0; }
 @media (prefers-reduced-motion: reduce) { .thing, .thing img { transition: none; animation: none; } }
 /* A way to another map within the chosen character's reach (a ladder down, a drainpipe up, the drop into an alley): a small arrow on its square */
 #climbs { position: absolute; inset: 0; pointer-events: none; }
@@ -116,6 +125,8 @@ body.setup #backdrop h1 { opacity: .12; }
 #plan { position: absolute; z-index: 6; transform: translate(-50%, calc(-100% - 3.2vw)); display: flex; gap: 8px; align-items: center; white-space: nowrap;
   background: var(--glass); border-radius: 12px; padding: 6px 8px 6px 12px; box-shadow: 0 8px 24px rgba(0, 0, 0, .6); }
 #plan.below { transform: translate(-50%, 3.2vw); }
+/* the map zoomed on a phone: what is read or pressed over it keeps its size (web/phone.js sets --unzoom) */
+#plan, #effect { transform-origin: 0 0; scale: var(--unzoom, 1); }
 #plan b { color: var(--lamp); }
 #aim { position: absolute; z-index: 7; left: 50%; top: 10px; transform: translateX(-50%); display: flex; gap: 8px; align-items: center; padding: 6px 10px 6px 14px;
   border-radius: 12px; background: var(--glass); border: 1px solid var(--lamp); max-width: 94%; }

@@ -320,6 +320,443 @@
     6
    ],
    "peint": true
+  },
+  {
+   "nom": "barque tirée au sec",
+   "genre": "barque",
+   "case": [
+    9,
+    6
+   ],
+   "taille": [
+    3,
+    3
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  },
+  {
+   "nom": "longue barque à l'ouest",
+   "genre": "barque",
+   "case": [
+    6,
+    8
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  },
+  {
+   "nom": "fagots et filets sur un chevalet",
+   "genre": "tas de bois",
+   "case": [
+    13,
+    7
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  },
+  {
+   "nom": "barque à flot",
+   "genre": "barque",
+   "case": [
+    14,
+    11
+   ],
+   "taille": [
+    4,
+    1
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  }
+ ],
+ "sol": [
+  [
+   -0.099,
+   0.748
+  ],
+  [
+   0.5573,
+   -0.2031
+  ],
+  [
+   1.1406,
+   0.2676
+  ],
+  [
+   0.4844,
+   1.2188
+  ]
+ ],
+ "sol_grille": [
+  "########################",
+  "########################",
+  "####oo.ooo.#############",
+  "###.....o..o.o##########",
+  "###....o.....oo#########",
+  "####..oo...o..o#########",
+  "###~~~.....o...#########",
+  "#~~~~~~~...o...#~#######",
+  "~~~~~~~~....oo.....#####",
+  "#~~~~~~~~...........####",
+  "##~~~~~~~..........~~~~~",
+  "##~~~~~~~.o.o###...~~~~#",
+  "###~~~~~~~o.o.#...~~~~##",
+  "####~~~~~~o......~~~~~##",
+  "#####~~~~~oo.....~~~####",
+  "#####~~~~~~..~~~.~~#####"
+ ],
+ "sol_zones": {
+  "pied du sentier": [
+   6,
+   2
+  ],
+  "grève devant les maisons": [
+   11,
+   4
+  ],
+  "maison de Tanguy": [
+   7,
+   3
+  ],
+  "rond de cendres": [
+   13,
+   10
+  ],
+  "barque de Tanguy": [
+   7,
+   6
+  ],
+  "ponton": [
+   16,
+   11
+  ],
+  "bout du ponton": [
+   16,
+   15
+  ],
+  "bord de l'eau": [
+   9,
+   8
+  ],
+  "barque à l'eau": [
+   9,
+   11
+  ],
+  "rochers de l'est": [
+   18,
+   9
+  ]
+ },
+ "sol_objets": [
+  {
+   "nom": "bûcher de Tanguy",
+   "genre": "feu",
+   "case": [
+    12,
+    8
+   ],
+   "etat": "éteint",
+   "taille": [
+    3,
+    3
+   ],
+   "note": "des os, une boucle de ceinture, un lambeau de peau marqué de trois traits",
+   "peint": true
+  },
+  {
+   "nom": "caisses du ponton",
+   "genre": "caisse",
+   "case": [
+    16,
+    10
+   ],
+   "peint": true
+  },
+  {
+   "nom": "longue barque à l'ouest",
+   "genre": "barque",
+   "case": [
+    6,
+    5
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  },
+  {
+   "nom": "barque à flot",
+   "genre": "barque",
+   "case": [
+    10,
+    11
+   ],
+   "taille": [
+    3,
+    4
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  },
+  {
+   "nom": "barque tirée au sec",
+   "genre": "barque",
+   "case": [
+    11,
+    5
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  },
+  {
+   "nom": "fagots et filets sur un chevalet",
+   "genre": "tas de bois",
+   "case": [
+    11,
+    8
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  }
+ ],
+ "sol_decor": [
+  {
+   "nom": "petite maison de pierre, la plus à l'ouest, une lanterne à la porte",
+   "cases": [
+    [
+     0,
+     2,
+     3,
+     6
+    ]
+   ],
+   "note": "la maison de Tanguy et de Soazig"
+  },
+  {
+   "nom": "grande maison de pierre au toit d'ardoise",
+   "cases": [
+    [
+     5,
+     0,
+     10,
+     2
+    ]
+   ],
+   "note": "des pêcheurs qui ne sortent pas ce soir"
+  },
+  {
+   "nom": "maison de pierre à l'est, cheminée carrée",
+   "cases": [
+    [
+     12,
+     0,
+     16,
+     3
+    ]
+   ]
+  },
+  {
+   "nom": "mur de pierres sèches qui ferme le hameau au nord",
+   "cases": [
+    [
+     7,
+     0,
+     15,
+     1
+    ]
+   ],
+   "note": "on ne passe pas par là"
+  },
+  {
+   "nom": "paniers d'osier et tonneaux empilés entre deux maisons",
+   "cases": [
+    [
+     8,
+     2,
+     10,
+     3
+    ]
+   ],
+   "note": "on peut grimper dessus ou s'y cacher"
+  },
+  {
+   "nom": "barque tirée au sec, au milieu de la grève",
+   "cases": [
+    [
+     11,
+     5,
+     12,
+     8
+    ]
+   ],
+   "note": "on peut monter dedans"
+  },
+  {
+   "nom": "longue barque à l'ouest, la proue vers la mer",
+   "cases": [
+    [
+     6,
+     5,
+     8,
+     6
+    ]
+   ],
+   "note": "la barque de Tanguy : le douzième noyé y est couché sous une bâche"
+  },
+  {
+   "nom": "fagots et filets sur un chevalet",
+   "cases": [
+    [
+     11,
+     8,
+     12,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "grand rond de pierres noirci, des cendres au milieu",
+   "cases": [
+    [
+     12,
+     10,
+     14,
+     12
+    ]
+   ],
+   "note": "le bûcher de Tanguy : des os et des cendres"
+  },
+  {
+   "nom": "casier à homards et bouée de verre",
+   "cases": [
+    [
+     4,
+     10,
+     5,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "carapace rouge d'un homard géant, clouée à plat sur le sable",
+   "cases": [
+    [
+     7,
+     2,
+     8,
+     2
+    ]
+   ],
+   "note": "un trophée des pêcheurs"
+  },
+  {
+   "nom": "ponton de bois sur pilotis, vers le sud-est",
+   "cases": [
+    [
+     15,
+     10,
+     17,
+     15
+    ]
+   ],
+   "note": "glissant ; l'eau est profonde au bout"
+  },
+  {
+   "nom": "caisses et nasses au pied du ponton",
+   "cases": [
+    [
+     16,
+     10,
+     16,
+     10
+    ]
+   ]
+  },
+  {
+   "nom": "barque à flot, amarrée au bord",
+   "cases": [
+    [
+     10,
+     11,
+     12,
+     14
+    ]
+   ],
+   "note": "prête à partir"
+  },
+  {
+   "nom": "grève de sable gris bordée de galets",
+   "cases": [
+    [
+     3,
+     2,
+     18,
+     13
+    ]
+   ]
+  },
+  {
+   "nom": "gros rochers sombres, à l'est et au sud-ouest",
+   "cases": [
+    [
+     0,
+     7,
+     4,
+     15
+    ],
+    [
+     16,
+     0,
+     23,
+     7
+    ]
+   ],
+   "note": "infranchissables"
+  },
+  {
+   "nom": "la mer",
+   "cases": [
+    [
+     0,
+     6,
+     9,
+     15
+    ],
+    [
+     17,
+     11,
+     23,
+     15
+    ]
+   ],
+   "note": "on peut y nager"
+  },
+  {
+   "nom": "herbe et sentier au-dessus du hameau",
+   "cases": [
+    [
+     0,
+     0,
+     4,
+     1
+    ]
+   ],
+   "note": "le sentier vient de Brumesel et descend par l'ouest"
   }
  ]
 }

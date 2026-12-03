@@ -239,6 +239,20 @@
     13
    ],
    "note": "au fond de la crypte, les gargouilles crachent des fléchettes quand on marche sur cette dalle (indice : les becs des gargouilles sont noircis, des fléchettes rouillées traînent au sol)"
+  },
+  {
+   "nom": "énorme cloche de bronze verdie",
+   "genre": "cloche",
+   "case": [
+    11,
+    8
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
   }
  ]
 }

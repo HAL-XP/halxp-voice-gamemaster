@@ -339,6 +339,20 @@
    ],
    "etat": "éteinte",
    "peint": true
+  },
+  {
+   "nom": "tombeaux des moines",
+   "genre": "tombeau",
+   "case": [
+    4,
+    11
+   ],
+   "taille": [
+    6,
+    2
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
   }
  ]
 }

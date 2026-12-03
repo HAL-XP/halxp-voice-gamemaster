@@ -376,6 +376,20 @@
     8
    ],
    "note": "qui a ramassé les offrandes garde le chemin : une fosse à pieux sous une croûte de sel, devant le coffre (indice : des traces de pas qui la contournent toutes)"
+  },
+  {
+   "nom": "treuil de bois à manivelle",
+   "genre": "treuil",
+   "case": [
+    3,
+    10
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
   }
  ]
 }

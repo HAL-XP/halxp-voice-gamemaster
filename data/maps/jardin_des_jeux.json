@@ -258,5 +258,159 @@
    ],
    "peint": true
   }
+ ],
+ "sol": [
+  [
+   -0.1074,
+   0.6758
+  ],
+  [
+   0.6491,
+   -0.0742
+  ],
+  [
+   1.1283,
+   0.457
+  ],
+  [
+   0.3717,
+   1.207
+  ]
+ ],
+ "sol_grille": [
+  "#######..#..############",
+  "####..#..#...###########",
+  "##.....##.......o##..###",
+  "#.##.............#.#.###",
+  "#.####..............#...",
+  "#.####.............##...",
+  ".####..................#",
+  "##...................#.#",
+  ".##.................##.#",
+  "#######.........#...###.",
+  "#######.............###.",
+  "######...............###",
+  "######...............###",
+  "####...............#####",
+  "#####...###....#..#..###",
+  "######..##........######"
+ ],
+ "sol_zones": {
+  "porte du jardin": [
+   5,
+   14
+  ],
+  "allée centrale": [
+   7,
+   12
+  ],
+  "devant les coffres": [
+   15,
+   3
+  ],
+  "coffre de l'aube": [
+   7,
+   1
+  ],
+  "coffre du midi": [
+   15,
+   3
+  ],
+  "coffre du crépuscule": [
+   16,
+   10
+  ],
+  "banc de Pampre": [
+   17,
+   12
+  ],
+  "allée de l'ouest": [
+   5,
+   2
+  ]
+ },
+ "sol_objets": [
+  {
+   "nom": "coffre de l'aube",
+   "genre": "coffre",
+   "case": [
+    7,
+    0
+   ],
+   "note": "gravé : « La feuille n'est pas ici. » (vrai)"
+  },
+  {
+   "nom": "coffre du midi",
+   "genre": "coffre",
+   "case": [
+    16,
+    2
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "gravé : « La feuille est dans le coffre du crépuscule. » (faux) ; c'est le bon coffre par la logique ; mais Pampre a la feuille dans sa manche",
+   "peint": true
+  },
+  {
+   "nom": "coffre du crépuscule",
+   "genre": "coffre",
+   "case": [
+    18,
+    10
+   ],
+   "note": "gravé : « La feuille est ici. » (faux)",
+   "variante": "c"
+  },
+  {
+   "nom": "ronces de la serrure (aube)",
+   "genre": "aiguille empoisonnée",
+   "case": [
+    7,
+    1
+   ],
+   "note": "indice : des ronces gravées autour de la serrure (Perception 15)"
+  },
+  {
+   "nom": "ronces de la serrure (crépuscule)",
+   "genre": "aiguille empoisonnée",
+   "case": [
+    17,
+    9
+   ],
+   "note": "indice : des ronces gravées autour de la serrure (Perception 15)"
+  },
+  {
+   "nom": "mousse trop verte",
+   "genre": "fosse cachée",
+   "case": [
+    11,
+    7
+   ],
+   "note": "indice : un carré de mousse trop vert au milieu de la pelouse (Investigation 15) ; Pampre rit d'avance"
+  },
+  {
+   "nom": "feuilles en l'air",
+   "genre": "filet piégé",
+   "case": [
+    8,
+    4
+   ],
+   "note": "dans la haie ; indice : des feuilles mortes accrochées en l'air, immobiles (Perception 11)"
+  },
+  {
+   "nom": "banc de Pampre",
+   "genre": "banc",
+   "case": [
+    17,
+    13
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  }
  ]
 }

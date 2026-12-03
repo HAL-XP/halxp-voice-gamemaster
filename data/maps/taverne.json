@@ -478,6 +478,51 @@
    "dx": 0.3,
    "dy": 0.3,
    "variante": "c"
+  },
+  {
+   "nom": "lanterne murale de la porte",
+   "genre": "lanterne murale",
+   "case": [
+    7,
+    4
+   ],
+   "peint": true,
+   "dx": -0.47,
+   "dy": -0.75
+  },
+  {
+   "nom": "lanterne murale du fond",
+   "genre": "lanterne murale",
+   "case": [
+    14,
+    4
+   ],
+   "peint": true,
+   "dx": 0.2,
+   "dy": -0.75
+  },
+  {
+   "nom": "lanterne murale de l'ouest",
+   "genre": "lanterne murale",
+   "case": [
+    2,
+    7
+   ],
+   "peint": true,
+   "dx": 0.0,
+   "dy": -0.23
+  },
+  {
+   "nom": "lanterne murale de l'est",
+   "genre": "lanterne murale",
+   "case": [
+    21,
+    9
+   ],
+   "peint": true,
+   "dx": -0.1,
+   "dy": 0.4
   }
- ]
+ ],
+ "lampes": true
 }

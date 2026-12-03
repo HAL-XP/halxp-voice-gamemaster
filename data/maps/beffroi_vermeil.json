@@ -222,6 +222,34 @@
    ],
    "etat": "éteinte",
    "peint": true
+  },
+  {
+   "nom": "grosse cloche de bronze",
+   "genre": "cloche",
+   "case": [
+    11,
+    4
+   ],
+   "taille": [
+    2,
+    4
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
+  },
+  {
+   "nom": "treuil des poids et sa conduite",
+   "genre": "treuil",
+   "case": [
+    5,
+    10
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
   }
  ]
 }

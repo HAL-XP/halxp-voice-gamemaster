@@ -348,6 +348,20 @@
    ],
    "note": "au fond de la niche du nord-est, sous la neige : ce que les sonneurs de cor gardaient là-haut pour les nuits de tempête",
    "cache": true
+  },
+  {
+   "nom": "pierre levée gravée",
+   "genre": "pierre levée",
+   "case": [
+    11,
+    9
+   ],
+   "taille": [
+    2,
+    4
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
   }
  ]
 }

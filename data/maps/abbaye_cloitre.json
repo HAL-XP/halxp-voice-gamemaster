@@ -35,8 +35,8 @@
    4
   ],
   "porte du scriptorium": [
-   6,
-   4
+   4,
+   7
   ],
   "salle du chapitre": [
    4,
@@ -63,8 +63,8 @@
    4
   ],
   "porte du comptoir": [
-   17,
-   4
+   19,
+   7
   ],
   "porche de l'abbatiale": [
    11,
@@ -88,13 +88,13 @@
   ".##########..##########.",
   ".##########..##########.",
   ".##...#..........#...##.",
-  ".##..................##.",
   ".##...#..........#...##.",
-  ".######..........######.",
+  ".##...#..........#...##.",
+  ".###.##..........##.###.",
   ".##........##........##.",
   ".##...#....##....#...##.",
   ".##...#..........#...##.",
-  ".######..........######.",
+  ".###.##..........##.###.",
   ".##..................##.",
   ".##................#.##.",
   ".##########..##########.",
@@ -168,7 +168,7 @@
    "note": "les moines y marchent sans un mot, les mains dans les manches"
   },
   {
-   "nom": "scriptorium, pièce fermée au nord-ouest, éclairée de chandelles",
+   "nom": "scriptorium, pièce fermée au nord-ouest, sa porte donne sur la salle du chapitre, éclairée de chandelles",
    "cases": [
     [
      3,
@@ -204,7 +204,7 @@
    "note": "la chronique de l'abbaye y est ouverte sur un lutrin ; elle parle de la Cloche Noyée à qui la lit vraiment"
   },
   {
-   "nom": "comptoir du cellérier, petite pièce fermée au nord-est",
+   "nom": "comptoir du cellérier, petite pièce fermée au nord-est, sa porte donne sur le réfectoire",
    "cases": [
     [
      18,
@@ -354,8 +354,8 @@
    "nom": "porte du scriptorium",
    "genre": "porte",
    "case": [
-    6,
-    4
+    4,
+    6
    ]
   },
   {
@@ -471,8 +471,8 @@
    "nom": "porte du comptoir",
    "genre": "porte",
    "case": [
-    17,
-    4
+    19,
+    6
    ],
    "etat": "verrouillée",
    "note": "serrure difficulté 15, ou la clé qu'Anselme porte au cou"
@@ -597,6 +597,20 @@
    ],
    "dx": 0.3,
    "echelle": 0.8
+  },
+  {
+   "nom": "puits rond à margelle de pierre",
+   "genre": "puits",
+   "case": [
+    11,
+    7
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true,
+   "note": "peint sur la carte"
   }
  ]
 }

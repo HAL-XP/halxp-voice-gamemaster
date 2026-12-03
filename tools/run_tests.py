@@ -142,8 +142,12 @@ BROWSER = [
     B("bench/voice_setup_test.py", env={"DND_VOICE_CHOICES": "runtime/test/voix_choix.json"}),
     B("bench/adventure_picker_test.py"),
     B("bench/phone_play_test.py"),
+    B("bench/phone_fight_test.py"),
     B("bench/wall_aim_test.py"),
     B("bench/moving_area_aim_test.py"),
+    B("bench/reach_thing_test.py"),
+    B("bench/floor_grid_test.py", env={"DND_FLOOR": "1"}),
+    B("bench/calage_test.py"),
     B("bench/temp_hp_test.py"),
     B("bench/things_test.py", script="bench/things_script.txt"),
     B("bench/turn_dock_test.py"),
@@ -161,6 +165,9 @@ BROWSER = [
     B("tools/test_leap_e2e.py", script="tools/test_leap_script.txt", chars=E2E),
     B("tools/test_climb_e2e.py", script="tools/test_climb_script.txt", chars=E2E),
     B("tools/test_shove_e2e.py", script="tools/test_shove_script.txt", chars=E2E),
+    B("tools/test_opportunity_e2e.py", script="tools/test_opportunity_script.txt", chars=E2E),
+    B("tools/test_sneak_e2e.py", script="tools/test_sneak_script.txt", chars=E2E),
+    B("tools/test_lights_e2e.py", script="tools/test_lights_script.txt", chars=E2E),
     B("tools/test_music_e2e.py", script="tools/test_music_script.txt", chars=E2E),          # Settings → Music is being redesigned (30 Nov): a failure here may be that work
 ]
 
