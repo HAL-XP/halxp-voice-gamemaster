@@ -31,7 +31,7 @@ The truth: for three moons, the sea returns to Hallowed Bay drowned men marked o
 
 ## Places (identifiers for `lieu`)
 
-`village`, `taverne` (Mistsalt, already known), `route_cotiere`, `baie_sacree`, `ruines_temple`, `crique_promontoire`
+`village`, `taverne` (Mistsalt, already known), `route_cotiere`, `baie_sacree`, `maisons_baie` (inside the three houses on the shore: one goes in by their doors; Tanguy's sixty gold pieces are under his bed), `ruines_temple`, `crique_promontoire`
 
 ## The World Map and Journey
 

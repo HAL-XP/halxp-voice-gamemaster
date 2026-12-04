@@ -22,7 +22,7 @@ Independent project, not affiliated with Wizards of the Coast.
 follows a script (recorded voices); the map, the figurines, the 3D dice, the fog, the light and the trap are the real table's.
 Install it (below) to play with the real AI game master. Also in French: **[jouer la démo en français](https://hal-xp.github.io/halxp-voice-gamemaster/play/?lang=fr)**.
 
-🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: [0.7.0](https://github.com/HAL-XP/halxp-voice-gamemaster/releases/tag/v0.7.0): enemies strike when you leave their reach, sneaking, map props in 3D, painted things you can use, lights you can put out).
+🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: [0.8.0](https://github.com/HAL-XP/halxp-voice-gamemaster/releases/tag/v0.8.0): *The Ember Beneath* up to chapter 16, advantage and rests held by the table, houses you can walk into, a game master that talks less).
 
 💬 **Questions, ideas, play reports**: [Discussions](https://github.com/HAL-XP/halxp-voice-gamemaster/discussions). Bugs go in Issues.
 
@@ -62,17 +62,23 @@ with a flick of the finger.
 - **The Ember Beneath, Chapter 8: The Root Labyrinth** (chapter, levels 8-9): A tree that has forgotten why it walks, and four gates of roots under the earth.
 - **The Ember Beneath, Chapter 9: The Heartwood** (chapter, levels 9-10): Smoke above the trees, and the wolf's hour drawing near.
 - **The Ember Beneath, Chapter 10: The Still Garden** (chapter, levels 10-11): The last night of walking, and a winged shadow above the bells.
+- **The Ember Beneath, Chapter 11: The Bridges of Meltbrow** (chapter, levels 11-12): A forge town clinging to a lava flow, a contest on chain bridges, and a giant rising out of the lava.
+- **The Ember Beneath, Chapter 12: The Glass Desert** (chapter, levels 12-13): A desert where the sand has turned to glass, and where reflections cannot lie.
+- **The Ember Beneath, Chapter 13: The City of the Azers** (chapter, levels 13-14): Under a volcano, a thousand hammers ringing like a heart, and an army of bronze about to go to war.
+- **The Ember Beneath, Chapter 14: The Master's Crater** (chapter, levels 14-15): At the bottom of a crater, a god's skeleton, a stone hand as big as a square, and a dragoness who is bored.
+- **The Ember Beneath, Chapter 15: Ignar's Court** (chapter, levels 15-16): A banquet of fire giants in the ribcage of a god who fell a thousand years ago, and a king wearing a crown that is too small.
+- **The Ember Beneath, Chapter 16: The Ashen Crown** (chapter, levels 16-17): A lake of lava beneath a god's stone heart, a chained child, and an iron crown that was never her size.
 - **The Three Waves, Chapter 1: Ashes of the Bay** (chapter, levels 2-3): Letters, one same seal, and a road along the cliff.
 - **The Three Waves, Chapter 2: The Abbey's Silence** (chapter, levels 3-6): An abbey where no one speaks, and a bell tower that never had a bell.
 - **The Three Waves, Chapter 3: The Salt Fair** (chapter, levels 4-7): In the middle of the square is a well whose name no one speaks.
 - **The Three Waves, Chapter 4: The Song of the Bald Mountains** (chapter, levels 5-8): Up there, everyone hums the same tune, and no one sings its words.
 - **The Three Waves, Chapter 5: The Provost's Debt** (chapter, levels 6-9): Tonight in Port Lumen, the lamplighters are putting the lamps out.
 
-*The Ember Beneath* is a campaign for levels 1 to 20: its first ten chapters (levels 1 to 10) are here, the rest is coming.
+*The Ember Beneath* is a campaign for levels 1 to 20: its first sixteen chapters (levels 1 to 17) are here, the rest is coming.
 
 ## What you get
 
-- Original adventures (above): six one-shots for levels 1 to 17, *The Ember Beneath* (ten chapters so far, levels 1 to 10, of a
+- Original adventures (above): six one-shots for levels 1 to 17, *The Ember Beneath* (sixteen chapters so far, levels 1 to 17, of a
   campaign that goes to 20) and *The Three Waves* (five chapters).
 - About twenty painted battle maps with objects to use (doors, chests, levers, braziers…), a world map and travel between places.
 - Guided character creation on the SRD options, level-ups, inventory, spells, a painted portrait and a 3D figurine made from a few

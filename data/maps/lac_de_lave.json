@@ -1,0 +1,135 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_lac_de_lave.jpg",
+ "sombre": true,
+ "arrivee": "rive ouest",
+ "description": "Le lac de lave sous le cœur du dieu, vu de haut : une caverne remplie de lave ; au milieu, une île de roche noire avec une enclume de fer qui sert d'autel ; deux ponts de planches pendus à des chaînes vers la rive ouest (où arrive la rampe) et la rive est (où une petite grotte brille d'or) ; au-dessus du lac, au nord, le cœur de pierre du dieu, immense, fendu, suspendu à des veines de métal, qui bat une fois par minute.",
+ "zones": {
+  "rive ouest": [
+   1,
+   8
+  ],
+  "pont de l'ouest": [
+   5,
+   8
+  ],
+  "île": [
+   10,
+   10
+  ],
+  "autel": [
+   11,
+   8
+  ],
+  "pont de l'est": [
+   17,
+   8
+  ],
+  "rive est": [
+   20,
+   9
+  ],
+  "grotte du roi": [
+   22,
+   7
+  ],
+  "sous le cœur": [
+   12,
+   6
+  ]
+ },
+ "grille": [
+  "xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxx###",
+  "xxxxxxxxxxxxxxxxxxxxx###",
+  "xxxxxxxxxxxxxxxxxxxx....",
+  "...xxxxxx......xxxxx....",
+  "...xxxxxx.oooo.xxxxx....",
+  "...........oo...........",
+  "...xxxxxx......xxxxx....",
+  "...xxxxxx......xxxxx....",
+  "...xxxxxx......xxxxx....",
+  "xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "decor": [
+  {
+   "nom": "le cœur de pierre du dieu, fendu, suspendu à des veines de métal",
+   "cases": [
+    [
+     9,
+     0,
+     14,
+     4
+    ]
+   ],
+   "note": "il bat une fois par minute : sauvegarde de Force 15 ou À terre, éclats de pierre dessous (2d10)"
+  },
+  {
+   "nom": "lac de lave",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     5
+    ],
+    [
+     0,
+     12,
+     23,
+     15
+    ]
+   ],
+   "note": "10d10 de feu ; Ignar y marche jusqu'aux genoux"
+  },
+  {
+   "nom": "ponts de planches pendus à des chaînes",
+   "cases": [
+    [
+     3,
+     8,
+     8,
+     8
+    ],
+    [
+     15,
+     8,
+     20,
+     8
+    ]
+   ],
+   "note": "ils balancent (Acrobaties 15) ; un élémentaire de feu peut les brûler en un round"
+  },
+  {
+   "nom": "enclume-autel, des chaînes",
+   "cases": [
+    [
+     10,
+     7,
+     13,
+     8
+    ]
+   ],
+   "note": "Escarbille y est enchaînée ; briser les chaînes : Force 20"
+  },
+  {
+   "nom": "grotte du roi",
+   "cases": [
+    [
+     21,
+     5,
+     23,
+     9
+    ]
+   ],
+   "note": "le trésor d'Ignar brille dans le noir"
+  }
+ ],
+ "objets": []
+}

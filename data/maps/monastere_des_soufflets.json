@@ -1,0 +1,216 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_monastere_des_soufflets.jpg",
+ "sombre": true,
+ "arrivee": "portail",
+ "description": "Le Monastère des Soufflets, vu de haut, toits ôtés, au crépuscule : une cour carrée de dalles de basalte fermée d'un mur épais, le portail au sud-ouest, une tour trapue à chaque coin, un soufflet de forge géant au milieu de chaque côté, avec son grand levier ; les cellules des moines au nord, le réfectoire au sud-est ; au centre, sous une charpente de cuivre ouverte, l'enclume d'Ardéon, un bloc de fer noir grand comme un lit sur un foyer de cendres froides, et devant elle, sur un socle, la statue de pierre noire du gardien, un marteau à la main.",
+ "zones": {
+  "portail": [
+   7,
+   14
+  ],
+  "cour": [
+   8,
+   11
+  ],
+  "devant l'enclume": [
+   12,
+   10
+  ],
+  "foyer de l'enclume": [
+   11,
+   6
+  ],
+  "socle du gardien": [
+   11,
+   13
+  ],
+  "soufflet du nord": [
+   10,
+   3
+  ],
+  "soufflet de l'ouest": [
+   3,
+   10
+  ],
+  "soufflet de l'est": [
+   19,
+   10
+  ],
+  "cellules des moines": [
+   6,
+   2
+  ],
+  "cellules de l'est": [
+   16,
+   2
+  ],
+  "réfectoire": [
+   17,
+   12
+  ]
+ },
+ "grille": [
+  "########################",
+  "####.......oo.......####",
+  "####.......oo.......####",
+  "####.......oo.......####",
+  "#..........oo..........#",
+  "#..........oo..........#",
+  "#.oooo....oooo....oooo.#",
+  "#oooooo...####...oooooo#",
+  "#oooooo...####...oooooo#",
+  "#.oooo....oooo....oooo.#",
+  "#......................#",
+  "#......................#",
+  "####.......oo.......####",
+  "####.......oo...ooo.####",
+  "####.......oo...ooo.####",
+  "######...###############"
+ ],
+ "decor": [
+  {
+   "nom": "l'enclume d'Ardéon sur son foyer de cendres",
+   "cases": [
+    [
+     10,
+     7,
+     13,
+     8
+    ]
+   ],
+   "note": "un bloc de fer noir grand comme un lit, froid depuis mille ans ; le gardien veille"
+  },
+  {
+   "nom": "soufflets géants de cuir et de bois",
+   "cases": [
+    [
+     11,
+     1,
+     12,
+     5
+    ],
+    [
+     1,
+     6,
+     6,
+     9
+    ],
+    [
+     17,
+     6,
+     22,
+     9
+    ]
+   ],
+   "note": "on les actionne avec leur grand levier ; l'ordre : est, ouest, nord"
+  },
+  {
+   "nom": "statue de pierre noire du gardien, un marteau à la main",
+   "cases": [
+    [
+     11,
+     11,
+     12,
+     14
+    ]
+   ],
+   "note": "le golem de pierre ; il se réveille si l'on touche l'enclume sans le feu du dieu"
+  },
+  {
+   "nom": "cellules des moines",
+   "cases": [
+    [
+     4,
+     1,
+     9,
+     2
+    ],
+    [
+     14,
+     1,
+     19,
+     2
+    ]
+   ],
+   "note": "des nattes de paille, des chandelles"
+  },
+  {
+   "nom": "tours trapues",
+   "cases": [
+    [
+     0,
+     0,
+     3,
+     3
+    ],
+    [
+     20,
+     0,
+     23,
+     3
+    ],
+    [
+     0,
+     12,
+     3,
+     15
+    ],
+    [
+     20,
+     12,
+     23,
+     15
+    ]
+   ]
+  },
+  {
+   "nom": "réfectoire, une théière",
+   "cases": [
+    [
+     15,
+     12,
+     19,
+     14
+    ]
+   ],
+   "note": "Velours y prend le thé"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "soufflet de l'est",
+   "genre": "levier",
+   "case": [
+    22,
+    7
+   ],
+   "etat": "levé",
+   "echelle": 0.8,
+   "note": "le levier du soufflet de l'est : le premier, « le matin se lève »"
+  },
+  {
+   "nom": "soufflet de l'ouest",
+   "genre": "levier",
+   "case": [
+    1,
+    7
+   ],
+   "etat": "levé",
+   "echelle": 0.8,
+   "note": "le levier du soufflet de l'ouest : le deuxième, « le soir s'apaise »"
+  },
+  {
+   "nom": "soufflet du nord",
+   "genre": "levier",
+   "case": [
+    12,
+    1
+   ],
+   "etat": "levé",
+   "echelle": 0.8,
+   "note": "le levier du soufflet du nord : le dernier, « la nuit garde »"
+  }
+ ]
+}

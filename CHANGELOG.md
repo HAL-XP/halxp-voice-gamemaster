@@ -2,6 +2,37 @@
 
 Newest first. Each entry is also a release on GitHub (Releases, on the right of the repository page).
 
+## 0.8.0 — 4 December 2026
+
+### Adventures
+- ***The Ember Beneath*, chapters 11 to 16** (levels 11 to 17): the climb into the Ashen Heights and the forge town on its lava flow,
+  the glass desert where reflections tell the truth, the city of the azers under their volcano, the crater where a god's skeleton
+  lies, the fire giants' court in its ribcage, and the lava lake under the god's stone heart. A region map to travel by stages, and
+  nine new battle maps painted from above with their traps (a rolling iron sphere, a fire-breathing statue), levers and locked doors.
+- **Houses you can walk into**: the three stone houses of the bay in *The Three Waves* open onto a map of their inside; a door on the
+  map offers Enter and Leave.
+
+### The rules, held by the table
+- **Advantage and Disadvantage from the rules** are worked out for each attack (the attacker's and the target's conditions, a prone
+  target near or far, an enemy next to an archer, long range; both cancel out), shown over the map and thrown with the dice.
+- An attack out of reach or out of sight does not leave; hit points stay between 0 and the maximum.
+- **Rests**: when the game master grants one, the table does it (hit points, spell slots, death saves, a level of Exhaustion, a
+  warlock's pact slots).
+- **A roll thrown twice counts once**: a second throw for a request already answered (the first one still on its way while the
+  game master speaks), or an initiative when the fight already has it, is refused with a message; the game master never hears it.
+- A spell that lasts but whose area only picks its targets (Dragon's Breath, Fear, Sleep, Hypnotic Pattern…) no longer leaves its
+  area on the map.
+
+### The game master
+- **Talks less**: one to five lines a reply, a search told in one sentence (what is found goes into the bag), the end of a fight in
+  two; the table counts each reply and tells the game master when one ran long.
+
+### The map and the screen
+- **Painted things that change**: a table knocked over, a barrel broken, a statue toppled no longer shows its painting under its
+  new state.
+- **Laptop screens**: the history beside the map ends where the map ends, and the bar under the map runs the whole width, so the text
+  field has its room; nothing overlaps from 1280×720 to 1920×1080.
+
 ## 0.7.0 — 3 December 2026
 
 ### Fights

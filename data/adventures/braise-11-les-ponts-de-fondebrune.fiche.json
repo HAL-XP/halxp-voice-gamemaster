@@ -1,0 +1,20 @@
+{
+ "accroche": "Une ville-forge accrochée à une coulée de lave, un concours sur des ponts de chaînes, et un géant qui sort de la lave.",
+ "resume": "Premier chapitre du troisième tier de la campagne de la Braise, à jouer après « Le Jardin Immobile ». Le groupe monte dans les Hautes-Cendres jusqu'à Fondebrune, la ville des fondeurs. Pour trouver le chemin de la Couronne de Cendre, il faut gagner le Sceau des Fondeurs : un concours de forge, une course sur des ponts au-dessus de la lave, un duel d'honneur. Et le fils du roi des géants vient chercher son tribut.",
+ "duree": "Deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  11,
+  12
+ ],
+ "ambiance": [
+  "Ville",
+  "Feu",
+  "Campagne"
+ ],
+ "image": "aventure_braise-11-les-ponts-de-fondebrune.jpg",
+ "cadrage": "50% 50%"
+}

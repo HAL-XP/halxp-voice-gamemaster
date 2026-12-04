@@ -31,7 +31,7 @@ La vérité : depuis trois lunes, la mer rend à Baie-Sacrée des noyés marqué
 
 ## Lieux (identifiants pour `lieu`)
 
-`village`, `taverne` (Brumesel, déjà connus), `route_cotiere`, `baie_sacree`, `ruines_temple`, `crique_promontoire`
+`village`, `taverne` (Brumesel, déjà connus), `route_cotiere`, `baie_sacree`, `maisons_baie` (l'intérieur des trois maisons de la grève : on y entre par leurs portes ; les soixante pièces d'or de Tanguy sont sous son lit), `ruines_temple`, `crique_promontoire`
 
 ## La carte du monde et le voyage
 

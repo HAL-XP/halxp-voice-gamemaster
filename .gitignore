@@ -54,6 +54,11 @@ data/tables/
 
 data/voix_choix.json
 
+# the plans of the family's bastions (server/bastion_map.py): the family's, like the sheets
+data/bastions/
+data/essai/bastions/
+web/art/bastions/
+
 # the players' own data
 data/characters/
 data/campaigns/

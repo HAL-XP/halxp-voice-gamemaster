@@ -1,0 +1,242 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_ponts_de_fondebrune.jpg",
+ "sombre": true,
+ "arrivee": "terrasse nord-ouest",
+ "description": "Les ponts de Fondebrune, vus de haut, au crépuscule : une gorge où coule du nord au sud un chenal de lave vive ; de chaque côté, des terrasses de pierre noire, des forges au nord, quelques marches qui séparent la terrasse haute de la basse, une cloche de bronze à chaque coin ; deux ponts de planches pendus à des chaînes enjambent la lave, au nord et au sud, et au milieu, au-dessus de la lave, une plateforme ronde pendue à six chaînes, reliée à chaque rive par une passerelle étroite : on y fait les duels.",
+ "zones": {
+  "terrasse nord-ouest": [
+   4,
+   3
+  ],
+  "terrasse sud-ouest": [
+   4,
+   12
+  ],
+  "terrasse nord-est": [
+   19,
+   3
+  ],
+  "terrasse sud-est": [
+   19,
+   12
+  ],
+  "pont du nord": [
+   11,
+   3
+  ],
+  "pont du sud": [
+   11,
+   12
+  ],
+  "plateforme des duels": [
+   11,
+   8
+  ],
+  "passerelle ouest": [
+   8,
+   8
+  ],
+  "passerelle est": [
+   15,
+   8
+  ],
+  "forges de l'ouest": [
+   5,
+   2
+  ],
+  "forges de l'est": [
+   18,
+   2
+  ],
+  "escalier de l'ouest": [
+   6,
+   5
+  ],
+  "escalier de l'est": [
+   17,
+   5
+  ]
+ },
+ "grille": [
+  "#..#####.xxxxxx.#####..#",
+  "#o.#####.xxxxxx.#####.o#",
+  "#........xxxxxx........#",
+  "##..............oo....##",
+  "##....ooxxxxxxxxoo....##",
+  "#.....ooxxxxxxxxoo.....#",
+  "#.....ooxxxxxxxxoo.....#",
+  "#.......xx....xx.......#",
+  "##.....................#",
+  "##......xxx..xxx......##",
+  "##.....xxxxxxxxx......##",
+  "#......xxxxxxxxx.......#",
+  "#......................#",
+  "#o....................o#",
+  "#......xxxxxxxxx.......#",
+  "#......xxxxxxxxx.......#"
+ ],
+ "decor": [
+  {
+   "nom": "chenal de lave vive",
+   "cases": [
+    [
+     9,
+     0,
+     14,
+     2
+    ],
+    [
+     8,
+     4,
+     15,
+     11
+    ],
+    [
+     7,
+     14,
+     15,
+     15
+    ]
+   ],
+   "note": "y tomber, c'est 10d10 de feu ; les géants et leurs chiens y marchent"
+  },
+  {
+   "nom": "ponts de planches pendus à des chaînes",
+   "cases": [
+    [
+     8,
+     3,
+     15,
+     3
+    ],
+    [
+     7,
+     12,
+     16,
+     13
+    ]
+   ],
+   "note": "ils balancent : Acrobaties ou Athlétisme difficulté 14, ou demi-vitesse ; la chaleur de la lave monte"
+  },
+  {
+   "nom": "plateforme ronde des duels, pendue à six chaînes",
+   "cases": [
+    [
+     10,
+     7,
+     13,
+     8
+    ],
+    [
+     11,
+     9,
+     12,
+     9
+    ]
+   ],
+   "note": "poussé dehors, on reste pendu aux chaînes : on a perdu le duel"
+  },
+  {
+   "nom": "forges des fondeurs",
+   "cases": [
+    [
+     3,
+     0,
+     7,
+     1
+    ],
+    [
+     16,
+     0,
+     20,
+     1
+    ],
+    [
+     1,
+     3,
+     1,
+     4
+    ],
+    [
+     1,
+     8,
+     1,
+     10
+    ],
+    [
+     22,
+     3,
+     22,
+     4
+    ],
+    [
+     22,
+     9,
+     22,
+     10
+    ]
+   ]
+  },
+  {
+   "nom": "escaliers entre la terrasse haute et la terrasse basse",
+   "cases": [
+    [
+     6,
+     4,
+     7,
+     6
+    ],
+    [
+     16,
+     3,
+     17,
+     6
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "cloche du nord-ouest",
+   "genre": "cloche",
+   "case": [
+    1,
+    1
+   ],
+   "peint": true,
+   "note": "on la sonne pour la course des ponts"
+  },
+  {
+   "nom": "cloche du nord-est",
+   "genre": "cloche",
+   "case": [
+    22,
+    1
+   ],
+   "peint": true,
+   "note": "on la sonne pour la course des ponts"
+  },
+  {
+   "nom": "cloche du sud-ouest",
+   "genre": "cloche",
+   "case": [
+    1,
+    13
+   ],
+   "peint": true,
+   "note": "on la sonne pour la course des ponts"
+  },
+  {
+   "nom": "cloche du sud-est",
+   "genre": "cloche",
+   "case": [
+    22,
+    13
+   ],
+   "peint": true,
+   "note": "on la sonne pour la course des ponts"
+  }
+ ]
+}

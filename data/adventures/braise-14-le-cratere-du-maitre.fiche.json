@@ -1,0 +1,20 @@
+{
+ "accroche": "Au fond d'un cratère, le squelette d'un dieu, une main de pierre grande comme une place, et une dragonne qui s'ennuie.",
+ "resume": "Quatrième chapitre du troisième tier de la campagne de la Braise, à jouer après « La Cité des Azers ». Par la galerie des azers, le groupe arrive au bord du Cratère du Maître, où gît le squelette du dieu. Il faut traverser sa main ouverte, où patrouillent des géants du feu, marchander avec une jeune dragonne rouge, et entrer par l'épaule dans la cour du roi. Le Conseiller Velours, lui, est parti devant.",
+ "duree": "Deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  14,
+  15
+ ],
+ "ambiance": [
+  "Volcan",
+  "Dragon",
+  "Campagne"
+ ],
+ "image": "aventure_braise-14-le-cratere-du-maitre.jpg",
+ "cadrage": "50% 50%"
+}

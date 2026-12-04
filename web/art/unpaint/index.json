@@ -1,0 +1,680 @@
+{
+ "atelier_horloger": {
+  "etabli_de_dame_rouage": {
+   "img": "unpaint/atelier_horloger/etabli_de_dame_rouage.webp",
+   "r": [
+    0.45898,
+    0.18066,
+    0.55924,
+    0.28027
+   ]
+  },
+  "etabli_des_rouages": {
+   "img": "unpaint/atelier_horloger/etabli_des_rouages.webp",
+   "r": [
+    0.58594,
+    0.18457,
+    0.71484,
+    0.28027
+   ]
+  },
+  "le_veilleur_de_bronze": {
+   "img": "unpaint/atelier_horloger/le_veilleur_de_bronze.webp",
+   "r": [
+    0.75977,
+    0.30371,
+    0.86914,
+    0.58105
+   ]
+  }
+ },
+ "beffroi_vermeil": {
+  "caisse_a_outils_du_sonneur": {
+   "img": "unpaint/beffroi_vermeil/caisse_a_outils_du_sonneur.webp",
+   "r": [
+    0.69401,
+    0.56641,
+    0.84701,
+    0.75781
+   ]
+  },
+  "levier_de_l_heure": {
+   "img": "unpaint/beffroi_vermeil/levier_de_l_heure.webp",
+   "r": [
+    0.25195,
+    0.76465,
+    0.28906,
+    0.90137
+   ]
+  }
+ },
+ "camp_des_bucherons": {
+  "table_de_commandement": {
+   "img": "unpaint/camp_des_bucherons/table_de_commandement.webp",
+   "r": [
+    0.45182,
+    0.75293,
+    0.55599,
+    0.90918
+   ]
+  },
+  "tonneau_de_poix": {
+   "img": "unpaint/camp_des_bucherons/tonneau_de_poix.webp",
+   "r": [
+    0.60807,
+    0.61328,
+    0.77865,
+    0.83594
+   ]
+  },
+  "tonneau_de_poix_de_l_est": {
+   "img": "unpaint/camp_des_bucherons/tonneau_de_poix_de_l_est.webp",
+   "r": [
+    0.82878,
+    0.54688,
+    0.93815,
+    0.75488
+   ]
+  },
+  "tonneau_de_poix_du_sud": {
+   "img": "unpaint/camp_des_bucherons/tonneau_de_poix_du_sud.webp",
+   "r": [
+    0.31576,
+    0.86035,
+    0.45964,
+    1.0
+   ]
+  }
+ },
+ "chancellerie": {
+  "statue_de_fondateur_archives_sud": {
+   "img": "unpaint/chancellerie/statue_de_fondateur_archives_sud.webp",
+   "r": [
+    0.07422,
+    0.6875,
+    0.13151,
+    0.80566
+   ]
+  },
+  "statue_de_fondateur_cuisines": {
+   "img": "unpaint/chancellerie/statue_de_fondateur_cuisines.webp",
+   "r": [
+    0.86719,
+    0.7002,
+    0.92969,
+    0.81641
+   ]
+  },
+  "statue_de_fondateur_nord": {
+   "img": "unpaint/chancellerie/statue_de_fondateur_nord.webp",
+   "r": [
+    0.22982,
+    0.11523,
+    0.29297,
+    0.24316
+   ]
+  },
+  "statue_de_fondateur_nord_est": {
+   "img": "unpaint/chancellerie/statue_de_fondateur_nord_est.webp",
+   "r": [
+    0.45833,
+    0.11621,
+    0.52018,
+    0.25098
+   ]
+  },
+  "statue_de_fondateur_ouest": {
+   "img": "unpaint/chancellerie/statue_de_fondateur_ouest.webp",
+   "r": [
+    0.08659,
+    0.27832,
+    0.13151,
+    0.3457
+   ]
+  }
+ },
+ "chaussee_noyee": {
+  "charrette_de_sel": {
+   "img": "unpaint/chaussee_noyee/charrette_de_sel.webp",
+   "r": [
+    0.19401,
+    0.41406,
+    0.37174,
+    0.54883
+   ]
+  }
+ },
+ "chene_qui_dort": {
+  "souche": {
+   "img": "unpaint/chene_qui_dort/souche.webp",
+   "r": [
+    0.34375,
+    0.76465,
+    0.44922,
+    0.90137
+   ]
+  }
+ },
+ "clou_du_ciel": {
+  "banc_du_jardin": {
+   "img": "unpaint/clou_du_ciel/banc_du_jardin.webp",
+   "r": [
+    0.89779,
+    0.50977,
+    0.97852,
+    0.66895
+   ]
+  },
+  "statue_du_genie_de_bronze": {
+   "img": "unpaint/clou_du_ciel/statue_du_genie_de_bronze.webp",
+   "r": [
+    0.76302,
+    0.23242,
+    0.85742,
+    0.37402
+   ]
+  }
+ },
+ "coeur_de_bois": {
+  "racines_du_c_ur": {
+   "img": "unpaint/coeur_de_bois/racines_du_c_ur.webp",
+   "r": [
+    0.46484,
+    0.25098,
+    0.54883,
+    0.37207
+   ]
+  }
+ },
+ "crypte_cimeclaire": {
+  "paille_de_frere_come": {
+   "img": "unpaint/crypte_cimeclaire/paille_de_frere_come.webp",
+   "r": [
+    0.16211,
+    0.30469,
+    0.24154,
+    0.48828
+   ]
+  },
+  "paille_de_frere_lucas": {
+   "img": "unpaint/crypte_cimeclaire/paille_de_frere_lucas.webp",
+   "r": [
+    0.35742,
+    0.30273,
+    0.4375,
+    0.48535
+   ]
+  },
+  "statue_de_mere_sigrune": {
+   "img": "unpaint/crypte_cimeclaire/statue_de_mere_sigrune.webp",
+   "r": [
+    0.69531,
+    0.18652,
+    0.77344,
+    0.37305
+   ]
+  }
+ },
+ "crypte_cloche": {
+  "corde_de_la_cloche": {
+   "img": "unpaint/crypte_cloche/corde_de_la_cloche.webp",
+   "r": [
+    0.44141,
+    0.12988,
+    0.55078,
+    0.42285
+   ]
+  }
+ },
+ "ferme_avalee": {
+  "charrette_cassee": {
+   "img": "unpaint/ferme_avalee/charrette_cassee.webp",
+   "r": [
+    0.32227,
+    0.64844,
+    0.5026,
+    0.80078
+   ]
+  }
+ },
+ "forge_des_compagnons": {
+  "grille_du_grand_foyer": {
+   "img": "unpaint/forge_des_compagnons/grille_du_grand_foyer.webp",
+   "r": [
+    0.42708,
+    0.39062,
+    0.60938,
+    0.67285
+   ]
+  }
+ },
+ "four_abandonne": {
+  "caisse": {
+   "img": "unpaint/four_abandonne/caisse.webp",
+   "r": [
+    0.60938,
+    0.35156,
+    0.67969,
+    0.44727
+   ]
+  },
+  "etageres_de_pots_sud": {
+   "img": "unpaint/four_abandonne/etageres_de_pots_sud.webp",
+   "r": [
+    0.65299,
+    0.79102,
+    0.92578,
+    0.90625
+   ]
+  },
+  "trou_vers_la_galerie": {
+   "img": "unpaint/four_abandonne/trou_vers_la_galerie.webp",
+   "r": [
+    0.15104,
+    0.53809,
+    0.23177,
+    0.65137
+   ]
+  }
+ },
+ "grande_horloge": {
+  "c_ur_de_l_horloge": {
+   "img": "unpaint/grande_horloge/c_ur_de_l_horloge.webp",
+   "r": [
+    0.52995,
+    0.04492,
+    0.63737,
+    0.20605
+   ]
+  }
+ },
+ "gue_du_bois": {
+  "caisse_de_cierges": {
+   "img": "unpaint/gue_du_bois/caisse_de_cierges.webp",
+   "r": [
+    0.14909,
+    0.29492,
+    0.26042,
+    0.44434
+   ]
+  }
+ },
+ "gue_sans_eau": {
+  "chene_de_mere_ecorce": {
+   "img": "unpaint/gue_sans_eau/chene_de_mere_ecorce.webp",
+   "r": [
+    0.72461,
+    0.20312,
+    0.94857,
+    0.48535
+   ]
+  }
+ },
+ "haut_corn": {
+  "table_de_la_chapelle@sol": {
+   "img": "unpaint/haut_corn/table_de_la_chapelle@sol.webp",
+   "r": [
+    0.30339,
+    0.67188,
+    0.45898,
+    0.88086
+   ]
+  },
+  "table_des_anciens@sol": {
+   "img": "unpaint/haut_corn/table_des_anciens@sol.webp",
+   "r": [
+    0.54427,
+    0.68164,
+    0.69792,
+    0.87988
+   ]
+  },
+  "table_des_bergers@sol": {
+   "img": "unpaint/haut_corn/table_des_bergers@sol.webp",
+   "r": [
+    0.3138,
+    0.33496,
+    0.45768,
+    0.52051
+   ]
+  },
+  "table_des_carriers@sol": {
+   "img": "unpaint/haut_corn/table_des_carriers@sol.webp",
+   "r": [
+    0.5293,
+    0.3457,
+    0.67253,
+    0.54102
+   ]
+  },
+  "tonneau_de_cidre@sol": {
+   "img": "unpaint/haut_corn/tonneau_de_cidre@sol.webp",
+   "r": [
+    0.64258,
+    0.25977,
+    0.69857,
+    0.36621
+   ]
+  }
+ },
+ "hotel_de_la_prevote": {
+  "tabouret_de_la_cheminee": {
+   "img": "unpaint/hotel_de_la_prevote/tabouret_de_la_cheminee.webp",
+   "r": [
+    0.4987,
+    0.20801,
+    0.57096,
+    0.34473
+   ]
+  }
+ },
+ "jardin_des_jeux": {
+  "coffre_du_midi@sol": {
+   "img": "unpaint/jardin_des_jeux/coffre_du_midi@sol.webp",
+   "r": [
+    0.46745,
+    0.18262,
+    0.53255,
+    0.29004
+   ]
+  }
+ },
+ "jardin_immobile": {
+  "coffre_de_sinople@sol": {
+   "img": "unpaint/jardin_immobile/coffre_de_sinople@sol.webp",
+   "r": [
+    0.58594,
+    0.66309,
+    0.69401,
+    0.83887
+   ]
+  },
+  "statue_de_bete_cerf@sol": {
+   "img": "unpaint/jardin_immobile/statue_de_bete_cerf@sol.webp",
+   "r": [
+    0.45833,
+    0.76074,
+    0.55924,
+    0.96094
+   ]
+  },
+  "statue_de_bete_creature@sol": {
+   "img": "unpaint/jardin_immobile/statue_de_bete_creature@sol.webp",
+   "r": [
+    0.67773,
+    0.51465,
+    0.73568,
+    0.64062
+   ]
+  },
+  "statue_de_bete_renard@sol": {
+   "img": "unpaint/jardin_immobile/statue_de_bete_renard@sol.webp",
+   "r": [
+    0.1875,
+    0.47363,
+    0.24089,
+    0.60254
+   ]
+  },
+  "trone_de_racines_mortes@sol": {
+   "img": "unpaint/jardin_immobile/trone_de_racines_mortes@sol.webp",
+   "r": [
+    0.55534,
+    0.31543,
+    0.64779,
+    0.50977
+   ]
+  }
+ },
+ "maison_des_cles": {
+  "etabli_de_l_est": {
+   "img": "unpaint/maison_des_cles/etabli_de_l_est.webp",
+   "r": [
+    0.62109,
+    0.41602,
+    0.85352,
+    0.51855
+   ]
+  }
+ },
+ "maisons_baie": {
+  "coffre_des_pecheurs": {
+   "img": "unpaint/maisons_baie/coffre_des_pecheurs.webp",
+   "r": [
+    0.57161,
+    0.35742,
+    0.63737,
+    0.58105
+   ]
+  },
+  "lit_clos_de_tanguy": {
+   "img": "unpaint/maisons_baie/lit_clos_de_tanguy.webp",
+   "r": [
+    0.02539,
+    0.25098,
+    0.11003,
+    0.4248
+   ]
+  },
+  "table_de_tanguy": {
+   "img": "unpaint/maisons_baie/table_de_tanguy.webp",
+   "r": [
+    0.07292,
+    0.45996,
+    0.15234,
+    0.57812
+   ]
+  },
+  "tonneau_d_eau_douce": {
+   "img": "unpaint/maisons_baie/tonneau_d_eau_douce.webp",
+   "r": [
+    0.58594,
+    0.52832,
+    0.63672,
+    0.60352
+   ]
+  },
+  "tonneau_de_sciure": {
+   "img": "unpaint/maisons_baie/tonneau_de_sciure.webp",
+   "r": [
+    0.74479,
+    0.60645,
+    0.80534,
+    0.70117
+   ]
+  },
+  "tonneaux_de_cidre": {
+   "img": "unpaint/maisons_baie/tonneaux_de_cidre.webp",
+   "r": [
+    0.57487,
+    0.16699,
+    0.63542,
+    0.33398
+   ]
+  },
+  "tonneaux_de_saumure": {
+   "img": "unpaint/maisons_baie/tonneaux_de_saumure.webp",
+   "r": [
+    0.86979,
+    0.61523,
+    0.93424,
+    0.76074
+   ]
+  }
+ },
+ "marche_lune_creuse": {
+  "tonneau_de_cidre_de_fee": {
+   "img": "unpaint/marche_lune_creuse/tonneau_de_cidre_de_fee.webp",
+   "r": [
+    0.74935,
+    0.45312,
+    0.80404,
+    0.55566
+   ]
+  }
+ },
+ "monastere_cimeclaire": {
+  "banc_de_la_chapelle_a_droite": {
+   "img": "unpaint/monastere_cimeclaire/banc_de_la_chapelle_a_droite.webp",
+   "r": [
+    0.77865,
+    0.30176,
+    0.88411,
+    0.40039
+   ]
+  }
+ },
+ "oreille_du_titan": {
+  "tresor_de_nebride": {
+   "img": "unpaint/oreille_du_titan/tresor_de_nebride.webp",
+   "r": [
+    0.7806,
+    0.7959,
+    0.91081,
+    0.97754
+   ]
+  }
+ },
+ "paume_du_titan": {
+  "pierre_du_serment": {
+   "img": "unpaint/paume_du_titan/pierre_du_serment.webp",
+   "r": [
+    0.45768,
+    0.3291,
+    0.55339,
+    0.6377
+   ]
+  }
+ },
+ "phare_bas": {
+  "echelle_de_l_etage": {
+   "img": "unpaint/phare_bas/echelle_de_l_etage.webp",
+   "r": [
+    0.60091,
+    0.15332,
+    0.69792,
+    0.41699
+   ]
+  },
+  "trappe_de_la_grotte": {
+   "img": "unpaint/phare_bas/trappe_de_la_grotte.webp",
+   "r": [
+    0.43815,
+    0.44629,
+    0.55143,
+    0.59375
+   ]
+  }
+ },
+ "pont_de_corde": {
+  "tas_de_buches": {
+   "img": "unpaint/pont_de_corde/tas_de_buches.webp",
+   "r": [
+    0.89323,
+    0.64258,
+    0.95573,
+    0.73047
+   ]
+  }
+ },
+ "puits_sans_nom": {
+  "corde_du_seau": {
+   "img": "unpaint/puits_sans_nom/corde_du_seau.webp",
+   "r": [
+    0.4681,
+    0.14062,
+    0.52669,
+    0.48535
+   ]
+  },
+  "echelle_de_la_corniche": {
+   "img": "unpaint/puits_sans_nom/echelle_de_la_corniche.webp",
+   "r": [
+    0.7793,
+    0.4375,
+    0.91276,
+    0.57422
+   ]
+  },
+  "tonneaux_de_saumure": {
+   "img": "unpaint/puits_sans_nom/tonneaux_de_saumure.webp",
+   "r": [
+    0.27995,
+    0.79492,
+    0.42904,
+    0.95605
+   ]
+  }
+ },
+ "quais_d_aube_haute": {
+  "caisse_des_artificiers": {
+   "img": "unpaint/quais_d_aube_haute/caisse_des_artificiers.webp",
+   "r": [
+    0.89974,
+    0.3252,
+    0.94987,
+    0.39648
+   ]
+  },
+  "etal_des_lampions": {
+   "img": "unpaint/quais_d_aube_haute/etal_des_lampions.webp",
+   "r": [
+    0.07487,
+    0.20508,
+    0.21094,
+    0.33984
+   ]
+  },
+  "tonneau_de_poudre": {
+   "img": "unpaint/quais_d_aube_haute/tonneau_de_poudre.webp",
+   "r": [
+    0.8444,
+    0.22754,
+    0.87435,
+    0.39648
+   ]
+  }
+ },
+ "reserve_de_grignote": {
+  "caisse_des_consignes": {
+   "img": "unpaint/reserve_de_grignote/caisse_des_consignes.webp",
+   "r": [
+    0.86393,
+    0.10156,
+    0.95768,
+    0.37207
+   ]
+  },
+  "tonneau_de_vin_de_mures": {
+   "img": "unpaint/reserve_de_grignote/tonneau_de_vin_de_mures.webp",
+   "r": [
+    0.84115,
+    0.39062,
+    0.94206,
+    0.53516
+   ]
+  }
+ },
+ "rues_de_claviere": {
+  "trappe_du_conduit_a_charbon": {
+   "img": "unpaint/rues_de_claviere/trappe_du_conduit_a_charbon.webp",
+   "r": [
+    0.03255,
+    0.86621,
+    0.08854,
+    0.99121
+   ]
+  }
+ },
+ "table_des_etoiles": {
+  "grand_mouton_de_bois": {
+   "img": "unpaint/table_des_etoiles/grand_mouton_de_bois.webp",
+   "r": [
+    0.41927,
+    0.55762,
+    0.60677,
+    0.82617
+   ]
+  }
+ }
+}

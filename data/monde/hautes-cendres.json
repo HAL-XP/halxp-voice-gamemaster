@@ -1,0 +1,167 @@
+{
+ "nom": "Les Hautes-Cendres",
+ "image": "/static/art/monde_hautes_cendres.jpg",
+ "aventures": [
+  "braise-11-les-ponts-de-fondebrune",
+  "braise-12-le-desert-de-verre",
+  "braise-13-la-cite-des-azers",
+  "braise-14-le-cratere-du-maitre",
+  "braise-15-la-cour-d-ignar",
+  "braise-16-la-couronne-de-cendre"
+ ],
+ "lieux": {
+  "pied": {
+   "nom": "Le Pied des Hautes-Cendres",
+   "x": 0.1,
+   "y": 0.82,
+   "genre": "route",
+   "note": "là où la Forêt qui Marche s'est arrêtée : cendre noire, verre, et la route de Fondebrune"
+  },
+  "fondebrune": {
+   "nom": "Fondebrune",
+   "x": 0.35,
+   "y": 0.64,
+   "genre": "ville",
+   "note": "la ville-forge des fondeurs, en terrasses sur une coulée de lave ; ses ponts de chaînes, son marché du verre"
+  },
+  "desert": {
+   "nom": "Le Désert de Verre",
+   "x": 0.51,
+   "y": 0.56,
+   "genre": "danger",
+   "note": "une plaine où la chaleur du dieu tombé a changé le sable en verre ; une tempête de verre pilé souffle l'après-midi"
+  },
+  "monastere": {
+   "nom": "Le Monastère des Soufflets",
+   "x": 0.33,
+   "y": 0.33,
+   "genre": "abbaye",
+   "note": "des moines qui gardent la dernière enclume d'Ardéon ; ils ne guident que les porteurs du Sceau des Fondeurs"
+  },
+  "cratere": {
+   "nom": "Le Cratère du Maître",
+   "x": 0.59,
+   "y": 0.21,
+   "genre": "ruine",
+   "note": "le squelette du dieu couché dans son cratère ; dans sa cage thoracique, la cour des géants du feu"
+  },
+  "volcan": {
+   "nom": "Le Volcan de Cendrine",
+   "x": 0.87,
+   "y": 0.18,
+   "genre": "danger",
+   "note": "un volcan rouge marqué de trois griffes : le repaire d'un jeune dragon rouge"
+  },
+  "azers": {
+   "nom": "La Cité des Azers",
+   "x": 0.83,
+   "y": 0.76,
+   "genre": "ville",
+   "note": "sous un volcan, les ateliers de bronze des azers, qui forgeaient pour le Maître"
+  }
+ },
+ "routes": [
+  {
+   "id": "pied-fondebrune",
+   "de": "pied",
+   "a": "fondebrune",
+   "jours": 2,
+   "genre": "route",
+   "trace": [],
+   "note": "la montée sur la cendre et le verre"
+  },
+  {
+   "id": "fondebrune-desert",
+   "de": "fondebrune",
+   "a": "desert",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [],
+   "note": "jusqu'à la lisière du verre"
+  },
+  {
+   "id": "desert-monastere",
+   "de": "desert",
+   "a": "monastere",
+   "jours": 2,
+   "genre": "sentier",
+   "trace": [],
+   "note": "à travers le verre : sans guide, on s'y perd"
+  },
+  {
+   "id": "monastere-cratere",
+   "de": "monastere",
+   "a": "cratere",
+   "jours": 2,
+   "genre": "sentier",
+   "trace": [],
+   "note": "le col des Soufflets"
+  },
+  {
+   "id": "fondebrune-azers",
+   "de": "fondebrune",
+   "a": "azers",
+   "jours": 2,
+   "genre": "route",
+   "trace": [],
+   "note": "la route des chariots de fer"
+  },
+  {
+   "id": "azers-cratere",
+   "de": "azers",
+   "a": "cratere",
+   "jours": 2,
+   "genre": "sentier",
+   "trace": [],
+   "note": "les galeries des azers sous la cendre"
+  },
+  {
+   "id": "cratere-volcan",
+   "de": "cratere",
+   "a": "volcan",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [],
+   "note": "un sentier de crête vers le volcan rouge"
+  },
+  {
+   "id": "desert-azers",
+   "de": "desert",
+   "a": "azers",
+   "jours": 2,
+   "genre": "sentier",
+   "trace": [],
+   "note": "le bord est du verre"
+  }
+ ],
+ "cartes": {
+  "hautes_cendres": {
+   "nom": "Carte des Hautes-Cendres",
+   "aspect": "une plaque de cuivre gravée par les fondeurs, noircie par la fumée",
+   "lieux": [
+    "pied",
+    "fondebrune",
+    "desert",
+    "monastere",
+    "cratere",
+    "volcan",
+    "azers"
+   ],
+   "routes": [
+    "pied-fondebrune",
+    "fondebrune-desert",
+    "desert-monastere",
+    "monastere-cratere",
+    "fondebrune-azers",
+    "azers-cratere",
+    "cratere-volcan",
+    "desert-azers"
+   ],
+   "note": "Fondebrune, le Désert de Verre, le Monastère des Soufflets, la Cité des Azers sous son volcan, un volcan marqué d'une griffe, et au centre un grand cercle noir : le Cratère du Maître."
+  }
+ },
+ "depart": {
+  "lieu": "pied",
+  "cartes": []
+ }
+}

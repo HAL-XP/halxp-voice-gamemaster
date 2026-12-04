@@ -1,0 +1,223 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_cratere_du_maitre.jpg",
+ "sombre": false,
+ "arrivee": "bord sud du cratère",
+ "description": "Le fond du Cratère du Maître, vu de haut, à l'aube : une plaine de roche noire fendue de crevasses de lave ; à gauche, la main gauche du dieu posée ouverte, une paume de pierre grise avec une fissure rougeoyante au milieu, quatre doigts de pierre longs comme des rues couchés vers l'ouest avec des couloirs entre eux, le pouce vers le sud ; à droite, l'avant-bras qui monte comme une digue vers l'épaule, au nord-est, où une porte de fer noir ferme un tunnel creusé dans la clavicule, et devant elle une statue d'Ignar, la bouche ouverte.",
+ "zones": {
+  "bord sud du cratère": [
+   4,
+   14
+  ],
+  "entre le pouce et l'index": [
+   6,
+   12
+  ],
+  "paume du dieu": [
+   10,
+   6
+  ],
+  "fissure de la paume": [
+   12,
+   8
+  ],
+  "entre les doigts (nord)": [
+   5,
+   5
+  ],
+  "entre les doigts (milieu)": [
+   5,
+   7
+  ],
+  "entre les doigts (sud)": [
+   5,
+   9
+  ],
+  "bout des doigts": [
+   1,
+   7
+  ],
+  "avant-bras": [
+   16,
+   5
+  ],
+  "devant la porte de l'épaule": [
+   20,
+   3
+  ],
+  "tunnel de la clavicule": [
+   20,
+   0
+  ],
+  "fond du cratère, à l'est": [
+   18,
+   10
+  ]
+ },
+ "grille": [
+  ".................###.###",
+  ".................###.###",
+  ".................#######",
+  "..................oo.##.",
+  "....#####oooooo..ooo.##.",
+  ".........ooooooooo...##.",
+  "..#######ooooooo.....##.",
+  ".........ooxxoo......##.",
+  ".########ooxooo.........",
+  ".........oooooo.........",
+  "..########...#..........",
+  "............##..........",
+  "...........##...........",
+  "..........##............",
+  ".........##.............",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "doigts de pierre et de métal du dieu",
+   "cases": [
+    [
+     4,
+     4,
+     8,
+     4
+    ],
+    [
+     2,
+     6,
+     8,
+     6
+    ],
+    [
+     1,
+     8,
+     8,
+     8
+    ],
+    [
+     2,
+     10,
+     9,
+     10
+    ]
+   ],
+   "note": "des murs de trois mètres ; on y grimpe (Athlétisme 13)"
+  },
+  {
+   "nom": "paume du dieu",
+   "cases": [
+    [
+     9,
+     4,
+     14,
+     9
+    ]
+   ],
+   "note": "une place de pierre grise ; la patrouille y dort"
+  },
+  {
+   "nom": "fissure rougeoyante de la paume",
+   "cases": [
+    [
+     11,
+     7,
+     12,
+     8
+    ]
+   ],
+   "note": "l'élémentaire de feu en sort"
+  },
+  {
+   "nom": "pouce du dieu",
+   "cases": [
+    [
+     9,
+     11,
+     13,
+     14
+    ]
+   ],
+   "note": "Hrodgar et Brune y sont assis"
+  },
+  {
+   "nom": "avant-bras, une digue d'os",
+   "cases": [
+    [
+     14,
+     3,
+     19,
+     6
+    ]
+   ],
+   "note": "le chemin de l'épaule"
+  },
+  {
+   "nom": "épaule du dieu",
+   "cases": [
+    [
+     17,
+     0,
+     23,
+     2
+    ]
+   ],
+   "note": "un tunnel creusé dans la clavicule mène à la cour"
+  },
+  {
+   "nom": "statue d'Ignar, la bouche ouverte",
+   "cases": [
+    [
+     21,
+     3,
+     22,
+     7
+    ]
+   ],
+   "note": "le roc vitrifié en éventail devant la porte ; une rune sur sa couronne"
+  },
+  {
+   "nom": "crevasses de lave",
+   "cases": [
+    [
+     8,
+     0,
+     10,
+     3
+    ],
+    [
+     14,
+     9,
+     16,
+     11
+    ]
+   ],
+   "note": "10d10 de feu ; les géants les sautent"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de l'épaule",
+   "genre": "porte",
+   "case": [
+    20,
+    2
+   ],
+   "etat": "verrouillée",
+   "note": "crochetage difficulté 18 ; la clé est au cou de Hrodgar ou de Brune"
+  },
+  {
+   "nom": "statue du roi",
+   "genre": "statue de feu",
+   "case": [
+    20,
+    3
+   ],
+   "source": [
+    21,
+    4
+   ],
+   "note": "indice : le roc vitrifié en éventail devant la porte, une rune sur la couronne de pierre (Perception 10 à côté ; Arcanes 15 ; la gratter désarme)"
+  }
+ ]
+}

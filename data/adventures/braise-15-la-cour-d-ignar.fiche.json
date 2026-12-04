@@ -1,0 +1,20 @@
+{
+ "accroche": "Un banquet de géants du feu dans la cage thoracique d'un dieu tombé il y a mille ans, et un roi qui porte une couronne trop petite.",
+ "resume": "Cinquième chapitre du troisième tier de la campagne de la Braise, à jouer après « Le Cratère du Maître ». Invités au banquet du roi des géants du feu, il faut gagner le droit de parler devant le feu : un bras de fer, une forge, une devinette. Puis demander la couronne. Ce soir, quelqu'un à la table du roi n'est pas celui qu'il prétend être.",
+ "duree": "Deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  15,
+  16
+ ],
+ "ambiance": [
+  "Cour",
+  "Géants",
+  "Campagne"
+ ],
+ "image": "aventure_braise-15-la-cour-d-ignar.jpg",
+ "cadrage": "50% 50%"
+}

@@ -1145,7 +1145,8 @@
    },
    "sauvegarde": "Dextérité",
    "detail": "niveau 1, action, portée 18 m, cube de 6 m de côté, sauvegarde de Dextérité, durée concentration, jusqu'à 1 minute",
-   "effet": "Objets et créatures qui ratent la sauvegarde dans un cube de 6 m sont cernés de lumière : ils ne peuvent plus être invisibles et qui les voit les attaque avec l'avantage."
+   "effet": "Objets et créatures qui ratent la sauvegarde dans un cube de 6 m sont cernés de lumière : ils ne peuvent plus être invisibles et qui les voit les attaque avec l'avantage.",
+   "zone_instant": true
   },
   {
    "nom": "Mains brûlantes",
@@ -1508,7 +1509,8 @@
    },
    "sauvegarde": "Sagesse",
    "detail": "niveau 1, action, portée 18 m, sphère de 1,5 m de rayon, sauvegarde de Sagesse, durée concentration, jusqu'à 1 minute",
-   "effet": "Les créatures choisies dans la zone qui ratent leur sauvegarde sont neutralisées, puis inconscientes si elles ratent la suivante. Réveillées par des dégâts ou secouées ; elfes immunisés."
+   "effet": "Les créatures choisies dans la zone qui ratent leur sauvegarde sont neutralisées, puis inconscientes si elles ratent la suivante. Réveillées par des dégâts ou secouées ; elfes immunisés.",
+   "zone_instant": true
   },
   {
    "nom": "Texte illusoire",
@@ -1654,7 +1656,8 @@
    },
    "sauvegarde": "Charisme",
    "detail": "niveau 2, action, portée 18 m, sphère de 6 m de rayon, sauvegarde de Charisme, durée concentration, jusqu'à 1 minute",
-   "effet": "Chaque humanoïde de la zone qui rate sa sauvegarde, au choix : ne peut plus être charmé ni effrayé, ou devient indifférent envers ceux qu'il combat, jusqu'à ce qu'on blesse lui ou ses alliés."
+   "effet": "Chaque humanoïde de la zone qui rate sa sauvegarde, au choix : ne peut plus être charmé ni effrayé, ou devient indifférent envers ceux qu'il combat, jusqu'à ce qu'on blesse lui ou ses alliés.",
+   "zone_instant": true
   },
   {
    "nom": "Appel de destrier",
@@ -2529,7 +2532,8 @@
    },
    "sauvegarde": "Dextérité",
    "detail": "niveau 2, action bonus, portée contact, cône de 4,5 m, sauvegarde de Dextérité, durée concentration, jusqu'à 1 minute",
-   "effet": "La créature touchée peut, par une action Magie, souffler un cône de 4,5 m : 3d6 dégâts d'acide, froid, feu, foudre ou poison au choix, moitié si sauvegarde réussie."
+   "effet": "La créature touchée peut, par une action Magie, souffler un cône de 4,5 m : 3d6 dégâts d'acide, froid, feu, foudre ou poison au choix, moitié si sauvegarde réussie.",
+   "zone_instant": true
   },
   {
    "nom": "Sphère de feu",
@@ -3171,7 +3175,8 @@
    },
    "sauvegarde": "Sagesse",
    "detail": "niveau 3, action, portée 36 m, cube de 12 m de côté, sauvegarde de Sagesse, durée concentration, jusqu'à 1 minute",
-   "effet": "Jusqu'à six créatures ratant une sauvegarde de Sagesse : vitesse divisée par deux, -2 à la CA et aux sauvegardes de Dex, pas de réaction, action ou action bonus. Sauvegarde à chaque fin de tour."
+   "effet": "Jusqu'à six créatures ratant une sauvegarde de Sagesse : vitesse divisée par deux, -2 à la CA et aux sauvegardes de Dex, pas de réaction, action ou action bonus. Sauvegarde à chaque fin de tour.",
+   "zone_instant": true
   },
   {
    "nom": "Lueur d'espoir",
@@ -3309,7 +3314,8 @@
    },
    "sauvegarde": "Sagesse",
    "detail": "niveau 3, action, portée 36 m, cube de 9 m de côté, sauvegarde de Sagesse, durée concentration, jusqu'à 1 minute",
-   "effet": "Qui voit le motif et rate la sauvegarde est charmé, neutralisé et immobile ; l'effet cesse s'il subit des dégâts ou si un autre le secoue avec une action."
+   "effet": "Qui voit le motif et rate la sauvegarde est charmé, neutralisé et immobile ; l'effet cesse s'il subit des dégâts ou si un autre le secoue avec une action.",
+   "zone_instant": true
   },
   {
    "nom": "Mur de vent",
@@ -3401,7 +3407,8 @@
    },
    "sauvegarde": "Sagesse",
    "detail": "niveau 3, action, portée personnelle, cône de 9 m, sauvegarde de Sagesse, durée concentration, jusqu'à 1 minute",
-   "effet": "Chaque créature qui rate la sauvegarde lâche ce qu'elle tient, est effrayée et fuit en courant ; hors de votre vue en fin de tour, elle retente la sauvegarde pour s'en libérer."
+   "effet": "Chaque créature qui rate la sauvegarde lâche ce qu'elle tient, est effrayée et fuit en courant ; hors de votre vue en fin de tour, elle retente la sauvegarde pour s'en libérer.",
+   "zone_instant": true
   },
   {
    "nom": "Protection contre une énergie",
@@ -3703,7 +3710,8 @@
    },
    "sauvegarde": "Sagesse",
    "detail": "niveau 4, action, portée 27 m, sphère de 3 m de rayon, sauvegarde de Sagesse, durée concentration, jusqu'à 1 minute",
-   "effet": "Les créatures de la zone qui ratent la sauvegarde perdent action bonus et réaction et agissent au hasard (d10 chaque tour : errer, rien, frapper au hasard) ; sauvegarde en fin de tour."
+   "effet": "Les créatures de la zone qui ratent la sauvegarde perdent action bonus et réaction et agissent au hasard (d10 chaque tour : errer, rien, frapper au hasard) ; sauvegarde en fin de tour.",
+   "zone_instant": true
   },
   {
    "nom": "Contrôle de l'eau",
@@ -5416,7 +5424,8 @@
    "degats": "6d8",
    "type": "radiant",
    "detail": "niveau 6, action, portée personnelle, ligne de 18 m, sauvegarde de Constitution, 6d8 radiant, durée concentration, jusqu'à 1 minute",
-   "effet": "Ligne de lumière de 1,5 m sur 18 m : sauvegarde de Constitution ou dégâts radiants et aveuglé jusqu'à votre prochain tour (moitié des dégâts si réussite). Relançable par une action Magie."
+   "effet": "Ligne de lumière de 1,5 m sur 18 m : sauvegarde de Constitution ou dégâts radiants et aveuglé jusqu'à votre prochain tour (moitié des dégâts si réussite). Relançable par une action Magie.",
+   "zone_instant": true
   },
   {
    "nom": "Sphère glaciale",
@@ -6266,7 +6275,8 @@
    "degats": "10d10",
    "type": "psychique",
    "detail": "niveau 9, action, portée 36 m, sphère de 9 m de rayon, sauvegarde de Sagesse, 10d10 psychique, durée concentration, jusqu'à 1 minute",
-   "effet": "Les créatures choisies qui ratent prennent 10d10 psychiques et sont effrayées, puis 5d10 à chaque fin de tour tant qu'elles ratent ; une réussite les libère. Moitié si réussite initiale."
+   "effet": "Les créatures choisies qui ratent prennent 10d10 psychiques et sont effrayées, puis 5d10 à chaque fin de tour tant qu'elles ratent ; une réussite les libère. Moitié si réussite initiale.",
+   "zone_instant": true
   },
   {
    "nom": "Guérison de groupe",

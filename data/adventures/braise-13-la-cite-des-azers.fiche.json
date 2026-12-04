@@ -1,0 +1,20 @@
+{
+ "accroche": "Sous un volcan, mille marteaux qui sonnent comme un cœur, et une armée de bronze qui va partir en guerre.",
+ "resume": "Troisième chapitre du troisième tier de la campagne de la Braise, à jouer après « Le Désert de Verre ». Les azers, qui forgeaient pour le dieu, se réveillent sous leur volcan et préparent une guerre. Ils ne mentent jamais, ils prennent tout au pied de la lettre, et un héraut des géants du feu leur a dit la vérité. Pour les arrêter, il faudra leur en dire une plus grande.",
+ "duree": "Deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  13,
+  14
+ ],
+ "ambiance": [
+  "Souterrain",
+  "Feu",
+  "Campagne"
+ ],
+ "image": "aventure_braise-13-la-cite-des-azers.jpg",
+ "cadrage": "50% 50%"
+}

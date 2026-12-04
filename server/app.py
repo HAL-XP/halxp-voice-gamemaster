@@ -7,6 +7,7 @@ import datetime as dt
 import ipaddress
 import os
 import json
+import random
 import re
 import shutil
 import secrets
@@ -21,7 +22,7 @@ from fastapi import FastAPI, Form, HTTPException, Request, UploadFile, WebSocket
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-from . import floorgrid, opportunity, names, accounts, backup, balance, content, engines, rules, shove, studio, tables, traps, treasure, tts
+from . import bastion, bastion_map, floorgrid, opportunity, names, accounts, backup, balance, content, engines, rules, shove, studio, tables, traps, treasure, tts
 from .brain import Brain, ask as brain_ask
 from .lights import Lights
 from .campaign import Campaigns
@@ -57,7 +58,10 @@ class Table:
         self.busy = asyncio.Lock()
         self.board = Board(DATA, WEB / "art")
         self.board.free = self.free
+        self.board.more_maps = [self.char_dir.parent / "bastions"]          # the plans of this table's bastions
+        self.planning: set[str] = set()          # bastions whose plan is being painted
         self.world = World(DATA / "monde")           # the region map of a campaign: places, roads, journeys by stages
+        self.bastions = bastion.Rules(DATA / "bastion.json") if not self.free else bastion.Rules(DATA / "-")          # a book's rules (DMG 2024): not with the SRD alone
         self.bestiary = Bestiary(*content.books(DATA / "monstres.json", DATA / "monstres_mm.json", free=self.free))
         self.items = Catalog(*content.books(DATA / "objets_magiques.json", DATA / "objets_magiques_dmg.json", free=self.free))
         self.notes_due: list[str] = []       # item texts and answers to a look-up, sent with the next message too
@@ -177,6 +181,8 @@ class Table:
         parts.append(self.board.prompt_section())
         if self.world.data:
             parts.append(self.world.prompt_section())
+        if self.bastions:
+            parts.append(bastion.prompt_section(self.bastions, chars, self.day(), self.char_dir.parent / "bastions"))
         if self.lights.enabled:
             parts.append(self.lights.prompt_section())
         if self.lang != "fr":                 # a table that plays in another language: the GM speaks it, what the screens read stays as written
@@ -203,7 +209,7 @@ class Table:
                          "si la bourse ne suffit pas, le personnage descend d'un cran et tu le lui dis. Un train de vie non précisé vaut Modeste.\n\n"
                          + "\n".join(f"- {t['nom']} ({t['prix']}) : {t['mj']}" for t in d["trains"]))
         parts.append("# PERSONNAGES DES JOUEURS\n\n" + (
-            json.dumps(chars, ensure_ascii=False, indent=1) if chars else "Aucune fiche saisie : demande aux joueurs de se présenter."))
+            json.dumps([{k: v for k, v in c.items() if k != "bastion"} for c in chars], ensure_ascii=False, indent=1) if chars else "Aucune fiche saisie : demande aux joueurs de se présenter."))
         return "\n\n".join(parts)
 
     async def start(self, adventure_id: str, campaign_id: str = "", campaign_name: str = "") -> None:
@@ -229,6 +235,7 @@ class Table:
         self.log_file = journals / f"{dt.datetime.now():%Y%m%d-%H%M%S}.jsonl"
         self.history = []
         self.sheets_due, self.sheets_given, self.notes_due = [], set(), []
+        self.answered = {}          # (character, roll) -> the first answer to a request, so a second throw of it does not count
         self._conc, self.rule_notes = None, []          # the spells of tonight's sheets, and nothing decided yet
         self.foes = {}                       # the enemies' hit points: the GM's own ledger, never sent to a screen
         self.given = treasure.fresh()        # the treasure this chapter has handed out so far, against its budget
@@ -237,7 +244,7 @@ class Table:
         self.voice_cast = {}
         self.state = {"started": True, "scene": "", "combat": None, "hp": {}, "adventure": adventure_id, "carte": None,
                       "campagne": {"id": self.campaign["id"], "nom": self.campaign["nom"], "seance": len(self.campaign["seances"]) + 1} if self.campaign else None,
-                      "monde": self.world.public()}
+                      "monde": self.world.public(), "jour": (self.campaign or {}).get("jour") or 0}
         if self.campaign:
             self.campaigns.begin(self.campaign, self.log_file)
         await asyncio.to_thread(backup.snapshot, self.char_dir, "debut")          # the sheets and the campaigns as they are when the game starts
@@ -253,6 +260,47 @@ class Table:
                             "points de vie au maximum, tous les emplacements de sorts et toutes les capacités disponibles, quoi qu'il se soit passé dans une partie précédente.)", who=None)
 
     turn_no = 0                     # table messages so far: a roll asked for and never answered does not wait for ever
+
+    @staticmethod
+    def too_long(spoken: list[str], new_scene: bool = False) -> str:
+        """A reply that ran long (Alex, 3 Dec 2026: "le MJ est parfois trop descriptif et ça lasse"; tonight one reply in ten passed 90
+        words): the GM hears it with the next message. One to five lines, about eighty words; a new place may take six lines."""
+        lines, words = len(spoken), sum(len(str(t).split()) for t in spoken)
+        top_lines, top_words = (6, 110) if new_scene else (5, 80)
+        if lines <= top_lines and words <= top_words:
+            return ""
+        return (f"pour toi seul : ta dernière réponse faisait {lines} lignes et {words} mots, c'est trop long à écouter. Reviens à une à cinq "
+                "lignes courtes : l'essentiel, puis la question aux joueurs. Pas de récapitulatif, pas de décor déjà décrit.")
+
+    @staticmethod
+    def roll_name(jet) -> str:
+        """A roll's name without what varies between two throws of it: its DC, advantage, the target."""
+        name = re.sub(r"\(.*?\)", " ", str(jet or ""))
+        name = re.split(r",| contre | against | sur | on ", name)[0]
+        return token_key(name)
+
+    def repeat_roll(self, who: str | None, roll: dict | None) -> dict | None:
+        """A roll that answers a request already answered (or an initiative when the fight already has it): the first one counts
+        (Alex, 3 Dec 2026: "plein de soucis de dés qu'on joue plein de fois"). Returns what to tell the table, else None."""
+        if not (who and isinstance(roll, dict) and roll.get("jet")):
+            return None
+        key, name = (token_key(who), self.roll_name(roll["jet"])), self.roll_name(roll["jet"])
+        if re.search(r"attaque|attack|degat|damage|\bsort\b|spell", name):          # several attacks in a turn, their damage: each one counts
+            return None
+        if not hasattr(self, "answered"):
+            self.answered = {}
+        fight = self.state.get("combat") if isinstance(self.state.get("combat"), dict) else {}
+        if "initiative" in name:
+            mine = next((e for e in fight.get("initiative") or [] if isinstance(e, dict) and token_key(e.get("nom") or "") == key[0]), None)
+            if mine:
+                return {"who": who, "jet": roll["jet"], "total": mine.get("init", "?")}
+        asked = [a for a in self.state.get("jets") or [] if token_key(a.get("qui") or "") == key[0] and self.roll_name(a.get("jet")) and self.roll_name(a.get("jet")) in name]
+        fresh = [a for a in asked if int(a.get("t") or 0) > self.answered.get(key, {}).get("t", -1)]          # asked since the last answer
+        if key in self.answered and not fresh and self.turn_no - self.answered[key]["t"] <= 8:
+            return {"who": who, "jet": roll["jet"], "total": self.answered[key]["total"]}
+        if asked:          # it answers a request: noted at once, before the GM has even heard it
+            self.answered[key] = {"total": roll.get("total"), "t": self.turn_no}
+        return None
 
     def settle(self, who: str | None, roll: dict | None) -> bool:
         """A table message came in: which of the rolls asked for it answers. A roll answers the request it names (else the oldest one
@@ -333,6 +381,136 @@ class Table:
             out += f" {', '.join(new)} {'rejoint' if len(new) == 1 else 'rejoignent'} le groupe ce soir : fais-{'le' if len(new) == 1 else 'les'} entrer dans l'histoire dès la première scène, en deux phrases."
         return out + (f" Ajuste toutes les rencontres à {len(now)} personnage{'s' if len(now) > 1 else ''} : le barème d'équilibrage ci-dessus compte déjà ceux qui sont là, "
                       "et ce que l'aventure écrit « par personnage » se compte sur eux seuls.")
+
+    def plan_bastion(self, sheet: dict) -> None:
+        """The plan of a bastion follows its rooms: painted again in the background when they change (one at a time per character)."""
+        b = sheet.get("bastion")
+        if not (self.bastions and isinstance(b, dict) and sheet.get("id") and bastion.has_bastion(self.bastions, sheet)) or not (b.get("basiques") or b.get("installations")):
+            return
+        sig = bastion_map.signature(self.bastions, b)
+        plan = (b.get("etat") or {}).get("plan") or {}
+        if plan.get("sig") == sig or sheet["id"] in self.planning:
+            return
+        self.planning.add(sheet["id"])
+        path = self.char_dir / f"{sheet['id']}.json"
+
+        def mark(update: dict) -> None:          # written into the sheet as it is now on disk: the player may have saved meanwhile
+            try:
+                now = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                return
+            if isinstance(now.get("bastion"), dict):
+                now["bastion"].setdefault("etat", bastion.fresh_state())["plan"] = update
+                path.write_text(json.dumps(now, ensure_ascii=False, indent=1), encoding="utf-8")
+
+        async def run():
+            try:
+                mark({**plan, "etat": "peinture", "sig_voulue": sig})
+                await self.send({"type": "characters"}, log=False)
+                got = await asyncio.to_thread(bastion_map.build, self.bastions, sheet, self.char_dir.parent / "bastions", WEB / "art" / "bastions", self.id or "famille")
+                mark({**got, "etat": "pret"})
+            except Exception as exc:
+                mark({**plan, "etat": "erreur", "erreur": f"{type(exc).__name__}: {exc}"[:200]})
+            finally:
+                self.planning.discard(sheet["id"])
+                await self.send({"type": "characters"}, log=False)
+                latest = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+                if bastion_map.signature(self.bastions, latest.get("bastion") or {}) != sig:          # changed again while it was painted
+                    self.plan_bastion(latest)
+
+        asyncio.create_task(run())
+
+    # ---- bastions: the days of the campaign and the bastion turns -----------------------------------------------------------------
+    def day(self) -> int:
+        """The day of the game: kept in the campaign when there is one, else in the game in progress."""
+        holder = self.campaign if self.campaign else self.state
+        try:
+            return int(holder.get("jour") or 0)
+        except (TypeError, ValueError):
+            return 0
+
+    @staticmethod
+    def travel_days(was: dict, now: dict) -> float:
+        """Days of travel done by one [MONDE] line: the days walked on the road, and the rest of it when the party arrives."""
+        if now.get("route"):
+            return max(0.0, float(now.get("jour") or 0) - (float(was.get("jour") or 0) if was.get("route") == now.get("route") else 0.0))
+        if was.get("route") and now.get("lieu"):
+            return max(0.0, float(was.get("jours") or 0) - float(was.get("jour") or 0))
+        return 0.0
+
+    def at_home(self, sheet: dict) -> bool:
+        """The character stands at their bastion: the party is at its place on the world map."""
+        where = (sheet.get("bastion") or {}).get("lieu")
+        here = self.world.party.get("lieu") if self.world.data else None
+        if not where or not here:
+            return False
+        return bastion.fold(where) in (bastion.fold(here), bastion.fold(self.world.data["lieux"].get(here, {}).get("nom")))
+
+    def _owners(self) -> list[tuple[Path, dict]]:
+        playing = {s.get("nom") for s in self.party()}
+        out = []
+        for path in sorted(self.char_dir.glob("*.json")):
+            try:
+                sheet = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if sheet.get("nom") in playing and bastion.has_bastion(self.bastions, sheet):
+                out.append((path, sheet))
+        return out
+
+    async def pass_days(self, days: float, home: set | None = None, force_turn: bool = False) -> None:
+        """Time goes on: every 7th day is a bastion turn for each character of the game who has a bastion."""
+        if not self.bastions:
+            return
+        holder = self.campaign if self.campaign else self.state
+        before = float(holder.get("jour") or 0)
+        after = before + max(0.0, float(days))
+        holder["jour"] = round(after, 2)
+        self.state["jour"] = holder["jour"]
+        turns = int(after // self.bastions.turn) - int(before // self.bastions.turn) + (1 if force_turn else 0)
+        if self.campaign:
+            self.campaigns.save(self.campaign)
+        if turns <= 0:
+            await self.send({"type": "state", "state": self.state}, log=False)
+            return
+        owners, rng = self._owners(), random.SystemRandom()
+        for path, sheet in owners:
+            present = (sheet.get("nom") in home) if home is not None else self.at_home(sheet)
+            for _ in range(min(turns, 12)):          # months away: twelve turns at most are told, the rest is quiet
+                self.notes_due += bastion.turn(self.bastions, sheet, int(after), present, rng)
+                present = present and home is not None          # orders are for one turn: the next turns away keep the bastion going
+            path.write_text(json.dumps(sheet, ensure_ascii=False, indent=1), encoding="utf-8")
+        if owners:
+            await self.send({"type": "characters"}, log=False)
+        await self.send({"type": "state", "state": self.state}, log=False)          # the day shown on the sheets
+
+    async def bastion_line(self, patch: dict) -> None:
+        if not self.bastions:
+            self.notes_due.append("(bastion : cette table joue avec les règles du SRD seul, sans bastions.)")
+            return
+        if patch.get("jours"):
+            try:
+                await self.pass_days(float(patch["jours"]))
+            except (TypeError, ValueError):
+                pass
+        if patch.get("tour"):
+            names_home = patch.get("presents")
+            await self.pass_days(0, home=set(names_home) if isinstance(names_home, list) else {s.get("nom") for s in self.party()}, force_turn=True)
+        if patch.get("qui"):
+            rng, found = random.SystemRandom(), False
+            for path in sorted(self.char_dir.glob("*.json")):
+                try:
+                    sheet = json.loads(path.read_text(encoding="utf-8"))
+                except (OSError, ValueError):
+                    continue
+                if token_key(sheet.get("nom") or "") == token_key(str(patch["qui"])):
+                    found = True
+                    lines = bastion.gm(self.bastions, sheet, patch, self.day(), rng)
+                    path.write_text(json.dumps(sheet, ensure_ascii=False, indent=1), encoding="utf-8")
+                    self.notes_due += [f"(bastion de {sheet.get('nom')} : {x})" for x in lines]
+                    await self.send({"type": "characters"}, log=False)
+            if not found:
+                self.notes_due.append(f"(bastion : personne ne s'appelle « {patch['qui']} ».)")
 
     def keep_purses(self, purses: dict) -> None:
         """Write the coins the GM just changed into the character files, so they are there next session."""
@@ -800,6 +978,11 @@ class Table:
         if not self.brain:
             await self.send({"type": "error", "key": "server.not_started", "text": "La partie n'est pas commencée."})
             return
+        twice = self.repeat_roll(who, roll)
+        if twice:          # the same roll thrown again (the first one still on its way while the GM speaks): it does not count, the GM never hears it
+            await self.send({"type": "error", "key": "server.roll_twice", "params": twice,
+                             "text": f"{twice['who']} a déjà fait ce jet ({twice['jet']}, {twice['total']}) : on garde le premier, celui-ci ne compte pas."})
+            return
         async with self.busy:
             self.turn_no += 1
             ruled = rules.on_roll(self.state, who, roll) + rules.on_cast(self.state, who or "", text, roll, self.concentration_spells())
@@ -836,14 +1019,20 @@ class Table:
             if self.sheets_due or self.notes_due:            # the creatures placed and the texts asked for last turn, once
                 message += "\n(fiches, pour toi seul :\n" + "\n".join([Bestiary.sheet(m) for m in self.sheets_due] + self.notes_due) + ")"
                 self.sheets_due, self.notes_due = [], []
+            if getattr(self, "length_note", ""):          # the last reply ran long: told once, with this message
+                message += "\n(" + self.length_note + ")"
+                self.length_note = ""
             dice = gm_dice()
             self.note({"type": "gm_dice", "dice": dice})          # kept in the journal only: what really fell, to compare with what the GM wrote
             message += "\n" + dice
             pending: list[asyncio.Task] = []
+            spoken: list[str] = []           # what the voice says this turn: measured afterwards
+            place_was = self.board.place
             placed: list[dict] = []          # tokens the GM placed this turn, kept if the place changes afterwards
             async for ev in self.brain.turn(message):
                 kind = ev["kind"]
                 if kind == "say":
+                    spoken.append(ev["text"])
                     self.seq += 1
                     seq = self.seq
                     await self.send({"type": "say", "seq": seq, "speaker": ev["speaker"], "text": tts.strip_tags(ev["text"])})          # the voice acts the [tags], the screen does not show them
@@ -866,6 +1055,9 @@ class Table:
                     if rules.asked_by_table(self.state, ask):          # the table already asks it, with its DC: not twice
                         continue
                     same = lambda a: a.get("qui") == ask.get("qui") and a.get("jet") == ask.get("jet")
+                    key = (token_key(ask.get("qui") or ""), self.roll_name(ask.get("jet")))
+                    if key in self.answered and self.turn_no > self.answered[key]["t"]:          # asked again after the GM heard the answer: a new roll
+                        del self.answered[key]
                     self.state["jets"] = ([a for a in self.state.get("jets") or [] if not same(a)] + [ask])[-8:]
                     self.seq += 1            # numbered like speech: the screens show it when the voice gets there
                     await self.send({"type": "state", "state": self.state, "seq": self.seq})
@@ -889,13 +1081,19 @@ class Table:
                     self.seq += 1
                     await self.send({"type": "state", "state": self.state, **({} if first else {"seq": self.seq})})
                 elif kind == "world" and self.world.data:
+                    was = dict(self.world.party)
                     self.notes_due += ["(monde : " + n + ")" for n in self.world.apply(ev["patch"])]
+                    walked = self.travel_days(was, self.world.party)          # days of travel: the bastions' time goes on
+                    if walked:
+                        await self.pass_days(walked)
                     self.state["monde"] = self.world.public()
                     if self.campaign:                           # where the party is and what it knows is kept as it goes, not only at the end
                         self.campaign["monde"] = self.world.saved()
                         self.campaigns.save(self.campaign)
                     self.seq += 1
                     await self.send({"type": "state", "state": self.state, "seq": self.seq})
+                elif kind == "bastion":
+                    await self.bastion_line(ev["patch"])
                 elif kind == "state":
                     if isinstance(ev["patch"].get("combat"), dict):                  # the GM says whose turn it is: an ended turn is over for good
                         ev["patch"]["combat"].pop("fini", None)
@@ -920,6 +1118,7 @@ class Table:
                     if "moment" in ev["patch"]:                                 # the time of day the players know: dawn, day, dusk, night, or nothing when they cannot tell
                         said = token_key(str(ev["patch"]["moment"] or ""))
                         ev["patch"]["moment"] = next((m for m in ("aube", "jour", "crepuscule", "nuit") if said.startswith(m[:4])), "")
+                    rest = ev["patch"].pop("repos", None)          # a rest granted: done by the table (rules.rest), after this patch
                     self.look_up(ev["patch"].pop("fiches", None))
                     foes = ev["patch"].pop("ennemis", None)                     # taken out before anything reaches a screen or the journal
                     if isinstance(foes, dict):
@@ -941,6 +1140,10 @@ class Table:
                     before = {"pv": dict(self.state.get("pv") or {}), "combat": dict(was) if isinstance(was, dict) else None}
                     self.state.update(ev["patch"])
                     self.rule_notes += rules.on_state(self.state, before, self.turn_no, self.war_casters(), self.lang)          # concentration saves, death saves
+                    if isinstance(rest, dict):
+                        for kind in ("long", "court"):
+                            if isinstance(rest.get(kind), list):
+                                self.rule_notes += rules.rest(self.state, kind, rest[kind], self.board.pcs)
                     self.sync_areas((before["combat"] or {}).get("tour"))          # lasting areas: ended with their spell, drifting clouds
                     if "combat" in ev["patch"] and not self.state.get("combat"):          # the fight is over: the ledger is closed
                         self.foes = {}
@@ -957,6 +1160,7 @@ class Table:
                 elif kind == "end" and ev.get("cost_usd") is not None:
                     await self.send({"type": "meter", "cost_usd": ev["cost_usd"]})
             await self.send({"type": "thinking", "on": False})
+            self.length_note = self.too_long(spoken, self.board.place != place_was)
             if pending:
                 await asyncio.gather(*pending, return_exceptions=True)
 
@@ -1358,6 +1562,12 @@ async def unlock(body: dict):
     return {"ok": True}
 
 
+@app.get("/api/bastion")
+async def bastion_rules():
+    """The bastion rules the sheets show (facilities, orders): none when the table plays with the SRD alone."""
+    return table.bastions.data if table.bastions else {}
+
+
 @app.get("/api/characters")
 async def list_characters():
     return [json.loads(p.read_text(encoding="utf-8")) for p in sorted(table.char_dir.glob("*.json"))]
@@ -1397,6 +1607,8 @@ async def save_character(char_id: str, sheet: dict):
                 sheet[key] = before[key]
             else:
                 sheet.pop(key, None)
+    if table.bastions and (isinstance(sheet.get("bastion"), dict) or (before or {}).get("bastion")):          # the table's bastion state is its own
+        bastion.clean(table.bastions, sheet, before, free=names.edit_free() or bool(code and code == table_code()))
     if isinstance(loaded, dict) and before:          # the table wrote the purse or the bag since this screen loaded the sheet: what the player did not change is the table's
         same = lambda a, b: json.dumps(a, sort_keys=True, ensure_ascii=False) == json.dumps(b, sort_keys=True, ensure_ascii=False)
         for key in ("po", "pa", "pc", "inventaire"):
@@ -1404,7 +1616,9 @@ async def save_character(char_id: str, sheet: dict):
                 sheet[key] = before[key]
     path.write_text(json.dumps(sheet, ensure_ascii=False, indent=1), encoding="utf-8")
     asyncio.create_task(table.send({"type": "characters"}, log=False))      # every screen reloads the sheets
-    if table.brain and sheet != before and sheet.get("nom"):
+    table.plan_bastion(sheet)
+    rest = lambda x: {k: v for k, v in (x or {}).items() if k != "bastion"}          # the bastion's orders and name are not news for the GM: its turns tell it
+    if table.brain and rest(sheet) != rest(before) and sheet.get("nom"):
         asyncio.create_task(table.sheet_changed(sheet, before))
     return sheet
 
@@ -1439,6 +1653,16 @@ async def equipment():
     """Official SRD equipment, then the items this table added itself (flagged "maison")."""
     official = json.loads((WEB / "equipment.json").read_text(encoding="utf-8"))["objets"]
     return official + [dict(i, maison=True) for i in custom_items() if i["genre"] != "sort"]
+
+
+def instant_area(name: str) -> bool:
+    """A spell that lasts but whose area only picks its targets when cast or exhaled (Dragon's Breath, Fear, Sleep...): its area does not
+    stay on the map (a dragon's breath stayed red on the screens, 3 Dec 2026). Flagged "zone_instant" in web/spells.json."""
+    try:
+        spells = json.loads((WEB / "spells.json").read_text(encoding="utf-8"))["sorts"]
+    except (OSError, ValueError, KeyError):
+        return False
+    return any(s.get("zone_instant") and rules.fold(s.get("nom")) == rules.fold(name) for s in spells)
 
 
 @app.get("/api/spells")
@@ -2436,7 +2660,7 @@ async def ws_endpoint(ws: WebSocket):
                         table.state["carte"] = table.board.public()
                         await table.send({"type": "state", "state": table.state}, log=False)
                 elif msg.get("confirme"):
-                    if msg.get("dure"):          # a spell that lasts: its area stays, follows its caster when centred on him, may be moved
+                    if msg.get("dure") and not instant_area(area["nom"]):          # a spell that lasts: its area stays, follows its caster when centred on him, may be moved
                         table.board.lay_area(area, caster, msg.get("bouge") if isinstance(msg.get("bouge"), dict) else None)
                         table.board.areas[table.board._area_key(caster, area["nom"])]["depuis"] = table.turn_no
                     else:

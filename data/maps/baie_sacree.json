@@ -758,5 +758,117 @@
    ],
    "note": "le sentier vient de Brumesel et descend par l'ouest"
   }
+ ],
+ "liens": [
+  {
+   "nom": "porte de Tanguy",
+   "en": "Tanguy's door",
+   "cases": [
+    [
+     4,
+     7
+    ]
+   ],
+   "vers": "maisons_baie",
+   "arrivee": [
+    3,
+    11
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la maison de Tanguy"
+  },
+  {
+   "nom": "porte de la grande maison",
+   "en": "the big house's door",
+   "cases": [
+    [
+     8,
+     5
+    ]
+   ],
+   "vers": "maisons_baie",
+   "arrivee": [
+    11,
+    11
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la grande maison"
+  },
+  {
+   "nom": "porte du fumoir",
+   "en": "the smokehouse door",
+   "cases": [
+    [
+     14,
+     5
+    ]
+   ],
+   "vers": "maisons_baie",
+   "arrivee": [
+    19,
+    11
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "le fumoir"
+  }
+ ],
+ "sol_liens": [
+  {
+   "nom": "porte de Tanguy",
+   "en": "Tanguy's door",
+   "cases": [
+    [
+     8,
+     1
+    ]
+   ],
+   "vers": "maisons_baie",
+   "arrivee": [
+    3,
+    11
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la maison de Tanguy"
+  },
+  {
+   "nom": "porte de la grande maison",
+   "en": "the big house's door",
+   "cases": [
+    [
+     12,
+     2
+    ]
+   ],
+   "vers": "maisons_baie",
+   "arrivee": [
+    11,
+    11
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la grande maison"
+  },
+  {
+   "nom": "porte du fumoir",
+   "en": "the smokehouse door",
+   "cases": [
+    [
+     15,
+     7
+    ]
+   ],
+   "vers": "maisons_baie",
+   "arrivee": [
+    19,
+    11
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "le fumoir"
+  }
  ]
 }

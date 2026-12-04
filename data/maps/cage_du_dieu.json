@@ -1,0 +1,167 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_cage_du_dieu.jpg",
+ "sombre": true,
+ "arrivee": "rampe de la tête",
+ "description": "La cour d'Ignar dans la cage thoracique du dieu, vue de haut, la nuit : un sol d'os gris et de pierre noire, les bases de huit côtes immenses le long des bords nord et sud comme des piliers de cathédrale, deux tables de banquet longues comme des rues avec des chopes grandes comme des tonneaux, trois fosses de lave où rôtissent des bœufs entiers, à l'est l'estrade de vertèbres et le trône d'Ignar taillé dans une vertèbre, à l'ouest la grande rampe qui vient de la tête, au nord-est la galerie d'os qui mène à la colonne et au cœur.",
+ "zones": {
+  "rampe de la tête": [
+   1,
+   7
+  ],
+  "milieu de la salle": [
+   8,
+   7
+  ],
+  "table du nord": [
+   9,
+   4
+  ],
+  "table du sud": [
+   9,
+   11
+  ],
+  "devant la grande fosse": [
+   12,
+   9
+  ],
+  "estrade du trône": [
+   19,
+   7
+  ],
+  "pied de l'estrade": [
+   18,
+   8
+  ],
+  "galerie d'os": [
+   21,
+   3
+  ],
+  "entre les côtes du nord": [
+   5,
+   2
+  ],
+  "entre les côtes du sud": [
+   8,
+   13
+  ]
+ },
+ "grille": [
+  "########################",
+  ".##.#..#..##.#..#.##....",
+  ".#.................#....",
+  "...oooooooooooooo.......",
+  "...oooooooooooooo....###",
+  "...oooooooooooooo..oo###",
+  "...................oo###",
+  ".....xx...xx...xx..o####",
+  ".....xx...xx...xx..o####",
+  "...................oo###",
+  "...oooooooooooooo..oo###",
+  "...oooooooooooooo....###",
+  "..#o#oo#oo#oo#oo#..#.###",
+  ".....................###",
+  ".##.##.#..##.#..##.#.###",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "côtes du dieu, comme des piliers de cathédrale",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     1
+    ],
+    [
+     0,
+     12,
+     23,
+     15
+    ]
+   ],
+   "note": "on s'y cache, on y grimpe (Athlétisme 15) jusqu'aux galeries de la voûte"
+  },
+  {
+   "nom": "tables de banquet longues comme des rues",
+   "cases": [
+    [
+     3,
+     3,
+     16,
+     5
+    ],
+    [
+     3,
+     10,
+     16,
+     12
+    ]
+   ],
+   "note": "on court dessus, on saute de l'une à l'autre (Athlétisme 12) ; chopes de bière brûlante"
+  },
+  {
+   "nom": "fosses de lave où rôtissent des bœufs",
+   "cases": [
+    [
+     5,
+     7,
+     6,
+     8
+    ],
+    [
+     10,
+     7,
+     11,
+     8
+    ],
+    [
+     15,
+     7,
+     16,
+     8
+    ]
+   ],
+   "note": "10d10 de feu ; la plus grande, au milieu, sert à parler devant le feu"
+  },
+  {
+   "nom": "estrade de vertèbres et trône d'Ignar",
+   "cases": [
+    [
+     19,
+     5,
+     21,
+     10
+    ]
+   ],
+   "note": "le trône est taillé dans une vertèbre"
+  },
+  {
+   "nom": "galerie d'os vers la colonne et le cœur",
+   "cases": [
+    [
+     20,
+     3,
+     23,
+     3
+    ]
+   ],
+   "note": "la sortie que montre Dame Hulda"
+  },
+  {
+   "nom": "cage de fer pendue entre deux côtes",
+   "cases": [
+    [
+     7,
+     1,
+     7,
+     1
+    ]
+   ],
+   "note": "là où l'on enferme les vaincus, au-dessus d'une fosse"
+  }
+ ],
+ "objets": []
+}

@@ -1,0 +1,209 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_cite_des_azers.jpg",
+ "sombre": true,
+ "arrivee": "galerie de l'ouest",
+ "description": "La grande salle de la Cité des Azers, vue de haut, sous le volcan : une caverne ronde de pierre noire, au nord la Forge-Mère, un fourneau de fer noir haut comme une tour, froid et couvert de cendre ; un chenal de lave traverse la salle d'ouest en est, passé par trois ponts de pierre ; une mare de lave au sud-ouest ; au milieu du bas, sur un échafaudage de bronze, le Marcheur de Fer, un géant de fer inachevé, la poitrine ouverte ; des forges et des enclumes tout autour, deux cuves de métal fondu ; la galerie des moines à l'ouest, la grande porte de bronze à l'est.",
+ "zones": {
+  "galerie de l'ouest": [
+   3,
+   7
+  ],
+  "devant la Forge-Mère": [
+   12,
+   4
+  ],
+  "pont de l'ouest": [
+   6,
+   6
+  ],
+  "pont du milieu": [
+   11,
+   6
+  ],
+  "pont de l'est": [
+   17,
+   6
+  ],
+  "Marcheur de Fer": [
+   12,
+   9
+  ],
+  "bord de la mare de lave": [
+   8,
+   11
+  ],
+  "grande porte de l'est": [
+   21,
+   8
+  ],
+  "cuves de métal": [
+   12,
+   13
+  ],
+  "armures empilées": [
+   14,
+   7
+  ],
+  "forges du nord-ouest": [
+   5,
+   4
+  ],
+  "forges du nord-est": [
+   18,
+   4
+  ]
+ },
+ "grille": [
+  "########################",
+  "######.#.######.#.######",
+  "#####.#..######..#.#####",
+  "###.#....######....#.###",
+  "##....................##",
+  "#.....................##",
+  "#..xxx..xxx..xxxx.xxx..#",
+  "#.............oo.......#",
+  "#..#...................#",
+  "#...xxxx..oooooo.......#",
+  "##..xxxx..#####o......##",
+  "##..xxxx..#####o...#..##",
+  "###.xxxx..oooooo.....###",
+  "#####..............#####",
+  "######...#.....#..######",
+  "##########....##########"
+ ],
+ "decor": [
+  {
+   "nom": "la Forge-Mère, fourneau de fer noir haut comme une tour, froid",
+   "cases": [
+    [
+     9,
+     0,
+     14,
+     3
+    ]
+   ],
+   "note": "ses portes scellées de cendre ; seule la main d'Escarbille la rallume"
+  },
+  {
+   "nom": "chenal de lave",
+   "cases": [
+    [
+     3,
+     6,
+     20,
+     6
+    ]
+   ],
+   "note": "10d10 de feu ; les salamandres y nagent ; trois ponts de pierre"
+  },
+  {
+   "nom": "mare de lave",
+   "cases": [
+    [
+     4,
+     9,
+     7,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "le Marcheur de Fer, géant de fer inachevé sur son échafaudage",
+   "cases": [
+    [
+     10,
+     9,
+     15,
+     12
+    ]
+   ],
+   "note": "s'il tombe : sauvegarde de Dextérité difficulté 16 ou 6d10 contondants"
+  },
+  {
+   "nom": "forges et enclumes des azers",
+   "cases": [
+    [
+     7,
+     1,
+     7,
+     1
+    ],
+    [
+     6,
+     2,
+     6,
+     2
+    ],
+    [
+     4,
+     3,
+     4,
+     3
+    ],
+    [
+     16,
+     1,
+     16,
+     1
+    ],
+    [
+     17,
+     2,
+     17,
+     2
+    ],
+    [
+     19,
+     3,
+     19,
+     3
+    ],
+    [
+     3,
+     8,
+     3,
+     8
+    ],
+    [
+     19,
+     11,
+     19,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "cuves de métal fondu",
+   "cases": [
+    [
+     9,
+     14,
+     9,
+     14
+    ],
+    [
+     15,
+     14,
+     15,
+     14
+    ]
+   ],
+   "note": "renversée (Athlétisme difficulté 15) : 6d6 de feu sur une case voisine"
+  },
+  {
+   "nom": "grande porte de bronze",
+   "cases": [
+    [
+     21,
+     7,
+     22,
+     9
+    ]
+   ],
+   "note": "par là entrent Grumbrand et ses salamandres"
+  }
+ ],
+ "objets": []
+}

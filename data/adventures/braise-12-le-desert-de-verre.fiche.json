@@ -1,0 +1,20 @@
+{
+ "accroche": "Un désert où le sable est devenu verre, et où les reflets ne savent pas mentir.",
+ "resume": "Deuxième chapitre du troisième tier de la campagne de la Braise, à jouer après « Les Ponts de Fondebrune ». Trois jours à travers le Désert de Verre avec un guide trop charmant, une tempête de verre pilé, une bête de foudre dans la cuvette des Miroirs. Au bout, le Monastère des Soufflets et la dernière enclume du dieu, qui n'a pas chanté depuis mille ans.",
+ "duree": "Deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  12,
+  13
+ ],
+ "ambiance": [
+  "Désert",
+  "Mystère",
+  "Campagne"
+ ],
+ "image": "aventure_braise-12-le-desert-de-verre.jpg",
+ "cadrage": "50% 50%"
+}

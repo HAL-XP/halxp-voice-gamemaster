@@ -1,0 +1,139 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_rampe_du_roi.jpg",
+ "sombre": true,
+ "arrivee": "haut de la rampe",
+ "description": "La rampe du roi, vue de haut : trois longues terrasses d'os gris taillées dans la paroi du puits du cœur, qui descendent en lacets, séparées par le vide où l'on voit la lave tout en bas. En haut à l'ouest, l'arrivée de la galerie d'os et la sphère de fer noir du roi tenue par une chaîne, une rainure droite le long de la terrasse du haut ; le premier virage à l'est ; le poste de garde au bout est de la terrasse du milieu ; le deuxième virage à l'ouest ; la descente vers le lac au sud-est. Pas de parapet.",
+ "zones": {
+  "haut de la rampe": [
+   1,
+   2
+  ],
+  "sphère du roi": [
+   2,
+   3
+  ],
+  "terrasse du haut": [
+   10,
+   3
+  ],
+  "premier virage": [
+   21,
+   4
+  ],
+  "poste de garde": [
+   19,
+   7
+  ],
+  "terrasse du milieu": [
+   10,
+   7
+  ],
+  "deuxième virage": [
+   2,
+   9
+  ],
+  "terrasse du bas": [
+   10,
+   12
+  ],
+  "descente vers le lac": [
+   21,
+   14
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "#....#................##",
+  "#.....................##",
+  "#.....................##",
+  "##xxxxxxxxxxxxxxxxxx..##",
+  "##................#oo.##",
+  "##....................##",
+  "##.................oo.##",
+  "#...xxxxxxxxxxxxxxxoo###",
+  "#...xxxxxxxxxxxxxxxx####",
+  "#.....................##",
+  "#.....................##",
+  "#.....................##",
+  "####################...#",
+  "####################...#"
+ ],
+ "decor": [
+  {
+   "nom": "le vide du puits, et la lave tout en bas",
+   "cases": [
+    [
+     2,
+     5,
+     19,
+     5
+    ],
+    [
+     4,
+     9,
+     19,
+     10
+    ]
+   ],
+   "note": "y tomber : 10d10 de feu, ou s'accrocher au bord (Athlétisme 15)"
+  },
+  {
+   "nom": "sphère de fer noir du roi, tenue par une chaîne",
+   "cases": [
+    [
+     2,
+     3,
+     2,
+     3
+    ]
+   ],
+   "note": "elle dévale la terrasse du haut le long de la rainure"
+  },
+  {
+   "nom": "rainure droite comme un rail",
+   "cases": [
+    [
+     3,
+     3,
+     21,
+     3
+    ]
+   ],
+   "note": "l'indice du rocher qui roule (Perception 15)"
+  },
+  {
+   "nom": "poste de garde",
+   "cases": [
+    [
+     17,
+     6,
+     21,
+     9
+    ]
+   ],
+   "note": "deux géants du feu et deux chimères enchaînées"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "dalle du virage",
+   "genre": "rocher roulant",
+   "case": [
+    9,
+    3
+   ],
+   "source": [
+    2,
+    3
+   ],
+   "vers": [
+    21,
+    3
+   ],
+   "note": "le rocher du roi ; indices : la rainure droite, la dalle un peu plus haute (Investigation 15) ; la caler (outils de voleur 15) la désamorce"
+  }
+ ]
+}

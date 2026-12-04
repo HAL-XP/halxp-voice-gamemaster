@@ -1,0 +1,181 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_desert_de_verre.jpg",
+ "sombre": false,
+ "arrivee": "bord ouest des Miroirs",
+ "description": "Les Miroirs, une grande cuvette du Désert de Verre, vue de haut, à la fin de la tempête : un sol de verre lisse comme une mer figée, des dunes de verre pilé tout autour, au milieu un lac de verre clair comme un miroir, sept aiguilles de verre noir dressées comme des arbres morts, trois voyageurs changés en statues de verre, et à l'est du lac les os énormes d'une vieille bête.",
+ "zones": {
+  "bord ouest des Miroirs": [
+   2,
+   7
+  ],
+  "bord est des Miroirs": [
+   21,
+   6
+  ],
+  "bord sud": [
+   12,
+   14
+  ],
+  "bord nord": [
+   8,
+   1
+  ],
+  "lac de verre": [
+   11,
+   7
+  ],
+  "rive ouest du lac": [
+   8,
+   8
+  ],
+  "rive est du lac": [
+   15,
+   8
+  ],
+  "les os": [
+   18,
+   7
+  ],
+  "cachette de Ruffin": [
+   21,
+   2
+  ]
+ },
+ "grille": [
+  "oooooooooooooooooooooooo",
+  "ooo....................o",
+  "o......................o",
+  "o......................o",
+  "o...##............##...o",
+  "o..............#.......o",
+  "o......#........ooooo..o",
+  "o...............ooooo..o",
+  "o...............ooooo..o",
+  "o..#............ooooo..o",
+  "o...............oo.....o",
+  "o.....#............#...o",
+  "o...........#...#......o",
+  "ooooooooo.........oooooo",
+  "ooooooooo.........oooooo",
+  "oooooooooooooooooooooooo"
+ ],
+ "decor": [
+  {
+   "nom": "lac de verre clair, lisse comme un miroir",
+   "cases": [
+    [
+     9,
+     5,
+     14,
+     10
+    ]
+   ],
+   "note": "on y voit le ciel ; le béhir en sort ; la foudre y rebondit ; les reflets y parlent"
+  },
+  {
+   "nom": "aiguilles de verre noir",
+   "cases": [
+    [
+     4,
+     4,
+     5,
+     4
+    ],
+    [
+     3,
+     9,
+     3,
+     9
+    ],
+    [
+     6,
+     11,
+     6,
+     11
+    ],
+    [
+     16,
+     12,
+     16,
+     12
+    ],
+    [
+     19,
+     11,
+     19,
+     11
+    ],
+    [
+     18,
+     4,
+     19,
+     4
+    ]
+   ],
+   "note": "les gargouilles s'y perchent, immobiles comme des statues"
+  },
+  {
+   "nom": "voyageurs changés en statues de verre",
+   "cases": [
+    [
+     7,
+     6,
+     7,
+     6
+    ],
+    [
+     15,
+     5,
+     15,
+     5
+    ],
+    [
+     12,
+     12,
+     12,
+     12
+    ]
+   ],
+   "note": "de vrais gens, vitrifiés il y a longtemps"
+  },
+  {
+   "nom": "os énormes d'une vieille bête",
+   "cases": [
+    [
+     16,
+     6,
+     20,
+     9
+    ]
+   ],
+   "note": "le nid de la chimère"
+  },
+  {
+   "nom": "dunes de verre pilé",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     13,
+     8,
+     14
+    ],
+    [
+     18,
+     13,
+     23,
+     14
+    ]
+   ],
+   "note": "Ruffin a caché une corde au nord-est"
+  }
+ ],
+ "objets": []
+}

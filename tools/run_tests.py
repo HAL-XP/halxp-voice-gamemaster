@@ -50,11 +50,17 @@ E2E = ("data/essai/characters/tancrede.json", "bench/characters/test-lysa.json")
 FAST = {
     "bench/balance_test.py": [],
     "bench/chapters_test.py": [],
+    "bench/bastion_test.py": [],
+    "bench/roll_twice_test.py": [],
+    "bench/instant_area_test.py": [],
+    "bench/reply_length_test.py": [],
     "bench/engine_test.py": ["--no-model"],          # its last part plays two real turns: --no-model skips it
     "bench/foes_ledger_test.py": [],
     "bench/fog_lit_test.py": [],
     "bench/lamp_test.py": [],
     "bench/links_test.py": [],
+    "bench/house_doors_test.py": [],
+    "bench/unpaint_test.py": [],
     "bench/loot_test.py": [],
     "bench/roll_call_test.py": [],
     "bench/route_test.py": [],
@@ -143,6 +149,7 @@ BROWSER = [
     B("bench/adventure_picker_test.py"),
     B("bench/phone_play_test.py"),
     B("bench/phone_fight_test.py"),
+    B("bench/rules_code_test.py"),
     B("bench/wall_aim_test.py"),
     B("bench/moving_area_aim_test.py"),
     B("bench/reach_thing_test.py"),
@@ -164,6 +171,10 @@ BROWSER = [
     B("tools/test_units_e2e.py", script="tools/test_units_script.txt", chars=E2E),
     B("tools/test_leap_e2e.py", script="tools/test_leap_script.txt", chars=E2E),
     B("tools/test_climb_e2e.py", script="tools/test_climb_script.txt", chars=E2E),
+    B("tools/test_doors_e2e.py", script="tools/test_doors_script.txt", chars=E2E),
+    B("tools/test_bastion_e2e.py", script="tools/test_bastion_script.txt", chars=("bench/characters/test-ysolde.json",)),
+    B("tools/test_unpaint_e2e.py", script="tools/test_unpaint_script.txt", chars=E2E),
+    B("bench/laptop_layout_test.py", script="tools/test_laptop_script.txt", chars=E2E),
     B("tools/test_shove_e2e.py", script="tools/test_shove_script.txt", chars=E2E),
     B("tools/test_opportunity_e2e.py", script="tools/test_opportunity_script.txt", chars=E2E),
     B("tools/test_sneak_e2e.py", script="tools/test_sneak_script.txt", chars=E2E),
@@ -241,7 +252,7 @@ EXCLUDED = {
 }
 
 # Fast tests that need the family's own data (books, purchased sounds): skipped when it is missing (the public copy).
-PRIVATE_DATA = {}
+PRIVATE_DATA = {"bench/bastion_test.py": ["data/bastion.json"]}          # bastions are the Dungeon Master's Guide's
 
 
 def needs_private(test):

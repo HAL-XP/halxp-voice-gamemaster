@@ -1,0 +1,20 @@
+{
+ "accroche": "Un lac de lave sous le cœur de pierre d'un dieu, une enfant enchaînée, et une couronne de fer qui n'a jamais été à sa taille.",
+ "resume": "Sixième et dernier chapitre du troisième tier de la campagne de la Braise, à jouer après « La Cour d'Ignar ». La rampe du roi et son rocher, le lac de lave sous le cœur du dieu, le roi des géants qui boit le feu d'Escarbille et un traître qui attend que la couronne tombe. Ceux qui ont fait un serment pendant le voyage répondront à l'appel.",
+ "duree": "Deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  16,
+  17
+ ],
+ "ambiance": [
+  "Volcan",
+  "Combat final",
+  "Campagne"
+ ],
+ "image": "aventure_braise-16-la-couronne-de-cendre.jpg",
+ "cadrage": "50% 50%"
+}

@@ -1,0 +1,362 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_marche_du_verre.jpg",
+ "sombre": false,
+ "arrivee": "escalier des terrasses",
+ "description": "Le marché du verre de Fondebrune, vu de haut, en plein jour : une place de dalles de basalte noir, des façades de pierre noire aux toits de cuivre vert sur trois côtés, une rue qui sort à l'ouest et une à l'est, au nord l'estrade de bois du Conseil des Maîtres Fondeurs, deux fours de souffleurs aux coins nord, deux rangées d'étals couverts de verre de toutes les couleurs, quatre piliers de fer d'une halle ouverte, au sud-ouest les caisses du tribut scellées de cire noire, et au sud un parapet au-dessus des terrasses avec un escalier qui descend au milieu.",
+ "zones": {
+  "escalier des terrasses": [
+   11,
+   14
+  ],
+  "milieu de la place": [
+   12,
+   7
+  ],
+  "pied de l'estrade": [
+   12,
+   4
+  ],
+  "estrade du Conseil": [
+   12,
+   2
+  ],
+  "four de l'ouest": [
+   5,
+   3
+  ],
+  "four de l'est": [
+   18,
+   3
+  ],
+  "caisses du tribut": [
+   5,
+   11
+  ],
+  "étal des carafes": [
+   5,
+   7
+  ],
+  "étal des perles": [
+   9,
+   7
+  ],
+  "étal des épées de verre": [
+   15,
+   10
+  ],
+  "étal des vitraux": [
+   19,
+   10
+  ]
+ },
+ "grille": [
+  "########################",
+  "#########ooooooo########",
+  "#####....ooooooo...#####",
+  "#####....ooooooo...#####",
+  "##....................##",
+  "##..oo..oo....oo..oo..##",
+  "##..oo.#oo....oo.#oo..##",
+  "##.....#.........#....##",
+  "##..oo..oo....oo..oo..##",
+  "##..oo..oo....oo..oo..##",
+  "##o...#..........#....##",
+  "##o...#..........#....##",
+  "##oooooooo............##",
+  "##oooooooo............##",
+  "##########....##########",
+  "##########....##########"
+ ],
+ "decor": [
+  {
+   "nom": "estrade du Conseil des Maîtres Fondeurs, ses fauteuils sculptés",
+   "cases": [
+    [
+     9,
+     1,
+     15,
+     3
+    ]
+   ],
+   "note": "on y monte par les marches de chaque côté"
+  },
+  {
+   "nom": "fours des souffleurs de verre",
+   "cases": [
+    [
+     2,
+     2,
+     4,
+     3
+    ],
+    [
+     19,
+     2,
+     21,
+     3
+    ]
+   ],
+   "note": "brûlants : on ne s'y frotte pas"
+  },
+  {
+   "nom": "piliers de fer de la halle",
+   "cases": [
+    [
+     7,
+     6,
+     7,
+     7
+    ],
+    [
+     17,
+     6,
+     17,
+     7
+    ],
+    [
+     6,
+     10,
+     6,
+     11
+    ],
+    [
+     17,
+     10,
+     17,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "parapet au-dessus des terrasses",
+   "cases": [
+    [
+     0,
+     14,
+     9,
+     14
+    ],
+    [
+     14,
+     14,
+     23,
+     14
+    ]
+   ],
+   "note": "en bas, les terrasses et le chenal de lave"
+  },
+  {
+   "nom": "fissures de lave entre les dalles",
+   "cases": [
+    [
+     13,
+     11,
+     14,
+     12
+    ],
+    [
+     20,
+     12,
+     21,
+     13
+    ]
+   ],
+   "note": "chaudes, sans danger"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "étal des carafes",
+   "genre": "étal",
+   "case": [
+    4,
+    5
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true,
+   "note": "carafes, flacons et fioles de toutes les couleurs ; Madame Carafe est la bleue"
+  },
+  {
+   "nom": "étal des perles",
+   "genre": "étal",
+   "case": [
+    8,
+    5
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true,
+   "note": "perles, bracelets, petits animaux de verre"
+  },
+  {
+   "nom": "étal des lunettes",
+   "genre": "étal",
+   "case": [
+    14,
+    5
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true,
+   "note": "lunettes de verre fumé, loupes, bocaux"
+  },
+  {
+   "nom": "étal des vitraux de l'est",
+   "genre": "étal",
+   "case": [
+    18,
+    5
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true,
+   "note": "vitraux de couleur, lanternes"
+  },
+  {
+   "nom": "étal des fioles",
+   "genre": "étal",
+   "case": [
+    4,
+    8
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true,
+   "note": "fioles et alambics"
+  },
+  {
+   "nom": "étal des bijoux",
+   "genre": "étal",
+   "case": [
+    8,
+    8
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true,
+   "note": "colliers, bagues de verre, bonbonnières"
+  },
+  {
+   "nom": "étal des épées de verre",
+   "genre": "étal",
+   "case": [
+    14,
+    8
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true,
+   "note": "épées de verre pour les fêtes : belles, coupantes, fragiles"
+  },
+  {
+   "nom": "étal des vitraux",
+   "genre": "étal",
+   "case": [
+    18,
+    8
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true,
+   "note": "vitraux de saints forgerons"
+  },
+  {
+   "nom": "four de l'ouest",
+   "genre": "four",
+   "case": [
+    2,
+    2
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "four de l'est",
+   "genre": "four",
+   "case": [
+    19,
+    2
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "caisses du tribut",
+   "genre": "caisse",
+   "case": [
+    2,
+    12
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true,
+   "note": "scellées de cire noire ; dessus du fer, dessous des magmins et des salamandres enchaînées"
+  },
+  {
+   "nom": "caisses du deuxième chariot",
+   "genre": "caisse",
+   "case": [
+    5,
+    12
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "caisses du troisième chariot",
+   "genre": "caisse",
+   "case": [
+    8,
+    12
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "tonneaux du marché",
+   "genre": "tonneau",
+   "case": [
+    2,
+    10
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true
+  }
+ ]
+}

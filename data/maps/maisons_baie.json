@@ -1,0 +1,422 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_maisons_baie.jpg",
+ "sombre": true,
+ "arrivee": "chez Tanguy",
+ "description": "Les trois maisons de pierre de Baie-Sacrée, vues de haut, toits ôtés, la nuit. À l'ouest, la petite maison de Tanguy et de Soazig : un âtre de tourbe, le lit clos du vieux, la paillasse de la petite, une table, des filets et des casiers. Au milieu, la grande maison des pêcheurs : un grand âtre, un vaisselier, des tonneaux de cidre, une longue table à bancs, deux lits et un coffre. À l'est, le fumoir : un four à fumer, des claies de poissons pendus, un râtelier de gaffes, des tonneaux de saumure. Chaque maison a sa porte au sud, sur la grève.",
+ "zones": {
+  "chez Tanguy": [
+   3,
+   9
+  ],
+  "grande maison": [
+   11,
+   9
+  ],
+  "fumoir": [
+   19,
+   9
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "#########.####.#########",
+  "#########o.oo.o#####oo##",
+  "#o.o.o###o....o#####.o##",
+  "#o...o###o.....###...o##",
+  "#.....###.ooooo###o..o##",
+  "#.oo.o###.ooooo###o..o##",
+  "#.oo.o###.ooooo###o..o##",
+  "#....o###.....o###...o##",
+  "#....o###o....o###o..o##",
+  "#...oo###o....o###o..o##",
+  "###.#######..######..###",
+  "###.#######..######..###",
+  "########################",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "filets de pêche pendus au mur",
+   "cases": [
+    [
+     5,
+     7,
+     5,
+     9
+    ]
+   ],
+   "note": "chez Tanguy"
+  },
+  {
+   "nom": "panier et casiers à homards",
+   "cases": [
+    [
+     4,
+     10,
+     5,
+     11
+    ]
+   ],
+   "note": "chez Tanguy"
+  },
+  {
+   "nom": "une rame contre le mur",
+   "cases": [
+    [
+     1,
+     10,
+     1,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "tonneaux et caisses du fumoir",
+   "cases": [
+    [
+     20,
+     3,
+     21,
+     5
+    ]
+   ]
+  },
+  {
+   "nom": "la grève, dehors, sous la lune",
+   "cases": [
+    [
+     0,
+     13,
+     23,
+     15
+    ]
+   ],
+   "note": "on sort par les portes"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de Tanguy",
+   "genre": "porte",
+   "case": [
+    3,
+    12
+   ]
+  },
+  {
+   "nom": "âtre de Tanguy",
+   "genre": "feu",
+   "case": [
+    3,
+    4
+   ],
+   "note": "un feu bas de tourbe ; une marmite de soupe de poisson",
+   "peint": true
+  },
+  {
+   "nom": "lit clos de Tanguy",
+   "genre": "lit",
+   "case": [
+    1,
+    4
+   ],
+   "note": "sous le lit, un pot de grès bouché à la cire : soixante pièces d'or, ce que l'homme à capuche lui a payé en trois lunes ; Tanguy n'en a pas dépensé une",
+   "peint": true
+  },
+  {
+   "nom": "paillasse de Soazig",
+   "genre": "paillasse",
+   "case": [
+    5,
+    4
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "note": "sous la paille, un bout de charbon et un coquillage ; au mur, au-dessus, Soazig a dessiné des silhouettes à capuche qui montent vers des pierres dressées",
+   "peint": true
+  },
+  {
+   "nom": "table de Tanguy",
+   "genre": "table",
+   "case": [
+    2,
+    7
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "deux bols, un couteau à vider le poisson, une chandelle",
+   "peint": true
+  },
+  {
+   "nom": "porte de la grande maison",
+   "genre": "porte",
+   "case": [
+    11,
+    12
+   ],
+   "taille": [
+    2,
+    1
+   ]
+  },
+  {
+   "nom": "grand âtre",
+   "genre": "feu",
+   "case": [
+    11,
+    3
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "vaisselier",
+   "genre": "étagères",
+   "case": [
+    9,
+    3
+   ],
+   "taille": [
+    1,
+    3
+   ],
+   "note": "des écuelles, du pain de seigle, du beurre salé, du poisson séché",
+   "peint": true
+  },
+  {
+   "nom": "tonneaux de cidre",
+   "genre": "tonneau",
+   "case": [
+    14,
+    3
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "longue table",
+   "genre": "table",
+   "case": [
+    10,
+    6
+   ],
+   "taille": [
+    4,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "coffre des pêcheurs",
+   "genre": "coffre",
+   "case": [
+    14,
+    6
+   ],
+   "taille": [
+    1,
+    3
+   ],
+   "note": "des vareuses sèches, du fil à filets, une bourse de huit pièces d'argent",
+   "peint": true
+  },
+  {
+   "nom": "tonneau d'eau douce",
+   "genre": "tonneau",
+   "case": [
+    14,
+    9
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lit de l'ouest",
+   "genre": "lit",
+   "case": [
+    9,
+    10
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lit de l'est",
+   "genre": "lit",
+   "case": [
+    14,
+    10
+   ],
+   "peint": true
+  },
+  {
+   "nom": "porte du fumoir",
+   "genre": "porte",
+   "case": [
+    19,
+    12
+   ],
+   "taille": [
+    2,
+    1
+   ]
+  },
+  {
+   "nom": "four à fumer",
+   "genre": "four",
+   "case": [
+    18,
+    3
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "des braises de hêtre sous la sciure ; il fume encore",
+   "peint": true
+  },
+  {
+   "nom": "claies de poisson fumé",
+   "genre": "étagères",
+   "case": [
+    18,
+    6
+   ],
+   "taille": [
+    1,
+    3
+   ],
+   "note": "des maquereaux et des lieus pendus par les ouïes",
+   "peint": true
+  },
+  {
+   "nom": "râtelier à gaffes",
+   "genre": "râtelier",
+   "case": [
+    21,
+    6
+   ],
+   "taille": [
+    1,
+    4
+   ],
+   "note": "quatre longues gaffes de pêche, un crochet de fer au bout : on peut s'en servir comme d'une lance",
+   "peint": true
+  },
+  {
+   "nom": "tonneaux de saumure",
+   "genre": "tonneau",
+   "case": [
+    21,
+    10
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "tonneau de sciure",
+   "genre": "tonneau",
+   "case": [
+    18,
+    10
+   ],
+   "peint": true
+  },
+  {
+   "nom": "caisse de sel",
+   "genre": "caisse",
+   "case": [
+    18,
+    11
+   ],
+   "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte de Tanguy",
+   "en": "Tanguy's door",
+   "cases": [
+    [
+     3,
+     12
+    ]
+   ],
+   "vers": "baie_sacree",
+   "arrivee": [
+    5,
+    8
+   ],
+   "arrivee_sol": [
+    8,
+    2
+   ],
+   "sens": "sortir",
+   "moyen": "porte"
+  },
+  {
+   "nom": "porte de la grande maison",
+   "en": "the big house's door",
+   "cases": [
+    [
+     11,
+     12
+    ],
+    [
+     12,
+     12
+    ]
+   ],
+   "vers": "baie_sacree",
+   "arrivee": [
+    8,
+    6
+   ],
+   "arrivee_sol": [
+    12,
+    3
+   ],
+   "sens": "sortir",
+   "moyen": "porte"
+  },
+  {
+   "nom": "porte du fumoir",
+   "en": "the smokehouse door",
+   "cases": [
+    [
+     19,
+     12
+    ],
+    [
+     20,
+     12
+    ]
+   ],
+   "vers": "baie_sacree",
+   "arrivee": [
+    14,
+    6
+   ],
+   "arrivee_sol": [
+    14,
+    7
+   ],
+   "sens": "sortir",
+   "moyen": "porte"
+  }
+ ]
+}

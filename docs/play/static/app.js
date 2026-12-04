@@ -787,11 +787,27 @@ const board = {
       e.title = `${rn(o.nom)} (${rn(o.etat)})` ;
     }
     for (const [name, e] of this.thingEls) if (!seen.has(name)) { this.thingEls.delete(name); e.classList.add("gone"); setTimeout(() => e.remove(), 600); }
+    const cleared = (c.objets || []).filter(o => o.efface).map(o => o.efface.img).join("|");          // the ground under a painted thing changed: paint the map again
+    if (cleared !== this.cleared) { this.cleared = cleared; if (this.src === c.image && this.img.complete && this.img.naturalWidth) this.paint(); }
+  },
+  /* A thing painted on the map that is no longer as painted (a table knocked over, a barrel broken): the ground painted without it
+     (tools/unpaint_things.py) is laid into the map under its new state, so the painted one does not show through (DND-2nq). */
+  patches: new Map(),
+  unpaint(g, cv) {
+    for (const o of state.carte?.objets || []) {
+      const p = o.efface;
+      if (!p?.img || !Array.isArray(p.r)) continue;
+      let im = this.patches.get(p.img);
+      if (!im) { im = new Image(); im.onload = () => { if (this.img.complete) this.paint(); }; im.src = ART + p.img; this.patches.set(p.img, im); }
+      if (!im.complete || !im.naturalWidth) continue;
+      g.drawImage(im, p.r[0] * cv.width, p.r[1] * cv.height, (p.r[2] - p.r[0]) * cv.width, (p.r[3] - p.r[1]) * cv.height);
+    }
   },
   paint() {
     const c = state.carte, cv = $("#map"), g = cv.getContext("2d");
     if (!c) return;
     g.drawImage(this.img, 0, 0, cv.width, cv.height);
+    this.unpaint(g, cv);
     if (floor.on) {          // on the floor: the sides of the squares one can stand on, bent with it
       const free = (x, y) => x >= 0 && y >= 0 && x < c.cols && y < c.rows && !scout.blocked(x, y);
       const at = (x, y) => { const [u, v] = floor.toBoard(x, y); return [u * cv.width, v * cv.height]; };
@@ -1018,7 +1034,8 @@ const board = {
     if (far) return;
     const facts = grimoire.find(g => fold(g.nom) === fold(a.spell.nom)) || {};
     // a spell that lasts leaves its area on the map (an emanation then follows its caster), and says how it may be moved later
-    const lasting = facts.duree ? !fold(facts.duree).startsWith("instantan") : /duree|concentration/.test(fold(a.spell.detail)) && !/instantan/.test(fold(a.spell.detail));
+    // a spell that lasts but whose area only picks targets when cast or exhaled (Dragon's Breath, Fear, Sleep...): its area leaves at once (a breath that stayed red, 3 Dec 2026)
+    const lasting = !facts.zone_instant && (facts.duree ? !fold(facts.duree).startsWith("instantan") : /duree|concentration/.test(fold(a.spell.detail)) && !/instantan/.test(fold(a.spell.detail)));
     a.zone ||= zoneOf(a.spell);          // an aim set up without its area (an older caller): the spell's own
     send({ type: "aim", nom: a.spell.nom, forme: a.zone?.forme, taille: a.zone?.taille, origine: a.caster, mode: a.mode, cible: a.target, confirme,
            ...(a.mode === "mur" && a.toward ? { vers: a.toward } : {}), ...(a.moving ? { deplace: true } : {}),
@@ -2122,16 +2139,19 @@ function renderTray() {
     const go = el("button", { type: "button", className: "confirm-go" }, el("b", { textContent: spell ? t("spells.cast") : strike ? t("fight.oppy_attack") : t("fight.attack") }));
     const no = el("button", { type: "button", className: "confirm-no", textContent: t("misc.cancel") });
     const drop = () => { scout.armed = null; scout.shown = null; scout.draw(); renderTray(); renderSheet(); };
-    go.onclick = () => { const fire = ready.fire; economy.spend(c.nom, cost, ready.action); drop(); fire(); };
+    const auto = (ready.action.kind === "attack" || !!(spell && (c.sorts_connus || []).find(x => fold(x.nom) === fold(ready.action.name))?.attaque)) ? scout.edgeFor(ready.action, c) : { edge: "", why: [] };
+    go.onclick = () => { const fire = ready.fire; economy.spend(c.nom, cost, ready.action); drop(); if (!edge && auto.edge) edge = auto.edge; fire(); };          // the rules' own Advantage or Disadvantage, unless the tray chose one
     no.onclick = drop;
     const known = spell && (c.sorts_connus || []).find(x => fold(x.nom) === fold(ready.action.name));
     const aimed = ready.action.kind === "attack" || !!known?.attaque;          // a weapon or a spell attack needs somebody to hit
     const gone = outOfTurn(c, cost) ? notYours(c) : aimed && !target ? t("fight.choose_target_first") : known && !slotFree(c, known) ? noSlot(known)
-      : state.combat && !economy.has(c.nom, cost, ready.action) ? t("economy.spent_no_action", {action: economy.NAMES[cost]}) : "";
+      : state.combat && !economy.has(c.nom, cost, ready.action) ? t("economy.spent_no_action", {action: economy.NAMES[cost]})
+      : aimed && v && v.cls === "no" ? v.text : "";          // out of reach or out of sight: it does not leave (DND-97h)
     go.disabled = !!gone;          // what is spent is spent: the attack or the spell does not leave
     dock.replaceChildren(el("div", { className: "confirm" },
       el("div", { className: "confirm-what" }, el("b", { textContent: rn(ready.action.name) + (target ? t("fight.on_target", {target}) : "") }),
         el("small", { className: v ? "verdict " + v.cls : "muted", textContent: v ? v.text : target ? "" : t("fight.no_target_hint") }),
+        ...(auto.why.length ? [el("small", { className: "verdict " + (auto.edge === "avantage" ? "ok" : auto.edge ? "warn" : "muted"), textContent: (auto.edge === "avantage" ? t("dice.advantage") : auto.edge ? t("dice.disadvantage") : t("edge.cancel")) + " : " + auto.why.join(", ") })] : []),
         ...(gone ? [el("small", { className: "verdict warn", textContent: gone })] : [])),
       el("span", { className: "confirm-row" }, go, no)));
   } else dock.replaceChildren();
@@ -2215,6 +2235,28 @@ const scout = {
     if (d <= r.normal) return close ? { cls: "warn", text: t("board.verdict_enemy_close") } : { cls: "ok", text: t("board.verdict_in_range") };
     if (d <= r.long) return { cls: "warn", text: t("board.verdict_long_range") };
     return { cls: "no", text: t("board.too_far", {dist: L10N.len(d - r.long)}) };
+  },
+  /* Advantage or Disadvantage that the rules give this attack by themselves (2024 rules, the conditions and "Ranged Attacks in Close
+     Combat", long range): {edge: "avantage" | "desavantage" | "", why: [...]}. Both at once cancel out. DND-97h. */
+  edgeFor(action, sheet) {
+    const me = sheet && board.pion(sheet.nom), aim = target && board.pion(target);
+    if (!me || !aim || !action) return { edge: "", why: [] };
+    const conds = n => ((state.etats || {})[n] || []).map(fold), has = (n, ...k) => conds(n).some(c => k.some(x => c.startsWith(x)));
+    const r = this.reach(action), d = this.metres(me, aim), ranged = !(r.melee && d <= r.melee);
+    const up = [], down = [];
+    if (has(sheet.nom, "invisible")) up.push(t("edge.you_invisible"));
+    if (has(sheet.nom, "aveugl", "blind")) down.push(t("edge.you_blinded"));
+    if (has(sheet.nom, "empoison", "poison")) down.push(t("edge.you_poisoned"));
+    if (has(sheet.nom, "entrav", "restrain")) down.push(t("edge.you_restrained"));
+    if (has(sheet.nom, "a terre", "prone")) down.push(t("edge.you_prone"));
+    if (has(sheet.nom, "effray", "frighten")) down.push(t("edge.you_frightened"));
+    if (has(aim.nom, "aveugl", "blind", "entrav", "restrain", "paralys", "etourdi", "stun", "inconscient", "unconscious", "petrifi")) up.push(t("edge.target_helpless"));
+    if (has(aim.nom, "invisible")) down.push(t("edge.target_invisible"));
+    if (has(aim.nom, "a terre", "prone")) (d <= 1.5 ? up : down).push(t(d <= 1.5 ? "edge.target_prone_near" : "edge.target_prone_far"));
+    if (ranged && r.ranged && this.foes().some(f => this.metres(me, f) <= 1.5 && !has(f.nom, "incap", "paralys", "etourdi", "stun", "inconscient", "unconscious", "petrifi"))) down.push(t("edge.enemy_close"));
+    if (ranged && d > r.normal && d <= r.long) down.push(t("edge.long_range"));
+    const edge = up.length && down.length ? "" : up.length ? "avantage" : down.length ? "desavantage" : "";
+    return { edge, why: [...up, ...down] };
   },
   shove(me, aim, metres) {      // where a pushed creature ends: straight away from the pusher, stopped by a wall or somebody, lost over an edge, onto a trap. The same as the server's (server/tactical.py Board.shove)
     const dx = Math.sign(aim.x - me.x), dy = Math.sign(aim.y - me.y), c = state.carte;
@@ -2398,10 +2440,11 @@ const climbs = {
       .filter(x => x.cell);
   },
   label(l) { return L10N.lang === "en" ? l.en || rn(l.nom) : l.nom; },
-  title(l) { return L10N.t(l.moyen === "saut" ? "climb.jump" : l.sens === "haut" ? "climb.up" : "climb.down", { what: this.label(l) }); },
+  door(l) { return l.moyen === "porte" && (l.sens === "entrer" || l.sens === "sortir"); },
+  title(l) { return L10N.t(this.door(l) ? (l.sens === "entrer" ? "climb.in" : "climb.out") : l.moyen === "saut" ? "climb.jump" : l.sens === "haut" ? "climb.up" : "climb.down", { what: this.label(l) }); },
   detail(l) {
     return l.test ? L10N.t("climb.check", { skill: rn(l.test.comp), dc: l.test.dd, fall: L10N.len(l.hauteur) })
-      : l.moyen === "saut" ? L10N.t("climb.fall", { fall: L10N.len(l.hauteur) }) : L10N.t("climb.free");
+      : l.moyen === "saut" ? L10N.t("climb.fall", { fall: L10N.len(l.hauteur) }) : this.door(l) ? L10N.t("climb.door") : L10N.t("climb.free");
   },
   can(c) { return !!c && !PROJECTOR && !!state.started && !(state.combat && offTurn(c)); },
   go(name, x) { closeThingMenu(); basicsOpen = false; audio.unlock(); send({ type: "climb", nom: name, lien: x.l.i, case: x.cell }); },
@@ -2420,9 +2463,9 @@ const climbs = {
     if (layer.dataset.key === key) return;
     layer.dataset.key = key;
     layer.replaceChildren(...cells.map(x => {
-      const here = ways.filter(w => w.cell.join(",") === x.cell.join(",")), up = here.every(w => w.l.sens === "haut");
-      const b = el("button", { type: "button", className: "climb-chip" + (up ? " up" : "") + (here.some(w => w.l.moyen === "saut") && here.length === 1 ? " drop" : ""), title: here.map(w => this.title(w.l)).join(" / ") },
-        el("span", { textContent: up ? "↑" : "↓", ariaHidden: "true" }));
+      const here = ways.filter(w => w.cell.join(",") === x.cell.join(",")), up = here.every(w => w.l.sens === "haut"), door = here.every(w => this.door(w.l));
+      const b = el("button", { type: "button", className: "climb-chip" + (door ? " door" : up ? " up" : "") + (here.some(w => w.l.moyen === "saut") && here.length === 1 ? " drop" : ""), title: here.map(w => this.title(w.l)).join(" / ") },
+        el("span", { textContent: door ? "⌂" : up ? "↑" : "↓", ariaHidden: "true" }));
       b.setAttribute("aria-label", b.title);
       const me = board.pion(c.nom), on = me && me.x === x.cell[0] && me.y === x.cell[1];          // under the character's own feet: at the square's corner, not over the figurine
       spot(b, x.cell[0] + (on ? .88 : .5), x.cell[1] + (on ? .82 : .5));
@@ -2534,6 +2577,7 @@ const ICON_PATHS = {
   dice: "M12 3l8 4.500v9L12 21l-8-4.500v-9zM12 12l8-4.500M12 12v9M12 12L4 7.500",
   speed: "M5 6l6 6-6 6M13 6l6 6-6 6",
   path: "M7 3v18M7 9c6 0 10-1 10-5M7 15c6 0 10 1 10 5",
+  keep: "M4 21V9h3V6h2v3h2V4h2v5h2V6h2v3h3v12zM10 21v-4a2 2 0 0 1 4 0v4M4 13h16",
   coin: "M12 4a8 8 0 1 0 0 16a8 8 0 0 0 0-16zM12 8v8M9.500 10h3.500a1.500 1.500 0 0 1 0 3h-2a1.500 1.500 0 0 0 0 3H15",
 };
 function icon(kind) {
@@ -2650,6 +2694,95 @@ function spellGist(x) {          if (L10N.rspell(x.nom)?.detail) return L10N.rsp
    a high-level character's sheet stays one screen long. Each character of the screen keeps its own pane and its own spell level. */
 const sheetPane = {}, spellLevel = {};
 const PANES = [["combat", t("sheet.pane_combat"), "sword"], ["tests", t("sheet.pane_tests"), "dice"], ["capacites", t("sheet.pane_features"), "star"], ["sac", t("sheet.pane_bag"), "pack"]];
+/* ---------- Bastion (DMG 2024, chapter 8): the character's home from level 5. The table runs its turns (server/bastion.py); the sheet
+   chooses its facilities and the orders of the next turn, and shows what the table did with them. ---------- */
+const bastionSlots = lvl => Math.max(0, ...Object.entries(bastionRules.niveaux || {}).filter(([l]) => (Number(lvl) || 1) >= Number(l)).map(([, n]) => n));
+const panesFor = c => bastionRules.installations && bastionSlots(c.niveau) > 0 && !PROJECTOR ? [...PANES, ["bastion", t("bastion.pane"), "keep"]] : PANES;
+const bName = x => (L10N.lang === "fr" ? x?.fr : x?.en || x?.fr) || "";
+function bastionQualifies(c, f) {
+  if ((Number(c.niveau) || 1) < (f.niveau || 5)) return false;
+  const cls = fold(c.classe), sub = fold(c.sous_classe), need = f.prerequis_code;
+  const arcane = ["ensorceleur", "occultiste", "magicien", "artificier"].includes(cls) || ["chevalier occulte", "escroc arcanique"].includes(sub);
+  const divine = ["clerc", "druide", "paladin", "rodeur"].includes(cls);
+  if (need === "focaliseur_arcanique") return arcane;
+  if (need === "focaliseur_divin") return divine;
+  if (need === "focaliseur") return arcane || divine || cls === "barde";
+  if (need === "expertise") return ["barde", "roublard", "rodeur"].includes(cls) || !!(c.expertises || []).length;
+  if (need === "style_combat") return ["guerrier", "paladin", "rodeur", "barbare", "moine"].includes(cls) || !!c.style_de_combat;
+  return true;
+}
+async function saveBastion(c, b) {
+  const r = await putSheet(c.id, { ...c, bastion: b }).catch(() => null);
+  if (r?.ok) Object.assign(c, await r.json());
+  renderSheet();
+}
+function bastionPane(c) {
+  const R = bastionRules, b = c.bastion, facs = R.installations || [], byId = Object.fromEntries(facs.map(f => [f.id, f]));
+  const day = Number(state.jour) || 0, turn = R.tour_jours || 7, next = (Math.floor(day / turn) + 1) * turn;
+  if (!b) {
+    const found = el("button", { type: "button", className: "primary", textContent: t("bastion.found") });
+    found.onclick = () => saveBastion(c, { nom: "", lieu: "", basiques: [{ type: "chambre", espace: "exigu" }, { type: "cuisine", espace: "spacieux" }], installations: [], ordres: {} });
+    return [el("h2", { className: "sec" }, icon("keep"), el("span", { textContent: t("bastion.title") })), el("p", { className: "muted small", textContent: t("bastion.intro") }), found];
+  }
+  const st = b.etat || {}, slots = bastionSlots(c.niveau), copy = () => JSON.parse(JSON.stringify({ ...b, etat: undefined }));
+  const field = (label, value, key, list) => {
+    const inp = el("input", { type: "text", value: value || "", maxLength: 60 });
+    if (list) inp.setAttribute("list", list);
+    inp.onchange = () => { const nb = copy(); nb[key] = inp.value.trim(); saveBastion(c, nb); };
+    return el("label", { className: "bastion-field" }, el("small", { textContent: label }), inp);
+  };
+  const places = (state.monde?.lieux || []).map(p => p.nom);
+  const basics = (R.basiques?.types || []);
+  const basicRow = (x, i) => {
+    const sel = el("select", {}, ...basics.map(k => el("option", { value: k.id, textContent: bName(k), selected: k.id === x.type })));
+    sel.onchange = () => { const nb = copy(); nb.basiques[i].type = sel.value; saveBastion(c, nb); };
+    return el("div", { className: "bastion-basic" }, sel, el("small", { textContent: bName(R.espaces?.[x.espace]) }));
+  };
+  const facCard = id => {
+    const f = byId[id]; if (!f) return "";
+    const closed = (st.fermees || {})[id] != null, busy = (st.travaux || []).find(w => w.installation === id);
+    const sel = el("select", { ariaLabel: t("bastion.order_for", { facility: bName(f) }) }, el("option", { value: "", textContent: t("bastion.no_order") }),
+      ...(f.options || []).map(o => el("option", { value: o.id, selected: (b.ordres || {})[id] === o.id, disabled: !!(o.niveau_min && (Number(c.niveau) || 1) < o.niveau_min),
+        textContent: [bName(o), [o.jours ? t("bastion.days", { n: o.jours }) : "", o.po ? `${o.po} ${t("sheet.coin_gp")}` : ""].filter(Boolean).join(", ")].filter(Boolean).join(" · ") })));
+    sel.onchange = () => { const nb = copy(); nb.ordres = { ...(nb.ordres || {}) }; if (sel.value) nb.ordres[id] = sel.value; else delete nb.ordres[id]; saveBastion(c, nb); };
+    const drop = el("button", { type: "button", className: "bastion-drop", title: t("bastion.remove"), ariaLabel: t("bastion.remove_named", { facility: bName(f) }), textContent: "×" });
+    drop.onclick = () => { if (!confirm(t("bastion.remove_confirm", { facility: bName(f) }))) return; const nb = copy(); nb.installations = nb.installations.filter(x => x !== id); delete (nb.ordres || {})[id]; saveBastion(c, nb); };
+    const perk = L10N.lang === "fr" ? f.avantage?.fr : f.avantage?.en || f.avantage?.fr;
+    return el("div", { className: "bastion-fac" + (closed ? " closed" : "") },
+      el("div", { className: "bastion-fac-head" }, el("b", { textContent: bName(f) }), el("small", { textContent: `${bName(R.espaces?.[f.espace])}, ${tn("bastion.hirelings", f.employes || 1)}` }), drop),
+      ...(perk ? [el("p", { className: "small muted", textContent: perk })] : []),
+      ...(closed ? [el("p", { className: "warn small", textContent: t("bastion.closed") })] : []),
+      ...(busy ? [el("p", { className: "small", textContent: t("bastion.busy", { item: busy.produit, day: busy.fin }) })] : []),
+      ...((f.options || []).length ? [el("label", { className: "bastion-order" }, el("small", { textContent: t("bastion.next_order") }), sel)] : []));
+  };
+  const free = facs.filter(f => !(b.installations || []).includes(f.id) || f.plusieurs).filter(f => bastionQualifies(c, f));
+  const add = el("select", { ariaLabel: t("bastion.add") }, el("option", { value: "", textContent: t("bastion.add_count", { n: (b.installations || []).length, max: slots }) }),
+    ...[5, 9, 13, 17].flatMap(lv => { const here = free.filter(f => f.niveau === lv); return here.length ? [el("optgroup", { label: t("bastion.level", { level: lv }) }, ...here.map(f => el("option", { value: f.id, textContent: bName(f) })))] : []; }));
+  add.disabled = (b.installations || []).length >= slots;
+  add.onchange = () => { if (!add.value) return; const nb = copy(); nb.installations = [...(nb.installations || []), add.value]; saveBastion(c, nb); };
+  const journal = (st.journal || []).slice(-5).reverse();
+  return [
+    el("h2", { className: "sec" }, icon("keep"), el("span", { textContent: b.nom || t("bastion.title") })),
+    el("p", { className: "small muted", textContent: t("bastion.clock", { day, next }) }),
+    ...(() => {          // the plan, painted by the table from the rooms (server/bastion_map.py)
+      const plan = st.plan || {};
+      if (plan.etat === "peinture") return [el("p", { className: "small bastion-plan-wait", textContent: t("bastion.plan_painting") })];
+      if (plan.etat === "erreur" && !plan.image) return [el("p", { className: "warn small", textContent: t("bastion.plan_failed") })];
+      if (!plan.image) return [];
+      const a = el("a", { className: "bastion-plan", href: ART + plan.image + "?v=" + (plan.sig || ""), target: "_blank", rel: "noopener", title: t("bastion.plan_open") },
+        el("img", { src: ART + plan.image + "?v=" + (plan.sig || ""), alt: t("bastion.plan_alt", { name: b.nom || t("bastion.title") }), loading: "lazy" }));
+      return [a];
+    })(),
+    field(t("bastion.name"), b.nom, "nom"), field(t("bastion.place"), b.lieu, "lieu", "bastion-places"),
+    el("datalist", { id: "bastion-places" }, ...places.map(p => el("option", { value: p }))),
+    el("h3", { className: "sub", textContent: t("bastion.basics") }), ...(b.basiques || []).map(basicRow),
+    el("h3", { className: "sub", textContent: t("bastion.specials") }), ...(b.installations || []).map(facCard), add,
+    el("p", { className: "bastion-stats" }, el("span", {}, t("bastion.defenders") + " ", el("b", { textContent: st.defenseurs || 0 })),
+      ...(b.remparts ? [el("span", { textContent: t("bastion.walls") })] : [])),
+    ...((st.stock || []).length ? [el("h3", { className: "sub", textContent: t("bastion.storage") }), el("ul", { className: "bastion-list" }, ...st.stock.map(x => el("li", { textContent: x })))] : []),
+    ...(journal.length ? [el("h3", { className: "sub", textContent: t("bastion.journal") }), el("ul", { className: "bastion-list journal" }, ...journal.map(j => el("li", {}, el("small", { textContent: t("bastion.day", { n: j.jour }) }), " " + j.texte)))] : []),
+    el("p", { className: "muted small", textContent: t("bastion.how") })];
+}
 function showPane(name, who_) {
   const c = device.mine().find(x => x.nom === (who_ || who)) || device.mine()[0];
   if (c) sheetPane[c.nom] = name;
@@ -2675,7 +2808,7 @@ function renderSheet() {
   }
   const hp = hpAll[c.nom] || { pv: c.pv_max, max: c.pv_max }, pct = Math.max(0, Math.min(100, 100 * hp.pv / (hp.max || 1)));
   const m = c.modificateurs || {}, pb = c.maitrise || 2;
-  const pane = PANES.some(x => x[0] === sheetPane[c.nom]) ? sheetPane[c.nom] : "combat", lvl = spellLevel[c.nom] ?? "";
+  const panes = panesFor(c), pane = panes.some(x => x[0] === sheetPane[c.nom]) ? sheetPane[c.nom] : "combat", lvl = spellLevel[c.nom] ?? "";
   // one row of the sheet: an icon that says what it is, a name, at most one line of detail, the number to roll
   const act = (name, detail, value, fn, kind = "dice") => {
     const b = el("button", { type: "button", className: "act" }, icon(kind),
@@ -2750,7 +2883,7 @@ function renderSheet() {
       return b;
     })),
     act(t("sheet.initiative"), "", signed(c.initiative || 0), () => rollFor(c, "Initiative", c.initiative || 0), "speed"),
-    el("nav", { className: "sheet-panes", ariaLabel: t("sheet.panes_aria") }, ...PANES.map(([id, label, ic]) => {
+    el("nav", { className: "sheet-panes", ariaLabel: t("sheet.panes_aria") }, ...panes.map(([id, label, ic]) => {
       const count = id === "sac" ? (c.inventaire || []).length : id === "combat" ? (c.sorts_connus || []).length + (c.attaques || []).length : 0;
       const b = el("button", { type: "button", className: pane === id ? "on" : "" }, icon(ic), el("span", { textContent: label }), ...(count ? [el("small", { textContent: count })] : []),
         ...(id === "combat" && spellsOwed(c) && !PROJECTOR ? [el("i", { className: "dot", title: t("sheet.spells_to_choose") })] : []));
@@ -2818,7 +2951,8 @@ function renderSheet() {
     el("section", { className: "pane", hidden: pane !== "sac" }, ...[
       ...bagSection(c),
       ...(c.equipement ? [el("p", { className: "pre muted", textContent: c.equipement })] : []),
-      ...(!(c.inventaire || []).length && !c.equipement ? [el("p", { className: "muted small", textContent: t("sheet.empty_bag") })] : [])]));
+      ...(!(c.inventaire || []).length && !c.equipement ? [el("p", { className: "muted small", textContent: t("sheet.empty_bag") })] : [])]),
+    ...(panes.some(x => x[0] === "bastion") ? [el("section", { className: "pane bastion", hidden: pane !== "bastion" }, ...bastionPane(c))] : []));
 }
 
 /* ---------- Server link ---------- */
@@ -3540,6 +3674,7 @@ function armorHint(touched) {            // touched: the player has just put arm
   $("span", hint).textContent = t("sheet.armor_class_would_be", {list: list, ca: ca});
 }
 let options = { classes: [], especes: [], historiques: [] };
+let bastionRules = {};
 let classLevels = {}, subclassLevels = {}, classFeatures = {}, featAbilities = {}, adventureList = [];
 const subclassTag = (name, d) => ` (${name}${d.srd || d.livre ? "" : ", à vérifier dans le livre"}) : `;
 async function loadOptions() {
@@ -3548,6 +3683,7 @@ async function loadOptions() {
   subclassLevels = (await (await fetch("./static/subclass_levels.json")).json()).sous_classes;
   try { featAbilities = (await (await fetch("./static/feat_abilities.json")).json()).dons; } catch { featAbilities = {}; }
   try { classFeatures = (await (await fetch("./static/class_features.json")).json()).classes; } catch { classFeatures = {}; }
+  try { bastionRules = await (await fetch("/api/bastion")).json(); } catch { bastionRules = {}; }
   for (const [id, list] of [["classes", options.classes], ["especes", options.especes], ["historiques", options.historiques]])
     $("#" + id).replaceChildren(...list.map(o => el("option", { value: rn(o.nom) })));
   $("#dons").replaceChildren(...(options.dons || []).flatMap(g => g.noms.map(n => el("option", { value: n, label: g.groupe }))),
@@ -3655,14 +3791,14 @@ function adventureCards() {
     card.onclick = () => { if (!mine && !off(shown)) pick(shown.o.value); };
     cards.push(card);
   }
-  const trialFirst = it => it.o.value.startsWith("essai-") ? 0 : 1;
+  const trialFirst = it => it.o.value === "monde-ouvert" ? -1 : it.o.value.startsWith("essai-") ? 0 : 1;          // the open world of the Lands first (DND-kxt)
   if (ADV_FILTER.kind !== "camp") for (const it of singles.sort((x, y) => trialFirst(x) - trialFirst(y) || (x.f.niveaux?.[0] || 0) - (y.f.niveaux?.[0] || 0))) {
     const { o, a, f } = it, on = sel.value === o.value;
     if (!on && !fits(f)) continue;
     const facts = [f.duree, (!Array.isArray(f.joueurs) ? "" : f.joueurs[0] === f.joueurs[1] ? tn("campaign.players_n", f.joueurs[0]) : t("campaign.players_range", {lo: f.joueurs[0], hi: f.joueurs[1]}))].filter(Boolean);
     const b = el("button", { type: "button", className: "adv-card" + (on ? " on" : ""), role: "radio", disabled: o.disabled || (sel.disabled && !on) },
       ...picture(f),
-      el("span", { className: "adv-text" }, el("b", { textContent: a.title || o.textContent }), el("span", { className: "adv-kind", textContent: [t("adv.oneshot"), levelsOf(f)].filter(Boolean).join(" · ") }),
+      el("span", { className: "adv-text" }, el("b", { textContent: a.title || o.textContent }), el("span", { className: "adv-kind", textContent: [o.value === "monde-ouvert" ? t("adv.open_world") : t("adv.oneshot"), levelsOf(f)].filter(Boolean).join(" · ") }),
         ...(f.accroche ? [el("em", { textContent: f.accroche })] : []), ...(f.resume ? [el("small", { textContent: f.resume })] : []),
         ...(facts.length || f.ambiance ? [el("span", { className: "adv-facts" }, ...facts.map(x => el("span", { textContent: x })), ...(f.ambiance ? [el("span", { className: "mood", textContent: f.ambiance.join(", ") })] : []))] : [])));
     b.dataset.id = o.value; b.setAttribute("aria-checked", String(on));
@@ -4894,6 +5030,8 @@ async function init() {
   });
   new ResizeObserver(() => { document.body.style.setProperty("--talk", $("#talk").offsetHeight + "px"); placeVoice($("#voice").classList.contains("top")); }).observe($("#talk"));
   new ResizeObserver(() => placeVoice($("#voice").classList.contains("top"))).observe($("#stage"));      // subtitles and map stay above it
+  const mapFoot = () => { const b = $("#board").getBoundingClientRect(); if (b.height > 0) document.body.style.setProperty("--map-foot", Math.max(0, Math.round(innerHeight - b.bottom)) + "px"); };
+  new ResizeObserver(mapFoot).observe($("#board")); addEventListener("resize", mapFoot);          // the docked history ends where the map's picture ends
   const restack = () => { stackNotices(); clearTimeout(restack.later); restack.later = setTimeout(stackNotices, 500); };          // again once their entrances have played
   for (const id of ["order", "your-turn", "turn-banner", "roll", "voice"])          // the notices over the top of the map never cover one another
     new MutationObserver(restack).observe($("#" + id), { attributes: true, attributeFilter: ["hidden", "class"], childList: true, subtree: true, characterData: true });

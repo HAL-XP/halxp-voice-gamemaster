@@ -119,6 +119,13 @@ def on_state(state: dict, before: dict, turn_no: int, war_casters: set[str] = fr
     incapacitate end it, damage at 0 hit points counts a failed death save, hit points regained reset the count, and a character
     that starts its turn at 0 hit points is asked its death saving throw."""
     lines = []
+    for name, h in (state.get("pv") or {}).items():          # hit points never above the maximum nor below 0 (2024 rules; DND-97h)
+        if isinstance(h, dict) and isinstance(h.get("pv"), (int, float)) and isinstance(h.get("max"), (int, float)):
+            if h["pv"] > h["max"]:
+                lines.append(f"{name} : soins plafonnés à son maximum, {h['max']:g} points de vie (la table a corrigé {h['pv']:g}).")
+                h["pv"] = h["max"]
+            elif h["pv"] < 0:
+                h["pv"] = 0
     old_pv, new_pv = before.get("pv") or {}, state.get("pv") or {}
     deaths = dict(state.get("mort") or {})
     for name, h in new_pv.items():
@@ -241,3 +248,37 @@ def on_roll(state: dict, who: str | None, roll: dict | None) -> list[str]:
             spell = end_concentration(state, name)
             lines.append(f"{name} rate sa sauvegarde de concentration ({total} contre DD {dc}) : sa concentration{' sur ' + spell if spell else ''} prend fin, et l'effet cesse.")
     return lines
+
+
+def rest(state: dict, kind: str, names: list, sheets: list[dict]) -> list[str]:
+    """A rest the GM grants ("repos": {"long": [...]} or {"court": [...]}), done by the table (2024 rules, DND-97h). Long: all hit
+    points back, temporary ones gone, every spell slot back, death saves cleared, one level of Exhaustion less. Short: a warlock's
+    Pact Magic slots back (the hit dice spent are the players' rolls). Returns the lines for the GM."""
+    out = []
+    by = {fold(s.get("nom")): s for s in sheets}
+    for name in names or []:
+        sheet = by.get(fold(name))
+        if not sheet:
+            continue
+        name = sheet["nom"]
+        if kind == "long":
+            pv = dict(state.get("pv") or {})
+            h = dict(pv.get(name) or {})
+            top = h.get("max") or sheet.get("pv_max")
+            if isinstance(top, (int, float)):
+                h.update({"pv": top, "max": top}); h.pop("temp", None); pv[name] = h; state["pv"] = pv
+            (state.get("emplacements") or {}).pop(name, None)
+            (state.get("mort") or {}).pop(name, None)
+            conds = _conds(state, name)
+            tired = [c for c in conds if fold(c).startswith(("epuis", "exhaust"))]
+            if tired:
+                n = int((re.search(r"\d+", tired[0]) or [1])[0]) if re.search(r"\d+", tired[0]) else 1
+                rest_conds = [c for c in conds if c not in tired] + ([re.sub(r"\d+", str(n - 1), tired[0])] if n > 1 else [])
+                _set_conds(state, name, rest_conds)
+            out.append(f"REPOS LONG fait par la table pour {name} : points de vie au maximum, emplacements de sorts rendus, jets contre la mort effacés"
+                       + (", un niveau d'Épuisement en moins" if tired else "") + ". Ne les renvoie pas.")
+        elif kind == "court":
+            if re.search(r"occultiste|warlock", fold(sheet.get("classe"))):
+                (state.get("emplacements") or {}).pop(name, None)
+                out.append(f"REPOS COURT, fait par la table pour {name} : ses emplacements de pacte sont rendus. Ses dés de vie, c'est lui qui les lance.")
+    return out

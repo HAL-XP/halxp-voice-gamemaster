@@ -9,6 +9,7 @@ from contextlib import contextmanager
 import json
 import random
 import os
+import re
 import unicodedata
 from pathlib import Path
 
@@ -45,6 +46,7 @@ def _key(text: str) -> str:
 class Board:
     def __init__(self, data_dir: Path, art_dir: Path):
         self.maps_dir = data_dir / "maps"
+        self.more_maps: list[Path] = []          # the table's own maps (its characters' bastions), after the house's
         # maps calibrated on their painted floor play on that grid; off by default until every map is calibrated (DND_FLOOR=1 turns it on)
         self.floor = os.environ.get("DND_FLOOR", "") == "1"
         self.art_dir = art_dir
@@ -259,14 +261,15 @@ class Board:
         return not known
 
     def _load(self, place: str) -> dict | None:
-        return self._read(self.maps_dir / f"{_key(place).replace(' ', '_')}.json")
+        name = f"{_key(place).replace(' ', '_')}.json"
+        return self._read(next((d / name for d in [self.maps_dir, *self.more_maps] if (d / name).exists()), self.maps_dir / name))
 
     def _read(self, path: Path) -> dict | None:
         if not path.exists():
             return None
         m = json.loads(path.read_text(encoding="utf-8"))
         if self.floor and m.get("sol") and m.get("sol_grille"):          # the grid laid on the painted floor (DND-9j9, tools/floor_grid.py)
-            m.update({k: m[f"sol_{k}"] for k in ("grille", "zones", "objets", "decor") if f"sol_{k}" in m})
+            m.update({k: m[f"sol_{k}"] for k in ("grille", "zones", "objets", "decor", "liens") if f"sol_{k}" in m})
         else:
             m.pop("sol", None)
         return m
@@ -1002,12 +1005,13 @@ class Board:
                 self.falls.append((tok["nom"], metres / 2, True))
                 self.alerts.append(f"{tok['nom']} rate la montée par « {link['nom']} » ({how}) : retombe de {metres / 2:g} m et reste en bas, en [{tok['x']},{tok['y']}]")
                 return {"ok": True, "passed": False, "moved": False, "place": place, "fall": metres / 2}
-            land = _cell_of(link.get("arrivee")) or list(at)
+            land = (self.floor and "sol" in (self._load(dest) or {}) and _cell_of(link.get("arrivee_sol"))) or _cell_of(link.get("arrivee")) or list(at)
             del self.tokens[_key(name)]
             self.walks.pop(_key(name), None)
         fall = metres if link.get("moyen") == "saut" or not passed else 0
         x, y = self._arrive(tok, dest, land)
-        verb = "saute dans le vide depuis" if link.get("moyen") == "saut" else "descend par" if down else "monte par"
+        verb = ("saute dans le vide depuis" if link.get("moyen") == "saut" else "entre par" if link.get("sens") == "entrer" else "sort par" if link.get("sens") == "sortir"
+                else "descend par" if down else "monte par")
         self.alerts.append((f"{tok['nom']} rate son test ({how}) et tombe de « {link['nom']} » : " if not passed else
                             f"{tok['nom']} {verb} « {link['nom']} »" + (f" ({how}, réussi)" if test else "") + " : ")
                            + f"maintenant sur le lieu `{dest}` en [{x},{y}]" + (f", après une chute de {fall:g} m" if fall else ""))
@@ -1217,12 +1221,15 @@ class Board:
                 "sombre": bool(self.map.get("sombre")), "labyrinthe": bool(self.map.get("labyrinthe")), "pions": [self._shown(k, t, sight) for k, t in self.tokens.items() if self._seen(t)],
                 "effet": self.effect and {k: self.effect[k] for k in ("nom", "forme", "cells")},
                 "effets": [{k: a[k] for k in ("nom", "forme", "taille", "cells", "lanceur", "bouge", "centre")} for a in self._areas_now()],
-                "liens": [{"i": k["i"], "nom": k["nom"], "en": k.get("en") or "", "cases": [list(c) for c in k["cells"]], "vers": k["vers"], "sens": "haut" if k.get("sens") == "haut" else "bas",
+                "liens": [{"i": k["i"], "nom": k["nom"], "en": k.get("en") or "", "cases": [list(c) for c in k["cells"]], "vers": k["vers"], "sens": k["sens"] if k.get("moyen") == "porte" and k.get("sens") in ("entrer", "sortir") else "haut" if k.get("sens") == "haut" else "bas",
                            "moyen": str(k.get("moyen") or ""), "hauteur": k.get("hauteur") or 0, **({"test": k["test"]} if isinstance(k.get("test"), dict) else {})} for k in self.links()],
                 "objets": [{**{k: o[k] for k in ("nom", "genre", "x", "y", "w", "h", "etat", "angle", "dx", "dy", "echelle")}, "img": "decor/" + self._picture(o),
                             "lumiere": self._state(o).get("lumiere", 0), "pivot": self._state(o).get("pivot", 0), "seuil": bool(self.kinds().get(o["genre"], {}).get("mur")), "peint": bool(o.get("peint")) and o["peint"] == o["etat"], "gestes": self._state(o).get("gestes", []),
                             # a light painted on a wall, put out: the painting still glows there; the screens darken it (DND-hhs)
-                            **({"suie": True} if o.get("peint") and self._state(o).get("suie") else {})} for o in self.objects.values() if not o["cache"] and self._picture(o) and not unknown(o)],
+                            **({"suie": True} if o.get("peint") and self._state(o).get("suie") else {}),
+                            # a painted thing no longer as painted: the ground without it, to lay over the painting under its new state (DND-2nq)
+                            **({"efface": patch} if o.get("peint") and o["peint"] != o["etat"] and (patch := self._unpainted(o)) else {})}
+                           for o in self.objects.values() if not o["cache"] and self._picture(o) and not unknown(o)],
                 # a place lit by its own lamps (a tavern at night): how many of them are lit, for the dimness that comes when they go out
                 **({"lampes": self._lamps()} if self.map.get("lampes") else {}),
                 # for the previews on the players' screens: where nobody can stand, and which of those places also hide what is behind
@@ -1232,6 +1239,25 @@ class Board:
                    if self.map.get("grille") else
                    {"bloque": self.map.get("interdit_zones", []) + [[x, y, x, y] for x, y in self.map.get("interdit", [])], "lent": [],
                     "murs": [z for i, z in enumerate(self.map.get("interdit_zones", [])) if i in self.map.get("opaque", [])]})}
+
+    def _unpainted(self, o: dict) -> dict | None:
+        """The patch of ground painted without this thing (tools/unpaint_things.py: web/art/unpaint/index.json), {"img", "r"} with its
+        rectangle in fractions of the picture; the one made for the floor grid when the map is played on it."""
+        path = self.art_dir / "unpaint" / "index.json"
+        try:
+            stamp = path.stat().st_mtime
+        except OSError:
+            return None
+        if getattr(self, "_unpaint_at", None) != stamp:
+            try:
+                self._unpaint = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                self._unpaint = {}
+            self._unpaint_at = stamp
+        place = _key(self.place or "").replace(" ", "_")
+        bare = "".join(c for c in unicodedata.normalize("NFKD", str(o["nom"]).lower()) if not unicodedata.combining(c))          # as the tool names it
+        name = re.sub(r"[^a-z0-9]+", "_", bare).strip("_") + ("@sol" if self.map.get("sol") else "")
+        return (self._unpaint.get(place) or {}).get(name)
 
     def _lamps(self) -> list[int]:
         """[lit, all] of the things of this place that give light (lanterns, candles, fires), seen or not."""
@@ -1286,7 +1312,7 @@ class Board:
                 lines.append(f"  - {item['nom']} ({count}) : {where}" + (f". {item['note']}" if item.get("note") else ""))
             for link in m.get("liens", []):       # where one goes down or up to another map: the players' screens offer it, the table moves them
                 test = link.get("test") if isinstance(link.get("test"), dict) else None
-                lines.append(f"  - passage vers `{link.get('vers')}` : {link.get('nom')} ({'monter' if link.get('sens') == 'haut' else 'descendre'}"
+                lines.append(f"  - passage vers `{link.get('vers')}` : {link.get('nom')} ({'entrer' if link.get('sens') == 'entrer' else 'sortir' if link.get('sens') == 'sortir' else 'monter' if link.get('sens') == 'haut' else 'descendre'}"
                              + (f", {test.get('comp')} DD {test.get('dd')}, raté : chute" if test else "") + (", chute" if link.get("moyen") == "saut" else "")
                              + (f" de {link.get('hauteur')} m" if test or link.get("moyen") == "saut" else "") + ") depuis "
                              + ", ".join(f"[{c[0]},{c[1]}]" if len(c) == 2 else f"[{c[0]},{c[1]}] à [{c[2]},{c[3]}]" for c in link.get("cases", [])))
