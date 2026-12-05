@@ -2870,6 +2870,7 @@ async def stt(audio: UploadFile):
     data = await audio.read()
     if len(data) < 2000:
         return {"text": ""}
+    RUNTIME.mkdir(parents=True, exist_ok=True)          # a fresh install has no runtime/ yet (seen on the public repository's CI)
     with tempfile.NamedTemporaryFile(suffix=".webm", delete=False, dir=RUNTIME) as f:
         f.write(data)
         tmp = f.name

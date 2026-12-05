@@ -2,6 +2,11 @@
 
 Newest first. Each entry is also a release on GitHub (Releases, on the right of the repository page).
 
+## 0.9.1 — 5 December 2026
+
+- **A fresh install hears its players**: the first words spoken to a table that had never written its `runtime/` folder were lost
+  (the recording had nowhere to go). Found by the repository's own tests on 0.9.0.
+
 ## 0.9.0 — 5 December 2026
 
 ### Characters
