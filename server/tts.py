@@ -23,9 +23,11 @@ CRED_FILE = ROOT / ".credentials"
 def credential(name: str) -> str | None:
     """Project .credentials first, then the PC-wide file (read only)."""
     for path in (CRED_FILE,):
-        if not path.exists():
+        try:          # a file one may not read (another user's home on a server) is a file one does not have
+            text = path.read_text(encoding="utf-8")
+        except OSError:
             continue
-        for line in path.read_text(encoding="utf-8").splitlines():
+        for line in text.splitlines():
             m = re.match(rf"\s*(?:export\s+)?{name}=[\"']?([^\"'\s]+)", line)
             if m:
                 return m.group(1)
@@ -209,15 +211,17 @@ def _gate() -> asyncio.Semaphore:          # one per event loop (the server has 
     return _eleven_gates[loop]
 
 
-async def _eleven(text: str, voice: dict, out: Path, model: str, lang: str = "fr") -> None:
+async def _eleven(text: str, voice: dict, out: Path, model: str, lang: str = "fr", before: str | None = None) -> None:
     key = credential("ELEVENLABS_API_KEY")
     if not key:
         raise RuntimeError("ELEVENLABS_API_KEY absent de .credentials")
     body = {"text": text, "model_id": model}
-    if "v2_5" in model:
+    if "v2_5" in model or "v4" in model:
         body["language_code"] = lang
     if voice.get("settings"):
         body["voice_settings"] = voice["settings"]
+    if before and model != EXPRESSIVE:          # the line before, for the tone to carry on (v3 does not take it)
+        body["previous_text"] = before
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice['voice']}?output_format=mp3_44100_128"
     async with _gate(), httpx.AsyncClient(timeout=60) as client:
         for wait in (0.6, 1.5, 3.0, None):          # still refused for too many at once (another table, the auditions): a moment, then again
@@ -256,11 +260,13 @@ def level(path: Path, target: float = -16.0) -> bool:
 
 
 async def synth(text: str, speaker: str = "MJ", voice: dict | None = None, chosen: str | None = None, mood: str | None = None, lang: str = "fr",
-                choices: dict | None = None, engine: str | None = None) -> Path:
+                choices: dict | None = None, engine: str | None = None, before: str | None = None) -> Path:
     """Return the audio file for this line, generating it if it is not cached. Falls back to Edge TTS.
 
     `voice` forces one voice of the table (the page that auditions them), `engine` the engine it belongs to; otherwise the speaker's
-    own, with the table's `choices` (apply_choices)."""
+    own, with the table's `choices` (apply_choices). `before`: the speaker's previous line, sent to ElevenLabs so that each line goes on
+    in the same tone instead of starting afresh (Alex, 4 Dec 2026: the narrator changed voice from one line to the next, and a question
+    said again, « Golgoth, que fais-tu ? », came back as the very same recording). A line with its context is its own recording."""
     text = clean(text)
     voices = load_voices(lang, choices)
     engine = engine if engine in ENGINES and voice is not None else engine_in_use(voices)
@@ -270,7 +276,9 @@ async def synth(text: str, speaker: str = "MJ", voice: dict | None = None, chose
     tuned = voices[engine].get(mood) if mood else (voices[engine].get("base") if speaker == "MJ" and not forced else None)
     if tuned:
         voice = {**voice, "settings": {**voice.get("settings", {}), **tuned}}
-    tagged = acts_tags(voices, engine, speaker, choices)
+    # v3 only for a line that has a tag to act: it changes its timbre from one recording to the next and cannot take the line before,
+    # so a whole narration in v3 sounded like a new narrator every sentence (Alex, 4 Dec 2026); the rest stays on the steady model
+    tagged = acts_tags(voices, engine, speaker, choices) and bool(TAG.search(text))
     if not tagged:
         text = strip_tags(text)
     if tagged:          # v3 takes only three stabilities
@@ -278,8 +286,12 @@ async def synth(text: str, speaker: str = "MJ", voice: dict | None = None, chose
         if "stability" in st:
             st["stability"] = min((0.0, 0.5, 1.0), key=lambda x: abs(x - float(st["stability"])))
         voice = {**voice, "settings": st} if st else voice
+    before = strip_tags(clean(before))[-300:] if before and engine == "eleven" and not tagged else None
+    model = EXPRESSIVE if tagged else voices["eleven"].get("model", "eleven_flash_v2_5") if engine == "eleven" else None
+    # the model is in the key: after a change of model a line kept from the old one would sound like another narrator (Alex, 4 Dec 2026)
     key = hashlib.sha1(json.dumps([engine, voice["voice"], voice.get("rate"), voice.get("pitch"), text] + ([voice["settings"]] if voice.get("settings") else [])
-                                  + ([EXPRESSIVE] if tagged else []),
+                                  + ([before] if before else [])
+                                  + ([model] if engine == "eleven" else []),
                                   ensure_ascii=False, sort_keys=True).encode()).hexdigest()[:20]
     CACHE.mkdir(parents=True, exist_ok=True)
     out = CACHE / f"{key}.mp3"
@@ -288,7 +300,7 @@ async def synth(text: str, speaker: str = "MJ", voice: dict | None = None, chose
     tmp = out.with_suffix(".part")
     try:
         if engine == "eleven":
-            await _eleven(text, voice, tmp, EXPRESSIVE if tagged else voices["eleven"].get("model", "eleven_flash_v2_5"), lang)
+            await _eleven(text, voice, tmp, model, lang, before)
         else:
             await _edge(text, voice, tmp)
     except Exception as e:

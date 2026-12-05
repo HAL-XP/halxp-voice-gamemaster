@@ -95,6 +95,7 @@ class Board:
         self.objects, self.kept = {}, {}
         self.memory, self._sight, self.walks, self.leaps = {}, (None, None), {}, set()
         self.levels = {}
+        self.dead = {}          # key -> name of each creature that died in this campaign (kept across sessions by the table)
 
     # ---- things that change: chests, doors, trapdoors, levers, fires, furniture ------------------------------------
     def kinds(self) -> dict:
@@ -513,6 +514,22 @@ class Board:
             self._set_effect(patch["zone_effet"])
 
     def _pion(self, p: dict) -> None:
+        """One token of a GM patch, then the dead remembered: a creature that died, even in an earlier session, placed again without
+        "mort" is still a body (3 Dec 2026: the hooded woman killed the session before was put back standing)."""
+        self._pion_one(p)
+        key = _key(p["nom"])
+        tok = self.tokens.get(key)
+        if not tok or tok["pj"]:
+            return
+        if "mort" in p:
+            if p["mort"]:
+                self.dead[key] = tok["nom"]
+            else:
+                self.dead.pop(key, None)
+        elif key in getattr(self, "dead", {}):
+            tok["mort"] = True
+
+    def _pion_one(self, p: dict) -> None:
         """One token of a GM patch: placed, moved, revealed, lit, removed."""
         key = _key(p["nom"])
         if p.get("retire"):

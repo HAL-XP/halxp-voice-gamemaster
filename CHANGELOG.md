@@ -2,6 +2,40 @@
 
 Newest first. Each entry is also a release on GitHub (Releases, on the right of the repository page).
 
+## 0.9.0 — 5 December 2026
+
+### Characters
+- **Picked from lists, never typed**: class, subclass, species and background in the character editor are lists, and the subclasses
+  are explained as cards (what each one gives, level by level).
+- **Who has played what**: a sheet keeps the adventures its character has played, and the adventure picker says so.
+- **The dead stay dead** from one session to the next.
+
+### Voices
+- **One narrator, one voice**: the expressive model is used only for a line that acts something out; every other line keeps the
+  steady model and is sent with the speaker's previous line, so the tone carries on instead of changing every sentence. A line said
+  again in another place is its own recording, not the same file played ten times.
+- The steady voice moves to ElevenLabs v4 Turbo (as fast as Flash 2.5 here); a change of model never mixes old recordings with new.
+
+### A table away from the house (all optional; the defaults stay local and free)
+- **On a rented server**: `deploy/` installs the table on a fresh Ubuntu 24.04 (x86 or ARM) behind Caddy with a real certificate,
+  as a service that restarts by itself; `tools/cloud_push.sh` sends your table there over SSH. Tested on a blank machine.
+- **Listening without a graphics card** (`DND_STT=scribe`): the players' speech goes to ElevenLabs Scribe, told the names of the game
+  (the characters, the creatures on the map, the adventure), so the invented names come out right. On our test sentences: 7 % wrong
+  words against 15 % for local Whisper, and nearly every name. With a graphics card, Whisper stays loaded as the spare.
+- **The room's lamps through a relay** (`DND_LIGHTS=relay`): a server cannot reach WiZ bulbs on your home network, so
+  `tools/lights_relay.py` runs at home, connects out to the server (nothing to open on the box), and obeys only for its own bulbs.
+  No relay: no lamp, and the game goes on.
+
+### Accounts (`DND_ACCOUNTS=on`)
+- **The rules first** on the lobby, then the tables and your characters of those rules; a table plays the rules it was made with.
+- **A character belongs to its player**, not to a table: brought to another of your tables (« Amener un de mes persos », or from the
+  lobby in one click), it is the same sheet on both, and what it lives on one is on the other. A warning first when it is in a
+  campaign going on. The table's master says whose a character is, or keeps it for a Google address until that person signs in.
+
+### Maybe next
+- **Pathfinder Second Edition** (the Remaster rules, under the ORC license) next to D&D, with its own character creation and
+  levels: it is being tried at our own table. No date promised.
+
 ## 0.8.0 — 4 December 2026
 
 ### Adventures

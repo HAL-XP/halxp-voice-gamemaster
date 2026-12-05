@@ -48,12 +48,17 @@ E2E = ("data/essai/characters/tancrede.json", "bench/characters/test-lysa.json")
 # FAST: path -> arguments. `public`: False when the test needs what only the family's copy has (the books' data,
 # player sheets, the purchased sounds); the public copy skips it when that data is missing (see needs_private()).
 FAST = {
+    "bench/pf2_data_test.py": [],
+    "bench/stt_scribe_test.py": [],
+    "bench/lamp_table_test.py": [],
+    "bench/pf2_rules_test.py": [],
     "bench/balance_test.py": [],
     "bench/chapters_test.py": [],
     "bench/bastion_test.py": [],
     "bench/roll_twice_test.py": [],
     "bench/instant_area_test.py": [],
     "bench/reply_length_test.py": [],
+    "bench/dead_kept_test.py": [],
     "bench/engine_test.py": ["--no-model"],          # its last part plays two real turns: --no-model skips it
     "bench/foes_ledger_test.py": [],
     "bench/fog_lit_test.py": [],
@@ -78,6 +83,7 @@ FAST = {
     "bench/wall_area_test.py": [],
     "bench/moving_area_test.py": [],
     "bench/voice_pool_test.py": [],
+    "bench/voice_context_test.py": [],
     "bench/backup_test.py": ["--no-server"],        # its second part, on a table, is in BROWSER
     "bench/items_test.py": ["unit"],                 # its second part needs the real GM
     "tools/test_jump.py": [],
@@ -161,6 +167,9 @@ BROWSER = [
     B("bench/vfx_test.py"),
     B("bench/voice_pause_test.py"),
     B("bench/world_test.py"),
+    B("bench/subclass_played_test.py"),
+    B("bench/rules_first_test.py"),
+    B("bench/pf2_screens_test.py", env={"DND_PF2": "1"}),
     B("bench/worn_test.py"),
     B("tools/test_traps_e2e.py", script="tools/test_traps_script.txt", chars=E2E),
     B("tools/test_join_leave_e2e.py", script="tools/test_join_script.txt", chars=E2E),
@@ -186,7 +195,11 @@ GOOGLE = {"DND_ACCOUNTS": "on", "DND_TABLES": "multi", "DND_TABLES_DIR": "runtim
           "DND_OIDC_AUTH_URL": "http://localhost:8455/auth", "DND_OIDC_TOKEN_URL": "http://localhost:8455/token",
           "DND_OIDC_ISSUER": "http://localhost:8455", "DND_GOOGLE_CLIENT_ID": "essai-client",
           "DND_GOOGLE_CLIENT_SECRET": "essai-secret", "DND_SUPER_ADMIN_EMAIL": "chef@exemple.test"}
-BROWSER.append(B("bench/invites_test.py", env=GOOGLE))          # one table with accounts; the test answers as Google on 8455 itself
+BROWSER.append(B("bench/invites_test.py", env=GOOGLE))
+BROWSER.append(B("bench/shared_chars_test.py", env=GOOGLE))          # characters shared by account across tables
+BROWSER.append(B("bench/lobby_rules_test.py", env={**GOOGLE, "DND_PF2": "1"}))          # the lobby: rules first, tables and characters of those rules
+BROWSER.append(B("bench/lights_relay_test.py", env={"DND_LIGHTS": "relay", "DND_LIGHTS_FILE": "runtime/test/lights_relay.json",
+                                                    "DND_LIGHTS_RELAY_TOKEN": "test-relay-token-4dec"}))          # the lamps through the relay at home, a fake bulb          # one table with accounts; the test answers as Google on 8455 itself
 # Tests that need two tables at the same time: only with --two-tables. (test, args, [env of table 1, env of table 2])
 TWO_TABLES = [
     ("bench/accounts_test.py", [], [GOOGLE, {}]),
@@ -219,6 +232,7 @@ EXCLUDED = {
     "bench/table_layout_test.py": "real GM (model)",
     "bench/turn_test.py": "real GM (model)",
     "bench/voice_cast_test.py": "real GM (model) and real voices (DND_TTS=on)",
+    "tools/test_pf2_gm_e2e.py": "real GM (model) playing the Pathfinder adventure (table started with DND_PF2=1)",
     "bench/playtest.py": "a whole session against the real GM, players played by a second model",
     "bench/test_campaign.py": "the archivist (model) on a real session log",
     "tools/test_adventure_start_e2e.py": "real GM (model) plays each first scene",
@@ -333,7 +347,11 @@ def start_table(port, env_extra=None, script=None, log=None):
            "DND_TTS": "off", "DND_LIGHTS": "off", "DND_ART": "off", "DND_ENGINE": "script", "PYTHONIOENCODING": "utf-8"}
     env.pop("DND_SCRIPT", None)
     env.update(env_extra or {})
-    env["DND_TTS"], env["DND_LIGHTS"] = "off", "off"          # never a voice nor the room's lamp in a test run
+    accounts_dir = (ROOT / env["DND_TABLES_DIR"]).resolve()
+    if env.get("DND_ACCOUNTS") == "on" and (ROOT / "runtime" / "test").resolve() in accounts_dir.parents:
+        shutil.rmtree(accounts_dir, ignore_errors=True)          # accounts and their tables start empty: a run's Alice must not find the last run's tables
+    env["DND_TTS"] = "off"          # never a voice nor the room's lamp in a test run
+    env["DND_LIGHTS"] = "relay" if (env_extra or {}).get("DND_LIGHTS") == "relay" else "off"          # a relay reaches only the test's fake bulb
     if script:
         env["DND_SCRIPT"] = script
     out = open(log, "w", encoding="utf-8") if log else subprocess.DEVNULL

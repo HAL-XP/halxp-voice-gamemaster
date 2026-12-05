@@ -97,6 +97,12 @@
 <!-- Before the game: who sits here, which device has the speaker -->
 <div id="closing" class="panel" role="status" hidden><p></p></div>
 <section id="start-panel" class="panel">
+  <div id="rules-step">
+    <h1 data-l10n="page.index.quelles_regles">Quelles règles ?</h1>
+    <p class="muted small" data-l10n="page.index.regles_retenues">Le choix est retenu sur ce poste : les personnages, les parties et les aventures sont ceux de ces règles.</p>
+    <div id="rules-cards" role="group"></div>
+  </div>
+  <p id="rules-chip" class="muted small" hidden></p>
   <h1 id="start-title" data-l10n="page.index.qui_s_assoit_a_la_table_ce_soir">Qui s'assoit à la table ce soir ?</h1>
   <p id="start-chars" class="muted"></p>
   <button type="button" id="start-sheets" data-l10n="page.index.creer_ou_modifier_les_personnages">Créer ou modifier les personnages</button>
@@ -183,6 +189,7 @@
     <ul id="chars"></ul>
     <button id="quick-open" class="primary" data-l10n="page.index.personnage_rapide">Personnage rapide</button>
     <button id="new-char" data-l10n="page.index.nouveau_personnage_fiche_vide">Nouveau personnage, fiche vide</button>
+    <button type="button" id="bring-char" hidden>Amener un de mes persos</button>
     <button type="button" id="open-homebrew" data-open-homebrew data-l10n="page.index.contenu_maison">Contenu maison</button>
     <p class="muted small" data-l10n="page.index.le_maitre_du_jeu_lit_ces_fiches_au_debut">Le maître du jeu lit ces fiches au début de la partie. Modifiez-les avant de commencer.</p>
   </aside>
@@ -190,6 +197,7 @@
     <div class="sheet-head">
       <label class="field grow"><span data-l10n="page.index.nom_du_personnage">Nom du personnage</span> <input name="nom" required></label>
       <label class="field"><span data-l10n="page.index.joueur">Joueur</span> <input name="joueur"></label>
+      <label class="field" id="owner-row" hidden><span>Compte du joueur</span> <select id="sheet-owner"></select></label>
       <label class="field narrow"><span data-l10n="page.index.niveau">Niveau</span> <input name="niveau" type="number" min="1" max="20" value="1"></label>
     </div>
     <nav id="sheet-tabs" role="tablist" aria-label="Parties de la fiche" data-l10n-aria-label="page.index.parties_de_la_fiche">
@@ -236,10 +244,10 @@
       </div>
     </fieldset>
     <div class="row">
-      <label class="field"><span data-l10n="page.index.classe">Classe</span> <input name="classe" list="classes"></label>
-      <label class="field"><span data-l10n="page.index.sous_classe">Sous-classe</span> <input name="sous_classe" list="sous-classes"></label>
-      <label class="field"><span data-l10n="page.index.espece">Espèce</span> <input name="espece" list="especes"></label>
-      <label class="field"><span data-l10n="page.index.historique">Historique</span> <input name="historique" list="historiques"></label>
+      <label class="field"><span data-l10n="page.index.classe">Classe</span> <select name="classe"></select></label>
+      <label class="field subclass-field"><span data-l10n="page.index.sous_classe">Sous-classe</span> <span class="subclass-row"><select name="sous_classe"></select><button type="button" id="subclass-pick" data-l10n="editor.subclass_see">Voir</button></span></label>
+      <label class="field subclass-field"><span data-l10n="page.index.espece">Espèce</span> <span class="subclass-row"><select name="espece"></select><button type="button" id="espece-pick" data-l10n="editor.subclass_see">Voir</button></span></label>
+      <label class="field subclass-field"><span data-l10n="page.index.historique">Historique</span> <span class="subclass-row"><select name="historique"></select><button type="button" id="historique-pick" data-l10n="editor.subclass_see">Voir</button></span></label>
     </div>
     <p class="path-row"><button type="button" id="path-open" data-l10n="page.index.voir_la_progression_de_la_classe">Voir la progression de la classe</button>
       <button type="button" id="levelup-open" data-l10n="page.index.monter_de_niveau">Monter de niveau</button>
@@ -401,6 +409,7 @@
   <ol id="way-levels"></ol>
 </dialog>
 
+<dialog id="subpick" aria-labelledby="subpick-title"></dialog>
 <dialog id="levelup" aria-labelledby="levelup-title">
   <form id="levelup-form" autocomplete="off">
     <header>
@@ -483,6 +492,7 @@
 <script src="/static/world.js"></script>
 <script src="/static/floor.js"></script>
 <script src="/static/app.js"></script>
+<script src="/static/pf2.js"></script>
 <script src="/static/music.js"></script>
 <script src="/static/voices.js"></script>
 <script src="/static/phone.js"></script>

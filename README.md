@@ -22,7 +22,7 @@ Independent project, not affiliated with Wizards of the Coast.
 follows a script (recorded voices); the map, the figurines, the 3D dice, the fog, the light and the trap are the real table's.
 Install it (below) to play with the real AI game master. Also in French: **[jouer la démo en français](https://hal-xp.github.io/halxp-voice-gamemaster/play/?lang=fr)**.
 
-🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: [0.8.0](https://github.com/HAL-XP/halxp-voice-gamemaster/releases/tag/v0.8.0): *The Ember Beneath* up to chapter 16, advantage and rests held by the table, houses you can walk into, a game master that talks less).
+🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: [0.9.0](https://github.com/HAL-XP/halxp-voice-gamemaster/releases/tag/v0.9.0): characters picked from lists and shared by their players across tables, one steady narrator voice, and the table on a rented server with listening by Scribe and the room's lamps through a relay).
 
 💬 **Questions, ideas, play reports**: [Discussions](https://github.com/HAL-XP/halxp-voice-gamemaster/discussions). Bugs go in Issues.
 

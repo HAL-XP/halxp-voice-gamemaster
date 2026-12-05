@@ -1,0 +1,5 @@
+# The real certificate in front of the table (docs/plan_cloud.html); {DOMAIN} is filled in by deploy/install.sh.
+{DOMAIN} {
+	encode gzip
+	reverse_proxy 127.0.0.1:8443
+}

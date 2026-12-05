@@ -1787,3 +1787,80 @@ body.phone-ui #your-turn { top: 96px; animation: turn-said 3.2s ease-in forwards
 .bastion-plan { display: block; margin: 6px 0 8px; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); }
 .bastion-plan img { display: block; width: 100%; height: auto; }
 .bastion-plan-wait { color: var(--lamp); }
+.adv-card .adv-done { display: block; color: var(--kelp); font-size: .82rem; font-weight: 600; }
+.adv-ch.done:not(.on) { box-shadow: inset 0 -3px 0 var(--kelp); }
+
+/* The subclasses as cards, from the character editor */
+.subclass-row { display: flex; gap: 6px; }
+.subclass-row input { flex: 1; min-width: 0; }
+.subclass-row button { flex: none; padding: 0 10px; }
+#subpick { width: min(960px, 96vw); max-height: 92vh; border: 1px solid var(--line); border-radius: 14px; background: var(--abyss); color: var(--bone); padding: 16px 20px 20px; overflow-y: auto; }
+#subpick::backdrop { background: rgba(0, 0, 0, .66); }
+#subpick > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+#subpick h2 { margin: 0; font: 600 1.4rem/1.15 var(--tale); }
+#subpick .lane { text-align: left; font: inherit; color: inherit; display: grid; align-content: start; gap: 6px; padding: 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--deep); }
+#subpick .lane:not(:disabled) { cursor: pointer; }
+#subpick .lane:disabled { opacity: 1; }
+#subpick .lane.mine { border-color: var(--lamp); box-shadow: inset 0 0 0 1px var(--lamp); }
+#subpick .lane h4 { margin: 0; font: 600 1.1rem var(--tale); color: var(--lamp); }
+#subpick .lane p { margin: 0; font-size: .9rem; line-height: 1.35; }
+#subpick .lane p strong { display: block; color: var(--bone); }
+
+/* The rules first (Pathfinder next to D&D): the step hides the rest of the start panel until a choice is made */
+#rules-step { display: none; }
+#start-panel.rules-first > :not(#rules-step) { display: none !important; }
+#start-panel.rules-first #rules-step { display: block; }
+#rules-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
+.rules-card { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; text-align: left; padding: 18px; min-height: 96px; }
+.rules-card b { font-size: 1.1rem; }
+.rules-card.on { box-shadow: inset 0 0 0 2px var(--lamp); background: var(--raise); }
+.rules-card:disabled { opacity: .55; cursor: not-allowed; }
+#rules-chip { margin: -6px 0 8px; display: flex; gap: 8px; align-items: baseline; }
+#rules-chip[hidden] { display: none; }
+#rules-chip .link { background: none; border: 0; padding: 0; text-decoration: underline; color: inherit; cursor: pointer; font: inherit; }
+#start-panel.rules-first > #rules-step { grid-column: 1 / -1; }
+#start-panel.rules-first:not(.choosing) { width: min(900px, 92vw); grid-template-columns: 1fr; }
+/* The menu of the bonus action and the reaction opens upward from the bar: over the docked history, never under it (the bar runs under it
+   since the history ends at the map's foot, so the menu's right side was covered and could not be touched) */
+body.playing #talk:has(#eco-menu) { z-index: 6; }
+
+/* Pathfinder (web/pf2.js): the actions of a turn, Hero Points, ranks, the guided creation */
+.pf2-actions { display: flex; gap: 8px; align-items: center; margin: 6px 0 4px; }
+.pf2-actions small { margin-right: 4px; color: var(--fog); }
+.pf2-pip { width: 26px; height: 26px; padding: 0; border-radius: 50%; background: var(--lamp); box-shadow: inset 0 0 0 2px var(--lamp); }
+.pf2-pip.used { background: transparent; }
+.pf2-pip.off { opacity: .45; }
+.pf2-pip.reaction { border-radius: 6px; margin-left: 8px; background: #8fc7d8; box-shadow: inset 0 0 0 2px #8fc7d8; }
+.pf2-pip.reaction.used { background: transparent; }
+.pf2-heroes { display: flex; gap: 6px; align-items: center; margin: 2px 0; font-size: .9rem; color: var(--fog); }
+.pf2-heroes i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 2px #f2b544; }
+.pf2-heroes i.full { background: #f2b544; }
+.pf2-rank { display: inline-grid; place-items: center; min-width: 1.4em; padding: 0 4px; border-radius: 6px; font: 700 .72rem/1.5 var(--ui); background: var(--raise); color: var(--fog); }
+.pf2-rank.r1 { background: #3b6e4f; color: #fff; } .pf2-rank.r2 { background: #2f6a8a; color: #fff; } .pf2-rank.r3 { background: #7a4f9a; color: #fff; } .pf2-rank.r4 { background: #b07d1f; color: #fff; }
+.pf2-skills .skill { display: grid; grid-template-columns: auto 1fr auto; gap: 6px; align-items: center; }
+.pf2-create { width: min(920px, 96vw); max-height: 92vh; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--abyss); color: var(--bone); }
+.pf2-create::backdrop { background: rgba(0, 0, 0, .66); }
+.pf2-create h3 { margin: 0; font: 600 1.35rem/1.15 var(--tale); }
+.pf2-create .pf2-card { font: inherit; color: inherit; display: grid; align-content: start; gap: 6px; border: 1px solid var(--line); border-radius: 10px; background: var(--deep); cursor: pointer; }
+.pf2-create .pf2-card h4 { margin: 0; font: 600 1.1rem var(--tale); color: var(--lamp); }
+.pf2-create .pf2-card p { margin: 0; font-size: .9rem; line-height: 1.35; }
+.pf2-create input { font-size: 1.1rem; padding: 10px 12px; }
+.pf2-create header, .pf2-create footer { padding: 12px 18px; }
+.pf2-body { padding: 0 18px 12px; max-height: 70vh; overflow-y: auto; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); align-items: start; }
+.pf2-body > p, .pf2-body > b, .pf2-body > .pf2-boosts, .pf2-body > .pf2-skills-pick, .pf2-body > .pf2-mods, .pf2-body > input { grid-column: 1 / -1; }
+.pf2-card { text-align: left; padding: 12px; }
+.pf2-card.on { box-shadow: inset 0 0 0 2px var(--lamp); background: var(--raise); }
+.pf2-boosts, .pf2-skills-pick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.pf2-mods { display: flex; gap: 14px; }
+.pf2-nav { display: flex; gap: 10px; align-items: center; justify-content: flex-end; border-top: 1px solid var(--line); }
+.pf2-nav small { margin-right: auto; color: var(--fog); }
+#sheet .pf2-skills { gap: 4px 8px; }
+#sheet .pf2-skills .skill { min-width: 0; font: inherit; font-size: .88rem; padding: 4px 6px; text-align: left; background: none; border: 0; border-radius: 6px; color: inherit; }
+#sheet .pf2-skills .skill:hover { background: var(--raise); }
+#sheet .pf2-skills .skill span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#sheet .pf2-skills .skill:not(.trained) span { color: var(--fog); }
+
+/* Bringing one of one's characters from another table (characters shared by account) */
+#bring-dialog { max-width: 30rem; }
+#bring-dialog .bring-pick { display: block; width: 100%; text-align: left; margin: .35rem 0; }
+#bring-dialog .bring-pick small { opacity: .75; }

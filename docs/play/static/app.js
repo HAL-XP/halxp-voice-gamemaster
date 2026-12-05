@@ -95,16 +95,18 @@ const signed = n => (n >= 0 ? "+" : "") + n;
 /* ---------- This device: which characters sit here, and whether it plays the sound ---------- */
 const device = {
   seat: [], sound: true, watch: false, taken: [],      // watch: this screen only looks on; taken: characters played on other screens
+  systeme: "", // the rules this screen plays (Pathfinder next to D&D): chosen first, before the characters and the adventures
   load() {
     try {
       const d = JSON.parse(localStorage.getItem("dnd-device") || "{}");
       this.seat = Array.isArray(d.seat) ? d.seat : [];
+      this.systeme = typeof d.systeme === "string" ? d.systeme : "";
       this.sound = d.sound !== false;
       this.watch = !!d.watch;
     } catch { /* private window or blocked storage: defaults apply */ }
   },
   save(take = []) {
-    try { localStorage.setItem("dnd-device", JSON.stringify({ seat: this.seat, sound: this.sound, watch: this.watch })); } catch { /* not kept */ }
+    try { localStorage.setItem("dnd-device", JSON.stringify({ seat: this.seat, sound: this.sound, watch: this.watch, systeme: this.systeme })); } catch { /* not kept */ }
     hello(take);
   },
   mine() { return characters.filter(c => this.seat.includes(c.id)); },
@@ -1674,6 +1676,7 @@ function rollFor(c, label, bonus, sides = 20) {
 }
 /* The GM asked for a roll: find the bonus on the sheet from the name of the roll, so the player only taps. */
 function askBonus(c, jet) {
+  if (c.systeme === "pf2" && window.pf2) return pf2.bonus(c, jet);          // ranks and level, not D&D's proficiency
   const f = fold(jet), m = c.modificateurs || {}, pb = c.maitrise || 2;
   const named = x => f.includes(fold(x)) || f.includes(fold(L10N.pn(x)));          // the GM asks in the table's language
   const ab = ABILITIES.find(([k, label]) => named(label));
@@ -2694,6 +2697,62 @@ function spellGist(x) {          if (L10N.rspell(x.nom)?.detail) return L10N.rsp
    a high-level character's sheet stays one screen long. Each character of the screen keeps its own pane and its own spell level. */
 const sheetPane = {}, spellLevel = {};
 const PANES = [["combat", t("sheet.pane_combat"), "sword"], ["tests", t("sheet.pane_tests"), "dice"], ["capacites", t("sheet.pane_features"), "star"], ["sac", t("sheet.pane_bag"), "pack"]];
+/* The subclasses of the class on the form, as cards (Alex, 4 Dec 2026: "je sais pas ce que les sous-classes veulent dire"): what each
+   brings at level 3, then the names of what comes later; a tap chooses it when the sheet is level 3 or more. */
+function openSubclassPick() {
+  const f = $("#sheet-form"), facts = classFacts(), box = $("#subpick");
+  if (!facts) return;
+  const cls = facts.cls, level = Number(f.elements.niveau.value) || 1, now = fold(fieldFr(f, "sous_classe").trim());
+  const close = el("button", { type: "button", textContent: t("misc.close") });
+  close.onclick = () => box.close();
+  box.replaceChildren(el("header", {}, el("h2", { id: "subpick-title", textContent: t("editor.subclass_cards_title", { class: rn(cls.nom) }) }), close),
+    el("p", { className: "muted small", textContent: level < 3 ? t("editor.subclass_cards_early") : t("editor.subclass_cards_pick") }),
+    el("div", { className: "lanes pickable", style: `--lanes:${Math.min(4, (cls.sous_classes || []).length)}` }, ...(cls.sous_classes || []).map(s => {
+      const data = Object.entries(subclassLevels).find(([n, x]) => fold(n) === fold(s.nom) && x.classe === cls.nom)?.[1];
+      const later = data ? Object.entries(data.niveaux).filter(([lv]) => Number(lv) > 3).flatMap(([lv, feats]) => feats.map(([n]) => `${rn(n)} (${lv})`)) : [];
+      const b = el("button", { type: "button", className: "lane" + (now === fold(s.nom) ? " mine" : ""), disabled: level < 3, ariaPressed: String(now === fold(s.nom)) },
+        el("h4", { textContent: rn(s.nom) }),
+        ...(data ? (data.niveaux["3"] || []).map(([n, effect]) => el("p", {}, el("strong", { textContent: rn(n) }), el("span", { textContent: rn(effect) })))
+          : [el("p", { className: "muted", textContent: t("levelup.book_detail") })]),
+        ...(later.length ? [el("p", { className: "muted small", textContent: t("editor.subclass_later", { list: later.join(", ") }) })] : []));
+      b.onclick = () => { f.elements.sous_classe.value = rn(s.nom); f.elements.sous_classe.dispatchEvent(new Event("input", { bubbles: true })); classHint(); box.close(); };
+      return b;
+    })));
+  if (!box.open) box.showModal();
+}
+
+/* Species and backgrounds as cards (Alex, 4 Dec 2026: "espèce et historique ça change aussi des trucs"): what each one gives, from
+   web/origins.json (the books' rules in our words); a tap chooses it. */
+let origins = null;
+async function openOriginPick(kind) {          // kind: "espece" or "historique"
+  if (!origins) { try { origins = await (await fetch("./static/origins.json")).json(); } catch { origins = {}; } }
+  const f = $("#sheet-form"), box = $("#subpick"), list = kind === "espece" ? options.especes : options.historiques;
+  const facts = (kind === "espece" ? origins.especes : origins.historiques) || {}, now = fold(fieldFr(f, kind).trim());
+  const close = el("button", { type: "button", textContent: t("misc.close") });
+  close.onclick = () => box.close();
+  const p = (strong, text) => text ? [el("p", {}, el("strong", { textContent: strong }), el("span", { textContent: text }))] : [];
+  box.replaceChildren(el("header", {}, el("h2", { id: "subpick-title", textContent: kind === "espece" ? t("editor.species_cards_title") : t("editor.backgrounds_cards_title") }), close),
+    el("p", { className: "muted small", textContent: t("editor.origin_cards_pick") }),
+    el("div", { className: "lanes pickable", style: "--lanes:3" }, ...(list || []).map(o => {
+      const d = facts[o.nom];
+      const b = el("button", { type: "button", className: "lane" + (now === fold(o.nom) ? " mine" : ""), ariaPressed: String(now === fold(o.nom)) },
+        el("h4", { textContent: rn(o.nom) }),
+        ...(!d ? [el("p", { className: "muted", textContent: t("levelup.book_detail") })] : kind === "espece" ? [
+          ...(d.resume ? [el("p", { className: "muted", textContent: d.resume })] : []),
+          el("p", { className: "small", textContent: [d.taille, d.vitesse && t("editor.speed_of", { speed: d.vitesse })].filter(Boolean).join(", ") }),
+          ...(d.traits || []).flatMap(([n, e]) => p(n, e))] : [
+          ...(d.resume ? [el("p", { className: "muted", textContent: d.resume })] : []),
+          ...p(t("editor.bg_abilities"), (d.caracteristiques || []).join(", ")),
+          ...p(t("editor.bg_feat", { feat: d.don || "" }), d.don_effet),
+          ...p(t("editor.bg_skills"), (d.competences || []).join(", ")),
+          ...p(t("editor.bg_tool"), d.outil),
+          ...p(t("editor.bg_gear"), d.equipement)]));
+      b.onclick = () => { f.elements[kind].value = rn(o.nom); f.elements[kind].dispatchEvent(new Event("input", { bubbles: true })); f.elements[kind].dispatchEvent(new Event("change", { bubbles: true })); box.close(); };
+      return b;
+    })));
+  if (!box.open) box.showModal();
+}
+
 /* ---------- Bastion (DMG 2024, chapter 8): the character's home from level 5. The table runs its turns (server/bastion.py); the sheet
    chooses its facilities and the orders of the next turn, and shows what the table did with them. ---------- */
 const bastionSlots = lvl => Math.max(0, ...Object.entries(bastionRules.niveaux || {}).filter(([l]) => (Number(lvl) || 1) >= Number(l)).map(([, n]) => n));
@@ -2806,6 +2865,7 @@ function renderSheet() {
     }) : [el("p", { className: "muted", textContent: t("sheet.no_character_sheet") })]));
     return;
   }
+  if (c.systeme === "pf2" && window.pf2) return void pf2.sheet(card, c);          // a Pathfinder character: its own sheet (web/pf2.js)
   const hp = hpAll[c.nom] || { pv: c.pv_max, max: c.pv_max }, pct = Math.max(0, Math.min(100, 100 * hp.pv / (hp.max || 1)));
   const m = c.modificateurs || {}, pb = c.maitrise || 2;
   const panes = panesFor(c), pane = panes.some(x => x[0] === sheetPane[c.nom]) ? sheetPane[c.nom] : "combat", lvl = spellLevel[c.nom] ?? "";
@@ -2966,7 +3026,7 @@ function connect() {
     if (DEMO && m.type === "state") return;          // a demonstration page keeps its own picture
     if (m.type === "throw") { window.dice3d?.replay(m); return; }
     if (m.type === "beat") { audio.beat(m.seq, m.on); return; }
-    if (m.type === "lamp") { $("#lamp-on").checked = !!m.on; return; }
+    if (m.type === "lamp") { $("#lamp-on").checked = !!m.on; if ("available" in m) $("#lamp-row").hidden = !m.available; return; }          // a relay at home connects or leaves (docs/plan_cloud.html)
     if (m.type === "player" && turnView.asked && m.who === turnView.asked) { turnView.asked = null; renderTray(); }          // dice thrown by hand on another screen
     if (m.type === "state") {
       liveAsks = m.state.jets || [];          // the newest list of rolls asked for, known at once
@@ -3317,9 +3377,9 @@ function applyEditLock() {
   if (loose) { loose.readOnly = locked; loose.closest("label").classList.toggle("gm-only", locked && !loose.value.trim()); }
   for (const k of LOCKED_FIELDS) { const e = f.elements[k]; if (!e) continue; if (e.tagName === "SELECT") e.disabled = locked; else e.readOnly = locked; }
   if (f.elements.niveau) f.elements.niveau.readOnly = locked && made;                        // a level is gained with « Monter de niveau »
-  for (const k of ["classe", "espece", "historique"]) if (f.elements[k]) f.elements[k].readOnly = locked && made;          // chosen at creation
+  for (const k of ["classe", "espece", "historique"]) lockField(f.elements[k], locked && made);          // chosen at creation
   for (const k of ["po", "pa", "pc"]) if (f.elements[k]) f.elements[k].readOnly = locked && made;          // the purse: the GM changes it (purchases, loot)
-  if (f.elements.sous_classe) f.elements.sous_classe.readOnly = locked && made && !!(current?.sous_classe || "").trim();   // chosen once, at its level
+  lockField(f.elements.sous_classe, locked && made && !!(current?.sous_classe || "").trim());   // chosen once, at its level
   for (const e of $$("#sheet-form input[name^='save_'], #sheet-form input[name^='slot_']")) { if (e.type === "checkbox") e.disabled = locked; else e.readOnly = locked; }      // they follow the class and the level
   for (const e of $$("#abilities input[type=number]")) e.readOnly = locked && made;       // abilities: at creation, then by the level-ups
   for (const e of $$("#attacks input")) e.readOnly = locked;
@@ -3344,6 +3404,7 @@ const slug = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().repla
 const mod = v => Math.floor((Number(v) - 10) / 2);
 
 function buildSheetForm() {
+  for (const k of RULE_FIELDS) fixedChoice($("#sheet-form").elements[k]);
   $("#abilities").replaceChildren(...ABILITIES.map(([k, label]) => el("div", { className: "ability" },
     el("b", { textContent: rn(label) }),
     el("input", { type: "number", name: "car_" + k, min: 1, max: 30, value: 10, ariaLabel: rn(label), oninput: updateMods }),
@@ -3686,6 +3747,8 @@ async function loadOptions() {
   try { bastionRules = await (await fetch("/api/bastion")).json(); } catch { bastionRules = {}; }
   for (const [id, list] of [["classes", options.classes], ["especes", options.especes], ["historiques", options.historiques]])
     $("#" + id).replaceChildren(...list.map(o => el("option", { value: rn(o.nom) })));
+  const sf = $("#sheet-form").elements;
+  for (const [k, list] of [["classe", options.classes], ["espece", options.especes], ["historique", options.historiques]]) setChoices(sf[k], list.map(o => rn(o.nom)), t("editor.subclass_choose"));
   $("#dons").replaceChildren(...(options.dons || []).flatMap(g => g.noms.map(n => el("option", { value: n, label: g.groupe }))),
     ...(options.options_classe || []).flatMap(g => g.options.map(([n]) => el("option", { value: n, label: g.groupe }))));
   classHint();
@@ -3694,7 +3757,7 @@ const NL = String.fromCharCode(10);
 // ---- campaigns: the same table and characters from one evening to the next ----
 let campaigns = [];
 async function loadCampaigns() {
-  try { const r = await fetch("/api/campaigns"); campaigns = r.ok ? await r.json() : []; } catch { campaigns = []; }
+  try { const r = await fetch("/api/campaigns"); campaigns = r.ok ? (await r.json()).filter(forRules) : []; } catch { campaigns = []; }
   const sel = $("#campaign"), keep = sel.value;
   sel.replaceChildren(el("option", { value: "", textContent: t("campaign.single_game") }),
     ...campaigns.map(c => el("option", { value: c.id, textContent: `${c.nom} (${c.seances.length ? tn("campaign.sessions_played", c.seances.length) : t("campaign.not_played_yet_lower")})` })),
@@ -3767,6 +3830,10 @@ function adventureCards() {
   const levelsOf = f => !Array.isArray(f.niveaux) ? "" : f.niveaux[0] === f.niveaux[1] ? t("campaign.level_n", {level: f.niveaux[0]}) : t("campaign.levels_range", {lo: f.niveaux[0], hi: f.niveaux[1]});
   const picture = f => f.image ? [Object.assign(el("img", { src: ART + f.image, alt: "", loading: "lazy" }), { style: f.cadrage ? `object-position: ${f.cadrage}` : "" })] : [];
   const pick = v => { sel.value = v; adventureCards(); nameCampaign(); };
+  // who among the characters at the table has already played it (the sheets' "deja_joue", written by the table at the end of a game)
+  const atTable = characters.filter(c => device.seat.includes(c.id) || device.taken.includes(c.nom));
+  const doneBy = id => atTable.filter(c => (c.deja_joue || []).some(x => x.id === id)).map(c => rn(c.nom));
+  const doneLine = names => names.length ? [el("span", { className: "adv-done", textContent: t("adv.done_by", { names: names.join(", ") }) })] : [];
   const groups = new Map(), singles = [];
   for (const it of items) if (it.ch) { if (!groups.has(it.ch.camp)) groups.set(it.ch.camp, []); groups.get(it.ch.camp).push(it); } else singles.push(it);
   const cards = [];
@@ -3778,7 +3845,7 @@ function adventureCards() {
     const shown = mine || chs.find(x => !off(x) && fits(x.f)) || chs[0], f = shown.f;
     const lo = Math.min(...chs.map(x => x.f.niveaux?.[0] || 99)), hi = Math.max(...chs.map(x => x.f.niveaux?.[1] || 0));
     const pills = el("span", { className: "adv-chapters", role: "radiogroup" }, ...chs.map(x => {
-      const on = x.o.value === sel.value, b = el("button", { type: "button", className: "adv-ch" + (on ? " on" : ""), role: "radio", disabled: off(x), textContent: on ? `${x.ch.n} · ${x.ch.name}` : String(x.ch.n), title: x.a.title });
+      const on = x.o.value === sel.value, who = doneBy(x.o.value), b = el("button", { type: "button", className: "adv-ch" + (on ? " on" : "") + (who.length ? " done" : ""), role: "radio", disabled: off(x), textContent: on ? `${x.ch.n} · ${x.ch.name}` : String(x.ch.n), title: x.a.title + (who.length ? " — " + t("adv.done_by", { names: who.join(", ") }) : "") });
       b.setAttribute("aria-checked", String(on)); b.dataset.id = x.o.value;
       b.onclick = ev => { ev.stopPropagation(); pick(x.o.value); };
       return b;
@@ -3786,7 +3853,10 @@ function adventureCards() {
     pills.setAttribute("aria-label", t("adv.chapters_of", {name: camp}));
     const card = el("div", { className: "adv-card adv-camp" + (mine ? " on" : "") + (chs.every(off) ? " off" : "") }, ...picture(f),
       el("span", { className: "adv-text" }, el("b", { textContent: camp }), el("span", { className: "adv-kind", textContent: t("adv.campaign_levels", {lo, hi, n: chs.length}) }),
-        pills, ...(f.accroche ? [el("em", { textContent: f.accroche })] : []), ...(f.resume ? [el("small", { textContent: f.resume })] : [])));
+        pills, ...(() => {          // per character at the table, the chapters already played
+          const parts = atTable.map(c => [rn(c.nom), chs.filter(x => (c.deja_joue || []).some(d => d.id === x.o.value)).map(x => x.ch.n)]).filter(([, ns]) => ns.length);
+          return parts.length ? [el("span", { className: "adv-done", textContent: t("adv.chapters_done", { list: parts.map(([n, ns]) => `${n} (${ns.join(", ")})`).join(" ; ") }) })] : [];
+        })(), ...(f.accroche ? [el("em", { textContent: f.accroche })] : []), ...(f.resume ? [el("small", { textContent: f.resume })] : [])));
     card.dataset.camp = camp;
     card.onclick = () => { if (!mine && !off(shown)) pick(shown.o.value); };
     cards.push(card);
@@ -3799,6 +3869,7 @@ function adventureCards() {
     const b = el("button", { type: "button", className: "adv-card" + (on ? " on" : ""), role: "radio", disabled: o.disabled || (sel.disabled && !on) },
       ...picture(f),
       el("span", { className: "adv-text" }, el("b", { textContent: a.title || o.textContent }), el("span", { className: "adv-kind", textContent: [o.value === "monde-ouvert" ? t("adv.open_world") : t("adv.oneshot"), levelsOf(f)].filter(Boolean).join(" · ") }),
+        ...doneLine(doneBy(o.value)),
         ...(f.accroche ? [el("em", { textContent: f.accroche })] : []), ...(f.resume ? [el("small", { textContent: f.resume })] : []),
         ...(facts.length || f.ambiance ? [el("span", { className: "adv-facts" }, ...facts.map(x => el("span", { textContent: x })), ...(f.ambiance ? [el("span", { className: "mood", textContent: f.ambiance.join(", ") })] : []))] : [])));
     b.dataset.id = o.value; b.setAttribute("aria-checked", String(on));
@@ -4015,6 +4086,13 @@ function classHint() {
   const f = $("#sheet-form"), facts = classFacts(), hint = $("#class-hint");
   spellNote();
   $("#sous-classes").replaceChildren(...(facts?.cls.sous_classes || []).map(o => el("option", { value: rn(o.nom) })));
+  {          // the subclass comes at level 3 (2024 rules, every class): before that the field waits, and its cards explain each one
+    const sc = f.elements.sous_classe, early = (Number(f.elements.niveau.value) || 1) < 3 && !sc.value.trim();          // a hint, never a lock: the level is typed after it
+    const wait = early ? t("editor.subclass_at_3") : t("editor.subclass_choose");
+    setChoices(sc, (facts?.cls.sous_classes || []).map(o => rn(o.nom)), wait);
+    sc.setAttribute("placeholder", wait);
+    $("#subclass-pick").disabled = !facts || !(facts.cls.sous_classes || []).length;
+  }
   if (!facts) { hint.hidden = true; return; }
   const { cls, prof, dd, ability, lines, slots, count } = facts, name = k => ABILITIES.find(a => a[0] === k)[1], have = sheetLines();
   const same = lines.every(l => have.includes(l)) && !have.some(l => managedLine(l) && !lines.includes(l)) && (!slots || [1, 2, 3, 4, 5, 6, 7, 8, 9].every(n => Number(f.elements["slot_" + n].value || 0) === (slots[n] || 0)))
@@ -4844,6 +4922,27 @@ function renderHomebrew() {
 /* Class, subclass, species and background: a sheet keeps the French names the rules data uses; an English screen shows and takes the
    English ones (DND-7qv, 3 Dec 2026: "Guerrier", "Humain" on an English sheet editor). */
 const RULE_FIELDS = ["classe", "sous_classe", "espece", "historique"];
+/* Class, subclass, species and background are chosen from the rules' lists, never typed (Alex, 4 Dec 2026). A sheet that already holds
+   a name outside the list (an older sheet, a supplement) keeps it: setting the field's value adds that name as one more choice. */
+const SELECT_VALUE = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value");
+function fixedChoice(sel) {
+  if (!sel || sel.fixed) return;
+  sel.fixed = true;
+  Object.defineProperty(sel, "value", { configurable: true, get() { return SELECT_VALUE.get.call(this); }, set(v) {
+    v = String(v ?? "");
+    for (const o of [...this.options]) if (o.classList.contains("kept") && o.value !== v) o.remove();
+    if (v && ![...this.options].some(o => o.value === v)) this.append(el("option", { value: v, textContent: v, className: "kept" }));
+    SELECT_VALUE.set.call(this, v);
+  } });
+}
+function setChoices(sel, names, empty) {
+  if (!sel) return;
+  fixedChoice(sel);
+  const now = sel.value;
+  sel.replaceChildren(el("option", { value: "", textContent: empty }), ...names.map(n => el("option", { value: n, textContent: n })));
+  sel.value = now;
+}
+function lockField(e, on) { if (!e) return; if (e.tagName === "SELECT") e.disabled = on; else e.readOnly = on; }
 let ruleBack = null;
 function ruleFr(v) {
   if (L10N.lang === "fr" || !v || !options.classes.length) return v;          // the lists not loaded yet: nothing to map with
@@ -4865,6 +4964,7 @@ function fillSheet(c) {
   const f = $("#sheet-form");
   f.hidden = false; $("#sheet-empty").hidden = true;
   f.reset();
+  ownerShow(c);          // after the reset, which would put the player's account back to the first choice
   for (const k of SHEET_FIELDS) if (c[k] !== undefined && c[k] !== null) f.elements[k].value = RULE_FIELDS.includes(k) ? rn(c[k]) : c[k];
   for (const [k] of ABILITIES) {
     f.elements["car_" + k].value = c.caracteristiques?.[k] ?? 10;
@@ -4920,12 +5020,56 @@ function readSheet() {
   c.inventaire = $$("#items .item:not(.spell)").map(r => ({ ...r.item, qte: Math.max(1, Number($("input", r).value) || 1) }));
   return c;
 }
+/* ---------- The rules first (docs/plan_pathfinder.md, step 0) ----------
+   A screen plays one set of rules: it sees only the characters, the saved games and the adventures of those rules. Whatever has no
+   "systeme" is D&D. While D&D is the only one playable the choice is made alone and only a line says it (?regles=choisir shows it). */
+let systems = [], allAdventures = [];
+const rulesOf = x => (x && x.systeme) || "dnd5";
+const forRules = x => rulesOf(x) === (device.systeme || "dnd5");
+function fillAdventures() {
+  const sel = $("#adventure"), keep = sel.value;
+  adventureList = allAdventures.filter(forRules);
+  sel.replaceChildren(...adventureList.map(a => el("option", { value: a.id, textContent: a.title })));
+  if ([...sel.options].some(o => o.value === keep)) sel.value = keep;
+}
+function rulesStep(ask = new URLSearchParams(location.search).get("regles") === "choisir") {
+  const playable = systems.filter(x => x.jouable);
+  if (!playable.some(x => x.id === device.systeme)) {
+    if (playable.length === 1 && !ask) { device.systeme = playable[0].id; }
+    else { device.systeme = ""; ask = true; }
+  }
+  const now = systems.find(x => x.id === device.systeme);
+  const change = el("button", { type: "button", className: "link", textContent: t("rules.change") });
+  change.onclick = () => rulesStep(true);
+  $("#rules-chip").replaceChildren(...(now ? [el("span", { textContent: t("rules.now", { name: now.court || now.nom }) }), change] : []));
+  $("#rules-chip").hidden = !now || PROJECTOR;
+  $("#rules-cards").replaceChildren(...systems.map(x => {
+    const b = el("button", { type: "button", className: "rules-card" + (x.id === device.systeme ? " on" : ""), disabled: !x.jouable },
+      el("b", { textContent: x.nom }), el("small", { textContent: x.jouable ? t("rules.playable") : t("rules.soon") }));
+    b.dataset.id = x.id;
+    b.onclick = () => chooseRules(x.id);
+    return b;
+  }));
+  $("#start-panel").classList.toggle("rules-first", ask && !PROJECTOR);
+}
+async function chooseRules(id) {
+  const changed = id !== device.systeme;
+  device.systeme = id;
+  if (changed) device.seat = [];          // the seats were characters of the other rules
+  device.save();
+  rulesStep(false);
+  if (!changed) return;
+  fillAdventures();
+  await loadCharacters();
+  await loadCampaigns();
+  renderSeat(); adventureCards();
+}
 function renderCharList() {
   $("#chars").replaceChildren(...characters.map(c => {
     const b = el("button", { type: "button", className: current?.id === c.id ? "on" : "" },
       el("img", { src: ART + (c.portrait || "tok_inconnu.jpg"), alt: "" }),
       el("strong", { textContent: c.nom }), el("small", { textContent: [rn(c.classe), c.niveau && t("sheet.level_label", {level: c.niveau}), c.joueur].filter(Boolean).join(", ") }));
-    b.onclick = () => fillSheet(c);
+    b.onclick = () => c.systeme === "pf2" && window.pf2 ? pf2.view(c, () => { $("#sheet-form").hidden = true; $("#sheet-empty").hidden = false; }) : fillSheet(c);
     return el("li", {}, b);
   }));
 }
@@ -4936,8 +5080,47 @@ const sheetBase = {};
 const ownedPart = c => JSON.parse(JSON.stringify({ po: c.po ?? null, pa: c.pa ?? null, pc: c.pc ?? null, inventaire: c.inventaire ?? null }));
 const putSheet = (id, body, base = sheetBase[id]) => fetch("/api/characters/" + id, { method: "PUT", headers: { "Content-Type": "application/json" },
   body: JSON.stringify({ ...body, ...(base ? { _avant: base } : {}), ...(masterCode ? { _code: masterCode } : {}) }) });
+/* Characters shared by account (Alex, 4 Dec 2026): on a server with accounts a character belongs to its player's account; brought
+   to another of its tables it is the same sheet there, kept the same. The table's master says whose character it is. */
+const accountsUI = { me: null, members: [] };
+async function accountsSetup() {
+  try { accountsUI.me = await (await fetch("/api/me")).json(); } catch { return; }
+  if (!accountsUI.me?.comptes || !accountsUI.me.compte || !accountsUI.me.role) return;
+  $("#bring-char").hidden = !["maitre", "joueur", "super_admin"].includes(accountsUI.me.role);
+  if (["maitre", "super_admin"].includes(accountsUI.me.role)) {
+    try { const r = await fetch("/api/membres"); accountsUI.members = r.ok ? await r.json() : []; } catch { accountsUI.members = []; }
+  }
+  ownerShow(current);
+}
+function ownerShow(c) {
+  const row = $("#owner-row"), sel = $("#sheet-owner");
+  if (!row || !sel) return;
+  row.hidden = !(accountsUI.members.length && c?.id);
+  if (row.hidden) return;
+  sel.replaceChildren(el("option", { value: "", textContent: "— personne —" }), ...accountsUI.members.map(m => el("option", { value: String(m.id), textContent: m.nom })));
+  sel.value = c.compte ? String(c.compte) : "";
+}
+async function bringCharacter() {
+  const mine = await (await fetch("/api/mes-persos")).json().catch(() => []);
+  const d = document.getElementById("bring-dialog") || document.body.appendChild(el("dialog", { id: "bring-dialog", className: "bring-dialog" }));
+  const list = (Array.isArray(mine) ? mine : []).filter(forRules);
+  const close = el("button", { type: "button", textContent: "Fermer" });
+  close.onclick = () => d.close();
+  d.replaceChildren(el("h3", { textContent: "Amener un de mes persos" }),
+    list.length ? el("p", { className: "small", textContent: "Le même personnage sur les deux tables : ce qu'il vit sur l'une se retrouve sur l'autre." })
+                : el("p", { className: "muted", textContent: "Aucun de vos personnages n'est sur une autre de vos tables." }),
+    ...list.map(c => {
+      const b = el("button", { type: "button", className: "bring-pick" }, el("b", { textContent: c.nom }), el("small", { textContent: ` ${c.classe || ""} niveau ${c.niveau || 1}, de « ${c.table_nom} »` }));
+      b.onclick = async () => {
+        const r = await fetch("/api/characters/amener", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ table: c.table, id: c.id }) });
+        if (r.ok) { d.close(); await loadCharacters(); } else b.querySelector("small").textContent = " " + ((await r.json().catch(() => ({}))).detail || "impossible");
+      };
+      return b;
+    }), close);
+  d.showModal();
+}
 async function loadCharacters() {
-  characters = (await (await fetch("/api/characters")).json()).map(withSubclassSpells);
+  characters = (await (await fetch("/api/characters")).json()).filter(forRules).map(withSubclassSpells);
   for (const c of characters) if (c.id) sheetBase[c.id] = ownedPart(c);
   renderCharList(); renderWho(); renderState(); hello();
 }
@@ -4990,9 +5173,11 @@ async function init() {
   buildSheetForm();
   [cues, portraits] = await Promise.all([fetch("/api/audio-cues").then(r => r.json()), fetch("/api/portraits").then(r => r.json())]);
   audio.resume();
-  const advs = await (await fetch("/api/adventures")).json();
-  adventureList = advs;
-  $("#adventure").replaceChildren(...advs.map(a => el("option", { value: a.id, textContent: a.title })));
+  systems = await fetch("/api/systems").then(r => r.ok ? r.json() : []).catch(() => []);
+  if (!Array.isArray(systems) || !systems.some(x => x.jouable)) systems = [{ id: "dnd5", nom: "Donjons et Dragons, 5e édition (2024)", court: "D&D 2024", jouable: true }];          // a server older than the rules choice: D&D
+  rulesStep();
+  allAdventures = await (await fetch("/api/adventures")).json();
+  fillAdventures();
   await loadCharacters();
   await loadCampaigns();
   connect();
@@ -5012,6 +5197,9 @@ async function init() {
   $("#campaign").onchange = renderCampaign;
   $("#text-form").onsubmit = e => { e.preventDefault(); audio.unlock(); say($("#text").value); $("#text").value = ""; };
   $("#hush").onclick = () => audio.hush();
+  $("#subclass-pick").onclick = () => openSubclassPick();
+  $("#espece-pick").onclick = () => openOriginPick("espece");
+  $("#historique-pick").onclick = () => openOriginPick("historique");
   /* With figurines on, the whole figure answers a press, not only its base; where two overlap, the one in front (web/figs.js pick). */
   for (const type of ["pointerdown", "click", "contextmenu"]) $("#board").addEventListener(type, ev => {
     if (!window.figs?.on || PROJECTOR || ev.target.closest("button:not(.token), input, select, a, label, #plan")) return;
@@ -5102,7 +5290,14 @@ async function init() {
     box.oninput = e => setPace(key, +e.target.value);
   }
 
-  $("#new-char").onclick = () => fillSheet({ nom: "", niveau: 1, ca: 10, pv_max: 10, vitesse: 9, maitrise: 2 });
+  accountsSetup();
+  $("#bring-char").onclick = bringCharacter;
+  $("#sheet-owner").onchange = async e => {          // the table's master says whose character it is: it then follows that player's account
+    if (!current?.id || !e.target.value) return;
+    const r = await fetch(`/api/characters/${encodeURIComponent(current.id)}/joueur`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ compte: +e.target.value }) });
+    if (r.ok) { current.compte = +e.target.value; await loadCharacters(); }
+  };
+  $("#new-char").onclick = () => rulesOf(device) === "pf2" && window.pf2 ? pf2.create() : fillSheet({ nom: "", niveau: 1, ca: 10, pv_max: 10, vitesse: 9, maitrise: 2, ...(rulesOf(device) !== "dnd5" ? { systeme: device.systeme } : {}) });
   $("#add-attack").onclick = () => $("#attacks").append(attackRow());
   $("#item-search").oninput = e => searchItems(e.target.value);
   $("#item-search").onkeydown = e => {
@@ -5126,7 +5321,7 @@ async function init() {
     else calc(true);
   });
   $("#calc-apply").onclick = applyCalc;
-  $("#quick-open").onclick = openQuick;
+  $("#quick-open").onclick = () => rulesOf(device) === "pf2" && window.pf2 ? pf2.create() : openQuick();          // Pathfinder: its guided creation
   $("#look-close").onclick = () => $("#look").close();
   $("#look").onclick = e => { if (e.target === $("#look")) $("#look").close(); };
   for (const b of $$("#sheet-tabs button")) b.onclick = () => showTab(b.dataset.tab);
@@ -5204,6 +5399,7 @@ async function init() {
   $("#sheet-form").onsubmit = async e => {
     e.preventDefault();
     const c = readSheet(), id = current?.id || slug(c.nom);
+    if (rulesOf(current) !== "dnd5") c.systeme = rulesOf(current);          // a sheet keeps the rules it was made for
     const r = await putSheet(id, c, current?.id === id ? sheetBase.form : undefined);
     if (!r.ok) { $("#sheet-status").textContent = t("sheet.save_failed_check_name"); return; }
     current = await r.json();

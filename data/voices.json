@@ -133,7 +133,7 @@
   ]
  },
  "eleven": {
-  "model": "eleven_flash_v2_5",
+  "model": "eleven_v4_turbo",
   "combat": {
    "stability": 0.45
   },

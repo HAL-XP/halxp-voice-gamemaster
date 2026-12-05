@@ -54,6 +54,22 @@
   #pair { grid-template-columns: minmax(0, 12ch) auto; justify-content: start; }
   #pair input { font-size: 1.3rem; letter-spacing: .14em; text-align: center; font-variant-numeric: tabular-nums; }
   #paired { color: var(--rust); min-height: 1.4em; margin-top: 8px; }
+  /* the rules first, then the tables and the characters of those rules (Alex, 4 Dec 2026) */
+  #rules { display: flex; gap: 8px; flex-wrap: wrap; }
+  #rules button { padding: 10px 16px; border-radius: 99px; background: var(--deep); color: var(--fog); box-shadow: inset 0 0 0 1px var(--line); }
+  #rules button[aria-pressed="true"] { color: #17242a; background: var(--lamp); box-shadow: none; font-weight: 700; }
+  .hero { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 4px 12px; align-items: center; padding: 12px 14px; margin-bottom: 8px; background: var(--deep); border-radius: 12px; }
+  .hero img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; grid-row: span 2; background: var(--raise); }
+  .hero b { font-size: 1.05rem; }
+  .hero .where { color: var(--fog); font-size: .9rem; }
+  .hero .places { grid-column: 2; color: var(--fog); font-size: .9rem; }
+  .hero .places span { display: inline-block; margin: 2px 6px 2px 0; padding: 1px 9px; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line); }
+  .hero .bring { grid-column: 2; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 4px; }
+  .hero .bring select { padding: 6px 9px; flex: 0 1 auto; width: auto; min-width: 10ch; max-width: 100%; }
+  .hero .bring button { padding: 6px 13px; border-radius: 9px; }
+  .hero .warn { grid-column: 2; color: var(--lamp); margin: 4px 0 0; font-size: .92rem; }
+  .hero .said { grid-column: 2; color: var(--fog); margin: 4px 0 0; font-size: .92rem; }
+  #no-heroes { color: var(--fog); font-family: var(--tale); font-style: italic; }
   @media (max-width: 560px) { form { grid-template-columns: 1fr; } h1 { font-size: 1.8rem; } }
 </style>
 </head>
@@ -75,13 +91,18 @@
 
   <section id="in" hidden>
     <div id="who"><span id="name"></span><button type="button" id="leave">Se déconnecter</button></div>
+    <h2>Vos règles</h2>
+    <div id="rules" role="group" aria-label="Les règles des tables et des personnages montrés"></div>
     <h2>Où vous jouez</h2>
     <div id="tables"></div>
-    <p id="none" hidden>Aucune table pour l'instant. Créez la vôtre, ou ouvrez le lien d'invitation qu'on vous a envoyé.</p>
+    <p id="none" hidden>Aucune table de ces règles pour l'instant. Créez la vôtre, ou ouvrez le lien d'invitation qu'on vous a envoyé.</p>
+    <h2>Mes personnages</h2>
+    <div id="heroes"></div>
+    <p id="no-heroes" hidden>Aucun personnage de ces règles. Créez-le depuis une table : il vous suivra ensuite sur les autres.</p>
     <h2>Ouvrir une nouvelle table</h2>
     <form id="new">
       <label>Nom de la table<input id="nom" maxlength="60" required autocomplete="off" placeholder="Les Brumes de Brémesel"></label>
-      <label>Règles<select id="regles"><option value="srd">Règles libres</option></select></label>
+      <label>Règles<select id="regles"></select></label>
       <button type="submit" class="primary">Créer la table</button>
     </form>
     <p id="made" role="status"></p>
@@ -101,17 +122,77 @@
 "use strict";
 const $ = s => document.querySelector(s);
 const ROLES = { maitre: "maître de table", joueur: "joueur", spectateur: "spectateur", super_admin: "administrateur" };
-const RULES = { srd: "règles libres", books: "livres 5.5", livres: "livres 5.5" };
+const RULES = { srd: "règles libres", books: "livres 2024", livres: "livres 2024", pf2: "Pathfinder 2e" };
+// the rules a family chooses first (Alex, 4 Dec 2026): D&D's free rules, D&D with the 2024 books, Pathfinder; the tables and the characters shown follow
+const CHOICES = [{ id: "srd", nom: "D&D, règles libres", systeme: "dnd5" }, { id: "books", nom: "D&D, livres 2024", systeme: "dnd5" }, { id: "pf2", nom: "Pathfinder 2e", systeme: "pf2" }];
+let rules = "", choices = [], allTables = [];
+const remember = id => { try { localStorage.setItem("accueil.regles", id); } catch {} };
+const recalled = () => { try { return localStorage.getItem("accueil.regles") || ""; } catch { return ""; } };
+const tableRules = t => (t.systeme === "pf2" ? "pf2" : (t.rules ?? t.regles) === "livres" ? "books" : (t.rules ?? t.regles) || "srd");
+const choice = () => CHOICES.find(c => c.id === rules) || CHOICES[0];
 const params = new URLSearchParams(location.search), invite = params.get("invitation") || "";
 const next = params.get("suite") || (invite ? "/?invitation=" + encodeURIComponent(invite) : "");
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
 const call = (path, method = "GET", body) => fetch(path, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
 if (params.get("erreur")) { $("#error").textContent = "Connexion impossible : " + params.get("erreur") + "."; $("#error").hidden = false; }
 
+function showRules() {
+  $("#rules").replaceChildren(...choices.map(c => {
+    const b = el("button", { type: "button", textContent: c.nom });
+    b.setAttribute("aria-pressed", String(c.id === rules));
+    b.onclick = async () => { rules = c.id; remember(c.id); showRules(); await tables(); await heroes(); };
+    return b;
+  }));
+  $("#regles").replaceChildren(...choices.map(c => new Option(c.nom, c.id)));
+  $("#regles").value = rules;
+}
+
+async function heroes() {
+  const r = await fetch("/api/mes-personnages"), all = r.ok ? await r.json() : [];
+  const mine = all.filter(c => (c.systeme || "dnd5") === choice().systeme);
+  const here = allTables.filter(t => tableRules(t) === rules && t.role !== "spectateur");
+  $("#heroes").replaceChildren(...mine.map(c => {
+    const where = el("div", { className: "places" }, ...(c.tables.length ? c.tables.map(t => el("span", { textContent: t.nom + (t.campagne ? ` — campagne « ${t.campagne} »` : "") + (t.en_partie ? " — en partie" : "") })) : [el("span", { textContent: "sur aucune table" })]));
+    const card = el("div", { className: "hero" }, el("img", { src: "/static/art/" + (c.portrait || "tok_inconnu.jpg"), alt: "" }),
+      el("b", { textContent: c.nom }), el("small", { className: "where", textContent: [c.classe, c.niveau && `niveau ${c.niveau}`, c.a_moi ? "" : c.pour ? `pour ${c.pour}, à sa première connexion` : "sans joueur"].filter(Boolean).join(", ") }), where);
+    const free = here.filter(t => !c.tables.some(x => x.id === t.id));
+    if (!c.a_moi && c.pour) return card;
+    if (!c.a_moi) {
+      card.append(el("p", { className: "said", textContent: "À personne pour l'instant : le maître de table le donne à un joueur dans la fiche (« Compte du joueur »)." }));
+      return card;
+    }
+    if (!free.length) return card;
+    const pick = el("select", {}, ...free.map(t => new Option(t.name ?? t.nom, t.id)));
+    pick.setAttribute("aria-label", `Table où amener ${c.nom}`);
+    const go = el("button", { type: "button", className: "primary", textContent: "Ajouter à la table" });
+    const busy = c.tables.filter(t => t.campagne || t.en_partie);
+    let warned = false;
+    go.onclick = async () => {
+      if (busy.length && !warned) {          // in a campaign going on: say it, and ask again (the same sheet will live at both tables)
+        warned = true;
+        card.querySelector(".warn")?.remove();
+        card.append(el("p", { className: "warn", role: "alert", textContent: `Attention : ${c.nom} est ${busy.map(t => t.en_partie ? `en partie à « ${t.nom} »` : `dans la campagne « ${t.campagne} » à « ${t.nom} »`).join(" et ")}. `
+          + "C'est la même fiche partout : ce qu'il vivra sur l'autre table changera aussi cette campagne." }));
+        go.textContent = "Ajouter quand même";
+        return;
+      }
+      const from = c.tables[0]?.id;
+      const got = await call(`/t/${pick.value}/api/characters/amener`, "POST", { table: from, id: c.id });
+      card.querySelector(".warn")?.remove();
+      card.append(el("p", { className: "said", role: "status", textContent: got.ok ? `${c.nom} est à « ${pick.selectedOptions[0].textContent} ».` : ((await got.json().catch(() => ({}))).detail || "Impossible.") }));
+      if (got.ok) setTimeout(heroes, 900);
+    };
+    card.append(el("div", { className: "bring" }, pick, go));
+    return card;
+  }));
+  $("#no-heroes").hidden = mine.length > 0;
+}
+
 async function tables() {
-  const list = await (await fetch("/api/tables")).json();
+  allTables = await (await fetch("/api/tables")).json();
+  const list = allTables.filter(t => tableRules(t) === rules);
   $("#tables").replaceChildren(...list.map(t => {
-    const a = el("a", { className: "table", href: `/t/${t.id}/` }, el("b", { textContent: t.name ?? t.nom }), el("small", { textContent: `${ROLES[t.role] || t.role}, ${RULES[t.rules ?? t.regles] || t.rules || t.regles}` }));
+    const a = el("a", { className: "table", href: `/t/${t.id}/` }, el("b", { textContent: t.name ?? t.nom }), el("small", { textContent: `${ROLES[t.role] || t.role}, ${RULES[tableRules(t)] || tableRules(t)}` }));
     const row = el("div", { className: "row" }, a);
     if (t.role === "maitre" || t.role === "super_admin") {          // the master lets people in: a link for friends, a code for the shared screen
       const more = el("button", { type: "button", className: "more", textContent: "Inviter" });
@@ -202,16 +283,23 @@ async function start() {
   }
   $("#in").hidden = false;
   $("#name").textContent = me.compte.nom;
-  if (me.compte.packs.some(p => p === "books" || p === "livres")) $("#regles").add(new Option("Livres 5.5", "books"));
+  const books = me.compte.packs.some(p => p === "books" || p === "livres");
+  const pf2 = await fetch("/api/systems").then(r => r.ok ? r.json() : []).then(l => l.some(x => x.id === "pf2" && x.jouable)).catch(() => false);
+  choices = CHOICES.filter(c => (c.id !== "books" || books) && (c.id !== "pf2" || pf2));
+  rules = choices.some(c => c.id === recalled()) ? recalled() : books ? "books" : "srd";
+  showRules();
   await tables();
+  await heroes();
 }
 
 $("#new").onsubmit = async e => {
   e.preventDefault();
-  const r = await fetch("/api/tables", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: $("#nom").value, rules: $("#regles").value }) });
+  const c = CHOICES.find(x => x.id === $("#regles").value) || CHOICES[0];
+  const r = await fetch("/api/tables", { method: "POST", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ name: $("#nom").value, rules: c.id === "pf2" ? "srd" : c.id, ...(c.systeme === "pf2" ? { systeme: "pf2" } : {}) }) });
   const body = await r.json();
   $("#made").textContent = r.ok ? `La table « ${body.nom} » est ouverte.` : (body.detail || "La table n'a pas pu être créée.");
-  if (r.ok) { $("#nom").value = ""; await tables(); }
+  if (r.ok) { $("#nom").value = ""; if (c.id !== rules) { rules = c.id; remember(c.id); showRules(); } await tables(); await heroes(); }
 };
 $("#pair").onsubmit = async e => {
   e.preventDefault();

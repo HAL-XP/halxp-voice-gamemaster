@@ -71,12 +71,12 @@ class Campaigns:
         self.root.mkdir(parents=True, exist_ok=True)
         self._path(c["id"]).write_text(json.dumps(c, ensure_ascii=False, indent=1), encoding="utf-8")
 
-    def create(self, name: str, adventure: str) -> dict:
+    def create(self, name: str, adventure: str, systeme: str = "dnd5") -> dict:
         name = name.strip()[:60] or "Campagne"
         cid, n = slug(name), 2
         while self._path(cid).exists():
             cid, n = f"{slug(name)[:36]}-{n}", n + 1
-        c = {"id": cid, "nom": name, "aventure": adventure, "en_cours": None, "seances": []}
+        c = {"id": cid, "nom": name, "aventure": adventure, "systeme": systeme, "en_cours": None, "seances": []}
         self.save(c)
         return c
 
@@ -86,7 +86,7 @@ class Campaigns:
         for p in self.root.glob("*.json") if self.root.exists() else []:
             c = self.load(p.stem)
             if c:
-                out.append({"id": c["id"], "nom": c["nom"], "aventure": c.get("aventure", ""), "a_rattraper": bool(c.get("en_cours")),
+                out.append({"id": c["id"], "nom": c["nom"], "aventure": c.get("aventure", ""), "systeme": c.get("systeme") or "dnd5", "a_rattraper": bool(c.get("en_cours")),
                             "seances": [{"date": s["date"], "joueurs": (s.get("etat_fin") or {}).get("joueurs") or sorted((s.get("etat_fin") or {}).get("pv") or {}),
                                          **{k: s["memoire"].get(k) for k in ("titre", "resume", "fils_ouverts", "ou_on_en_est")}}
                                         for s in c["seances"]]})
@@ -151,6 +151,8 @@ class Campaigns:
                                  + ". Décide avec les joueurs s'ils se sont reposés depuis.")
                 if end.get("lieu"):
                     block.append(f"Dernier lieu affiché sur la carte : {end['lieu']}.")
+                if end.get("morts"):
+                    block.append("Morts laissés sur place (si tu reposes leur pion, mets `\"mort\": true` ; la table le fait sinon) : " + ", ".join(end["morts"]) + ".")
                 if end.get("niveau"):
                     block.append(f"Niveau accordé au groupe à la dernière séance : {end['niveau']}. Les fiches jointes disent qui l'a déjà pris.")
             parts.append("\n".join(b for b in block if b))

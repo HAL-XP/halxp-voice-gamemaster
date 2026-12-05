@@ -1,0 +1,13 @@
+# The table on a rented server (docs/plan_cloud.html): no GPU, so no Whisper (DND_STT=scribe). Versions of the family's PC, 4 Dec 2026.
+fastapi==0.135.3
+starlette==1.10.0
+uvicorn[standard]==0.44.0
+python-multipart==0.0.20
+httpx==0.28.1
+websockets==16.0
+cryptography==46.0.7
+pydantic==2.12.5
+edge-tts==7.3.1
+anthropic==1.9.0
+pillow==13.0.0
+qrcode==8.2

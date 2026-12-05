@@ -4,6 +4,8 @@ Run: python -m server.app   (from the repo root)
 """
 import asyncio
 import datetime as dt
+import contextlib
+import hmac
 import ipaddress
 import os
 import json
@@ -12,6 +14,7 @@ import re
 import shutil
 import secrets
 import socket
+import sys
 import tempfile
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -22,9 +25,13 @@ from fastapi import FastAPI, Form, HTTPException, Request, UploadFile, WebSocket
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 
+try:          # Pathfinder: not in a copy that does not carry it yet (the public one, until its ORC notice comes with it)
+    from .pf2 import balance as pf2_balance, bestiary as pf2_bestiary, prompt as pf2_prompt, rules as pf2_rules
+except ImportError:
+    pf2_balance = pf2_bestiary = pf2_prompt = pf2_rules = None
 from . import bastion, bastion_map, floorgrid, opportunity, names, accounts, backup, balance, content, engines, rules, shove, studio, tables, traps, treasure, tts
 from .brain import Brain, ask as brain_ask
-from .lights import Lights
+from .lights import Lights, RELAY
 from .campaign import Campaigns
 from .items import Catalog
 from .monsters import Bestiary
@@ -40,6 +47,31 @@ RUNTIME = ROOT / "runtime"
 PORT = int(os.environ.get("DND_PORT", "8443"))
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9_-]{0,40}$")
 COMP_EN = {"Athlétisme": "Athletics", "Acrobaties": "Acrobatics", "Discrétion": "Stealth"}          # the checks a map's links may ask, for an English table
+
+
+MAIN_LOOP: asyncio.AbstractEventLoop | None = None          # the server's loop, for news sent from a worker thread
+
+
+def write_sheet(path: Path, sheet: dict) -> None:
+    """Writes a character sheet; with accounts, the same sheet on its owner's other tables follows (Alex, 4 Dec 2026: a character
+    belongs to its player's account and is the same on every table it was brought to). The last one written wins."""
+    text = json.dumps(sheet, ensure_ascii=False, indent=1)
+    path.write_text(text, encoding="utf-8")
+    owner = sheet.get("compte")
+    if not (accounts.ON and tables.MULTI and owner and sheet.get("id")):
+        return
+    for other in registry.home.glob(f"*/characters/{sheet['id']}.json"):
+        if other.resolve() == path.resolve():
+            continue
+        try:
+            if json.loads(other.read_text(encoding="utf-8")).get("compte") != owner:          # another player's character with the same id
+                continue
+        except (OSError, ValueError):
+            continue
+        other.write_text(text, encoding="utf-8")
+        live = registry.live.get(other.parent.parent.name)
+        if live and MAIN_LOOP:
+            MAIN_LOOP.call_soon_threadsafe(lambda t=live: asyncio.ensure_future(t.send({"type": "characters"}, log=False)))
 
 
 class Table:
@@ -77,7 +109,8 @@ class Table:
         self.walkers: set[str] = set()
         self.walk_stamp = 0
         self.voice_cast: dict[str, str] = {}          # the voice the GM chose for a passing character, by name (tts.voice_for)
-        self.lights = Lights(DATA / "lights.json" if not tid else DATA / "tables" / "aucune_lampe.json")          # the room's lamps answer to the family table only
+        # the room's lamps answer to the family table only: the server's own, or the table named by DND_LIGHTS_TABLE (online, the family plays at /t/<id>)
+        self.lights = Lights(DATA / "lights.json" if tid == os.environ.get("DND_LIGHTS_TABLE", "") else DATA / "tables" / "aucune_lampe.json")
         self.seq = 0
         self.campaigns = Campaigns(self.char_dir.parent / "campaigns")      # the table's own data, next to its character sheets
         self.campaign: dict | None = None                              # the campaign being played, None for a one-off game
@@ -148,7 +181,8 @@ class Table:
     def party(self) -> list[dict]:
         """The characters of the game: those ticked on the screens when the game starts, so that a player who is not there tonight
         does not play (all the sheets if nobody ticked anything)."""
-        sheets = [json.loads(p.read_text(encoding="utf-8")) for p in sorted(self.char_dir.glob("*.json"))]
+        rules = getattr(self, "systeme", "dnd5")          # a sheet of other rules never enters the game (Pathfinder next to D&D)
+        sheets = [s for s in (json.loads(p.read_text(encoding="utf-8")) for p in sorted(self.char_dir.glob("*.json"))) if system_of(s) == rules]
         if self.cast is None:
             self.cast = {n for w, d in self.devices.items() if w in self.clients for n in d.get("seat", [])}
         if self.cast:
@@ -156,18 +190,21 @@ class Table:
         return sheets
 
     def system_prompt(self, adventure_id: str) -> str:
-        parts = [content.gm_rules((ROOT / "prompts" / "gm_system.md").read_text(encoding="utf-8"), self.free)]
+        base = content.gm_rules((ROOT / "prompts" / "gm_system.md").read_text(encoding="utf-8"), self.free)
+        if self.pf2:          # Pathfinder: the D&D prompt with its own sections laid over (server/pf2/prompt.py)
+            base = pf2_prompt.merge(base, (ROOT / "prompts" / "gm_system_pf2.md").read_text(encoding="utf-8"))
+        parts = [base]
         adv = adventure_path(adventure_id, self.lang)
         if adv.exists():
             parts.append("# AVENTURE (secret du MJ, ne jamais lire tel quel aux joueurs)\n\n" + adv.read_text(encoding="utf-8"))
         if self.campaign:
             parts.append(self.campaigns.prompt_section(self.campaign))
         srd = DATA / "srd" / "monsters.md"
-        if srd.exists():
+        if srd.exists() and not self.pf2:
             parts.append(srd.read_text(encoding="utf-8"))
         if self.bestiary.all:
             parts.append(self.bestiary.prompt_section())
-        if self.items.all:
+        if self.items.all and not self.pf2:
             parts.append(self.items.prompt_section())
         audio = json.loads((DATA / "audio_cues.json").read_text(encoding="utf-8"))
         parts.append("# REPÈRES AUDIO DISPONIBLES\n\n" + "\n".join(
@@ -176,8 +213,9 @@ class Table:
         if casting:
             parts.append(casting)
         chars = self.party()
-        parts.append(balance.prompt_section(chars))
-        parts.append(treasure.prompt_section(chars))
+        parts.append(self.B.prompt_section(chars))
+        if not self.pf2:          # the D&D treasure budget; Pathfinder's comes with its own (GM Core table 10-9)
+            parts.append(treasure.prompt_section(chars))
         parts.append(self.board.prompt_section())
         if self.world.data:
             parts.append(self.world.prompt_section())
@@ -217,7 +255,7 @@ class Table:
         if self.brain:
             await self.brain.stop()
         cfg = self.config()
-        self.campaign = self.campaigns.create(campaign_name, adventure_id) if campaign_name.strip() else self.campaigns.load(campaign_id)
+        self.campaign = self.campaigns.create(campaign_name, adventure_id, adventure_system(adventure_id)) if campaign_name.strip() else self.campaigns.load(campaign_id)
         if self.campaign:
             wanted, adventure_id = adventure_id, self.campaign.get("aventure") or adventure_id
             if wanted and wanted != adventure_id and adventure_id in follows(wanted):          # the next chapter: the campaign goes on with it, journal and all
@@ -226,6 +264,11 @@ class Table:
             if self.campaign.get("en_cours"):          # the last session stopped without being closed: write its journal entry first
                 await self.send({"type": "closing", "key": "server.journal_unclosed", "text": "La dernière séance n'avait pas été clôturée : le maître du jeu écrit son journal."}, log=False)
                 await self.campaigns.close(self.campaign, model=cfg.get("archivist", "sonnet"))
+        self.systeme = adventure_system(adventure_id)
+        if self.pf2:          # Pathfinder's creatures; no D&D magic items in its prompt
+            self.bestiary = pf2_bestiary.Bestiary(DATA / "pf2" / "creatures.json")
+        elif not isinstance(self.bestiary, Bestiary):          # back to D&D after a Pathfinder game
+            self.bestiary = Bestiary(*content.books(DATA / "monstres.json", DATA / "monstres_mm.json", free=self.free))
         self.world.open(adventure_id, (self.campaign or {}).get("monde"))
         self.brain = Brain(self.system_prompt(adventure_id), model=cfg.get("model", "opus"), engine=cfg.get("engine"))
         if cfg.get("effort"):
@@ -245,10 +288,15 @@ class Table:
         self.state = {"started": True, "scene": "", "combat": None, "hp": {}, "adventure": adventure_id, "carte": None,
                       "campagne": {"id": self.campaign["id"], "nom": self.campaign["nom"], "seance": len(self.campaign["seances"]) + 1} if self.campaign else None,
                       "monde": self.world.public(), "jour": (self.campaign or {}).get("jour") or 0}
+        if self.pf2:          # the rules the screens follow, and each character's first Hero Point of the session (Player Core p. 413)
+            names = [s.get("nom") for s in self.party() if s.get("nom")]
+            self.state.update(systeme="pf2", pf2={"pj": names, "heroisme": {n: 1 for n in names}})
         if self.campaign:
             self.campaigns.begin(self.campaign, self.log_file)
         await asyncio.to_thread(backup.snapshot, self.char_dir, "debut")          # the sheets and the campaigns as they are when the game starts
         self.board.reset(self.party())
+        last = (self.campaign["seances"][-1].get("etat_fin") or {}) if self.campaign and self.campaign.get("seances") else {}
+        self.board.dead = {token_key(n): n for n in last.get("morts") or []}
         await self.send({"type": "state", "state": self.state})
         await asyncio.gather(self.brain.start(), self.lights.snapshot(),
                              *([] if os.environ.get("DND_TTS") == "off" else [tts.warm_up()]))
@@ -330,7 +378,7 @@ class Table:
                 spells = json.loads((WEB / "spells.json").read_text(encoding="utf-8"))["sorts"]
             except (OSError, ValueError, KeyError):
                 spells = []
-            self._conc = rules.concentration_spells(spells, self.party())
+            self._conc = self.R.concentration_spells(spells, self.party())
         return self._conc
 
     def sync_areas(self, turn_before: str | None = None) -> bool:
@@ -342,7 +390,7 @@ class Table:
             a = self.board.area(caster, spell) or {}
             if rules.fold(spell) not in conc or int(a.get("depuis", 0)) >= self.turn_no:          # not a concentration spell, or laid just now
                 return True
-            now = rules.concentrating(self.state, caster)
+            now = self.R.concentrating(self.state, caster)
             return now is not None and (now == "" or rules.fold(conc.get(rules.fold(now), now)) == rules.fold(conc.get(rules.fold(spell), spell)))
 
         changed = bool(self.board.prune_areas(alive))
@@ -355,6 +403,19 @@ class Table:
         if changed:
             self.state["carte"] = self.board.public()
         return changed
+
+    @property
+    def pf2(self) -> bool:
+        """The game plays Pathfinder 2e (its adventure says so): the table's rules, balance and bestiary are Pathfinder's."""
+        return getattr(self, "systeme", "dnd5") == "pf2" and pf2_rules is not None
+
+    @property
+    def R(self):
+        return pf2_rules if self.pf2 else rules
+
+    @property
+    def B(self):
+        return pf2_balance if self.pf2 else balance
 
     def war_casters(self) -> set:
         """Characters with the War Caster feat: advantage on the saves that keep Concentration."""
@@ -401,7 +462,7 @@ class Table:
                 return
             if isinstance(now.get("bastion"), dict):
                 now["bastion"].setdefault("etat", bastion.fresh_state())["plan"] = update
-                path.write_text(json.dumps(now, ensure_ascii=False, indent=1), encoding="utf-8")
+                write_sheet(path, now)
 
         async def run():
             try:
@@ -479,7 +540,7 @@ class Table:
             for _ in range(min(turns, 12)):          # months away: twelve turns at most are told, the rest is quiet
                 self.notes_due += bastion.turn(self.bastions, sheet, int(after), present, rng)
                 present = present and home is not None          # orders are for one turn: the next turns away keep the bastion going
-            path.write_text(json.dumps(sheet, ensure_ascii=False, indent=1), encoding="utf-8")
+            write_sheet(path, sheet)
         if owners:
             await self.send({"type": "characters"}, log=False)
         await self.send({"type": "state", "state": self.state}, log=False)          # the day shown on the sheets
@@ -506,7 +567,7 @@ class Table:
                 if token_key(sheet.get("nom") or "") == token_key(str(patch["qui"])):
                     found = True
                     lines = bastion.gm(self.bastions, sheet, patch, self.day(), rng)
-                    path.write_text(json.dumps(sheet, ensure_ascii=False, indent=1), encoding="utf-8")
+                    write_sheet(path, sheet)
                     self.notes_due += [f"(bastion de {sheet.get('nom')} : {x})" for x in lines]
                     await self.send({"type": "characters"}, log=False)
             if not found:
@@ -527,7 +588,7 @@ class Table:
                     if isinstance(coins.get(k), (int, float)) and coins[k] >= 0:
                         sheet[k] = int(coins[k])
                 gained += treasure.gold(sheet) - before
-                path.write_text(json.dumps(sheet, ensure_ascii=False, indent=1), encoding="utf-8")
+                write_sheet(path, sheet)
         if gained >= 1:          # coins passed from one character to another gain nothing; coins spent give no room for more
             self.given["po"] += gained
             self.notes_due = [n for n in self.notes_due if not n.startswith('(butin')] + [treasure.line(self.party(), self.given)]          # told once, the latest count
@@ -543,7 +604,7 @@ class Table:
             lines += self.board.search(str(roll.get("qui") or who or ""), traps.skill_of(roll.get("jet")), roll.get("total", roll.get("resultat")))
             lines += self.trap_sprung(tell=False)
         if lines:
-            lines += rules.on_state(self.state, before, self.turn_no, self.war_casters(), self.lang)
+            lines += self.R.on_state(self.state, before, self.turn_no, self.war_casters(), self.lang)
             self.state["carte"] = self.board.public()
         return lines
 
@@ -558,7 +619,7 @@ class Table:
         level = traps.party_level(self.board.pcs)
         lines = [line for ev in events for line in traps.spring(self.state, ev, level, self.lang, self.turn_no)]
         lines += [line for name, metres, pc in falls if (line := traps.fall(self.state, name, metres, pc))]
-        lines += rules.on_state(self.state, before, self.turn_no, self.war_casters(), self.lang)
+        lines += self.R.on_state(self.state, before, self.turn_no, self.war_casters(), self.lang)
         self.state["carte"] = self.board.public()
         if tell and lines and self.state.get("started"):
             self.rule_notes += lines
@@ -680,7 +741,7 @@ class Table:
         fight = self.state.get("combat") or {}
         place = self.board.where(name)
         sheet = next((s for s in self.board.pcs if s.get("nom") == name), None)
-        if not place or not sheet:
+        if not place or not sheet or self.pf2:          # Pathfinder: no attack for leaving a reach, only a Reactive Strike the GM plays for who has it
             return self.board.move_player(name, x, y, jump, run_up)
         with self.board._at(place):
             tok = self.board.tokens.get(token_key(name))
@@ -711,7 +772,7 @@ class Table:
                 stop = path[st["at"]]
                 break
         if handled:
-            self.rule_notes += rules.on_state(self.state, before, self.turn_no, self.war_casters(), self.lang)
+            self.rule_notes += self.R.on_state(self.state, before, self.turn_no, self.war_casters(), self.lang)
         if stop is not None:
             moved = stop != path[0] and self.board.move_player(name, stop[0], stop[1])
         else:
@@ -732,7 +793,7 @@ class Table:
         if not res.get("ok"):
             await ws.send_json({"type": "shove", "nom": name, "refused": res.get("reason"), "size": res.get("size")})
             return
-        lines = res["lines"] + rules.on_state(self.state, before, self.turn_no, self.war_casters(), self.lang)
+        lines = res["lines"] + self.R.on_state(self.state, before, self.turn_no, self.war_casters(), self.lang)
         self.note({"type": "shove", "who": name, "target": target, "choice": choice, "how": res.get("how"), "roll": res["roll"]})
         self.seq += 1
         await self.send({"type": "dice", "seq": self.seq, "roll": res["roll"]})
@@ -783,16 +844,16 @@ class Table:
             if t["pj"] or t.get("neutre"):
                 continue
             beast = self.bestiary.find(self.foe_sheets.get(key, ""))
-            foes.append((t["nom"], beast["nom"] if beast else None, int(beast["xp"]) if beast else None))
+            foes.append((t["nom"], beast["nom"] if beast else None, (int(beast["niveau"]) if self.pf2 else int(beast["xp"])) if beast else None))
         sheets = self.board.pcs
         if not foes or not sheets:
             self.balance_told = None
             return ""
-        now = (tuple(sorted(f[0] for f in foes)), tuple(sorted((str(s.get("id") or s.get("nom")), balance.level(s)) for s in sheets)))
+        now = (tuple(sorted(f[0] for f in foes)), tuple(sorted((str(s.get("id") or s.get("nom")), self.B.level(s)) for s in sheets)))
         if now == self.balance_told:
             return ""
         self.balance_told = now
-        return balance.line(sheets, foes)
+        return self.B.line(sheets, foes)
 
     def look_up(self, names) -> None:
         """The GM asks to read a creature or an item: its text goes out with the next message from the table."""
@@ -851,7 +912,7 @@ class Table:
                 if have["qte"] <= 0:
                     bag.remove(have)
             sheet["inventaire"] = bag
-            path.write_text(json.dumps(sheet, ensure_ascii=False, indent=1), encoding="utf-8")
+            write_sheet(path, sheet)
             changed = True
         if magic > 0 or plain > 0:          # things used, given away or lost give no room for more
             self.given["magiques"] += max(0, magic)
@@ -938,10 +999,11 @@ class Table:
 
     async def _finish(self, save_as: str = "") -> None:
         if not self.campaign and save_as.strip() and self.log_file:
-            self.campaign = self.campaigns.create(save_as.strip()[:60], self.state.get("adventure") or "")
+            self.campaign = self.campaigns.create(save_as.strip()[:60], self.state.get("adventure") or "", getattr(self, "systeme", "dnd5"))
             self.campaign["monde"] = self.world.saved()
             self.campaigns.begin(self.campaign, self.log_file)
         campaign, end = self.campaign, {k: self.state.get(k) for k in ("pv", "etats", "emplacements", "argent", "lieu", "scene", "niveau", "moment")}
+        end["morts"] = sorted(set((getattr(self.board, "dead", {}) or {}).values()))          # the bodies left behind: still bodies next session
         seated = {n for d in self.devices.values() for n in d.get("seat", [])}          # who played tonight: shown on the list of games to take up again
         played = set(self.state.get("pv") or {})          # a character who had hit points in the game played, even if its screen left before the end
         end["joueurs"] = [s.get("nom") for s in self.party() if s.get("nom") and (not seated or s.get("nom") in seated or s.get("nom") in played)]
@@ -956,8 +1018,34 @@ class Table:
                 await self.send({"type": "error", "key": "server.journal_failed", "params": {"why": type(exc).__name__}, "text": f"Le journal n'a pas pu être écrit ({type(exc).__name__}). Il le sera à la prochaine ouverture de la campagne."})
         await self.reset()
 
+    def record_played(self) -> None:
+        """The adventure or chapter of the game that ends goes on the sheet of each character who played it (Alex, 4 Dec 2026: "tracer
+        quel personnage a fait quel one shot / chapitre"), so the adventure picker can say who has already done it."""
+        adv = self.state.get("adventure")
+        if not (self.state.get("started") and adv and self.turn_no >= 3):          # a game hardly begun does not count
+            return
+        seated = {n for d in self.devices.values() for n in d.get("seat", [])}
+        played = set(self.state.get("pv") or {}) | seated
+        day = dt.date.today().isoformat()
+        for path in self.char_dir.glob("*.json"):
+            try:
+                sheet = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if sheet.get("nom") not in played:
+                continue
+            done = [x for x in sheet.get("deja_joue") or [] if isinstance(x, dict)]
+            if any(x.get("id") == adv for x in done):
+                continue
+            sheet["deja_joue"] = done + [{"id": adv, "date": day}]
+            write_sheet(path, sheet)
+
     async def reset(self) -> None:
         """End the game in progress and bring every screen back to the start panel."""
+        try:
+            self.record_played()
+        except Exception:          # never stand in the way of ending a game
+            pass
         async with self.busy:
             if self.brain:
                 await self.brain.stop()
@@ -985,7 +1073,7 @@ class Table:
             return
         async with self.busy:
             self.turn_no += 1
-            ruled = rules.on_roll(self.state, who, roll) + rules.on_cast(self.state, who or "", text, roll, self.concentration_spells())
+            ruled = self.R.on_roll(self.state, who, roll) + self.R.on_cast(self.state, who or "", text, roll, self.concentration_spells())
             ruled += self.link_roll(who, roll) + self.trap_roll(who, roll) + self.sneak_roll(who, roll)
             for thing, far in self.board.far_things(who or "", text):          # words about a thing out of reach: the token goes there first
                 self.rule_notes.append(f"{who} n'est pas à côté de « {thing} » (à {far:g} m). S'il agit dessus, fais-le d'abord y aller : "
@@ -1017,7 +1105,7 @@ class Table:
                 message += "\n(règles tenues par la table, à raconter telles quelles : " + " ".join(self.rule_notes) + ")"
                 self.rule_notes = []
             if self.sheets_due or self.notes_due:            # the creatures placed and the texts asked for last turn, once
-                message += "\n(fiches, pour toi seul :\n" + "\n".join([Bestiary.sheet(m) for m in self.sheets_due] + self.notes_due) + ")"
+                message += "\n(fiches, pour toi seul :\n" + "\n".join([type(self.bestiary).sheet(m) for m in self.sheets_due] + self.notes_due) + ")"
                 self.sheets_due, self.notes_due = [], []
             if getattr(self, "length_note", ""):          # the last reply ran long: told once, with this message
                 message += "\n(" + self.length_note + ")"
@@ -1052,7 +1140,7 @@ class Table:
                 elif kind == "ask":
                     ask = {k: str(v)[:80] for k, v in ev["ask"].items() if k in ("qui", "jet", "de", "avantage") and v}
                     ask["t"] = self.turn_no             # several rolls may be asked of one character at once (weapon damage, then the die of a curse)
-                    if rules.asked_by_table(self.state, ask):          # the table already asks it, with its DC: not twice
+                    if self.R.asked_by_table(self.state, ask):          # the table already asks it, with its DC: not twice
                         continue
                     same = lambda a: a.get("qui") == ask.get("qui") and a.get("jet") == ask.get("jet")
                     key = (token_key(ask.get("qui") or ""), self.roll_name(ask.get("jet")))
@@ -1068,7 +1156,7 @@ class Table:
                     placed.extend(ev["patch"].get("pions") or [])
                     for pion in ev["patch"].get("pions") or []:
                         if isinstance(pion, dict) and pion.get("nom"):          # remembered for the weighing of the fight
-                            named = pion.get("fiche") or balance.TYPES.get(token_key(pion.get("type") or ""))
+                            named = pion.get("fiche") or self.B.TYPES.get(token_key(pion.get("type") or ""))
                             if named:
                                 self.foe_sheets[token_key(pion["nom"])] = str(named)
                         beast = self.bestiary.find(pion.get("fiche") or "") if isinstance(pion, dict) else None
@@ -1104,6 +1192,9 @@ class Table:
                             old = (self.state.get("pv") or {}).get(name)
                             if isinstance(h, dict) and "temp" not in h and isinstance(old, dict) and old.get("temp"):
                                 h["temp"] = old["temp"]
+                    if isinstance(ev["patch"].get("pf2"), dict):          # Pathfinder's own keeping (hero points, attacks...): merged; "critique"/"touche" are read once by the rules
+                        ev["patch"]["pf2"] = {**(self.state.get("pf2") or {}), **ev["patch"]["pf2"],
+                                              "heroisme": {**((self.state.get("pf2") or {}).get("heroisme") or {}), **(ev["patch"]["pf2"].get("heroisme") or {})}}
                     for key in ("pv", "etats", "emplacements", "argent"):            # the GM sends only what changes: merge per name, an empty list clears
                         if isinstance(ev["patch"].get(key), dict):
                             merged = {**(self.state.get(key) or {}), **ev["patch"][key]}
@@ -1139,11 +1230,11 @@ class Table:
                         ev["patch"]["combat"] = {**was, **{k: v for k, v in fight.items() if v not in (None, [], "")}}
                     before = {"pv": dict(self.state.get("pv") or {}), "combat": dict(was) if isinstance(was, dict) else None}
                     self.state.update(ev["patch"])
-                    self.rule_notes += rules.on_state(self.state, before, self.turn_no, self.war_casters(), self.lang)          # concentration saves, death saves
+                    self.rule_notes += self.R.on_state(self.state, before, self.turn_no, self.war_casters(), self.lang)          # concentration saves, death saves
                     if isinstance(rest, dict):
                         for kind in ("long", "court"):
                             if isinstance(rest.get(kind), list):
-                                self.rule_notes += rules.rest(self.state, kind, rest[kind], self.board.pcs)
+                                self.rule_notes += self.R.rest(self.state, kind, rest[kind], self.board.pcs)
                     self.sync_areas((before["combat"] or {}).get("tour"))          # lasting areas: ended with their spell, drifting clouds
                     if "combat" in ev["patch"] and not self.state.get("combat"):          # the fight is over: the ledger is closed
                         self.foes = {}
@@ -1168,8 +1259,11 @@ class Table:
         if os.environ.get("DND_TTS") == "off":       # long automated playtests: no voice quota spent
             await self.send({"type": "audio", "seq": seq, "speaker": speaker, "url": None})
             return
+        said = getattr(self, "said_last", {})          # the speaker's line before this one: the voice keeps one tone from line to line (Alex, 4 Dec 2026)
+        before, said[speaker] = said.get(speaker), text
+        self.said_last = said
         try:
-            path = await tts.synth(text, speaker, chosen=self.voice_cast.get(speaker), mood=mood, lang=self.lang, choices=self.voice_choices())
+            path = await tts.synth(text, speaker, chosen=self.voice_cast.get(speaker), mood=mood, lang=self.lang, choices=self.voice_choices(), before=before)
             await self.send({"type": "audio", "seq": seq, "speaker": speaker, "url": f"/tts/{path.name}"})
         except Exception as e:
             await self.send({"type": "audio", "seq": seq, "speaker": speaker, "url": None, "error": str(e)[:200]})
@@ -1193,10 +1287,24 @@ registry = tables.Registry(Path(os.environ["DND_TABLES_DIR"]) if os.environ.get(
 table = tables.Current(famille)      # in a request: the table the request is about (/t/<id>/...), else the family table
 people = accounts.Accounts(registry.home)          # who signed in, and who belongs to which table (used only when DND_ACCOUNTS=on)
 _whisper = None
+# Speech to text: ElevenLabs Scribe (DND_STT=scribe, docs/plan_cloud.html; Alex chose Scribe over Voxtral, then on the PC too,
+# 4 Dec 2026: it hears the names far better, docs/ecoute_scribe_whisper.html), given the names of the game to listen for;
+# else Whisper on this machine's GPU. With Scribe, a machine that has a GPU keeps Whisper loaded as the spare (Internet down).
+SCRIBE = os.environ.get("DND_STT") == "scribe"
+
+
+def gpu() -> bool:
+    try:
+        import ctranslate2
+        return ctranslate2.get_cuda_device_count() > 0
+    except Exception:
+        return False
 
 
 def load_whisper():
     global _whisper
+    if SCRIBE and _whisper is None and not gpu():          # a rented server: no GPU, no spare
+        return None
     if _whisper is None:
         from faster_whisper import WhisperModel
         try:
@@ -1206,8 +1314,26 @@ def load_whisper():
     return _whisper
 
 
-def transcribe(path: str, lang: str = "fr") -> str:
+def scribe(path: str, lang: str = "fr", words: list[str] | None = None) -> str:
+    """Speech to text by ElevenLabs Scribe, in the table's language, listening for the names of the game."""
+    import httpx
+    data = {"model_id": "scribe_v3", "language_code": {"fr": "fra", "en": "eng"}.get(lang, lang), "tag_audio_events": "false"}
+    terms = sorted({w.strip()[:40] for w in words or [] if w and w.strip()})[:50]
+    with open(path, "rb") as f:
+        r = httpx.post("https://api.elevenlabs.io/v1/speech-to-text", headers={"xi-api-key": tts.credential("ELEVENLABS_API_KEY")},
+                       data={**data, **({"keyterms": terms} if terms else {})}, files={"file": (Path(path).name, f, "audio/webm")}, timeout=60)
+    r.raise_for_status()
+    return (r.json().get("text") or "").strip()
+
+
+def transcribe(path: str, lang: str = "fr", words: list[str] | None = None) -> str:
     """Speech to text on the GPU, in the table's language; the model is loaded once at startup and kept."""
+    if SCRIBE:
+        try:
+            return scribe(path, lang, words)
+        except Exception:
+            if load_whisper() is None:
+                raise
     segments, _ = load_whisper().transcribe(path, language=lang, beam_size=3, vad_filter=True,
                                             initial_prompt="Partie de Donjons et Dragons autour d'une table." if lang == "fr" else "A tabletop role-playing game around a table.")
     return " ".join(s.text.strip() for s in segments).strip()
@@ -1215,6 +1341,8 @@ def transcribe(path: str, lang: str = "fr") -> str:
 
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
+    global MAIN_LOOP
+    MAIN_LOOP = asyncio.get_running_loop()
     # Load the slow parts before anyone sits down: speech recognition and the voices.
     warm = [asyncio.create_task(asyncio.to_thread(load_whisper))]
     if os.environ.get("DND_TTS") != "off":
@@ -1226,12 +1354,15 @@ async def lifespan(_app: FastAPI):
         if t.brain:
             await t.brain.stop()
     await famille.lights.restore()
+    if os.environ.get("DND_LIGHTS_TABLE") and tables.MULTI and os.environ["DND_LIGHTS_TABLE"] in registry.live:
+        await registry.live[os.environ["DND_LIGHTS_TABLE"]].lights.restore()
 
 
 app = FastAPI(lifespan=lifespan)
 
 
 OPEN = ("/api/health", "/api/me", "/api/mentions")          # what a stranger may ask of a server that has accounts
+ACCOUNT_WIDE = ("/api/tables", "/api/mes-personnages", "/api/systems")          # asked of the server by a signed-in account, about all its tables
 
 
 async def who_asks(request: Request, call_next):
@@ -1247,13 +1378,13 @@ async def who_asks(request: Request, call_next):
     offer = path.startswith("/api/invitation/")          # an invitation is read by whoever holds its address, before signing in
     if path.startswith("/api/") and path not in OPEN and not (path == "/api/ecran" and not looks) and not (offer and looks):
         role = ""
-        if account and path != "/api/tables" and not offer:
+        if account and path not in ACCOUNT_WIDE and not offer:
             role = people.role(table.id, account) if table.id else ("super_admin" if account["role"] == "super_admin" else "")
         if not role and looks and table.id and people.screen_of(request.cookies.get(accounts.SCREEN_COOKIE)) == table.id:
             role = "ecran"          # the shared screen of this table: it looks, it never writes
         if not account and role != "ecran":
             return JSONResponse({"detail": "connexion requise"}, 401)
-        if not role and path != "/api/tables" and not offer:
+        if not role and path not in ACCOUNT_WIDE and not offer:
             return JSONResponse({"detail": "vous n'êtes pas à cette table"}, 403)
         if role == "spectateur" and not looks:
             return JSONResponse({"detail": "un spectateur regarde la partie sans y toucher"}, 403)
@@ -1432,9 +1563,33 @@ async def signed_in(state: str = "", code: str = ""):
         token, go = await people.finish(state, code)
     except ValueError as e:
         return RedirectResponse("/?erreur=" + quote(str(e)), 303)
+    claim_sheets(people.who(token))
     answer = RedirectResponse(go, 303)
     answer.set_cookie(accounts.COOKIE, token, max_age=accounts.SESSION_DAYS * 86400, httponly=True, secure=True, samesite="lax", path="/")
     return answer
+
+
+def claim_sheets(account: dict | None) -> list[str]:
+    """The characters the master gave by Google address to someone who had no account yet (Alex, 4 Dec 2026: a character kept for a Google address):
+    at that person's sign-in they become theirs, and they sit at the table as players. Returns the tables joined."""
+    if not account or not tables.MULTI:
+        return []
+    email, joined = str(account.get("email") or "").strip().lower(), []
+    for f in registry.home.glob("*/characters/*.json"):
+        try:
+            sheet = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if not email or str(sheet.get("compte_email") or "").strip().lower() != email or sheet.get("compte"):
+            continue
+        sheet["compte"] = account["id"]
+        sheet.pop("compte_email", None)
+        write_sheet(f, sheet)
+        tid = f.parent.parent.name
+        if not people.role(tid, account):
+            people.join(tid, account["id"], "joueur")
+            joined.append(tid)
+    return joined
 
 
 @app.post("/auth/logout")
@@ -1473,7 +1628,7 @@ def _config() -> dict:
 
 @app.get("/api/health")
 async def health():
-    return {"ok": True, "stt_ready": _whisper is not None, "started": table.state.get("started", False), "brain": bool(table.brain and table.brain.alive),
+    return {"ok": True, "stt_ready": SCRIBE or _whisper is not None, "started": table.state.get("started", False), "brain": bool(table.brain and table.brain.alive),
             "trial": bool(os.environ.get("DND_ESSAI")), "lamp": {"available": table.lights.enabled, "active": not table.lights.paused},
             "language": table.lang, "edit": "free" if names.edit_free() else "locked", "content": "srd" if table.free else "books", "engine": engines.named(table.config().get("engine")).name,
             "table": table.id, "name": table.settings.get("name", ""), "tables": tables.MULTI, "accounts": accounts.ON}
@@ -1531,7 +1686,9 @@ async def create_table(body: dict, request: Request):
     try:
         if body.get("engine") and body["engine"] not in engines.ENGINES:
             raise ValueError(f"moteur inconnu : {body['engine']!r}")
-        made = registry.create(body.get("name"), body.get("rules") or "srd", body.get("engine"), body.get("model"), body.get("effort"))
+        if body.get("systeme") == "pf2" and not os.environ.get("DND_PF2"):
+            raise ValueError("Pathfinder n'est pas encore ouvert sur ce serveur")
+        made = registry.create(body.get("name"), body.get("rules") or "srd", body.get("engine"), body.get("model"), body.get("effort"), body.get("systeme"))
     except ValueError as e:
         raise HTTPException(400, str(e))
     if account:
@@ -1574,7 +1731,7 @@ async def list_characters():
 
 
 @app.put("/api/characters/{char_id}")
-async def save_character(char_id: str, sheet: dict):
+async def save_character(char_id: str, sheet: dict, request: Request):
     if not ID_RE.match(char_id):
         raise HTTPException(400, "identifiant invalide")
     table.char_dir.mkdir(parents=True, exist_ok=True)
@@ -1609,17 +1766,156 @@ async def save_character(char_id: str, sheet: dict):
                 sheet.pop(key, None)
     if table.bastions and (isinstance(sheet.get("bastion"), dict) or (before or {}).get("bastion")):          # the table's bastion state is its own
         bastion.clean(table.bastions, sheet, before, free=names.edit_free() or bool(code and code == table_code()))
+    if before:          # a sheet keeps the rules it was made for (D&D when it has none)
+        sheet.pop("systeme", None)
+        if before.get("systeme"):
+            sheet["systeme"] = before["systeme"]
+    sheet.pop("compte", None)          # whose character it is: its maker's account, then only the table's master changes it (/joueur)
+    sheet.pop("compte_email", None)
+    if before and before.get("compte_email"):
+        sheet["compte_email"] = before["compte_email"]
+    who = getattr(request.state, "account", None) if accounts.ON else None
+    if before and before.get("compte"):
+        sheet["compte"] = before["compte"]
+    elif not before and who:
+        sheet["compte"] = who["id"]
+    if before and before.get("deja_joue") is not None:          # what the character has played is the table's record, not the player's
+        sheet["deja_joue"] = before["deja_joue"]
+    elif not before:
+        sheet.pop("deja_joue", None)
     if isinstance(loaded, dict) and before:          # the table wrote the purse or the bag since this screen loaded the sheet: what the player did not change is the table's
         same = lambda a, b: json.dumps(a, sort_keys=True, ensure_ascii=False) == json.dumps(b, sort_keys=True, ensure_ascii=False)
         for key in ("po", "pa", "pc", "inventaire"):
             if key in loaded and key in before and same(sheet.get(key), loaded[key]):
                 sheet[key] = before[key]
-    path.write_text(json.dumps(sheet, ensure_ascii=False, indent=1), encoding="utf-8")
+    write_sheet(path, sheet)
     asyncio.create_task(table.send({"type": "characters"}, log=False))      # every screen reloads the sheets
     table.plan_bastion(sheet)
     rest = lambda x: {k: v for k, v in (x or {}).items() if k != "bastion"}          # the bastion's orders and name are not news for the GM: its turns tell it
     if table.brain and rest(sheet) != rest(before) and sheet.get("nom"):
         asyncio.create_task(table.sheet_changed(sheet, before))
+    return sheet
+
+
+def own_sheets(account: dict) -> list[tuple[str, Path, dict]]:
+    """The sheets of this account on the tables it sits at: (table id, file, sheet)."""
+    out = []
+    for tid in people.tables_of(account):
+        for f in sorted((registry.home / tid / "characters").glob("*.json")):
+            try:
+                sheet = json.loads(f.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if sheet.get("compte") == account["id"]:
+                out.append((tid, f, sheet))
+    return out
+
+
+def campaign_with(folder: Path, name: str) -> str:
+    """The campaign of this table that the character is playing (one of its sessions had them), if any."""
+    for f in sorted((folder / "campaigns").glob("*.json")):
+        try:
+            c = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        for s in c.get("seances") or []:
+            fin = s.get("etat_fin") or {}
+            if name in (fin.get("joueurs") or []) or name in (fin.get("pv") or {}):
+                return c.get("nom") or f.stem
+    return ""
+
+
+@app.get("/api/mes-personnages")
+async def my_characters_everywhere(request: Request):
+    """The lobby's « Mes personnages » (Alex, 4 Dec 2026): one's characters on all one's tables, each once, with the tables it is at and the
+    campaign it is in there; and, at the tables one leads, the characters nobody owns yet (to give to a player from the table)."""
+    account = getattr(request.state, "account", None) if accounts.ON else None
+    if not account:
+        raise HTTPException(401)
+    mine = people.tables_of(account)
+    names_of = {t["id"]: t["name"] for t in registry.list()}
+    out: dict[str, dict] = {}
+    for tid, role in mine.items():
+        live = registry.live.get(tid)
+        for f in sorted((registry.home / tid / "characters").glob("*.json")):
+            try:
+                sheet = json.loads(f.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            owned = sheet.get("compte") == account["id"]
+            if not owned and not (role == "maitre" and not sheet.get("compte")):
+                continue
+            key = f"{f.stem}:{sheet.get('compte') or tid}"
+            c = out.setdefault(key, {"id": f.stem, "nom": sheet.get("nom", f.stem), "classe": sheet.get("classe", ""), "niveau": sheet.get("niveau", 1),
+                                     "systeme": sheet.get("systeme") or "dnd5", "portrait": sheet.get("portrait", ""), "a_moi": owned,
+                                     "pour": "" if owned else str(sheet.get("compte_email") or ""), "tables": []})
+            playing = bool(live and live.state.get("started") and sheet.get("nom") in {s.get("nom") for s in live.party()})
+            c["tables"].append({"id": tid, "nom": names_of.get(tid, tid), "campagne": campaign_with(registry.home / tid, sheet.get("nom", "")), "en_partie": playing})
+    return sorted(out.values(), key=lambda c: c["nom"].lower())
+
+
+@app.get("/api/mes-persos")
+async def my_characters(request: Request):
+    """The characters of this account on its other tables, that it may bring to this one."""
+    account = getattr(request.state, "account", None) if accounts.ON else None
+    if not account or not table.id:
+        raise HTTPException(404)
+    here = {p.stem for p in table.char_dir.glob("*.json")}
+    names_of = {t["id"]: t["name"] for t in registry.list()}
+    seen, out = set(), []
+    for tid, f, sheet in own_sheets(account):
+        if tid == table.id or f.stem in here or f.stem in seen:
+            continue
+        seen.add(f.stem)
+        out.append({"id": f.stem, "nom": sheet.get("nom", f.stem), "classe": sheet.get("classe", ""), "niveau": sheet.get("niveau", 1),
+                    "systeme": sheet.get("systeme") or "dnd5", "table": tid, "table_nom": names_of.get(tid, tid)})
+    return out
+
+
+@app.post("/api/characters/amener")
+async def bring_character(body: dict, request: Request):
+    """One's own character, brought from another of one's tables: the same sheet, kept the same on both from now on."""
+    account = getattr(request.state, "account", None) if accounts.ON else None
+    if not account or not table.id or request.state.role not in ("maitre", "joueur", "super_admin"):
+        raise HTTPException(403, "réservé aux joueurs de la table")
+    found = next(((f, sheet) for tid, f, sheet in own_sheets(account) if tid == str(body.get("table")) and f.stem == str(body.get("id"))), None)
+    if not found:
+        raise HTTPException(404, "ce personnage n'est pas à vous")
+    f, sheet = found
+    dest = table.char_dir / f.name
+    if dest.exists():
+        raise HTTPException(409, "un personnage du même nom est déjà à cette table")
+    table.char_dir.mkdir(parents=True, exist_ok=True)
+    write_sheet(dest, sheet)
+    asyncio.create_task(table.send({"type": "characters"}, log=False))
+    return sheet
+
+
+@app.post("/api/characters/{char_id}/joueur")
+async def give_character(char_id: str, body: dict, request: Request):
+    """The table's master says whose character it is (a member of the table); from then on it follows that player's account."""
+    if not accounts.ON or not table.id or request.state.role not in ("maitre", "super_admin"):
+        raise HTTPException(403, "réservé au maître de table")
+    path = table.char_dir / f"{char_id}.json"
+    if not ID_RE.match(char_id) or not path.exists():
+        raise HTTPException(404, "fiche introuvable")
+    sheet = json.loads(path.read_text(encoding="utf-8"))
+    email = str(body.get("email") or "").strip().lower()
+    if email:          # someone without an account yet: theirs at their first sign-in with this Google address (claim_sheets)
+        if not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email):
+            raise HTTPException(400, "adresse invalide")
+        sheet.pop("compte", None)
+        sheet["compte_email"] = email
+        write_sheet(path, sheet)
+        asyncio.create_task(table.send({"type": "characters"}, log=False))
+        return sheet
+    who = int(body.get("compte") or 0)
+    if who not in {m["id"] for m in people.members_full(table.id)}:
+        raise HTTPException(400, "ce compte n'est pas à cette table")
+    sheet.pop("compte_email", None)
+    sheet["compte"] = who
+    write_sheet(path, sheet)
+    asyncio.create_task(table.send({"type": "characters"}, log=False))
     return sheet
 
 
@@ -1739,6 +2035,46 @@ async def campaign_erase(campaign_id: str):
     return {"ok": True}
 
 
+SYSTEMS = [          # the rules a table can play; a sheet, a campaign or an adventure without "systeme" is D&D (docs/plan_pathfinder.md)
+    {"id": "dnd5", "nom": "Donjons et Dragons, 5e édition (2024)", "court": "D&D 2024", "jouable": True},
+    {"id": "pf2", "nom": "Pathfinder 2e", "court": "Pathfinder 2e", "jouable": False},
+]
+
+
+def system_of(thing: dict | None) -> str:
+    return str((thing or {}).get("systeme") or "dnd5")
+
+
+def adventure_system(adventure_id: str) -> str:
+    try:
+        return system_of(json.loads(adventure_path(adventure_id, "fr", ".fiche.json").read_text(encoding="utf-8")))
+    except (OSError, ValueError, TypeError):
+        return "dnd5"
+
+
+@app.get("/api/systems")
+async def systems():
+    """The rules a screen may choose: Pathfinder is playable only on a table started with DND_PF2=1 (the trial and test tables) until
+    it is ready for the family (docs/plan_pathfinder.md)."""
+    on = bool(os.environ.get("DND_PF2")) and pf2_rules is not None
+    listed = [{**s, "jouable": True} if s["id"] == "pf2" and on else s for s in SYSTEMS]
+    if table.id:          # a table of the server plays the rules it was made with (Alex, 4 Dec 2026): its screens are not asked again
+        own = system_of(table.settings)
+        listed = [{**s, "jouable": s["id"] == own} for s in listed]
+    return listed
+
+
+PF2_FILES = {"ascendances", "historiques", "classes", "dons", "competences", "actions", "etats", "sorts", "equipement"}
+
+
+@app.get("/api/pf2/{name}")
+async def pf2_data(name: str):
+    """Pathfinder's rules data for the screens (character creation, the sheet): data/pf2/<name>.json, French, our own words."""
+    if name not in PF2_FILES:
+        raise HTTPException(404, "inconnu")
+    return JSONResponse(json.loads((DATA / "pf2" / f"{name}.json").read_text(encoding="utf-8")))
+
+
 def follows(adventure_id: str) -> list[str]:
     """The adventures this one can be the next chapter of ("Suite de : `id`, `id`" in its text)."""
     path = DATA / "adventures" / f"{adventure_id}.md"
@@ -1760,7 +2096,7 @@ async def adventures():
             card = json.loads(adventure_path(p.stem, table.lang, ".fiche.json").read_text(encoding="utf-8"))
         except (OSError, ValueError):
             card = {}
-        out.append({"id": p.stem, "title": first, "suite_de": follows(p.stem), "fiche": card})
+        out.append({"id": p.stem, "title": first, "suite_de": follows(p.stem), "fiche": card, "systeme": system_of(card)})
     return out
 
 
@@ -2538,7 +2874,13 @@ async def stt(audio: UploadFile):
         f.write(data)
         tmp = f.name
     try:
-        text = await asyncio.to_thread(transcribe, tmp, table.lang)
+        # the names Scribe listens for: the characters, and whoever stands on the map (its NPCs and monsters: "Ysolde" was heard "Isolde")
+        words = None
+        if SCRIBE:          # ... and the adventure's title, for its places ("Brumesel" was heard "Brumazel")
+            words = [c.get("nom", "") for c in table.party()] + [str(t.get("nom", "")) for t in ((table.state.get("carte") or {}).get("pions") or [])]
+            with contextlib.suppress(OSError, ValueError, IndexError, TypeError, KeyError):
+                words.append(adventure_path(table.state["adventure"], table.lang).read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip())
+        text = await asyncio.to_thread(transcribe, tmp, table.lang, words)
     finally:
         Path(tmp).unlink(missing_ok=True)
     return {"text": text}
@@ -2552,6 +2894,41 @@ async def tts_file(name: str):
     if not path.exists():
         raise HTTPException(404)
     return FileResponse(path, media_type="audio/mpeg")
+
+
+def lamp_table():
+    """The table the room's lamps answer to: the one DND_LIGHTS_TABLE names, else the server's own."""
+    tid = os.environ.get("DND_LIGHTS_TABLE", "")
+    return (registry.get(tid) if tid and tables.MULTI else None) or famille
+
+
+@app.websocket("/lights-relay")
+async def lights_relay(ws: WebSocket):
+    """The relay at home (tools/lights_relay.py) when the table runs away from the house (DND_LIGHTS=relay, docs/plan_cloud.html):
+    it brings its token, and the lamps' calls go through it. A second relay replaces the first."""
+    want = accounts.secret("DND_LIGHTS_RELAY_TOKEN")
+    got = ws.headers.get("x-relay-token") or ""
+    if os.environ.get("DND_LIGHTS") != "relay" or not want or not hmac.compare_digest(want, got):
+        await ws.close(code=4403)
+        return
+    await ws.accept()
+    old = RELAY.ws
+    await RELAY.attach(ws)
+    if old is not None:
+        with contextlib.suppress(Exception):
+            await old.close(code=4409)
+    home = lamp_table()
+    asyncio.create_task(home.lights.relay_joined(bool(home.state.get("started"))))
+    await home.send({"type": "lamp", "on": not home.lights.paused, "available": True}, log=False)
+    try:
+        while True:
+            RELAY.answer(await ws.receive_json())
+    except Exception:
+        pass
+    finally:
+        RELAY.detach(ws)
+        if not RELAY.connected:
+            await home.send({"type": "lamp", "on": not home.lights.paused, "available": False}, log=False)
 
 
 @app.websocket("/ws")
@@ -2768,6 +3145,10 @@ def ensure_cert(ip: str) -> tuple[Path, Path]:
 
 
 if __name__ == "__main__":
+    if os.environ.get("DND_PROXY"):          # on a rented server (deploy/, docs/plan_cloud.html): Caddy holds the real certificate in front
+        print(f"Table DND derrière le proxy : http://127.0.0.1:{PORT}/", flush=True)
+        uvicorn.run(tables.prefixed(app, registry), host="127.0.0.1", port=PORT, proxy_headers=True, forwarded_allow_ips="127.0.0.1", log_level="warning")
+        sys.exit(0)
     ip = lan_ip()
     cert, key = ensure_cert(ip)
     print(f"Table DND : https://{ip}:{PORT}/  (local : https://localhost:{PORT}/)", flush=True)

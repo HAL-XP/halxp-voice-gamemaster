@@ -47,7 +47,8 @@ class Registry:
             row = db.execute("select nom, reglages from tables where id = ?", (tid,)).fetchone()
         return names.settings({"name": row[0], **json.loads(row[1])}) if row else None
 
-    def create(self, name: str, rules: str = "srd", engine: str | None = None, model: str | None = None, effort: str | None = None) -> dict:
+    def create(self, name: str, rules: str = "srd", engine: str | None = None, model: str | None = None, effort: str | None = None,
+               systeme: str | None = None) -> dict:
         name = " ".join(str(name or "").split())[:60]
         if not name:
             raise ValueError("une table a besoin d'un nom")
@@ -56,7 +57,10 @@ class Registry:
             raise ValueError(f"règles inconnues : {rules!r}")
         slug = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFD", name).encode("ascii", "ignore").decode().lower()).strip("-")[:30] or "table"
         tid = f"{slug}-{secrets.token_hex(3)}"
-        chosen = {k: v for k, v in {"rules": rules, "engine": engine, "model": model, "effort": effort}.items() if v}
+        if systeme not in (None, "", "dnd5", "pf2"):
+            raise ValueError(f"système inconnu : {systeme!r}")
+        # a Pathfinder table says so (Alex, 4 Dec 2026: the rules are chosen before the tables); without it, a table plays D&D
+        chosen = {k: v for k, v in {"rules": rules, "engine": engine, "model": model, "effort": effort, "systeme": systeme if systeme == "pf2" else None}.items() if v}
         with self._db() as db:
             db.execute("insert into tables (id, nom, reglages) values (?, ?, ?)", (tid, name, json.dumps(chosen, ensure_ascii=False)))
         (self.home / tid / "characters").mkdir(parents=True, exist_ok=True)
