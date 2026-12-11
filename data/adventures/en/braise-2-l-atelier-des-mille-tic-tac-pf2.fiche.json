@@ -1,0 +1,21 @@
+{
+ "accroche": "Your faces on every poster, and one night to get there before the thief.",
+ "resume": "The second chapter of the Ember campaign, played with the Pathfinder rules: the Chime, the clockmakers' quarter, an old master clockmaker who receives no one, a workshop full of clocks that are not all what they seem, and the greatest clock in the city.",
+ "duree": "One to two sessions of an hour and a half",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  1,
+  3
+ ],
+ "ambiance": [
+  "City",
+  "Heist",
+  "Campaign"
+ ],
+ "image": "aventure_braise-2-l-atelier-des-mille-tic-tac.jpg",
+ "cadrage": "50% 50%",
+ "systeme": "pf2"
+}

@@ -1,0 +1,146 @@
+{
+ "Skilled Human": {
+  "nom": "Skilled Human",
+  "texte": "Trained in one skill of your choice, which becomes expert at 5th level."
+ },
+ "Versatile Human": {
+  "nom": "Versatile Human",
+  "texte": "One general feat of your choice whose prerequisites you meet, taken at any point during character creation."
+ },
+ "Ancient Elf": {
+  "nom": "Ancient Elf",
+  "texte": "At least a century of life: choose a class other than your own and gain its multiclass dedication feat with no level requirement (the other prerequisites still apply)."
+ },
+ "Arctic Elf": {
+  "nom": "Arctic Elf",
+  "texte": "Cold resistance equal to half your level (minimum 1), and environmental cold effects count one step less severe (extreme cold is treated as severe, and so on)."
+ },
+ "Cavern Elf": {
+  "nom": "Cavern Elf",
+  "texte": "Darkvision."
+ },
+ "Seer Elf": {
+  "nom": "Seer Elf",
+  "texte": "Cast the detect magic cantrip at will as an arcane innate spell (rank equal to half your level, rounded up), and +1 circumstance bonus to Identify Magic and to Decipher Writing of a magical nature."
+ },
+ "Whisper Elf": {
+  "nom": "Whisper Elf",
+  "texte": "Keen hearing: +2 circumstance bonus to Seek a hidden or undetected creature within 30 feet, and the flat check against a concealed target drops to DC 3 (hidden: DC 9), unless the elf can't hear or the target makes no noise at all."
+ },
+ "Woodland Elf": {
+  "nom": "Woodland Elf",
+  "texte": "When you Climb trees, vines and foliage: half your Speed on a success, full Speed on a critical success; in a forest, you can always Take Cover, even with no obstacle nearby."
+ },
+ "Death Warden Dwarf": {
+  "nom": "Death Warden Dwarf",
+  "texte": "A success on a saving throw against a void effect or an effect from an undead creature becomes a critical success."
+ },
+ "Forge Dwarf": {
+  "nom": "Forge Dwarf",
+  "texte": "Fire resistance equal to half your level (minimum 1), and environmental heat effects count one step less severe."
+ },
+ "Rock Dwarf": {
+  "nom": "Rock Dwarf",
+  "texte": "+2 circumstance bonus to your Fortitude or Reflex DC against Reposition, Shove and Trip, and to saves against effects that move you or knock you prone; forced movement of 10 feet or more is halved."
+ },
+ "Strong-Blooded Dwarf": {
+  "nom": "Strong-Blooded Dwarf",
+  "texte": "Poison resistance equal to half your level (minimum 1); every successful save against a poison affliction reduces its stage by 2 (1 if virulent), and a critical success by 3 (2 if virulent)."
+ },
+ "Ancient-Blooded Dwarf": {
+  "nom": "Ancient-Blooded Dwarf",
+  "texte": "Call on Ancient Blood reaction: just before a saving throw against a magical effect, +1 circumstance bonus to that save and until the end of the turn."
+ },
+ "Chameleon Gnome": {
+  "nom": "Chameleon Gnome",
+  "texte": "Your skin and hair change color; with one action, you blend into surroundings of a similar color and gain a +2 circumstance bonus to Stealth as long as the surroundings don't change."
+ },
+ "Fey-touched Gnome": {
+  "nom": "Fey-touched Gnome",
+  "texte": "Gain the fey trait and one primal cantrip of your choice, cast at will as an innate spell (rank equal to half your level, rounded up), which you can swap once per day with 10 minutes of meditation."
+ },
+ "Sensate Gnome": {
+  "nom": "Sensate Gnome",
+  "texte": "Imprecise scent at 30 feet (range doubled downwind, halved upwind), and +2 circumstance bonus to Perception to locate an undetected creature within range of that scent."
+ },
+ "Umbral Gnome": {
+  "nom": "Umbral Gnome",
+  "texte": "Darkvision."
+ },
+ "Wellspring Gnome": {
+  "nom": "Wellspring Gnome",
+  "texte": "Choose the arcane, divine or occult tradition: one cantrip from that list, cast at will as an innate spell of that tradition; the primal innate spells from your gnome feats also switch to that tradition."
+ },
+ "Gutsy Halfling": {
+  "nom": "Gutsy Halfling",
+  "texte": "A success on a saving throw against an emotion effect becomes a critical success."
+ },
+ "Hillock Halfling": {
+  "nom": "Hillock Halfling",
+  "texte": "Add your level to the Hit Points you regain overnight, and also to those restored by Treat Wounds if you nibble a snack during the treatment."
+ },
+ "Nomadic Halfling": {
+  "nom": "Nomadic Halfling",
+  "texte": "Two additional languages of your choice (common or accessible uncommon ones), and one more each time you take the Multilingual feat."
+ },
+ "Twilight Halfling": {
+  "nom": "Twilight Halfling",
+  "texte": "Low-light vision."
+ },
+ "Wildwood Halfling": {
+  "nom": "Wildwood Halfling",
+  "texte": "Ignore difficult terrain caused by plants and fungi (bushes, vines, undergrowth)."
+ },
+ "Jinxed Halfling": {
+  "nom": "Jinxed Halfling",
+  "texte": "You can never take the Halfling Luck feat, but gain Jinx (2 actions, once per day): one visible target within 30 feet attempts a Will save against the higher of your class DC or spell DC; failure: clumsy 1 for 1 minute; critical failure: clumsy 2; success: nothing, and immune for 24 hours."
+ },
+ "Charhide Goblin": {
+  "nom": "Charhide Goblin",
+  "texte": "Fire resistance equal to half your level (minimum 1), and the flat check to end persistent fire damage is DC 10 instead of 15 (DC 5 with particularly appropriate help)."
+ },
+ "Irongut Goblin": {
+  "nom": "Irongut Goblin",
+  "texte": "Feed yourself on garbage in a town without a Subsist activity, eat even while sickened, and gain a +2 circumstance bonus against afflictions and the sickened condition from things you swallowed (a success on a Fortitude save then becomes a critical success)."
+ },
+ "Razortooth Goblin": {
+  "nom": "Razortooth Goblin",
+  "texte": "Jaws unarmed attack: 1d6 piercing, brawling group, finesse and unarmed traits."
+ },
+ "Snow Goblin": {
+  "nom": "Snow Goblin",
+  "texte": "Cold resistance equal to half your level (minimum 1), and environmental cold effects count one step less severe."
+ },
+ "Unbreakable Goblin": {
+  "nom": "Unbreakable Goblin",
+  "texte": "10 ancestry Hit Points instead of 6, and a fall deals damage as if from half its height."
+ },
+ "Badlands Orc": {
+  "nom": "Badlands Orc",
+  "texte": "You can Hustle twice as long during exploration, and environmental heat effects count one step less severe."
+ },
+ "Battle-Ready Orc": {
+  "nom": "Battle-Ready Orc",
+  "texte": "Trained in Intimidation, with the Intimidating Glare skill feat."
+ },
+ "Deep Orc": {
+  "nom": "Deep Orc",
+  "texte": "Gain the Terrain Expertise (underground) and Combat Climber skill feats."
+ },
+ "Grave Orc": {
+  "nom": "Grave Orc",
+  "texte": "Void resistance equal to half your level (minimum 1), and +1 circumstance bonus to saving throws against death or void effects."
+ },
+ "Hold-Scarred Orc": {
+  "nom": "Hold-Scarred Orc",
+  "texte": "12 ancestry Hit Points instead of 10, and the Diehard feat."
+ },
+ "Rainfall Orc": {
+  "nom": "Rainfall Orc",
+  "texte": "+2 circumstance bonus to Athletics checks to Climb or Swim, and +1 circumstance bonus to saving throws against diseases."
+ },
+ "Winter Orc": {
+  "nom": "Winter Orc",
+  "texte": "Trained in Survival, and environmental cold effects count one step less severe."
+ }
+}

@@ -1,0 +1,731 @@
+{
+ "Fist": {
+  "nom": "Poing",
+  "texte": "Le coup de poing que tout le monde sait donner, sans rien en main.",
+  "traits": [
+   "agile",
+   "finesse",
+   "non létal",
+   "mains nues"
+  ]
+ },
+ "Club": {
+  "nom": "Gourdin",
+  "texte": "Un bon morceau de bois taillé ou ramassé pour assommer, qu'on peut aussi lancer.",
+  "traits": [
+   "lancer 3 m"
+  ]
+ },
+ "Dagger": {
+  "nom": "Dague",
+  "texte": "Une courte lame à une main, pour frapper de près ou à lancer.",
+  "traits": [
+   "agile",
+   "finesse",
+   "lancer 3 m",
+   "polyvalent T"
+  ]
+ },
+ "Gauntlet": {
+  "nom": "Gantelet",
+  "texte": "Des gants de métal qui protègent les mains et rendent les coups de poing plus durs.",
+  "traits": [
+   "agile",
+   "main libre"
+  ]
+ },
+ "Light Mace": {
+  "nom": "Masse légère",
+  "texte": "Un manche court terminé par une petite tête de métal, maniable et rapide.",
+  "traits": [
+   "agile",
+   "finesse",
+   "pousser"
+  ]
+ },
+ "Longspear": {
+  "nom": "Pique longue",
+  "texte": "Une très longue lance d'estoc à deux mains, pour tenir l'ennemi à distance.",
+  "traits": [
+   "allonge"
+  ]
+ },
+ "Mace": {
+  "nom": "Masse d'armes",
+  "texte": "Un manche solide et une lourde tête de métal qui cabosse les armures.",
+  "traits": [
+   "pousser"
+  ]
+ },
+ "Morningstar": {
+  "nom": "Morgenstern",
+  "texte": "Une boule de métal hérissée de pointes au bout d'un manche court.",
+  "traits": [
+   "polyvalent P"
+  ]
+ },
+ "Sickle": {
+  "nom": "Faucille",
+  "texte": "Un outil de moisson à lame courbe devenu arme à une main.",
+  "traits": [
+   "agile",
+   "finesse",
+   "croc-en-jambe"
+  ]
+ },
+ "Spiked Gauntlet": {
+  "nom": "Gantelet à pointes",
+  "texte": "Un gantelet garni de pointes sur les jointures, pour des coups de poing perçants.",
+  "traits": [
+   "agile",
+   "main libre"
+  ]
+ },
+ "Bastard Sword": {
+  "nom": "Épée bâtarde",
+  "texte": "Une épée large à longue poignée, tenue à une main ou à deux pour frapper plus fort.",
+  "traits": [
+   "deux mains d12"
+  ]
+ },
+ "Battle Axe": {
+  "nom": "Hache d'armes",
+  "texte": "Une hache conçue pour la guerre, plus légère et plus tranchante qu'un outil.",
+  "traits": [
+   "balayage"
+  ]
+ },
+ "Falchion": {
+  "nom": "Fauchon",
+  "texte": "Un lourd sabre courbe à deux mains, lesté vers la pointe.",
+  "traits": [
+   "puissant",
+   "balayage"
+  ]
+ },
+ "Flail": {
+  "nom": "Fléau d'armes",
+  "texte": "Une boule ou un cylindre à pointes relié à un manche par une chaîne.",
+  "traits": [
+   "désarmement",
+   "balayage",
+   "croc-en-jambe"
+  ]
+ },
+ "Greataxe": {
+  "nom": "Grande hache",
+  "texte": "Une énorme hache de bataille, trop lourde pour une seule main.",
+  "traits": [
+   "balayage"
+  ]
+ },
+ "Greatclub": {
+  "nom": "Massue",
+  "texte": "Un gourdin massif qu'il faut manier à deux mains.",
+  "traits": [
+   "élan",
+   "pousser"
+  ]
+ },
+ "Greatpick": {
+  "nom": "Grand pic",
+  "texte": "Un pic de guerre à long manche, à deux mains.",
+  "traits": [
+   "fatal d12"
+  ]
+ },
+ "Greatsword": {
+  "nom": "Épée à deux mains",
+  "texte": "Une immense épée presque aussi haute que son porteur.",
+  "traits": [
+   "polyvalent P"
+  ]
+ },
+ "Guisarme": {
+  "nom": "Guisarme",
+  "texte": "Une arme d'hast à lame courbe et crochet, pour faucher les jambes à distance.",
+  "traits": [
+   "allonge",
+   "croc-en-jambe"
+  ]
+ },
+ "Halberd": {
+  "nom": "Hallebarde",
+  "texte": "Une arme d'hast combinant pointe d'estoc et lame de hache.",
+  "traits": [
+   "allonge",
+   "polyvalent T"
+  ]
+ },
+ "Hatchet": {
+  "nom": "Hachette",
+  "texte": "Une petite hache pour le corps à corps ou à lancer.",
+  "traits": [
+   "agile",
+   "balayage",
+   "lancer 3 m"
+  ]
+ },
+ "Lance": {
+  "nom": "Lance de joute",
+  "texte": "Une longue lance faite pour charger à cheval.",
+  "traits": [
+   "mortel d8",
+   "joute d6",
+   "allonge"
+  ]
+ },
+ "Light Hammer": {
+  "nom": "Marteau léger",
+  "texte": "Un petit marteau de guerre assez léger pour être lancé.",
+  "traits": [
+   "agile",
+   "lancer 6 m"
+  ]
+ },
+ "Light Pick": {
+  "nom": "Pic léger",
+  "texte": "Un pic de mineur modifié pour percer chairs et armures.",
+  "traits": [
+   "agile",
+   "fatal d8"
+  ]
+ },
+ "Longsword": {
+  "nom": "Épée longue",
+  "texte": "Une épée à une main, à un ou deux tranchants, longue d'un mètre environ.",
+  "traits": [
+   "polyvalent P"
+  ]
+ },
+ "Main-gauche": {
+  "nom": "Main-gauche",
+  "texte": "Une dague de parade à garde renforcée, tenue dans la main secondaire.",
+  "traits": [
+   "agile",
+   "désarmement",
+   "finesse",
+   "parade",
+   "polyvalent T"
+  ]
+ },
+ "Maul": {
+  "nom": "Maillet",
+  "texte": "Un énorme marteau de guerre manié à deux mains.",
+  "traits": [
+   "pousser"
+  ]
+ },
+ "Pick": {
+  "nom": "Pic de guerre",
+  "texte": "Un pic de combat à tête lourde et pointue.",
+  "traits": [
+   "fatal d10"
+  ]
+ },
+ "Ranseur": {
+  "nom": "Corsèque",
+  "texte": "Une arme d'hast en forme de long trident dont la dent centrale dépasse.",
+  "traits": [
+   "désarmement",
+   "allonge"
+  ]
+ },
+ "Rapier": {
+  "nom": "Rapière",
+  "texte": "Une lame fine et longue d'estoc, à garde en panier, prisée des duellistes.",
+  "traits": [
+   "mortel d8",
+   "désarmement",
+   "finesse"
+  ]
+ },
+ "Sap": {
+  "nom": "Matraque",
+  "texte": "Un bâton lesté gainé de cuir, fait pour assommer sans tuer.",
+  "traits": [
+   "agile",
+   "non létal"
+  ]
+ },
+ "Scimitar": {
+  "nom": "Cimeterre",
+  "texte": "Une lame courbe à un seul tranchant, à une main.",
+  "traits": [
+   "puissant",
+   "balayage"
+  ]
+ },
+ "Scythe": {
+  "nom": "Faux",
+  "texte": "Un outil de fauche monté en arme, à lame perpendiculaire au manche.",
+  "traits": [
+   "mortel d10",
+   "croc-en-jambe"
+  ]
+ },
+ "Shield Bash": {
+  "nom": "Coup de bouclier",
+  "texte": "Pas vraiment une arme : on frappe l'ennemi avec son bouclier.",
+  "traits": []
+ },
+ "Shield Boss": {
+  "nom": "Ombon",
+  "texte": "Une bosse de métal fixée au centre du bouclier, pour des coups de bouclier plus lourds.",
+  "traits": [
+   "fixé au bouclier"
+  ]
+ },
+ "Shield Spikes": {
+  "nom": "Pointes de bouclier",
+  "texte": "Des pointes fixées sur le bouclier, pour des coups de bouclier perçants.",
+  "traits": [
+   "fixé au bouclier"
+  ]
+ },
+ "Shortsword": {
+  "nom": "Épée courte",
+  "texte": "Une lame d'environ 60 cm, vive et maniable.",
+  "traits": [
+   "agile",
+   "finesse",
+   "polyvalent T"
+  ]
+ },
+ "Trident": {
+  "nom": "Trident",
+  "texte": "Une arme à trois dents, à une main, qu'on peut aussi lancer.",
+  "traits": [
+   "lancer 6 m"
+  ]
+ },
+ "War Flail": {
+  "nom": "Fléau de guerre",
+  "texte": "Un grand fléau à deux mains, au long manche.",
+  "traits": [
+   "désarmement",
+   "balayage",
+   "croc-en-jambe"
+  ]
+ },
+ "Warhammer": {
+  "nom": "Marteau de guerre",
+  "texte": "Un manche de bois et une lourde tête de métal pour des coups écrasants.",
+  "traits": [
+   "pousser"
+  ]
+ },
+ "Whip": {
+  "nom": "Fouet",
+  "texte": "Une longue lanière de cuir tressé qui cingle à distance sans tuer.",
+  "traits": [
+   "désarmement",
+   "finesse",
+   "non létal",
+   "allonge",
+   "croc-en-jambe"
+  ]
+ },
+ "Blowgun": {
+  "nom": "Sarbacane",
+  "texte": "Un long tube pour souffler de fines fléchettes, souvent empoisonnées.",
+  "traits": [
+   "agile",
+   "non létal"
+  ]
+ },
+ "Crossbow": {
+  "nom": "Arbalète",
+  "texte": "Un arc monté sur une crosse, avec un mécanisme de détente ; à deux mains.",
+  "traits": []
+ },
+ "Dart": {
+  "nom": "Fléchette",
+  "texte": "Un petit projectile à pointe de métal, à lancer.",
+  "traits": [
+   "agile",
+   "lancer"
+  ]
+ },
+ "Hand Crossbow": {
+  "nom": "Arbalète de poing",
+  "texte": "Une petite arbalète qu'on tire d'une seule main.",
+  "traits": []
+ },
+ "Javelin": {
+  "nom": "Javeline",
+  "texte": "Une lance fine et équilibrée pour le lancer.",
+  "traits": [
+   "lancer"
+  ]
+ },
+ "Sling": {
+  "nom": "Fronde",
+  "texte": "Une poche de cuir entre deux lanières, pour projeter pierres et billes.",
+  "traits": [
+   "propulsif"
+  ]
+ },
+ "Alchemical Bomb": {
+  "nom": "Bombe alchimique",
+  "texte": "Une bombe qu'on lance pour qu'elle éclate ; son effet dépend de la bombe choisie.",
+  "traits": []
+ },
+ "Arbalest": {
+  "nom": "Arbalète lourde",
+  "texte": "Une grande arbalète de qualité au mécanisme puissant et précis.",
+  "traits": [
+   "traître"
+  ]
+ },
+ "Bola": {
+  "nom": "Bolas",
+  "texte": "Des poids reliés par des cordes, pour frapper ou entraver les jambes.",
+  "traits": [
+   "non létal",
+   "croc-en-jambe à distance",
+   "lancer"
+  ]
+ },
+ "Composite Shortbow": {
+  "nom": "Arc court composite",
+  "texte": "Un arc court en corne, bois et tendon, compact et puissant.",
+  "traits": [
+   "mortel d10",
+   "propulsif"
+  ]
+ },
+ "Longbow": {
+  "nom": "Arc long",
+  "texte": "Un grand arc à forte tension pour tirer très loin.",
+  "traits": [
+   "mortel d10",
+   "salve 9 m"
+  ]
+ },
+ "Blowgun Darts": {
+  "nom": "Fléchettes de sarbacane",
+  "texte": "Munitions de sarbacane, fines et légères.",
+  "traits": []
+ },
+ "Bolts": {
+  "nom": "Carreaux",
+  "texte": "Munitions d'arbalète.",
+  "traits": []
+ },
+ "Sling Bullets": {
+  "nom": "Billes de fronde",
+  "texte": "Petites billes de fer ou de plomb pour la fronde.",
+  "traits": []
+ },
+ "Arrows": {
+  "nom": "Flèches",
+  "texte": "Munitions d'arc.",
+  "traits": []
+ },
+ "Unarmored": {
+  "nom": "Sans armure",
+  "texte": "Aucune armure : on se défend par sa seule agilité.",
+  "traits": []
+ },
+ "Explorer's Clothing": {
+  "nom": "Tenue d'explorateur",
+  "texte": "Des habits de voyage solides ; pas une armure, mais ils peuvent porter des runes de protection.",
+  "traits": [
+   "confort"
+  ]
+ },
+ "Padded Armor": {
+  "nom": "Armure matelassée",
+  "texte": "Une épaisse couche de tissu matelassé, très bon marché mais fragile.",
+  "traits": [
+   "confort"
+  ]
+ },
+ "Leather Armor": {
+  "nom": "Armure de cuir",
+  "texte": "Du cuir souple et du cuir bouilli : peu de protection, beaucoup de liberté.",
+  "traits": []
+ },
+ "Studded Leather Armor": {
+  "nom": "Armure de cuir clouté",
+  "texte": "Du cuir renforcé de clous et de petites plaques de métal.",
+  "traits": []
+ },
+ "Chain Shirt": {
+  "nom": "Chemise de mailles",
+  "texte": "Une chemise d'anneaux de métal qui couvre le torse et le haut des membres.",
+  "traits": [
+   "souple",
+   "bruyant"
+  ]
+ },
+ "Hide Armor": {
+  "nom": "Armure de peau",
+  "texte": "Fourrures et peaux épaisses superposées, protectrices mais encombrantes.",
+  "traits": []
+ },
+ "Scale Mail": {
+  "nom": "Armure d'écailles",
+  "texte": "Des écailles de métal cousues sur un support de cuir.",
+  "traits": []
+ },
+ "Chain Mail": {
+  "nom": "Cotte de mailles",
+  "texte": "Un ensemble complet d'anneaux de métal entrelacés, coiffe comprise.",
+  "traits": [
+   "souple",
+   "bruyant"
+  ]
+ },
+ "Breastplate": {
+  "nom": "Cuirasse",
+  "texte": "Des plaques qui protègent surtout le torse, plus légères qu'un harnois.",
+  "traits": []
+ },
+ "Splint Mail": {
+  "nom": "Clibanion",
+  "texte": "Une cotte de mailles renforcée de bandes de métal, avec matelassure et gantelets.",
+  "traits": []
+ },
+ "Half Plate": {
+  "nom": "Demi-plate",
+  "texte": "Des plaques sur le haut du corps et une protection plus légère aux membres, avec matelassure et gantelets.",
+  "traits": []
+ },
+ "Full Plate": {
+  "nom": "Harnois",
+  "texte": "Des plaques d'acier qui couvrent presque tout le corps, avec matelassure et gantelets.",
+  "traits": [
+   "rempart"
+  ]
+ },
+ "Buckler": {
+  "nom": "Rondache",
+  "texte": "Un tout petit bouclier sanglé à l'avant-bras : on peut Lever un bouclier même en tenant un objet léger qui n'est pas une arme.",
+  "traits": []
+ },
+ "Wooden Shield": {
+  "nom": "Bouclier en bois",
+  "texte": "Un bouclier de bois, moins cher que l'acier mais plus fragile.",
+  "traits": []
+ },
+ "Steel Shield": {
+  "nom": "Bouclier en acier",
+  "texte": "Un bouclier d'acier, plus cher que le bois mais bien plus solide.",
+  "traits": []
+ },
+ "Tower Shield": {
+  "nom": "Pavois",
+  "texte": "Un immense bouclier qui couvre presque tout le corps : levé, +2 à la CA, et +4 si on Se met à couvert derrière lui.",
+  "traits": []
+ },
+ "Acid Flask": {
+  "nom": "Fiole d'acide",
+  "texte": "Une fiole à lancer : 1 dégât d'acide à l'impact, plus de l'acide persistant et des éclaboussures selon sa qualité.",
+  "traits": [
+   "acide",
+   "alchimique",
+   "bombe",
+   "consommable",
+   "éclaboussure"
+  ]
+ },
+ "Alchemist's Fire": {
+  "nom": "Feu grégeois",
+  "texte": "Un mélange qui s'embrase à l'air : dégâts de feu, feu persistant et éclaboussures selon sa qualité.",
+  "traits": [
+   "alchimique",
+   "bombe",
+   "consommable",
+   "feu",
+   "éclaboussure"
+  ]
+ },
+ "Antidote": {
+  "nom": "Antidote",
+  "texte": "Une fois bu, un bonus d'objet aux jets de Vigueur contre les poisons pendant 6 heures.",
+  "traits": [
+   "alchimique",
+   "consommable",
+   "élixir",
+   "soin"
+  ]
+ },
+ "Elixir of Life": {
+  "nom": "Élixir de vie",
+  "texte": "Une fois bu, il rend des points de vie et donne un bonus d'objet aux jets contre maladies et poisons pendant 10 minutes.",
+  "traits": [
+   "alchimique",
+   "consommable",
+   "élixir",
+   "soin"
+  ]
+ },
+ "Smoke Ball": {
+  "nom": "Boule fumigène",
+  "texte": "Écrasée au sol, elle crée un nuage opaque depuis un coin de sa case : tout le monde dedans est masqué, et le reste l'est pour eux, pendant 1 minute ou jusqu'à un vent fort.",
+  "traits": [
+   "alchimique",
+   "consommable"
+  ]
+ },
+ "Healing Potion (Minor)": {
+  "nom": "Potion de soins mineure",
+  "texte": "Une fiole rouge qui rend 1d8 points de vie quand on la boit.",
+  "traits": [
+   "consommable",
+   "soin",
+   "magique",
+   "potion",
+   "vitalité",
+   "positif"
+  ]
+ },
+ "Healing Potion (Lesser)": {
+  "nom": "Potion de soins inférieure",
+  "texte": "Une fiole rouge qui rend 2d8+5 points de vie quand on la boit.",
+  "traits": [
+   "consommable",
+   "soin",
+   "magique",
+   "potion",
+   "vitalité",
+   "positif"
+  ]
+ },
+ "Potion of Swimming": {
+  "nom": "Potion de nage",
+  "texte": "Une fois bue, une vitesse de nage égale à sa vitesse au sol pendant 10 minutes (1 heure pour la version supérieure).",
+  "traits": [
+   "consommable",
+   "magique",
+   "potion"
+  ]
+ },
+ "Holy Water": {
+  "nom": "Eau bénite",
+  "texte": "Une fiole lancée comme une Frappe (arme simple, facteur de portée 6 m) : 1d6 dégâts spirituels et 1 d'éclaboussure, seulement contre les êtres impies.",
+  "traits": [
+   "consommable",
+   "divin",
+   "sacré",
+   "éclaboussure"
+  ]
+ },
+ "Adventurer's Pack": {
+  "nom": "Paquetage d'aventurier",
+  "texte": "Le kit de départ : sac à dos, sac de couchage, 10 craies, silex et briquet, 15 m de corde, 2 semaines de rations, savon, 5 torches et une outre.",
+  "traits": []
+ },
+ "Backpack": {
+  "nom": "Sac à dos",
+  "texte": "Contient jusqu'à 4 d'encombrement, dont les 2 premiers ne comptent pas tant qu'il est porté au dos.",
+  "traits": []
+ },
+ "Bedroll": {
+  "nom": "Sac de couchage",
+  "texte": "Une couverture roulée pour dormir à la belle étoile.",
+  "traits": []
+ },
+ "Caltrops": {
+  "nom": "Chausse-trappes",
+  "texte": "Semées d'une action Interagir dans une case voisine vide : la première créature qui y entre réussit un test d'Acrobatie DD 14 ou subit 1d4 perçant, 1 saignement persistant et -1,5 m de vitesse tant qu'elle saigne.",
+  "traits": []
+ },
+ "Candle": {
+  "nom": "Bougie",
+  "texte": "Donne une lumière faible dans un rayon de 3 m pendant 8 heures.",
+  "traits": []
+ },
+ "Chalk": {
+  "nom": "Craie",
+  "texte": "Pour marquer murs et chemins.",
+  "traits": []
+ },
+ "Climbing Kit": {
+  "nom": "Kit d'escalade",
+  "texte": "Corde, poulies, pitons, marteau, grappin et crampons : on s'assure à la paroi (moitié moins vite) et un test nu DD 5 évite la chute sur un échec critique.",
+  "traits": []
+ },
+ "Crowbar": {
+  "nom": "Pied-de-biche",
+  "texte": "Un levier pour Ouvrir de force ce qui se force (sans lui, on subit une pénalité) ; la version à levier donne +1 d'objet en Athlétisme.",
+  "traits": []
+ },
+ "Flint and Steel": {
+  "nom": "Silex et briquet",
+  "texte": "Pour allumer un feu, en 3 actions au moins, souvent bien plus.",
+  "traits": []
+ },
+ "Grappling Hook": {
+  "nom": "Grappin",
+  "texte": "Lancé au bout d'une corde pour faciliter une escalade : attaque à distance secrète (arme simple) contre un DD, souvent 20 ou plus.",
+  "traits": []
+ },
+ "Hammer": {
+  "nom": "Marteau",
+  "texte": "Un marteau d'outillage, utile pour planter des pitons.",
+  "traits": []
+ },
+ "Healer's Toolkit": {
+  "nom": "Trousse de soins",
+  "texte": "Bandages, herbes et fil à suture, indispensables pour Prodiguer les premiers soins, Soigner les blessures, une maladie ou un poison.",
+  "traits": []
+ },
+ "Lantern (Hooded)": {
+  "nom": "Lanterne sourde",
+  "texte": "Éclaire vivement à 9 m et faiblement 9 m au-delà ; ses volets se ferment d'une action Interagir.",
+  "traits": []
+ },
+ "Oil": {
+  "nom": "Huile",
+  "texte": "Une flasque pour les lanternes, qu'on peut aussi enflammer et lancer (test nu DD 10 pour qu'elle prenne) : 1d6 dégâts de feu.",
+  "traits": []
+ },
+ "Piton": {
+  "nom": "Piton",
+  "texte": "Un petit pieu à planter au marteau pour s'assurer pendant une escalade.",
+  "traits": []
+ },
+ "Rations": {
+  "nom": "Rations",
+  "texte": "Une semaine de nourriture de voyage.",
+  "traits": []
+ },
+ "Religious Symbol (Wooden)": {
+  "nom": "Symbole religieux en bois",
+  "texte": "L'emblème d'une divinité, porté ou tenu, dont certains lanceurs divins comme les prêtres ont besoin.",
+  "traits": []
+ },
+ "Repair Toolkit": {
+  "nom": "Trousse de réparation",
+  "texte": "Enclume portable, pinces, outils et huiles pour Réparer des objets en voyage avec Artisanat.",
+  "traits": []
+ },
+ "Rope": {
+  "nom": "Corde",
+  "texte": "Une longue corde solide, toujours utile.",
+  "traits": []
+ },
+ "Spellbook (Blank)": {
+  "nom": "Grimoire vierge",
+  "texte": "Un livre pour noter jusqu'à 100 sorts, indispensable aux magiciens.",
+  "traits": []
+ },
+ "Thieves' Toolkit": {
+  "nom": "Outils de voleur",
+  "texte": "Indispensables pour Crocheter une serrure ou Désamorcer certains mécanismes avec Larcin.",
+  "traits": []
+ },
+ "Torch": {
+  "nom": "Torche",
+  "texte": "Éclaire vivement à 6 m et faiblement 6 m au-delà pendant 1 heure ; arme improvisée à 1d4 contondant plus 1 de feu.",
+  "traits": []
+ },
+ "Waterskin": {
+  "nom": "Outre",
+  "texte": "Pleine, environ une journée d'eau pour une personne.",
+  "traits": []
+ }
+}

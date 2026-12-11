@@ -1,0 +1,601 @@
+{
+ "Administer First Aid": {
+  "nom": "Prodiguer les premiers soins",
+  "texte": "Avec une trousse de soins, vous traitez une créature adjacente mourante ou qui saigne (si les deux, choisissez avant le jet). Stabiliser : Médecine contre DD 5 + son DD de récupération (en général 15 + sa valeur de mourant). Arrêter un saignement : Médecine contre le DD de l'effet qui l'a causé.",
+  "resultats": {
+   "reussite": "Stabilisée, elle n'est plus mourante mais reste inconsciente ; ou bien, pour un saignement, elle gagne un test nu supplémentaire à DD réduit pour l'arrêter.",
+   "echec_critique": "Sa valeur de mourant augmente de 1 ; ou bien, pour un saignement, elle subit tout de suite ses dégâts de saignement persistants."
+  }
+ },
+ "Aid": {
+  "nom": "Aider",
+  "texte": "Réaction quand un allié consentant va tenter un test de compétence ou un jet d'attaque, si vous vous y êtes préparé (en général une action à votre tour, expliquée au MJ). Vous faites le test que le MJ choisit, DD 15 en général.",
+  "resultats": {
+   "reussite_critique": "Bonus de circonstance de +2 au test de l'allié (+3 si vous êtes maître dans ce test, +4 si légendaire).",
+   "reussite": "Bonus de circonstance de +1 au test de l'allié.",
+   "echec_critique": "Malus de circonstance de -1 au test de l'allié."
+  }
+ },
+ "Arrest a Fall": {
+  "nom": "Ralentir sa chute",
+  "texte": "Réaction quand vous tombez, si vous avez une vitesse de vol. Acrobatie ou Réflexes au choix, DD 15 en général (plus si l'air est agité).",
+  "resultats": {
+   "reussite": "La chute ne vous inflige aucun dégât."
+  }
+ },
+ "Avert Gaze": {
+  "nom": "Détourner le regard",
+  "texte": "Jusqu'au début de votre prochain tour, vous évitez de regarder la menace : bonus de circonstance de +2 aux sauvegardes contre les effets visuels qui exigent de regarder une créature ou un objet (un regard pétrifiant, par exemple)."
+ },
+ "Avoid Notice": {
+  "nom": "Passer inaperçu",
+  "texte": "Exploration : vous voyagez à mi-vitesse en restant discret. Si une rencontre commence, vous lancez en général Discrétion au lieu de Perception pour l'initiative, et ce résultat est comparé au DD de Perception des ennemis pour savoir s'ils vous repèrent."
+ },
+ "Balance": {
+  "nom": "Garder l'équilibre",
+  "texte": "Sur une surface étroite ou un sol inégal, vous avancez avec un test d'Acrobatie contre le DD d'équilibre du terrain. Vous êtes pris au dépourvu tant que vous y êtes.",
+  "resultats": {
+   "reussite_critique": "Vous avancez jusqu'à votre vitesse.",
+   "reussite": "Vous avancez jusqu'à votre vitesse, en terrain difficile (chaque case coûte double).",
+   "echec": "Vous restez sur place (action perdue) ou vous tombez ; une chute met fin à votre tour.",
+   "echec_critique": "Vous tombez et votre tour s'arrête."
+  }
+ },
+ "Borrow an Arcane Spell": {
+  "nom": "Emprunter un sort arcanique",
+  "texte": "Exploration, pour un lanceur de sorts arcaniques qui prépare ses sorts : vous tentez de préparer un sort pris dans le grimoire (ou une source semblable) de quelqu'un d'autre. Test d'Arcanes contre un DD fixé par le MJ selon le rang et la rareté, un peu plus facile que pour l'apprendre.",
+  "resultats": {
+   "reussite": "Vous préparez ce sort avec vos autres sorts.",
+   "echec": "Le sort n'est pas préparé mais l'emplacement reste libre ; pas de nouvel essai avant votre prochaine préparation."
+  }
+ },
+ "Burrow": {
+  "nom": "Creuser",
+  "texte": "Avec une vitesse de creusement, vous avancez dans la terre, le sable ou une matière meuble jusqu'à cette vitesse. La roche reste impossible sans capacité spéciale."
+ },
+ "Climb": {
+  "nom": "Escalader",
+  "texte": "Les deux mains libres, test d'Athlétisme pour avancer de 1,5 m au plus sur une paroi ou une pente (DD fixé par le MJ). Vous êtes pris au dépourvu en escaladant, sauf avec une vitesse d'escalade. Avec une vitesse au sol de 12 m ou plus, +1,5 m de distance par tranche de 6 m au-delà de 6 m.",
+  "resultats": {
+   "reussite_critique": "Vous avancez, avec 1,5 m de plus que la distance maximale.",
+   "reussite": "Vous avancez.",
+   "echec_critique": "Vous tombez ; parti d'un sol stable, vous finissez à terre."
+  }
+ },
+ "Coerce": {
+  "nom": "Contraindre",
+  "texte": "Exploration : au moins 1 minute de menaces, voilées ou non, puis test d'Intimidation contre le DD de Volonté de la cible.",
+  "resultats": {
+   "reussite_critique": "Elle vous renseigne ou obéit tant que c'est sans danger pour elle, pendant une durée fixée par le MJ (1 jour au plus), puis devient inamicale ; elle a trop peur pour se venger de sitôt.",
+   "reussite": "Pareil, mais une fois inamicale elle peut se retourner contre vous (vous dénoncer, aider vos ennemis).",
+   "echec": "Elle refuse et devient inamicale si elle ne l'était pas déjà.",
+   "echec_critique": "Elle refuse, devient hostile et ne craint plus vos menaces pendant au moins 1 semaine."
+  }
+ },
+ "Command an Animal": {
+  "nom": "Commander un animal",
+  "texte": "Test de Nature contre le DD de Volonté de l'animal ; échec automatique s'il vous est hostile ou inamical, un degré de mieux s'il vous est serviable. Pour lui faire faire une activité, ou plusieurs actions de base à son prochain tour, dépensez autant d'actions qu'elles en coûtent.",
+  "resultats": {
+   "reussite": "L'animal obéit à son prochain tour.",
+   "echec": "Il hésite et ne fait rien.",
+   "echec_critique": "Il comprend de travers ou désobéit, et fait autre chose au choix du MJ."
+  }
+ },
+ "Conceal an Object": {
+  "nom": "Dissimuler un objet",
+  "texte": "Vous cachez un petit objet sur vous (une arme d'encombrement L, par exemple) ou dans un lieu. Le MJ lance une seule fois votre Discrétion en secret et la compare au DD de Perception de chaque observateur passif ; quelqu'un qui vous fouille ou qui Cherche fait un test de Perception contre votre DD de Discrétion.",
+  "resultats": {
+   "reussite": "L'objet reste non détecté.",
+   "echec": "On trouve l'objet."
+  }
+ },
+ "Cover Tracks": {
+  "nom": "Effacer ses traces",
+  "texte": "Exploration à mi-vitesse de voyage, sans jet : qui vous piste doit réussir un test de Survie contre votre DD de Survie s'il dépasse le DD normal. En rencontre, c'est une seule action, sans le trait exploration."
+ },
+ "Craft": {
+  "nom": "Fabriquer",
+  "texte": "Intermède : un objet courant (ou accessible) de votre niveau ou moins, avec les outils voulus et des matériaux valant au moins la moitié du prix ; maître en Artisanat pour le niveau 9 et plus, légendaire pour 17 et plus. Après 2 jours de préparation (1 avec la formule), test d'Artisanat contre un DD fixé par le MJ. Ensuite, payez le reste en matériaux ou travaillez des jours de plus pour le réduire.",
+  "resultats": {
+   "reussite_critique": "Réussi ; chaque jour de plus réduit le reste à payer selon votre niveau + 1 et votre rang en Artisanat.",
+   "reussite": "Réussi ; chaque jour de plus réduit le reste à payer selon votre niveau et votre rang en Artisanat.",
+   "echec": "Raté ; vous récupérez les matériaux à pleine valeur, et il faut tout recommencer.",
+   "echec_critique": "Raté ; 10 % des matériaux sont perdus, le reste récupéré, et il faut tout recommencer."
+  }
+ },
+ "Crawl": {
+  "nom": "Ramper",
+  "texte": "À terre et avec une vitesse d'au moins 3 m, vous avancez de 1,5 m en restant à terre."
+ },
+ "Create Forgery": {
+  "nom": "Faire un faux",
+  "texte": "Intermède, avec le matériel d'écriture adapté : un faux document en un jour à une semaine. Le MJ lance en secret un test de Société DD 20. Imiter une écriture précise exige un modèle ; sinon, avoir vu un document du même genre donne jusqu'à +4 de circonstance.",
+  "resultats": {
+   "reussite": "Le faux trompe les observateurs passifs.",
+   "echec": "Le faux a des défauts : chaque observateur passif compare votre résultat à son DD de Perception ou de Société (le plus haut) et le démasque si vous ne le dépassez pas."
+  }
+ },
+ "Create a Diversion": {
+  "nom": "Faire diversion",
+  "texte": "Par un geste ou une ruse (trait manipulation) ou par des mots (traits auditif et linguistique), un seul test de Supercherie contre le DD de Perception de chaque créature visée. Quel que soit le résultat, elles gagnent +4 de circonstance à ce DD contre vos diversions pendant 1 minute.",
+  "resultats": {
+   "reussite": "Vous êtes caché pour celles dont le DD ne dépasse pas votre résultat, jusqu'à la fin du tour ou jusqu'à ce que vous fassiez autre chose que Faire un pas, Se cacher ou Être furtif. Une Frappe trouve sa cible prise au dépourvu, puis vous êtes observé.",
+   "echec": "Celles dont le DD dépasse votre résultat ne sont pas distraites et savent que vous avez tenté de les duper."
+  }
+ },
+ "Defend": {
+  "nom": "Défendre",
+  "texte": "Exploration : vous voyagez à mi-vitesse, bouclier levé. Si un combat éclate, vous profitez de Lever un bouclier avant même votre premier tour."
+ },
+ "Delay": {
+  "nom": "Retarder",
+  "texte": "Action gratuite au début de votre tour : vous quittez l'ordre d'initiative et y revenez à la fin du tour de n'importe quelle autre créature, à cette nouvelle place pour de bon. En attendant, pas de réaction ; si vous ne revenez pas de tout le round, ce tour est perdu et votre place ne change pas. Les effets négatifs de début ou de fin de tour s'appliquent dès que vous retardez, et les effets positifs qui finiraient pendant le tour cessent."
+ },
+ "Demoralize": {
+  "nom": "Démoraliser",
+  "texte": "Un cri, une moquerie bien placée : test d'Intimidation contre le DD de Volonté d'une créature que vous percevez à 9 m ou moins. Malus de circonstance de -4 si elle ne comprend pas votre langue ou si vous ne parlez pas. Quel que soit le résultat, elle ne craint plus vos tentatives pendant 10 minutes.",
+  "resultats": {
+   "reussite_critique": "La cible est effrayée 2.",
+   "reussite": "La cible est effrayée 1."
+  }
+ },
+ "Detect Magic": {
+  "nom": "Détecter la magie",
+  "texte": "Exploration : vous lancez détection de la magie à intervalles réguliers en avançant à mi-vitesse ou moins. Jusqu'à 90 m par minute, vous ne ratez aucune aura ; pour les sentir avant que le groupe n'y entre, ne dépassez pas 45 m par minute."
+ },
+ "Disable a Device": {
+  "nom": "Désamorcer un dispositif",
+  "texte": "Test de Larcin pour neutraliser un piège ou un mécanisme complexe. Certains demandent plusieurs réussites, des outils de voleur ou un rang minimal dans la compétence.",
+  "resultats": {
+   "reussite_critique": "Neutralisé (ou 2 réussites s'il en faut plusieurs), sans laisser de trace ; vous pourrez le réarmer plus tard si c'est possible.",
+   "reussite": "Neutralisé (ou 1 réussite s'il en faut plusieurs).",
+   "echec_critique": "Vous déclenchez le dispositif."
+  }
+ },
+ "Disarm": {
+  "nom": "Désarmer",
+  "texte": "Une main libre, cible pas plus d'une taille au-dessus de vous : test d'Athlétisme contre son DD de Réflexes pour lui faire lâcher un objet tenu.",
+  "resultats": {
+   "reussite_critique": "L'objet tombe au sol, dans l'espace de la cible.",
+   "reussite": "Sa prise faiblit : +2 de circonstance à vos prochains essais pour lui ôter cet objet, et -2 de circonstance à ses attaques et tests avec lui, jusqu'à ce qu'elle raffermisse sa prise (Interagir).",
+   "echec_critique": "Vous perdez l'équilibre : pris au dépourvu jusqu'au début de votre prochain tour."
+  }
+ },
+ "Dismiss": {
+  "nom": "Révoquer",
+  "texte": "Vous mettez fin à un de vos effets qui permet d'être révoqué ; tout l'effet cesse, sauf mention contraire."
+ },
+ "Drop Prone": {
+  "nom": "Se jeter à terre",
+  "texte": "Vous vous mettez à terre."
+ },
+ "Escape": {
+  "nom": "S'échapper",
+  "texte": "Contre une seule source qui vous rend agrippé, immobilisé ou entravé : test avec votre modificateur d'attaque à mains nues (ou Acrobatie, ou Athlétisme) contre son DD, souvent le DD d'Athlétisme de qui vous tient, le DD de Larcin de qui vous a ligoté ou le DD du sort. L'action garde le trait attaque.",
+  "resultats": {
+   "reussite_critique": "Vous êtes libéré des trois états imposés par cette source et pouvez Marcher rapidement de 1,5 m au plus.",
+   "reussite": "Vous êtes libéré des trois états imposés par cette source.",
+   "echec_critique": "Vous restez pris et ne pouvez plus tenter de vous échapper avant votre prochain tour."
+  }
+ },
+ "Feint": {
+  "nom": "Feinter",
+  "texte": "Contre un ennemi à portée de votre allonge : test de Supercherie contre son DD de Perception.",
+  "resultats": {
+   "reussite_critique": "Il est pris au dépourvu contre vos attaques au corps à corps jusqu'à la fin de votre prochain tour.",
+   "reussite": "Il est pris au dépourvu contre votre prochaine attaque au corps à corps de ce tour.",
+   "echec_critique": "C'est vous qui êtes pris au dépourvu contre ses attaques au corps à corps jusqu'à la fin de votre prochain tour."
+  }
+ },
+ "Fly": {
+  "nom": "Voler",
+  "texte": "Avec une vitesse de vol, vous vous déplacez dans les airs jusqu'à cette vitesse ; monter compte comme du terrain difficile, et descendre à la verticale fait 3 m pour 1,5 m dépensé (atterrir ainsi n'inflige pas de dégâts de chute). Voler sur 0 m permet le surplace. En l'air à la fin de votre tour sans avoir volé ce round, vous tombez."
+ },
+ "Follow the Expert": {
+  "nom": "Suivre l'expert",
+  "texte": "Exploration : vous imitez un allié consentant, au moins expert dans la compétence qu'il emploie (escalade, Passer inaperçu...). Vous ajoutez votre niveau comme bonus de maîtrise même sans formation, plus un bonus de circonstance selon son rang : +2 expert, +3 maître, +4 légendaire."
+ },
+ "Force Open": {
+  "nom": "Ouvrir de force",
+  "texte": "Test d'Athlétisme pour forcer une porte, une fenêtre, un coffre ou une grille, voire percer un mur avec un résultat assez haut. Malus d'objet de -2 sans pied-de-biche.",
+  "resultats": {
+   "reussite_critique": "C'est ouvert, sans rien abîmer.",
+   "reussite": "C'est ouvert, mais l'objet est brisé (ou seulement endommagé s'il est très solide).",
+   "echec_critique": "C'est coincé : malus de circonstance de -2 aux essais suivants."
+  }
+ },
+ "Gather Information": {
+  "nom": "Recueillir des informations",
+  "texte": "Exploration : vous faites le tour des marchés et des tavernes pour vous renseigner sur une personne ou un sujet, en général en 2 heures. Test de Diplomatie ; le MJ fixe le DD, la durée et ce qu'un peu d'argent peut apporter.",
+  "resultats": {
+   "reussite": "Vous obtenez des informations ; le MJ décide lesquelles.",
+   "echec_critique": "Vous récoltez de fausses informations."
+  }
+ },
+ "Grab an Edge": {
+  "nom": "Se rattraper",
+  "texte": "Réaction quand vous tombez d'un rebord ou d'une prise, si vos mains ne sont pas liées : Acrobatie ou Réflexes au choix, en général contre le DD d'escalade. Une fois accroché, vous pouvez remonter en escaladant.",
+  "resultats": {
+   "reussite_critique": "Vous vous accrochez, même sans main libre (avec un objet tenu) ; la chute déjà faite compte 9 m de moins pour les dégâts.",
+   "reussite": "Avec une main libre, vous vous accrochez ; la chute déjà faite compte 6 m de moins. Sans main libre, vous continuez de tomber.",
+   "echec_critique": "Vous continuez de tomber ; après 6 m de chute ou plus, 10 dégâts contondants de plus par tranche de 6 m."
+  }
+ },
+ "Grapple": {
+  "nom": "Saisir",
+  "texte": "Une main libre, cible pas plus d'une taille au-dessus de vous : test d'Athlétisme contre son DD de Vigueur. Pas besoin de main libre si vous l'agrippez ou l'entravez déjà.",
+  "resultats": {
+   "reussite_critique": "La cible est entravée jusqu'à la fin de votre prochain tour, sauf si vous bougez ou si elle s'échappe.",
+   "reussite": "La cible est agrippée jusqu'à la fin de votre prochain tour, sauf si vous bougez ou si elle s'échappe.",
+   "echec": "Raté ; si vous la teniez déjà, elle est libérée.",
+   "echec_critique": "Si vous la teniez, elle se libère ; elle peut aussi vous agripper ou vous faire tomber à terre."
+  }
+ },
+ "Hide": {
+  "nom": "Se cacher",
+  "texte": "Derrière un abri ou en étant masqué, le MJ lance votre Discrétion en secret contre le DD de Perception de chaque créature qui vous observe. +2 de circonstance avec un abri, +4 avec un abri important.",
+  "resultats": {
+   "reussite": "Vous devenez caché au lieu d'observé (ou le restez). Cela cesse si vous perdez l'abri, ou si vous faites autre chose que Se cacher, Être furtif ou Faire un pas ; une Frappe trouve sa cible prise au dépourvu, puis vous êtes observé."
+  }
+ },
+ "High Jump": {
+  "nom": "Sauter en hauteur",
+  "texte": "Vous Marchez rapidement puis tentez un test d'Athlétisme DD 30 (ajustable par le MJ). Avec moins de 3 m parcourus, c'est un échec automatique.",
+  "resultats": {
+   "reussite_critique": "Bond de 2,4 m de haut et 3 m en avant.",
+   "reussite": "Bond de 1,5 m de haut et 1,5 m en avant.",
+   "echec": "Vous faites un Bond normal.",
+   "echec_critique": "Vous tombez à terre sur place."
+  }
+ },
+ "Hustle": {
+  "nom": "Presser le pas",
+  "texte": "Exploration : vous voyagez à double vitesse pendant un nombre de minutes égal à votre modificateur de Constitution × 10 (10 minutes au moins). En groupe, c'est le plus faible modificateur qui compte."
+ },
+ "Identify Alchemy": {
+  "nom": "Identifier un objet alchimique",
+  "texte": "Exploration : 10 minutes d'analyses avec des outils d'alchimiste (test d'Artisanat) pour savoir ce qu'est un objet alchimique. Une interruption oblige à tout reprendre.",
+  "resultats": {
+   "reussite": "Vous savez ce que c'est et comment l'activer.",
+   "echec": "Vous ne trouvez pas, mais pouvez réessayer.",
+   "echec_critique": "Vous le prenez pour un autre objet, au choix du MJ."
+  }
+ },
+ "Identify Magic": {
+  "nom": "Identifier la magie",
+  "texte": "Exploration : 10 minutes pour percer un objet, un lieu ou un effet que vous savez magique (Arcanes, Nature, Occultisme ou Religion selon la tradition). Le MJ fixe le DD, plus haut pour une malédiction ou un sujet obscur ; une interruption oblige à tout reprendre.",
+  "resultats": {
+   "reussite_critique": "Vous apprenez tout : son nom, ce qu'il fait, comment l'activer et s'il est maudit.",
+   "reussite": "Objet ou lieu : ce qu'il fait et comment l'activer ; effet en cours : son nom et ce qu'il fait. Pas de nouvel essai pour viser mieux.",
+   "echec": "Vous n'apprenez rien et ne pouvez réessayer avant 1 jour.",
+   "echec_critique": "Vous le prenez pour autre chose, au choix du MJ."
+  }
+ },
+ "Impersonate": {
+  "nom": "Usurper une identité",
+  "texte": "Exploration : 10 minutes et une trousse de déguisement pour vous faire passer pour quelqu'un d'autre. On ne vous perce à jour qu'en Cherchant (Perception contre votre DD de Supercherie) ; si vous parlez à quelqu'un, le MJ lance en secret votre Supercherie contre son DD de Perception.",
+  "resultats": {
+   "reussite": "Elle vous prend pour la personne imitée ; un changement de comportement peut exiger un nouveau test.",
+   "echec": "Elle voit que vous n'êtes pas qui vous prétendez être.",
+   "echec_critique": "Elle voit la ruse et vous reconnaît si elle vous connaît."
+  }
+ },
+ "Interact": {
+  "nom": "Interagir",
+  "texte": "De la main, vous manipulez un objet ou le décor : prendre un objet posé ou rangé, dégainer, échanger un objet tenu, ouvrir une porte... Un test est rarement nécessaire."
+ },
+ "Investigate": {
+  "nom": "Enquêter",
+  "texte": "Exploration à mi-vitesse : vous utilisez Se souvenir en test secret pour relever des indices en chemin, avec toute compétence qui le permet si le MJ la juge pertinente."
+ },
+ "Leap": {
+  "nom": "Bondir",
+  "texte": "Saut court. En longueur : 3 m si votre vitesse fait au moins 4,5 m, 4,5 m si elle fait au moins 9 m (impossible en dessous de 4,5 m). En hauteur : 0,9 m de haut et 1,5 m en avant, sur une surface plus élevée. Au-delà, il faut Sauter en hauteur ou Sauter en longueur."
+ },
+ "Learn a Spell": {
+  "nom": "Apprendre un sort",
+  "texte": "Exploration, pour un lanceur de sorts : vous apprenez un sort de votre tradition auprès de quelqu'un qui le connaît ou d'un écrit, en 1 heure par rang, avec des matériaux à payer. Test de la compétence de votre tradition (Arcanes, Nature, Occultisme ou Religion) ; prix et DD habituels : rang 1 ou tour de magie 2 po DD 15, rang 2 6 po DD 18, rang 3 16 po DD 20, rang 4 36 po DD 23, rang 5 70 po DD 26, plus haut pour un sort peu courant ou rare.",
+  "resultats": {
+   "reussite_critique": "Vous apprenez le sort pour la moitié des matériaux.",
+   "reussite": "Vous apprenez le sort et dépensez les matériaux.",
+   "echec": "Raté ; matériaux conservés, nouvel essai à votre prochain niveau.",
+   "echec_critique": "Comme un échec, mais la moitié des matériaux est perdue."
+  }
+ },
+ "Lie": {
+  "nom": "Mentir",
+  "texte": "Au moins 1 round de discours : un seul test de Supercherie contre le DD de Perception de chaque personne à tromper ; le MJ peut leur donner un bonus de circonstance si le mensonge est gros. Plus tard, une victime qui trouve des preuves peut Deviner les intentions contre votre DD de Supercherie.",
+  "resultats": {
+   "reussite": "La cible vous croit.",
+   "echec": "Elle ne vous croit pas, gagne +4 de circonstance contre vos mensonges jusqu'à la fin de la conversation et se méfiera de vous."
+  }
+ },
+ "Long Jump": {
+  "nom": "Sauter en longueur",
+  "texte": "Vous Marchez rapidement puis tentez un test d'Athlétisme DD 15 (ajustable par le MJ) pour sauter dans la même direction. Avec moins de 3 m parcourus, c'est un échec automatique.",
+  "resultats": {
+   "reussite": "Vous bondissez du résultat arrondi au multiple de 5 inférieur, × 0,3 m (23 donne 6 m), sans dépasser votre vitesse au sol.",
+   "echec": "Vous faites un Bond normal en longueur.",
+   "echec_critique": "Bond normal en longueur, puis vous tombez à terre."
+  }
+ },
+ "Make an Impression": {
+  "nom": "Faire bonne impression",
+  "texte": "Exploration : au moins 1 minute de conversation aimable, puis test de Diplomatie contre le DD de Volonté d'une cible (ou jusqu'à cinq, avec un malus de -2). L'effet ne dure en général que le temps de l'échange.",
+  "resultats": {
+   "reussite_critique": "Son attitude envers vous monte de deux crans.",
+   "reussite": "Son attitude envers vous monte d'un cran.",
+   "echec_critique": "Son attitude envers vous baisse d'un cran."
+  }
+ },
+ "Maneuver in Flight": {
+  "nom": "Manœuvrer en vol",
+  "texte": "Avec une vitesse de vol, test d'Acrobatie pour une figure délicate (montée raide, vol contre le vent, demi-tour...). Le MJ dit ce qui est possible.",
+  "resultats": {
+   "reussite": "La manœuvre réussit.",
+   "echec": "Elle échoue : vous ne bougez pas ou subissez un contretemps adapté, au choix du MJ.",
+   "echec_critique": "Comme un échec, en plus grave."
+  }
+ },
+ "Mount": {
+  "nom": "Monter en selle",
+  "texte": "Adjacent à une créature consentante d'au moins une taille de plus, vous montez sur son dos. Déjà en selle, cette action vous fait descendre sur une case adjacente."
+ },
+ "Palm an Object": {
+  "nom": "Escamoter",
+  "texte": "Vous ramassez discrètement un petit objet non surveillé (en général d'encombrement négligeable) : un seul test de Larcin contre le DD de Perception de chaque créature qui vous observe.",
+  "resultats": {
+   "reussite": "Elle ne remarque rien.",
+   "echec": "Elle vous voit faire."
+  }
+ },
+ "Perform": {
+  "nom": "Se produire",
+  "texte": "Un court numéro (une chanson, une danse, quelques blagues) pour montrer votre talent : test de Représentation. Rarement décisif seul, il peut changer le DD de vos tests de Diplomatie suivants avec ce public, voire son attitude.",
+  "resultats": {
+   "reussite_critique": "Le public est conquis et parlera de vous.",
+   "reussite": "Le public apprécie votre talent.",
+   "echec": "Le numéro tombe à plat.",
+   "echec_critique": "Vous passez pour un incapable."
+  }
+ },
+ "Pick a Lock": {
+  "nom": "Crocheter une serrure",
+  "texte": "Avec des outils de voleur, test de Larcin contre le DD de la serrure ; les bonnes serrures demandent plusieurs réussites. Sans outils, le MJ peut accepter des crochets de fortune, comptés comme des outils de piètre qualité.",
+  "resultats": {
+   "reussite_critique": "Ouverte (ou 2 réussites s'il en faut plusieurs), sans aucune trace.",
+   "reussite": "Ouverte (ou 1 réussite s'il en faut plusieurs) ; un examen attentif révèle le crochetage.",
+   "echec_critique": "Vos outils cassent et la serrure garde des traces nettes ; il faut les Réparer ou racheter des crochets (3 pa, 3 po pour des outils d'infiltrateur)."
+  }
+ },
+ "Point Out": {
+  "nom": "Désigner",
+  "texte": "Du geste et de la voix, vous montrez une créature que vous détectez mais que vos alliés ne détectent pas : elle devient cachée pour eux au lieu de non détectée. Ils doivent vous voir ; s'ils ne vous entendent ou ne vous comprennent pas, un test de Perception contre son DD de Discrétion évite qu'ils la situent mal."
+ },
+ "Raise a Shield": {
+  "nom": "Lever un bouclier",
+  "texte": "Bouclier en main, vous gagnez son bonus de circonstance à la CA jusqu'au début de votre prochain tour."
+ },
+ "Ready": {
+  "nom": "Préparer",
+  "texte": "Vous choisissez une action (ou une action gratuite sans déclencheur) et un déclencheur, puis votre tour s'arrête. Si le déclencheur survient avant votre prochain tour, vous faites l'action en réaction, si vous en remplissez encore les conditions. Une attaque préparée garde le malus d'attaques multiples que vous aviez."
+ },
+ "Recall Knowledge": {
+  "nom": "Se souvenir",
+  "texte": "Vous proposez une compétence et posez une question au MJ, qui fixe le DD ; vous pouvez renoncer avant de lancer si les options ne vous plaisent pas. Le test est secret.",
+  "resultats": {
+   "reussite_critique": "Réponse juste, avec un détail en plus ou une seconde question.",
+   "reussite": "Réponse juste.",
+   "echec_critique": "Réponse fausse (ou aucune, au choix du MJ)."
+  }
+ },
+ "Release": {
+  "nom": "Lâcher",
+  "texte": "Action gratuite : vous lâchez ce que vous tenez, ou retirez une main de votre arme. Contrairement aux autres actions de manipulation, elle ne déclenche aucune réaction."
+ },
+ "Repair": {
+  "nom": "Réparer",
+  "texte": "Exploration : 10 minutes, à deux mains, avec des outils de réparation, sur un objet endommagé posé sur une surface stable. Test d'Artisanat, DD proche de celui pour le fabriquer ; un objet détruit ne se répare pas.",
+  "resultats": {
+   "reussite_critique": "L'objet regagne 10 PV + 10 par rang en Artisanat (20 qualifié, 30 expert, 40 maître, 50 légendaire).",
+   "reussite": "L'objet regagne 5 PV + 5 par rang (10 qualifié, 15 expert, 20 maître, 25 légendaire).",
+   "echec_critique": "Vous infligez 2d6 dégâts à l'objet, réduits par sa Solidité."
+  }
+ },
+ "Repeat a Spell": {
+  "nom": "Répéter un sort",
+  "texte": "Exploration à mi-vitesse : vous relancez sans cesse le même sort (en général un tour de magie de 2 actions au plus) pour qu'il soit actif si un combat éclate. Un sort qui demande des choix complexes peut vous rendre fatigué."
+ },
+ "Reposition": {
+  "nom": "Repositionner",
+  "texte": "Une main libre (ou la cible déjà agrippée ou entravée par vous), cible pas plus d'une taille au-dessus de vous : test d'Athlétisme contre son DD de Vigueur.",
+  "resultats": {
+   "reussite_critique": "Vous la déplacez de 3 m au plus, sans la sortir de votre allonge ni la pousser dans un obstacle.",
+   "reussite": "Vous la déplacez de 1,5 m, sans la sortir de votre allonge ni la pousser dans un obstacle.",
+   "echec_critique": "C'est elle qui peut vous déplacer de 1,5 m."
+  }
+ },
+ "Request": {
+  "nom": "Demander",
+  "texte": "Vous demandez quelque chose à une créature amicale ou serviable, en des termes qu'elle peut accepter ; le MJ fixe le DD (Diplomatie) selon la difficulté. Certaines demandes sont refusées quoi qu'il arrive.",
+  "resultats": {
+   "reussite_critique": "Elle accepte sans condition.",
+   "reussite": "Elle accepte, avec peut-être des conditions ou des retouches.",
+   "echec": "Elle refuse, mais propose parfois une solution moins extrême.",
+   "echec_critique": "Elle refuse et son attitude envers vous baisse d'un cran."
+  }
+ },
+ "Scout": {
+  "nom": "Éclairer",
+  "texte": "Exploration à mi-vitesse : vous partez en avant et en arrière du groupe pour guetter. Au début de la rencontre suivante, tout le groupe gagne +1 de circonstance à l'initiative."
+ },
+ "Search": {
+  "nom": "Fouiller",
+  "texte": "Exploration à mi-vitesse : vous Cherchez portes secrètes, pièges et objets cachés. Pour tout couvrir, pas plus de 90 m par minute (45 m pour tout repérer avant d'y marcher). Près d'un secret, le MJ fait pour vous un test secret gratuit pour Chercher."
+ },
+ "Seek": {
+  "nom": "Chercher",
+  "texte": "Vous scrutez une zone (9 m au plus en général) : le MJ fait un test secret de Perception contre le DD de Discrétion des créatures cachées ou non détectées, et contre le DD de chaque objet dissimulé. Un sens imprécis ou un effet comme l'invisibilité peut laisser la créature seulement cachée.",
+  "resultats": {
+   "reussite_critique": "Les créatures cachées ou non détectées deviennent observées ; vous situez les objets.",
+   "reussite": "Une créature non détectée devient cachée, une créature cachée devient observée ; vous situez un objet ou obtenez un indice."
+  }
+ },
+ "Sense Direction": {
+  "nom": "S'orienter",
+  "texte": "Exploration : grâce au soleil, aux étoiles, au relief ou aux bêtes, test de Survie, en général une fois par jour ; le MJ fixe le DD. Malus d'objet de -2 sans boussole.",
+  "resultats": {
+   "reussite_critique": "Vous savez exactement où vous êtes et où sont les points cardinaux.",
+   "reussite": "Vous ne vous perdez pas et devinez les points cardinaux."
+  }
+ },
+ "Sense Motive": {
+  "nom": "Deviner les intentions",
+  "texte": "Vous observez une créature pour voir si elle ment ou se comporte bizarrement : le MJ fait un test secret de Perception contre son DD de Supercherie (ou le DD d'un sort mental qui l'affecte). Pas de nouvel essai sur elle sans changement notable.",
+  "resultats": {
+   "reussite_critique": "Vous percez ses vraies intentions et sentez toute magie mentale sur elle.",
+   "reussite": "Vous savez si son comportement est normal, sans connaître ses intentions.",
+   "echec": "Vous croyez ce qu'un menteur veut vous faire croire ; s'il est sincère, il vous paraît normal.",
+   "echec_critique": "Vous vous trompez sur ses intentions."
+  }
+ },
+ "Shove": {
+  "nom": "Pousser",
+  "texte": "Une main libre, cible pas plus d'une taille au-dessus de vous : test d'Athlétisme contre son DD de Vigueur.",
+  "resultats": {
+   "reussite_critique": "Vous la repoussez de 3 m au plus ; vous pouvez la suivre en Marchant rapidement de la même distance, dans la même direction.",
+   "reussite": "Vous la repoussez de 1,5 m ; vous pouvez la suivre de la même façon.",
+   "echec_critique": "Vous perdez l'équilibre et tombez à terre."
+  }
+ },
+ "Sneak": {
+  "nom": "Être furtif",
+  "texte": "Vous avancez à mi-vitesse (à pied, ou en creusant, escaladant, volant ou nageant). À l'arrivée, le MJ lance votre Discrétion en secret contre le DD de Perception de chaque créature pour qui vous étiez caché ou non détecté ; +2 avec un abri tout du long, +4 avec un abri important. Sans abri ni camouflage à l'arrivée, vous êtes observé d'office.",
+  "resultats": {
+   "reussite": "Vous restez non détecté. Cela cesse dès que vous faites autre chose que Se cacher, Être furtif ou Faire un pas ; parler ou faire du bruit vous rend seulement caché.",
+   "echec": "Un bruit vous trahit : vous êtes caché pendant et après le mouvement.",
+   "echec_critique": "Repéré : vous êtes observé (seulement caché si vous êtes invisible)."
+  }
+ },
+ "Squeeze": {
+  "nom": "Se faufiler",
+  "texte": "Exploration : test d'Acrobatie pour passer dans un espace à peine assez large pour vous (aux épaules : qualifié ; à la tête : maître).",
+  "resultats": {
+   "reussite_critique": "Vous passez à 1 minute par 3 m.",
+   "reussite": "Vous passez à 1 minute par 1,5 m.",
+   "echec_critique": "Vous êtes coincé ; chaque minute, un nouveau test au même DD vous libère, sauf sur un échec critique."
+  }
+ },
+ "Stand": {
+  "nom": "Se relever",
+  "texte": "Vous vous relevez et n'êtes plus à terre."
+ },
+ "Steal": {
+  "nom": "Subtiliser",
+  "texte": "Une main libre, vous prenez un petit objet (en général d'encombrement négligeable) sur une créature : test de Larcin contre son DD de Perception, +5 si l'objet est en poche ou tenu ; échec automatique si elle combat ou se méfie. D'autres témoins peuvent aussi devoir être dupés.",
+  "resultats": {
+   "reussite": "Vous prenez l'objet sans que le porteur ou le témoin s'en rende compte.",
+   "echec": "Le porteur ou un témoin vous surprend ; le MJ décide de sa réaction."
+  }
+ },
+ "Step": {
+  "nom": "Faire un pas",
+  "texte": "Avec une vitesse d'au moins 3 m, vous vous déplacez de 1,5 m sans provoquer de réaction (comme une Frappe réactive). Impossible en terrain difficile, et seulement avec votre vitesse au sol."
+ },
+ "Stride": {
+  "nom": "Marcher rapidement",
+  "texte": "Vous vous déplacez jusqu'à votre vitesse."
+ },
+ "Strike": {
+  "nom": "Frappe",
+  "texte": "Avec une arme ou à mains nues, vous attaquez une créature dans votre allonge (corps à corps) ou à portée (distance) : jet d'attaque contre sa CA. Les attaques suivantes du même tour subissent le malus d'attaques multiples (-5 puis -10, ou -4 puis -8 avec une arme agile).",
+  "resultats": {
+   "reussite_critique": "Vous infligez le double des dégâts.",
+   "reussite": "Vous infligez les dégâts de l'arme ou de l'attaque."
+  }
+ },
+ "Subsist": {
+  "nom": "Subsister",
+  "texte": "Intermède : vous trouvez de quoi manger et vous abriter, en pleine nature (Survie) ou en ville (Société), contre un DD fixé par le MJ selon le lieu. Possible après 8 heures ou moins d'exploration, mais avec un malus de -5.",
+  "resultats": {
+   "reussite_critique": "Vie de subsistance pour vous et une autre créature, ou vie confortable pour vous seul.",
+   "reussite": "Vie de subsistance : de quoi manger et un abri sommaire.",
+   "echec": "Exposé et mal nourri, vous êtes fatigué jusqu'à trouver de quoi vivre.",
+   "echec_critique": "Ennuis : -2 de circonstance pour Subsister pendant 1 semaine, et rien à manger ; sans réserves, la faim et la soif menacent."
+  }
+ },
+ "Sustain": {
+  "nom": "Maintenir",
+  "texte": "Vous prolongez un de vos effets maintenus jusqu'à la fin de votre prochain tour (une seule fois par tour), ou en tirez le bonus prévu. Sans durée précisée, on peut maintenir 10 minutes au plus. Si l'action est interrompue, l'effet cesse."
+ },
+ "Sustain an Effect": {
+  "nom": "Maintenir un effet",
+  "texte": "Exploration à mi-vitesse : vous maintenez un effet en continu, en général 10 minutes au plus. Un effet qui demande des choix complexes peut vous rendre fatigué."
+ },
+ "Swim": {
+  "nom": "Nager",
+  "texte": "Test d'Athlétisme pour avancer de 3 m au plus dans l'eau ; en eau calme, c'est en général une réussite critique d'office. Avec une vitesse au sol de 12 m ou plus, +1,5 m par tranche de 6 m au-delà de 6 m. Si vous finissez votre tour dans l'eau sans avoir réussi à Nager, vous coulez de 3 m ou le courant vous emporte (sauf si votre dernière action était d'y entrer).",
+  "resultats": {
+   "reussite_critique": "Vous avancez, avec 1,5 m de plus que la distance maximale.",
+   "reussite": "Vous avancez.",
+   "echec_critique": "Vous n'avancez pas ; en apnée, vous perdez 1 round d'air."
+  }
+ },
+ "Take Cover": {
+  "nom": "Se mettre à l'abri",
+  "texte": "Avec un abri, près d'un obstacle ou à terre : un abri normal devient important (+4 de circonstance à la CA, aux Réflexes contre les zones et à la Discrétion pour se cacher), sinon vous gagnez un abri normal (+2). À terre, vous avez un abri important contre les attaques à distance. Cela dure jusqu'à ce que vous bougiez, attaquiez, tombiez inconscient ou y renonciez (action gratuite)."
+ },
+ "Track": {
+  "nom": "Pister",
+  "texte": "Exploration à mi-vitesse : test de Survie au départ, puis chaque heure et à chaque changement notable de la piste ; le DD dépend de sa fraîcheur, de la météo et du sol. En rencontre, c'est une seule action.",
+  "resultats": {
+   "reussite": "Vous trouvez la piste ou continuez de la suivre.",
+   "echec": "Vous la perdez ; nouvel essai possible après 1 heure.",
+   "echec_critique": "Vous la perdez ; pas de nouvel essai avant 24 heures."
+  }
+ },
+ "Treat Disease": {
+  "nom": "Soigner une maladie",
+  "texte": "Intermède, avec une trousse de soins : au moins 8 heures au chevet d'un malade, puis test de Médecine contre le DD de la maladie. Pas de nouvel essai avant sa prochaine sauvegarde contre elle.",
+  "resultats": {
+   "reussite_critique": "+4 de circonstance à sa prochaine sauvegarde contre la maladie.",
+   "reussite": "+2 de circonstance à sa prochaine sauvegarde contre la maladie.",
+   "echec_critique": "-2 de circonstance à sa prochaine sauvegarde contre la maladie."
+  }
+ },
+ "Treat Poison": {
+  "nom": "Soigner un empoisonnement",
+  "texte": "Avec une trousse de soins, test de Médecine contre le DD du poison. Pas de nouvel essai avant la prochaine sauvegarde du patient contre ce poison.",
+  "resultats": {
+   "reussite_critique": "+4 de circonstance à sa prochaine sauvegarde contre le poison.",
+   "reussite": "+2 de circonstance à sa prochaine sauvegarde contre le poison.",
+   "echec_critique": "-2 de circonstance à sa prochaine sauvegarde contre le poison."
+  }
+ },
+ "Treat Wounds": {
+  "nom": "Soigner les blessures",
+  "texte": "Exploration : 10 minutes avec une trousse de soins sur une créature vivante (vous compris). Médecine DD 15 ; si vous le voulez, expert DD 20 pour +10 PV, maître DD 30 pour +30, légendaire DD 40 pour +50. Le patient est ensuite immunisé 1 heure ; soigné une heure entière, il regagne le double.",
+  "resultats": {
+   "reussite_critique": "Le patient regagne 4d8 PV (+ le bonus du DD choisi) et n'est plus blessé.",
+   "reussite": "Le patient regagne 2d8 PV (+ le bonus du DD choisi) et n'est plus blessé.",
+   "echec_critique": "Le patient subit 1d8 dégâts."
+  }
+ },
+ "Trip": {
+  "nom": "Croc-en-jambe",
+  "texte": "Une main libre, cible pas plus d'une taille au-dessus de vous : test d'Athlétisme contre son DD de Réflexes.",
+  "resultats": {
+   "reussite_critique": "Elle tombe à terre et subit 1d6 dégâts contondants.",
+   "reussite": "Elle tombe à terre.",
+   "echec_critique": "Vous perdez l'équilibre et tombez à terre."
+  }
+ },
+ "Tumble Through": {
+  "nom": "Passer en roulant",
+  "texte": "Vous Marchez rapidement (ou escaladez, volez, nagez) et pouvez traverser l'espace d'un ennemi : test d'Acrobatie contre son DD de Réflexes au moment d'y entrer.",
+  "resultats": {
+   "reussite": "Vous passez ; ses cases comptent comme terrain difficile. Sans assez de vitesse pour en ressortir, c'est comme un échec.",
+   "echec": "Votre mouvement s'arrête et déclenche les réactions comme si vous quittiez votre case de départ."
+  }
+ }
+}

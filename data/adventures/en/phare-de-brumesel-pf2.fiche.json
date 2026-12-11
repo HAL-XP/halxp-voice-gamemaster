@@ -1,0 +1,21 @@
+{
+ "accroche": "For three nights the lighthouse has been dark, and the fog does not lift.",
+ "resume": "The same foggy night as the D&D adventure, played with the Pathfinder rules: a fishing village, a dark lighthouse, a bell that rings by itself, and a tavern keeper who is a little too friendly.",
+ "duree": "One session of about one hour",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  1,
+  3
+ ],
+ "ambiance": [
+  "Mystery",
+  "Investigation",
+  "Seaside"
+ ],
+ "image": "aventure_phare-de-brumesel.jpg",
+ "cadrage": "76% 35%",
+ "systeme": "pf2"
+}

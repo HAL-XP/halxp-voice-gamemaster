@@ -49,12 +49,16 @@ E2E = ("data/essai/characters/tancrede.json", "bench/characters/test-lysa.json")
 # player sheets, the purchased sounds); the public copy skips it when that data is missing (see needs_private()).
 FAST = {
     "bench/pf2_data_test.py": [],
+    "bench/pf2_en_test.py": [],
+    "bench/pf2_adventures_test.py": [],
+    "bench/pf2_traps_test.py": [],
     "bench/stt_scribe_test.py": [],
     "bench/lamp_table_test.py": [],
     "bench/pf2_rules_test.py": [],
     "bench/balance_test.py": [],
     "bench/chapters_test.py": [],
     "bench/bastion_test.py": [],
+    "bench/meta_test.py": [],
     "bench/roll_twice_test.py": [],
     "bench/instant_area_test.py": [],
     "bench/reply_length_test.py": [],
@@ -233,6 +237,7 @@ EXCLUDED = {
     "bench/turn_test.py": "real GM (model)",
     "bench/voice_cast_test.py": "real GM (model) and real voices (DND_TTS=on)",
     "tools/test_pf2_gm_e2e.py": "real GM (model) playing the Pathfinder adventure (table started with DND_PF2=1)",
+    "tools/test_pf2_starts_e2e.py": "real GM (model) opening each Pathfinder adventure made from a D&D one (table started with DND_PF2=1)",
     "bench/playtest.py": "a whole session against the real GM, players played by a second model",
     "bench/test_campaign.py": "the archivist (model) on a real session log",
     "tools/test_adventure_start_e2e.py": "real GM (model) plays each first scene",
@@ -266,7 +271,7 @@ EXCLUDED = {
 }
 
 # Fast tests that need the family's own data (books, purchased sounds): skipped when it is missing (the public copy).
-PRIVATE_DATA = {"bench/bastion_test.py": ["data/bastion.json"]}          # bastions are the Dungeon Master's Guide's
+PRIVATE_DATA = {"bench/bastion_test.py": ["data/bastion.json"], "bench/meta_test.py": ["data/meta_terres.json", "data/monde/terres.json"]}          # bastions are the Dungeon Master's Guide's
 
 
 def needs_private(test):

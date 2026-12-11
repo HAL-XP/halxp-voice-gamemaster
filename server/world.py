@@ -9,7 +9,11 @@ Data: data/monde/<id>.json
    "lieux": {id: {"nom", "x", "y", "genre", "note"}},                 x, y: 0..1 on the picture
    "routes": [{"id", "de", "a", "jours", "genre": "route|sentier|mer", "trace": [[x, y], ...]}],
    "cartes": {id: {"nom", "aspect", "lieux": [...], "routes": [...], "faux": "what is wrong with it, for the GM", "note": "what the players read on it"}},
-   "depart": {"lieu": id, "cartes": [ids]}}
+   "depart": {"lieu": id, "cartes": [ids]},
+   "cadre": [x0, y0, x1, y1], "echelle": k,                            optional: the land as first painted, in a picture grown k times around it
+   "regions": [{"id", "nom", "boite": [x0, y0, x1, y1], "aventures": [...]}]}    lands painted later in that margin (tools/world_region.py)
+The margin around the "cadre" is the unknown lands: misty, barely sketched, with no place on it until a region is painted there for a new
+campaign or one-shot. The screens show the "cadre", grown only to take in what the party knows beyond it.
 The GM drives it with [MONDE] {json} lines (see prompt_section). What the party knows and where it is are kept in the campaign."""
 from __future__ import annotations
 
@@ -168,6 +172,7 @@ class World:
             return None
         places, cards = self.data["lieux"], self.data.get("cartes", {})
         return {"nom": self.data["nom"], "image": self.data["image"], "montre": self.shown,
+                **({"cadre": self.data["cadre"], "echelle": self.data.get("echelle", 1)} if self.data.get("cadre") else {}),
                 "lieux": [{"id": p, "nom": places[p]["nom"], "x": places[p]["x"], "y": places[p]["y"], "genre": places[p].get("genre", "lieu")} for p in self.known["lieux"]],
                 "routes": [{"id": r["id"], "genre": r.get("genre", "route"), "jours": r["jours"],
                             "trace": [[places[r["de"]]["x"], places[r["de"]]["y"]], *r.get("trace", []), [places[r["a"]]["x"], places[r["a"]]["y"]]]}
@@ -198,6 +203,12 @@ class World:
                  "Les joueurs ont une carte du monde à l'écran. Ils n'y voient que les lieux et les routes qu'ils connaissent : ceux de leurs cartes "
                  "(des objets du jeu, qu'on trouve, achète ou vole) et ceux où ils sont passés. Toi, tu connais tout.", "", "Lieux :"]
         lines += [f"- {p['nom']} ({p.get('genre', 'lieu')})" + (f" : {p['note']}" if p.get("note") else "") for p in places.values()]
+        if self.data.get("cadre"):
+            lines += ["", "Au-delà des terres connues, tout autour de la carte : des terres inconnues (brumes, mer ouverte, reliefs à peine esquissés). "
+                      "On peut en parler en rumeur ou en légende, mais aucun lieu ni aucune route n'y mène tant qu'une région n'y a pas été ajoutée : "
+                      "si le groupe veut y aller, dis que la route se perd et ramène-le vers ce qui existe."]
+            for reg in self.data.get("regions", []):
+                lines.append(f"Région ajoutée : {reg['nom']}.")
         lines += ["", "Routes (jours à pied) :"]
         lines += [f"- {places[r['de']]['nom']} ↔ {places[r['a']]['nom']} : {r['jours']:g} jour{'s' if r['jours'] > 1 else ''}, {r.get('genre', 'route')}" + (f" ; {r['note']}" if r.get("note") else "") for r in roads]
         if cards:

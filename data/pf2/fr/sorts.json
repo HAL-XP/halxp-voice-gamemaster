@@ -1,0 +1,982 @@
+{
+ "Acid Grip": {
+  "nom": "Poigne acide",
+  "texte": "Une main griffue fantomatique serre la cible : 2d8 dégâts d'acide et 1d6 dégâts d'acide persistants, jet de Réflexes ; tant qu'elle subit l'acide persistant, malus de statut de -3 m à ses Vitesses. Réussite critique : aucun effet. Réussite : moitié des dégâts, pas de persistant, déplacée de 1,5 m au choix. Échec : dégâts complets et persistants, déplacée de 3 m. Échec critique : double dégâts et persistants, déplacée de 6 m.",
+  "cibles": "1 créature",
+  "intensifie": "+2 : 2d8 de plus et +1d6 au persistant."
+ },
+ "Air Bubble": {
+  "nom": "Bulle d'air",
+  "texte": "Réaction, quand une créature à portée arrive là où elle ne peut pas respirer : une bulle d'air entoure sa tête et lui permet de respirer normalement. Le sort cesse dès qu'elle retrouve un milieu respirable.",
+  "cibles": "la créature déclencheuse",
+  "duree": "1 minute"
+ },
+ "Alarm": {
+  "nom": "Alarme",
+  "texte": "Incantation de 10 minutes. Vous choisissez un mot de passe ; toute créature corporelle de taille Petite ou plus qui entre sans le prononcer déclenche une alerte mentale ou une sonnette audible. Les deux vous réveillent ; la sonnette permet à chacun dans la zone un test de Perception DD 15 pour s'éveiller. Une créature au courant de l'alarme doit réussir un test de Discrétion contre votre DD de sort pour passer.",
+  "zone": "explosion de 6 m",
+  "portee": "contact",
+  "duree": "8 heures",
+  "intensifie": "3e : vous pouvez préciser quels types de créatures déclenchent l'alarme."
+ },
+ "Ant Haul": {
+  "nom": "Force de fourmi",
+  "texte": "La cible porte 3 d'Encombrement de plus avant d'être surchargée, et jusqu'à 6 de plus au maximum.",
+  "cibles": "1 créature",
+  "portee": "contact",
+  "duree": "8 heures"
+ },
+ "Aqueous Orb": {
+  "nom": "Orbe aqueux",
+  "texte": "Une sphère d'eau de 3 m de diamètre apparaît au sol ou sur un liquide. Au lancement et à chaque maintien, vous la faites rouler de 3 m ; elle éteint les feux ordinaires de sa taille et tente de contrer les feux magiques. Chaque créature de taille Grande ou moins qu'elle traverse fait un jet de Réflexes (une fois par tour). Réussite : elle la laisse passer ou se fait pousser devant. Échec : engloutie, emportée, elle doit retenir son souffle ; elle se libère en Nageant (Athlétisme DD 10) ou en s'Échappant contre votre DD de sort. Échec critique : comme l'échec, mais nager ne suffit pas.",
+  "duree": "maintenu, jusqu'à 1 minute"
+ },
+ "Augury": {
+  "nom": "Augure",
+  "texte": "Incantation de 10 minutes. Vous demandez ce que donnera un projet précis dans les 30 prochaines minutes ; le MJ répond selon son meilleur avis : bon, mauvais, mitigé ou rien. Il fait en secret un test nu DD 6 : en cas d'échec, la réponse est toujours rien. Une même question reposée reprend ce jet secret, sauf si la situation a changé."
+ },
+ "Bane": {
+  "nom": "Fléau",
+  "texte": "Les ennemis dans la zone font un jet de Volonté ; en cas d'échec, malus de statut de -1 aux jets d'attaque tant qu'ils y restent. Une fois par round, en maintenant le sort, vous agrandissez le rayon de 3 m et les ennemis pas encore touchés refont un jet. Peut contrer Bénédiction.",
+  "zone": "émanation de 3 m",
+  "duree": "1 minute"
+ },
+ "Bind Undead": {
+  "nom": "Asservir un mort-vivant",
+  "texte": "D'un mot de pouvoir, vous prenez le contrôle de la cible : elle gagne le trait serviteur. Le sort cesse si vous ou un allié lui faites une action hostile.",
+  "cibles": "1 mort-vivant sans intelligence de niveau au plus égal au rang du sort",
+  "duree": "1 jour"
+ },
+ "Blazing Bolt": {
+  "nom": "Trait ardent",
+  "texte": "Un rayon de feu par action dépensée (1 à 3), chacun sur une cible différente : attaque de sort contre la CA. Touché : 2d6 dégâts de feu avec 1 action, 4d6 avec 2 ou 3 actions ; coup critique : le double. Chaque rayon compte pour le malus d'attaques multiples, mais seulement après tous les jets du sort.",
+  "cibles": "1 créature ou plus",
+  "intensifie": "+1 : par cible, 1d6 de plus (version à 1 action) ou 2d6 de plus (versions à 2 et 3 actions)."
+ },
+ "Bless": {
+  "nom": "Bénédiction",
+  "texte": "Vous et vos alliés dans l'émanation gagnez un bonus de statut de +1 aux jets d'attaque. Une fois par round, en maintenant le sort, vous agrandissez le rayon de 3 m. Peut contrer Fléau.",
+  "zone": "émanation de 4,5 m",
+  "duree": "1 minute"
+ },
+ "Blindness": {
+  "nom": "Cécité",
+  "texte": "Jet de Vigueur, puis la cible est immunisée 1 minute. Réussite critique : aucun effet. Réussite : Aveuglée jusqu'au début de son prochain tour. Échec : Aveuglée 1 minute. Échec critique : Aveuglée à jamais.",
+  "cibles": "1 créature"
+ },
+ "Blood Vendetta": {
+  "nom": "Vendetta du sang",
+  "texte": "Réaction, quand une créature vous inflige des dégâts perforants, tranchants ou de saignement (et que vous pouvez saigner) : vous la maudissez, 2d6 dégâts de saignement persistants, jet de Volonté. Réussite critique : aucun effet. Réussite : moitié du saignement. Échec : saignement complet, et faiblesse 1 au perforant et au tranchant tant qu'elle saigne. Échec critique : comme l'échec, saignement doublé.",
+  "cibles": "la créature déclencheuse",
+  "duree": "variable",
+  "intensifie": "+2 : 2d6 de saignement de plus."
+ },
+ "Blur": {
+  "nom": "Flou",
+  "texte": "La silhouette de la cible devient floue : elle est Masquée. Sa position restant évidente, elle ne peut pas s'en servir pour Se cacher ou Être furtive.",
+  "cibles": "1 créature",
+  "portee": "contact",
+  "duree": "1 minute"
+ },
+ "Breathe Fire": {
+  "nom": "Souffle de feu",
+  "texte": "Vous crachez un jet de flammes : 2d6 dégâts de feu aux créatures de la zone, jet de Réflexes basique.",
+  "zone": "cône de 4,5 m",
+  "intensifie": "+1 : 2d6 de plus."
+ },
+ "Calm": {
+  "nom": "Apaisement",
+  "texte": "Vous forcez au calme les créatures de la zone, jet de Volonté. Réussite critique : aucun effet. Réussite : malus de statut de -1 à ses jets d'attaque. Échec : les effets d'émotion sur elle sont suspendus et elle ne peut faire aucune action hostile ; si quelqu'un se montre hostile envers elle, l'effet cesse. Échec critique : comme l'échec, mais l'hostilité ne met pas fin à l'effet.",
+  "zone": "explosion de 3 m",
+  "duree": "maintenu, jusqu'à 1 minute"
+ },
+ "Caustic Blast": {
+  "nom": "Jet caustique",
+  "texte": "Une boule d'acide éclate au point visé : 1d8 dégâts d'acide à chaque créature de la zone, jet de Réflexes basique. Sur un échec critique, elle subit aussi 1 dégât d'acide persistant.",
+  "zone": "explosion de 1,5 m",
+  "intensifie": "+2 : 1d8 de plus, et +1 au dégât persistant de l'échec critique."
+ },
+ "Charm": {
+  "nom": "Charme",
+  "texte": "La cible fait un jet de Volonté (+4 de circonstance si vous ou vos alliés l'avez menacée récemment). Réussite critique : aucun effet, elle sait que vous avez essayé. Réussite : aucun effet, elle croit à un sort anodin. Échec : son attitude s'améliore d'un cran (Amicale, ou Serviable si elle l'était déjà) et elle ne peut pas vous être hostile. Échec critique : Serviable. Le sort cesse si vous l'attaquez ; vous pouvez y mettre fin.",
+  "cibles": "1 créature",
+  "duree": "1 heure",
+  "intensifie": "4e : dure jusqu'aux prochains préparatifs quotidiens. 8e : idem, et jusqu'à 10 cibles."
+ },
+ "Chilling Darkness": {
+  "nom": "Ténèbres glaciales",
+  "texte": "Un rayon d'obscurité glacée, teinté d'énergie impie : attaque de sort à distance. 5d6 dégâts de froid, et 5d6 dégâts spirituels en plus contre une cible sacrée. Réussite critique : double dégâts. Réussite : dégâts complets. S'il traverse une lumière magique ou vise une créature qui en est affectée, il tente de la contrer.",
+  "cibles": "1 créature",
+  "intensifie": "+1 : 2d6 de froid de plus, et 2d6 spirituels de plus contre les créatures sacrées."
+ },
+ "Clairaudience": {
+  "nom": "Clairaudience",
+  "texte": "Incantation de 1 minute. Une oreille invisible et immobile apparaît en un point à portée, même hors de votre vue ; vous entendez à travers elle comme avec vos propres oreilles.",
+  "duree": "10 minutes"
+ },
+ "Cleanse Affliction": {
+  "nom": "Purifier l'affliction",
+  "texte": "Choisissez une affliction de la cible (malédiction, maladie, poison) : si elle a dépassé le stade 1, elle baisse d'un stade. Cette baisse ne marche qu'une fois par cas, jusqu'à guérison complète ; les versions intensifiées tentent en plus un contre à chaque lancement.",
+  "cibles": "1 créature consentante",
+  "portee": "contact",
+  "intensifie": "3e : tentative de contre si c'est une maladie ou un poison. 4e : tentative de contre si c'est une malédiction, une maladie ou un poison."
+ },
+ "Cleanse Cuisine": {
+  "nom": "Cuisine purifiée",
+  "texte": "Toute nourriture et boisson de la zone devient délicieuse (l'eau peut devenir du vin) et vous pouvez en retirer poisons et souillures. Elle ne devient pas plus nourrissante et peut encore se gâter plus tard.",
+  "zone": "cube de 30 cm de côté",
+  "intensifie": "+2 : un cube de 30 cm de plus, accolé au reste."
+ },
+ "Clear Mind": {
+  "nom": "Esprit clair",
+  "texte": "Tentez de contrer un effet qui rend la cible En fuite, Effrayée ou Stupéfiée. Si le contre rate mais aurait réussi avec un rang de contre inférieur de 2, l'effet est suspendu jusqu'au début de votre prochain tour (sa durée ne s'écoule pas). Sans effet sur les malédictions, maladies ou états naturels de la cible.",
+  "cibles": "1 créature consentante",
+  "portee": "contact",
+  "intensifie": "4e : ajoute Confus, Contrôlé et Ralenti. 6e : comme 4e, plus Condamné. 8e : comme 4e, plus Condamné et Étourdi."
+ },
+ "Command": {
+  "nom": "Injonction",
+  "texte": "Vous lancez un ordre : approcher, fuir (comme En fuite), lâcher ce qu'elle tient, se jeter À terre ou rester sur place. Tant qu'elle n'a pas obéi, la cible ne peut ni Retarder ni réagir. Jet de Volonté. Réussite : aucun effet. Échec : sa première action du prochain tour sert à obéir. Échec critique : tout son prochain tour y passe.",
+  "cibles": "1 créature",
+  "duree": "jusqu'à la fin du prochain tour de la cible",
+  "intensifie": "5e : jusqu'à 10 cibles."
+ },
+ "Cozy Cabin": {
+  "nom": "Cabane douillette",
+  "texte": "Incantation de 1 minute. Une cabane en bois de 6 m de côté et 3 m de haut apparaît (trait structure) : fenêtres vitrées, une porte avec un fermoir pour cadenas, trois lits de camp, un pot de chambre, une petite cheminée au feu magique et une lumière que vous allumez ou éteignez par une action Maintenir. Il y fait bon par presque tous les temps, mais chaleur ou froid extrêmes, grosses tempêtes et ouragans la détruisent. Le sort cesse si vous en sortez ; vous pouvez y mettre fin.",
+  "duree": "12 heures"
+ },
+ "Create Food": {
+  "nom": "Création de nourriture",
+  "texte": "Incantation de 1 heure. Vous créez de quoi nourrir six créatures de taille Moyenne pendant une journée : fade mais nourrissant, immangeable après un jour. Une Petite mange un quart d'une Moyenne, une Très Petite un seizième, une Grande dix fois plus, une Très Grande cent fois.",
+  "intensifie": "4e : 12 créatures Moyennes. 6e : 50. 8e : 200."
+ },
+ "Create Water": {
+  "nom": "Création d'eau",
+  "texte": "De l'eau coule de vos mains en coupe : environ 7,5 litres. Si personne ne la boit, elle s'évapore au bout d'un jour.",
+  "portee": "0 m"
+ },
+ "Crisis of Faith": {
+  "nom": "Crise de foi",
+  "texte": "Vous ébranlez la foi de la cible : 6d6 dégâts mentaux, ou 6d8 si elle lance des sorts divins, jet de Volonté. Réussite critique : aucun effet. Réussite : moitié des dégâts. Échec : dégâts complets, et Stupéfiée 1 pendant 1 round si elle lance des sorts divins. Échec critique : double dégâts, Stupéfiée 1 pendant 1 round et aucun sort divin pendant 1 round.",
+  "cibles": "1 créature",
+  "intensifie": "+1 : 2d6 de plus (2d8 contre un lanceur de sorts divins)."
+ },
+ "Darkness": {
+  "nom": "Ténèbres",
+  "texte": "Aucune lumière n'entre dans la zone ni n'en sort ; les sources ordinaires (torche, lanterne) n'éclairent plus à l'intérieur, et la lumière magique de rang égal ou inférieur est suspendue. Ceux qui sont dedans ne voient pas dehors ; de l'extérieur, c'est une sphère d'obscurité totale.",
+  "zone": "explosion de 6 m",
+  "duree": "1 minute",
+  "intensifie": "4e : même la vision dans le noir (pas la supérieure) voit à peine : ce qu'elle voit à travers est Masqué."
+ },
+ "Darkvision": {
+  "nom": "Vision dans le noir",
+  "texte": "Vous gagnez la vision dans le noir.",
+  "duree": "1 heure",
+  "intensifie": "3e : portée contact, 1 créature consentante. 5e : idem, durée jusqu'aux prochains préparatifs quotidiens."
+ },
+ "Daze": {
+  "nom": "Hébétement",
+  "texte": "Un choc mental frappe l'esprit de la cible : 1d6 dégâts mentaux, jet de Volonté basique. Sur un échec critique, elle est aussi Étourdie 1.",
+  "cibles": "1 créature",
+  "duree": "1 round",
+  "intensifie": "+2 : 1d6 de plus."
+ },
+ "Deafness": {
+  "nom": "Surdité",
+  "texte": "La cible perd l'ouïe, jet de Vigueur ; elle est ensuite immunisée 1 minute. Réussite critique : aucun effet. Réussite : Assourdie 1 round. Échec : Assourdie 10 minutes. Échec critique : Assourdie à jamais.",
+  "cibles": "1 créature"
+ },
+ "Detect Magic": {
+  "nom": "Détection de la magie",
+  "texte": "Une onde vous révèle si de la magie est présente dans la zone, sans autre détail. Vous pouvez ignorer la magie que vous connaissez déjà (vos objets, les sorts de vos alliés). Une illusion n'est repérée que si son rang est inférieur à celui de ce sort.",
+  "zone": "émanation de 9 m",
+  "intensifie": "3e : vous apprenez aussi le rang ou niveau de l'effet le plus puissant. 4e : de plus, vous situez sa source à un cube de 1,5 m près."
+ },
+ "Disguise Magic": {
+  "nom": "Magie déguisée",
+  "texte": "Incantation de 1 minute. Vous masquez l'aura magique de l'objet ou du sort, ou la faites passer pour un objet courant de niveau inférieur ou un sort courant de rang égal ou inférieur. Un lanceur utilisant Détection de la magie ou Lecture d'aura de rang plus haut peut tenter de démasquer l'illusion avec la compétence de la tradition (Arcanes, Religion, Occultisme ou Nature) ; il garde ensuite le même résultat.",
+  "cibles": "1 objet ou 1 effet de sort",
+  "duree": "jusqu'aux prochains préparatifs quotidiens",
+  "intensifie": "2e : vous pouvez viser une créature et déguiser tout ce qu'elle porte."
+ },
+ "Dispel Magic": {
+  "nom": "Dissipation de la magie",
+  "texte": "Tentez un test de contre contre l'effet de sort ou l'objet. Un objet magique contré redevient un objet ordinaire de son type pendant 10 minutes (ses propriétés non magiques restent). Échec automatique contre un artefact.",
+  "cibles": "1 effet de sort ou 1 objet magique sans surveillance"
+ },
+ "Divine Lance": {
+  "nom": "Lance divine",
+  "texte": "Un rayon d'énergie divine part vers la cible : attaque de sort à distance contre sa CA. Touché : 2d4 dégâts spirituels ; coup critique : le double.",
+  "cibles": "1 créature",
+  "intensifie": "+1 : 1d4 de plus."
+ },
+ "Dizzying Colors": {
+  "nom": "Couleurs vertigineuses",
+  "texte": "Un tourbillon de couleurs, jet de Volonté pour chaque créature. Réussite critique : aucun effet. Réussite : Ébloui 1 round. Échec : Étourdi 1, Aveuglé 1 round et Ébloui 1 minute. Échec critique : Étourdi pendant 1 round et Aveuglé 1 minute.",
+  "zone": "cône de 4,5 m",
+  "duree": "1 round ou plus (voir le texte)"
+ },
+ "Dream Message": {
+  "nom": "Message onirique",
+  "texte": "Incantation de 10 minutes. Vous envoyez dans les rêves de la cible un message à sens unique d'une minute au plus (environ 150 mots). Elle le reçoit tout de suite si elle dort, sinon à son prochain sommeil ; le sort cesse alors et vous savez qu'il est arrivé.",
+  "cibles": "1 créature dont vous connaissez le nom et que vous avez rencontrée",
+  "portee": "planétaire",
+  "duree": "jusqu'aux prochains préparatifs quotidiens",
+  "intensifie": "4e : jusqu'à 10 cibles de ce genre, avec le même message."
+ },
+ "Earthbind": {
+  "nom": "Cloué au sol",
+  "texte": "Le poids de la terre entrave le vol de la cible, jet de Vigueur ; si elle atteint le sol, elle ne subit pas de dégâts de chute. Réussite critique : aucun effet. Réussite : elle descend sans dommage de 36 m au plus. Échec : idem, et si elle touche le sol, impossible de Voler ou de quitter le sol pendant 1 round. Échec critique : comme l'échec, mais pendant 1 minute.",
+  "cibles": "1 créature qui vole",
+  "duree": "variable"
+ },
+ "Electric Arc": {
+  "nom": "Arc électrique",
+  "texte": "Un éclair saute d'une cible à l'autre : 2d4 dégâts d'électricité à chacune, jet de Réflexes basique.",
+  "cibles": "1 ou 2 créatures",
+  "intensifie": "+1 : 1d4 de plus."
+ },
+ "Embed Message": {
+  "nom": "Message incrusté",
+  "texte": "Vous fixez un déclencheur et un message de 25 mots au plus. Quand le déclencheur survient à 9 m de la cible, le texte apparaît en lettres illusoires autour d'elle, lu par une voix de votre choix, dans une langue que vous connaissez. Le sort cesse une fois le message délivré.",
+  "cibles": "1 objet ou 1 créature consentante",
+  "portee": "contact",
+  "duree": "illimitée",
+  "intensifie": "4e : vous ajoutez une touche sensorielle simple (odeur, image, sensation), visiblement illusoire. 6e : comme 4e, et vous choisissez combien de fois il se répète, sans limite."
+ },
+ "Enfeeble": {
+  "nom": "Affaiblissement",
+  "texte": "Vous sapez la force de la cible, jet de Vigueur. Réussite critique : aucun effet. Réussite : Affaibli 1 jusqu'au début de votre prochain tour. Échec : Affaibli 2 pendant 1 minute. Échec critique : Affaibli 3 pendant 1 minute.",
+  "cibles": "1 créature",
+  "duree": "variable"
+ },
+ "Enlarge": {
+  "nom": "Agrandissement",
+  "texte": "La cible et son équipement passent à la taille Grande (un objet retiré reprend sa taille). Elle est Maladroite 1, gagne +1,5 m d'allonge (+3 m si elle était Très Petite) et un bonus de statut de +2 aux dégâts de ses Frappes au corps à corps. Sans effet sur une créature Grande ou plus.",
+  "cibles": "1 créature consentante",
+  "duree": "5 minutes",
+  "intensifie": "4e : taille Très Grande, +4 aux dégâts, allonge +3 m (+4,5 m si Très Petite) ; sans effet sur Très Grande ou plus. 6e : version 2e ou 4e, jusqu'à 10 cibles."
+ },
+ "Entangling Flora": {
+  "nom": "Flore enchevêtrante",
+  "texte": "Plantes et champignons envahissent la zone : terrain difficile partout. Chaque créature qui commence son tour dedans fait un jet de Réflexes. Échec : malus de circonstance de -3 m à ses Vitesses tant qu'elle reste dans la zone. Échec critique : en plus, Immobilisée 1 round. Elle peut s'Échapper pour s'en libérer.",
+  "zone": "toutes les cases d'une explosion de 6 m",
+  "duree": "1 minute"
+ },
+ "Enthrall": {
+  "nom": "Captivation",
+  "texte": "Vous parlez ou chantez sans interruption ; chaque cible fait un jet de Volonté (le MJ peut donner jusqu'à +4 de circonstance si elle est peu encline à être d'accord), et toute créature qui arrive à portée en fait un quand vous maintenez le sort. Réussite critique : aucun effet, elle remarque la magie. Réussite : pas captivée, sans rien remarquer. Échec : Fascinée par vous ; si elle voit ou entend quelque chose qui la heurte, nouveau jet, et une réussite la libère et l'immunise 1 heure. Un acte hostile, ou un test de Diplomatie ou d'Intimidation réussi contre elle, la libère aussitôt. Échec critique : comme l'échec, sans jet en cas de désaccord.",
+  "cibles": "toutes les créatures à portée",
+  "duree": "maintenu"
+ },
+ "Environmental Endurance": {
+  "nom": "Endurance aux éléments",
+  "texte": "Incantation de 10 minutes. Au choix, la cible est protégée du froid intense ou de la chaleur intense (pas des extrêmes).",
+  "cibles": "1 créature consentante",
+  "portee": "contact",
+  "duree": "jusqu'aux prochains préparatifs quotidiens",
+  "intensifie": "3e : protégée du froid et de la chaleur intenses. 5e : protégée aussi du froid et de la chaleur extrêmes."
+ },
+ "Everlight": {
+  "nom": "Lumière éternelle",
+  "texte": "La gemme touchée brille d'une couleur de votre choix : lumière vive sur 6 m de rayon, puis faible sur 6 m de plus. Le sort cesse si la gemme se brise.",
+  "cibles": "1 gemme valant au moins 6 po",
+  "portee": "contact",
+  "duree": "illimitée"
+ },
+ "False Vitality": {
+  "nom": "Fausse vitalité",
+  "texte": "Vous renforcez votre chair avec l'énergie qui anime les morts-vivants : vous gagnez 10 points de vie temporaires.",
+  "duree": "8 heures",
+  "intensifie": "+1 : 3 PV temporaires de plus."
+ },
+ "Fear": {
+  "nom": "Terreur",
+  "texte": "La peur envahit la cible, jet de Volonté. Réussite critique : aucun effet. Réussite : Effrayé 1. Échec : Effrayé 2. Échec critique : Effrayé 3 et En fuite pendant 1 round.",
+  "cibles": "1 créature",
+  "duree": "variable",
+  "intensifie": "3e : jusqu'à 5 cibles."
+ },
+ "Feet to Fins": {
+  "nom": "Pieds palmés",
+  "texte": "Les pieds de la cible deviennent des nageoires : elle gagne une Vitesse de nage égale à sa Vitesse au sol, mais sa Vitesse au sol tombe à 1,5 m.",
+  "cibles": "1 créature consentante",
+  "portee": "contact",
+  "duree": "10 minutes",
+  "intensifie": "6e : dure jusqu'aux prochains préparatifs quotidiens."
+ },
+ "Figment": {
+  "nom": "Illusion mineure",
+  "texte": "Vous créez un petit son (sans paroles compréhensibles ni musique élaborée) ou une image grossière tenant dans un cube de 1,5 m, qui trahit sa nature vue à moins de 4,5 m. En lançant ou maintenant le sort, vous pouvez faire Diversion avec un bonus de circonstance de +2 en Duperie ; une créature contre qui la Diversion rate ne croit plus à l'illusion.",
+  "duree": "maintenu"
+ },
+ "Fireball": {
+  "nom": "Boule de feu",
+  "texte": "Une explosion de flammes rugissante éclate au point choisi : 6d6 dégâts de feu à chaque créature de la zone, jet de Réflexes basique.",
+  "zone": "explosion de 6 m",
+  "intensifie": "+1 : 2d6 de plus."
+ },
+ "Fleet Step": {
+  "nom": "Pas rapide",
+  "texte": "Vous gagnez un bonus de statut de +9 m à votre Vitesse.",
+  "duree": "1 minute"
+ },
+ "Floating Flame": {
+  "nom": "Flamme flottante",
+  "texte": "Une flamme sans combustible apparaît : 3d6 dégâts de feu aux créatures de sa case, jet de Réflexes basique. Chaque fois que vous maintenez le sort, elle vole de 3 m et brûle de même chaque créature dont elle traverse l'espace (un seul jet de dégâts par maintien). Une même créature ne la subit qu'une fois par round.",
+  "zone": "1 case de 1,5 m",
+  "duree": "maintenu, jusqu'à 1 minute",
+  "intensifie": "+1 : 1d6 de plus."
+ },
+ "Forbidding Ward": {
+  "nom": "Garde prohibitive",
+  "texte": "L'allié ciblé gagne un bonus de statut de +1 à la CA et aux jets de sauvegarde contre les attaques, sorts et effets de l'ennemi ciblé.",
+  "cibles": "1 allié et 1 ennemi",
+  "duree": "maintenu, jusqu'à 1 minute",
+  "intensifie": "6e : le bonus passe à +2."
+ },
+ "Force Barrage": {
+  "nom": "Salve de force",
+  "texte": "Pour chaque action dépensée (1 à 3), un éclat de force file vers une créature que vous voyez : il touche toujours et inflige 1d4+1 dégâts de force. Vous choisissez la cible de chaque éclat ; ceux qui frappent la même créature additionnent leurs dégâts avant résistances et faiblesses.",
+  "cibles": "1 créature",
+  "intensifie": "+2 : un éclat de plus par action dépensée."
+ },
+ "Frostbite": {
+  "nom": "Engelure",
+  "texte": "Un froid mordant enserre la cible : 2d4 dégâts de froid, jet de Vigueur basique. Sur un échec critique, elle gagne aussi faiblesse 1 au contondant jusqu'au début de votre prochain tour.",
+  "cibles": "1 créature",
+  "intensifie": "+1 : 1d4 de plus, et +1 à la faiblesse de l'échec critique."
+ },
+ "Gecko Grip": {
+  "nom": "Pattes de gecko",
+  "texte": "De minuscules poils adhésifs couvrent les mains et pieds de la cible : elle gagne une Vitesse d'escalade égale à sa Vitesse.",
+  "cibles": "1 créature",
+  "portee": "contact",
+  "duree": "10 minutes",
+  "intensifie": "5e : durée 1 heure."
+ },
+ "Gentle Landing": {
+  "nom": "Atterrissage en douceur",
+  "texte": "Réaction, quand une créature à portée tombe : sa chute ralentit à 18 m par round et la portion parcourue sous le sort ne compte pas pour les dégâts. Si elle touche le sol pendant le sort, elle ne subit aucun dégât. Le sort cesse à l'atterrissage.",
+  "cibles": "1 créature qui tombe",
+  "duree": "1 minute"
+ },
+ "Ghostly Carrier": {
+  "nom": "Porteur fantôme",
+  "texte": "Une petite silhouette à demi immatérielle, de la forme de votre choix, flotte près de vous. Quand vous lancez un sort de contact, elle peut aller le délivrer à une créature à portée puis revenir ; elle utilise vos bonus d'attaque de sort. Elle a votre CA et vos sauvegardes, mais le moindre dégât la détruit.",
+  "duree": "1 minute"
+ },
+ "Ghostly Weapon": {
+  "nom": "Arme spectrale",
+  "texte": "L'arme devient translucide et fantomatique : elle touche aussi bien le matériel que l'intangible et reçoit les effets de la rune spectrale (magique, très efficace contre les créatures intangibles, maniable par une créature corporelle ou non).",
+  "cibles": "1 arme libre ou tenue par vous ou un allié consentant",
+  "portee": "contact",
+  "duree": "5 minutes"
+ },
+ "Goblin Pox": {
+  "nom": "Vérole gobeline",
+  "texte": "Votre contact transmet une éruption allergique, jet de Vigueur. Réussite critique : aucun effet. Réussite : Malade 1. Échec : maladie au stade 1. Échec critique : stade 2. Maladie (niveau 1, gobelins et chiens gobelins immunisés) : stade 1 Malade 1 (1 round) ; stade 2 Malade 1 et Ralenti 1 (1 round) ; stade 3 Malade 1 qui ne peut pas descendre sous 1 (1 jour).",
+  "cibles": "1 créature",
+  "portee": "contact"
+ },
+ "Gouging Claw": {
+  "nom": "Griffe lacérante",
+  "texte": "Votre membre devient une griffe : attaque de sort au corps à corps contre la CA. Touché : 2d6 dégâts tranchants ou perforants (au choix) plus 2 dégâts de saignement persistants ; coup critique : tout est doublé.",
+  "cibles": "1 créature",
+  "portee": "contact",
+  "intensifie": "+1 : 1d6 de plus et +1 au saignement."
+ },
+ "Grease": {
+  "nom": "Graisse",
+  "texte": "Sur une zone : le sol devient glissant ; chaque créature qui s'y trouve réussit un jet de Réflexes ou un test d'Acrobaties contre votre DD de sort, sinon elle tombe À terre ; qui s'y déplace doit Garder l'équilibre (sauf en faisant un Pas ou en Rampant). Sur un objet : qui veut le saisir ou le tenir fait le même test ; échec : malus de circonstance de -2 pour s'en servir, échec critique : il le lâche. Sur un objet porté : +2 de circonstance en Vigueur contre les tentatives d'empoignade.",
+  "cibles": "1 objet d'Encombrement 1 au plus (au lieu d'une zone)",
+  "zone": "4 cases contiguës de 1,5 m (ou un objet à la place)",
+  "duree": "1 minute"
+ },
+ "Grim Tendrils": {
+  "nom": "Vrilles sinistres",
+  "texte": "Des filaments de ténèbres frappent les créatures vivantes de la ligne : 2d4 dégâts de néant et 1 dégât de saignement persistant, jet de Vigueur. Réussite critique : aucun effet. Réussite : moitié des dégâts de néant, pas de saignement. Échec : dégâts complets. Échec critique : néant et saignement doublés.",
+  "zone": "ligne de 9 m",
+  "intensifie": "+1 : 2d4 de néant de plus et +1 au saignement."
+ },
+ "Guidance": {
+  "nom": "Assistance",
+  "texte": "La cible gagne un bonus de statut de +1 à un seul jet d'attaque, test de Perception, jet de sauvegarde ou test de compétence, choisi avant de lancer le dé. Le sort prend fin une fois le bonus utilisé ; la cible ne peut plus en profiter pendant 1 heure.",
+  "cibles": "1 créature",
+  "duree": "jusqu'au début de votre prochain tour"
+ },
+ "Gust of Wind": {
+  "nom": "Bourrasque",
+  "texte": "Un vent violent souffle de vous jusqu'au bout de la ligne : il éteint les petits feux ordinaires, chasse la brume et bouscule les objets. Les créatures de taille Grande ou moins dans la zone, ou qui y entrent, font un jet de Vigueur. Réussite critique : aucun effet. Réussite : impossible d'avancer contre le vent. Échec : À terre (si elle vole, comme l'échec critique). Échec critique : poussée de 9 m dans le sens du vent, À terre et 2d6 dégâts contondants.",
+  "zone": "ligne de 18 m",
+  "duree": "jusqu'au début de votre prochain tour"
+ },
+ "Harm": {
+  "nom": "Mise à mal",
+  "texte": "Énergie de néant : 1d8 dégâts de néant à une créature vivante (jet de Vigueur basique), ou 1d8 PV rendus à un mort-vivant consentant. 1 action : contact. 2 actions : portée 9 m, et +8 PV si vous soignez un mort-vivant. 3 actions : émanation de 9 m qui touche tous les vivants et morts-vivants.",
+  "cibles": "1 créature vivante ou 1 mort-vivant consentant",
+  "portee": "variable",
+  "intensifie": "+1 : 1d8 de plus, et +8 aux soins bonus de la version à 2 actions."
+ },
+ "Haste": {
+  "nom": "Rapidité",
+  "texte": "La cible est Accélérée ; l'action en plus ne sert qu'à Frapper ou Marcher rapidement.",
+  "cibles": "1 créature",
+  "duree": "1 minute",
+  "intensifie": "7e : jusqu'à 6 cibles."
+ },
+ "Heal": {
+  "nom": "Soins",
+  "texte": "Énergie de vitalité : 1d8 PV rendus à une créature vivante consentante, ou 1d8 dégâts de vitalité à un mort-vivant (jet de Vigueur basique). 1 action : contact. 2 actions : portée 9 m, et +8 PV si vous soignez un vivant. 3 actions : émanation de 9 m qui touche tous les vivants et morts-vivants.",
+  "cibles": "1 créature vivante consentante ou 1 mort-vivant",
+  "portee": "variable",
+  "intensifie": "+1 : 1d8 de plus, et +8 aux soins bonus de la version à 2 actions."
+ },
+ "Heroism": {
+  "nom": "Héroïsme",
+  "texte": "La cible gagne un bonus de statut de +1 aux jets d'attaque, tests de Perception, jets de sauvegarde et tests de compétence.",
+  "cibles": "1 créature",
+  "portee": "contact",
+  "duree": "10 minutes",
+  "intensifie": "6e : bonus de +2. 9e : bonus de +3."
+ },
+ "Holy Light": {
+  "nom": "Lumière sacrée",
+  "texte": "Un rayon de lumière ardente, teinté d'énergie sacrée : attaque de sort à distance. 5d6 dégâts de feu, et 5d6 dégâts spirituels en plus contre une cible impie. Réussite critique : double dégâts. Réussite : dégâts complets. S'il traverse des ténèbres magiques ou vise une créature qui en est affectée, il tente de les contrer.",
+  "cibles": "1 créature",
+  "intensifie": "+1 : 2d6 de feu de plus, et 2d6 spirituels de plus contre les créatures impies."
+ },
+ "Humanoid Form": {
+  "nom": "Forme humanoïde",
+  "texte": "Vous prenez l'apparence d'un humanoïde Petit ou Moyen (nain, elfe, gobelin, halfelin, humain, orc...) et gagnez le trait humanoïde et celui de son peuple ; vos statistiques ne changent pas et vous n'obtenez aucun pouvoir. Votre équipement s'adapte. Bonus de statut de +4 en Duperie pour passer pour un membre quelconque de ce peuple, en ajoutant votre niveau même sans formation. Pour imiter un individu précis, il faut toujours un déguisement. Vous pouvez y mettre fin.",
+  "duree": "10 minutes",
+  "intensifie": "3e : vous gagnez la vision dans le noir ou nocturne si la forme l'a. 5e : un humanoïde Grand est possible ; si vous grandissez, vous recevez les effets d'Agrandissement."
+ },
+ "Hydraulic Push": {
+  "nom": "Poussée hydraulique",
+  "texte": "Un jet d'eau sous pression frappe la cible : attaque de sort à distance. Réussite critique : 6d6 dégâts contondants et repoussée de 3 m. Réussite : 3d6 contondants et repoussée de 1,5 m.",
+  "cibles": "1 créature ou 1 objet sans surveillance",
+  "intensifie": "+1 : 2d6 de plus."
+ },
+ "Hypnotize": {
+  "nom": "Hypnose",
+  "texte": "Un nuage de motifs colorés flotte dans la zone ; les créatures dedans sont Éblouies. Jet de Volonté pour qui s'y trouve au lancement, y entre, y finit son tour, ou le Cherche ou le manipule (pas de nouveau jet si déjà fasciné). Réussite : aucun effet. Échec : Fascinée par le nuage. Échec critique : Fascinée et sans réactions tant que ça dure.",
+  "zone": "explosion de 3 m",
+  "duree": "maintenu, jusqu'à 1 minute"
+ },
+ "Ignition": {
+  "nom": "Embrasement",
+  "texte": "Attaque de sort contre la CA de la cible : 2d4 dégâts de feu si elle est touchée. Si elle est à votre allonge, vous pouvez faire une attaque au corps à corps : les dés passent alors à d6. Coup critique : double dégâts plus 1d4 dégâts de feu persistants.",
+  "cibles": "1 créature",
+  "intensifie": "+1 : 1 dé de plus, et +1d4 au feu persistant du coup critique."
+ },
+ "Illusory Creature": {
+  "nom": "Créature illusoire",
+  "texte": "Vous créez l'image crédible (sons, odeurs, toucher) d'une créature de taille Grande au plus ; vous pouvez parler à travers elle. Elle a 2 actions quand vous maintenez le sort, attaque avec votre modificateur d'attaque de sort, a votre DD de sort pour CA et vos DD - 10 en sauvegardes, et peut prendre en tenaille. Ses Frappes infligent 3d4 dégâts mentaux non létaux. Elle disparaît si elle est touchée, rate une sauvegarde ou s'éloigne de plus de 150 m. Qui la touche ou la Cherche peut ne plus y croire et récupère alors la moitié des dégâts qu'elle lui a faits.",
+  "duree": "maintenu",
+  "intensifie": "+1 : 1d4 de plus et une catégorie de taille de plus (Gigantesque au maximum)."
+ },
+ "Illusory Disguise": {
+  "nom": "Déguisement illusoire",
+  "texte": "La cible prend l'apparence et la voix d'une autre créature de même morphologie (taille à 15 cm près, poids à 25 kg près), vêtements et objets portés compris, sans pouvoir copier un individu précis. Cela compte comme un déguisement pour Se faire passer pour quelqu'un : bonus de statut de +4 en Duperie, aucun malus pour créature différente, et elle ajoute son niveau même sans formation. Vous pouvez y mettre fin.",
+  "cibles": "1 créature consentante",
+  "duree": "1 heure",
+  "intensifie": "3e : n'importe quelle créature de même taille, y compris un individu déjà vu (et entendu pour la voix). 4e : jusqu'à 10 cibles, chacune son déguisement, sans copier d'individu. 7e : comme 4e, en copiant des individus."
+ },
+ "Illusory Object": {
+  "nom": "Objet illusoire",
+  "texte": "Vous créez l'image d'un objet immobile tenant dans la zone ; elle s'anime de façon naturelle mais reste muette et sans odeur. Qui la touche ou la Cherche peut tenter de ne plus y croire.",
+  "zone": "explosion de 6 m",
+  "duree": "10 minutes",
+  "intensifie": "2e : sons, odeurs et toucher crédibles, durée 1 heure. 5e : comme 2e, durée illimitée."
+ },
+ "Infuse Vitality": {
+  "nom": "Insuffler la vitalité",
+  "texte": "Une cible par action dépensée (1 à 3). Leurs Frappes armées et à mains nues infligent 1d4 dégâts de vitalité en plus (efficaces surtout contre les morts-vivants). Si vous avez le trait sacré, vous pouvez l'ajouter au sort et à ces Frappes.",
+  "cibles": "1 à 3 créatures consentantes",
+  "duree": "1 minute",
+  "intensifie": "3e : 2d4. 5e : 3d4."
+ },
+ "Insect Form": {
+  "nom": "Forme d'insecte",
+  "texte": "Vous prenez une forme de combat d'insecte de taille Moyenne (trait animal) : CA = 18 + votre niveau, 10 PV temporaires, vision nocturne, Athlétisme +13 ; attaques de la forme seulement, modificateur +13 et +2 aux dégâts (ou votre modificateur à mains nues s'il est meilleur). Scarabée : 7,5 m, mandibules 2d10 contondants. Mille-pattes : 7,5 m, escalade 7,5 m, vision dans le noir, mandibules 1d8 perforants + 1d4 poison persistant. Mante : 12 m, odorat imprécis 9 m, patte 2d8 perforants. Scorpion : 12 m, vision dans le noir, perception des vibrations imprécise 18 m, dard 1d8 perforants + 1d4 poison persistant, pince (agile) 1d6 contondants. Araignée : 7,5 m, escalade 7,5 m, vision dans le noir, crochets 1d6 perforants + 1d4 poison persistant, toile à distance (facteur 6 m) qui Immobilise 1 round. Fourmi : 9 m, escalade 9 m, mandibules 2d6 contondants. Vous pouvez y mettre fin.",
+  "duree": "1 minute",
+  "intensifie": "4e : taille Grande, allonge 3 m, 15 PV temporaires, attaque +16, dégâts +6, Athlétisme +16. 5e : Très Grande, allonge 4,5 m, 20 PV temporaires, attaque +18, dégâts +2 et dés doublés (persistants compris), Athlétisme +20."
+ },
+ "Invisibility": {
+  "nom": "Invisibilité",
+  "texte": "La cible devient Invisible : non détectée par tous, ou seulement Cachée pour qui la cherche. Le sort cesse après sa première action hostile.",
+  "cibles": "1 créature",
+  "portee": "contact",
+  "duree": "10 minutes",
+  "intensifie": "4e : durée 1 minute, mais une action hostile n'y met pas fin."
+ },
+ "Item Facade": {
+  "nom": "Façade d'objet",
+  "texte": "L'objet semble délabré ou au contraire parfait : un objet brisé paraît intact, un objet en état paraît neuf ou en ruine. Sans effet sur un objet détruit. Qui le manipule peut tenter de ne plus y croire.",
+  "cibles": "1 objet de 3 m de côté au plus",
+  "portee": "contact",
+  "duree": "1 heure",
+  "intensifie": "2e : durée 24 heures. 3e : durée illimitée."
+ },
+ "Jump": {
+  "nom": "Saut",
+  "texte": "Vous bondissez de 9 m dans n'importe quelle direction sans toucher le sol. Vous devez atterrir sur un sol solide à 9 m au plus, sinon vous tombez après votre action suivante.",
+  "intensifie": "3e : portée contact, 1 créature touchée, durée 1 minute ; elle peut sauter ainsi à chaque action Bondir."
+ },
+ "Knock": {
+  "nom": "Déblocage",
+  "texte": "Bonus de statut de +4 aux tests d'Athlétisme ou de Vol pour ouvrir la cible. En lançant le sort, vous pouvez tenter un test de Vol pour l'ouvrir, en ajoutant votre niveau même sans formation. Contre le sort Verrou.",
+  "cibles": "1 porte, serrure ou contenant",
+  "duree": "1 minute"
+ },
+ "Know the Way": {
+  "nom": "Connaître le chemin",
+  "texte": "Vous savez aussitôt où est le nord (s'il existe ici) et dans quelle direction se trouve un lieu où vous étiez au cours des dernières 24 heures.",
+  "intensifie": "3e : un lieu visité dans la dernière semaine. 7e : n'importe quel lieu déjà visité, quelle que soit la date."
+ },
+ "Laughing Fit": {
+  "nom": "Fou rire",
+  "texte": "Un rire incontrôlable saisit la cible, jet de Volonté. Réussite critique : aucun effet. Réussite : plus de réactions. Échec : Ralentie 1 et plus de réactions. Échec critique : À terre, ni action ni réaction pendant 1 round, puis les effets de l'échec.",
+  "cibles": "1 créature vivante",
+  "duree": "maintenu"
+ },
+ "Levitate": {
+  "nom": "Lévitation",
+  "texte": "La cible flotte à 1,5 m du sol ; en maintenant le sort, vous la montez ou descendez de 3 m. Une créature qui flotte a un malus de circonstance de -2 à ses jets d'attaque, qu'elle annule pour son tour par une action Interagir pour se stabiliser. Près d'un mur ou d'un plafond solide, elle peut s'y déplacer en escaladant ou en rampant.",
+  "cibles": "1 objet sans surveillance ou 1 créature consentante",
+  "portee": "contact",
+  "duree": "5 minutes"
+ },
+ "Light": {
+  "nom": "Lumière",
+  "texte": "Un globe de la couleur de votre choix éclaire vivement sur 6 m de rayon, puis faiblement sur 6 m de plus. Vous pouvez le fixer à une créature consentante. En maintenant le sort, vous le déplacez de 18 m maximum et pouvez l'attacher ou le détacher. Quatre globes au plus : un cinquième en éteint un.",
+  "duree": "jusqu'aux prochains préparatifs quotidiens",
+  "intensifie": "4e : lumière vive sur 18 m, puis faible sur 18 m de plus."
+ },
+ "Lightning Bolt": {
+  "nom": "Éclair",
+  "texte": "Un éclair jaillit de votre main sur toute la ligne : 4d12 dégâts d'électricité, jet de Réflexes basique.",
+  "zone": "ligne de 36 m",
+  "intensifie": "+1 : 1d12 de plus."
+ },
+ "Lock": {
+  "nom": "Verrou",
+  "texte": "La serrure se ferme par magie. Pour l'ouvrir, DD d'Athlétisme et de Vol égal à votre DD de sort ou au DD de la serrure +4, le plus élevé. La clé ou la combinaison ne l'ouvre plus mais donne +4 de circonstance au test. Le sort cesse si la cible est ouverte ; vous pouvez l'ouvrir d'une action Interagir au contact sans y mettre fin, et y mettre fin de n'importe où.",
+  "cibles": "1 serrure, ou 1 porte ou contenant à loquet",
+  "portee": "contact",
+  "duree": "jusqu'aux prochains préparatifs quotidiens",
+  "intensifie": "2e : durée illimitée, contre 6 po de métaux précieux consommés."
+ },
+ "Marvelous Mount": {
+  "nom": "Monture merveilleuse",
+  "texte": "Incantation de 10 minutes. Une créature fantastique de taille Grande sert de monture à la cible : c'est son serviteur, Vitesse 12 m, elle porte la cible et ses affaires mais personne d'autre. Elle a la CA et les sauvegardes de la cible et disparaît si elle subit plus de 10 dégâts d'un coup.",
+  "cibles": "1 créature",
+  "duree": "8 heures",
+  "intensifie": "3e : elle marche sur l'eau mais doit finir son tour sur la terre ferme. 4e : Vitesse 18 m et marche sur l'eau. 5e : en plus, vol 18 m, mais elle doit finir son tour sur une surface. 6e : Vitesse et vol 24 m."
+ },
+ "Mending": {
+  "nom": "Réparation",
+  "texte": "Incantation de 10 minutes. L'objet regagne 5 PV par rang du sort, ce qui peut lever l'état Brisé s'il repasse au-dessus de son seuil de rupture. Ni pièce manquante remplacée, ni objet détruit réparé.",
+  "cibles": "1 objet non magique d'Encombrement léger au plus",
+  "portee": "contact",
+  "intensifie": "2e : objet non magique d'Encombrement 1 au plus. 3e : non magique d'Encombrement 2 au plus, ou magique d'Encombrement 1 au plus."
+ },
+ "Message": {
+  "nom": "Message",
+  "texte": "Vous murmurez quelques mots qui parviennent directement à l'oreille de la cible, comme si vous étiez à côté d'elle ; les autres ne les entendent pas mieux. Elle peut répondre brièvement par une réaction ou une action gratuite à son prochain tour, si elle vous voit et reste à portée.",
+  "cibles": "1 créature",
+  "duree": "voir le texte",
+  "intensifie": "3e : portée de 150 m."
+ },
+ "Mindlink": {
+  "nom": "Lien mental",
+  "texte": "Vous reliez votre esprit à celui de la cible et lui transmettez en un instant ce qu'il faudrait 10 minutes pour expliquer.",
+  "cibles": "1 créature consentante",
+  "portee": "contact"
+ },
+ "Mist": {
+  "nom": "Brume",
+  "texte": "Un nuage de brume se forme : les créatures dedans sont Masquées, et celles du dehors le sont pour celles du dedans. Vous pouvez y mettre fin.",
+  "zone": "explosion de 6 m",
+  "duree": "1 minute"
+ },
+ "Mystic Armor": {
+  "nom": "Armure mystique",
+  "texte": "Une énergie scintillante vous protège : bonus d'objet de +1 à la CA, modificateur de Dextérité maximal +5. Vous calculez votre CA avec votre maîtrise sans armure.",
+  "duree": "jusqu'aux prochains préparatifs quotidiens",
+  "intensifie": "4e : +1 d'objet aux jets de sauvegarde. 6e : +2 à la CA et +1 aux sauvegardes. 8e : +2 à la CA et +2 aux sauvegardes. 10e : +3 et +3."
+ },
+ "Noise Blast": {
+  "nom": "Déflagration sonore",
+  "texte": "Un vacarme assourdissant : 2d10 dégâts de son, jet de Vigueur. Réussite critique : aucun effet. Réussite : moitié des dégâts. Échec : dégâts complets et Assourdi 1 round. Échec critique : double dégâts, Assourdi 1 minute et Étourdi 1.",
+  "zone": "explosion de 3 m",
+  "intensifie": "+1 : 1d10 de plus."
+ },
+ "Oaken Resilience": {
+  "nom": "Peau de chêne",
+  "texte": "La peau de la cible devient dure comme l'écorce : résistance 2 au contondant et au perforant, faiblesse 3 au feu. Après avoir subi du feu, elle peut mettre fin au sort par une action gratuite (les dégâts restent).",
+  "cibles": "1 créature consentante",
+  "portee": "contact",
+  "duree": "10 minutes",
+  "intensifie": "+2 : résistances +2 et faiblesse +3."
+ },
+ "One with Stone": {
+  "nom": "Fusion avec la pierre",
+  "texte": "Comme Fusion avec les plantes, mais avec la pierre. Fondu dans un bloc de pierre assez grand pour vous (10 minutes) : vous entendez sans voir ; si la pierre est endommagée, vous êtes expulsé et subissez 10d6 dégâts. Changé en rocher (8 heures) : CA 23, vous percevez tout autour de vous. Vous ne pouvez ni bouger ni agir hors de la pierre, mais pouvez lancer des sorts qui n'en sortent pas. Vous pouvez y mettre fin.",
+  "duree": "10 minutes ou 8 heures"
+ },
+ "Paralyze": {
+  "nom": "Paralysie",
+  "texte": "Vous bloquez les ordres moteurs de la cible, jet de Volonté. Réussite critique : aucun effet. Réussite : Étourdie 1. Échec : Paralysée 1 round. Échec critique : Paralysée 4 rounds ; à la fin de chacun de ses tours, nouveau jet de Volonté pour retirer 1 round (ou tout, sur une réussite critique).",
+  "cibles": "1 créature",
+  "duree": "variable",
+  "intensifie": "7e : jusqu'à 10 cibles."
+ },
+ "Peaceful Rest": {
+  "nom": "Repos paisible",
+  "texte": "Le cadavre ne pourrit pas, aucune vermine ne le mange, et il ne peut pas devenir un mort-vivant. Le temps écoulé sous ce sort ne compte pas pour les sorts qui exigent une mort récente.",
+  "cibles": "1 cadavre",
+  "portee": "contact",
+  "duree": "jusqu'aux prochains préparatifs quotidiens",
+  "intensifie": "5e : durée illimitée, une action d'incantation de plus et 6 po de fluide d'embaumement."
+ },
+ "Pest Form": {
+  "nom": "Forme de nuisible",
+  "texte": "Vous devenez un animal Très Petit (chat, insecte, lézard, rat...), avec le trait animal et sans pouvoir Frapper. CA = 15 + votre niveau, Vitesse 6 m, faiblesse 5 aux dégâts physiques, vision nocturne et odorat imprécis 9 m, Acrobaties et Discrétion à +10 (sauf si les vôtres sont meilleurs), Athlétisme à -4. Vous ignorez les malus de votre armure. Vous pouvez y mettre fin.",
+  "duree": "10 minutes",
+  "intensifie": "4e : une forme volante possible (oiseau...), Vitesse de vol 6 m."
+ },
+ "Pet Cache": {
+  "nom": "Refuge du compagnon",
+  "texte": "Votre compagnon entre dans une petite poche dimensionnelle confortable, avec air, eau et nourriture, et seulement les objets faits pour son espèce. Vous pouvez y mettre fin ; le sort cesse aussi si vous mourez ou entrez dans un espace extradimensionnel. Il réapparaît alors dans l'espace libre le plus proche.",
+  "cibles": "1 compagnon consentant",
+  "portee": "contact",
+  "duree": "8 heures"
+ },
+ "Phantasmal Minion": {
+  "nom": "Serviteur fantasmatique",
+  "texte": "Vous invoquez un serviteur fantasmatique à la silhouette vaguement humaine, invisible ou d'aspect éthéré au choix ; il est évident que c'est un effet magique et non une vraie créature. Il a son propre profil de créature invoquée.",
+  "duree": "maintenu"
+ },
+ "Prestidigitation": {
+  "nom": "Prestidigitation",
+  "texte": "Chaque fois que vous maintenez le sort, un petit tour au choix : cuisiner (refroidir, chauffer ou parfumer 500 g de matière non vivante), soulever lentement à 30 cm un objet léger, fabriquer un objet de pacotille très fragile, ou nettoyer, colorer ou salir un objet léger. Aucun dégât ni état néfaste ; les changements disparaissent quand le sort cesse.",
+  "cibles": "1 objet (cuisiner, soulever ou nettoyer seulement)",
+  "duree": "maintenu"
+ },
+ "Protection": {
+  "nom": "Protection",
+  "texte": "La cible gagne un bonus de statut de +1 à la CA et aux jets de sauvegarde.",
+  "cibles": "1 créature consentante",
+  "portee": "contact",
+  "duree": "1 minute",
+  "intensifie": "3e : au choix, l'effet profite aussi à tous vos alliés dans une émanation de 3 m autour de la cible."
+ },
+ "Pummeling Rubble": {
+  "nom": "Pluie de gravats",
+  "texte": "Des pierres lourdes jaillissent devant vous : 2d4 dégâts contondants, jet de Réflexes. Réussite critique : aucun effet. Réussite : moitié des dégâts. Échec : dégâts complets et repoussée de 1,5 m. Échec critique : double dégâts et repoussée de 3 m.",
+  "zone": "cône de 4,5 m",
+  "intensifie": "+1 : 2d4 de plus."
+ },
+ "Read Aura": {
+  "nom": "Lecture d'aura",
+  "texte": "Après 1 minute d'incantation, vous savez si l'objet est magique ; vous, ou quiconque vous conseillez, gagnez un bonus de circonstance de +2 pour Identifier la magie dessus. Une illusion n'est repérée que si son rang est inférieur à celui de ce sort.",
+  "cibles": "1 objet",
+  "intensifie": "3e : jusqu'à 10 objets. 6e : autant d'objets que voulu."
+ },
+ "Resist Energy": {
+  "nom": "Résistance à l'énergie",
+  "texte": "Choisissez acide, froid, électricité, feu ou son : la cible et son équipement gagnent résistance 5 à ce type de dégâts.",
+  "cibles": "1 créature",
+  "portee": "contact",
+  "duree": "10 minutes",
+  "intensifie": "4e : résistance 10, jusqu'à 2 cibles. 7e : résistance 15, jusqu'à 5 cibles."
+ },
+ "Revealing Light": {
+  "nom": "Lumière révélatrice",
+  "texte": "Une vague de lumière de l'aspect de votre choix baigne la zone, jet de Réflexes. Une créature touchée est Éblouie ; si elle était Invisible, elle devient seulement Masquée ; si elle était Masquée pour une autre raison, elle ne l'est plus. Réussite critique : aucun effet. Réussite : 2 rounds. Échec : 1 minute. Échec critique : 10 minutes.",
+  "zone": "explosion de 3 m",
+  "duree": "variable"
+ },
+ "Runic Body": {
+  "nom": "Corps runique",
+  "texte": "Des runes brillent sur la cible : ses attaques à mains nues deviennent +1 de frappe (bonus d'objet de +1 à l'attaque et deux dés de dégâts).",
+  "cibles": "1 créature consentante",
+  "portee": "contact",
+  "duree": "1 minute",
+  "intensifie": "6e : +2 de frappe supérieure. 9e : +3 de frappe majeure."
+ },
+ "Runic Weapon": {
+  "nom": "Arme runique",
+  "texte": "Des runes temporaires se gravent sur l'arme : elle devient une arme +1 de frappe (bonus d'objet de +1 à l'attaque et deux dés de dégâts).",
+  "cibles": "1 arme libre ou tenue par une créature consentante",
+  "portee": "contact",
+  "duree": "1 minute",
+  "intensifie": "6e : +2 de frappe supérieure. 9e : +3 de frappe majeure."
+ },
+ "Safe Passage": {
+  "nom": "Passage sûr",
+  "texte": "Quiconque traverse la zone gagne, contre les dangers du terrain et de l'environnement, un bonus de statut de +2 à la CA et aux sauvegardes et résistance 5 à leurs dégâts. Ce qui menace de s'effondrer (pont branlant, plafond fragile) tient bon, sauf contrainte extrême. Ni le terrain difficile, ni la visibilité, ni les créatures présentes ne sont concernés.",
+  "zone": "bande de terrain de 3 m de large, 3 m de haut et 18 m de long",
+  "portee": "contact",
+  "duree": "maintenu, jusqu'à 1 minute",
+  "intensifie": "5e : résistance 10, longueur jusqu'à 36 m. 8e : résistance 15, longueur jusqu'à 150 m."
+ },
+ "Sanctuary": {
+  "nom": "Sanctuaire",
+  "texte": "Quiconque veut attaquer la cible fait un jet de Volonté à chaque fois. Réussite critique : le sort prend fin. Réussite : il peut l'attaquer ce tour-ci. Échec : il ne peut pas l'attaquer ce tour-ci et perd l'action. Échec critique : action perdue et aucune attaque possible contre elle jusqu'à la fin du sort. Le sort cesse si la cible fait une action hostile.",
+  "cibles": "1 créature",
+  "portee": "contact",
+  "duree": "1 minute"
+ },
+ "See the Unseen": {
+  "nom": "Voir l'invisible",
+  "texte": "Vous voyez les créatures invisibles, floues et donc Masquées pour vous, ainsi que les créatures intangibles cachées dans un objet à moins de 3 m de sa surface. Vous gagnez aussi un bonus de statut de +2 aux tests pour démasquer une illusion.",
+  "duree": "10 minutes",
+  "intensifie": "5e : durée 8 heures."
+ },
+ "Shape Wood": {
+  "nom": "Façonnage du bois",
+  "texte": "Vous donnez au bois brut une forme grossière de votre choix : pas de pièces fines, mobiles ou détaillées, et l'objet n'en vaut pas plus cher.",
+  "cibles": "1 pièce de bois brut d'environ 570 litres au plus",
+  "portee": "contact"
+ },
+ "Share Life": {
+  "nom": "Vie partagée",
+  "texte": "La cible ne subit que la moitié des dégâts de points de vie ; vous prenez le reste, sans appliquer vos résistances ni faiblesses. Le sort cesse si elle s'éloigne à plus de 9 m, ou après le coup qui fait tomber l'un de vous à 0 PV.",
+  "cibles": "1 créature",
+  "duree": "10 minutes"
+ },
+ "Shield": {
+  "nom": "Bouclier",
+  "texte": "Un bouclier de force apparaît : c'est comme Lever un bouclier (+1 de circonstance à la CA), sans occuper de main. Vous pouvez utiliser la réaction Blocage au bouclier avec lui (Solidité 5), même contre un sort ou effet magique sans dégâts physiques. Après ce blocage, le sort cesse et vous ne pouvez plus le lancer pendant 10 minutes.",
+  "duree": "jusqu'au début de votre prochain tour",
+  "intensifie": "+2 : Solidité +5."
+ },
+ "Shrink": {
+  "nom": "Rétrécissement",
+  "texte": "La cible et son équipement deviennent Très Petits (un objet retiré reprend sa taille) ; son allonge passe à 0 m. Sans effet sur une créature déjà Très Petite.",
+  "cibles": "1 créature consentante",
+  "duree": "5 minutes",
+  "intensifie": "6e : jusqu'à 10 cibles."
+ },
+ "Sigil": {
+  "nom": "Sceau",
+  "texte": "Vous apposez votre marque magique personnelle, d'environ 6 cm², visible ou invisible (une action Interagir au contact pour changer). On peut l'effacer en 5 minutes de grattage ; sur une créature, elle s'estompe en une semaine.",
+  "cibles": "1 créature ou 1 objet",
+  "portee": "contact",
+  "duree": "illimitée (voir le texte)",
+  "intensifie": "3e : elle dure 1 mois. 5e : 1 an. 7e : pour toujours."
+ },
+ "Silence": {
+  "nom": "Silence",
+  "texte": "La cible n'émet aucun son : on ne peut pas la repérer à l'ouïe seule. Elle ne peut ni attaquer par le son, ni faire d'actions auditives, ni lancer de sorts, sauf les sorts discrets.",
+  "cibles": "1 créature consentante",
+  "portee": "contact",
+  "duree": "1 minute",
+  "intensifie": "4e : une émanation de 3 m autour d'elle étouffe tout son ; ceux qui y sont subissent les mêmes effets."
+ },
+ "Sleep": {
+  "nom": "Sommeil",
+  "texte": "Les créatures de la zone s'assoupissent, jet de Volonté. Endormies, elles ne tombent pas À terre et ne lâchent rien, et un test de Perception réussi peut les réveiller. Réussite critique : aucun effet. Réussite : malus de statut de -1 en Perception pendant 1 round. Échec : Inconsciente, réveil automatique après 1 minute. Échec critique : Inconsciente, réveil automatique après 1 heure.",
+  "zone": "explosion de 1,5 m",
+  "intensifie": "4e : Inconsciente 1 round (échec) ou 1 minute (échec critique), À terre, lâche ce qu'elle tient, sans test de Perception pour s'éveiller ; ensuite elle dort normalement."
+ },
+ "Slow": {
+  "nom": "Lenteur",
+  "texte": "Le temps s'étire autour de la cible, jet de Vigueur. Réussite critique : aucun effet. Réussite : Ralentie 1 pendant 1 round. Échec : Ralentie 1 pendant 1 minute. Échec critique : Ralentie 2 pendant 1 minute.",
+  "cibles": "1 créature",
+  "duree": "variable",
+  "intensifie": "6e : jusqu'à 10 cibles."
+ },
+ "Sound Body": {
+  "nom": "Corps sain",
+  "texte": "Tentez de contrer un effet qui rend la cible Aveuglée, Éblouie, Assourdie, Affaiblie ou Malade. Si le contre rate mais aurait réussi avec un rang de contre inférieur de 2, l'effet est suspendu jusqu'au début de votre prochain tour (sa durée ne s'écoule pas). Sans effet sur les malédictions, maladies ou états naturels.",
+  "cibles": "1 créature consentante",
+  "portee": "contact",
+  "intensifie": "4e : ajoute Drainé et Ralenti. 6e : comme 4e, plus Pétrifié. 8e : comme 4e, plus Pétrifié et Étourdi."
+ },
+ "Speak with Plants": {
+  "nom": "Parler avec les plantes",
+  "texte": "Vous pouvez interroger plantes et champignons et comprendre leurs réponses, sans qu'ils deviennent plus aimables ni plus malins. Ils perçoivent mal les créatures et ne savent rien au-delà de leurs abords ; les monstres végétaux rusés restent évasifs.",
+  "duree": "1 heure",
+  "intensifie": "4e : durée 8 heures."
+ },
+ "Spider Sting": {
+  "nom": "Piqûre d'araignée",
+  "texte": "Votre contact pique : 1d4 dégâts perforants, puis jet de Vigueur. Réussite critique : aucun effet. Réussite : 1d4 dégâts de poison. Échec : venin au stade 1. Échec critique : stade 2. Venin (niveau 1, 4 rounds au plus) : stade 1 1d4 poison et Affaibli 1 (1 round) ; stade 2 1d4 poison et Affaibli 2 (1 round).",
+  "cibles": "1 créature",
+  "portee": "contact"
+ },
+ "Spirit Link": {
+  "nom": "Lien spirituel",
+  "texte": "Au lancement puis au début de chacun de vos tours, si la cible est blessée, elle regagne 2 PV (ou moins s'il lui en manque moins) et vous en perdez autant. Ce transfert ignore les PV temporaires et tout modificateur de soins, et marche même avec un mort-vivant. Pendant le sort, pas de régénération ni de guérison accélérée pour vous. Il cesse si vous tombez à 0 PV ; vous pouvez y mettre fin.",
+  "cibles": "1 créature consentante",
+  "duree": "10 minutes",
+  "intensifie": "+1 : 2 PV de plus par transfert."
+ },
+ "Spiritual Armament": {
+  "nom": "Arme spirituelle",
+  "texte": "Vous projetez le double fantomatique d'une arme que vous tenez ou portez : attaque de sort contre la CA, 2d8 dégâts du type de l'arme (ou spirituels si c'est pire pour la cible, au jugé du MJ) ; coup critique : le double. L'attaque compte pour le malus d'attaques multiples. Chaque fois que vous maintenez le sort, vous pouvez recommencer contre une créature à 36 m. Sanctifiée si vous sanctifiez le sort.",
+  "cibles": "1 cible",
+  "duree": "maintenu, jusqu'à 1 minute",
+  "intensifie": "+2 : 1d8 de plus."
+ },
+ "Stabilize": {
+  "nom": "Stabilisation",
+  "texte": "La cible perd l'état Mourant mais reste Inconsciente à 0 point de vie.",
+  "cibles": "1 créature mourante"
+ },
+ "Status": {
+  "nom": "État de santé",
+  "texte": "Tant que vous êtes tous deux vivants et sur le même plan, vous connaissez la direction et la distance de la cible ainsi que les états qui l'affectent.",
+  "cibles": "1 créature vivante consentante",
+  "portee": "contact",
+  "duree": "jusqu'aux prochains préparatifs quotidiens",
+  "intensifie": "4e : portée 9 m, jusqu'à 10 cibles."
+ },
+ "Stupefy": {
+  "nom": "Abrutissement",
+  "texte": "Vous embrumez l'esprit de la cible, jet de Volonté. Réussite critique : aucun effet. Réussite : Stupéfiée 1 jusqu'au début de votre prochain tour. Échec : Stupéfiée 2 pendant 1 minute. Échec critique : Stupéfiée 3 pendant 1 minute.",
+  "cibles": "1 créature",
+  "duree": "variable"
+ },
+ "Summon Animal": {
+  "nom": "Convocation d'animal",
+  "texte": "Vous convoquez un animal de niveau -1 qui combat pour vous.",
+  "duree": "maintenu, jusqu'à 1 minute",
+  "intensifie": "2e : niveau 1. 3e : niveau 2. 4e : niveau 3. 5e : niveau 5. 6e : 7. 7e : 9. 8e : 11. 9e : 13. 10e : 15."
+ },
+ "Summon Construct": {
+  "nom": "Convocation de créature artificielle",
+  "texte": "Vous convoquez une créature artificielle de niveau -1 qui combat pour vous.",
+  "duree": "maintenu, jusqu'à 1 minute",
+  "intensifie": "2e : niveau 1. 3e : niveau 2. 4e : niveau 3. 5e : niveau 5. 6e : 7. 7e : 9. 8e : 11. 9e : 13. 10e : 15."
+ },
+ "Summon Elemental": {
+  "nom": "Convocation d'élémentaire",
+  "texte": "Vous convoquez un élémentaire de niveau 1 au plus qui combat pour vous.",
+  "duree": "maintenu, jusqu'à 1 minute",
+  "intensifie": "3e : niveau 2. 4e : niveau 3. 5e : niveau 5. 6e : 7. 7e : 9. 8e : 11. 9e : 13. 10e : 15."
+ },
+ "Summon Instrument": {
+  "nom": "Invocation d'instrument",
+  "texte": "Un instrument de musique tenu en main apparaît entre vos mains ; il ne joue que pour vous et disparaît à la fin du sort ou si vous le relancez.",
+  "duree": "1 heure",
+  "intensifie": "5e : l'instrument est de virtuose."
+ },
+ "Summon Undead": {
+  "nom": "Convocation de mort-vivant",
+  "texte": "Vous convoquez un mort-vivant de niveau -1 qui combat pour vous.",
+  "duree": "maintenu, jusqu'à 1 minute",
+  "intensifie": "2e : niveau 1. 3e : niveau 2. 4e : niveau 3. 5e : niveau 5. 6e : 7. 7e : 9. 8e : 11. 9e : 13. 10e : 15."
+ },
+ "Sure Footing": {
+  "nom": "Pied sûr",
+  "texte": "Tentez de contrer un effet qui rend la cible Maladroite, Agrippée ou Paralysée. Si le contre rate mais aurait réussi avec un rang de contre inférieur de 2, l'effet est suspendu jusqu'au début de votre prochain tour (sa durée ne s'écoule pas). Sans effet sur les malédictions, maladies ou états naturels.",
+  "cibles": "1 créature consentante",
+  "portee": "contact",
+  "intensifie": "4e : ajoute Immobilisé, Entravé et Ralenti. 6e : comme 4e, plus Pétrifié. 8e : comme 4e, plus Pétrifié et Étourdi."
+ },
+ "Sure Strike": {
+  "nom": "Coup assuré",
+  "texte": "Votre prochain jet d'attaque de ce tour se lance deux fois, vous gardez le meilleur. Il ignore les malus de circonstance à l'attaque et le test nu dû à une cible Masquée ou Cachée. Ensuite, vous ne pouvez plus en profiter pendant 10 minutes.",
+  "duree": "jusqu'à la fin de votre tour"
+ },
+ "Tailwind": {
+  "nom": "Vent arrière",
+  "texte": "Le vent vous pousse : bonus de statut de +3 m à votre Vitesse.",
+  "duree": "1 heure",
+  "intensifie": "2e : durée 8 heures."
+ },
+ "Tangle Vine": {
+  "nom": "Liane entravante",
+  "texte": "Une liane jaillit vers la cible : attaque de sort contre sa CA. Réussite critique : Immobilisé et malus de circonstance de -3 m à ses Vitesses pendant 1 round. Réussite : seulement le malus de -3 m pendant 1 round. Échec : rien. Elle peut s'Échapper contre votre DD de sort pour s'en libérer.",
+  "cibles": "1 créature",
+  "intensifie": "2e : les effets durent 2 rounds. 4e : 1 minute."
+ },
+ "Telekinetic Hand": {
+  "nom": "Main télékinésique",
+  "texte": "Une main flottante saisit l'objet et le déplace lentement de 6 m dans n'importe quelle direction ; chaque fois que vous maintenez le sort, 6 m de plus. Si l'objet est en l'air quand le sort finit, il tombe.",
+  "cibles": "1 objet sans surveillance d'Encombrement léger au plus",
+  "duree": "maintenu",
+  "intensifie": "3e : objet d'Encombrement 1 au plus. 5e : portée 18 m et Encombrement 1 au plus. 7e : portée 18 m et Encombrement 2 au plus."
+ },
+ "Telekinetic Maneuver": {
+  "nom": "Manœuvre télékinésique",
+  "texte": "Une poussée télékinésique vous permet de Désarmer, Repositionner, Pousser ou faire un Croc-en-jambe à la cible avec un jet d'attaque de sort à la place du test d'Athlétisme.",
+  "cibles": "1 créature"
+ },
+ "Telekinetic Projectile": {
+  "nom": "Projectile télékinétique",
+  "texte": "Vous lancez sur la cible un objet libre à portée (Encombrement 1 au plus) : attaque de sort contre sa CA. Touché : 2d6 dégâts contondants, perforants ou tranchants selon l'objet ; coup critique : le double.",
+  "cibles": "1 créature",
+  "intensifie": "+1 : 1d6 de plus."
+ },
+ "Thunderstrike": {
+  "nom": "Coup de tonnerre",
+  "texte": "Un éclair tonitruant s'abat sur la cible : 1d12 dégâts d'électricité et 1d4 dégâts de son, jet de Réflexes basique. Une cible en armure de métal ou faite de métal a un malus de circonstance de -1 au jet et, si elle est blessée, devient Maladroite 1 pendant 1 round.",
+  "cibles": "1 créature",
+  "intensifie": "+1 : 1d12 d'électricité et 1d4 de son de plus."
+ },
+ "Translate": {
+  "nom": "Traduction",
+  "texte": "La cible comprend le sens d'une langue qu'elle entend ou lit au moment du lancement (pas les codes ni les métaphores obscures). Si plusieurs langues sont en jeu, elle choisit si elle le sait, sinon c'est au hasard.",
+  "cibles": "1 créature",
+  "duree": "1 heure",
+  "intensifie": "3e : elle peut aussi la parler. 4e : jusqu'à 10 cibles, qui peuvent aussi la parler."
+ },
+ "Vampiric Feast": {
+  "nom": "Festin vampirique",
+  "texte": "Votre contact draine la vie : 6d6 dégâts de néant, jet de Vigueur basique. Vous gagnez des PV temporaires égaux à la moitié des dégâts subis par la cible ; ils disparaissent au bout de 1 minute.",
+  "cibles": "1 créature vivante",
+  "portee": "contact",
+  "intensifie": "+1 : 2d6 de plus."
+ },
+ "Ventriloquism": {
+  "nom": "Ventriloquie",
+  "texte": "Votre voix et vos bruits peuvent sembler venir de n'importe quel point à 18 m au plus, et vous changez ce point à volonté. Qui entend le son peut tenter de ne plus y croire.",
+  "duree": "10 minutes",
+  "intensifie": "2e : durée 1 heure ; vous pouvez aussi changer le timbre de votre voix, et il faut d'abord un test de Perception actif ou une interaction pour tenter de démasquer l'illusion."
+ },
+ "Vitality Lash": {
+  "nom": "Fouet de vitalité",
+  "texte": "L'énergie de vie ravage la cible : 2d6 dégâts de vitalité, jet de Vigueur basique. Sur un échec critique, elle est aussi Affaiblie 1 jusqu'au début de votre prochain tour.",
+  "cibles": "1 mort-vivant ou créature soignée par le néant",
+  "intensifie": "+1 : 1d6 de plus."
+ },
+ "Void Warp": {
+  "nom": "Distorsion du néant",
+  "texte": "Le néant ronge la vie de la cible : 2d4 dégâts de néant, jet de Vigueur basique. Sur un échec critique, elle est aussi Affaiblie 1 jusqu'au début de votre prochain tour.",
+  "cibles": "1 créature vivante",
+  "intensifie": "+1 : 1d4 de plus."
+ },
+ "Wall of Thorns": {
+  "nom": "Mur d'épines",
+  "texte": "Un mur de ronces de 1,5 m d'épaisseur, en ligne droite jusqu'à 18 m de long et 3 m de haut, pousse dans un espace dégagé (sinon le sort est perdu). Il donne un abri des deux côtés et ses cases sont un terrain difficile ; chaque action de déplacement qui y entre inflige 3d4 dégâts perforants. Chaque section de 3 m sur 3 m : CA 10, Solidité 10, 20 PV, immunisée aux critiques et aux dégâts de précision.",
+  "duree": "1 minute",
+  "intensifie": "+1 : +5 PV par section et 1d4 perforant de plus."
+ },
+ "Wall of Wind": {
+  "nom": "Mur de vent",
+  "texte": "Un mur de vents tourbillonnants de 1,5 m d'épaisseur, 18 m de long et 9 m de haut, au tracé libre, qui ne gêne pas la vue. Les munitions (flèches, carreaux, billes) ne passent pas ; les armes de jet plus grosses (javelines) ont -2 de circonstance ; les gaz ne passent pas ; c'est un terrain difficile au sol. Une créature qui vole au travers fait un jet de Vigueur. Réussite critique : passage normal. Réussite : passage en terrain difficile. Échec : arrêtée, reste du mouvement perdu. Échec critique : idem, et repoussée de 3 m.",
+  "duree": "1 minute"
+ },
+ "Water Breathing": {
+  "nom": "Respiration aquatique",
+  "texte": "Incantation de 1 minute. Les cibles respirent sous l'eau.",
+  "cibles": "jusqu'à 5 créatures",
+  "duree": "1 heure",
+  "intensifie": "3e : durée 8 heures. 4e : jusqu'aux prochains préparatifs quotidiens."
+ },
+ "Water Walk": {
+  "nom": "Marche sur l'onde",
+  "texte": "La cible marche sur l'eau et les autres liquides sans s'enfoncer ; elle peut plonger si elle le veut, mais nage alors normalement. Elle ne respire pas sous l'eau pour autant.",
+  "cibles": "1 créature",
+  "portee": "contact",
+  "duree": "10 minutes",
+  "intensifie": "4e : portée 9 m, durée 1 heure, jusqu'à 10 cibles."
+ }
+}

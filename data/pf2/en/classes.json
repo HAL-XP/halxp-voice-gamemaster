@@ -1,0 +1,256 @@
+{
+ "Fighter": {
+  "nom": "Fighter",
+  "texte": "The master of weapons and armor, on the front line, who strikes more accurately and more often than anyone else. They play on their three actions per turn: Strike, Raise a Shield, reposition, and punish the enemy who lowers their guard.",
+  "capacites": {
+   "Reactive Strike": {
+    "nom": "Reactive Strike",
+    "niveau": 1,
+    "texte": "Gain the Reactive Strike reaction: when a creature within your reach uses a manipulate or move action, makes a ranged attack, or leaves a square during a move action, make a melee Strike against it, without multiple attack penalty and without counting toward it; on a critical hit against a manipulate action, that action is disrupted."
+   },
+   "Shield Block": {
+    "nom": "Shield Block",
+    "niveau": 1,
+    "texte": "Gain the Shield Block general feat: as a reaction, when you take damage with your shield raised, the shield absorbs an amount equal to its Hardness; the rest is split between you and the shield, which can break."
+   },
+   "Bravery": {
+    "nom": "Bravery",
+    "niveau": 3,
+    "texte": "Will becomes expert; a success on a Will save against a fear effect becomes a critical success, and each time you become frightened, the value is reduced by 1."
+   },
+   "fighter weapon mastery": {
+    "nom": "Fighter Weapon Mastery",
+    "niveau": 5,
+    "texte": "Choose one weapon group: master with the simple and martial weapons and unarmed attacks of that group, expert with its advanced weapons, and access to the critical specialization effects of all weapons you have mastery with."
+   }
+  },
+  "choix": {},
+  "maitrises": "Perception expert. Fortitude expert, Reflex expert, Will trained. Simple weapons, martial weapons and unarmed attacks: expert; advanced weapons: trained. All armor and unarmored defense: trained. Skills: Acrobatics or Athletics of your choice, plus a number of skills equal to 3 + your Intelligence modifier. Fighter class DC: trained. Key attribute: Strength or Dexterity; 10 Hit Points + Constitution per level."
+ },
+ "Cleric": {
+  "nom": "Cleric",
+  "texte": "The servant of a deity chosen by the table, who prepares divine spells every morning and channels healing (or harm) in abundance. Depending on their doctrine, they support the group from afar with magic or fight in armor on the front line.",
+  "capacites": {
+   "deity": {
+    "nom": "Deity",
+    "niveau": 1,
+    "texte": "You serve a deity, invented or chosen with the table: it makes you trained in one skill and with its favored weapon, adds spells to your list, and imposes taboos (anathema) whose violation cuts off divine powers until an atone ritual. Depending on the deity, you can or must be holy or unholy."
+   },
+   "cleric spellcasting": {
+    "nom": "Cleric Spellcasting",
+    "niveau": 1,
+    "texte": "Prepared divine spellcaster, based on Wisdom: at 1st level, every morning, two 1st-rank spells and five cantrips from the common divine list. Cantrips are cast at will and are heightened to a rank equal to half your level, rounded up."
+   },
+   "divine font": {
+    "nom": "Divine Font",
+    "niveau": 1,
+    "texte": "On top of your spell slots, 4 slots of your highest spell rank reserved for heal (or harm, depending on the deity), 5 at 5th level and 6 at 15th level. This choice is permanent."
+   },
+   "doctrine": {
+    "nom": "Doctrine",
+    "niveau": 1,
+    "texte": "Choose cloistered cleric or warpriest, which grants a first benefit at 1st level, then a new one at 3rd level and every 4 levels after that."
+   },
+   "second doctrine": {
+    "nom": "Second Doctrine",
+    "niveau": 3,
+    "texte": "The second benefit of your doctrine: expert Fortitude for the cloistered cleric, trained in martial weapons for the warpriest."
+   },
+   "perception expertise": {
+    "nom": "Perception Expertise",
+    "niveau": 5,
+    "texte": "Perception becomes expert."
+   }
+  },
+  "choix": {
+   "doctrine": {
+    "nom": "Doctrine",
+    "texte": "The path you follow in service to your deity.",
+    "options": {
+     "Cloistered Cleric": {
+      "nom": "Cloistered Cleric",
+      "texte": "The cleric of study and magic, focused on their deity's domains. 1st level: the Domain Initiate cleric feat (one domain spell, a focus pool of 1 Focus Point). Then: expert Fortitude (3rd level), expert spell attack and spell DC (7th), expert in favored weapon, simple weapons and unarmed attacks with the critical specialization of the favored weapon (11th), master spellcasting (15th) then legendary (19th)."
+     },
+     "Warpriest": {
+      "nom": "Warpriest",
+      "texte": "The militant cleric, between spells and combat. 1st level: trained in light and medium armor, expert Fortitude, the Shield Block feat, and Deadly Simplicity if your deity's weapon is simple or an unarmed attack (expert in armor at 13th level with divine defense). Then: trained in martial weapons (3rd level), expert in favored weapon, martial and simple weapons and unarmed attacks with the critical specialization of the favored weapon (7th), expert spellcasting (11th), master Fortitude where a success becomes a critical success (15th), master in favored weapon and spellcasting (19th)."
+     }
+    }
+   },
+   "divine font": {
+    "nom": "Divine Font",
+    "texte": "The kind of spell that fills the font's slots, set by the deity (your choice if it allows both).",
+    "options": {
+     "Healing Font": {
+      "nom": "Healing Font",
+      "texte": "The extra slots can only be used to prepare heal: healing the living and hurting the undead."
+     },
+     "Harmful Font": {
+      "nom": "Harmful Font",
+      "texte": "The extra slots can only be used to prepare harm: hurting the living and healing the undead."
+     }
+    }
+   }
+  },
+  "maitrises": "Perception trained. Fortitude trained, Reflex trained, Will expert. Simple weapons, your deity's favored weapon and unarmed attacks: trained. No armor (except through doctrine), unarmored defense: trained. Skills: Religion, your deity's skill, plus a number of skills equal to 2 + your Intelligence modifier. Divine spells (attack and DC): trained. Key attribute: Wisdom; 8 Hit Points + Constitution per level."
+ },
+ "Rogue": {
+  "nom": "Rogue",
+  "texte": "The ace of skills, stealthy, cunning and mobile, who takes advantage of the smallest gap in an opponent's guard. They try to catch the enemy off-guard (flanked, hidden, feinted) to add their sneak attack dice.",
+  "capacites": {
+   "rogue’s racket": {
+    "nom": "Rogue's Racket",
+    "niveau": 1,
+    "texte": "Choose your way of working: it grants skills, a combat benefit and sometimes a key attribute other than Dexterity."
+   },
+   "sneak attack 1d6": {
+    "nom": "Sneak Attack",
+    "niveau": 1,
+    "texte": "A Strike against an off-guard target, with an agile or finesse melee weapon or unarmed attack, or with a ranged weapon, adds 1d6 precision damage; 2d6 at 5th level, 3d6 at 11th level, 4d6 at 17th level. A thrown melee weapon must also be agile or finesse."
+   },
+   "surprise attack": {
+    "nom": "Surprise Attack",
+    "niveau": 1,
+    "texte": "In the first round, if you roll Deception or Stealth for initiative, creatures that haven't acted yet are off-guard to you."
+   },
+   "Deny advantage": {
+    "nom": "Deny Advantage",
+    "niveau": 3,
+    "texte": "You aren't off-guard to creatures that are hidden, undetected, flanking you or using a surprise attack, if they are your level or lower (they can still help their allies flank)."
+   },
+   "sneak attack 2d6": {
+    "nom": "Sneak Attack 2d6",
+    "niveau": 5,
+    "texte": "Sneak attack increases to 2d6."
+   },
+   "weapon tricks": {
+    "nom": "Weapon Tricks",
+    "niveau": 5,
+    "texte": "Simple weapons, martial weapons and unarmed attacks become expert; a critical success against an off-guard target with an agile or finesse weapon applies the weapon's critical specialization effect."
+   }
+  },
+  "choix": {
+   "racket": {
+    "nom": "Rogue's Racket",
+    "texte": "The rogue's style of work, chosen at 1st level.",
+    "options": {
+     "Mastermind": {
+      "nom": "Mastermind",
+      "texte": "Always ten moves ahead. When you identify a creature with Recall Knowledge, it is off-guard to your attacks until the start of your next turn, and for 1 minute on a critical success. Trained in Society and, of your choice, Arcana, Nature, Occultism or Religion; Intelligence can be your key attribute."
+     },
+     "Ruffian": {
+      "nom": "Ruffian",
+      "texte": "The hard way. Sneak attack works with any weapon, except a simple weapon with a damage die larger than d8 or a martial or advanced weapon with a die larger than d6; with those weapons, a critical hit against an off-guard target applies the critical specialization. Trained in Intimidation and in medium armor (expert then master at the same time as light armor); Strength can be your key attribute."
+     },
+     "Scoundrel": {
+      "nom": "Scoundrel",
+      "texte": "The smooth talker. A successful Feint leaves the target off-guard to your melee attacks until the end of your next turn (to everyone's on a critical success); when you Feint with an agile or finesse melee weapon, a free Step right after. Trained in Deception and Diplomacy; Charisma can be your key attribute."
+     },
+     "Thief": {
+      "nom": "Thief",
+      "texte": "The quiet thief with light weapons. With a finesse melee weapon or unarmed attack, you can add your Dexterity to damage instead of your Strength. Trained in Thievery."
+     }
+    }
+   }
+  },
+  "maitrises": "Perception expert. Fortitude trained, Reflex expert, Will expert. Simple weapons, martial weapons and unarmed attacks: trained. Light armor and unarmored defense: trained. Skills: Stealth, those of your racket, plus a number of skills equal to 7 + your Intelligence modifier. Rogue class DC: trained. Key attribute: Dexterity or the one from your racket; 8 Hit Points + Constitution per level."
+ },
+ "Wizard": {
+  "nom": "Wizard",
+  "texte": "The scholar of arcane magic, who studies their spellbook every morning to prepare the most varied spells in the game. Fragile up close, they turn the tide of a fight with the right spell at the right time, and solve many problems outside combat.",
+  "capacites": {
+   "wizard spellcasting": {
+    "nom": "Wizard Spellcasting",
+    "niveau": 1,
+    "texte": "Prepared arcane spellcaster, based on Intelligence: at 1st level, every morning, two 1st-rank spells and five cantrips from your spellbook, plus one cantrip and one spell per rank from your school's curriculum. The starting spellbook holds 10 cantrips and five 1st-rank spells, plus two 1st-rank spells from your school; you add 2 spells at each level."
+   },
+   "arcane thesis": {
+    "nom": "Arcane Thesis",
+    "niveau": 1,
+    "texte": "The subject of your research, which grants a particular benefit of your choice."
+   },
+   "arcane school": {
+    "nom": "Arcane School",
+    "niveau": 1,
+    "texte": "The school where you studied: it adds spells to your curriculum (and an extra slot per rank for them), plus a focus school spell with 1 Focus Point."
+   },
+   "arcane bond": {
+    "nom": "Arcane Bond",
+    "niveau": 1,
+    "texte": "Every morning, you designate an item you own (wand, ring, staff, weapon...) as your bonded item; once per day, the Drain Bonded Item free action lets you recast during that turn a prepared spell you already cast today, without spending a slot."
+   },
+   "reflex expertise": {
+    "nom": "Reflex Expertise",
+    "niveau": 5,
+    "texte": "Reflex becomes expert."
+   }
+  },
+  "choix": {
+   "arcane school": {
+    "nom": "Arcane School",
+    "texte": "The teaching you received, chosen at 1st level.",
+    "options": {
+     "School of Ars Grammatica": {
+      "nom": "School of Ars Grammatica",
+      "texte": "Runes, words and wards, the foundations of all magic. Curriculum cantrips: message, sigil; 1st-rank spells: command, disguise magic, runic body, runic weapon. School spell: protective wards (+1 status bonus to AC for you and allies in an emanation that grows by 5 feet each time you Sustain it, up to 30 feet)."
+     },
+     "School of Battle Magic": {
+      "nom": "School of Battle Magic",
+      "texte": "Magic in the service of battle, for attack as well as defense. Curriculum cantrips: shield, telekinetic projectile; 1st-rank spells: breathe fire, force barrage, mystic armor. School spell: force bolt (automatically hits one target within 30 feet, 1d4+1 force damage)."
+     },
+     "School of the Boundary": {
+      "nom": "School of the Boundary",
+      "texte": "The forces from beyond the world: spirits, shadows, dimensions and planes. Curriculum cantrips: telekinetic hand, void warp; 1st-rank spells: grim tendrils, phantasmal minion, summon undead. School spell: fortify summoning (+1 status bonus to all checks and DCs, AC included, of a creature you summoned within 30 feet)."
+     },
+     "School of Civic Wizardry": {
+      "nom": "School of Civic Wizardry",
+      "texte": "Magic useful to all: building, finding, getting around town, or demolishing. Curriculum cantrips: prestidigitation, read aura; 1st-rank spells: hydraulic push, pummeling rubble, summon construct. School spell: earthworks (1 to 3 actions, difficult terrain in a burst within 60 feet, larger depending on the actions)."
+     },
+     "School of Mentalism": {
+      "nom": "School of Mentalism",
+      "texte": "The art of deceiving minds through illusions, sensations and memories. Curriculum cantrips: daze, figment; 1st-rank spells: dizzying colors, sleep, sure strike. School spell: charming push (one target within 30 feet, Will save, diverts its hostility)."
+     },
+     "School of Protean Form": {
+      "nom": "School of Protean Form",
+      "texte": "Flesh and living things persuaded to change shape. Curriculum cantrips: gouging claw, tangle vine; 1st-rank spells: jump, pest form, spider sting. School spell: scramble body (one living creature within 30 feet, Fortitude save: sickened 1, or sickened 2 and slowed 1 on a critical failure)."
+     },
+     "School of Unified Magical Theory": {
+      "nom": "School of Unified Magical Theory",
+      "texte": "The free study of the best of every school. No curriculum or school slots; instead, an extra 1st-level wizard feat, one more 1st-rank spell in your spellbook, and Drain Bonded Item once per day for each spell rank you can cast (each time for a spell of that rank). School spell: hand of the apprentice (hurls your held melee weapon at a target up to 500 feet away, spell attack roll)."
+     }
+    }
+   },
+   "arcane thesis": {
+    "nom": "Arcane Thesis",
+    "texte": "The subject of your research, chosen at 1st level.",
+    "options": {
+     "Experimental Spellshaping": {
+      "nom": "Experimental Spellshaping",
+      "texte": "One 1st-level wizard spellshape feat of your choice. From 4th level, at each daily preparation, another wizard spellshape feat of a level up to half your own, usable until your next preparations."
+     },
+     "Improved Familiar Attunement": {
+      "nom": "Improved Familiar Attunement",
+      "texte": "Gain the Familiar wizard feat; the familiar has one extra ability, then one more at 6th, 12th and 18th levels. Your arcane bond goes through it: the Drain Familiar free action replaces Drain Bonded Item and works the same way."
+     },
+     "Spell Blending": {
+      "nom": "Spell Blending",
+      "texte": "During preparations, two slots of the same rank can be traded for a bonus slot up to 2 ranks higher (a rank you can cast, only one bonus per rank, as many trades as you like); you can also trade a single slot for two more cantrips."
+     },
+     "Spell Substitution": {
+      "nom": "Spell Substitution",
+      "texte": "In 10 minutes, you empty a prepared slot to prepare another spell from your spellbook in it; if you are interrupted, the original spell stays prepared."
+     },
+     "Staff Nexus": {
+      "nom": "Staff Nexus",
+      "texte": "You start with a makeshift magical staff holding one cantrip and one 1st-rank spell from your spellbook. During preparations, sacrificing a spell gives it as many charges as its rank (lost after 24 hours); the 1st-rank spell costs 1 charge, the cantrip none. Remade in 1 hour if destroyed, can be merged with another staff; two spells sacrificed at 8th level, three at 16th level."
+     }
+    }
+   },
+   "arcane bond": {
+    "nom": "Arcane Bond",
+    "texte": "Every morning, you designate an item you own (often a wand, ring or staff, but a weapon or anything else works) as your bonded item, which grants the Drain Bonded Item free action."
+   }
+  },
+  "maitrises": "Perception trained. Fortitude trained, Reflex trained, Will expert. Simple weapons and unarmed attacks: trained. No armor, unarmored defense: trained. Skills: Arcana, plus a number of skills equal to 2 + your Intelligence modifier. Arcane spells (attack and DC): trained. Key attribute: Intelligence; 6 Hit Points + Constitution per level."
+ }
+}

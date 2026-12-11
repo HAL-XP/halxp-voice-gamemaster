@@ -1,0 +1,21 @@
+{
+ "accroche": "Vos visages sur toutes les affiches, et une nuit pour arriver avant la voleuse.",
+ "resume": "Le deuxième chapitre de la campagne de la Braise, joué avec les règles de Pathfinder : le Carillon, quartier des horlogers, une vieille maîtresse horlogère qui ne reçoit personne, un atelier plein de pendules qui ne sont pas toutes ce qu'elles semblent, et la plus grande horloge de la ville.",
+ "duree": "Une à deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  1,
+  3
+ ],
+ "ambiance": [
+  "Ville",
+  "Cambriolage",
+  "Campagne"
+ ],
+ "image": "aventure_braise-2-l-atelier-des-mille-tic-tac.jpg",
+ "cadrage": "50% 50%",
+ "systeme": "pf2"
+}

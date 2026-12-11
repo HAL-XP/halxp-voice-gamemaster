@@ -1,0 +1,21 @@
+{
+ "accroche": "Trois nuits que le phare est éteint, et la brume ne se lève plus.",
+ "resume": "La même nuit de brume que l'aventure D&D, jouée avec les règles de Pathfinder : un village de pêcheurs, un phare éteint, une cloche qui sonne seule, et une patronne de taverne trop aimable.",
+ "duree": "Une séance d'environ une heure",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  1,
+  3
+ ],
+ "ambiance": [
+  "Mystère",
+  "Enquête",
+  "Bord de mer"
+ ],
+ "image": "aventure_phare-de-brumesel.jpg",
+ "cadrage": "76% 35%",
+ "systeme": "pf2"
+}

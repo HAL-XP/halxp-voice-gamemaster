@@ -1,0 +1,4698 @@
+{
+ "Animated Broom": {
+  "nom": "Balai animé",
+  "texte": "Un balai ménager doté d'une vie magique, qui défend la pièce qu'il garde en frappant de ses poils et en soulevant des nuages de poussière.",
+  "capacites": {
+   "Construct Armor": {
+    "nom": "Armure de créature artificielle",
+    "texte": "Solidité 2 : chaque coup reçu perd 2 points de dégâts. Dès qu'il tombe sous la moitié de ses PV, ou au premier coup critique encaissé, cette armure se brise : plus de Solidité et sa CA descend à 13."
+   },
+   "Dust": {
+    "nom": "Poussière",
+    "texte": "Qui est touché par les poils fait un jet de Vigueur DD 15 ; en cas d'échec, il passe sa prochaine action à tousser (une seule action, même après plusieurs touches). Sans effet sur qui ne respire pas."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "condamné",
+   "drainé",
+   "fatigué",
+   "soins",
+   "mental",
+   "attaques non létales",
+   "paralysé",
+   "poison",
+   "malade",
+   "esprit",
+   "inconscient",
+   "vitalité",
+   "néant"
+  ],
+  "frappes": {
+   "bristles": {
+    "nom": "poils",
+    "degats": "1d4 contondants plus Poussière",
+    "traits": [
+     "Agile",
+     "Magique",
+     "Finesse"
+    ]
+   }
+  }
+ },
+ "Crawling Hand": {
+  "nom": "Main rampante",
+  "texte": "Une main tranchée, animée par la non-vie, qui file dans l'ombre et bondit à la gorge de sa proie pour l'étrangler et l'empêcher de parler.",
+  "capacites": {
+   "Mark Quarry": {
+    "nom": "Marquer sa proie",
+    "texte": "Ointe d'une goutte du sang de quelqu'un, la main en fait sa proie ; sans proie, elle prend le premier être qu'elle blesse. Contre sa proie : +1 de circonstance en Perception pour la Chercher, en Survie pour la Pister et aux dégâts de ses Frappes."
+   },
+   "Throat Grab": {
+    "nom": "Prise à la gorge",
+    "texte": "1 action. Comme Saisir, mais la main serre la gorge d'un adversaire de taille M ou moins. Tant qu'il reste Agrippé ou Entravé ainsi, toute action qui demande de parler (lancer un sort compris) lui coûte une action de plus."
+   }
+  },
+  "sens": "perception de la vie 9 m, sens des vibrations (imprécis) 9 m",
+  "langues": [
+   "Commun (comprend sans parler)"
+  ],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "paralysé",
+   "poison",
+   "inconscient",
+   "effets visuels"
+  ],
+  "frappes": {
+   "claw": {
+    "nom": "griffe",
+    "degats": "1d4+1 tranchants plus Prise à la gorge",
+    "traits": [
+     "Agile",
+     "Finesse",
+     "allonge 0 m"
+    ]
+   }
+  }
+ },
+ "Eagle": {
+  "nom": "Aigle",
+  "texte": "Un grand rapace qui fond du ciel, bec et serres en avant, puis reprend de la hauteur.",
+  "capacites": {
+   "Eagle Dive": {
+    "nom": "Piqué de l'aigle",
+    "texte": "2 actions. Il Vole en ligne droite jusqu'au double de sa vitesse de vol, en perdant au moins 3 m d'altitude, puis fait une Frappe de serres."
+   }
+  },
+  "sens": "vision nocturne",
+  "langues": [],
+  "frappes": {
+   "beak": {
+    "nom": "bec",
+    "degats": "1d6 perforants",
+    "traits": [
+     "Finesse"
+    ]
+   },
+   "talon": {
+    "nom": "serres",
+    "degats": "1d4 tranchants",
+    "traits": [
+     "Agile",
+     "Finesse"
+    ]
+   }
+  }
+ },
+ "Giant Centipede": {
+  "nom": "Mille-pattes géant",
+  "texte": "Un grand insecte venimeux des égouts et des caves, rapide et discret, qui mord pour injecter un poison de plus en plus handicapant.",
+  "capacites": {
+   "Giant Centipede Venom": {
+    "nom": "Venin de mille-pattes géant",
+    "texte": "Poison, Vigueur DD 14, durée maximale 6 rounds. Stade 1 : 1d4 poison (1 round). Stade 2 : 1d4 poison et Pris au dépourvu (1 round). Stade 3 : 1d4 poison, Maladroit 1 et Fatigué (1 round)."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [],
+  "frappes": {
+   "mandibles": {
+    "nom": "mandibules",
+    "degats": "1d4-1 perforants plus Venin de mille-pattes géant",
+    "traits": [
+     "Finesse"
+    ]
+   }
+  }
+ },
+ "Giant Rat": {
+  "nom": "Rat géant",
+  "texte": "Un rat de la taille d'un chien, vif et sournois, dont la morsure transmet une maladie lente mais mortelle.",
+  "capacites": {
+   "Putrid Plague": {
+    "nom": "Peste putride",
+    "texte": "Maladie, Vigueur DD 14 ; ses états Malade et Inconscient ne baissent ni ne cessent avant la guérison. Stade 1 : porteur sain (1d4 heures). Stade 2 : Malade 1 (1 jour). Stade 3 : Malade 1 et Ralenti 1 (1 jour). Stade 4 : Inconscient (1 jour). Stade 5 : mort."
+   }
+  },
+  "sens": "vision nocturne, odorat (imprécis) 9 m",
+  "langues": [],
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "1d6+1 perforants plus Peste putride",
+    "traits": [
+     "Agile",
+     "Finesse"
+    ]
+   }
+  }
+ },
+ "Goblin Warrior": {
+  "nom": "Guerrier gobelin",
+  "texte": "Un petit gobelin teigneux armé d'une lame recourbée et d'un arc court ; il harcèle en groupe et se faufile entre ses alliés.",
+  "capacites": {
+   "Goblin Scuttle": {
+    "nom": "Détalage gobelin",
+    "texte": "Réaction. Quand un allié gobelin finit une action de déplacement à côté du guerrier, celui-ci fait un Pas."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "Gobelin"
+  ],
+  "frappes": {
+   "dogslicer": {
+    "nom": "tranche-chien",
+    "degats": "1d6 tranchants",
+    "traits": [
+     "Agile",
+     "Traître",
+     "Finesse"
+    ]
+   },
+   "shortbow": {
+    "nom": "arc court",
+    "degats": "1d6 perforants",
+    "traits": [
+     "Meurtrier d10",
+     "facteur de portée 18 m",
+     "rechargement 0"
+    ]
+   }
+  }
+ },
+ "Guard Dog": {
+  "nom": "Chien de garde",
+  "texte": "Un molosse dressé à garder, qui flaire les intrus et attaque en meute.",
+  "capacites": {
+   "Pack Attack": {
+    "nom": "Attaque en meute",
+    "texte": "Ses Frappes infligent 1d4 dégâts en plus contre un adversaire à portée d'allonge d'au moins deux de ses alliés."
+   }
+  },
+  "sens": "vision nocturne, odorat (imprécis) 9 m",
+  "langues": [],
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "1d4+1 perforants",
+    "traits": []
+   }
+  }
+ },
+ "Kobold Warrior": {
+  "nom": "Guerrier kobold",
+  "texte": "Un petit reptile humanoïde rusé qui frappe à la lance ou à la fronde puis se dégage d'un bond ; redoutable contre un adversaire pris au dépourvu.",
+  "capacites": {
+   "Scamper": {
+    "nom": "Détaler",
+    "texte": "1 action, s'il est adjacent à un ennemi. Il fait une Marche rapide égale à sa vitesse +1,5 m, avec +2 de circonstance à la CA contre les réactions provoquées ; il doit finir sur une case sans ennemi adjacent."
+   },
+   "Sneak Attack": {
+    "nom": "Attaque sournoise",
+    "texte": "+1d4 dégâts de précision contre un adversaire Pris au dépourvu."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "Commun des profondeurs"
+  ],
+  "frappes": {
+   "spear": {
+    "nom": "lance",
+    "degats": "1d6+1 perforants",
+    "traits": [
+     "lancer 6 m (au jet)"
+    ]
+   },
+   "sling": {
+    "nom": "fronde",
+    "degats": "1d4 contondants",
+    "traits": [
+     "Propulsif",
+     "facteur de portée 15 m",
+     "rechargement 1"
+    ]
+   }
+  }
+ },
+ "Skeleton Guard": {
+  "nom": "Garde squelette",
+  "texte": "Un squelette sans esprit relevé pour monter la garde, qui obéit aux ordres reçus au cimeterre ou à l'arc ; les armes tranchantes et perçantes l'abîment peu.",
+  "sens": "vision dans le noir",
+  "langues": [],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "mental",
+   "paralysé",
+   "poison",
+   "inconscient"
+  ],
+  "frappes": {
+   "scimitar": {
+    "nom": "cimeterre",
+    "degats": "1d6+2 tranchants",
+    "traits": [
+     "Puissant",
+     "Balayage"
+    ]
+   },
+   "claw": {
+    "nom": "griffe",
+    "degats": "1d4+2 tranchants",
+    "traits": [
+     "Agile",
+     "Finesse"
+    ]
+   },
+   "shortbow": {
+    "nom": "arc court",
+    "degats": "1d6 perforants",
+    "traits": [
+     "Meurtrier d10",
+     "facteur de portée 18 m",
+     "rechargement 0"
+    ]
+   }
+  }
+ },
+ "Sprite": {
+  "nom": "Lutin lumineux",
+  "texte": "Une minuscule fée ailée qui brille comme une torche ; elle pique de sa rapière enflammée, lance des étincelles et éblouit de ses sorts. Craint le fer froid.",
+  "capacites": {
+   "Luminous Fire": {
+    "nom": "Feu lumineux",
+    "texte": "Il éclaire comme une torche. Une action de concentration lui suffit pour l'éteindre, la rallumer ou en changer la couleur. Éteint, ses Frappes ne font plus de feu et il perd l'étincelle lumineuse."
+   }
+  },
+  "sens": "vision nocturne",
+  "langues": [
+   "Commun",
+   "Féerique"
+  ],
+  "sorts": {
+   "Dizzying Colors": "Couleurs étourdissantes",
+   "Daze": "Hébétement",
+   "Detect Magic": "Détection de la magie",
+   "Light": "Lumière"
+  },
+  "frappes": {
+   "rapier": {
+    "nom": "rapière",
+    "degats": "1d6-3 perforants plus 1 feu",
+    "traits": [
+     "Meurtrier d8",
+     "Désarmer",
+     "Finesse",
+     "Feu",
+     "Magique",
+     "allonge 0 m"
+    ]
+   },
+   "luminous spark": {
+    "nom": "étincelle lumineuse",
+    "degats": "1d4 feu",
+    "traits": [
+     "Feu",
+     "Lumière",
+     "portée 6 m"
+    ]
+   }
+  }
+ },
+ "Viper": {
+  "nom": "Vipère",
+  "texte": "Un serpent venimeux qui mord puis se glisse hors de portée dès qu'on l'approche.",
+  "capacites": {
+   "Slink": {
+    "nom": "Se faufiler",
+    "texte": "Réaction, quand quelqu'un finit son déplacement à côté d'elle ou dans sa case. Elle se déplace (marche, escalade ou nage) de 3 m au plus, sans provoquer de réaction, et doit finir à plus de 1,5 m de tout ennemi."
+   },
+   "Viper Venom": {
+    "nom": "Venin de vipère",
+    "texte": "Poison, Vigueur DD 16, durée maximale 4 rounds. Stade 1 : 1d8 poison (1 round)."
+   }
+  },
+  "sens": "vision nocturne, odorat (imprécis) 9 m",
+  "langues": [],
+  "frappes": {
+   "fangs": {
+    "nom": "crochets",
+    "degats": "1d8-3 perforants plus Venin de vipère",
+    "traits": [
+     "Agile",
+     "Finesse",
+     "allonge 0 m"
+    ]
+   }
+  }
+ },
+ "Zombie Shambler": {
+  "nom": "Zombi traînard",
+  "texte": "Un cadavre lent et sans esprit qui agrippe sa victime de ses poings puis la mord. Il craint les lames et l'énergie vitale.",
+  "capacites": {
+   "Slow": {
+    "nom": "Lent",
+    "texte": "Il est Ralenti 1 en permanence et ne peut pas utiliser de réaction."
+   },
+   "Zombie Bite": {
+    "nom": "Morsure de zombi",
+    "texte": "1 action, s'il tient un adversaire Agrippé ou Entravé : Frappe de mâchoires à +7 contre lui, 1d8+3 perforants."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "mental",
+   "paralysé",
+   "poison",
+   "inconscient"
+  ],
+  "frappes": {
+   "fist": {
+    "nom": "poing",
+    "degats": "1d6+3 contondants plus Saisir",
+    "traits": []
+   }
+  }
+ },
+ "Homunculus": {
+  "nom": "Homoncule",
+  "texte": "Une petite créature artificielle façonnée par un lanceur de sorts, reliée par l'esprit à son maître, qui mord pour empoisonner.",
+  "capacites": {
+   "Master Link": {
+    "nom": "Lien avec le maître",
+    "texte": "Muet, il partage par télépathie tout ce qu'il sait et entend avec son créateur jusqu'à 450 m. S'il est détruit, le maître subit 2d10 dégâts mentaux ; si le maître meurt, l'homoncule perd l'esprit et attaque quiconque approche de son repaire."
+   },
+   "Homunculus Poison": {
+    "nom": "Poison d'homoncule",
+    "texte": "Une seule dose, rechargée par une action Interagir. Poison, Vigueur DD 15, durée maximale 6 rounds. Stade 1 : 1d6 poison et Affaibli 1 (1 round)."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun (comprend sans parler)",
+   "lien avec le maître"
+  ],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "condamné",
+   "drainé",
+   "fatigué",
+   "soins",
+   "attaques non létales",
+   "paralysé",
+   "poison",
+   "malade",
+   "esprit",
+   "inconscient",
+   "vitalité",
+   "néant"
+  ],
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "1d4 perforants plus Poison d'homoncule",
+    "traits": [
+     "Finesse",
+     "Magique",
+     "allonge 0 m"
+    ]
+   }
+  }
+ },
+ "Leaf Leshy": {
+  "nom": "Léchi feuillu",
+  "texte": "Un petit esprit végétal à tête de feuilles qui plane d'arbre en arbre, pique à la longue lance et jette des cosses qui éclatent en assourdissant. Craint le feu.",
+  "capacites": {
+   "Verdant Burst": {
+    "nom": "Éclat de verdure",
+    "texte": "À sa mort, une onde vitale rend 1d4 PV à chaque plante dans une émanation de 9 m, qui se couvre de jeunes arbres (terrain difficile). Si le lieu ne leur convient pas, ils fanent en 24 heures."
+   },
+   "Change Shape": {
+    "nom": "Changer de forme",
+    "texte": "1 action. Il prend l'apparence d'un petit arbre (taille P), comme le sort Fusion avec les plantes."
+   },
+   "Deafening Blow": {
+    "nom": "Coup assourdissant",
+    "texte": "Quand sa cosse touche, elle éclate : Vigueur DD 16. Réussite critique : rien, immunisé 24 heures. Réussite : rien. Échec : Assourdi 1 round. Échec critique : Assourdi 1 minute."
+   },
+   "Glide": {
+    "nom": "Planer",
+    "texte": "1 action. Il descend de 1,5 m et avance de 7,5 m au plus ; tant qu'il plane au moins une action par round, il reste en l'air. Il compte toute chute comme 6 m plus courte."
+   }
+  },
+  "sens": "vision nocturne",
+  "langues": [
+   "Commun",
+   "Féerique",
+   "Parler avec les plantes (arbres seulement)"
+  ],
+  "sorts": {
+   "Speak with Plants": "Communication avec les plantes"
+  },
+  "frappes": {
+   "longspear": {
+    "nom": "pique",
+    "degats": "1d8-1 perforants",
+    "traits": [
+     "allonge 3 m"
+    ]
+   },
+   "seedpod": {
+    "nom": "cosse",
+    "degats": "1d6 contondants plus Coup assourdissant",
+    "traits": [
+     "facteur de portée 9 m"
+    ]
+   }
+  }
+ },
+ "Orc Scrapper": {
+  "nom": "Bagarreur orque",
+  "texte": "Un jeune orque costaud qui cogne au poing-dague et refuse de tomber tant qu'il lui reste un souffle.",
+  "capacites": {
+   "Ferocity": {
+    "nom": "Férocité",
+    "texte": "Réaction, quand il tombe à 0 PV : il reste debout à 1 PV et sa valeur de Blessé augmente de 1. À Blessé 3, il ne peut plus l'utiliser."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "Orque"
+  ],
+  "frappes": {
+   "orc knuckle dagger": {
+    "nom": "dague à poing orque",
+    "degats": "1d6+3 perforants",
+    "traits": [
+     "Agile",
+     "Désarmer"
+    ]
+   },
+   "fist": {
+    "nom": "poing",
+    "degats": "1d4+3 contondants",
+    "traits": [
+     "Agile",
+     "Non-mortel"
+    ]
+   },
+   "javelin": {
+    "nom": "javeline",
+    "degats": "1d6+3 perforants",
+    "traits": [
+     "Lancé 9 m"
+    ]
+   }
+  }
+ },
+ "Riding Pony": {
+  "nom": "Poney de selle",
+  "texte": "Un petit cheval robuste, monture des cavaliers de petite taille ; il rue pour se débarrasser d'un cavalier indésirable.",
+  "capacites": {
+   "Buck": {
+    "nom": "Ruade",
+    "texte": "Réaction, quand quelqu'un le monte ou lui donne un ordre (Diriger un animal) en selle ; il l'épargne d'ordinaire s'il lui fait confiance, sauf s'il est effrayé ou maltraité. Ce cavalier fait un jet de Réflexes DD 15 ou tombe À terre ; sur un échec critique, il subit aussi 1d6 contondants en plus des dégâts de chute."
+   },
+   "Gallop": {
+    "nom": "Galop",
+    "texte": "2 actions. Il fait deux Marches rapides avec +3 m de circonstance à sa vitesse."
+   }
+  },
+  "sens": "vision nocturne, odorat (imprécis) 9 m",
+  "langues": [],
+  "frappes": {
+   "hoof": {
+    "nom": "sabot",
+    "degats": "1d4+3 contondants",
+    "traits": []
+   }
+  }
+ },
+ "Spider Swarm": {
+  "nom": "Nuée d'araignées",
+  "texte": "Des centaines d'araignées qui couvrent le sol et grimpent sur leurs victimes ; les coups d'arme y font peu, le feu et les effets de zone beaucoup.",
+  "capacites": {
+   "Web Sense": {
+    "nom": "Sens de la toile",
+    "texte": "Elle sent, de façon imprécise, quiconque touche sa toile."
+   },
+   "Swarming Bites": {
+    "nom": "Morsures de nuée",
+    "texte": "1 action. Chaque ennemi dans son espace subit 1d4 perforants (Réflexes basique DD 14) ; en cas d'échec, il est exposé au venin de la nuée."
+   },
+   "Spider Swarm Venom": {
+    "nom": "Venin de nuée d'araignées",
+    "texte": "Poison, Vigueur DD 14, durée maximale 4 rounds. Stade 1 : 1 poison et Affaibli 1 (1 round). Stade 2 : 1d4 poison et Affaibli 1 (1 round)."
+   }
+  },
+  "sens": "vision dans le noir, sens de la toile",
+  "langues": [],
+  "immunites": [
+   "Agrippé",
+   "précision",
+   "À terre",
+   "Entravé",
+   "esprit de nuée"
+  ]
+ },
+ "Dwarf Warrior": {
+  "nom": "Guerrier nain",
+  "texte": "Un nain en demi-plate, marteau de guerre et bouclier en main, qui avance à l'abri de son écu et garde son sang-froid face au danger.",
+  "capacites": {
+   "Shield Block": {
+    "nom": "Blocage au bouclier",
+    "texte": "Réaction, quand un coup physique le touche alors que son bouclier est levé. Le bouclier absorbe 5 dégâts (sa Solidité) ; lui et le bouclier se partagent le reste."
+   },
+   "Dwarven Doughtiness": {
+    "nom": "Ténacité naine",
+    "texte": "À la fin de son tour, son état Effrayé baisse de 2 au lieu de 1."
+   },
+   "Shielded Charge": {
+    "nom": "Charge au bouclier",
+    "texte": "2 actions. Il Lève son bouclier et fait deux Marches rapides."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "Nain"
+  ],
+  "frappes": {
+   "warhammer": {
+    "nom": "marteau de guerre",
+    "degats": "1d8+2 contondants",
+    "traits": [
+     "Pousser"
+    ]
+   },
+   "clan dagger": {
+    "nom": "dague de clan",
+    "degats": "1d4+2 perforants",
+    "traits": [
+     "Agile",
+     "Parade",
+     "Polyvalent C"
+    ]
+   }
+  }
+ },
+ "Elf Ranger": {
+  "nom": "Rôdeur elfe",
+  "texte": "Un éclaireur elfe agile qui file à travers bois sans gêne et décoche deux flèches à la fois.",
+  "capacites": {
+   "Double Shot": {
+    "nom": "Tir double",
+    "texte": "1 action. Deux Frappes à l'arc court contre deux cibles différentes dans le premier facteur de portée, chacune à son malus d'attaques multiples actuel et -2."
+   },
+   "Elf Step": {
+    "nom": "Pas elfique",
+    "texte": "1 action. Il fait deux Pas."
+   },
+   "Unimpeded Journey": {
+    "nom": "Voyage sans entrave",
+    "texte": "Il ignore le terrain difficile."
+   }
+  },
+  "sens": "vision nocturne",
+  "langues": [
+   "Commun",
+   "Elfique"
+  ],
+  "frappes": {
+   "dagger": {
+    "nom": "dague",
+    "degats": "1d4+2 perforants",
+    "traits": [
+     "Agile",
+     "Finesse",
+     "Polyvalent T",
+     "Lancé 3 m (au jet)"
+    ]
+   },
+   "shortbow": {
+    "nom": "arc court",
+    "degats": "1d6+2 perforants",
+    "traits": [
+     "Meurtrier d8",
+     "facteur de portée 18 m"
+    ]
+   }
+  }
+ },
+ "Fire Scamp": {
+  "nom": "Diablotin de feu",
+  "texte": "Un petit esprit élémentaire de flammes, farceur et nerveux, qui mord, souffle un cône de feu et se régénère au contact des flammes. Craint le froid.",
+  "capacites": {
+   "Smoke Vision": {
+    "nom": "Vision dans la fumée",
+    "texte": "La fumée ne le rend jamais Masqué à ses yeux."
+   },
+   "Flame Breath": {
+    "nom": "Souffle de flammes",
+    "texte": "2 actions. Cône de 4,5 m : 2d4 feu (Réflexes basique DD 17), plus 1d4 feu persistant en cas d'échec. Il doit attendre 1d4 rounds avant de recommencer."
+   }
+  },
+  "sens": "vision dans le noir, vision dans la fumée",
+  "langues": [
+   "Pyrique"
+  ],
+  "immunites": [
+   "saignement",
+   "feu",
+   "paralysé",
+   "poison",
+   "sommeil"
+  ],
+  "sorts": {
+   "Daze": "Hébétement",
+   "Ignition": "Embrasement",
+   "Light": "Lumière"
+  },
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "1d6 perforants et 1d4 feu",
+    "traits": [
+     "Finesse"
+    ]
+   }
+  }
+ },
+ "Ghoul Stalker": {
+  "nom": "Goule rôdeuse",
+  "texte": "Un mort-vivant affamé qui hante les cimetières ; il bondit, griffe pour agripper et se repaît des cadavres frais pour se soigner. Son odeur donne la nausée.",
+  "capacites": {
+   "Stench": {
+    "nom": "Puanteur",
+    "texte": "Aura olfactive de 3 m, Vigueur DD 14 en y entrant ou en y commençant son tour. Échec : Malade 1 ; échec critique : en plus Ralenti 1 tant qu'on reste Malade. Une réussite, ou la fin de l'état Malade, immunise 1 minute contre toutes les puanteurs."
+   },
+   "Consume Flesh": {
+    "nom": "Dévorer la chair",
+    "texte": "1 action, à côté d'un cadavre mort depuis moins d'une heure : elle en arrache un morceau et regagne 1d6 PV (une fois par cadavre)."
+   },
+   "Ghoul Whispers": {
+    "nom": "Murmures de goule",
+    "texte": "1 action, auditif et occulte, si un être Agrippé, Paralysé, Entravé ou Inconscient est à son allonge : elle lui souffle des envies immondes et il fait un jet de Volonté DD 17 contre la malédiction Faim interdite. Stade 1 : porteur sans effet (1 jour). Stades 2 et 3 : 2d6 dégâts de néant et Malade 1 jusqu'à manger de la viande crue (1 jour). Stade 4 : pareil, mais s'il a mangé de la viande crue dans les 24 heures, 4d6 néant et Malade 2 jusqu'à en remanger. Stade 5 : s'il en a mangé dans les 24 heures, il meurt et se relève en goule, sinon il revient au stade 4. Malade ou non, il peut toujours manger et boire."
+   },
+   "Grave Knowledge": {
+    "nom": "Savoir d'outre-tombe",
+    "texte": "Une fois par heure, elle puise dans le savoir d'un être dévoré ces 7 derniers jours : test d'une compétence où il était formé, à +7, au rythme habituel. Ou bien elle apprend d'office un fait précis qu'il savait (une cachette, un nom), une seule fois par être dévoré."
+   },
+   "Swift Leap": {
+    "nom": "Bond vif",
+    "texte": "1 action. Elle Saute jusqu'à la moitié de sa vitesse ; ce mouvement ne provoque pas de réaction."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "langue des morts"
+  ],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "paralysé",
+   "poison",
+   "inconscient"
+  ],
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "1d8+1 perforants",
+    "traits": [
+     "Finesse"
+    ]
+   },
+   "claw": {
+    "nom": "griffe",
+    "degats": "1d6+1 tranchants plus Saisir",
+    "traits": [
+     "Agile",
+     "Finesse"
+    ]
+   }
+  }
+ },
+ "Gnome Bard": {
+  "nom": "Barde gnome",
+  "texte": "Un gnome musicien qui soutient ses alliés par ses chants, enchante ou commande ses ennemis et les fait danser malgré eux ; il se téléporte d'un pas quand un coup arrive.",
+  "capacites": {
+   "Gnomish Shift": {
+    "nom": "Glissement gnome",
+    "texte": "Réaction, quand il va subir des dégâts : il gagne résistance 2 contre ces dégâts et se téléporte sur une case adjacente."
+   },
+   "Do a Jig": {
+    "nom": "Gigue forcée",
+    "texte": "1 action, mental, incapacitant. Un air entraînant vise un être à 9 m au plus : Volonté DD 19. Réussite : rien. Échec : il perd 1 action à danser à son prochain tour. Échec critique : il en perd 2."
+   }
+  },
+  "sens": "vision nocturne",
+  "langues": [
+   "Commun",
+   "Féerique",
+   "Gnome"
+  ],
+  "sorts": {
+   "Charm": "Charme",
+   "Command": "Injonction",
+   "Courageous Anthem": "Hymne de courage",
+   "Daze": "Hébétement",
+   "Figment": "Chimère",
+   "Message": "Message",
+   "Prestidigitation": "Prestidigitation",
+   "Summon Instrument": "Invocation d'instrument"
+  },
+  "frappes": {
+   "dagger": {
+    "nom": "dague",
+    "degats": "1d4+2 perforants",
+    "traits": [
+     "Agile",
+     "Finesse",
+     "Lancé 3 m",
+     "Polyvalent T"
+    ]
+   },
+   "sling": {
+    "nom": "fronde",
+    "degats": "1d6+1 contondants",
+    "traits": [
+     "Propulsif",
+     "facteur de portée 15 m",
+     "rechargement 1"
+    ]
+   }
+  }
+ },
+ "Goblin Commando": {
+  "nom": "Commando gobelin",
+  "texte": "Un gobelin aguerri armé d'une hache d'hast à longue allonge, qui fauche les jambes et accompagne les raids montés.",
+  "capacites": {
+   "Goblin Scuttle": {
+    "nom": "Détalage gobelin",
+    "texte": "Réaction. Quand un allié gobelin finit une action de déplacement à côté de lui, il fait un Pas."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "Gobelin"
+  ],
+  "frappes": {
+   "horsechopper": {
+    "nom": "coupe-cheval",
+    "degats": "1d8+3 tranchants",
+    "traits": [
+     "allonge 3 m",
+     "Croc-en-jambe",
+     "Polyvalent P"
+    ]
+   },
+   "shortbow": {
+    "nom": "arc court",
+    "degats": "1d6 perforants",
+    "traits": [
+     "Meurtrier d10",
+     "facteur de portée 18 m",
+     "rechargement 0"
+    ]
+   }
+  }
+ },
+ "Goblin Dog": {
+  "nom": "Chien gobelin",
+  "texte": "Un gros rongeur galeux que les gobelins montent comme un chien ; sa morsure et ses squames transmettent une vilaine gale.",
+  "capacites": {
+   "Irritating Dander": {
+    "nom": "Squames irritantes",
+    "texte": "Quiconque le touche (attaque à mains nues, tentative de Saisir ou autre contact) est exposé à la gale gobeline."
+   },
+   "Buck": {
+    "nom": "Ruade",
+    "texte": "Réaction, quand quelqu'un le monte ou lui donne un ordre (Diriger un animal) en selle ; il l'épargne d'ordinaire s'il lui fait confiance, sauf s'il est effrayé ou maltraité. Ce cavalier fait un jet de Réflexes DD 17 ou tombe À terre ; sur un échec critique, il subit aussi 1d6 contondants en plus des dégâts de chute."
+   },
+   "Juke": {
+    "nom": "Esquive",
+    "texte": "Réaction, monté, quand son cavalier lui donne un ordre : il fait un Pas avant d'obéir."
+   },
+   "Goblin Pox": {
+    "nom": "Gale gobeline",
+    "texte": "Maladie, Vigueur DD 17 ; gobelins et chiens gobelins y sont immunisés. Stade 1 : Malade 1 (1 round). Stade 2 : Malade 1 et Ralenti 1 (1 round). Stade 3 : Malade 2, qui ne peut pas descendre sous 1 (1 jour)."
+   },
+   "Scratch": {
+    "nom": "Se gratter",
+    "texte": "2 actions. Il se gratte furieusement et expose à la gale gobeline tous ceux qui lui sont adjacents."
+   }
+  },
+  "sens": "vision nocturne, odorat (imprécis) 9 m",
+  "langues": [],
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "1d6+3 perforants plus Gale gobeline",
+    "traits": []
+   }
+  }
+ },
+ "Goblin Pyro": {
+  "nom": "Pyromane gobelin",
+  "texte": "Un gobelin fasciné par le feu, torche à la main, qui crache des flammes, graisse le sol et embrase tout ce qu'il peut.",
+  "capacites": {
+   "Goblin Scuttle": {
+    "nom": "Détalage gobelin",
+    "texte": "Réaction. Quand un allié gobelin finit une action de déplacement à côté de lui, il fait un Pas."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "Gobelin"
+  ],
+  "sorts": {
+   "Breathe Fire": "Souffle de feu",
+   "Grease": "Graisse",
+   "Ignition": "Embrasement",
+   "Light": "Lumière",
+   "Tangle Vine": "Liane entravante",
+   "Telekinetic Hand": "Main télékinésique"
+  },
+  "frappes": {
+   "torch": {
+    "nom": "torche",
+    "degats": "1d4 contondants plus 1 feu",
+    "traits": [
+     "Feu"
+    ]
+   }
+  }
+ },
+ "Goblin War Chanter": {
+  "nom": "Chantre de guerre gobelin",
+  "texte": "Un gobelin braillard qui galvanise sa bande par ses chants et assomme les ennemis de refrains idiots qui les déconcentrent.",
+  "capacites": {
+   "Goblin Scuttle": {
+    "nom": "Détalage gobelin",
+    "texte": "Réaction. Quand un allié gobelin finit une action de déplacement à côté de lui, il fait un Pas."
+   },
+   "Goblin Song": {
+    "nom": "Chanson gobeline",
+    "texte": "1 action. Test de Représentation contre le DD de Volonté de deux ennemis au plus à 9 m. Réussite critique : -1 de statut en Perception et Volonté pendant 1 minute. Réussite : idem pendant 1 round. Échec critique : la cible y est immunisée 1 heure."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "Gobelin"
+  ],
+  "sorts": {
+   "Bless": "Bénédiction",
+   "Soothe": "Apaisement",
+   "Figment": "Chimère",
+   "Courageous Anthem": "Hymne de courage",
+   "Message": "Message",
+   "Telekinetic Hand": "Main télékinésique",
+   "Telekinetic Projectile": "Projectile télékinésique"
+  },
+  "frappes": {
+   "dogslicer": {
+    "nom": "tranche-chien",
+    "degats": "1d6+2 tranchants",
+    "traits": [
+     "Agile",
+     "Traître",
+     "Finesse"
+    ]
+   },
+   "shortbow": {
+    "nom": "arc court",
+    "degats": "1d6 perforants",
+    "traits": [
+     "Meurtrier d10",
+     "facteur de portée 18 m",
+     "rechargement 0"
+    ]
+   }
+  }
+ },
+ "Halfling Troublemaker": {
+  "nom": "Fauteur de troubles halfelin",
+  "texte": "Un petit filou vif qui lance ses fourchettes, éblouit d'œufs de peinture et frappe en traître ceux qui ne le voient pas venir.",
+  "capacites": {
+   "Graffiti Egg": {
+    "nom": "Œuf à graffiti",
+    "texte": "1 action. Il jette un œuf plein de peinture et de paillettes sur un être à 9 m au plus : Réflexes DD 17 ou Ébloui 1 round (1 minute sur un échec critique)."
+   },
+   "Keen Eyes": {
+    "nom": "Yeux perçants",
+    "texte": "+2 de circonstance pour Chercher des êtres cachés ou non détectés à 9 m. Contre une cible Masquée, son test nu est DD 3 ; contre une cible Cachée, DD 9."
+   },
+   "Sneak Attack": {
+    "nom": "Attaque sournoise",
+    "texte": "+1d6 dégâts de précision contre un adversaire Pris au dépourvu."
+   }
+  },
+  "langues": [
+   "Commun",
+   "Halfelin"
+  ],
+  "frappes": {
+   "filcher's fork": {
+    "nom": "fourchette de chapardeur",
+    "degats": "1d4+1 perforants",
+    "traits": [
+     "Agile",
+     "Traître",
+     "Meurtrier d6",
+     "Finesse",
+     "Lancé 6 m"
+    ]
+   }
+  }
+ },
+ "Hobgoblin Soldier": {
+  "nom": "Soldat hobgobelin",
+  "texte": "Un soldat discipliné à l'épée longue et au bouclier, qui se bat en rang serré et punit ceux qui baissent leur garde.",
+  "capacites": {
+   "Formation": {
+    "nom": "Formation",
+    "texte": "Adjacent à au moins deux alliés, il gagne +1 de circonstance à la CA et aux jets de sauvegarde, +2 en Réflexes contre les effets de zone."
+   },
+   "Reactive Strike": {
+    "nom": "Attaque réactive",
+    "texte": "Réaction, quand un ennemi à son allonge fait une action de manipulation ou de déplacement, une attaque à distance, ou quitte une case en se déplaçant : Frappe au corps à corps contre lui ; un critique interrompt l'action de manipulation. Cette Frappe n'entre pas dans le malus d'attaques multiples."
+   },
+   "Shield Block": {
+    "nom": "Blocage au bouclier",
+    "texte": "Réaction, quand un coup physique le touche bouclier levé : le bouclier absorbe 3 dégâts (sa Solidité), lui et le bouclier se partagent le reste."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "Gobelin"
+  ],
+  "frappes": {
+   "longsword": {
+    "nom": "épée longue",
+    "degats": "1d8+3 tranchants",
+    "traits": [
+     "Polyvalent P"
+    ]
+   },
+   "shortbow": {
+    "nom": "arc court",
+    "degats": "1d6 perforants",
+    "traits": [
+     "Meurtrier d10",
+     "facteur de portée 18 m",
+     "rechargement 0"
+    ]
+   }
+  }
+ },
+ "Hunting Spider": {
+  "nom": "Araignée chasseresse",
+  "texte": "Une grande araignée qui guette sur sa toile, descend au bout d'un fil, englue ses proies à distance et les mord d'un venin qui les rend lentes et vulnérables.",
+  "capacites": {
+   "Web Sense": {
+    "nom": "Sens de la toile",
+    "texte": "Elle sent, de façon imprécise, quiconque touche sa toile."
+   },
+   "Spring Upon Prey": {
+    "nom": "Bondir sur la proie",
+    "texte": "Réaction, avant le jet d'initiative, quand quelqu'un touche sa toile pendant qu'elle y est : elle le repère d'office et fait une Marche rapide, une Escalade ou Descend sur un fil avant l'initiative."
+   },
+   "Descend on a Web": {
+    "nom": "Descendre sur un fil",
+    "texte": "1 action. Elle descend à la verticale jusqu'à 12 m, suspendue à un fil, sans dégâts de chute. Couper le fil (CA 20, Solidité 3, 5 PV) la fait tomber."
+   },
+   "Hunting Spider Venom": {
+    "nom": "Venin d'araignée chasseresse",
+    "texte": "Poison, Vigueur DD 16, durée maximale 6 rounds. Stade 1 : 1d4 poison et Pris au dépourvu (1 round). Stade 2 : 1d6 poison, Maladroit 1, Pris au dépourvu (1 round). Stade 3 : 1d6 poison, Maladroit 2, Pris au dépourvu (1 round)."
+   },
+   "Web Trap": {
+    "nom": "Piège de toile",
+    "texte": "Touché par la toile, on est Immobilisé et collé à la surface la plus proche jusqu'à S'échapper (DD 17)."
+   }
+  },
+  "sens": "vision dans le noir, sens de la toile",
+  "langues": [],
+  "frappes": {
+   "fangs": {
+    "nom": "crochets",
+    "degats": "1d6+2 perforants plus Venin d'araignée chasseresse",
+    "traits": [
+     "Finesse"
+    ]
+   },
+   "web": {
+    "nom": "toile",
+    "degats": "Piège de toile",
+    "traits": [
+     "facteur de portée 9 m"
+    ]
+   }
+  }
+ },
+ "Imp": {
+  "nom": "Diablotin",
+  "texte": "Un petit fiélon ailé, tentateur et lâche, qui pique d'un dard venimeux, se rend invisible, se change en animal et propose des marchés truqués. Craint le sacré.",
+  "capacites": {
+   "Change Shape": {
+    "nom": "Changer de forme",
+    "texte": "1 action. Il prend l'aspect d'un animal de taille M ou moins : il en prend les sens et les vitesses, perd ses sens, sorts innés et actions spéciales, garde ses chiffres d'attaque et peut encore parler, mais son dard n'empoisonne plus."
+   },
+   "Fiendish Healing": {
+    "nom": "Guérison infernale",
+    "texte": "1 action, une fois par round : il regagne 1d6 PV."
+   },
+   "Fiendish Temptation": {
+    "nom": "Tentation infernale",
+    "texte": "1 action, une fois par jour. Il offre un pacte à un non-fiélon à 4,5 m : s'il accepte, pendant 1 heure il peut une fois lancer deux fois un jet d'attaque ou de sauvegarde et garder le meilleur. S'il meurt pendant ce temps, le diablotin dispose de son âme et seule une magie comme un souhait peut le ramener."
+   },
+   "Imp Venom": {
+    "nom": "Venin de diablotin",
+    "texte": "Poison, Vigueur DD 16, durée maximale 6 rounds. Stade 1 : 1d6 poison et Maladroit 1 (1 round). Stade 2 : 1d6 poison, Maladroit 1 et Ralenti 1 (1 round)."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Chthonien",
+   "Commun",
+   "Daémonique",
+   "Diabolique",
+   "télépathie (au toucher)"
+  ],
+  "sorts": {
+   "Read Omens": "Lire les présages",
+   "Invisibility": "Invisibilité",
+   "Charm": "Charme",
+   "Detect Magic": "Détection de la magie"
+  },
+  "frappes": {
+   "stinger": {
+    "nom": "dard",
+    "degats": "1d4-1 perforants plus Venin de diablotin",
+    "traits": [
+     "Agile",
+     "Finesse",
+     "Magique",
+     "allonge 0 m",
+     "Impie"
+    ]
+   }
+  }
+ },
+ "Kobold Scout": {
+  "nom": "Éclaireur kobold",
+  "texte": "Un kobold furtif qui tire à l'arbalète, pose des pièges improvisés et file dès qu'on le serre de près.",
+  "capacites": {
+   "Construct Trap": {
+    "nom": "Poser un piège",
+    "texte": "3 actions. Il arme un piège sommaire sur une surface adjacente ; le premier qui passe à côté subit 1d6 perforants et 1 saignement persistant (Réflexes basique DD 16). Le piège disparaît une fois déclenché ou au bout d'une heure ; il a de quoi en faire un seul."
+   },
+   "Scamper": {
+    "nom": "Détaler",
+    "texte": "1 action, s'il est adjacent à un ennemi. Marche rapide égale à sa vitesse +1,5 m, avec +2 de circonstance à la CA contre les réactions provoquées ; il doit finir sans ennemi adjacent."
+   },
+   "Sneak Attack": {
+    "nom": "Attaque sournoise",
+    "texte": "+1d6 dégâts de précision contre un adversaire Pris au dépourvu."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "Commun des profondeurs"
+  ],
+  "frappes": {
+   "shortsword": {
+    "nom": "épée courte",
+    "degats": "1d6 perforants",
+    "traits": [
+     "Agile",
+     "Finesse",
+     "Polyvalent T"
+    ]
+   },
+   "crossbow": {
+    "nom": "arbalète",
+    "degats": "1d8 perforants",
+    "traits": [
+     "facteur de portée 36 m",
+     "rechargement 1"
+    ]
+   }
+  }
+ },
+ "Lizardfolk Defender": {
+  "nom": "Défenseur homme-lézard",
+  "texte": "Un guerrier reptilien au fléau et au bouclier qui tient la ligne près des marais ; ceux qui pataugent dans l'eau ou la boue sont des proies faciles pour lui.",
+  "capacites": {
+   "Deep Breath": {
+    "nom": "Souffle long",
+    "texte": "Il retient sa respiration 15 minutes."
+   },
+   "Reactive Strike": {
+    "nom": "Attaque réactive",
+    "texte": "Réaction, quand un ennemi à son allonge fait une action de manipulation ou de déplacement, une attaque à distance, ou quitte une case en se déplaçant : Frappe au corps à corps contre lui ; un critique interrompt l'action de manipulation. Cette Frappe n'entre pas dans le malus d'attaques multiples."
+   },
+   "Shield Block": {
+    "nom": "Blocage au bouclier",
+    "texte": "Réaction, quand un coup physique le touche bouclier levé : le bouclier absorbe 3 dégâts (sa Solidité), lui et le bouclier se partagent le reste."
+   },
+   "Terrain Advantage": {
+    "nom": "Avantage du terrain",
+    "texte": "Tout non-homme-lézard en terrain difficile, ou dans l'eau sans vitesse de nage, est Pris au dépourvu face à lui."
+   }
+  },
+  "langues": [
+   "Commun",
+   "Draconique",
+   "Iruxi"
+  ],
+  "frappes": {
+   "flail": {
+    "nom": "fléau",
+    "degats": "1d6+3 contondants",
+    "traits": [
+     "Désarmer",
+     "Balayage",
+     "Croc-en-jambe"
+    ]
+   },
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "1d6+3 perforants",
+    "traits": []
+   },
+   "tail": {
+    "nom": "queue",
+    "degats": "1d4+3 contondants",
+    "traits": [
+     "Agile"
+    ]
+   },
+   "javelin": {
+    "nom": "javeline",
+    "degats": "1d6+3 perforants",
+    "traits": [
+     "Lancé 9 m"
+    ]
+   }
+  }
+ },
+ "Lizardfolk Scout": {
+  "nom": "Éclaireur homme-lézard",
+  "texte": "Un pisteur reptilien des marais, discret, qui frappe depuis sa cachette et souffle des fléchettes empoisonnées.",
+  "capacites": {
+   "Deep Breath": {
+    "nom": "Souffle long",
+    "texte": "Il retient sa respiration 15 minutes."
+   },
+   "Giant Centipede Venom": {
+    "nom": "Venin de mille-pattes géant",
+    "texte": "Une seule de ses fléchettes en est enduite. Poison, Vigueur DD 14, durée maximale 6 rounds. Stade 1 : 1d4 poison (1 round). Stade 2 : 1d4 poison et Pris au dépourvu (1 round). Stade 3 : 1d4 poison, Maladroit 1 et Fatigué (1 round)."
+   },
+   "Hidden Movement": {
+    "nom": "Mouvement caché",
+    "texte": "S'il commence son tour Caché ou Non détecté pour quelqu'un, celui-ci est Pris au dépourvu contre ses attaques jusqu'à la fin du tour."
+   },
+   "Sneak Attack": {
+    "nom": "Attaque sournoise",
+    "texte": "+1d6 dégâts de précision contre un adversaire Pris au dépourvu."
+   },
+   "Terrain Advantage Non-lizardfolk creatures that are in difficult terrain or are in water and lack a swim Speed are off-guard to the lizardfolk scout.": {
+    "nom": "Avantage du terrain",
+    "texte": "Tout non-homme-lézard en terrain difficile, ou dans l'eau sans vitesse de nage, est Pris au dépourvu face à lui."
+   }
+  },
+  "langues": [
+   "Commun",
+   "Draconique",
+   "Iruxi"
+  ],
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "1d6+2 perforants",
+    "traits": []
+   },
+   "tail": {
+    "nom": "queue",
+    "degats": "1d4+2 contondants",
+    "traits": [
+     "Agile",
+     "Finesse"
+    ]
+   },
+   "blowgun": {
+    "nom": "sarbacane",
+    "degats": "1 perforant plus Venin de mille-pattes géant",
+    "traits": [
+     "Agile",
+     "Non-mortel",
+     "facteur de portée 6 m",
+     "rechargement 1"
+    ]
+   }
+  }
+ },
+ "Orc Veteran": {
+  "nom": "Vétéran orque",
+  "texte": "Un orque endurci par les batailles, armé d'une lourde lame, qui punit qui baisse sa garde et reste debout là où d'autres tomberaient.",
+  "capacites": {
+   "Ferocity": {
+    "nom": "Férocité",
+    "texte": "Réaction, quand il tombe à 0 PV : il reste debout à 1 PV et sa valeur de Blessé augmente de 1. À Blessé 3, il ne peut plus l'utiliser."
+   },
+   "Reactive Strike": {
+    "nom": "Attaque réactive",
+    "texte": "Réaction, quand un ennemi à son allonge fait une action de manipulation ou de déplacement, une attaque à distance, ou quitte une case en se déplaçant : Frappe au corps à corps contre lui ; un critique interrompt l'action de manipulation. Cette Frappe n'entre pas dans le malus d'attaques multiples."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "Orque"
+  ],
+  "frappes": {
+   "orc necksplitter": {
+    "nom": "fend-nuque orque",
+    "degats": "1d8+4 tranchants",
+    "traits": [
+     "Puissant",
+     "Balayage"
+    ]
+   },
+   "shortsword": {
+    "nom": "épée courte",
+    "degats": "1d6+4 tranchants",
+    "traits": [
+     "Agile",
+     "Polyvalent P"
+    ]
+   },
+   "fist": {
+    "nom": "poing",
+    "degats": "1d4+4 contondants",
+    "traits": [
+     "Agile",
+     "Non-mortel"
+    ]
+   },
+   "javelin": {
+    "nom": "javeline",
+    "degats": "1d6+4 perforants",
+    "traits": [
+     "Lancé 9 m"
+    ]
+   }
+  }
+ },
+ "Plague Zombie": {
+  "nom": "Zombi pestiféré",
+  "texte": "Un cadavre lent et sans esprit qui agrippe, mord et transmet une pourriture qui change ses victimes en zombis. Il craint les lames et l'énergie vitale.",
+  "capacites": {
+   "Slow": {
+    "nom": "Lent",
+    "texte": "Il est Ralenti 1 en permanence et ne peut pas utiliser de réaction."
+   },
+   "Zombie Bite": {
+    "nom": "Morsure de zombi",
+    "texte": "1 action, s'il tient un adversaire Agrippé ou Entravé : Frappe de mâchoires à +9 contre lui, 1d12+4 perforants, et exposition à la pourriture zombie."
+   },
+   "Zombie Rot": {
+    "nom": "Pourriture zombie",
+    "texte": "Maladie ; ses dégâts ne guérissent pas avant la guérison du mal. Vigueur DD 18. Stade 1 : porteur sain (1 jour). Stades 2 à 4 : 1d6 dégâts de néant (1 jour chacun). Stade 5 : mort, et relevé aussitôt en zombi pestiféré."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "mental",
+   "paralysé",
+   "poison",
+   "inconscient"
+  ],
+  "frappes": {
+   "fist": {
+    "nom": "poing",
+    "degats": "1d8+4 contondants plus Saisir et Pourriture zombie",
+    "traits": []
+   }
+  }
+ },
+ "Rat Swarm": {
+  "nom": "Nuée de rats",
+  "texte": "Une marée grouillante de rats qui submerge ses victimes de morsures et propage la maladie ; les coups contondants et les effets de zone en viennent mieux à bout.",
+  "capacites": {
+   "Putrid Plague": {
+    "nom": "Peste putride",
+    "texte": "Maladie, Vigueur DD 14 ; ses états Malade et Inconscient ne baissent ni ne cessent avant la guérison. Stade 1 : porteur sain (1d4 heures). Stade 2 : Malade 1 (1 jour). Stade 3 : Malade 1 et Ralenti 1 (1 jour). Stade 4 : Inconscient (1 jour). Stade 5 : mort."
+   },
+   "Swarming Bites": {
+    "nom": "Morsures de nuée",
+    "texte": "1 action. Chaque ennemi dans son espace subit 1d6 perforants (Réflexes basique DD 17) ; en cas d'échec, il est exposé à la peste putride."
+   }
+  },
+  "sens": "vision nocturne, odorat (imprécis) 9 m",
+  "langues": [],
+  "immunites": [
+   "Agrippé",
+   "précision",
+   "À terre",
+   "Entravé",
+   "esprit de nuée"
+  ]
+ },
+ "Riding Horse": {
+  "nom": "Cheval de selle",
+  "texte": "Un cheval docile dressé pour la monte, rapide au galop, qui rue contre un cavalier qu'il n'accepte pas.",
+  "capacites": {
+   "Buck": {
+    "nom": "Ruade",
+    "texte": "Réaction, quand quelqu'un le monte ou lui donne un ordre (Diriger un animal) en selle ; il l'épargne d'ordinaire s'il lui fait confiance, sauf s'il est effrayé ou maltraité. Ce cavalier fait un jet de Réflexes DD 16 ou tombe À terre ; sur un échec critique, il subit aussi 1d6 contondants en plus des dégâts de chute."
+   },
+   "Gallop": {
+    "nom": "Galop",
+    "texte": "2 actions. Il fait deux Marches rapides avec +3 m de circonstance à sa vitesse."
+   }
+  },
+  "sens": "vision nocturne, odorat (imprécis) 9 m",
+  "langues": [],
+  "frappes": {
+   "hoof": {
+    "nom": "sabot",
+    "degats": "1d6+4 contondants",
+    "traits": []
+   }
+  }
+ },
+ "Sewer Ooze": {
+  "nom": "Vase des égouts",
+  "texte": "Une masse visqueuse et aveugle des égouts qui sent le moindre mouvement, frappe d'un pseudopode acide et projette une vague d'immondices qui englue.",
+  "capacites": {
+   "Motion Sense": {
+    "nom": "Perception du mouvement",
+    "texte": "Elle sent les mouvements proches par les vibrations et les remous d'air (précis, 18 m)."
+   },
+   "Filth Wave": {
+    "nom": "Vague d'immondices",
+    "texte": "1 action, une fois par minute. Émanation de 6 m : Réflexes DD 17 ou 1d4 acide et -3 m à toutes les vitesses pendant 1 minute (échec critique : en plus À terre). Chaque action Interagir pour nettoyer quelqu'un réduit ce malus de 1,5 m."
+   }
+  },
+  "sens": "perception du mouvement (précis) 18 m, aveugle",
+  "langues": [],
+  "immunites": [
+   "acide",
+   "saignement",
+   "coups critiques",
+   "mental",
+   "précision",
+   "inconscient",
+   "effets visuels"
+  ],
+  "frappes": {
+   "pseudopod": {
+    "nom": "pseudopode",
+    "degats": "1d6+1 contondants plus 1d4 acide",
+    "traits": []
+   }
+  }
+ },
+ "Vampire Bat Swarm": {
+  "nom": "Nuée de chauves-souris vampires",
+  "texte": "Un nuage de chauves-souris assoiffées qui enveloppe ses victimes et les saigne de mille petites morsures ; les effets de zone la dispersent.",
+  "capacites": {
+   "Echolocation": {
+    "nom": "Écholocalisation",
+    "texte": "Son ouïe lui sert de sens précis jusqu'à 6 m."
+   },
+   "Blood Feast": {
+    "nom": "Festin de sang",
+    "texte": "1 action. Chaque ennemi dans son espace subit 1d4 perforants (Réflexes basique DD 16) ; en cas d'échec, il subit aussi 1 saignement persistant."
+   }
+  },
+  "sens": "écholocalisation (précis) 6 m, vision nocturne",
+  "langues": [],
+  "immunites": [
+   "Agrippé",
+   "précision",
+   "À terre",
+   "Entravé",
+   "esprit de nuée"
+  ]
+ },
+ "Wolf": {
+  "nom": "Loup",
+  "texte": "Un prédateur qui chasse en meute, encercle sa proie et la renverse d'un coup de crocs.",
+  "capacites": {
+   "Pack Attack": {
+    "nom": "Attaque en meute",
+    "texte": "Ses Frappes infligent 1d4 dégâts en plus contre un adversaire à portée d'allonge d'au moins deux de ses alliés."
+   }
+  },
+  "sens": "vision nocturne, odorat (imprécis) 9 m",
+  "langues": [],
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "1d6+2 perforants plus Renversement",
+    "traits": []
+   }
+  }
+ },
+ "Animated Armor": {
+  "nom": "Armure animée",
+  "texte": "Une armure complète vide mise en mouvement par la magie pour garder un lieu ; elle tranche à la coutille et cogne du gantelet, et sa carapace amortit les coups tant qu'elle tient.",
+  "capacites": {
+   "Construct Armor": {
+    "nom": "Armure de créature artificielle",
+    "texte": "Sa Solidité retire autant de dégâts à chaque coup reçu. Dès qu'elle tombe sous la moitié de ses PV, ou au premier coup critique encaissé, cette armure se brise : plus de Solidité et sa CA descend à 13."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "condamné",
+   "drainé",
+   "fatigué",
+   "soins",
+   "mental",
+   "attaques non létales",
+   "paralysé",
+   "poison",
+   "malade",
+   "esprit",
+   "inconscient",
+   "vitalité",
+   "néant"
+  ],
+  "frappes": {
+   "glaive": {
+    "nom": "coutille",
+    "degats": "1d8+4 tranchants",
+    "traits": [
+     "Meurtrier d8",
+     "Puissant",
+     "Magique",
+     "allonge 3 m"
+    ]
+   },
+   "gauntlet": {
+    "nom": "gantelet",
+    "degats": "1d6+4 contondants",
+    "traits": [
+     "Agile",
+     "Main libre",
+     "Magique"
+    ]
+   }
+  }
+ },
+ "Boar": {
+  "nom": "Sanglier",
+  "texte": "Un sanglier massif et irascible qui charge défenses baissées et continue de se battre même mortellement blessé.",
+  "capacites": {
+   "Ferocity": {
+    "nom": "Férocité",
+    "texte": "Réaction, quand il tombe à 0 PV : il reste debout à 1 PV et sa valeur de Blessé augmente de 1. À Blessé 3, il ne peut plus l'utiliser."
+   },
+   "Boar Charge": {
+    "nom": "Charge du sanglier",
+    "texte": "2 actions. Deux Marches rapides puis une Frappe de défense, à +2 de circonstance s'il a parcouru au moins 6 m."
+   }
+  },
+  "sens": "vision nocturne, odorat (imprécis) 9 m",
+  "langues": [],
+  "frappes": {
+   "tusk": {
+    "nom": "défense",
+    "degats": "2d6+4 perforants",
+    "traits": []
+   }
+  }
+ },
+ "Bugbear Prowler": {
+  "nom": "Gobelours rôdeur",
+  "texte": "Un grand gobelinoïde velu qui surgit sans bruit, empoigne sa victime par surprise et la roue de coups tant qu'il la tient.",
+  "capacites": {
+   "Bushwhack": {
+    "nom": "Embuscade",
+    "texte": "1 action. Il se déplace de 3 m au plus et tente de Saisir quelqu'un qui ne l'a pas détecté ; s'il y parvient, il lui inflige aussi ses dégâts de poing."
+   },
+   "Mauler": {
+    "nom": "Cogneur",
+    "texte": "+3 de circonstance aux dégâts contre un adversaire qu'il tient Agrippé."
+   }
+  },
+  "sens": "vision dans le noir, odorat (imprécis) 9 m",
+  "langues": [
+   "Commun",
+   "Gobelin"
+  ],
+  "frappes": {
+   "bastard sword": {
+    "nom": "épée bâtarde",
+    "degats": "1d8+4 perforants",
+    "traits": [
+     "Deux mains d12"
+    ]
+   },
+   "fist": {
+    "nom": "poing",
+    "degats": "1d4+4 contondants",
+    "traits": [
+     "Agile",
+     "Non-mortel"
+    ]
+   },
+   "javelin": {
+    "nom": "javeline",
+    "degats": "1d6+4 perforants",
+    "traits": [
+     "Lancé 9 m"
+    ]
+   }
+  }
+ },
+ "Crocodile": {
+  "nom": "Crocodile",
+  "texte": "Un grand reptile des eaux troubles qui jaillit de l'eau, saisit sa proie dans ses mâchoires et la fait rouler pour la noyer.",
+  "capacites": {
+   "Deep Breath": {
+    "nom": "Souffle long",
+    "texte": "Il retient sa respiration environ 2 heures."
+   },
+   "Aquatic Ambush": {
+    "nom": "Embuscade aquatique",
+    "texte": "1 action, s'il est caché dans l'eau et qu'un être qui ne l'a pas repéré passe à 10,5 m au plus : il fonce vers lui de sa vitesse de nage +3 m (sur l'eau comme sur la terre), puis le Frappe ; la cible est Prise au dépourvu contre ce coup."
+   },
+   "Death Roll": {
+    "nom": "Roulade mortelle",
+    "texte": "1 action, s'il tient quelqu'un Agrippé : il roule sur lui-même et fait une Frappe de mâchoires à +2 de circonstance. Touché : la victime est aussi mise À terre. Raté : il la lâche."
+   }
+  },
+  "sens": "vision nocturne",
+  "langues": [],
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "1d10+4 perforants plus Saisir",
+    "traits": []
+   },
+   "tail": {
+    "nom": "queue",
+    "degats": "1d6+4 contondants",
+    "traits": [
+     "Agile"
+    ]
+   }
+  }
+ },
+ "Ghoul Soldier": {
+  "nom": "Goule soldat",
+  "texte": "Une goule en armure, épée bâtarde au poing, qui se bat avec la discipline d'un soldat et la faim d'un charognard ; son odeur donne la nausée.",
+  "capacites": {
+   "Reactive Strike": {
+    "nom": "Attaque réactive",
+    "texte": "Réaction, quand un ennemi à son allonge fait une action de manipulation ou de déplacement, une attaque à distance, ou quitte une case en se déplaçant : Frappe au corps à corps contre lui ; un critique interrompt l'action de manipulation. Cette Frappe n'entre pas dans le malus d'attaques multiples."
+   },
+   "Stench": {
+    "nom": "Puanteur",
+    "texte": "Aura olfactive de 3 m, Vigueur DD 15 en y entrant ou en y commençant son tour. Échec : Malade 1 ; échec critique : en plus Ralenti 1 tant qu'on reste Malade. Une réussite, ou la fin de l'état Malade, immunise 1 minute contre toutes les puanteurs."
+   },
+   "Consume Flesh": {
+    "nom": "Dévorer la chair",
+    "texte": "1 action, à côté d'un cadavre mort depuis moins d'une heure : elle en arrache un morceau et regagne 2d6 PV (une fois par cadavre)."
+   },
+   "Ghoul Whispers": {
+    "nom": "Murmures de goule",
+    "texte": "1 action, auditif et occulte, si un être Agrippé, Paralysé, Entravé ou Inconscient est à son allonge : elle lui souffle des envies immondes et il fait un jet de Volonté DD 18 contre la malédiction Faim interdite. Stade 1 : porteur sans effet (1 jour). Stades 2 et 3 : 2d6 dégâts de néant et Malade 1 jusqu'à manger de la viande crue (1 jour). Stade 4 : pareil, mais s'il a mangé de la viande crue dans les 24 heures, 4d6 néant et Malade 2 jusqu'à en remanger. Stade 5 : s'il en a mangé dans les 24 heures, il meurt et se relève en goule, sinon il revient au stade 4. Malade ou non, il peut toujours manger et boire."
+   },
+   "Grave Knowledge": {
+    "nom": "Savoir d'outre-tombe",
+    "texte": "Une fois par heure, elle puise dans le savoir d'un être dévoré ces 7 derniers jours : test d'une compétence où il était formé, à +8, au rythme habituel. Ou bien elle apprend d'office un fait précis qu'il savait (une cachette, un nom), une seule fois par être dévoré."
+   },
+   "Swift Leap": {
+    "nom": "Bond vif",
+    "texte": "1 action. Elle Saute jusqu'à la moitié de sa vitesse ; ce mouvement ne provoque pas de réaction."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "langue des morts"
+  ],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "paralysé",
+   "poison",
+   "inconscient"
+  ],
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "1d10+3 perforants",
+    "traits": []
+   },
+   "bastard sword": {
+    "nom": "épée bâtarde",
+    "degats": "1d8+3 tranchants",
+    "traits": [
+     "Deux mains d12"
+    ]
+   },
+   "claw": {
+    "nom": "griffe",
+    "degats": "1d8+3 tranchants plus Saisir",
+    "traits": [
+     "Agile"
+    ]
+   }
+  }
+ },
+ "Giant Ant": {
+  "nom": "Fourmi géante",
+  "texte": "Une fourmi guerrière grande comme un poney qui saisit sa proie dans ses mandibules, la pique d'un venin affaiblissant et l'emporte vers la fourmilière.",
+  "capacites": {
+   "Giant Ant Venom": {
+    "nom": "Venin de fourmi géante",
+    "texte": "Poison, Vigueur DD 18, durée maximale 4 rounds. Stade 1 : 1d8 poison et Affaibli 1 (1 round). Stade 2 : 1d10 poison et Affaibli 2 (1 round). Stade 3 : 1d12 poison et Affaibli 3 (1 round)."
+   },
+   "Haul Away": {
+    "nom": "Emporter",
+    "texte": "1 action, si elle tient Agrippé un être de taille G ou moins : elle fait une Marche rapide de toute sa vitesse en l'emportant ; Encombrée si la proie est de taille M ou plus."
+   }
+  },
+  "sens": "vision dans le noir, odorat (imprécis) 9 m",
+  "langues": [],
+  "frappes": {
+   "mandibles": {
+    "nom": "mandibules",
+    "degats": "1d8+4 tranchants plus Saisir",
+    "traits": []
+   },
+   "stinger": {
+    "nom": "dard",
+    "degats": "1d6+4 perforants plus Venin de fourmi géante",
+    "traits": [
+     "Agile"
+    ]
+   }
+  }
+ },
+ "Giant Bat": {
+  "nom": "Chauve-souris géante",
+  "texte": "Une chauve-souris de la taille d'un homme qui chasse à l'oreille dans le noir et répond aux coups par de violents battements d'ailes.",
+  "capacites": {
+   "Echolocation": {
+    "nom": "Écholocalisation",
+    "texte": "Son ouïe lui sert de sens précis jusqu'à 12 m."
+   },
+   "Wing Thrash": {
+    "nom": "Battement d'ailes",
+    "texte": "Réaction, quand un ennemi adjacent la blesse : une ou deux Frappes d'aile, l'une contre lui, l'autre contre un autre être adjacent."
+   }
+  },
+  "sens": "écholocalisation (précis) 12 m, vision nocturne",
+  "langues": [],
+  "frappes": {
+   "fangs": {
+    "nom": "crocs",
+    "degats": "1d10+4 perforants",
+    "traits": []
+   },
+   "wing": {
+    "nom": "aile",
+    "degats": "1d6+4 tranchants",
+    "traits": [
+     "Agile"
+    ]
+   }
+  }
+ },
+ "Giant Viper": {
+  "nom": "Vipère géante",
+  "texte": "Un serpent venimeux de grande taille qui se love pour frapper à distance quiconque approche.",
+  "capacites": {
+   "Coiled Strike": {
+    "nom": "Frappe lovée",
+    "texte": "Réaction. Comme une Attaque réactive, mais seulement quand elle est lovée."
+   },
+   "Coil": {
+    "nom": "Se lover",
+    "texte": "1 action. Lovée, ses crochets ont 3 m d'allonge et elle dispose de l'Attaque réactive ; elle se déroule après sa prochaine Frappe de crochets."
+   },
+   "Giant Viper Venom": {
+    "nom": "Venin de vipère géante",
+    "texte": "Poison, Vigueur DD 17, durée maximale 6 rounds. Stade 1 : 1d6 poison (1 round). Stade 2 : 1d6 poison et Drainé 1."
+   }
+  },
+  "sens": "vision nocturne, odorat (imprécis) 9 m",
+  "langues": [],
+  "frappes": {
+   "fangs": {
+    "nom": "crochets",
+    "degats": "1d8+3 perforants plus Venin de vipère géante",
+    "traits": [
+     "Finesse"
+    ]
+   }
+  }
+ },
+ "Hippogriff": {
+  "nom": "Hippogriffe",
+  "texte": "Une bête mi-cheval mi-aigle, monture volante farouche, qui rase ses adversaires en lacérant de ses serres.",
+  "capacites": {
+   "Buck": {
+    "nom": "Ruade",
+    "texte": "Réaction, quand quelqu'un le monte ou lui donne un ordre (Diriger un animal) en selle ; il l'épargne d'ordinaire s'il lui fait confiance, sauf s'il est effrayé ou maltraité. Ce cavalier fait un jet de Réflexes DD 17 ou tombe À terre ; sur un échec critique, il subit aussi 1d6 contondants en plus des dégâts de chute."
+   },
+   "Flying Strafe": {
+    "nom": "Rase-mottes",
+    "texte": "2 actions. Il Vole de toute sa vitesse de vol et place deux Frappes de serres en chemin, sur deux cibles différentes, avec le malus d'attaques multiples habituel."
+   }
+  },
+  "sens": "vision dans le noir, odorat (imprécis) 9 m",
+  "langues": [],
+  "frappes": {
+   "beak": {
+    "nom": "bec",
+    "degats": "1d10+3 perforants",
+    "traits": []
+   },
+   "talon": {
+    "nom": "serres",
+    "degats": "1d6+3 tranchants",
+    "traits": [
+     "Agile"
+    ]
+   },
+   "wing": {
+    "nom": "aile",
+    "degats": "1d6+3 contondants",
+    "traits": [
+     "allonge 3 m"
+    ]
+   }
+  }
+ },
+ "Kobold Cavern Mage": {
+  "nom": "Mage des cavernes kobold",
+  "texte": "Un kobold lanceur de sorts primordiaux qui soigne, fait pleuvoir des gravats et galvanise ses congénères par l'éclat de sa magie.",
+  "capacites": {
+   "Inspiring Display": {
+    "nom": "Démonstration exaltante",
+    "texte": "1 action, juste après avoir lancé un sort : un autre kobold à 9 m au plus gagne 4 PV temporaires jusqu'au début du prochain tour du mage."
+   },
+   "Scamper": {
+    "nom": "Détaler",
+    "texte": "1 action, s'il est adjacent à un ennemi. Marche rapide égale à sa vitesse +1,5 m, avec +2 de circonstance à la CA contre les réactions provoquées ; il doit finir sans ennemi adjacent."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "Féerique",
+   "Pétran",
+   "Commun des profondeurs"
+  ],
+  "sorts": {
+   "Fleet Step": "Pas rapide",
+   "Heal": "Guérison",
+   "Pummeling Rubble": "Gravats martelants",
+   "Runic Weapon": "Arme runique",
+   "Caustic Blast": "Éclat caustique",
+   "Detect Magic": "Détection de la magie",
+   "Figment": "Chimère",
+   "Know the Way": "Connaître le chemin",
+   "Tangle Vine": "Liane entravante"
+  },
+  "frappes": {
+   "light hammer": {
+    "nom": "marteau léger",
+    "degats": "1d6+2 contondants",
+    "traits": [
+     "Agile",
+     "Lancé 6 m (au jet)"
+    ]
+   },
+   "claw": {
+    "nom": "griffe",
+    "degats": "1d6+2 tranchants",
+    "traits": [
+     "Agile",
+     "Finesse"
+    ]
+   }
+  }
+ },
+ "Leopard": {
+  "nom": "Léopard",
+  "texte": "Un grand félin qui bondit depuis sa cachette, saisit dans sa gueule et lacère de ses griffes une proie prise au dépourvu.",
+  "capacites": {
+   "Maul": {
+    "nom": "Lacérer",
+    "texte": "1 action. Deux Frappes de griffe contre l'adversaire qu'il tient Agrippé ; le malus d'attaques multiples n'augmente qu'après les deux."
+   },
+   "Pounce": {
+    "nom": "Bond",
+    "texte": "1 action. Marche rapide puis Frappe à l'arrivée ; s'il était Caché au départ, il le reste jusqu'après cette Frappe."
+   },
+   "Sneak Attack": {
+    "nom": "Attaque sournoise",
+    "texte": "+1d4 dégâts de précision contre un adversaire Pris au dépourvu."
+   }
+  },
+  "sens": "vision nocturne, odorat (imprécis) 9 m",
+  "langues": [],
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "1d10+3 perforants plus Saisir",
+    "traits": [
+     "Finesse"
+    ]
+   },
+   "claw": {
+    "nom": "griffe",
+    "degats": "1d6+3 tranchants",
+    "traits": [
+     "Agile",
+     "Finesse"
+    ]
+   }
+  }
+ },
+ "Orc Commander": {
+  "nom": "Commandant orque",
+  "texte": "Un chef de guerre orque à la massue qui galvanise ses troupes d'un cri de bataille et refuse de tomber.",
+  "capacites": {
+   "Ferocity": {
+    "nom": "Férocité",
+    "texte": "Réaction, quand il tombe à 0 PV : il reste debout à 1 PV et sa valeur de Blessé augmente de 1. À Blessé 3, il ne peut plus l'utiliser."
+   },
+   "Reactive Strike": {
+    "nom": "Attaque réactive",
+    "texte": "Réaction, quand un ennemi à son allonge fait une action de manipulation ou de déplacement, une attaque à distance, ou quitte une case en se déplaçant : Frappe au corps à corps contre lui ; un critique interrompt l'action de manipulation. Cette Frappe n'entre pas dans le malus d'attaques multiples."
+   },
+   "Battle Cry": {
+    "nom": "Cri de bataille",
+    "texte": "1 action, auditif et mental. Lui et tous ses alliés orques à 18 m gagnent +1 de statut aux jets d'attaque et de dégâts jusqu'au début de son prochain tour."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "Orque"
+  ],
+  "frappes": {
+   "greatclub": {
+    "nom": "massue",
+    "degats": "1d10+4 contondants",
+    "traits": [
+     "Revers",
+     "Pousser"
+    ]
+   },
+   "fist": {
+    "nom": "poing",
+    "degats": "1d4+4 contondants",
+    "traits": [
+     "Agile",
+     "Pousser"
+    ]
+   },
+   "javelin": {
+    "nom": "javeline",
+    "degats": "1d6+4 perforants",
+    "traits": [
+     "Lancé 9 m"
+    ]
+   }
+  }
+ },
+ "Skeletal Champion": {
+  "nom": "Champion squelette",
+  "texte": "Le squelette d'un ancien guerrier, encore en cotte de mailles, qui manie épée, lance d'arçon et bouclier avec un savoir-faire intact.",
+  "capacites": {
+   "Reactive Strike": {
+    "nom": "Attaque réactive",
+    "texte": "Réaction, quand un ennemi à son allonge fait une action de manipulation ou de déplacement, une attaque à distance, ou quitte une case en se déplaçant : Frappe au corps à corps contre lui ; un critique interrompt l'action de manipulation. Cette Frappe n'entre pas dans le malus d'attaques multiples."
+   },
+   "Shield Block": {
+    "nom": "Blocage au bouclier",
+    "texte": "Réaction, quand un coup physique le touche bouclier levé : le bouclier absorbe 5 dégâts (sa Solidité), lui et le bouclier se partagent le reste."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "langue des morts"
+  ],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "paralysé",
+   "poison",
+   "inconscient"
+  ],
+  "frappes": {
+   "longsword": {
+    "nom": "épée longue",
+    "degats": "1d8+4 tranchants",
+    "traits": [
+     "Polyvalent P"
+    ]
+   },
+   "claw": {
+    "nom": "griffe",
+    "degats": "1d6+4 tranchants",
+    "traits": [
+     "Agile"
+    ]
+   },
+   "lance": {
+    "nom": "lance d'arçon",
+    "degats": "1d8+4 perforants",
+    "traits": [
+     "Meurtrier d8",
+     "Charge montée 1d6",
+     "allonge 3 m"
+    ]
+   }
+  }
+ },
+ "War Horse": {
+  "nom": "Cheval de guerre",
+  "texte": "Un destrier puissant dressé au combat, qui piétine de ses sabots et rue contre un cavalier qu'il refuse.",
+  "capacites": {
+   "Buck": {
+    "nom": "Ruade",
+    "texte": "Réaction, quand quelqu'un le monte ou lui donne un ordre (Diriger un animal) en selle ; il l'épargne d'ordinaire s'il lui fait confiance, sauf s'il est effrayé ou maltraité. Ce cavalier fait un jet de Réflexes DD 17 ou tombe À terre ; sur un échec critique, il subit aussi 1d6 contondants en plus des dégâts de chute."
+   },
+   "Gallop": {
+    "nom": "Galop",
+    "texte": "2 actions. Il fait deux Marches rapides avec +3 m de circonstance à sa vitesse."
+   }
+  },
+  "sens": "vision nocturne, odorat (imprécis) 9 m",
+  "langues": [],
+  "frappes": {
+   "hoof": {
+    "nom": "sabot",
+    "degats": "1d6+5 contondants",
+    "traits": []
+   }
+  }
+ },
+ "Warg": {
+  "nom": "Warg",
+  "texte": "Un loup monstrueux et malveillant, doué de parole, qui chasse en meute, défend ses alliés d'un coup de crocs et avale tout rond les petites proies.",
+  "capacites": {
+   "Avenging Bite": {
+    "nom": "Morsure vengeresse",
+    "texte": "Réaction, quand un ennemi à portée de ses mâchoires attaque l'un de ses alliés : Frappe de mâchoires contre lui."
+   },
+   "Pack Attack": {
+    "nom": "Attaque en meute",
+    "texte": "Ses Frappes infligent 1d4 dégâts en plus contre un adversaire à portée d'allonge d'au moins deux de ses alliés."
+   },
+   "Swallow Whole": {
+    "nom": "Engloutir",
+    "texte": "1 action, attaque. Il tente d'avaler un être de taille P ou moins qu'il tient dans sa gueule : test d'Athlétisme contre son DD de Réflexes. Avalée, la victime est Agrippée, Ralentie 1, doit retenir son souffle, et subit 1d6+2 contondants tout de suite puis à la fin de chacun de ses tours. Elle peut S'échapper par la gueule, ou frapper de l'intérieur (mains nues ou arme légère, le monstre étant Pris au dépourvu) : 9 dégâts perforants ou tranchants en un coup la libèrent. Avec une proie de taille P, il ne peut plus en avaler d'autre ; sa gueule redevient libre pour mordre."
+   }
+  },
+  "sens": "vision dans le noir, odorat (imprécis) 9 m",
+  "langues": [
+   "Commun",
+   "Gobelin",
+   "Orque"
+  ],
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "1d8+4 perforants plus Saisir",
+    "traits": []
+   }
+  }
+ },
+ "Wererat": {
+  "nom": "Homme-rat",
+  "texte": "Un lycanthrope qui passe d'une forme humaine à celle d'un rat ou d'un hybride ; sa morsure transmet la malédiction et seul l'argent le blesse vraiment.",
+  "capacites": {
+   "Rat Empathy": {
+    "nom": "Empathie des rats",
+    "texte": "Il peut communiquer avec les rongeurs."
+   },
+   "Nimble Dodge": {
+    "nom": "Esquive agile",
+    "texte": "Réaction, quand un attaquant qu'il voit le prend pour cible : +2 de circonstance à la CA contre ce coup."
+   },
+   "Change Shape": {
+    "nom": "Changer de forme",
+    "texte": "1 action. Forme humaine (poing +10, 1d4+2 contondants), forme hybride, ou rat de taille P (vitesse 9 m, escalade 3 m)."
+   },
+   "Curse of the Wererat": {
+    "nom": "Malédiction de l'homme-rat",
+    "texte": "Malédiction transmise par sa morsure, aux humanoïdes seulement : Vigueur DD 15. Maudit, on refait ce jet à chaque pleine lune ; en cas d'échec, on devient un homme-rat jusqu'à l'aube, on ravage les alentours la moitié de la nuit sous le contrôle du MJ, puis on tombe Inconscient jusqu'au matin."
+   },
+   "Moon Frenzy": {
+    "nom": "Frénésie lunaire",
+    "texte": "À la pleine lune, il doit prendre sa forme hybride et ne peut plus Changer de forme : il grandit d'une taille, gagne 1,5 m d'allonge et +2 aux dégâts de mâchoires. Au coucher de la lune ou au lever du soleil, il reprend forme humaine, Fatigué pendant 2d4 heures."
+   },
+   "Sneak Attack": {
+    "nom": "Attaque sournoise",
+    "texte": "+1d6 dégâts de précision contre un adversaire Pris au dépourvu."
+   }
+  },
+  "sens": "vision nocturne, odorat (imprécis) 9 m",
+  "langues": [
+   "Commun",
+   "empathie des rats"
+  ],
+  "frappes": {
+   "shortsword": {
+    "nom": "épée courte",
+    "degats": "1d6+4 perforants",
+    "traits": [
+     "Agile",
+     "Finesse",
+     "Polyvalent T"
+    ]
+   },
+   "claw": {
+    "nom": "griffe",
+    "degats": "1d6+2 tranchants",
+    "traits": [
+     "Agile",
+     "Finesse"
+    ]
+   },
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "1d8+2 perforants plus Malédiction de l'homme-rat",
+    "traits": [
+     "Finesse"
+    ]
+   },
+   "hand crossbow": {
+    "nom": "arbalète de poing",
+    "degats": "1d6 perforants",
+    "traits": [
+     "facteur de portée 18 m",
+     "rechargement 1"
+    ]
+   }
+  }
+ },
+ "Zombie Brute": {
+  "nom": "Zombi colosse",
+  "texte": "Un énorme cadavre animé, lent et sans esprit, qui repousse ses adversaires de ses poings massifs. Il craint les lames et l'énergie vitale.",
+  "capacites": {
+   "Slow": {
+    "nom": "Lent",
+    "texte": "Il est Ralenti 1 en permanence et ne peut pas utiliser de réaction."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "mental",
+   "paralysé",
+   "poison",
+   "inconscient"
+  ],
+  "frappes": {
+   "fist": {
+    "nom": "poing",
+    "degats": "1d12+5 contondants plus Poussée améliorée 1,5 m",
+    "traits": [
+     "allonge 3 m"
+    ]
+   }
+  }
+ },
+ "Ankhrav": {
+  "nom": "Ankhrav",
+  "texte": "Un insecte fouisseur géant à carapace, qui surgit du sol, ronge les armures de ses mandibules acides et crache un cône d'acide.",
+  "capacites": {
+   "Armor-Rending Bite": {
+    "nom": "Morsure ronge-armure",
+    "texte": "2 actions. Frappe de mandibules ; si elle touche, l'armure de la cible subit aussi les dégâts et la part d'acide ignore sa Solidité."
+   },
+   "Spray Acid": {
+    "nom": "Jet d'acide",
+    "texte": "2 actions, une fois par heure. Cône de 9 m : 3d6 acide et 1d6 acide persistant (Réflexes basique DD 20)."
+   }
+  },
+  "sens": "vision dans le noir, sens des vibrations (imprécis) 18 m",
+  "langues": [],
+  "frappes": {
+   "mandibles": {
+    "nom": "mandibules",
+    "degats": "1d8+4 perforants plus 1d6 acide",
+    "traits": [
+     "Acide"
+    ]
+   },
+   "acid spit": {
+    "nom": "crachat acide",
+    "degats": "3d6 acide",
+    "traits": [
+     "Acide",
+     "portée 9 m"
+    ]
+   }
+  }
+ },
+ "Bugbear Tormentor": {
+  "nom": "Gobelours tourmenteur",
+  "texte": "Un gobelours cruel qui manie une arme dans chaque main et enchaîne feinte et coup pour frapper là où sa victime ne se protège pas.",
+  "capacites": {
+   "Sneak Attack": {
+    "nom": "Attaque sournoise",
+    "texte": "+1d6 dégâts de précision contre un adversaire Pris au dépourvu."
+   },
+   "Twin Feint": {
+    "nom": "Feinte jumelle",
+    "texte": "2 actions. Une Frappe avec chacune de ses deux armes de corps à corps sur la même cible, au malus d'attaques multiples normal ; la cible est d'office Prise au dépourvu contre la seconde."
+   }
+  },
+  "sens": "vision dans le noir, odorat (imprécis) 9 m",
+  "langues": [
+   "Commun",
+   "Gobelin"
+  ],
+  "frappes": {
+   "dagger": {
+    "nom": "dague",
+    "degats": "1d4+6 perforants",
+    "traits": [
+     "Agile",
+     "Polyvalent T",
+     "Lancé 3 m (au jet, +10)"
+    ]
+   },
+   "sickle": {
+    "nom": "serpe",
+    "degats": "1d4+6 tranchants",
+    "traits": [
+     "Agile",
+     "Croc-en-jambe"
+    ]
+   }
+  }
+ },
+ "Centipede Swarm": {
+  "nom": "Nuée de mille-pattes",
+  "texte": "Un tapis grouillant de mille-pattes venimeux qui recouvre ses victimes ; leurs morsures rendent maladroit et vulnérable. Les effets de zone en viennent à bout.",
+  "capacites": {
+   "Centipede Swarm Venom": {
+    "nom": "Venin de nuée de mille-pattes",
+    "texte": "Poison, Vigueur DD 20, durée maximale 6 rounds. Stade 1 : 1d6 poison et Pris au dépourvu (1 round). Stade 2 : 1d8 poison, Maladroit 1 et Pris au dépourvu (1 round)."
+   },
+   "Swarming Bites": {
+    "nom": "Morsures de nuée",
+    "texte": "1 action. Chaque ennemi dans son espace subit 1d8 perforants (Réflexes basique DD 20) et est exposé au venin de la nuée."
+   }
+  },
+  "sens": "vision dans le noir, sens des vibrations (imprécis) 9 m",
+  "langues": [],
+  "immunites": [
+   "Agrippé",
+   "précision",
+   "À terre",
+   "Entravé",
+   "esprit de nuée"
+  ]
+ },
+ "Cockatrice": {
+  "nom": "Cocatrix",
+  "texte": "Un petit volatile hargneux mi-coq mi-reptile dont chaque coup de bec durcit la chair, ralentissant sa victime jusqu'à la changer en pierre.",
+  "capacites": {
+   "Calcification": {
+    "nom": "Calcification",
+    "texte": "Incapacitant. Touché, on fait un jet de Vigueur DD 20 : échec Ralenti 1, échec critique Ralenti 2, et chaque nouvel échec aggrave la valeur. À 0 action, la victime est Pétrifiée ; sinon, tout cesse après 1 minute sans échec. Pétrifiée, elle retente le jet toutes les 24 heures : réussite critique, libre ; réussite, libre mais Ralentie 1 pendant 24 heures ; échec critique, pierre à jamais."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [],
+  "immunites": [
+   "pétrification"
+  ],
+  "frappes": {
+   "beak": {
+    "nom": "bec",
+    "degats": "1d8-2 perforants plus Calcification",
+    "traits": [
+     "Finesse",
+     "Magique"
+    ]
+   }
+  }
+ },
+ "Dire Wolf": {
+  "nom": "Loup sanguinaire",
+  "texte": "Un loup énorme, assez grand pour servir de monture, qui chasse en meute, renverse ou agrippe sa proie et la secoue entre ses crocs.",
+  "capacites": {
+   "Buck": {
+    "nom": "Ruade",
+    "texte": "Réaction, quand quelqu'un le monte ou lui donne un ordre (Diriger un animal) en selle ; il l'épargne d'ordinaire s'il lui fait confiance, sauf s'il est effrayé ou maltraité. Ce cavalier fait un jet de Réflexes DD 20 ou tombe À terre ; sur un échec critique, il subit aussi 1d6 contondants en plus des dégâts de chute."
+   },
+   "Pack Attack": {
+    "nom": "Attaque en meute",
+    "texte": "Ses Frappes infligent 1d6 dégâts en plus contre un adversaire à portée d'allonge d'au moins deux de ses alliés."
+   },
+   "Worry": {
+    "nom": "Secouer",
+    "texte": "1 action, s'il tient quelqu'un Agrippé ou Entravé dans sa gueule : il le secoue violemment, 1d10+2 dégâts (Vigueur basique DD 20)."
+   }
+  },
+  "sens": "vision nocturne, odorat (imprécis) 9 m",
+  "langues": [],
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "1d10+5 perforants plus Saisir ou Renversement",
+    "traits": [
+     "allonge 3 m"
+    ]
+   }
+  }
+ },
+ "Dryad": {
+  "nom": "Dryade",
+  "texte": "Une fée liée à un grand arbre, qui charme les intrus, fait surgir lianes et racines et disparaît dans le bois de son arbre. Craint le fer froid et le feu.",
+  "capacites": {
+   "Nature Empathy": {
+    "nom": "Empathie naturelle",
+    "texte": "Elle peut questionner animaux et plantes, comprendre leurs réponses et user de Diplomatie avec eux."
+   },
+   "Tree Dependent": {
+    "nom": "Liée à son arbre",
+    "texte": "Éloignée de plus de 90 m de son arbre pendant 24 heures ou plus, elle subit l'ajustement faible jusqu'à son retour. Un rituel de 24 heures la lie à un nouvel arbre."
+   },
+   "Tree Meld": {
+    "nom": "Fondre dans l'arbre",
+    "texte": "2 actions. Sa Fusion avec les plantes dure sans limite ; dans son propre arbre, elle peut plutôt entrer dans un espace extradimensionnel vivant et emmener deux volontaires adjacents. On peut encore l'en expulser."
+   }
+  },
+  "sens": "vision nocturne",
+  "langues": [
+   "Commun",
+   "Elfique",
+   "Féerique",
+   "Muan"
+  ],
+  "sorts": {
+   "Nature's Pathway": "Chemin de la nature",
+   "Charm": "Charme",
+   "Suggestion": "Suggestion",
+   "Entangling Flora": "Flore enchevêtrante",
+   "One with Plants": "Fusion avec les plantes",
+   "Tangle Vine": "Liane entravante"
+  },
+  "frappes": {
+   "branch": {
+    "nom": "branche",
+    "degats": "1d12+2 contondants",
+    "traits": [
+     "Finesse",
+     "Magique"
+    ]
+   }
+  }
+ },
+ "Giant Eagle": {
+  "nom": "Aigle géant",
+  "texte": "Un aigle immense et intelligent, allié possible des voyageurs respectueux, qui fond sur ses ennemis et les emporte dans ses serres.",
+  "capacites": {
+   "Evasive Maneuvers": {
+    "nom": "Manœuvres évasives",
+    "texte": "Une réussite à un jet de Réflexes devient une réussite critique."
+   },
+   "Carry": {
+    "nom": "Emporter",
+    "texte": "Il peut Voler à demi-vitesse en tenant dans ses serres un être Agrippé ou Entravé."
+   },
+   "Eagle Dive": {
+    "nom": "Piqué de l'aigle",
+    "texte": "2 actions. Il Vole en ligne droite jusqu'au double de sa vitesse de vol, en perdant au moins 3 m d'altitude, puis fait une Frappe de serres."
+   }
+  },
+  "sens": "vision nocturne",
+  "langues": [
+   "Féerique (comprend sans parler)",
+   "Sussuran (comprend sans parler)"
+  ],
+  "frappes": {
+   "beak": {
+    "nom": "bec",
+    "degats": "2d8+5 perforants",
+    "traits": []
+   },
+   "talon": {
+    "nom": "serres",
+    "degats": "1d10+5 tranchants plus Saisir",
+    "traits": [
+     "Agile"
+    ]
+   }
+  }
+ },
+ "Giant Scorpion": {
+  "nom": "Scorpion géant",
+  "texte": "Un scorpion grand comme un cheval qui agrippe et broie dans ses pinces, puis frappe de son dard un venin qui affaiblit.",
+  "capacites": {
+   "Reactive Strike": {
+    "nom": "Attaque réactive",
+    "texte": "Réaction, avec le dard seulement : quand un ennemi à son allonge fait une action de manipulation ou de déplacement, une attaque à distance, ou quitte une case en se déplaçant, il le Frappe ; un critique interrompt l'action de manipulation. Cette Frappe n'entre pas dans le malus d'attaques multiples."
+   },
+   "Constrict": {
+    "nom": "Étreinte",
+    "texte": "1 action. Chaque adversaire qu'il tient Agrippé ou Entravé subit 1d6+4 contondants (Vigueur basique DD 20)."
+   },
+   "Giant Scorpion Venom": {
+    "nom": "Venin de scorpion géant",
+    "texte": "Poison, Vigueur DD 18, durée maximale 6 rounds. Stade 1 : 1d10 poison et Affaibli 1 (1 round). Stade 2 : 2d10 poison et Affaibli 1 (1 round). Stade 3 : 2d10 poison et Affaibli 2 (1 round)."
+   }
+  },
+  "sens": "vision dans le noir, sens des vibrations (imprécis) 18 m",
+  "langues": [],
+  "frappes": {
+   "pincer": {
+    "nom": "pince",
+    "degats": "1d8+6 tranchants plus Saisir",
+    "traits": [
+     "Agile",
+     "allonge 3 m"
+    ]
+   },
+   "stinger": {
+    "nom": "dard",
+    "degats": "1d6+6 perforants plus Venin de scorpion géant",
+    "traits": [
+     "allonge 3 m"
+    ]
+   }
+  }
+ },
+ "Grizzly Bear": {
+  "nom": "Grizzli",
+  "texte": "Un ours énorme qui fonce sur sa proie, l'agrippe de ses griffes et la déchire tant qu'il la tient.",
+  "capacites": {
+   "Mauler": {
+    "nom": "Cogneur",
+    "texte": "+2 de circonstance aux dégâts contre un adversaire qu'il tient Agrippé."
+   },
+   "Rush": {
+    "nom": "Ruée",
+    "texte": "2 actions. Marche rapide avec +3 m de circonstance à sa vitesse, puis Frappe à l'arrivée."
+   }
+  },
+  "sens": "vision nocturne, odorat (imprécis) 9 m",
+  "langues": [],
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "2d8+4 perforants",
+    "traits": []
+   },
+   "claw": {
+    "nom": "griffe",
+    "degats": "1d10+4 tranchants plus Saisir",
+    "traits": [
+     "Agile"
+    ]
+   }
+  }
+ },
+ "Hell Hound": {
+  "nom": "Molosse infernal",
+  "texte": "Un chien fiélon au pelage fumant qui chasse en meute et crache un cône de feu infernal ; le feu le recharge, le froid le blesse.",
+  "capacites": {
+   "Hellfire Breath": {
+    "nom": "Souffle infernal",
+    "texte": "1 action. Cône de 4,5 m : 4d6 feu (Réflexes basique DD 19). Il attend ensuite 1d4 rounds, sauf si un feu le touche ou le prend pour cible : le souffle se recharge aussitôt."
+   },
+   "Pack Attack": {
+    "nom": "Attaque en meute",
+    "texte": "Ses Frappes infligent 1d4 dégâts en plus contre un adversaire à portée d'allonge d'au moins deux de ses alliés."
+   }
+  },
+  "sens": "vision dans le noir, odorat (imprécis) 18 m",
+  "langues": [
+   "Diabolique (comprend sans parler)"
+  ],
+  "immunites": [
+   "feu"
+  ],
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "1d8+4 perforants plus 1d6 feu",
+    "traits": [
+     "Magique",
+     "Impie"
+    ]
+   }
+  }
+ },
+ "Ogre Warrior": {
+  "nom": "Guerrier ogre",
+  "texte": "Une brute géante et cruelle armée d'un crochet à longue allonge qui fait tomber ses adversaires avant de les écraser.",
+  "sens": "vision dans le noir",
+  "langues": [
+   "Jotun"
+  ],
+  "frappes": {
+   "ogre hook": {
+    "nom": "crochet d'ogre",
+    "degats": "1d10+7 perforants",
+    "traits": [
+     "Meurtrier d10",
+     "allonge 3 m",
+     "Croc-en-jambe"
+    ]
+   },
+   "javelin": {
+    "nom": "javeline",
+    "degats": "1d6+7 perforants",
+    "traits": [
+     "Lancé 9 m"
+    ]
+   }
+  }
+ },
+ "River Drake": {
+  "nom": "Drake des rivières",
+  "texte": "Un petit dragon sans souffle, vif et territorial, qui crache des boules de mucus acide et enchaîne crocs et coups de queue.",
+  "capacites": {
+   "Tail Lash": {
+    "nom": "Coup de queue",
+    "texte": "Réaction, quand un être à portée de sa queue Frappe ou tente un test de compétence : Frappe de queue contre lui ; touché, il subit -2 de circonstance à ce jet."
+   },
+   "Caustic Mucus": {
+    "nom": "Mucus caustique",
+    "texte": "2 actions. Une boule lancée à 15 m éclate en explosion de 3 m : 4d6 acide (Réflexes basique DD 19) ; en cas d'échec, 1d6 acide persistant et -1,5 m de statut à la vitesse tant que l'acide ronge. Recharge 1d6 rounds."
+   },
+   "Draconic Frenzy": {
+    "nom": "Frénésie draconique",
+    "texte": "2 actions. Une Frappe de crocs et deux Frappes de queue, dans l'ordre voulu."
+   },
+   "Speed Surge": {
+    "nom": "Poussée de vitesse",
+    "texte": "1 action, trois fois par jour : deux Marches rapides ou deux Vols."
+   }
+  },
+  "sens": "vision dans le noir, odorat (imprécis) 9 m",
+  "langues": [
+   "Draconique"
+  ],
+  "immunites": [
+   "paralysé",
+   "sommeil"
+  ],
+  "frappes": {
+   "fangs": {
+    "nom": "crocs",
+    "degats": "2d8+3 perforants",
+    "traits": []
+   },
+   "tail": {
+    "nom": "queue",
+    "degats": "2d6+3 contondants",
+    "traits": [
+     "allonge 3 m"
+    ]
+   }
+  }
+ },
+ "Sea Hag": {
+  "nom": "Guenaude des mers",
+  "texte": "Une vieille fée hideuse des côtes, qui glace d'effroi d'un seul regard, griffe et propose des marchés où l'on perd une part de soi. Craint le fer froid.",
+  "capacites": {
+   "Coven": {
+    "nom": "Cercle",
+    "texte": "En cercle de guenaudes, elle apporte les sorts Forme humanoïde, Malédiction du marin et Marche sur l'onde ; DD de ses sorts 20 quand elle mène le cercle."
+   },
+   "Dread Gaze": {
+    "nom": "Regard d'effroi",
+    "texte": "2 actions, malédiction mentale de peur. Un être (qui n'a pas à la voir) fait un jet de Volonté DD 20. Réussite : Effrayé 1. Échec : Effrayé 1 et Ralenti 1 pendant 1 round ; s'il était Mourant, il reste Inconscient 1 jour puis meurt s'il rate un jet de Vigueur au même DD. Échec critique : comme l'échec, mais Effrayé 2 et Ralenti 1 pendant 1 minute."
+   },
+   "Sea Hag's Bargain": {
+    "nom": "Marché de la guenaude",
+    "texte": "Contre une qualité chère offerte de plein gré (courage, beauté, voix...), elle remodèle en 1 minute le corps du demandeur à son souhait, d'une taille d'écart au plus et sans limite de durée. Tant qu'il est transformé, il reste Malade 2. Seul vaincre la guenaude ou conclure un autre marché rend la qualité et défait la transformation."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Aklo",
+   "Commun",
+   "Féerique",
+   "Jotun",
+   "Thalassique"
+  ],
+  "immunites": [
+   "métamorphose"
+  ],
+  "frappes": {
+   "claw": {
+    "nom": "griffe",
+    "degats": "1d10+4 tranchants",
+    "traits": [
+     "Agile",
+     "Magique"
+    ]
+   }
+  }
+ },
+ "Skeletal Giant": {
+  "nom": "Squelette de géant",
+  "texte": "L'ossature cornue d'un géant, en demi-plate, qui fauche deux adversaires d'un coup de coutille et charge tête baissée pour terrifier.",
+  "capacites": {
+   "Broad Swipe": {
+    "nom": "Large balayage",
+    "texte": "2 actions. Deux Frappes de coutille contre deux adversaires adjacents l'un à l'autre et à son allonge ; le malus d'attaques multiples n'augmente qu'après les deux."
+   },
+   "Terrifying Charge": {
+    "nom": "Charge terrifiante",
+    "texte": "2 actions. Marche rapide puis Frappe de cornes à +4 de circonstance aux dégâts ; si elle touche, il tente de Démoraliser la cible."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "mental",
+   "paralysé",
+   "poison",
+   "inconscient"
+  ],
+  "frappes": {
+   "glaive": {
+    "nom": "coutille",
+    "degats": "1d8+7 tranchants",
+    "traits": [
+     "Meurtrier d8",
+     "Puissant",
+     "allonge 4,5 m"
+    ]
+   },
+   "horns": {
+    "nom": "cornes",
+    "degats": "1d10+5 perforants",
+    "traits": [
+     "Agile"
+    ]
+   }
+  }
+ },
+ "Unicorn": {
+  "nom": "Licorne",
+  "texte": "Un noble cheval blanc à corne unique, gardien des bois purs, qui charge de sa corne sacrée, soigne ses alliés et peut frapper même les esprits.",
+  "capacites": {
+   "Animal Empathy": {
+    "nom": "Empathie animale",
+    "texte": "Elle peut questionner les animaux, comprendre leurs réponses et user de Diplomatie avec eux."
+   },
+   "Ghost Touch": {
+    "nom": "Contact spectral",
+    "texte": "Ses Frappes agissent comme une arme à rune spectrale : elles atteignent pleinement les êtres intangibles."
+   },
+   "Powerful Charge": {
+    "nom": "Charge puissante",
+    "texte": "2 actions. Marche rapide jusqu'au double de sa vitesse en ligne droite, puis Frappe de corne ; +2d6 dégâts si elle touche après au moins 6 m de course."
+   }
+  },
+  "sens": "vision dans le noir, odorat (imprécis) 9 m",
+  "langues": [
+   "Commun",
+   "Féerique"
+  ],
+  "immunites": [
+   "poison"
+  ],
+  "sorts": {
+   "Nature's Pathway": "Chemin de la nature",
+   "Cleanse Affliction": "Purification d'affliction",
+   "Heal": "Guérison",
+   "Light": "Lumière"
+  },
+  "frappes": {
+   "horn": {
+    "nom": "corne",
+    "degats": "1d10+4 perforants plus 1d4 esprit et Contact spectral",
+    "traits": [
+     "Sacré",
+     "Magique"
+    ]
+   },
+   "hoof": {
+    "nom": "sabot",
+    "degats": "1d8+4 contondants et Contact spectral",
+    "traits": [
+     "Agile",
+     "Magique"
+    ]
+   }
+  }
+ },
+ "Werewolf": {
+  "nom": "Loup-garou",
+  "texte": "Un lycanthrope qui passe de l'humain au loup ou à un hybride griffu ; il chasse en meute, sa morsure transmet la malédiction et seul l'argent le blesse vraiment.",
+  "capacites": {
+   "Wolf Empathy": {
+    "nom": "Empathie des loups",
+    "texte": "Il peut communiquer avec les canidés."
+   },
+   "Reactive Strike": {
+    "nom": "Attaque réactive",
+    "texte": "Réaction, quand un ennemi à son allonge fait une action de manipulation ou de déplacement, une attaque à distance, ou quitte une case en se déplaçant : Frappe au corps à corps contre lui ; un critique interrompt l'action de manipulation. Cette Frappe n'entre pas dans le malus d'attaques multiples."
+   },
+   "Change Shape": {
+    "nom": "Changer de forme",
+    "texte": "1 action. Forme humaine (poing +11, 1d4+8 contondants), forme hybride, ou loup (vitesse 12 m, mâchoires avec Renversement)."
+   },
+   "Curse of the Werewolf": {
+    "nom": "Malédiction du loup-garou",
+    "texte": "Malédiction transmise par sa morsure, aux humanoïdes seulement : Vigueur DD 17. Maudit, on refait ce jet à chaque pleine lune ; en cas d'échec, on devient un loup-garou jusqu'à l'aube, on ravage les alentours la moitié de la nuit sous le contrôle du MJ, puis on tombe Inconscient jusqu'au matin."
+   },
+   "Moon Frenzy": {
+    "nom": "Frénésie lunaire",
+    "texte": "À la pleine lune, il doit prendre sa forme hybride et ne peut plus Changer de forme : il grandit d'une taille, gagne 1,5 m d'allonge et +2 aux dégâts de mâchoires. Au coucher de la lune ou au lever du soleil, il reprend forme humaine, Fatigué pendant 2d4 heures."
+   },
+   "Pack Attack": {
+    "nom": "Attaque en meute",
+    "texte": "Ses Frappes infligent 1d6 dégâts en plus contre un adversaire à portée d'allonge d'au moins deux de ses alliés."
+   }
+  },
+  "sens": "vision nocturne, odorat (imprécis) 9 m",
+  "langues": [
+   "Commun",
+   "empathie des loups"
+  ],
+  "frappes": {
+   "battle axe": {
+    "nom": "hache d'armes",
+    "degats": "1d8+8 tranchants",
+    "traits": [
+     "Balayage"
+    ]
+   },
+   "claw": {
+    "nom": "griffe",
+    "degats": "1d6+8 tranchants",
+    "traits": [
+     "Agile"
+    ]
+   },
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "1d8+8 perforants plus Malédiction du loup-garou",
+    "traits": []
+   },
+   "composite shortbow": {
+    "nom": "arc court composite",
+    "degats": "1d6+4 perforants",
+    "traits": [
+     "Meurtrier d10",
+     "facteur de portée 18 m",
+     "rechargement 0"
+    ]
+   }
+  }
+ },
+ "Wight": {
+  "nom": "Nécrophage",
+  "texte": "Un mort-vivant rancunier lié à l'arme de sa sépulture, dont chaque coup draine la vie et pousse la victime à la haine ; ceux qu'il tue se relèvent à son service.",
+  "capacites": {
+   "Grave Weapon": {
+    "nom": "Arme funéraire",
+    "texte": "Il est lié à la dague avec laquelle on l'a enterré ; d'autres le sont à une autre arme."
+   },
+   "Final Spite": {
+    "nom": "Rancœur ultime",
+    "texte": "Réaction, quand il tombe à 0 PV : il fait une dernière Frappe avant d'être détruit ; elle peut transmettre la rancœur corruptrice mais ne lui rend pas de PV."
+   },
+   "Fueled by Spite": {
+    "nom": "Nourri de rancœur",
+    "texte": "Chaque fois qu'une victime de sa rancœur corruptrice perd des PV, il gagne 3 PV temporaires."
+   },
+   "Corrupting Spite": {
+    "nom": "Rancœur corruptrice",
+    "texte": "Malédiction, Vigueur DD 17 ; un nouveau coup force un nouveau jet (on garde au mieux un échec). Stade 1 : Drainé 1. Stade 2 : Drainé 2 et ne considère plus personne comme allié. Stades 3 et 4 : idem avec Drainé 3 puis 4 (1 round chaque stade). Un humanoïde qui en meurt se relève en nécrophage asservi après 1d4 rounds."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "langue des morts"
+  ],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "paralysé",
+   "poison",
+   "inconscient"
+  ],
+  "frappes": {
+   "dagger": {
+    "nom": "dague",
+    "degats": "1d4+6 perforants plus Rancœur corruptrice",
+    "traits": [
+     "Agile",
+     "Polyvalent T",
+     "Lancé 3 m (au jet, +10)"
+    ]
+   },
+   "claw": {
+    "nom": "griffe",
+    "degats": "1d4+6 tranchants plus Rancœur corruptrice",
+    "traits": [
+     "Agile"
+    ]
+   }
+  }
+ },
+ "Barghest": {
+  "nom": "Barghest",
+  "texte": "Un fiélon canin et rusé qui prend forme humaine ou de chien, se téléporte sur les talons de qui fuit et inflige des plaies qui refusent de guérir. Craint le sacré.",
+  "capacites": {
+   "Primal Hunt": {
+    "nom": "Traque primordiale",
+    "texte": "Réaction, quand un être à son allonge se déplace ou se téléporte : après cette action, il se téléporte jusqu'à 18 m sur une case adjacente à lui."
+   },
+   "Change Shape": {
+    "nom": "Changer de forme",
+    "texte": "1 action. Il prend sa forme humanoïde, de chien (vitesse 10,5 m) ou véritable, avec la taille qui va avec. Humanoïde, ses griffes font des dégâts contondants et il perd sa morsure."
+   },
+   "Unhealing Wound": {
+    "nom": "Plaie inguérissable",
+    "texte": "Malédiction. Blessé par ses griffes, on fait un jet de Vigueur DD 21 ; en cas d'échec, on ne regagne de PV que par magie jusqu'à revenir au maximum. Nouveau jet toutes les 24 heures."
+   }
+  },
+  "sens": "vision dans le noir, odorat (imprécis) 9 m",
+  "langues": [
+   "Commun",
+   "Féerique",
+   "Gobelin",
+   "Jotun"
+  ],
+  "sorts": {
+   "Invisibility": "Invisibilité",
+   "Mist": "Brume",
+   "Figment": "Chimère",
+   "Light": "Lumière"
+  },
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "2d8+5 perforants plus Renversement",
+    "traits": [
+     "Impie"
+    ]
+   },
+   "claw": {
+    "nom": "griffe",
+    "degats": "2d6+5 tranchants plus Plaie inguérissable",
+    "traits": [
+     "Agile",
+     "Impie"
+    ]
+   }
+  }
+ },
+ "Gargoyle": {
+  "nom": "Gargouille",
+  "texte": "Une créature de pierre ailée qui se fige en statue pour surprendre ses victimes et fond sur elles du haut des toits ; seul l'adamantium l'entame vraiment.",
+  "capacites": {
+   "Clawed Feet": {
+    "nom": "Serres",
+    "texte": "Réaction, en vol, quand un être arrive sur une case adjacente sous elle : Frappe de griffe contre lui."
+   },
+   "Statue": {
+    "nom": "Statue",
+    "texte": "1 action. Jusqu'à sa prochaine action, elle semble une simple statue : résultat automatique de 32 en Supercherie et au DD pour la démasquer."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "Pétran"
+  ],
+  "immunites": [
+   "saignement"
+  ],
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "2d8+3 perforants",
+    "traits": []
+   },
+   "claw": {
+    "nom": "griffe",
+    "degats": "2d6+3 tranchants",
+    "traits": [
+     "Agile"
+    ]
+   }
+  }
+ },
+ "Ghost Commoner": {
+  "nom": "Fantôme de villageois",
+  "texte": "L'esprit d'un simple habitant mort injustement, prisonnier des lieux, qui touche d'une main glacée et pousse un gémissement d'effroi ; il ne trouve la paix que si l'injustice est réparée.",
+  "capacites": {
+   "Site Bound": {
+    "nom": "Lié au lieu",
+    "texte": "Il ne peut s'éloigner que de peu de l'endroit où il hante, en général 36 m ; certains sont liés à une pièce, un objet ou un être cher."
+   },
+   "Rejuvenation": {
+    "nom": "Renaissance",
+    "texte": "Détruit, il se reforme intact au bout de 2d4 jours dans le lieu qu'il hante ; seule la réparation de l'injustice de sa mort le laisse partir en paix."
+   },
+   "Frightful Moan": {
+    "nom": "Gémissement d'effroi",
+    "texte": "1 action, mental de peur. Chaque vivant à 9 m fait un jet de Volonté DD 21 : échec Effrayé 2, échec critique Effrayé 3 ; une réussite immunise 1 minute."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun"
+  ],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "paralysé",
+   "poison",
+   "précision",
+   "inconscient"
+  ],
+  "frappes": {
+   "ghostly hand": {
+    "nom": "main spectrale",
+    "degats": "2d6+2 néant",
+    "traits": [
+     "Agile",
+     "Finesse",
+     "Magique"
+    ]
+   }
+  }
+ },
+ "Griffon": {
+  "nom": "Griffon",
+  "texte": "Un fauve mi-aigle mi-lion, fier et territorial, qui rase ses proies en les lacérant et pousse un cri à glacer le sang des bêtes.",
+  "capacites": {
+   "Flying Strafe": {
+    "nom": "Rase-mottes",
+    "texte": "2 actions. Il Vole de toute sa vitesse de vol et place deux Frappes de serres en chemin, sur deux cibles différentes, avec le malus d'attaques multiples habituel."
+   },
+   "Pounce": {
+    "nom": "Bond",
+    "texte": "1 action. Marche rapide puis Frappe de serres à l'arrivée ; s'il était Caché au départ, il le reste jusqu'après ce coup."
+   },
+   "Regal Shriek": {
+    "nom": "Cri royal",
+    "texte": "1 action, mental de peur. Émanation de 18 m, Volonté DD 20 ; tous sont ensuite immunisés 10 minutes. Réussite : Effrayé 1. Échec : Effrayé 2 (un animal est aussi Ralenti 1 tant qu'il a peur). Échec critique : Effrayé 3 (un animal est Paralysé tant qu'il a peur)."
+   }
+  },
+  "sens": "vision dans le noir, odorat (imprécis) 18 m",
+  "langues": [],
+  "frappes": {
+   "beak": {
+    "nom": "bec",
+    "degats": "2d8+4 perforants",
+    "traits": [
+     "Meurtrier d10"
+    ]
+   },
+   "talon": {
+    "nom": "serres",
+    "degats": "2d6+4 perforants",
+    "traits": [
+     "Agile"
+    ]
+   },
+   "wing": {
+    "nom": "aile",
+    "degats": "2d6+4 contondants",
+    "traits": [
+     "allonge 3 m"
+    ]
+   }
+  }
+ },
+ "Hobgoblin Archer": {
+  "nom": "Archer hobgobelin",
+  "texte": "Un tireur d'élite discipliné, arbalète en main, qui recharge en se déplaçant et ignore couverts et brumes pour placer ses carreaux.",
+  "capacites": {
+   "Formation": {
+    "nom": "Formation",
+    "texte": "Adjacent à au moins deux alliés, il gagne +1 de circonstance à la CA et aux jets de sauvegarde, +2 en Réflexes contre les effets de zone."
+   },
+   "Crossbow Precision": {
+    "nom": "Précision à l'arbalète",
+    "texte": "Sa première touche à l'arbalète de chaque round inflige 1d8 dégâts de précision en plus."
+   },
+   "Perfect Aim": {
+    "nom": "Visée parfaite",
+    "texte": "Il ignore l'état Masqué ; l'abri léger ne protège pas de ses tirs et l'abri normal ne donne que +0 au lieu de +2 à la CA."
+   },
+   "Running Reload": {
+    "nom": "Rechargement en course",
+    "texte": "1 action. Marche rapide, Pas ou Furtivité, puis il recharge."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "Gobelin"
+  ],
+  "frappes": {
+   "shortsword": {
+    "nom": "épée courte",
+    "degats": "1d6+4 perforants",
+    "traits": [
+     "Agile",
+     "Polyvalent T"
+    ]
+   },
+   "crossbow": {
+    "nom": "arbalète",
+    "degats": "1d8+2 perforants plus Précision à l'arbalète",
+    "traits": [
+     "facteur de portée 36 m",
+     "rechargement 1"
+    ]
+   }
+  }
+ },
+ "Minotaur Hunter": {
+  "nom": "Minotaure chasseur",
+  "texte": "Un colosse à tête de taureau qui ne se perd jamais, terrifie ses proies dans les dédales et les fauche à la grande hache ou les encorne en pleine charge.",
+  "capacites": {
+   "Perfect Orienteering": {
+    "nom": "Orientation parfaite",
+    "texte": "Ses tests de Survie pour s'orienter ou Pister sont toujours des réussites critiques."
+   },
+   "Axe Swipe": {
+    "nom": "Moulinet de hache",
+    "texte": "2 actions. Deux Frappes de grande hache contre deux adversaires adjacents l'un à l'autre et à son allonge ; le malus d'attaques multiples n'augmente qu'après les deux."
+   },
+   "Hunted Fear": {
+    "nom": "Peur de la traque",
+    "texte": "1 action. Un seul test d'Intimidation pour Démoraliser tous les vivants à 18 m qui l'entendent sans le voir, à +4 de circonstance dans un labyrinthe. Ceux qu'il effraie subissent -2 de circonstance en Survie pour ne pas se perdre pendant 1 minute ; chacun est ensuite immunisé 1 minute."
+   },
+   "Powerful Charge": {
+    "nom": "Charge puissante",
+    "texte": "2 actions. Deux Marches rapides puis une Frappe de corne ; après au moins 6 m de course, ses dégâts passent à 2d8+10."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "Jotun"
+  ],
+  "frappes": {
+   "greataxe": {
+    "nom": "grande hache",
+    "degats": "1d12+8 tranchants",
+    "traits": [
+     "allonge 3 m",
+     "Balayage"
+    ]
+   },
+   "horn": {
+    "nom": "corne",
+    "degats": "1d8+8 perforants",
+    "traits": []
+   }
+  }
+ },
+ "Ogre Glutton": {
+  "nom": "Ogre glouton",
+  "texte": "Un ogre vorace qui fonce mâchoires en avant, mord à pleines dents pour se requinquer et avale tout rond les petits adversaires.",
+  "capacites": {
+   "Glutton's Feast": {
+    "nom": "Festin du glouton",
+    "texte": "Quand sa morsure blesse un être vivant, il gagne 1d4 PV temporaires pendant 1 minute."
+   },
+   "Glutton's Rush": {
+    "nom": "Ruée du glouton",
+    "texte": "2 actions. Deux Marches rapides puis une Frappe de mâchoires ; si elle blesse un vivant, le festin donne 2d4 PV temporaires."
+   },
+   "Swallow Whole": {
+    "nom": "Engloutir",
+    "texte": "1 action, attaque. Il tente d'avaler un être de taille P ou moins qu'il tient dans sa gueule : test d'Athlétisme contre son DD de Réflexes. Avalée, la victime est Agrippée, Ralentie 1, doit retenir son souffle, et subit 2d4+4 contondants tout de suite puis à la fin de chacun de ses tours. Elle peut S'échapper par la gueule, ou frapper de l'intérieur (mains nues ou arme légère, le monstre étant Pris au dépourvu) : 14 dégâts perforants ou tranchants en un coup la libèrent. Avec une proie de taille P, il ne peut plus en avaler d'autre ; sa gueule redevient libre pour mordre."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Jotun"
+  ],
+  "frappes": {
+   "greataxe": {
+    "nom": "grande hache",
+    "degats": "1d12+8 tranchants",
+    "traits": [
+     "allonge 3 m",
+     "Balayage"
+    ]
+   },
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "1d8+8 perforants plus Saisir et Festin du glouton",
+    "traits": []
+   }
+  }
+ },
+ "Pixie": {
+  "nom": "Pixie",
+  "texte": "Une minuscule fée ailée et espiègle, souvent invisible, qui tire des flèches saupoudrées de poussière magique pour charmer, endormir ou faire oublier plutôt que tuer. Craint le fer froid.",
+  "capacites": {
+   "Sprinkle Pixie Dust": {
+    "nom": "Poussière de pixie",
+    "texte": "1 action. Elle saupoudre une flèche ; si elle touche avant son prochain tour, au lieu des dégâts, la cible fait un jet de Volonté DD 21 (un degré de pire sur un coup critique) contre l'effet choisi : charme (comme le sort, l'adoration pouvant viser un autre), oubli des 5 dernières minutes, sommeil (comme le sort de rang 3) ou 4d6 mentaux non létaux (Volonté basique)."
+   }
+  },
+  "sens": "vision nocturne",
+  "langues": [
+   "Commun",
+   "Féerique"
+  ],
+  "sorts": {
+   "Invisibility": "Invisibilité",
+   "Dispel Magic": "Dissipation de la magie",
+   "Entangling Flora": "Flore enchevêtrante",
+   "Revealing Light": "Lumière révélatrice",
+   "Illusory Disguise": "Déguisement illusoire",
+   "Detect Magic": "Détection de la magie",
+   "Figment": "Chimère",
+   "Light": "Lumière",
+   "Shield": "Bouclier"
+  },
+  "frappes": {
+   "shortsword": {
+    "nom": "épée courte",
+    "degats": "1d6+4 perforants",
+    "traits": [
+     "Agile",
+     "Finesse",
+     "Polyvalent T"
+    ]
+   },
+   "longbow": {
+    "nom": "arc long",
+    "degats": "1d8+4 perforants",
+    "traits": [
+     "Meurtrier d10",
+     "facteur de portée 30 m",
+     "rechargement 0",
+     "Volée 6 m"
+    ]
+   }
+  }
+ },
+ "Satyr": {
+  "nom": "Satyre",
+  "texte": "Une fée bon vivant aux pattes de bouc qui joue de la flûte de Pan pour charmer, effrayer ou endormir tout un groupe, et partage un vin qui donne du cœur. Craint le fer froid.",
+  "capacites": {
+   "Sylvan Wine": {
+    "nom": "Vin sylvestre",
+    "texte": "Sa gourde enchante l'alcool (8 gorgées). En boire une (action Interagir) donne pendant 1 heure +1 d'objet aux jets de Volonté, +3 contre la peur. Loin du satyre, la magie dure jusqu'à ce que le vin tourne."
+   },
+   "Fleet Performer": {
+    "nom": "Musicien leste",
+    "texte": "Quand il joue de sa flûte pour lancer un sort, il peut faire un Pas ou une Marche rapide en même temps."
+   },
+   "Play the Pipes": {
+    "nom": "Jouer de la flûte",
+    "texte": "3 actions, instrument en main. Il lance Charme, Terreur, Sommeil ou Suggestion sans dépenser de sort, sur tous les êtres d'une émanation de 18 m. Qui réussit son jet de Volonté est immunisé à sa flûte 1 minute ; les satyres n'y sont pas sensibles."
+   }
+  },
+  "sens": "vision nocturne",
+  "langues": [
+   "Commun",
+   "Féerique"
+  ],
+  "sorts": {
+   "Charm": "Charme",
+   "Fear": "Terreur",
+   "Sleep": "Sommeil",
+   "Suggestion": "Suggestion",
+   "Courageous Anthem": "Hymne de courage",
+   "Figment": "Chimère",
+   "Light": "Lumière",
+   "Triple Time": "Mesure à trois temps",
+   "Uplifting Overture": "Ouverture exaltante"
+  },
+  "frappes": {
+   "dagger": {
+    "nom": "dague",
+    "degats": "1d4+6 perforants",
+    "traits": [
+     "Agile",
+     "Finesse",
+     "Polyvalent T",
+     "Lancé 3 m (au jet)"
+    ]
+   },
+   "shortbow": {
+    "nom": "arc court",
+    "degats": "1d6+3 perforants",
+    "traits": [
+     "Meurtrier d10",
+     "facteur de portée 18 m",
+     "rechargement 0"
+    ]
+   }
+  }
+ },
+ "Scarecrow": {
+  "nom": "Épouvantail",
+  "texte": "Un épouvantail animé aux yeux luisants qui paralyse de terreur ceux qui le regardent et frappe plus fort ceux qui ont peur. Craint le feu ; seules les lames l'entament bien.",
+  "capacites": {
+   "Scarecrow's Leer": {
+    "nom": "Regard de l'épouvantail",
+    "texte": "Aura de 12 m, mentale et visuelle : on ne peut y descendre sous Effrayé 1. En y entrant ou en y commençant son tour, Volonté DD 18 (-2 pour les oiseaux). Réussite critique : immunisé 24 heures. Réussite : Effrayé 1. Échec : Effrayé 2 et Fasciné par lui jusqu'à la fin de son prochain tour. Échec critique : idem avec Effrayé 3."
+   },
+   "Baleful Glow": {
+    "nom": "Lueur funeste",
+    "texte": "Action gratuite. Sa tête s'embrase d'une flamme froide : lumière vive sur 6 m, faible sur 6 m de plus. Au premier round, ceux qui n'ont pas encore agi sont Pris au dépourvu face à lui pendant 1 round. Il l'éteint de la même façon."
+   },
+   "Clawing Fear": {
+    "nom": "Griffes de la peur",
+    "texte": "Ses Frappes infligent 1d6 dégâts mentaux en plus aux êtres Effrayés."
+   },
+   "Mundane Appearance": {
+    "nom": "Apparence banale",
+    "texte": "1 action. Jusqu'à ce qu'il agisse, il semble un épouvantail ordinaire : résultat automatique de 32 en Supercherie et au DD pour le démasquer."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "condamné",
+   "drainé",
+   "fatigué",
+   "peur",
+   "soins",
+   "attaques non létales",
+   "paralysé",
+   "poison",
+   "malade",
+   "esprit",
+   "inconscient",
+   "vitalité",
+   "néant"
+  ],
+  "frappes": {
+   "claw": {
+    "nom": "griffe",
+    "degats": "2d6+7 contondants plus Griffes de la peur",
+    "traits": [
+     "Polyvalent T"
+    ]
+   }
+  }
+ },
+ "Shadow": {
+  "nom": "Ombre",
+  "texte": "Un mort-vivant fait de ténèbres qui glisse d'ombre en ombre et arrache celle de ses victimes pour en faire de nouvelles ombres ; la lumière magique le rend vulnérable.",
+  "capacites": {
+   "Light Vulnerability": {
+    "nom": "Vulnérable à la lumière",
+    "texte": "Toute attaque portée depuis une lumière magique, ou avec un objet baigné dans une telle lumière, compte comme magique contre lui."
+   },
+   "Shadow Spawn": {
+    "nom": "Rejeton d'ombre",
+    "texte": "Une ombre arrachée devient un rejeton à ses ordres, sans Voler l'ombre et Maladroit 2 à jamais. Si la victime meurt, le rejeton devient une ombre libre ; si elle se remet de son affaiblissement, son ombre lui revient et le rejeton s'éteint."
+   },
+   "Slink in Shadows": {
+    "nom": "Glisser dans l'ombre",
+    "texte": "Il peut Se cacher ou finir sa Furtivité dans l'ombre d'un être ou d'un objet."
+   },
+   "Steal Shadow": {
+    "nom": "Voler l'ombre",
+    "texte": "1 action, juste après avoir touché un vivant de sa main d'ombre : la cible devient Affaiblie 1, cumulable avec les autres ombres jusqu'à Affaibli 4. À 3 ou plus, son ombre se détache (rejeton d'ombre). Cette valeur baisse de 1 par heure."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "langue des morts"
+  ],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "paralysé",
+   "poison",
+   "précision",
+   "inconscient"
+  ],
+  "frappes": {
+   "shadow hand": {
+    "nom": "main d'ombre",
+    "degats": "2d6+3 néant",
+    "traits": [
+     "Finesse",
+     "Magique"
+    ]
+   }
+  }
+ },
+ "Tiger": {
+  "nom": "Tigre",
+  "texte": "Un grand fauve rayé qui bondit de sa cachette, saisit sa proie dans sa gueule et la plaque au sol.",
+  "capacites": {
+   "Pounce": {
+    "nom": "Bond",
+    "texte": "1 action. Marche rapide puis Frappe à l'arrivée ; s'il était Caché au départ, il le reste jusqu'après cette Frappe."
+   },
+   "Sneak Attack": {
+    "nom": "Attaque sournoise",
+    "texte": "+1d6 dégâts de précision contre un adversaire Pris au dépourvu."
+   },
+   "Wrestle": {
+    "nom": "Plaquer",
+    "texte": "1 action. Frappe de griffe contre l'être qu'il tient Agrippé ; si elle touche, la victime tombe À terre."
+   }
+  },
+  "sens": "vision nocturne, odorat (imprécis) 9 m",
+  "langues": [],
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "1d10+7 perforants plus Saisir",
+    "traits": []
+   },
+   "claw": {
+    "nom": "griffe",
+    "degats": "1d8+7 tranchants",
+    "traits": [
+     "Agile"
+    ]
+   }
+  }
+ },
+ "Vampire Servitor": {
+  "nom": "Serviteur vampire",
+  "texte": "Un vampire récent, asservi à son créateur, qui agrippe ses victimes pour boire leur sang et se régénère sans cesse ; seul l'argent l'entame vraiment.",
+  "capacites": {
+   "Vampire Vulnerabilities": {
+    "nom": "Faiblesses du vampire",
+    "texte": "À 0 PV il tombe Inconscient au lieu d'être détruit ; 1 heure dans son cercueil lui rend 1 PV. Contraintes : il ne franchit pas une eau courante de son plein gré (sauf caché dans son cercueil) ni le seuil d'une demeure sans y être invité. Répulsion : il ne s'approche pas à 3 m d'ail ou d'un symbole sacré brandis (une action Interagir, valable 1 round) ; s'il s'y retrouve malgré lui, il est En fuite jusqu'à s'en écarter ; après 1 round d'exposition, une action de concentration et un jet de Volonté DD 25 l'en libèrent 1d6 rounds (1 heure sur une réussite critique). Pieu : 3 actions sur le vampire inconscient ; il reste à 0 PV tant que le pieu est en place, et lui trancher la tête puis l'oindre d'eau bénite le détruit. Soleil : Ralenti 1, +1 à chaque fin de tour au soleil, détruit s'il n'a plus d'action ; il n'a ni ombre ni reflet."
+   },
+   "Drink Blood": {
+    "nom": "Boire le sang",
+    "texte": "1 action, si un être Agrippé, Paralysé, Entravé, Inconscient ou consentant est à son allonge (test d'Athlétisme contre son DD de Vigueur s'il est seulement Agrippé, automatique sinon). La victime devient Drainée 1 et il regagne 5 PV, l'excédent en PV temporaires. Sur une victime déjà Drainée, il ne regagne rien mais Drainé augmente de 1 (mort à Drainé 5) ; Drainé baisse de 1 par semaine."
+   },
+   "Sneak Attack": {
+    "nom": "Attaque sournoise",
+    "texte": "+1d6 dégâts de précision contre un adversaire Pris au dépourvu."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "une langue de la région"
+  ],
+  "immunites": [
+   "effets de mort",
+   "maladie",
+   "paralysé",
+   "poison",
+   "sommeil"
+  ],
+  "frappes": {
+   "claw": {
+    "nom": "griffe",
+    "degats": "1d8+6 tranchants plus Saisir",
+    "traits": [
+     "Agile"
+    ]
+   }
+  }
+ },
+ "Basilisk": {
+  "nom": "Basilic",
+  "texte": "Un grand reptile à huit pattes dont le simple coup d'œil raidit les chairs et dont le regard fixe change en pierre ; son sang frais rend la chair aux pétrifiés.",
+  "capacites": {
+   "Petrifying Glance": {
+    "nom": "Coup d'œil pétrifiant",
+    "texte": "Réaction, quand un être qu'il voit à 9 m au plus commence son tour : jet de Vigueur DD 20, sinon Ralenti 1 pendant 1 minute."
+   },
+   "Petrifying Gaze": {
+    "nom": "Regard pétrifiant",
+    "texte": "2 actions, incapacitant. Il fixe un être qu'il voit à 9 m : jet de Vigueur DD 22. Échec : Ralenti 1 ; s'il était déjà ralenti par l'un de ces regards, il est Pétrifié pour toujours. Enduit de sang frais de basilic (moins d'une heure), il redevient chair ; un basilic en a assez pour 1d4 êtres de taille M."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [],
+  "immunites": [
+   "Pétrifié"
+  ],
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "2d8+4 perforants",
+    "traits": []
+   }
+  }
+ },
+ "Flame Drake": {
+  "nom": "Drake de feu",
+  "texte": "Un petit dragon cracheur de boules de feu, vif et colérique, qui enchaîne crocs brûlants et coups de queue. Craint le froid.",
+  "capacites": {
+   "Smoke Vision": {
+    "nom": "Vision dans la fumée",
+    "texte": "La fumée ne gêne pas sa vue : il ignore le camouflage qu'elle donne."
+   },
+   "Reactive Strike": {
+    "nom": "Attaque réactive",
+    "texte": "Réaction, avec les crocs seulement : quand un ennemi à son allonge fait une action de manipulation ou de déplacement, une attaque à distance, ou quitte une case en se déplaçant, il le Frappe ; un critique interrompt l'action de manipulation. Cette Frappe n'entre pas dans le malus d'attaques multiples."
+   },
+   "Draconic Frenzy": {
+    "nom": "Frénésie draconique",
+    "texte": "2 actions. Deux Frappes de crocs et une de queue, dans l'ordre voulu."
+   },
+   "Fireball Breath": {
+    "nom": "Souffle boule de feu",
+    "texte": "2 actions. Une boule de flammes lancée à 54 m éclate en explosion de 6 m : 6d6 feu (Réflexes basique DD 22). Recharge 1d6 rounds."
+   },
+   "Speed Surge": {
+    "nom": "Poussée de vitesse",
+    "texte": "1 action, trois fois par jour : deux Marches rapides ou deux Vols."
+   }
+  },
+  "sens": "vision dans le noir, odorat (imprécis) 9 m, vision dans la fumée",
+  "langues": [
+   "Draconique"
+  ],
+  "immunites": [
+   "feu",
+   "paralysé",
+   "sommeil"
+  ],
+  "frappes": {
+   "fangs": {
+    "nom": "crocs",
+    "degats": "2d8+5 perforants plus 1d6 feu",
+    "traits": []
+   },
+   "tail": {
+    "nom": "queue",
+    "degats": "2d6+5 contondants",
+    "traits": [
+     "allonge 3 m"
+    ]
+   }
+  }
+ },
+ "Forest Troll": {
+  "nom": "Troll des forêts",
+  "texte": "Un géant dégingandé et vorace qui se régénère sans cesse sauf face au feu ou à la foudre ; il charge à quatre pattes et déchire de ses griffes. Facile à berner.",
+  "capacites": {
+   "Easily Misled": {
+    "nom": "Facile à berner",
+    "texte": "-4 de circonstance à son DD de Perception contre la Supercherie."
+   },
+   "Furious Flailing": {
+    "nom": "Moulinets furieux",
+    "texte": "Réaction, quand il subit des dégâts de feu ou d'électricité : Frappe de griffe contre un être au hasard à son allonge ; s'il brûle (feu persistant), il tente aussi un test nu DD 15 pour l'éteindre."
+   },
+   "Chase Prey": {
+    "nom": "Courser la proie",
+    "texte": "2 actions. Il fonce à quatre pattes : Marche rapide puis deux Frappes de griffe."
+   },
+   "Rend": {
+    "nom": "Déchirer",
+    "texte": "1 action, après deux Frappes de griffe consécutives réussies sur le même ennemi dans le round : il lui inflige d'office une nouvelle fois les dégâts de griffe."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Jotun"
+  ],
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "2d10+5 perforants",
+    "traits": [
+     "allonge 3 m"
+    ]
+   },
+   "claw": {
+    "nom": "griffe",
+    "degats": "2d8+5 tranchants",
+    "traits": [
+     "Agile",
+     "allonge 3 m"
+    ]
+   }
+  }
+ },
+ "Harpy": {
+  "nom": "Harpie",
+  "texte": "Une créature ailée mi-femme mi-vautour, cruelle et puante, qui chuchote à l'oreille d'une seule victime et l'attire d'un coup de vent vers ses crocs porteurs de maladie.",
+  "capacites": {
+   "Wind's Whispers": {
+    "nom": "Murmures du vent",
+    "texte": "Quand elle parle, elle peut choisir un être à 27 m : lui seul l'entend, par-dessus tout autre bruit."
+   },
+   "Stench": {
+    "nom": "Puanteur",
+    "texte": "Aura olfactive de 9 m, Vigueur DD 21 en y entrant ou en y commençant son tour. Échec : Malade 1 ; échec critique : en plus Ralenti 1 tant qu'on reste Malade. Une réussite, ou la fin de l'état Malade, immunise 1 minute contre toutes les puanteurs."
+   },
+   "Hungry Winds": {
+    "nom": "Vents affamés",
+    "texte": "2 actions. Une cible à 6 m au plus fait un jet de Vigueur DD 21 ; en cas d'échec, le vent la tire à côté de la harpie, qui la mord aussitôt. Soulevée sans pouvoir voler, elle retombe ensuite."
+   },
+   "Putrid Plague": {
+    "nom": "Peste putride",
+    "texte": "Maladie, Vigueur DD 19 ; ses états Malade et Inconscient ne baissent ni ne cessent avant la guérison. Stade 1 : porteur sain (1d4 heures). Stade 2 : Malade 1 (1 jour). Stade 3 : Malade 1 et Ralenti 1 (1 jour). Stade 4 : Inconscient (1 jour). Stade 5 : mort."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "murmures du vent"
+  ],
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "2d8+4 perforants plus Peste putride",
+    "traits": [
+     "Finesse"
+    ]
+   },
+   "talon": {
+    "nom": "serres",
+    "degats": "2d6+4 tranchants",
+    "traits": [
+     "Agile",
+     "Finesse"
+    ]
+   }
+  }
+ },
+ "Living Landslide": {
+  "nom": "Éboulement vivant",
+  "texte": "Un élémentaire de terre et de roche qui glisse dans le sol comme dans l'eau, s'y enfonce quand on le frappe et ressurgit en renversant ses adversaires.",
+  "capacites": {
+   "Earthbound": {
+    "nom": "Lié à la terre",
+    "texte": "S'il ne touche pas le sol, il est Ralenti 1 et ne peut pas utiliser de réaction."
+   },
+   "Crumble": {
+    "nom": "S'effondrer",
+    "texte": "Réaction, quand un ennemi le blesse alors qu'il est sur la roche ou la terre : il s'enfonce de 3 m dans le sol sans provoquer de réaction. Recharge 1d4 rounds."
+   },
+   "Earth Glide": {
+    "nom": "Glisser dans la terre",
+    "texte": "Il creuse à pleine vitesse dans toute matière minérale, roche comprise, sans laisser de tunnel ni de trace."
+   },
+   "Sliding Earth": {
+    "nom": "Glissement de terrain",
+    "texte": "2 actions. Marche rapide en ligne droite jusqu'au double de sa vitesse, puis Croc-en-jambe sur un être à son allonge ; s'il tombe À terre, il subit 1d4 contondants par tranche de 3 m parcourus."
+   }
+  },
+  "sens": "vision dans le noir, sens des vibrations (imprécis) 18 m",
+  "langues": [
+   "Pétran"
+  ],
+  "immunites": [
+   "saignement",
+   "paralysé",
+   "poison",
+   "sommeil"
+  ],
+  "frappes": {
+   "fist": {
+    "nom": "poing",
+    "degats": "2d8+8 contondants",
+    "traits": [
+     "allonge 3 m"
+    ]
+   }
+  }
+ },
+ "Living Waterfall": {
+  "nom": "Cascade vivante",
+  "texte": "Un élémentaire d'eau vive qui frappe comme une vague, pousse ou attire ses adversaires, rend l'eau difficile à nager et éteint les feux.",
+  "capacites": {
+   "Waterbound": {
+    "nom": "Lié à l'eau",
+    "texte": "S'il ne touche pas l'eau, il est Ralenti 1 et ne peut pas utiliser de réaction."
+   },
+   "Vortex": {
+    "nom": "Tourbillon",
+    "texte": "Aura de 9 m : l'eau de la même étendue que lui est un terrain difficile pour qui nage sans le trait eau."
+   },
+   "Drench": {
+    "nom": "Tremper",
+    "texte": "1 action. Il éteint tout feu ordinaire dans une émanation de 1,5 m et tente de contrer les feux magiques (+14)."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Thalassique"
+  ],
+  "immunites": [
+   "saignement",
+   "paralysé",
+   "poison",
+   "sommeil"
+  ],
+  "frappes": {
+   "wave": {
+    "nom": "vague",
+    "degats": "2d8+7 contondants plus Pousser ou Tirer 1,5 m",
+    "traits": [
+     "allonge 3 m"
+    ]
+   }
+  }
+ },
+ "Living Whirlwind": {
+  "nom": "Tourbillon vivant",
+  "texte": "Un élémentaire d'air insaisissable qui frappe en rafales, renverse d'une ligne de vent et se dissipe quand on le touche pour se reformer plus loin.",
+  "capacites": {
+   "High Winds": {
+    "nom": "Vents violents",
+    "texte": "Aura de 6 m : l'air y est un terrain difficile pour qui vole sans le trait air."
+   },
+   "Disperse": {
+    "nom": "Se disperser",
+    "texte": "Réaction, quand une action hostile le blesse : jusqu'à la fin du tour, on ne peut ni l'attaquer ni le cibler, il n'occupe aucun espace et son aura cesse. En fin de tour, il se reforme sur une case libre à 7,5 m au plus."
+   },
+   "Forceful Winds": {
+    "nom": "Bourrasque",
+    "texte": "2 actions. Ligne de vent de 18 m : Vigueur DD 25, sinon repoussé de 3 m et mis À terre."
+   },
+   "Swiftness": {
+    "nom": "Célérité",
+    "texte": "Ses déplacements ne provoquent pas de réaction."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Sussuran"
+  ],
+  "immunites": [
+   "saignement",
+   "paralysé",
+   "poison",
+   "sommeil"
+  ],
+  "frappes": {
+   "gust": {
+    "nom": "rafale",
+    "degats": "2d6+7 contondants",
+    "traits": [
+     "Finesse",
+     "allonge 3 m"
+    ]
+   }
+  }
+ },
+ "Living Wildfire": {
+  "nom": "Brasier vivant",
+  "texte": "Un élémentaire de feu dévorant dont les vrilles brûlent durablement, dont les flammes se propagent aux voisins de sa cible et qui explose à sa mort. Craint le froid et l'eau.",
+  "capacites": {
+   "Smoke Vision": {
+    "nom": "Vision dans la fumée",
+    "texte": "La fumée ne le rend jamais Masqué à ses yeux."
+   },
+   "Explosion": {
+    "nom": "Explosion",
+    "texte": "À sa mort, il explose : 3d6 feu à chaque être dans une émanation de 3 m (Réflexes basique DD 19)."
+   },
+   "Spreading Flames": {
+    "nom": "Flammes propagées",
+    "texte": "1 action, juste après une Frappe qui a infligé du feu : chaque être adjacent à la cible subit 3d6 feu (Réflexes basique DD 19)."
+   }
+  },
+  "sens": "vision dans le noir, vision dans la fumée",
+  "langues": [
+   "Pyrique"
+  ],
+  "immunites": [
+   "saignement",
+   "feu",
+   "paralysé",
+   "poison",
+   "sommeil"
+  ],
+  "frappes": {
+   "tendril": {
+    "nom": "vrille",
+    "degats": "2d6+6 feu plus 2d4 feu persistant",
+    "traits": [
+     "Agile",
+     "Finesse",
+     "allonge 3 m"
+    ]
+   },
+   "fire mote": {
+    "nom": "escarbille",
+    "degats": "2d6+3 feu",
+    "traits": [
+     "facteur de portée 18 m"
+    ]
+   }
+  }
+ },
+ "Poltergeist": {
+  "nom": "Esprit frappeur",
+  "texte": "Un esprit invisible lié à un lieu qui projette les objets à travers la pièce et se montre un instant pour terrifier ; il revient tant qu'on n'a pas apaisé ce qui le retient.",
+  "capacites": {
+   "Site Bound": {
+    "nom": "Lié au lieu",
+    "texte": "Il ne peut s'éloigner de plus de 36 m de l'endroit où il est né ; certains sont liés à une pièce ou à un bâtiment."
+   },
+   "Natural Invisibility": {
+    "nom": "Invisibilité naturelle",
+    "texte": "Il est invisible ; il ne se montre qu'en utilisant Effrayer."
+   },
+   "Rejuvenation": {
+    "nom": "Renaissance",
+    "texte": "Détruit, il se reforme intact au même endroit après 2d4 jours, sauf si l'on découvre et répare ce qui l'empêche de reposer."
+   },
+   "Telekinetic Defense": {
+    "nom": "Défense télékinésique",
+    "texte": "Réaction, quand un être arrive à 3 m de lui : Frappe d'objet projeté contre lui."
+   },
+   "Frighten": {
+    "nom": "Effrayer",
+    "texte": "1 action, mental de peur, incapacitant, s'il est invisible. Il apparaît en spectre décharné : chaque être à 9 m fait un jet de Volonté DD 21, échec Effrayé 2, échec critique en plus En fuite tant qu'il a peur ; une réussite immunise 1 minute. Il redevient invisible au début de son prochain tour."
+   },
+   "Telekinetic Storm": {
+    "nom": "Tempête télékinésique",
+    "texte": "2 actions. Soit une Frappe d'objet projeté à -2 contre chaque être à 9 m (comptées comme une seule attaque pour le malus), soit une seule Frappe sur une cible à 3d12 dégâts, qui inflige encore 1d12 sur un échec (rien sur un échec critique)."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun"
+  ],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "paralysé",
+   "poison",
+   "précision",
+   "inconscient"
+  ],
+  "sorts": {
+   "Telekinetic Maneuver": "Manœuvre télékinésique",
+   "Telekinetic Hand": "Main télékinésique"
+  },
+  "frappes": {
+   "telekinetic object": {
+    "nom": "objet projeté",
+    "degats": "2d12 contondants, perforants ou tranchants (selon l'objet)",
+    "traits": [
+     "Magique",
+     "Occulte",
+     "facteur de portée 18 m"
+    ]
+   }
+  }
+ },
+ "Redcap": {
+  "nom": "Bonnet-rouge",
+  "texte": "Une petite fée sanguinaire en bottes de fer qui trempe son bonnet dans le sang de ses victimes pour gagner en force ; elle fauche à la hallebarde et piétine ceux qui tombent. Craint le fer froid et les symboles sacrés.",
+  "capacites": {
+   "Red Cap": {
+    "nom": "Bonnet rouge",
+    "texte": "Sans son bonnet, il perd sa guérison accélérée et subit -4 de statut aux dégâts. Il en fabrique un neuf en 10 minutes, qui ne sert qu'une fois rougi par Bain de sang, et à lui seul."
+   },
+   "Divine Revulsion": {
+    "nom": "Répulsion divine",
+    "texte": "S'il voit brandir un symbole religieux, ou lancer un sort divin en le portant, il fait un jet de Volonté DD 19 puis est immunisé 10 minutes. Réussite critique : rien. Réussite : Effrayé 2. Échec : En fuite 1 round et Effrayé 4."
+   },
+   "Blood Soak": {
+    "nom": "Bain de sang",
+    "texte": "1 action. Il trempe son bonnet dans le sang d'un ennemi mort depuis moins d'une minute qu'il a aidé à tuer : +4 de statut aux dégâts pendant 1 minute."
+   },
+   "Deadly Cleave": {
+    "nom": "Fauche mortelle",
+    "texte": "Réaction, quand sa hallebarde fait tomber quelqu'un à 0 PV : nouvelle Frappe de hallebarde contre un autre, au même malus d'attaques multiples (qui compte ensuite normalement)."
+   },
+   "Stomp": {
+    "nom": "Piétiner",
+    "texte": "1 action. Marche rapide jusqu'à la moitié de sa vitesse avec une Frappe de botte en chemin ; contre un être À terre, elle inflige en plus 2d6 saignement persistant."
+   }
+  },
+  "sens": "vision nocturne",
+  "langues": [
+   "Commun",
+   "Féerique"
+  ],
+  "frappes": {
+   "halberd": {
+    "nom": "hallebarde",
+    "degats": "1d10+10 tranchants",
+    "traits": [
+     "allonge 3 m",
+     "Polyvalent T"
+    ]
+   },
+   "iron boot": {
+    "nom": "botte de fer",
+    "degats": "1d6+8 perforants",
+    "traits": [
+     "Agile",
+     "Polyvalent C"
+    ]
+   }
+  }
+ },
+ "Cave Bear": {
+  "nom": "Ours des cavernes",
+  "texte": "Un ours colossal et irritable qui charge, agrippe de ses griffes et broie ce qu'il tient.",
+  "capacites": {
+   "Mauler": {
+    "nom": "Cogneur",
+    "texte": "+4 de circonstance aux dégâts contre un adversaire qu'il tient Agrippé."
+   },
+   "Rush": {
+    "nom": "Ruée",
+    "texte": "2 actions. Marche rapide avec +3 m de circonstance à sa vitesse, puis Frappe à l'arrivée."
+   }
+  },
+  "sens": "vision nocturne, odorat (imprécis) 9 m",
+  "langues": [],
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "2d10+6 perforants",
+    "traits": []
+   },
+   "claw": {
+    "nom": "griffe",
+    "degats": "2d8+6 tranchants plus Saisir",
+    "traits": [
+     "Agile"
+    ]
+   }
+  }
+ },
+ "Hobgoblin General": {
+  "nom": "Général hobgobelin",
+  "texte": "Un chef de guerre hobgobelin à la coutille enchantée qui ouvre le combat par un cri qui lance ses troupes et repousse ses ennemis d'un coup bien placé.",
+  "capacites": {
+   "General's Cry": {
+    "nom": "Cri du général",
+    "texte": "Quand il jette l'initiative et voit un ennemi, il tente en action gratuite de Démoraliser un ennemi à 18 m ; en cas de réussite, chaque allié peut, à sa première action du combat, faire une Marche rapide du double de sa vitesse pour une seule action."
+   },
+   "Formation": {
+    "nom": "Formation",
+    "texte": "Adjacent à au moins deux alliés, il gagne +1 de circonstance à la CA et aux jets de sauvegarde, +2 en Réflexes contre les effets de zone."
+   },
+   "Polearm Critical Specialization": {
+    "nom": "Spécialisation critique (arme d'hast)",
+    "texte": "Sur un coup critique, il déplace la cible de 1,5 m dans la direction de son choix."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "Gobelin"
+  ],
+  "frappes": {
+   "glaive": {
+    "nom": "coutille +1",
+    "degats": "1d8+10 tranchants",
+    "traits": [
+     "Meurtrier d8",
+     "Puissant",
+     "Allonge"
+    ]
+   },
+   "composite shortbow": {
+    "nom": "arc court composite",
+    "degats": "1d6+8 perforants",
+    "traits": [
+     "Brutal",
+     "Meurtrier d10",
+     "Propulsif",
+     "facteur de portée 18 m",
+     "rechargement 0"
+    ]
+   }
+  }
+ },
+ "Hydra": {
+  "nom": "Hydre",
+  "texte": "Un grand reptile à cinq têtes qui mord dans toutes les directions et fait repousser deux têtes pour chacune tranchée, sauf si l'on cautérise le moignon par l'acide ou le feu.",
+  "capacites": {
+   "Head Regrowth": {
+    "nom": "Repousse des têtes",
+    "texte": "Cinq têtes de 15 PV : viser une tête et lui infliger ses PV la tranche ; entamée sans être tranchée, elle revient au maximum à la fin du tour. De l'acide ou du feu sur le moignon le cautérise (une zone de ce type les cautérise tous) ; cinq moignons cautérisés, l'hydre meurt."
+   },
+   "Hydra Regeneration": {
+    "nom": "Régénération de l'hydre",
+    "texte": "Régénération égale à 3 × son nombre de têtes. Après avoir régénéré, s'il lui reste un moignon non cautérisé, Vigueur DD 25 : réussite, un moignon fait deux têtes ; réussite critique, deux moignons en font deux chacun. Jamais plus de 10 têtes."
+   },
+   "Reactive Heads": {
+    "nom": "Têtes vigilantes",
+    "texte": "Une réaction de plus par round par tête au-delà de la première, seulement pour des Attaques réactives, une tête différente chaque fois et une seule par action déclenchante. Chaque tête tranchée lui retire une de ces réactions."
+   },
+   "Reactive Strike": {
+    "nom": "Attaque réactive",
+    "texte": "Réaction, quand un ennemi à son allonge fait une action de manipulation ou de déplacement, une attaque à distance, ou quitte une case en se déplaçant : Frappe de crocs contre lui ; un critique interrompt l'action de manipulation. Cette Frappe n'entre pas dans le malus d'attaques multiples."
+   },
+   "Focused Assault": {
+    "nom": "Assaut concentré",
+    "texte": "2 actions. Une Frappe de crocs sur une cible : touché, +1d6 par tête au-delà de la première ; raté (sauf échec critique), elle subit quand même les dégâts d'une morsure. Compte pour autant d'attaques que de têtes dans le malus."
+   },
+   "Storm of Jaws": {
+    "nom": "Tempête de mâchoires",
+    "texte": "2 actions. Autant de Frappes que de têtes, chacune sur une cible différente ; le malus d'attaques multiples n'augmente qu'après toutes."
+   }
+  },
+  "sens": "vision nocturne, odorat (imprécis) 9 m, vision à 360 degrés",
+  "langues": [],
+  "immunites": [
+   "dégâts de zone"
+  ],
+  "frappes": {
+   "fangs": {
+    "nom": "crocs",
+    "degats": "2d6+7 perforants",
+    "traits": [
+     "allonge 3 m"
+    ]
+   }
+  }
+ },
+ "Lamia": {
+  "nom": "Lamie",
+  "texte": "Une créature au buste humain et au corps de grand fauve, menteuse et manipulatrice, qui se déguise par illusion, charme ses proies et embrume leur esprit d'une caresse.",
+  "capacites": {
+   "Lamia's Caress": {
+    "nom": "Caresse de la lamie",
+    "texte": "2 actions, malédiction mentale. Elle touche un être : jet de Volonté DD 23, sinon Stupéfié 1 ; chaque nouvel échec l'augmente de 1 (Stupéfié 4 au plus). La valeur baisse de 1 toutes les 24 heures."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Chthonien",
+   "Commun"
+  ],
+  "sorts": {
+   "Charm": "Charme",
+   "Suggestion": "Suggestion",
+   "Sleep": "Sommeil",
+   "Blur": "Flou",
+   "Humanoid Form": "Forme humanoïde",
+   "Illusory Disguise": "Déguisement illusoire",
+   "Illusory Object": "Objet illusoire",
+   "Ventriloquism": "Ventriloquie"
+  },
+  "frappes": {
+   "spear": {
+    "nom": "lance +1",
+    "degats": "1d6+10 perforants",
+    "traits": [
+     "Lancé 3 m (au jet, +14)"
+    ]
+   },
+   "tail": {
+    "nom": "queue",
+    "degats": "1d6+10 contondants plus Saisir",
+    "traits": [
+     "Agile"
+    ]
+   },
+   "javelin": {
+    "nom": "javeline",
+    "degats": "1d6+10 perforants",
+    "traits": [
+     "Lancé 9 m"
+    ]
+   }
+  }
+ },
+ "Manticore": {
+  "nom": "Manticore",
+  "texte": "Un monstre à corps de lion, ailes de chauve-souris et queue hérissée de pointes qu'il projette pour clouer ses proies au sol avant de les dévorer.",
+  "capacites": {
+   "Spike Volley": {
+    "nom": "Volée de pointes",
+    "texte": "1 action. Deux pointes : soit une Frappe sur chacun de deux êtres distants de 6 m au plus (une seule attaque pour le malus), soit une seule Frappe sur un être qui, touché, est cloué Immobilisé jusqu'à Forcer la pointe ou S'échapper (DD 23). Au plus 12 pointes par 24 heures."
+   }
+  },
+  "sens": "vision dans le noir, odorat (imprécis) 9 m",
+  "langues": [
+   "Commun"
+  ],
+  "frappes": {
+   "jaws": {
+    "nom": "mâchoires",
+    "degats": "2d8+8 perforants",
+    "traits": []
+   },
+   "claw": {
+    "nom": "griffe",
+    "degats": "2d6+8 tranchants",
+    "traits": [
+     "Agile"
+    ]
+   },
+   "spike": {
+    "nom": "pointe",
+    "degats": "1d10+5 perforants",
+    "traits": [
+     "Propulsif",
+     "facteur de portée 12 m"
+    ]
+   },
+   "stinger": {
+    "nom": "dard (variante)",
+    "degats": "1d8+8 perforants plus venin de manticore (Vigueur DD 22 ; 1d10 poison et Affaibli 1, puis 2d10 et Affaibli 1, puis 2d10 et Affaibli 2)",
+    "traits": [
+     "allonge 3 m"
+    ]
+   }
+  }
+ },
+ "Mummy Guardian": {
+  "nom": "Momie gardienne",
+  "texte": "Un cadavre embaumé lié à la garde d'une tombe ; ses coups font revivre l'agonie de sa mort et elle empoisonne ce que l'on boit ou mange près d'elle. Craint le feu et l'alchimie.",
+  "capacites": {
+   "Alchemical Weakness": {
+    "nom": "Faiblesse alchimique",
+    "texte": "Sa faiblesse 5 vaut pour les dégâts des objets alchimiques, et elle subit aussi 5 dégâts dès qu'un objet alchimique inoffensif l'éclabousse ou qu'un poison alchimique l'atteint, même si elle en ignore les autres effets."
+   },
+   "Blighted Consumption": {
+    "nom": "Ingestion corrompue",
+    "texte": "Réaction, quand un être à 9 m mange ou boit (potion ou élixir compris) : Vigueur DD 24, sinon Malade 2 une fois fini ; il ne peut pas réduire cet état tant qu'il est à 9 m d'une momie."
+   },
+   "Choking Pain": {
+    "nom": "Douleur étouffante",
+    "texte": "1 action, juste après une Frappe de poing réussie : la cible revit son agonie, 3d8 dégâts de néant (Volonté basique DD 24) ; sur un échec critique, elle ne peut plus parler (ni lancer de sort) pendant 1 round."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "langue des morts",
+   "une langue connue de son vivant"
+  ],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "paralysé",
+   "poison",
+   "inconscient"
+  ],
+  "frappes": {
+   "fist": {
+    "nom": "poing",
+    "degats": "2d10+7 contondants plus Douleur étouffante",
+    "traits": [
+     "Agile"
+    ]
+   }
+  }
+ },
+ "Revenant": {
+  "nom": "Revenant",
+  "texte": "Un mort revenu se venger de son assassin, qu'il sent où qu'il soit ; il broie et étrangle ceux qui s'interposent, et disparaît une fois sa vengeance accomplie.",
+  "capacites": {
+   "Sense Murderer": {
+    "nom": "Sentir l'assassin",
+    "texte": "Il connaît la direction de son meurtrier (sur le même plan), pas la distance."
+   },
+   "Self-Loathing": {
+    "nom": "Dégoût de soi",
+    "texte": "S'il voit son reflet ou un objet cher de sa vie, Volonté DD 25. Réussite critique : plus jamais affecté par cette chose. Réussite : Ralenti 1 pendant 1 round. Échec : Fasciné et acharné à la détruire jusqu'à la fin de son prochain tour. Échec critique : Immobilisé tant qu'il la voit, jusqu'à être attaqué ou voir son assassin."
+   },
+   "Undying Vendetta": {
+    "nom": "Vengeance éternelle",
+    "texte": "Si son assassin meurt (vraiment), il est détruit aussitôt. S'il ne le sent plus, test nu DD 11 toutes les 24 heures sinon il tombe Immobilisé et À terre jusqu'à le sentir à nouveau. +2 de statut aux tests et DD contre lui."
+   },
+   "Baleful Shriek": {
+    "nom": "Hurlement funeste",
+    "texte": "2 actions, mental de peur, incapacitant. Explosion de 18 m, Volonté DD 23 ; tous sont ensuite immunisés 1 heure. Réussite : Effrayé 2. Échec : Effrayé 2 et Paralysé 1 round. Échec critique : Effrayé 3 et Paralysé 1d4 rounds. Son assassin n'améliore jamais son résultat. Recharge 1d4 rounds."
+   },
+   "Constrict": {
+    "nom": "Étreinte",
+    "texte": "1 action. Chaque adversaire qu'il tient Agrippé ou Entravé subit 2d6+5 contondants (Vigueur basique DD 24)."
+   }
+  },
+  "sens": "vision dans le noir, sentir l'assassin",
+  "langues": [
+   "Commun",
+   "la langue de son assassin"
+  ],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "paralysé",
+   "poison",
+   "sommeil"
+  ],
+  "frappes": {
+   "claw": {
+    "nom": "griffe",
+    "degats": "2d8+5 tranchants plus Saisir",
+    "traits": [
+     "Agile"
+    ]
+   }
+  }
+ },
+ "Vampire Count": {
+  "nom": "Comte vampire",
+  "texte": "Un vampire aristocrate, rapière au côté, qui domine les esprits d'un regard, appelle les bêtes de la nuit, se change en chauve-souris ou en brume et boit le sang pour se régénérer ; seul l'argent magique l'entame vraiment.",
+  "capacites": {
+   "Children of the Night": {
+    "nom": "Enfants de la nuit",
+    "texte": "Sa présence attire les bêtes de la nuit (nuées de rats ou de chauves-souris, loups...) qui le servent ; il leur donne des ordres par télépathie jusqu'à 30 m, sans qu'elles puissent répondre."
+   },
+   "Vampire Vulnerabilities": {
+    "nom": "Faiblesses du vampire",
+    "texte": "À 0 PV il tombe Inconscient au lieu d'être détruit ; 1 heure dans son cercueil lui rend 1 PV. Contraintes : il ne franchit pas une eau courante de son plein gré (sauf caché dans son cercueil) ni le seuil d'une demeure sans y être invité. Répulsion : il ne s'approche pas à 3 m d'ail ou d'un symbole sacré brandis (une action Interagir, valable 1 round) ; s'il s'y retrouve malgré lui, il est En fuite jusqu'à s'en écarter ; après 1 round d'exposition, une action de concentration et un jet de Volonté DD 25 l'en libèrent 1d6 rounds (1 heure sur une réussite critique). Pieu : 3 actions sur le vampire inconscient ; il reste à 0 PV tant que le pieu est en place, et lui trancher la tête puis l'oindre d'eau bénite le détruit. Soleil : Ralenti 1, +1 à chaque fin de tour au soleil, détruit s'il n'a plus d'action ; il n'a ni ombre ni reflet."
+   },
+   "Mist Escape": {
+    "nom": "Fuite en brume",
+    "texte": "Action gratuite, quand il tombe à 0 PV : il se change en brume et peut se déplacer vers son cercueil malgré ses 0 PV, sans plus subir de dégâts. Il reprend corps, Inconscient, en atteignant son cercueil ou au bout de 2 heures."
+   },
+   "Change Shape": {
+    "nom": "Changer de forme",
+    "texte": "1 action. Il devient une chauve-souris géante (ou reprend forme) : écholocalisation 12 m, vitesse 6 m, vol 9 m, crocs +15 à 1d8+9 perforants."
+   },
+   "Create Servitor": {
+    "nom": "Créer un serviteur",
+    "texte": "Activité d'intermède : un être mort après avoir été mis à 0 PV par Boire le sang devient serviteur vampire s'il lui donne de son sang et l'enterre 3 nuits. Le serviteur lui obéit ; s'il en contrôle trop, ou si le serviteur est de plus haut niveau, celui-ci peut se libérer par un jet de Volonté contre son DD de Volonté."
+   },
+   "Dominate": {
+    "nom": "Domination",
+    "texte": "2 actions, à volonté, incapacitant. Il fixe un être à 9 m dans les yeux : Volonté DD 22. Réussite critique : rien. Réussite : Étourdi 1. Échec : Contrôlé, avec un nouveau jet à la fin de chacun de ses tours pour se libérer. Échec critique : Contrôlé, nouveau jet seulement face à un ordre contraire à sa nature. L'emprise dure jusqu'aux prochains préparatifs quotidiens et seule la vraie destruction du vampire la brise ; une réussite immunise 24 heures."
+   },
+   "Drink Blood": {
+    "nom": "Boire le sang",
+    "texte": "1 action, si un être Agrippé, Paralysé, Entravé, Inconscient ou consentant est à son allonge (test d'Athlétisme contre son DD de Vigueur s'il est seulement Agrippé, automatique sinon). La victime devient Drainée 2 et il regagne 10 PV, l'excédent en PV temporaires. Sur une victime déjà Drainée, il ne regagne rien mais Drainé augmente de 1 (mort à Drainé 5) ; Drainé baisse de 1 par semaine."
+   },
+   "Turn to Mist": {
+    "nom": "Se changer en brume",
+    "texte": "1 action. Il devient une nuée de vapeur, ou reprend forme, aussi longtemps qu'il veut : résistance 8 aux dégâts physiques, immunisé à la précision, vol 3 m, passe par les fentes. Il ne peut ni attaquer, ni manipuler, ni lancer de sort, perd ses bonus d'armure et sa guérison accélérée."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "langue des morts",
+   "une langue de la région"
+  ],
+  "immunites": [
+   "effets de mort",
+   "maladie",
+   "paralysé",
+   "poison",
+   "sommeil"
+  ],
+  "frappes": {
+   "rapier": {
+    "nom": "rapière +1",
+    "degats": "1d6+11 perforants",
+    "traits": [
+     "Meurtrier d8",
+     "Désarmer (+1)"
+    ]
+   },
+   "claw": {
+    "nom": "griffe",
+    "degats": "1d8+8 tranchants plus Saisir",
+    "traits": [
+     "Agile"
+    ]
+   }
+  }
+ },
+ "Will-O'-Wisp": {
+  "nom": "Feu follet",
+  "texte": "Une petite lueur flottante des marais, invisible quand elle s'éteint, qui attire les voyageurs vers le danger, les frappe d'arcs électriques et se nourrit de leur peur. Presque toute la magie glisse sur elle.",
+  "capacites": {
+   "Glow": {
+    "nom": "Lueur",
+    "texte": "Aura de 6 m : naturellement invisible, il brille d'une lumière colorée vive qui le rend visible."
+   },
+   "Magic Immunity": {
+    "nom": "Immunité à la magie",
+    "texte": "Immunisé à tous les sorts sauf Projectiles de force, Dilemme et Lumière révélatrice."
+   },
+   "Feed on Fear": {
+    "nom": "Se nourrir de peur",
+    "texte": "1 action, une fois par round, si un ennemi à 4,5 m est sous un effet de peur ou Mourant : il regagne 2d4 PV et, s'il était éteint, se rallume."
+   },
+   "Go Dark": {
+    "nom": "S'éteindre",
+    "texte": "1 action. Il éteint sa lueur et devient invisible (même action pour la rallumer). S'il frappe ainsi, l'arc trahit sa position : il n'est que Caché jusqu'à ce qu'il bouge."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Aklo",
+   "Commun"
+  ],
+  "immunites": [
+   "magie"
+  ],
+  "frappes": {
+   "shock": {
+    "nom": "décharge",
+    "degats": "2d8+4 électricité",
+    "traits": [
+     "Électricité",
+     "Magique"
+    ]
+   }
+  }
+ },
+ "Wraith": {
+  "nom": "Âme-en-peine",
+  "texte": "Un spectre noir et haineux qui serre le cœur de ses victimes, les enveloppe de sa robe pour les maudire jusqu'à ce qu'elles deviennent à leur tour des âmes-en-peine ; le soleil le rend impuissant.",
+  "capacites": {
+   "Sunlight Powerlessness": {
+    "nom": "Impuissance au soleil",
+    "texte": "En plein soleil, il est Aveuglé et Ralenti 2."
+   },
+   "Grip of Fear": {
+    "nom": "Étreinte de la peur",
+    "texte": "2 actions, mental de peur, non létal. Il serre le cœur d'un être adjacent : 6d6 mentaux (Volonté basique DD 24) ; sur un échec critique, Paralysé jusqu'au début de son prochain tour."
+   },
+   "Robes of Welcome": {
+    "nom": "Robe d'accueil",
+    "texte": "1 action, une fois par round. Il enveloppe un vivant adjacent de sa robe et l'expose à l'Étreinte du néant ; il ne peut maudire qu'un seul être à la fois."
+   },
+   "Void's Embrace": {
+    "nom": "Étreinte du néant",
+    "texte": "Malédiction, Volonté DD 24 ; une réussite en plein soleil y met fin, et la victime ignore la résistance de cette âme-en-peine. Stade 1 : Éblouie dans toute lumière (1 h). Stade 2 : perception de la vie 9 m mais Aveuglée dans toute lumière (1 h). Stade 3 : idem, et soignée par le néant (1 h). Stade 4 : Inconsciente sans réveil possible (1 jour). Stade 5 : morte, elle devient une âme-en-peine."
+   }
+  },
+  "sens": "vision dans le noir, perception de la vie 18 m",
+  "langues": [
+   "Commun",
+   "langue des morts"
+  ],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "paralysé",
+   "poison",
+   "précision",
+   "inconscient"
+  ],
+  "frappes": {
+   "wraith touch": {
+    "nom": "toucher spectral",
+    "degats": "3d8 néant",
+    "traits": [
+     "Agile",
+     "Divin",
+     "Finesse",
+     "Néant"
+    ]
+   }
+  }
+ },
+ "Wyvern": {
+  "nom": "Vouivre",
+  "texte": "Un dragon ailé sans bras, brutal et territorial, qui pique en plongeant, emporte sa proie dans ses serres et la frappe d'un dard venimeux.",
+  "capacites": {
+   "Reactive Strike": {
+    "nom": "Attaque réactive",
+    "texte": "Réaction, quand un ennemi à son allonge fait une action de manipulation ou de déplacement, une attaque à distance, ou quitte une case en se déplaçant : Frappe au corps à corps contre lui ; un critique interrompt l'action de manipulation. Cette Frappe n'entre pas dans le malus d'attaques multiples."
+   },
+   "Savage": {
+    "nom": "Sauvagerie",
+    "texte": "Réaction, quand un être qu'elle tient Agrippé ou Entravé rate de façon critique une tentative de S'échapper : Frappe de dard contre lui."
+   },
+   "Powerful Dive": {
+    "nom": "Piqué puissant",
+    "texte": "2 actions. Elle Vole de toute sa vitesse de vol, en avançant d'au moins 6 m et en descendant d'au moins 3 m ; si elle finit à portée d'un ennemi de sa taille ou moins, Frappe de serres. Touché : en action gratuite, elle le Saisit d'office ou le met À terre."
+   },
+   "Punishing Momentum": {
+    "nom": "Élan punitif",
+    "texte": "1 action, si elle a saisi quelqu'un par un Piqué puissant ce tour : soit elle Vole à demi-vitesse en l'emportant et le lâche à l'arrivée, soit elle le Frappe du dard à +2 de circonstance."
+   },
+   "Wyvern Venom": {
+    "nom": "Venin de vouivre",
+    "texte": "Poison, Vigueur DD 22, durée maximale 6 rounds. Stade 1 : 2d6 poison (1 round). Stade 2 : 3d6 poison (1 round). Stade 3 : 4d6 poison (1 round)."
+   }
+  },
+  "sens": "vision dans le noir, odorat (imprécis) 9 m",
+  "langues": [
+   "Draconique"
+  ],
+  "immunites": [
+   "paralysé",
+   "sommeil"
+  ],
+  "frappes": {
+   "fangs": {
+    "nom": "crocs",
+    "degats": "2d12+5 perforants",
+    "traits": []
+   },
+   "claw": {
+    "nom": "serres",
+    "degats": "2d8+5 tranchants plus Saisir",
+    "traits": []
+   },
+   "stinger": {
+    "nom": "dard",
+    "degats": "2d6+5 perforants plus Venin de vouivre",
+    "traits": [
+     "Agile",
+     "allonge 3 m"
+    ]
+   }
+  }
+ },
+ "Zombie Hulk": {
+  "nom": "Zombi géant",
+  "texte": "Un amas énorme de chairs mortes cousues qui frappe à grande allonge et lance des cadavres (voire d'autres zombis) sur ses ennemis. Il craint les lames et l'énergie vitale.",
+  "capacites": {
+   "Slow": {
+    "nom": "Lent",
+    "texte": "Il est Ralenti 1 en permanence et ne peut pas utiliser de réaction."
+   },
+   "Corpse Throwing": {
+    "nom": "Lancer de cadavres",
+    "texte": "Il lance des cadavres de taille M ou moins, ou des zombis de cette taille ; un zombi lancé subit les mêmes dégâts que sa cible et tombe À terre s'il survit."
+   },
+   "Wide Swing": {
+    "nom": "Large moulinet",
+    "texte": "1 action. Deux Frappes de masse de chair contre deux cibles différentes à son allonge."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "mental",
+   "paralysé",
+   "poison",
+   "inconscient"
+  ],
+  "frappes": {
+   "hunk of meat": {
+    "nom": "masse de chair",
+    "degats": "2d10+9 contondants",
+    "traits": [
+     "allonge 4,5 m"
+    ]
+   },
+   "corpse": {
+    "nom": "cadavre",
+    "degats": "2d6+9 contondants",
+    "traits": [
+     "Brutal",
+     "facteur de portée 9 m"
+    ]
+   }
+  }
+ },
+ "Elephant": {
+  "nom": "Éléphant",
+  "texte": "Un pachyderme colossal, paisible tant qu'on ne le menace pas, qui saisit de sa trompe, embroche de ses défenses et piétine tout sur son passage.",
+  "capacites": {
+   "Grabbing Trunk": {
+    "nom": "Trompe préhensile",
+    "texte": "Un être de taille M ou moins touché par la trompe est Agrippé ; s'il se déplace, l'éléphant peut l'emmener avec lui."
+   },
+   "Trample": {
+    "nom": "Piétinement",
+    "texte": "3 actions. Marche rapide jusqu'au double de sa vitesse en traversant les êtres de taille G ou moins, une seule fois chacun ; chacun subit les dégâts de patte (Réflexes basique DD 24 : rien sur une réussite critique, moitié sur une réussite, double sur un échec critique)."
+   }
+  },
+  "sens": "vision nocturne, odorat (imprécis) 9 m",
+  "langues": [],
+  "frappes": {
+   "tusk": {
+    "nom": "défense",
+    "degats": "3d8+9 perforants",
+    "traits": [
+     "allonge 3 m"
+    ]
+   },
+   "trunk": {
+    "nom": "trompe",
+    "degats": "Trompe préhensile",
+    "traits": [
+     "allonge 4,5 m"
+    ]
+   },
+   "foot": {
+    "nom": "patte",
+    "degats": "2d10+9 contondants",
+    "traits": [
+     "allonge 3 m"
+    ]
+   }
+  }
+ },
+ "Frost Drake": {
+  "nom": "Drake du givre",
+  "texte": "Un petit dragon des neiges qui crache une boule de brume glacée, laisse le sol couvert de verglas et riposte d'un coup de queue. Craint le feu.",
+  "capacites": {
+   "Snow Vision": {
+    "nom": "Vision dans la neige",
+    "texte": "La neige ne gêne pas sa vue : il ignore le camouflage qu'elle donne."
+   },
+   "Retaliatory Strike": {
+    "nom": "Riposte",
+    "texte": "Réaction, quand un être à portée de sa queue le blesse d'une Frappe : Frappe de queue contre lui, +1d6 dégâts si elle touche."
+   },
+   "Draconic Frenzy": {
+    "nom": "Frénésie draconique",
+    "texte": "2 actions. Deux Frappes de crocs et une de queue, dans l'ordre voulu."
+   },
+   "Freezing Mist Breath": {
+    "nom": "Souffle de brume glacée",
+    "texte": "2 actions. Une boule lancée à 18 m éclate en nuage de 6 m : 8d6 froid (Réflexes basique DD 25). Recharge 1d6 rounds, pendant lesquels la zone, couverte de verglas, est un terrain difficile."
+   },
+   "Ice Stride": {
+    "nom": "Pas sur la glace",
+    "texte": "La neige et la glace ne le gênent pas, et il ne glisse jamais sur le verglas."
+   },
+   "Speed Surge": {
+    "nom": "Poussée de vitesse",
+    "texte": "1 action, trois fois par jour : deux Marches rapides ou deux Vols."
+   }
+  },
+  "sens": "vision dans le noir, odorat (imprécis) 9 m, vision dans la neige",
+  "langues": [
+   "Draconique"
+  ],
+  "immunites": [
+   "froid",
+   "paralysé",
+   "sommeil"
+  ],
+  "frappes": {
+   "fangs": {
+    "nom": "crocs",
+    "degats": "2d12+8 perforants plus 1d6 froid",
+    "traits": []
+   },
+   "tail": {
+    "nom": "queue",
+    "degats": "2d10+8 contondants",
+    "traits": [
+     "allonge 3 m"
+    ]
+   }
+  }
+ },
+ "Giant Animated Statue": {
+  "nom": "Statue animée géante",
+  "texte": "Une immense statue de pierre animée par la magie, portant un brasero de braises : elle broie dans son poing, lance des charbons ardents et rôtit ceux qu'elle tient.",
+  "capacites": {
+   "Construct Armor": {
+    "nom": "Armure de créature artificielle",
+    "texte": "Sa Solidité retire autant de dégâts à chaque coup reçu. Dès qu'elle tombe sous la moitié de ses PV, ou au premier coup critique encaissé, cette armure se brise : plus de Solidité et sa CA descend à 22."
+   },
+   "Brazier": {
+    "nom": "Brasero",
+    "texte": "Il lui faut son brasero en main ou à portée pour lancer des charbons ou Brûler vif. On peut viser le brasero (même CA et sauvegardes) : 15 dégâts de froid ou 8 litres d'eau l'éteignent, ce qui supprime Brûler vif et le feu de ses tirs."
+   },
+   "Burn Alive": {
+    "nom": "Brûler vif",
+    "texte": "1 action. Elle enfonce un être qu'elle tient Agrippé ou Entravé dans ses braises : 3d8 feu et 1d8 feu persistant."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "condamné",
+   "drainé",
+   "fatigué",
+   "soins",
+   "mental",
+   "attaques non létales",
+   "paralysé",
+   "poison",
+   "malade",
+   "esprit",
+   "inconscient",
+   "vitalité",
+   "néant"
+  ],
+  "frappes": {
+   "stone fist": {
+    "nom": "poing de pierre",
+    "degats": "2d12+6 contondants plus Saisir",
+    "traits": [
+     "Magique"
+    ]
+   },
+   "flaming coal": {
+    "nom": "charbon ardent",
+    "degats": "2d6+6 contondants et 2d8 feu",
+    "traits": [
+     "Feu",
+     "Magique",
+     "facteur de portée 24 m"
+    ]
+   }
+  }
+ },
+ "Greater Shadow": {
+  "nom": "Ombre supérieure",
+  "texte": "Une ombre ancienne et puissante qui plonge les lieux dans les ténèbres, glisse d'ombre en ombre et arrache celle de ses victimes ; la lumière magique la rend vulnérable.",
+  "capacites": {
+   "Light Vulnerability": {
+    "nom": "Vulnérable à la lumière",
+    "texte": "Toute attaque portée depuis une lumière magique, ou avec un objet baigné dans une telle lumière, compte comme magique contre elle."
+   },
+   "Shadow Spawn": {
+    "nom": "Rejeton d'ombre",
+    "texte": "Une ombre arrachée devient un rejeton à ses ordres, sans Voler l'ombre. Si la victime meurt, le rejeton devient une ombre libre ; si elle se remet de son affaiblissement, son ombre lui revient et le rejeton s'éteint."
+   },
+   "Slink in Shadows": {
+    "nom": "Glisser dans l'ombre",
+    "texte": "Elle peut Se cacher ou finir sa Furtivité dans l'ombre d'un être ou d'un objet."
+   },
+   "Steal Shadow": {
+    "nom": "Voler l'ombre",
+    "texte": "1 action, juste après avoir touché un vivant de sa main d'ombre : Affaibli 2 (3 sur un coup critique), cumulable avec les autres ombres jusqu'à Affaibli 4. À 3 ou plus, son ombre se détache (rejeton d'ombre). Cette valeur baisse de 1 par heure."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "langue des morts"
+  ],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "paralysé",
+   "poison",
+   "précision",
+   "inconscient"
+  ],
+  "sorts": {
+   "Darkness": "Ténèbres"
+  },
+  "frappes": {
+   "shadow hand": {
+    "nom": "main d'ombre",
+    "degats": "2d10+6 néant",
+    "traits": [
+     "Finesse",
+     "Magique"
+    ]
+   }
+  }
+ },
+ "Medusa": {
+  "nom": "Méduse",
+  "texte": "Une humanoïde à chevelure de serpents dont le regard ralentit puis pétrifie ; elle tire à l'arc des flèches empoisonnées et ses serpents mordent qui reste près d'elle.",
+  "capacites": {
+   "Petrifying Gaze": {
+    "nom": "Regard pétrifiant",
+    "texte": "Aura visuelle de 9 m : qui y finit son tour fait un jet de Vigueur DD 25, sinon Ralenti 1 pendant 1 minute. Une action de concentration l'active ou la coupe."
+   },
+   "Biting Snakes": {
+    "nom": "Serpents mordeurs",
+    "texte": "Réaction, quand un être finit son tour à côté d'elle : Frappe de crocs de serpent contre lui."
+   },
+   "Focus Gaze": {
+    "nom": "Regard fixe",
+    "texte": "1 action, incapacitant. Elle fixe un être qu'elle voit à 9 m : il fait aussitôt son jet contre le regard pétrifiant ; s'il était déjà Ralenti par ce regard, un échec le Pétrifie pour toujours. Il est ensuite immunisé jusqu'à son prochain tour."
+   },
+   "Serpent Venom": {
+    "nom": "Venin de serpent",
+    "texte": "Poison, Vigueur DD 25, durée maximale 6 rounds. Stade 1 : 1d6 poison et Affaibli 1 (1 round). Stade 2 : 2d6 poison et Affaibli 2 (1 round)."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun"
+  ],
+  "frappes": {
+   "shortsword": {
+    "nom": "épée courte",
+    "degats": "1d6+8 perforants plus Venin de serpent",
+    "traits": [
+     "Agile",
+     "Finesse",
+     "Polyvalent T"
+    ]
+   },
+   "snake fangs": {
+    "nom": "crocs de serpent",
+    "degats": "1d4+8 perforants plus Venin de serpent",
+    "traits": [
+     "Agile",
+     "Finesse"
+    ]
+   },
+   "composite shortbow": {
+    "nom": "arc court composite +1",
+    "degats": "1d6+7 perforants plus Venin de serpent",
+    "traits": [
+     "Meurtrier d10",
+     "Magique",
+     "Propulsif",
+     "facteur de portée 18 m",
+     "rechargement 0"
+    ]
+   }
+  }
+ },
+ "Ogre Boss": {
+  "nom": "Chef ogre",
+  "texte": "Le plus brutal d'une bande d'ogres, crochet enchanté en main, qui fait tomber ses adversaires pour les frapper au sol et hurle ses ordres pour presser ses congénères.",
+  "capacites": {
+   "Reactive Strike": {
+    "nom": "Attaque réactive",
+    "texte": "Réaction, quand un ennemi à son allonge fait une action de manipulation ou de déplacement, une attaque à distance, ou quitte une case en se déplaçant : Frappe au corps à corps contre lui ; un critique interrompt l'action de manipulation. Cette Frappe n'entre pas dans le malus d'attaques multiples."
+   },
+   "Bellowing Command": {
+    "nom": "Ordre hurlé",
+    "texte": "1 action. Chaque allié ogre qui l'entend et le comprend devient Accéléré jusqu'à la fin de son prochain tour, l'action en plus ne servant qu'à un Pas ou une Marche rapide."
+   },
+   "Sweeping Hook": {
+    "nom": "Crochet balayant",
+    "texte": "Réaction, quand il réussit un Croc-en-jambe avec son crochet : Frappe de crochet contre l'être renversé."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [
+   "Commun",
+   "Jotun"
+  ],
+  "frappes": {
+   "ogre hook": {
+    "nom": "crochet d'ogre +1",
+    "degats": "1d10+11 perforants",
+    "traits": [
+     "Meurtrier d10",
+     "allonge 3 m",
+     "Croc-en-jambe"
+    ]
+   },
+   "javelin": {
+    "nom": "javeline",
+    "degats": "1d6+11 perforants",
+    "traits": [
+     "Lancé 9 m"
+    ]
+   }
+  }
+ },
+ "Skeletal Hulk": {
+  "nom": "Squelette colossal",
+  "texte": "L'ossature d'une créature immense, ranimée sans esprit, qui fauche deux adversaires d'un revers de griffes et charge pour projeter ses ennemis.",
+  "capacites": {
+   "Broad Swipe": {
+    "nom": "Large balayage",
+    "texte": "2 actions. Deux Frappes de griffe contre deux adversaires adjacents l'un à l'autre et à son allonge ; le malus d'attaques multiples n'augmente qu'après les deux."
+   },
+   "Massive Rush": {
+    "nom": "Ruée massive",
+    "texte": "2 actions. Marche rapide puis Frappe de griffe à +4 de circonstance aux dégâts ; touché, la cible est repoussée de 3 m."
+   }
+  },
+  "sens": "vision dans le noir",
+  "langues": [],
+  "immunites": [
+   "saignement",
+   "effets de mort",
+   "maladie",
+   "mental",
+   "paralysé",
+   "poison",
+   "inconscient"
+  ],
+  "frappes": {
+   "claw": {
+    "nom": "griffe",
+    "degats": "2d6+11 tranchants",
+    "traits": [
+     "Agile",
+     "allonge 3 m"
+    ]
+   }
+  }
+ }
+}

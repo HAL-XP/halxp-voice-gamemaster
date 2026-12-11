@@ -2,6 +2,26 @@
 
 Newest first. Each entry is also a release on GitHub (Releases, on the right of the repository page).
 
+## 0.10.0 — 11 December 2026
+
+### Pathfinder Second Edition (beta, opt-in)
+- **The Remaster rules next to the fifth edition**, under the ORC License (see the ORC Notice in `NOTICE.md`): the three actions of
+  a turn and the reaction on every sheet, the multiple attack penalty, four degrees of success, conditions with values, Hero Points,
+  dying and recovery checks kept by the table, the creatures of *Monster Core* for the game master, and the map's traps played
+  with Pathfinder's saves, DCs and degrees of success.
+- **Five adventures in Pathfinder**, from our own: *The Lighthouse of Mistsalt* and *Master Cadran's Clock* (levels 1-2), *The Hollow
+  Moon Market* (levels 3-5), and the start of the campaign *The Ember Beneath*, chapters 1 and 2 (levels 1-3). Same stories and
+  maps, *Monster Core* creatures and fights sized with the *GM Core* budgets.
+- **Guided character creation** (ancestry, heritage, class and its choices, background, boosts, skills, feats, equipment, spells)
+  and **level-ups from 2 to 5**, from the *Player Core* options: 7 ancestries, 40 backgrounds, 4 classes, 255 feats, 153 spells.
+  **A guide** at each step says what matters, marks the advised choice for what is already chosen, and can choose for you, one
+  step or all the rest.
+- The spells' effects on the map know Pathfinder's spells and damage (vitality, void, sonic, mental...).
+- **In English and in French**: every rules text (spells, feats, actions, conditions, creatures...) in our own words in both, the
+  official English terms, feet on an English table.
+- A table plays the rules it was made with. Pathfinder is offered when the server starts with `DND_PF2=1`: it is a beta, played
+  so far on our trial table, not yet a full campaign.
+
 ## 0.9.1 — 5 December 2026
 
 - **A fresh install hears its players**: the first words spoken to a table that had never written its `runtime/` folder were lost

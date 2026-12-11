@@ -1,0 +1,982 @@
+{
+ "Acid Grip": {
+  "nom": "Acid Grip",
+  "texte": "A ghostly clawed hand squeezes the target: 2d8 acid damage and 1d6 persistent acid damage, Reflex save; while it takes the persistent acid, it has a -10-foot status penalty to its Speeds. Critical Success: no effect. Success: half damage, no persistent damage, moved 5 feet in a direction of your choice. Failure: full and persistent damage, moved 10 feet. Critical Failure: double and persistent damage, moved 20 feet.",
+  "cibles": "1 creature",
+  "intensifie": "+2: 2d8 more and +1d6 persistent."
+ },
+ "Air Bubble": {
+  "nom": "Air Bubble",
+  "texte": "Reaction, when a creature in range enters a place where it can't breathe: a bubble of air surrounds its head and lets it breathe normally. The spell ends as soon as it is back in a breathable environment.",
+  "cibles": "the triggering creature",
+  "duree": "1 minute"
+ },
+ "Alarm": {
+  "nom": "Alarm",
+  "texte": "10-minute casting. You choose a password; any Small or larger corporeal creature that enters without speaking it sets off a mental alert or an audible bell. Either one wakes you; the bell lets everyone in the area attempt a DC 15 Perception check to wake up. A creature aware of the alarm must succeed at a Stealth check against your spell DC to get past.",
+  "zone": "20-foot burst",
+  "portee": "touch",
+  "duree": "8 hours",
+  "intensifie": "3rd: you can specify which types of creatures set off the alarm."
+ },
+ "Ant Haul": {
+  "nom": "Ant Haul",
+  "texte": "The target can carry 3 more Bulk before becoming encumbered, and up to 6 more as its maximum.",
+  "cibles": "1 creature",
+  "portee": "touch",
+  "duree": "8 hours"
+ },
+ "Aqueous Orb": {
+  "nom": "Aqueous Orb",
+  "texte": "A 10-foot-diameter sphere of water appears on the ground or on a liquid. When you cast it and each time you Sustain it, you roll it 10 feet; it puts out ordinary fires of its size and attempts to counteract magical fires. Each Large or smaller creature it moves through attempts a Reflex save (once per turn). Success: it lets the orb pass or is pushed ahead of it. Failure: engulfed and carried along, it must hold its breath; it gets free by Swimming (DC 10 Athletics) or Escaping against your spell DC. Critical Failure: as failure, but Swimming isn't enough.",
+  "duree": "sustained up to 1 minute"
+ },
+ "Augury": {
+  "nom": "Augury",
+  "texte": "10-minute casting. You ask about the outcome of a specific plan within the next 30 minutes; the GM answers to the best of their judgment: weal, woe, weal and woe, or nothing. They roll a secret DC 6 flat check: on a failure, the answer is always nothing. Asking the same question again reuses that secret roll, unless the situation has changed."
+ },
+ "Bane": {
+  "nom": "Bane",
+  "texte": "Enemies in the area attempt a Will save; on a failure, they take a -1 status penalty to attack rolls while they remain in it. Once per round, when you Sustain the spell, you can increase the radius by 10 feet and enemies not yet affected attempt a new save. Can counteract bless.",
+  "zone": "10-foot emanation",
+  "duree": "1 minute"
+ },
+ "Bind Undead": {
+  "nom": "Bind Undead",
+  "texte": "With a word of power, you seize control of the target: it gains the minion trait. The spell ends if you or an ally take a hostile action against it.",
+  "cibles": "1 mindless undead of a level no higher than the spell's rank",
+  "duree": "1 day"
+ },
+ "Blazing Bolt": {
+  "nom": "Blazing Bolt",
+  "texte": "One ray of fire per action spent (1 to 3), each at a different target: spell attack roll against AC. Hit: 2d6 fire damage with 1 action, 4d6 with 2 or 3 actions; critical hit: double. Each ray counts toward your multiple attack penalty, but only after all the spell's rolls.",
+  "cibles": "1 or more creatures",
+  "intensifie": "+1: per target, 1d6 more (1-action version) or 2d6 more (2- and 3-action versions)."
+ },
+ "Bless": {
+  "nom": "Bless",
+  "texte": "You and your allies in the emanation gain a +1 status bonus to attack rolls. Once per round, when you Sustain the spell, you can increase the radius by 10 feet. Can counteract bane.",
+  "zone": "15-foot emanation",
+  "duree": "1 minute"
+ },
+ "Blindness": {
+  "nom": "Blindness",
+  "texte": "Fortitude save, then the target is immune for 1 minute. Critical Success: no effect. Success: blinded until the start of its next turn. Failure: blinded for 1 minute. Critical Failure: blinded permanently.",
+  "cibles": "1 creature"
+ },
+ "Blood Vendetta": {
+  "nom": "Blood Vendetta",
+  "texte": "Reaction, when a creature deals piercing, slashing or bleed damage to you (and you can bleed): you curse it with 2d6 persistent bleed damage, Will save. Critical Success: no effect. Success: half the bleed. Failure: full bleed, and weakness 1 to piercing and slashing while it bleeds. Critical Failure: as failure, with double bleed.",
+  "cibles": "the triggering creature",
+  "duree": "varies",
+  "intensifie": "+2: 2d6 more bleed."
+ },
+ "Blur": {
+  "nom": "Blur",
+  "texte": "The target's form becomes blurry: it is concealed. Since its location remains obvious, it can't use this concealment to Hide or Sneak.",
+  "cibles": "1 creature",
+  "portee": "touch",
+  "duree": "1 minute"
+ },
+ "Breathe Fire": {
+  "nom": "Breathe Fire",
+  "texte": "You spew a gout of flame: 2d6 fire damage to creatures in the area, basic Reflex save.",
+  "zone": "15-foot cone",
+  "intensifie": "+1: 2d6 more."
+ },
+ "Calm": {
+  "nom": "Calm",
+  "texte": "You force creatures in the area into calm, Will save. Critical Success: no effect. Success: -1 status penalty to its attack rolls. Failure: emotion effects on it are suppressed and it can't take hostile actions; if anyone acts with hostility toward it, the effect ends. Critical Failure: as failure, but hostility doesn't end the effect.",
+  "zone": "10-foot burst",
+  "duree": "sustained up to 1 minute"
+ },
+ "Caustic Blast": {
+  "nom": "Caustic Blast",
+  "texte": "A ball of acid bursts at the chosen point: 1d8 acid damage to each creature in the area, basic Reflex save. On a critical failure, it also takes 1 persistent acid damage.",
+  "zone": "5-foot burst",
+  "intensifie": "+2: 1d8 more, and +1 to the critical failure's persistent damage."
+ },
+ "Charm": {
+  "nom": "Charm",
+  "texte": "The target attempts a Will save (+4 circumstance bonus if you or your allies recently threatened it). Critical Success: no effect, and it knows you tried. Success: no effect, and it thinks it was a harmless spell. Failure: its attitude improves by one step (friendly, or helpful if it already was) and it can't be hostile to you. Critical Failure: helpful. The spell ends if you attack it; you can Dismiss it.",
+  "cibles": "1 creature",
+  "duree": "1 hour",
+  "intensifie": "4th: lasts until your next daily preparations. 8th: same, and up to 10 targets."
+ },
+ "Chilling Darkness": {
+  "nom": "Chilling Darkness",
+  "texte": "A ray of freezing darkness, tinged with unholy energy: ranged spell attack. 5d6 cold damage, plus 5d6 extra spirit damage against a holy target. Critical Success: double damage. Success: full damage. If it passes through magical light or targets a creature affected by it, it attempts to counteract the light.",
+  "cibles": "1 creature",
+  "intensifie": "+1: 2d6 more cold, and 2d6 more spirit against holy creatures."
+ },
+ "Clairaudience": {
+  "nom": "Clairaudience",
+  "texte": "1-minute casting. An invisible, immobile ear appears at a point within range, even out of your sight; you hear through it as if with your own ears.",
+  "duree": "10 minutes"
+ },
+ "Cleanse Affliction": {
+  "nom": "Cleanse Affliction",
+  "texte": "Choose one affliction on the target (curse, disease, poison): if it is past stage 1, it drops by one stage. This reduction works only once per case, until fully cured; heightened versions also attempt a counteract check each time you cast it.",
+  "cibles": "1 willing creature",
+  "portee": "touch",
+  "intensifie": "3rd: counteract attempt if it is a disease or poison. 4th: counteract attempt if it is a curse, disease or poison."
+ },
+ "Cleanse Cuisine": {
+  "nom": "Cleanse Cuisine",
+  "texte": "All food and drink in the area becomes delicious (water can become wine) and you can remove poisons and contamination from it. It doesn't become more nourishing and can still spoil later.",
+  "zone": "1-foot cube",
+  "intensifie": "+2: one more 1-foot cube, adjacent to the rest."
+ },
+ "Clear Mind": {
+  "nom": "Clear Mind",
+  "texte": "Attempt to counteract an effect that makes the target fleeing, frightened or stupefied. If the counteract fails but would have succeeded with a counteract rank 2 lower, the effect is suppressed until the start of your next turn (its duration doesn't elapse). No effect on the target's curses, diseases or natural conditions.",
+  "cibles": "1 willing creature",
+  "portee": "touch",
+  "intensifie": "4th: adds confused, controlled and slowed. 6th: as 4th, plus doomed. 8th: as 4th, plus doomed and stunned."
+ },
+ "Command": {
+  "nom": "Command",
+  "texte": "You shout a command: approach, run away (as fleeing), release what it holds, drop prone or stand in place. Until it has obeyed, the target can't Delay or take reactions. Will save. Success: no effect. Failure: its first action on its next turn is spent obeying. Critical Failure: its whole next turn is spent obeying.",
+  "cibles": "1 creature",
+  "duree": "until the end of the target's next turn",
+  "intensifie": "5th: up to 10 targets."
+ },
+ "Cozy Cabin": {
+  "nom": "Cozy Cabin",
+  "texte": "1-minute casting. A 20-foot-square, 10-foot-tall wooden cabin appears (structure trait): glass windows, a door with a latch for a padlock, three cots, a chamber pot, a small hearth with a magic fire and a light you turn on or off with a Sustain action. It stays comfortable in nearly any weather, but extreme heat or cold, heavy storms and hurricanes destroy it. The spell ends if you leave it; you can Dismiss it.",
+  "duree": "12 hours"
+ },
+ "Create Food": {
+  "nom": "Create Food",
+  "texte": "1-hour casting. You create enough food to feed six Medium creatures for a day: bland but nourishing, inedible after one day. A Small creature eats a quarter of what a Medium one does, a Tiny one a sixteenth, a Large one ten times as much, a Huge one a hundred times.",
+  "intensifie": "4th: 12 Medium creatures. 6th: 50. 8th: 200."
+ },
+ "Create Water": {
+  "nom": "Create Water",
+  "texte": "Water flows from your cupped hands: about 2 gallons. If no one drinks it, it evaporates after a day.",
+  "portee": "0 feet"
+ },
+ "Crisis of Faith": {
+  "nom": "Crisis of Faith",
+  "texte": "You shake the target's faith: 6d6 mental damage, or 6d8 if it casts divine spells, Will save. Critical Success: no effect. Success: half damage. Failure: full damage, and stupefied 1 for 1 round if it casts divine spells. Critical Failure: double damage, stupefied 1 for 1 round and no divine spells for 1 round.",
+  "cibles": "1 creature",
+  "intensifie": "+1: 2d6 more (2d8 against a divine spellcaster)."
+ },
+ "Darkness": {
+  "nom": "Darkness",
+  "texte": "No light enters or leaves the area; ordinary sources (torch, lantern) shed no light inside it, and magical light of equal or lower rank is suppressed. Those inside can't see out; from outside, it looks like a sphere of pure darkness.",
+  "zone": "20-foot burst",
+  "duree": "1 minute",
+  "intensifie": "4th: even darkvision (not greater darkvision) barely sees through it: what it sees through it is concealed."
+ },
+ "Darkvision": {
+  "nom": "Darkvision",
+  "texte": "You gain darkvision.",
+  "duree": "1 hour",
+  "intensifie": "3rd: range touch, 1 willing creature. 5th: same, duration until your next daily preparations."
+ },
+ "Daze": {
+  "nom": "Daze",
+  "texte": "A mental jolt strikes the target's mind: 1d6 mental damage, basic Will save. On a critical failure, it is also stunned 1.",
+  "cibles": "1 creature",
+  "duree": "1 round",
+  "intensifie": "+2: 1d6 more."
+ },
+ "Deafness": {
+  "nom": "Deafness",
+  "texte": "The target loses its hearing, Fortitude save; it is then immune for 1 minute. Critical Success: no effect. Success: deafened for 1 round. Failure: deafened for 10 minutes. Critical Failure: deafened permanently.",
+  "cibles": "1 creature"
+ },
+ "Detect Magic": {
+  "nom": "Detect Magic",
+  "texte": "A pulse tells you whether magic is present in the area, with no further detail. You can ignore magic you already know about (your items, your allies' spells). An illusion is detected only if its rank is lower than this spell's.",
+  "zone": "30-foot emanation",
+  "intensifie": "3rd: you also learn the rank or level of the most powerful effect. 4th: in addition, you pinpoint its source to within a 5-foot cube."
+ },
+ "Disguise Magic": {
+  "nom": "Disguise Magic",
+  "texte": "1-minute casting. You hide the magic aura of the item or spell, or make it look like a common item of lower level or a common spell of equal or lower rank. A caster using detect magic or read aura of a higher rank can try to see through the illusion with the tradition's skill (Arcana, Religion, Occultism or Nature); they then keep that same result.",
+  "cibles": "1 item or 1 spell effect",
+  "duree": "until your next daily preparations",
+  "intensifie": "2nd: you can target a creature and disguise everything it carries."
+ },
+ "Dispel Magic": {
+  "nom": "Dispel Magic",
+  "texte": "Attempt a counteract check against the spell effect or item. A counteracted magic item becomes an ordinary item of its type for 10 minutes (its non-magical properties remain). Automatically fails against an artifact.",
+  "cibles": "1 spell effect or 1 unattended magic item"
+ },
+ "Divine Lance": {
+  "nom": "Divine Lance",
+  "texte": "A beam of divine energy flies at the target: ranged spell attack against its AC. Hit: 2d4 spirit damage; critical hit: double.",
+  "cibles": "1 creature",
+  "intensifie": "+1: 1d4 more."
+ },
+ "Dizzying Colors": {
+  "nom": "Dizzying Colors",
+  "texte": "A swirl of colors, Will save for each creature. Critical Success: no effect. Success: dazzled for 1 round. Failure: stunned 1, blinded for 1 round and dazzled for 1 minute. Critical Failure: stunned for 1 round and blinded for 1 minute.",
+  "zone": "15-foot cone",
+  "duree": "1 or more rounds (see text)"
+ },
+ "Dream Message": {
+  "nom": "Dream Message",
+  "texte": "10-minute casting. You send a one-way message of up to one minute (about 150 words) into the target's dreams. It receives it at once if asleep, otherwise the next time it sleeps; the spell then ends and you know it was delivered.",
+  "cibles": "1 creature whose name you know and whom you have met",
+  "portee": "planetary",
+  "duree": "until your next daily preparations",
+  "intensifie": "4th: up to 10 such targets, with the same message."
+ },
+ "Earthbind": {
+  "nom": "Earthbind",
+  "texte": "The weight of the earth hampers the target's flight, Fortitude save; if it reaches the ground, it takes no falling damage. Critical Success: no effect. Success: it descends safely up to 120 feet. Failure: same, and if it reaches the ground, it can't Fly or leave the ground for 1 round. Critical Failure: as failure, but for 1 minute.",
+  "cibles": "1 flying creature",
+  "duree": "varies"
+ },
+ "Electric Arc": {
+  "nom": "Electric Arc",
+  "texte": "A bolt of lightning leaps from one target to the other: 2d4 electricity damage to each, basic Reflex save.",
+  "cibles": "1 or 2 creatures",
+  "intensifie": "+1: 1d4 more."
+ },
+ "Embed Message": {
+  "nom": "Embed Message",
+  "texte": "You set a trigger and a message of up to 25 words. When the trigger occurs within 30 feet of the target, the text appears in illusory letters around it, read aloud by a voice of your choice, in a language you know. The spell ends once the message is delivered.",
+  "cibles": "1 object or 1 willing creature",
+  "portee": "touch",
+  "duree": "unlimited",
+  "intensifie": "4th: you add a simple sensory touch (smell, image, sensation), visibly illusory. 6th: as 4th, and you choose how many times it repeats, with no limit."
+ },
+ "Enfeeble": {
+  "nom": "Enfeeble",
+  "texte": "You sap the target's strength, Fortitude save. Critical Success: no effect. Success: enfeebled 1 until the start of your next turn. Failure: enfeebled 2 for 1 minute. Critical Failure: enfeebled 3 for 1 minute.",
+  "cibles": "1 creature",
+  "duree": "varies"
+ },
+ "Enlarge": {
+  "nom": "Enlarge",
+  "texte": "The target and its equipment grow to Large size (an item it removes returns to its size). It is clumsy 1, gains +5 feet of reach (+10 feet if it was Tiny) and a +2 status bonus to damage with its melee Strikes. No effect on a Large or larger creature.",
+  "cibles": "1 willing creature",
+  "duree": "5 minutes",
+  "intensifie": "4th: Huge size, +4 damage, reach +10 feet (+15 feet if Tiny); no effect on Huge or larger. 6th: the 2nd- or 4th-rank version, up to 10 targets."
+ },
+ "Entangling Flora": {
+  "nom": "Entangling Flora",
+  "texte": "Plants and fungi overrun the area: difficult terrain throughout. Each creature that starts its turn in it attempts a Reflex save. Failure: -10-foot circumstance penalty to its Speeds while it remains in the area. Critical Failure: also immobilized for 1 round. It can Escape to get free.",
+  "zone": "all squares in a 20-foot burst",
+  "duree": "1 minute"
+ },
+ "Enthrall": {
+  "nom": "Enthrall",
+  "texte": "You speak or sing without interruption; each target attempts a Will save (the GM can grant up to a +4 circumstance bonus if it is unlikely to agree), and any creature that comes into range attempts one when you Sustain the spell. Critical Success: no effect, and it notices the magic. Success: not enthralled, and notices nothing. Failure: fascinated by you; if it sees or hears something it objects to, it attempts a new save, and a success frees it and makes it immune for 1 hour. A hostile act, or a successful Diplomacy or Intimidation check against it, frees it at once. Critical Failure: as failure, with no new save when it disagrees.",
+  "cibles": "all creatures in range",
+  "duree": "sustained"
+ },
+ "Environmental Endurance": {
+  "nom": "Environmental Endurance",
+  "texte": "10-minute casting. Your choice: the target is protected from severe cold or severe heat (not extreme).",
+  "cibles": "1 willing creature",
+  "portee": "touch",
+  "duree": "until your next daily preparations",
+  "intensifie": "3rd: protected from both severe cold and severe heat. 5th: also protected from extreme cold and extreme heat."
+ },
+ "Everlight": {
+  "nom": "Everlight",
+  "texte": "The touched gem glows in a color of your choice: bright light in a 20-foot radius, then dim light for another 20 feet. The spell ends if the gem breaks.",
+  "cibles": "1 gem worth at least 6 gp",
+  "portee": "touch",
+  "duree": "unlimited"
+ },
+ "False Vitality": {
+  "nom": "False Vitality",
+  "texte": "You reinforce your flesh with the energy that animates undead: you gain 10 temporary Hit Points.",
+  "duree": "8 hours",
+  "intensifie": "+1: 3 more temporary HP."
+ },
+ "Fear": {
+  "nom": "Fear",
+  "texte": "Fear floods the target, Will save. Critical Success: no effect. Success: frightened 1. Failure: frightened 2. Critical Failure: frightened 3 and fleeing for 1 round.",
+  "cibles": "1 creature",
+  "duree": "varies",
+  "intensifie": "3rd: up to 5 targets."
+ },
+ "Feet to Fins": {
+  "nom": "Feet to Fins",
+  "texte": "The target's feet become fins: it gains a swim Speed equal to its land Speed, but its land Speed drops to 5 feet.",
+  "cibles": "1 willing creature",
+  "portee": "touch",
+  "duree": "10 minutes",
+  "intensifie": "6th: lasts until your next daily preparations."
+ },
+ "Figment": {
+  "nom": "Figment",
+  "texte": "You create a small sound (no understandable speech or elaborate music) or a crude image that fits in a 5-foot cube, which gives away its nature when seen from within 15 feet. When you cast or Sustain the spell, you can Create a Diversion with a +2 circumstance bonus to Deception; a creature the Diversion fails against no longer believes the illusion.",
+  "duree": "sustained"
+ },
+ "Fireball": {
+  "nom": "Fireball",
+  "texte": "A roaring blast of flame bursts at the chosen point: 6d6 fire damage to each creature in the area, basic Reflex save.",
+  "zone": "20-foot burst",
+  "intensifie": "+1: 2d6 more."
+ },
+ "Fleet Step": {
+  "nom": "Fleet Step",
+  "texte": "You gain a +30-foot status bonus to your Speed.",
+  "duree": "1 minute"
+ },
+ "Floating Flame": {
+  "nom": "Floating Flame",
+  "texte": "A flame with no fuel appears: 3d6 fire damage to creatures in its square, basic Reflex save. Each time you Sustain the spell, it flies 10 feet and burns each creature whose space it moves through in the same way (one damage roll per Sustain). A given creature takes it only once per round.",
+  "zone": "one 5-foot square",
+  "duree": "sustained up to 1 minute",
+  "intensifie": "+1: 1d6 more."
+ },
+ "Forbidding Ward": {
+  "nom": "Forbidding Ward",
+  "texte": "The targeted ally gains a +1 status bonus to AC and saving throws against the targeted enemy's attacks, spells and effects.",
+  "cibles": "1 ally and 1 enemy",
+  "duree": "sustained up to 1 minute",
+  "intensifie": "6th: the bonus becomes +2."
+ },
+ "Force Barrage": {
+  "nom": "Force Barrage",
+  "texte": "For each action spent (1 to 3), a shard of force flies at a creature you can see: it automatically hits and deals 1d4+1 force damage. You choose each shard's target; shards hitting the same creature combine their damage before resistances and weaknesses.",
+  "cibles": "1 creature",
+  "intensifie": "+2: one more shard per action spent."
+ },
+ "Frostbite": {
+  "nom": "Frostbite",
+  "texte": "Biting cold grips the target: 2d4 cold damage, basic Fortitude save. On a critical failure, it also gains weakness 1 to bludgeoning until the start of your next turn.",
+  "cibles": "1 creature",
+  "intensifie": "+1: 1d4 more, and +1 to the critical failure's weakness."
+ },
+ "Gecko Grip": {
+  "nom": "Gecko Grip",
+  "texte": "Tiny sticky hairs cover the target's hands and feet: it gains a climb Speed equal to its Speed.",
+  "cibles": "1 creature",
+  "portee": "touch",
+  "duree": "10 minutes",
+  "intensifie": "5th: duration 1 hour."
+ },
+ "Gentle Landing": {
+  "nom": "Gentle Landing",
+  "texte": "Reaction, when a creature in range falls: its fall slows to 60 feet per round and the distance fallen under the spell doesn't count for damage. If it reaches the ground during the spell, it takes no damage. The spell ends when it lands.",
+  "cibles": "1 falling creature",
+  "duree": "1 minute"
+ },
+ "Ghostly Carrier": {
+  "nom": "Ghostly Carrier",
+  "texte": "A small, semi-incorporeal figure of a shape of your choice floats near you. When you cast a touch spell, it can go deliver it to a creature in range and then return; it uses your spell attack bonuses. It has your AC and saves, but any damage destroys it.",
+  "duree": "1 minute"
+ },
+ "Ghostly Weapon": {
+  "nom": "Ghostly Weapon",
+  "texte": "The weapon becomes translucent and ghostly: it can hit both material and incorporeal things and gains the effects of the ghost touch rune (magical, very effective against incorporeal creatures, usable by a corporeal or incorporeal creature).",
+  "cibles": "1 weapon that is unattended or held by you or a willing ally",
+  "portee": "touch",
+  "duree": "5 minutes"
+ },
+ "Goblin Pox": {
+  "nom": "Goblin Pox",
+  "texte": "Your touch passes on an allergic rash, Fortitude save. Critical Success: no effect. Success: sickened 1. Failure: disease at stage 1. Critical Failure: stage 2. Disease (level 1, goblins and goblin dogs are immune): stage 1 sickened 1 (1 round); stage 2 sickened 1 and slowed 1 (1 round); stage 3 sickened 1 that can't be reduced below 1 (1 day).",
+  "cibles": "1 creature",
+  "portee": "touch"
+ },
+ "Gouging Claw": {
+  "nom": "Gouging Claw",
+  "texte": "Your limb becomes a claw: melee spell attack against AC. Hit: 2d6 slashing or piercing damage (your choice) plus 2 persistent bleed damage; critical hit: everything is doubled.",
+  "cibles": "1 creature",
+  "portee": "touch",
+  "intensifie": "+1: 1d6 more and +1 bleed."
+ },
+ "Grease": {
+  "nom": "Grease",
+  "texte": "On an area: the ground becomes slippery; each creature standing in it must succeed at a Reflex save or an Acrobatics check against your spell DC or fall prone; anyone moving through it must Balance (unless they Step or Crawl). On an object: anyone trying to pick it up or hold it attempts the same check; failure: -2 circumstance penalty to use it, critical failure: they drop it. On a worn item: +2 circumstance bonus to Fortitude against attempts to Grapple.",
+  "cibles": "1 object of up to 1 Bulk (instead of an area)",
+  "zone": "4 contiguous 5-foot squares (or one object instead)",
+  "duree": "1 minute"
+ },
+ "Grim Tendrils": {
+  "nom": "Grim Tendrils",
+  "texte": "Tendrils of darkness lash living creatures in the line: 2d4 void damage and 1 persistent bleed damage, Fortitude save. Critical Success: no effect. Success: half the void damage, no bleed. Failure: full damage. Critical Failure: double void and bleed.",
+  "zone": "30-foot line",
+  "intensifie": "+1: 2d4 more void and +1 bleed."
+ },
+ "Guidance": {
+  "nom": "Guidance",
+  "texte": "The target gains a +1 status bonus to one attack roll, Perception check, saving throw or skill check, chosen before rolling. The spell ends once the bonus is used; the target can't benefit from it again for 1 hour.",
+  "cibles": "1 creature",
+  "duree": "until the start of your next turn"
+ },
+ "Gust of Wind": {
+  "nom": "Gust of Wind",
+  "texte": "A violent wind blows from you to the end of the line: it puts out small ordinary fires, disperses fog and tosses objects around. Large or smaller creatures in the area, or that enter it, attempt a Fortitude save. Critical Success: no effect. Success: can't move against the wind. Failure: knocked prone (if flying, as critical failure). Critical Failure: pushed 30 feet with the wind, knocked prone and 2d6 bludgeoning damage.",
+  "zone": "60-foot line",
+  "duree": "until the start of your next turn"
+ },
+ "Harm": {
+  "nom": "Harm",
+  "texte": "Void energy: 1d8 void damage to a living creature (basic Fortitude save), or 1d8 HP restored to a willing undead creature. 1 action: touch. 2 actions: range 30 feet, and +8 HP if you heal an undead. 3 actions: 30-foot emanation affecting all living and undead creatures.",
+  "cibles": "1 living creature or 1 willing undead creature",
+  "portee": "varies",
+  "intensifie": "+1: 1d8 more, and +8 to the 2-action version's bonus healing."
+ },
+ "Haste": {
+  "nom": "Haste",
+  "texte": "The target is quickened; the extra action can be used only to Strike or Stride.",
+  "cibles": "1 creature",
+  "duree": "1 minute",
+  "intensifie": "7th: up to 6 targets."
+ },
+ "Heal": {
+  "nom": "Heal",
+  "texte": "Vital energy: 1d8 HP restored to a willing living creature, or 1d8 vitality damage to an undead creature (basic Fortitude save). 1 action: touch. 2 actions: range 30 feet, and +8 HP if you heal a living creature. 3 actions: 30-foot emanation affecting all living and undead creatures.",
+  "cibles": "1 willing living creature or 1 undead creature",
+  "portee": "varies",
+  "intensifie": "+1: 1d8 more, and +8 to the 2-action version's bonus healing."
+ },
+ "Heroism": {
+  "nom": "Heroism",
+  "texte": "The target gains a +1 status bonus to attack rolls, Perception checks, saving throws and skill checks.",
+  "cibles": "1 creature",
+  "portee": "touch",
+  "duree": "10 minutes",
+  "intensifie": "6th: +2 bonus. 9th: +3 bonus."
+ },
+ "Holy Light": {
+  "nom": "Holy Light",
+  "texte": "A ray of searing light, tinged with holy energy: ranged spell attack. 5d6 fire damage, plus 5d6 extra spirit damage against an unholy target. Critical Success: double damage. Success: full damage. If it passes through magical darkness or targets a creature affected by it, it attempts to counteract the darkness.",
+  "cibles": "1 creature",
+  "intensifie": "+1: 2d6 more fire, and 2d6 more spirit against unholy creatures."
+ },
+ "Humanoid Form": {
+  "nom": "Humanoid Form",
+  "texte": "You take on the appearance of a Small or Medium humanoid (dwarf, elf, goblin, halfling, human, orc...) and gain the humanoid trait and that of its ancestry; your statistics don't change and you gain no abilities. Your gear adapts. +4 status bonus to Deception to pass as a generic member of that ancestry, adding your level even if untrained. To imitate a specific individual, you still need a disguise. You can Dismiss it.",
+  "duree": "10 minutes",
+  "intensifie": "3rd: you gain darkvision or low-light vision if the form has it. 5th: a Large humanoid is possible; if you grow, you gain the effects of enlarge."
+ },
+ "Hydraulic Push": {
+  "nom": "Hydraulic Push",
+  "texte": "A blast of pressurized water strikes the target: ranged spell attack. Critical Success: 6d6 bludgeoning damage and pushed back 10 feet. Success: 3d6 bludgeoning and pushed back 5 feet.",
+  "cibles": "1 creature or 1 unattended object",
+  "intensifie": "+1: 2d6 more."
+ },
+ "Hypnotize": {
+  "nom": "Hypnotize",
+  "texte": "A cloud of colorful patterns floats in the area; creatures inside it are dazzled. Will save for anyone in it when you cast it, who enters it, ends its turn in it, or Seeks or handles it (no new save if already fascinated). Success: no effect. Failure: fascinated by the cloud. Critical Failure: fascinated and unable to use reactions for the duration.",
+  "zone": "10-foot burst",
+  "duree": "sustained up to 1 minute"
+ },
+ "Ignition": {
+  "nom": "Ignition",
+  "texte": "Spell attack against the target's AC: 2d4 fire damage on a hit. If it is within your reach, you can make a melee attack instead: the dice then become d6s. Critical hit: double damage plus 1d4 persistent fire damage.",
+  "cibles": "1 creature",
+  "intensifie": "+1: 1 more die, and +1d4 to the critical hit's persistent fire."
+ },
+ "Illusory Creature": {
+  "nom": "Illusory Creature",
+  "texte": "You create a convincing image (sound, smell, touch) of a creature of up to Large size; you can speak through it. It has 2 actions when you Sustain the spell, attacks with your spell attack modifier, uses your spell DC as its AC and your DC - 10 for its saves, and can flank. Its Strikes deal 3d4 nonlethal mental damage. It disappears if it is hit, fails a save or moves more than 500 feet away. Anyone who touches it or Seeks it can disbelieve it and then recovers half the damage it dealt them.",
+  "duree": "sustained",
+  "intensifie": "+1: 1d4 more and one more size category (Gargantuan at most)."
+ },
+ "Illusory Disguise": {
+  "nom": "Illusory Disguise",
+  "texte": "The target takes on the appearance and voice of another creature with the same body shape (height within 6 inches, weight within 50 pounds), worn clothing and items included, without copying a specific individual. It counts as a disguise to Impersonate: +4 status bonus to Deception, no penalty for a different creature type, and it adds its level even if untrained. You can Dismiss it.",
+  "cibles": "1 willing creature",
+  "duree": "1 hour",
+  "intensifie": "3rd: any creature of the same size, including an individual already seen (and heard, for the voice). 4th: up to 10 targets, each with its own disguise, without copying individuals. 7th: as 4th, copying individuals."
+ },
+ "Illusory Object": {
+  "nom": "Illusory Object",
+  "texte": "You create the image of a stationary object that fits in the area; it moves in natural ways but stays silent and odorless. Anyone who touches it or Seeks it can try to disbelieve it.",
+  "zone": "20-foot burst",
+  "duree": "10 minutes",
+  "intensifie": "2nd: convincing sounds, smells and touch, duration 1 hour. 5th: as 2nd, unlimited duration."
+ },
+ "Infuse Vitality": {
+  "nom": "Infuse Vitality",
+  "texte": "One target per action spent (1 to 3). Their weapon and unarmed Strikes deal 1d4 extra vitality damage (mostly effective against undead). If you have the holy trait, you can add it to the spell and to those Strikes.",
+  "cibles": "1 to 3 willing creatures",
+  "duree": "1 minute",
+  "intensifie": "3rd: 2d4. 5th: 3d4."
+ },
+ "Insect Form": {
+  "nom": "Insect Form",
+  "texte": "You take on a Medium insect battle form (animal trait): AC = 18 + your level, 10 temporary HP, low-light vision, Athletics +13; only the form's attacks, +13 modifier and +2 damage (or your unarmed modifier if higher). Beetle: 25 feet, mandible 2d10 bludgeoning. Centipede: 25 feet, climb 25 feet, darkvision, mandible 1d8 piercing + 1d4 persistent poison. Mantis: 40 feet, imprecise scent 30 feet, foreleg 2d8 piercing. Scorpion: 40 feet, darkvision, imprecise tremorsense 60 feet, stinger 1d8 piercing + 1d4 persistent poison, pincer (agile) 1d6 bludgeoning. Spider: 25 feet, climb 25 feet, darkvision, fangs 1d6 piercing + 1d4 persistent poison, ranged web (range increment 20 feet) that immobilizes for 1 round. Ant: 30 feet, climb 30 feet, mandible 2d6 bludgeoning. You can Dismiss it.",
+  "duree": "1 minute",
+  "intensifie": "4th: Large size, reach 10 feet, 15 temporary HP, attack +16, damage +6, Athletics +16. 5th: Huge, reach 15 feet, 20 temporary HP, attack +18, damage +2 and doubled dice (persistent included), Athletics +20."
+ },
+ "Invisibility": {
+  "nom": "Invisibility",
+  "texte": "The target becomes invisible: undetected by everyone, or only hidden to those who search for it. The spell ends after its first hostile action.",
+  "cibles": "1 creature",
+  "portee": "touch",
+  "duree": "10 minutes",
+  "intensifie": "4th: duration 1 minute, but a hostile action doesn't end it."
+ },
+ "Item Facade": {
+  "nom": "Item Facade",
+  "texte": "The item looks dilapidated or, on the contrary, perfect: a broken item looks intact, an item in good shape looks brand new or ruined. No effect on a destroyed item. Anyone who handles it can try to disbelieve it.",
+  "cibles": "1 object of up to 10 feet per side",
+  "portee": "touch",
+  "duree": "1 hour",
+  "intensifie": "2nd: duration 24 hours. 3rd: unlimited duration."
+ },
+ "Jump": {
+  "nom": "Jump",
+  "texte": "You leap 30 feet in any direction without touching the ground. You must land on solid ground within 30 feet, or you fall after your next action.",
+  "intensifie": "3rd: range touch, 1 touched creature, duration 1 minute; it can jump this way with each Leap action."
+ },
+ "Knock": {
+  "nom": "Knock",
+  "texte": "+4 status bonus to Athletics or Thievery checks to open the target. When you cast the spell, you can attempt a Thievery check to open it, adding your level even if untrained. Counters the lock spell.",
+  "cibles": "1 door, lock or container",
+  "duree": "1 minute"
+ },
+ "Know the Way": {
+  "nom": "Know the Way",
+  "texte": "You instantly know where north is (if it exists here) and the direction of a place where you were within the last 24 hours.",
+  "intensifie": "3rd: a place visited within the last week. 7th: any place you have ever visited, however long ago."
+ },
+ "Laughing Fit": {
+  "nom": "Laughing Fit",
+  "texte": "Uncontrollable laughter seizes the target, Will save. Critical Success: no effect. Success: no reactions. Failure: slowed 1 and no reactions. Critical Failure: prone, no actions or reactions for 1 round, then the failure effects.",
+  "cibles": "1 living creature",
+  "duree": "sustained"
+ },
+ "Levitate": {
+  "nom": "Levitate",
+  "texte": "The target floats 5 feet above the ground; when you Sustain the spell, you move it up or down 10 feet. A floating creature takes a -2 circumstance penalty to attack rolls, which it cancels for its turn with an Interact action to steady itself. Next to a solid wall or ceiling, it can move along it by climbing or crawling.",
+  "cibles": "1 unattended object or 1 willing creature",
+  "portee": "touch",
+  "duree": "5 minutes"
+ },
+ "Light": {
+  "nom": "Light",
+  "texte": "A globe of the color of your choice sheds bright light in a 20-foot radius, then dim light for another 20 feet. You can attach it to a willing creature. When you Sustain the spell, you move it up to 60 feet and can attach or detach it. Four globes at most: a fifth one snuffs out one of them.",
+  "duree": "until your next daily preparations",
+  "intensifie": "4th: bright light in 60 feet, then dim light for another 60 feet."
+ },
+ "Lightning Bolt": {
+  "nom": "Lightning Bolt",
+  "texte": "A bolt of lightning leaps from your hand along the whole line: 4d12 electricity damage, basic Reflex save.",
+  "zone": "120-foot line",
+  "intensifie": "+1: 1d12 more."
+ },
+ "Lock": {
+  "nom": "Lock",
+  "texte": "The lock closes by magic. To open it, the Athletics and Thievery DC equals your spell DC or the lock's DC + 4, whichever is higher. The key or combination no longer opens it but gives a +4 circumstance bonus to the check. The spell ends if the target is opened; you can open it with an Interact action by touch without ending it, and Dismiss it from anywhere.",
+  "cibles": "1 lock, or 1 door or container with a latch",
+  "portee": "touch",
+  "duree": "until your next daily preparations",
+  "intensifie": "2nd: unlimited duration, for 6 gp of precious metals consumed."
+ },
+ "Marvelous Mount": {
+  "nom": "Marvelous Mount",
+  "texte": "10-minute casting. A Large fantastical creature serves the target as a mount: it is its minion, Speed 40 feet, it carries the target and its belongings but no one else. It has the target's AC and saves and disappears if it takes more than 10 damage at once.",
+  "cibles": "1 creature",
+  "duree": "8 hours",
+  "intensifie": "3rd: it walks on water but must end its turn on solid ground. 4th: Speed 60 feet and walks on water. 5th: also fly 60 feet, but it must end its turn on a surface. 6th: Speed and fly 80 feet."
+ },
+ "Mending": {
+  "nom": "Mending",
+  "texte": "10-minute casting. The item regains 5 HP per spell rank, which can remove the broken condition if it rises above its Broken Threshold. It neither replaces missing pieces nor repairs a destroyed item.",
+  "cibles": "1 non-magical object of light Bulk or less",
+  "portee": "touch",
+  "intensifie": "2nd: non-magical object of 1 Bulk or less. 3rd: non-magical of 2 Bulk or less, or magical of 1 Bulk or less."
+ },
+ "Message": {
+  "nom": "Message",
+  "texte": "You whisper a few words that reach the target's ear directly, as if you were beside it; others can't hear them any better. It can reply briefly with a reaction or a free action on its next turn, if it can see you and is still in range.",
+  "cibles": "1 creature",
+  "duree": "see text",
+  "intensifie": "3rd: range 500 feet."
+ },
+ "Mindlink": {
+  "nom": "Mindlink",
+  "texte": "You link your mind to the target's and instantly pass on what would take 10 minutes to explain.",
+  "cibles": "1 willing creature",
+  "portee": "touch"
+ },
+ "Mist": {
+  "nom": "Mist",
+  "texte": "A cloud of mist forms: creatures inside are concealed, and creatures outside are concealed to those inside. You can Dismiss it.",
+  "zone": "20-foot burst",
+  "duree": "1 minute"
+ },
+ "Mystic Armor": {
+  "nom": "Mystic Armor",
+  "texte": "Shimmering energy protects you: +1 item bonus to AC, maximum Dexterity modifier +5. You calculate your AC with your unarmored defense proficiency.",
+  "duree": "until your next daily preparations",
+  "intensifie": "4th: +1 item bonus to saving throws. 6th: +2 to AC and +1 to saves. 8th: +2 to AC and +2 to saves. 10th: +3 and +3."
+ },
+ "Noise Blast": {
+  "nom": "Noise Blast",
+  "texte": "A deafening din: 2d10 sonic damage, Fortitude save. Critical Success: no effect. Success: half damage. Failure: full damage and deafened for 1 round. Critical Failure: double damage, deafened for 1 minute and stunned 1.",
+  "zone": "10-foot burst",
+  "intensifie": "+1: 1d10 more."
+ },
+ "Oaken Resilience": {
+  "nom": "Oaken Resilience",
+  "texte": "The target's skin becomes as hard as bark: resistance 2 to bludgeoning and piercing, weakness 3 to fire. After taking fire damage, it can end the spell as a free action (the damage remains).",
+  "cibles": "1 willing creature",
+  "portee": "touch",
+  "duree": "10 minutes",
+  "intensifie": "+2: resistances +2 and weakness +3."
+ },
+ "One with Stone": {
+  "nom": "One with Stone",
+  "texte": "Like one with plants, but with stone. Merged into a block of stone big enough for you (10 minutes): you can hear but not see; if the stone is damaged, you are expelled and take 10d6 damage. Turned into a boulder (8 hours): AC 23, you perceive everything around you. You can't move or act outside the stone, but you can cast spells that don't leave it. You can Dismiss it.",
+  "duree": "10 minutes or 8 hours"
+ },
+ "Paralyze": {
+  "nom": "Paralyze",
+  "texte": "You block the target's motor commands, Will save. Critical Success: no effect. Success: stunned 1. Failure: paralyzed for 1 round. Critical Failure: paralyzed for 4 rounds; at the end of each of its turns, a new Will save removes 1 round (or all of them, on a critical success).",
+  "cibles": "1 creature",
+  "duree": "varies",
+  "intensifie": "7th: up to 10 targets."
+ },
+ "Peaceful Rest": {
+  "nom": "Peaceful Rest",
+  "texte": "The corpse doesn't decay, no vermin eat it, and it can't become undead. Time spent under this spell doesn't count for spells that require a recent death.",
+  "cibles": "1 corpse",
+  "portee": "touch",
+  "duree": "until your next daily preparations",
+  "intensifie": "5th: unlimited duration, one more casting action and 6 gp of embalming fluid."
+ },
+ "Pest Form": {
+  "nom": "Pest Form",
+  "texte": "You become a Tiny animal (cat, insect, lizard, rat...), with the animal trait and unable to Strike. AC = 15 + your level, Speed 20 feet, weakness 5 to physical damage, low-light vision and imprecise scent 30 feet, Acrobatics and Stealth +10 (unless yours are higher), Athletics -4. You ignore your armor's penalties. You can Dismiss it.",
+  "duree": "10 minutes",
+  "intensifie": "4th: a flying form is possible (bird...), fly Speed 20 feet."
+ },
+ "Pet Cache": {
+  "nom": "Pet Cache",
+  "texte": "Your companion enters a small, comfortable dimensional pocket with air, water and food, and only items made for its kind. You can Dismiss it; the spell also ends if you die or enter an extradimensional space. It then reappears in the nearest open space.",
+  "cibles": "1 willing companion",
+  "portee": "touch",
+  "duree": "8 hours"
+ },
+ "Phantasmal Minion": {
+  "nom": "Phantasmal Minion",
+  "texte": "You summon a phantasmal minion with a vaguely humanoid outline, invisible or ethereal-looking as you choose; it is obviously a magical effect and not a real creature. It has its own summoned creature stat block.",
+  "duree": "sustained"
+ },
+ "Prestidigitation": {
+  "nom": "Prestidigitation",
+  "texte": "Each time you Sustain the spell, a small trick of your choice: cook (cool, warm or flavor 1 pound of nonliving material), slowly lift a light object 1 foot, make a very fragile trinket, or clean, color or soil a light object. No damage or harmful conditions; the changes disappear when the spell ends.",
+  "cibles": "1 object (cook, lift or tidy only)",
+  "duree": "sustained"
+ },
+ "Protection": {
+  "nom": "Protection",
+  "texte": "The target gains a +1 status bonus to AC and saving throws.",
+  "cibles": "1 willing creature",
+  "portee": "touch",
+  "duree": "1 minute",
+  "intensifie": "3rd: if you choose, the effect also benefits all your allies in a 10-foot emanation around the target."
+ },
+ "Pummeling Rubble": {
+  "nom": "Pummeling Rubble",
+  "texte": "Heavy stones fly out in front of you: 2d4 bludgeoning damage, Reflex save. Critical Success: no effect. Success: half damage. Failure: full damage and pushed back 5 feet. Critical Failure: double damage and pushed back 10 feet.",
+  "zone": "15-foot cone",
+  "intensifie": "+1: 2d4 more."
+ },
+ "Read Aura": {
+  "nom": "Read Aura",
+  "texte": "After 1 minute of casting, you know whether the item is magical; you, or anyone you advise, gain a +2 circumstance bonus to Identify Magic on it. An illusion is detected only if its rank is lower than this spell's.",
+  "cibles": "1 object",
+  "intensifie": "3rd: up to 10 objects. 6th: any number of objects."
+ },
+ "Resist Energy": {
+  "nom": "Resist Energy",
+  "texte": "Choose acid, cold, electricity, fire or sonic: the target and its gear gain resistance 5 to that damage type.",
+  "cibles": "1 creature",
+  "portee": "touch",
+  "duree": "10 minutes",
+  "intensifie": "4th: resistance 10, up to 2 targets. 7th: resistance 15, up to 5 targets."
+ },
+ "Revealing Light": {
+  "nom": "Revealing Light",
+  "texte": "A wave of light of the appearance of your choice washes over the area, Reflex save. An affected creature is dazzled; if it was invisible, it becomes only concealed; if it was concealed for another reason, it no longer is. Critical Success: no effect. Success: 2 rounds. Failure: 1 minute. Critical Failure: 10 minutes.",
+  "zone": "10-foot burst",
+  "duree": "varies"
+ },
+ "Runic Body": {
+  "nom": "Runic Body",
+  "texte": "Runes glow on the target: its unarmed attacks become +1 striking (+1 item bonus to attack rolls and two damage dice).",
+  "cibles": "1 willing creature",
+  "portee": "touch",
+  "duree": "1 minute",
+  "intensifie": "6th: +2 greater striking. 9th: +3 major striking."
+ },
+ "Runic Weapon": {
+  "nom": "Runic Weapon",
+  "texte": "Temporary runes etch themselves onto the weapon: it becomes a +1 striking weapon (+1 item bonus to attack rolls and two damage dice).",
+  "cibles": "1 weapon that is unattended or held by a willing creature",
+  "portee": "touch",
+  "duree": "1 minute",
+  "intensifie": "6th: +2 greater striking. 9th: +3 major striking."
+ },
+ "Safe Passage": {
+  "nom": "Safe Passage",
+  "texte": "Anyone moving through the area gains, against terrain and environmental hazards, a +2 status bonus to AC and saves and resistance 5 to their damage. Anything threatening to collapse (rickety bridge, crumbling ceiling) holds firm, barring extreme stress. Difficult terrain, visibility and creatures present aren't affected.",
+  "zone": "strip of terrain 10 feet wide, 10 feet high and 60 feet long",
+  "portee": "touch",
+  "duree": "sustained up to 1 minute",
+  "intensifie": "5th: resistance 10, length up to 120 feet. 8th: resistance 15, length up to 500 feet."
+ },
+ "Sanctuary": {
+  "nom": "Sanctuary",
+  "texte": "Anyone who wants to attack the target attempts a Will save each time. Critical Success: the spell ends. Success: they can attack it this turn. Failure: they can't attack it this turn and lose the action. Critical Failure: action lost and no attacks possible against it until the spell ends. The spell ends if the target takes a hostile action.",
+  "cibles": "1 creature",
+  "portee": "touch",
+  "duree": "1 minute"
+ },
+ "See the Unseen": {
+  "nom": "See the Unseen",
+  "texte": "You see invisible creatures, which are blurry and therefore concealed to you, as well as incorporeal creatures hidden in an object within 10 feet of its surface. You also gain a +2 status bonus to checks to disbelieve an illusion.",
+  "duree": "10 minutes",
+  "intensifie": "5th: duration 8 hours."
+ },
+ "Shape Wood": {
+  "nom": "Shape Wood",
+  "texte": "You give raw wood a rough shape of your choice: no fine, moving or detailed parts, and the item is worth no more.",
+  "cibles": "1 piece of raw wood of up to about 20 cubic feet",
+  "portee": "touch"
+ },
+ "Share Life": {
+  "nom": "Share Life",
+  "texte": "The target takes only half of any Hit Point damage; you take the rest, without applying your resistances or weaknesses. The spell ends if it moves more than 30 feet away, or after the hit that drops either of you to 0 HP.",
+  "cibles": "1 creature",
+  "duree": "10 minutes"
+ },
+ "Shield": {
+  "nom": "Shield",
+  "texte": "A shield of force appears: it works like Raise a Shield (+1 circumstance bonus to AC), without taking up a hand. You can use the Shield Block reaction with it (Hardness 5), even against a spell or magical effect with no physical damage. After that block, the spell ends and you can't cast it again for 10 minutes.",
+  "duree": "until the start of your next turn",
+  "intensifie": "+2: Hardness +5."
+ },
+ "Shrink": {
+  "nom": "Shrink",
+  "texte": "The target and its gear become Tiny (an item it removes returns to its size); its reach becomes 0 feet. No effect on a creature that is already Tiny.",
+  "cibles": "1 willing creature",
+  "duree": "5 minutes",
+  "intensifie": "6th: up to 10 targets."
+ },
+ "Sigil": {
+  "nom": "Sigil",
+  "texte": "You place your personal magical mark, about 1 square inch, visible or invisible (an Interact action by touch to switch). It can be scrubbed off in 5 minutes; on a creature, it fades in a week.",
+  "cibles": "1 creature or 1 object",
+  "portee": "touch",
+  "duree": "unlimited (see text)",
+  "intensifie": "3rd: it lasts 1 month. 5th: 1 year. 7th: forever."
+ },
+ "Silence": {
+  "nom": "Silence",
+  "texte": "The target makes no sound: it can't be located by hearing alone. It can't make sonic attacks, take auditory actions or cast spells, except subtle spells.",
+  "cibles": "1 willing creature",
+  "portee": "touch",
+  "duree": "1 minute",
+  "intensifie": "4th: a 10-foot emanation around it muffles all sound; those inside suffer the same effects."
+ },
+ "Sleep": {
+  "nom": "Sleep",
+  "texte": "Creatures in the area doze off, Will save. While asleep, they don't fall prone or drop anything, and a successful Perception check can wake them. Critical Success: no effect. Success: -1 status penalty to Perception for 1 round. Failure: unconscious, wakes automatically after 1 minute. Critical Failure: unconscious, wakes automatically after 1 hour.",
+  "zone": "5-foot burst",
+  "intensifie": "4th: unconscious for 1 round (failure) or 1 minute (critical failure), falls prone, drops what it holds, with no Perception check to wake up; afterward it sleeps normally."
+ },
+ "Slow": {
+  "nom": "Slow",
+  "texte": "Time stretches around the target, Fortitude save. Critical Success: no effect. Success: slowed 1 for 1 round. Failure: slowed 1 for 1 minute. Critical Failure: slowed 2 for 1 minute.",
+  "cibles": "1 creature",
+  "duree": "varies",
+  "intensifie": "6th: up to 10 targets."
+ },
+ "Sound Body": {
+  "nom": "Sound Body",
+  "texte": "Attempt to counteract an effect that makes the target blinded, dazzled, deafened, enfeebled or sickened. If the counteract fails but would have succeeded with a counteract rank 2 lower, the effect is suppressed until the start of your next turn (its duration doesn't elapse). No effect on curses, diseases or natural conditions.",
+  "cibles": "1 willing creature",
+  "portee": "touch",
+  "intensifie": "4th: adds drained and slowed. 6th: as 4th, plus petrified. 8th: as 4th, plus petrified and stunned."
+ },
+ "Speak with Plants": {
+  "nom": "Speak with Plants",
+  "texte": "You can question plants and fungi and understand their answers, without making them friendlier or smarter. They perceive creatures poorly and know nothing beyond their immediate surroundings; cunning plant monsters stay evasive.",
+  "duree": "1 hour",
+  "intensifie": "4th: duration 8 hours."
+ },
+ "Spider Sting": {
+  "nom": "Spider Sting",
+  "texte": "Your touch stings: 1d4 piercing damage, then a Fortitude save. Critical Success: no effect. Success: 1d4 poison damage. Failure: venom at stage 1. Critical Failure: stage 2. Venom (level 1, maximum duration 4 rounds): stage 1 1d4 poison and enfeebled 1 (1 round); stage 2 1d4 poison and enfeebled 2 (1 round).",
+  "cibles": "1 creature",
+  "portee": "touch"
+ },
+ "Spirit Link": {
+  "nom": "Spirit Link",
+  "texte": "When you cast it and at the start of each of your turns, if the target is wounded, it regains 2 HP (or fewer if it is missing fewer) and you lose the same amount. This transfer ignores temporary HP and any healing modifiers, and works even with an undead creature. During the spell, you get no regeneration or fast healing. It ends if you drop to 0 HP; you can Dismiss it.",
+  "cibles": "1 willing creature",
+  "duree": "10 minutes",
+  "intensifie": "+1: 2 more HP per transfer."
+ },
+ "Spiritual Armament": {
+  "nom": "Spiritual Armament",
+  "texte": "You project the ghostly double of a weapon you hold or wear: spell attack against AC, 2d8 damage of the weapon's type (or spirit if that is worse for the target, at the GM's call); critical hit: double. The attack counts toward your multiple attack penalty. Each time you Sustain the spell, you can repeat it against a creature within 120 feet. Sanctified if you sanctify the spell.",
+  "cibles": "1 target",
+  "duree": "sustained up to 1 minute",
+  "intensifie": "+2: 1d8 more."
+ },
+ "Stabilize": {
+  "nom": "Stabilize",
+  "texte": "The target loses the dying condition but remains unconscious at 0 Hit Points.",
+  "cibles": "1 dying creature"
+ },
+ "Status": {
+  "nom": "Status",
+  "texte": "As long as you are both alive and on the same plane, you know the target's direction and distance and the conditions affecting it.",
+  "cibles": "1 willing living creature",
+  "portee": "touch",
+  "duree": "until your next daily preparations",
+  "intensifie": "4th: range 30 feet, up to 10 targets."
+ },
+ "Stupefy": {
+  "nom": "Stupefy",
+  "texte": "You cloud the target's mind, Will save. Critical Success: no effect. Success: stupefied 1 until the start of your next turn. Failure: stupefied 2 for 1 minute. Critical Failure: stupefied 3 for 1 minute.",
+  "cibles": "1 creature",
+  "duree": "varies"
+ },
+ "Summon Animal": {
+  "nom": "Summon Animal",
+  "texte": "You summon a level -1 animal that fights for you.",
+  "duree": "sustained up to 1 minute",
+  "intensifie": "2nd: level 1. 3rd: level 2. 4th: level 3. 5th: level 5. 6th: 7. 7th: 9. 8th: 11. 9th: 13. 10th: 15."
+ },
+ "Summon Construct": {
+  "nom": "Summon Construct",
+  "texte": "You summon a level -1 construct that fights for you.",
+  "duree": "sustained up to 1 minute",
+  "intensifie": "2nd: level 1. 3rd: level 2. 4th: level 3. 5th: level 5. 6th: 7. 7th: 9. 8th: 11. 9th: 13. 10th: 15."
+ },
+ "Summon Elemental": {
+  "nom": "Summon Elemental",
+  "texte": "You summon an elemental of level 1 or lower that fights for you.",
+  "duree": "sustained up to 1 minute",
+  "intensifie": "3rd: level 2. 4th: level 3. 5th: level 5. 6th: 7. 7th: 9. 8th: 11. 9th: 13. 10th: 15."
+ },
+ "Summon Instrument": {
+  "nom": "Summon Instrument",
+  "texte": "A handheld musical instrument appears in your hands; it plays only for you and disappears when the spell ends or if you cast it again.",
+  "duree": "1 hour",
+  "intensifie": "5th: the instrument is a virtuoso instrument."
+ },
+ "Summon Undead": {
+  "nom": "Summon Undead",
+  "texte": "You summon a level -1 undead creature that fights for you.",
+  "duree": "sustained up to 1 minute",
+  "intensifie": "2nd: level 1. 3rd: level 2. 4th: level 3. 5th: level 5. 6th: 7. 7th: 9. 8th: 11. 9th: 13. 10th: 15."
+ },
+ "Sure Footing": {
+  "nom": "Sure Footing",
+  "texte": "Attempt to counteract an effect that makes the target clumsy, grabbed or paralyzed. If the counteract fails but would have succeeded with a counteract rank 2 lower, the effect is suppressed until the start of your next turn (its duration doesn't elapse). No effect on curses, diseases or natural conditions.",
+  "cibles": "1 willing creature",
+  "portee": "touch",
+  "intensifie": "4th: adds immobilized, restrained and slowed. 6th: as 4th, plus petrified. 8th: as 4th, plus petrified and stunned."
+ },
+ "Sure Strike": {
+  "nom": "Sure Strike",
+  "texte": "Your next attack roll this turn is rolled twice and you keep the higher result. It ignores circumstance penalties to the attack and the flat check for a concealed or hidden target. Afterward, you can't benefit from it again for 10 minutes.",
+  "duree": "until the end of your turn"
+ },
+ "Tailwind": {
+  "nom": "Tailwind",
+  "texte": "The wind pushes you along: +10-foot status bonus to your Speed.",
+  "duree": "1 hour",
+  "intensifie": "2nd: duration 8 hours."
+ },
+ "Tangle Vine": {
+  "nom": "Tangle Vine",
+  "texte": "A vine lashes out at the target: spell attack against its AC. Critical Success: immobilized and -10-foot circumstance penalty to its Speeds for 1 round. Success: only the -10-foot penalty for 1 round. Failure: nothing. It can Escape against your spell DC to get free.",
+  "cibles": "1 creature",
+  "intensifie": "2nd: the effects last 2 rounds. 4th: 1 minute."
+ },
+ "Telekinetic Hand": {
+  "nom": "Telekinetic Hand",
+  "texte": "A floating hand grabs the object and slowly moves it 20 feet in any direction; each time you Sustain the spell, 20 more feet. If the object is in the air when the spell ends, it falls.",
+  "cibles": "1 unattended object of light Bulk or less",
+  "duree": "sustained",
+  "intensifie": "3rd: object of 1 Bulk or less. 5th: range 60 feet and 1 Bulk or less. 7th: range 60 feet and 2 Bulk or less."
+ },
+ "Telekinetic Maneuver": {
+  "nom": "Telekinetic Maneuver",
+  "texte": "A telekinetic shove lets you Disarm, Reposition, Shove or Trip the target with a spell attack roll instead of an Athletics check.",
+  "cibles": "1 creature"
+ },
+ "Telekinetic Projectile": {
+  "nom": "Telekinetic Projectile",
+  "texte": "You hurl an unattended object in range (1 Bulk or less) at the target: spell attack against its AC. Hit: 2d6 bludgeoning, piercing or slashing damage depending on the object; critical hit: double.",
+  "cibles": "1 creature",
+  "intensifie": "+1: 1d6 more."
+ },
+ "Thunderstrike": {
+  "nom": "Thunderstrike",
+  "texte": "A thundering bolt of lightning strikes the target: 1d12 electricity damage and 1d4 sonic damage, basic Reflex save. A target in metal armor or made of metal takes a -1 circumstance penalty to the save and, if damaged, becomes clumsy 1 for 1 round.",
+  "cibles": "1 creature",
+  "intensifie": "+1: 1d12 more electricity and 1d4 more sonic."
+ },
+ "Translate": {
+  "nom": "Translate",
+  "texte": "The target understands the meaning of one language it hears or reads at the time of casting (not codes or obscure metaphors). If several languages are involved, it chooses if it knows which, otherwise it is random.",
+  "cibles": "1 creature",
+  "duree": "1 hour",
+  "intensifie": "3rd: it can also speak it. 4th: up to 10 targets, who can also speak it."
+ },
+ "Vampiric Feast": {
+  "nom": "Vampiric Feast",
+  "texte": "Your touch drains life: 6d6 void damage, basic Fortitude save. You gain temporary HP equal to half the damage the target took; they disappear after 1 minute.",
+  "cibles": "1 living creature",
+  "portee": "touch",
+  "intensifie": "+1: 2d6 more."
+ },
+ "Ventriloquism": {
+  "nom": "Ventriloquism",
+  "texte": "Your voice and the sounds you make can seem to come from any point within 60 feet, and you can change that point at will. Anyone who hears the sound can try to disbelieve it.",
+  "duree": "10 minutes",
+  "intensifie": "2nd: duration 1 hour; you can also change the tone of your voice, and an active Perception check or interaction is needed before trying to disbelieve the illusion."
+ },
+ "Vitality Lash": {
+  "nom": "Vitality Lash",
+  "texte": "Life energy ravages the target: 2d6 vitality damage, basic Fortitude save. On a critical failure, it is also enfeebled 1 until the start of your next turn.",
+  "cibles": "1 undead creature or creature healed by void energy",
+  "intensifie": "+1: 1d6 more."
+ },
+ "Void Warp": {
+  "nom": "Void Warp",
+  "texte": "The void gnaws at the target's life: 2d4 void damage, basic Fortitude save. On a critical failure, it is also enfeebled 1 until the start of your next turn.",
+  "cibles": "1 living creature",
+  "intensifie": "+1: 1d4 more."
+ },
+ "Wall of Thorns": {
+  "nom": "Wall of Thorns",
+  "texte": "A wall of brambles 5 feet thick, in a straight line up to 60 feet long and 10 feet high, grows in an unoccupied space (otherwise the spell is lost). It gives cover on both sides and its squares are difficult terrain; each move action that enters it deals 3d4 piercing damage. Each 10-by-10-foot section: AC 10, Hardness 10, 20 HP, immune to critical hits and precision damage.",
+  "duree": "1 minute",
+  "intensifie": "+1: +5 HP per section and 1d4 more piercing."
+ },
+ "Wall of Wind": {
+  "nom": "Wall of Wind",
+  "texte": "A wall of swirling winds 5 feet thick, 60 feet long and 30 feet high, in any path you choose, that doesn't block sight. Ammunition (arrows, bolts, sling bullets) can't pass through; larger thrown weapons (javelins) take a -2 circumstance penalty; gases can't pass through; it is difficult terrain on the ground. A creature flying through it attempts a Fortitude save. Critical Success: passes normally. Success: passes as difficult terrain. Failure: stopped, rest of the movement lost. Critical Failure: same, and pushed back 10 feet.",
+  "duree": "1 minute"
+ },
+ "Water Breathing": {
+  "nom": "Water Breathing",
+  "texte": "1-minute casting. The targets can breathe underwater.",
+  "cibles": "up to 5 creatures",
+  "duree": "1 hour",
+  "intensifie": "3rd: duration 8 hours. 4th: until your next daily preparations."
+ },
+ "Water Walk": {
+  "nom": "Water Walk",
+  "texte": "The target walks on water and other liquids without sinking; it can dive in if it wants, but then swims normally. It doesn't gain the ability to breathe underwater.",
+  "cibles": "1 creature",
+  "portee": "touch",
+  "duree": "10 minutes",
+  "intensifie": "4th: range 30 feet, duration 1 hour, up to 10 targets."
+ }
+}

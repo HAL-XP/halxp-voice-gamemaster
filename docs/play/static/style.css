@@ -1117,6 +1117,9 @@ body:has(#aim:not([hidden])) #voice:not(.top) { bottom: calc(var(--talk, 150px) 
 #world-side { padding: 16px 18px; overflow-y: auto; border-left: 1px solid var(--line); background: var(--deep); display: flex; flex-direction: column; gap: 10px; }
 #world-side h3 { margin: 0; }
 #world-side p { margin: 0; }
+.world-omens { margin-top: 8px; padding-top: 12px; border-top: 1px solid var(--line); display: grid; gap: 6px; }
+.world-omens ul { margin: 0; padding-left: 18px; display: grid; gap: 5px; font: 400 1rem/1.35 var(--tale); color: var(--bone); }
+.world-omens li::marker { color: var(--lamp); }
 #world-side ul { margin: 4px 0 0; padding-left: 18px; }
 .world-place { padding: 12px 14px; border-radius: 10px; background: var(--raise); border-left: 3px solid var(--lamp); margin-bottom: 8px; }
 .world-place h3 { font-size: 1.3rem; }
@@ -1849,6 +1852,10 @@ body.playing #talk:has(#eco-menu) { z-index: 6; }
 .pf2-body { padding: 0 18px 12px; max-height: 70vh; overflow-y: auto; display: grid; gap: 8px; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); align-items: start; }
 .pf2-body > p, .pf2-body > b, .pf2-body > .pf2-boosts, .pf2-body > .pf2-skills-pick, .pf2-body > .pf2-mods, .pf2-body > input { grid-column: 1 / -1; }
 .pf2-card { text-align: left; padding: 12px; }
+.pf2-guide { grid-column: 1 / -1; margin: 0 0 4px; padding: 10px 12px; border-left: 3px solid var(--lamp); border-radius: 6px; background: rgba(242, 181, 68, .08); font-size: .95rem; line-height: 1.4; }
+.pf2-guide b { color: var(--lamp); }
+.pf2-advised { justify-self: start; padding: 1px 8px; border-radius: 9px; background: rgba(242, 181, 68, .18); color: var(--lamp); font-size: .75rem; }
+.pf2-nav .pf2-choose, .pf2-nav .pf2-rest { border-color: rgba(242, 181, 68, .45); }
 .pf2-card.on { box-shadow: inset 0 0 0 2px var(--lamp); background: var(--raise); }
 .pf2-boosts, .pf2-skills-pick { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .pf2-mods { display: flex; gap: 14px; }

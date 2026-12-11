@@ -5,7 +5,10 @@ from pathlib import Path
 OUT = Path(__file__).resolve().parent.parent / "web" / "art"
 
 def cred(name):
-    for path in (Path(__file__).resolve().parent.parent / ".credentials",):
+    places = [Path(__file__).resolve().parent.parent / ".credentials",]
+    if name.startswith("FAL_"):          # the fal key is this project's own, never the PC-wide one (Alex, 9 Dec 2026)
+        places = places[:1]
+    for path in places:
         if path.exists():
             for line in path.read_text(encoding="utf-8").splitlines():
                 m = re.match(rf"\s*(?:export\s+)?{name}=[\"']?([^\"'\s]+)", line)

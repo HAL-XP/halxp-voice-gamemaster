@@ -1,0 +1,21 @@
+{
+ "accroche": "Chaque nuit à minuit, le beffroi sonne treize coups, et toutes les horloges du bourg s'arrêtent.",
+ "resume": "Le même conte d'horloger que l'aventure D&D, joué avec les règles de Pathfinder : un bourg de vignerons à la veille de sa fête, un vieil horloger qui ne sort plus de sa boutique, des automates qui gardent la porte, et un rival trop aimable.",
+ "duree": "Une soirée d'environ deux heures",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  1,
+  2
+ ],
+ "ambiance": [
+  "Mystère",
+  "Énigme",
+  "Conte",
+  "Pour les enfants"
+ ],
+ "image": "aventure_unique-horloge-de-maitre-cadran.jpg",
+ "systeme": "pf2"
+}

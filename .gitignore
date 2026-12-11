@@ -59,6 +59,9 @@ data/bastions/
 data/essai/bastions/
 web/art/bastions/
 
+# the two Dormants of a table: how awake they are, the omens seen (server/meta.py)
+data/monde_meta.json
+
 # the players' own data
 data/characters/
 data/campaigns/

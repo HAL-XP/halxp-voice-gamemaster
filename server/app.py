@@ -25,10 +25,10 @@ from fastapi import FastAPI, Form, HTTPException, Request, UploadFile, WebSocket
 from fastapi.responses import FileResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 
-try:          # Pathfinder: not in a copy that does not carry it yet (the public one, until its ORC notice comes with it)
-    from .pf2 import balance as pf2_balance, bestiary as pf2_bestiary, prompt as pf2_prompt, rules as pf2_rules
+try:          # Pathfinder: a copy may leave it out (the server runs without it)
+    from .pf2 import balance as pf2_balance, bestiary as pf2_bestiary, lang as pf2_lang, prompt as pf2_prompt, rules as pf2_rules
 except ImportError:
-    pf2_balance = pf2_bestiary = pf2_prompt = pf2_rules = None
+    pf2_balance = pf2_bestiary = pf2_lang = pf2_prompt = pf2_rules = None
 from . import bastion, bastion_map, floorgrid, opportunity, names, accounts, backup, balance, content, engines, rules, shove, studio, tables, traps, treasure, tts
 from .brain import Brain, ask as brain_ask
 from .lights import Lights, RELAY
@@ -37,6 +37,7 @@ from .items import Catalog
 from .monsters import Bestiary
 from .tactical import Board, _key as token_key
 from .world import World
+from .meta import Meta
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
@@ -113,6 +114,8 @@ class Table:
         self.lights = Lights(DATA / "lights.json" if tid == os.environ.get("DND_LIGHTS_TABLE", "") else DATA / "tables" / "aucune_lampe.json")
         self.seq = 0
         self.campaigns = Campaigns(self.char_dir.parent / "campaigns")      # the table's own data, next to its character sheets
+        self.meta = Meta(DATA / "meta_terres.json", self.char_dir.parent / "monde_meta.json")          # the two Dormants under all its games (DND-y6m)
+        self.meta_on = False
         self.campaign: dict | None = None                              # the campaign being played, None for a one-off game
         self.history: list[dict] = []                                  # what was said this game, for a screen that arrives or reloads
 
@@ -125,6 +128,13 @@ class Table:
         if os.environ.get("DND_LANGUAGE"):                                       # a test table in another language
             cfg["language"] = os.environ["DND_LANGUAGE"]
         return {**cfg, **{k: v for k, v in self.settings.items() if k in ("model", "engine", "effort", "archivist", "language") and v}}
+
+    def world_view(self) -> dict | None:
+        """What the screens draw of the world map, with the omens the party has seen when the Dormants are in play."""
+        view = self.world.public()
+        if view is not None and self.meta_on:
+            view["presages"] = self.meta.public()
+        return view
 
     def voice_file(self) -> Path:
         """The table's own choices of voices (Settings → Voices: engine, the narrator's voice, voices on or off), kept out of git."""
@@ -219,6 +229,8 @@ class Table:
         parts.append(self.board.prompt_section())
         if self.world.data:
             parts.append(self.world.prompt_section())
+        if self.meta_on:
+            parts.append(self.meta.prompt_section())
         if self.bastions:
             parts.append(bastion.prompt_section(self.bastions, chars, self.day(), self.char_dir.parent / "bastions"))
         if self.lights.enabled:
@@ -266,10 +278,13 @@ class Table:
                 await self.campaigns.close(self.campaign, model=cfg.get("archivist", "sonnet"))
         self.systeme = adventure_system(adventure_id)
         if self.pf2:          # Pathfinder's creatures; no D&D magic items in its prompt
-            self.bestiary = pf2_bestiary.Bestiary(DATA / "pf2" / "creatures.json")
+            self.bestiary = pf2_bestiary.Bestiary(DATA / "pf2" / "creatures.json", self.lang)
         elif not isinstance(self.bestiary, Bestiary):          # back to D&D after a Pathfinder game
             self.bestiary = Bestiary(*content.books(DATA / "monstres.json", DATA / "monstres_mm.json", free=self.free))
         self.world.open(adventure_id, (self.campaign or {}).get("monde"))
+        self.meta_on = self.meta.applies(adventure_id)
+        if self.meta_on:
+            self.meta.load()
         self.brain = Brain(self.system_prompt(adventure_id), model=cfg.get("model", "opus"), engine=cfg.get("engine"))
         if cfg.get("effort"):
             self.brain.extra = ["--effort", cfg["effort"]]
@@ -287,7 +302,7 @@ class Table:
         self.voice_cast = {}
         self.state = {"started": True, "scene": "", "combat": None, "hp": {}, "adventure": adventure_id, "carte": None,
                       "campagne": {"id": self.campaign["id"], "nom": self.campaign["nom"], "seance": len(self.campaign["seances"]) + 1} if self.campaign else None,
-                      "monde": self.world.public(), "jour": (self.campaign or {}).get("jour") or 0}
+                      "monde": self.world_view(), "jour": (self.campaign or {}).get("jour") or 0}
         if self.pf2:          # the rules the screens follow, and each character's first Hero Point of the session (Player Core p. 413)
             names = [s.get("nom") for s in self.party() if s.get("nom")]
             self.state.update(systeme="pf2", pf2={"pj": names, "heroisme": {n: 1 for n in names}})
@@ -617,7 +632,7 @@ class Table:
         events, self.board.sprung = self.board.sprung, []
         falls, self.board.falls = self.board.falls, []
         level = traps.party_level(self.board.pcs)
-        lines = [line for ev in events for line in traps.spring(self.state, ev, level, self.lang, self.turn_no)]
+        lines = [line for ev in events for line in traps.spring(self.state, ev, level, self.lang, self.turn_no, pf2=self.pf2)]
         lines += [line for name, metres, pc in falls if (line := traps.fall(self.state, name, metres, pc))]
         lines += self.R.on_state(self.state, before, self.turn_no, self.war_casters(), self.lang)
         self.state["carte"] = self.board.public()
@@ -1174,12 +1189,19 @@ class Table:
                     walked = self.travel_days(was, self.world.party)          # days of travel: the bastions' time goes on
                     if walked:
                         await self.pass_days(walked)
-                    self.state["monde"] = self.world.public()
+                    self.state["monde"] = self.world_view()
                     if self.campaign:                           # where the party is and what it knows is kept as it goes, not only at the end
                         self.campaign["monde"] = self.world.saved()
                         self.campaigns.save(self.campaign)
                     self.seq += 1
                     await self.send({"type": "state", "state": self.state, "seq": self.seq})
+                elif kind == "eveil":
+                    if self.meta_on:
+                        self.notes_due += ["(" + n + ")" for n in self.meta.apply(ev["patch"], day=self.day())]
+                        if self.world.data and ev["patch"].get("presage"):          # the omen shows in the party's list, by the world map
+                            self.state["monde"] = self.world_view()
+                            self.seq += 1
+                            await self.send({"type": "state", "state": self.state, "seq": self.seq})
                 elif kind == "bastion":
                     await self.bastion_line(ev["patch"])
                 elif kind == "state":
@@ -2069,10 +2091,10 @@ PF2_FILES = {"ascendances", "historiques", "classes", "dons", "competences", "ac
 
 @app.get("/api/pf2/{name}")
 async def pf2_data(name: str):
-    """Pathfinder's rules data for the screens (character creation, the sheet): data/pf2/<name>.json, French, our own words."""
+    """Pathfinder's rules data for the screens (character creation, the sheet): data/pf2/<name>.json in the table's language, our own words."""
     if name not in PF2_FILES:
         raise HTTPException(404, "inconnu")
-    return JSONResponse(json.loads((DATA / "pf2" / f"{name}.json").read_text(encoding="utf-8")))
+    return JSONResponse(pf2_lang.data(name, table.lang))          # an English table gets the English words (data/pf2/en)
 
 
 def follows(adventure_id: str) -> list[str]:

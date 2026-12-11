@@ -1,0 +1,368 @@
+{
+ "Acolyte": {
+  "nom": "Acolyte",
+  "texte": "Élevé dans un monastère ou un cloître, on garde au fond de soi les leçons de sa foi, qu'on la serve ou qu'on l'ait quittée. Primes : Intelligence ou Sagesse, plus une prime libre. Qualifié en Religion et en Connaissance (écriture). Don de compétence : Érudit des cultes.",
+  "competences": [
+   "Religion",
+   "Connaissance (écriture)"
+  ],
+  "don": "Érudit des cultes"
+ },
+ "Acrobat": {
+  "nom": "Acrobate",
+  "texte": "Artiste de cirque ou de rue, on gagnait sa vie en sauts et en voltiges avant de chercher l'aventure. Primes : Force ou Dextérité, plus une prime libre. Qualifié en Acrobatie et en Connaissance (cirque). Don de compétence : Équilibre stable.",
+  "competences": [
+   "Acrobatie",
+   "Connaissance (cirque)"
+  ],
+  "don": "Équilibre stable"
+ },
+ "Animal Whisperer": {
+  "nom": "Ami des bêtes",
+  "texte": "Un lien naturel avec les animaux, qu'on apprivoise et dresse au fil des rencontres. Primes : Sagesse ou Charisme, plus une prime libre. Qualifié en Nature et en Connaissance d'un milieu peuplé d'animaux aimés (plaines, marais...). Don de compétence : Dresser un animal.",
+  "competences": [
+   "Nature",
+   "Connaissance d'un milieu peuplé d'animaux aimés (plaines, marais...)"
+  ],
+  "don": "Dresser un animal"
+ },
+ "Artisan": {
+  "nom": "Artisan",
+  "texte": "Apprenti forgeron, tailleur ou charpentier, on a appris un métier manuel à force d'heures d'atelier. Primes : Force ou Intelligence, plus une prime libre. Qualifié en Artisanat et en Connaissance (guildes). Don de compétence : Artisanat spécialisé.",
+  "competences": [
+   "Artisanat",
+   "Connaissance (guildes)"
+  ],
+  "don": "Artisanat spécialisé"
+ },
+ "Artist": {
+  "nom": "Artiste",
+  "texte": "L'art est sa grande passion, et l'aventure une source d'inspiration ou un moyen de survivre en attendant la gloire. Primes : Dextérité ou Charisme, plus une prime libre. Qualifié en Artisanat et en Connaissance (art). Don de compétence : Artisanat spécialisé.",
+  "competences": [
+   "Artisanat",
+   "Connaissance (art)"
+  ],
+  "don": "Artisanat spécialisé"
+ },
+ "Bandit": {
+  "nom": "Brigand",
+  "texte": "On a détroussé les voyageurs sur les routes de campagne avant d'être rattrapé par une vie d'aventure. Primes : Dextérité ou Charisme, plus une prime libre. Qualifié en Intimidation et en Connaissance du terrain où l'on sévissait (désert, plaines...). Don de compétence : Contrainte collective.",
+  "competences": [
+   "Intimidation",
+   "Connaissance du terrain où l'on sévissait (désert, plaines...)"
+  ],
+  "don": "Contrainte collective"
+ },
+ "Barkeep": {
+  "nom": "Tavernier",
+  "texte": "Derrière un comptoir, on a appris à rouler les tonneaux, tenir l'alcool et animer une salle. Primes : Constitution ou Charisme, plus une prime libre. Qualifié en Diplomatie et en Connaissance (alcools). Don de compétence : Mondain.",
+  "competences": [
+   "Diplomatie",
+   "Connaissance (alcools)"
+  ],
+  "don": "Mondain"
+ },
+ "Barrister": {
+  "nom": "Avocat",
+  "texte": "Codes, maîtres sévères et audiences ont fait de soi quelqu'un qui sait plaider et connaît les lois locales. Primes : Intelligence ou Charisme, plus une prime libre. Qualifié en Diplomatie et en Connaissance (droit). Don de compétence : Impression collective.",
+  "competences": [
+   "Diplomatie",
+   "Connaissance (droit)"
+  ],
+  "don": "Impression collective"
+ },
+ "Bounty Hunter": {
+  "nom": "Chasseur de primes",
+  "texte": "Traquer les hors-la-loi remplissait sa bourse, et ces méthodes de traque servent tout autant à l'aventure. Primes : Force ou Sagesse, plus une prime libre. Qualifié en Survie et en Connaissance (droit). Don de compétence : Pisteur aguerri.",
+  "competences": [
+   "Survie",
+   "Connaissance (droit)"
+  ],
+  "don": "Pisteur aguerri"
+ },
+ "Charlatan": {
+  "nom": "Charlatan",
+  "texte": "De ville en ville, on vendait faux remèdes et fausses promesses, et jouer au héros est peut-être la prochaine arnaque. Primes : Intelligence ou Charisme, plus une prime libre. Qualifié en Supercherie et en Connaissance (pègre). Don de compétence : Menteur charmant.",
+  "competences": [
+   "Supercherie",
+   "Connaissance (pègre)"
+  ],
+  "don": "Menteur charmant"
+ },
+ "Cook": {
+  "nom": "Cuisinier",
+  "texte": "Grandi dans les cuisines d'une auberge, on y est devenu un excellent cuisinier avant de vouloir voir le monde. Primes : Constitution ou Intelligence, plus une prime libre. Qualifié en Survie et en Connaissance (cuisine). Don de compétence : Fin cuisinier.",
+  "competences": [
+   "Survie",
+   "Connaissance (cuisine)"
+  ],
+  "don": "Fin cuisinier"
+ },
+ "Criminal": {
+  "nom": "Criminel",
+  "texte": "Seul ou au sein d'une bande, on a vécu du crime, et l'aventure offre rédemption, fuite ou meilleur butin. Primes : Dextérité ou Intelligence, plus une prime libre. Qualifié en Discrétion et en Connaissance (pègre). Don de compétence : Contrebandier aguerri.",
+  "competences": [
+   "Discrétion",
+   "Connaissance (pègre)"
+  ],
+  "don": "Contrebandier aguerri"
+ },
+ "Cultist": {
+  "nom": "Membre d'un culte",
+  "texte": "On appartient, ou on a appartenu, à un culte aux rites étranges, dont on sert les buts ou qu'on cherche à fuir. Primes : Intelligence ou Charisme, plus une prime libre. Qualifié en Occultisme et en Connaissance liée à sa divinité ou à son culte. Don de compétence : Initié aux secrets.",
+  "competences": [
+   "Occultisme",
+   "Connaissance liée à sa divinité ou à son culte"
+  ],
+  "don": "Initié aux secrets"
+ },
+ "Detective": {
+  "nom": "Enquêteur",
+  "texte": "Inspecteur ou détective privé, on résolvait des crimes, et une ancienne affaire a peut-être lancé l'aventure. Primes : Intelligence ou Sagesse, plus une prime libre. Qualifié en Société et en Connaissance (pègre). Don de compétence : Connaissance de la rue.",
+  "competences": [
+   "Société",
+   "Connaissance (pègre)"
+  ],
+  "don": "Connaissance de la rue"
+ },
+ "Emissary": {
+  "nom": "Émissaire",
+  "texte": "Diplomate ou messager, on a parcouru bien des contrées pour nouer des alliances. Primes : Intelligence ou Charisme, plus une prime libre. Qualifié en Société et en Connaissance d'une ville souvent visitée. Don de compétence : Polyglotte.",
+  "competences": [
+   "Société",
+   "Connaissance d'une ville souvent visitée"
+  ],
+  "don": "Polyglotte"
+ },
+ "Entertainer": {
+  "nom": "Saltimbanque",
+  "texte": "Acteur, danseur, musicien ou illusionniste de rue, on a appris à captiver les foules. Primes : Dextérité ou Charisme, plus une prime libre. Qualifié en Représentation et en Connaissance (théâtre). Don de compétence : Représentation fascinante.",
+  "competences": [
+   "Représentation",
+   "Connaissance (théâtre)"
+  ],
+  "don": "Représentation fascinante"
+ },
+ "Farmhand": {
+  "nom": "Ouvrier agricole",
+  "texte": "Dos solide et sens des saisons : on a cultivé la terre jusqu'au jour où l'aventure l'a emporté. Primes : Constitution ou Sagesse, plus une prime libre. Qualifié en Athlétisme et en Connaissance (agriculture). Don de compétence : Assurance (Athlétisme).",
+  "competences": [
+   "Athlétisme",
+   "Connaissance (agriculture)"
+  ],
+  "don": "Assurance"
+ },
+ "Field Medic": {
+  "nom": "Médecin de campagne",
+  "texte": "Au cœur des batailles, on soignait les blessés et on a appris la logistique des armées. Primes : Constitution ou Sagesse, plus une prime libre. Qualifié en Médecine et en Connaissance (guerre). Don de compétence : Médecine de guerre.",
+  "competences": [
+   "Médecine",
+   "Connaissance (guerre)"
+  ],
+  "don": "Médecine de guerre"
+ },
+ "Fortune Teller": {
+  "nom": "Diseur de bonne aventure",
+  "texte": "Cartes, lignes de la main ou feuilles de thé : on lit l'avenir, et ce don touche aux mystères occultes. Primes : Intelligence ou Charisme, plus une prime libre. Qualifié en Occultisme et en Connaissance (divination). Don de compétence : Repérage des bizarreries.",
+  "competences": [
+   "Occultisme",
+   "Connaissance (divination)"
+  ],
+  "don": "Repérage des bizarreries"
+ },
+ "Gambler": {
+  "nom": "Joueur",
+  "texte": "Le frisson du gain a fait de soi un habitué des jeux de hasard, pour le meilleur ou pour le pire. Primes : Dextérité ou Charisme, plus une prime libre. Qualifié en Supercherie et en Connaissance (jeux). Don de compétence : Mens-moi donc.",
+  "competences": [
+   "Supercherie",
+   "Connaissance (jeux)"
+  ],
+  "don": "Mens-moi donc"
+ },
+ "Gladiator": {
+  "nom": "Gladiateur",
+  "texte": "Les combats sanglants de l'arène ont appris à se battre et à soulever une foule, avant le départ ou l'évasion. Primes : Force ou Charisme, plus une prime libre. Qualifié en Représentation et en Connaissance (arène). Don de compétence : Représentation impressionnante.",
+  "competences": [
+   "Représentation",
+   "Connaissance (arène)"
+  ],
+  "don": "Représentation impressionnante"
+ },
+ "Guard": {
+  "nom": "Garde",
+  "texte": "Au service de la garde, par devoir ou pour la solde, on a appris à faire parler un suspect récalcitrant. Primes : Force ou Charisme, plus une prime libre. Qualifié en Intimidation et en Connaissance (droit) ou Connaissance (guerre). Don de compétence : Contrainte rapide.",
+  "competences": [
+   "Intimidation",
+   "Connaissance (droit) ou Connaissance (guerre)"
+  ],
+  "don": "Contrainte rapide"
+ },
+ "Herbalist": {
+  "nom": "Herboriste",
+  "texte": "Apothicaire formé ou guérisseur de village, on connaît les vertus des plantes et l'art de les préparer. Primes : Constitution ou Sagesse, plus une prime libre. Qualifié en Nature et en Connaissance (herboristerie). Don de compétence : Médecine naturelle.",
+  "competences": [
+   "Nature",
+   "Connaissance (herboristerie)"
+  ],
+  "don": "Médecine naturelle"
+ },
+ "Hermit": {
+  "nom": "Ermite",
+  "texte": "Dans une grotte, une oasis ou un manoir isolé, on a longtemps vécu seul et l'on reste un peu rugueux. Primes : Constitution ou Intelligence, plus une prime libre. Qualifié au choix en Nature ou Occultisme et en Connaissance du milieu de son ermitage (grotte, désert...). Don de compétence : Savoir douteux.",
+  "competences": [
+   "Nature",
+   "Occultisme",
+   "Connaissance du milieu de son ermitage (grotte, désert...)"
+  ],
+  "don": "Savoir douteux"
+ },
+ "Hunter": {
+  "nom": "Chasseur",
+  "texte": "On traquait le gibier, on le dépeçait et on le cuisait, des savoirs bien utiles loin des villes. Primes : Dextérité ou Sagesse, plus une prime libre. Qualifié en Survie et en Connaissance (tannerie). Don de compétence : Étude de la faune.",
+  "competences": [
+   "Survie",
+   "Connaissance (tannerie)"
+  ],
+  "don": "Étude de la faune"
+ },
+ "Laborer": {
+  "nom": "Manœuvre",
+  "texte": "Des années de travail physique éreintant ont forgé un corps qui encaisse. Primes : Force ou Constitution, plus une prime libre. Qualifié en Athlétisme et en Connaissance (labeur). Don de compétence : Porteur costaud.",
+  "competences": [
+   "Athlétisme",
+   "Connaissance (labeur)"
+  ],
+  "don": "Porteur costaud"
+ },
+ "Martial Disciple": {
+  "nom": "Disciple martial",
+  "texte": "Monastère, académie militaire ou compagnie de mercenaires : un entraînement acharné a fait de soi un vrai combattant. Primes : Force ou Dextérité, plus une prime libre. Qualifié au choix en Acrobatie ou Athlétisme et en Connaissance (guerre). Don de compétence : Chute féline avec Acrobatie, ou Saut rapide avec Athlétisme.",
+  "competences": [
+   "Acrobatie",
+   "Athlétisme",
+   "Connaissance (guerre)"
+  ],
+  "don": "Chute féline ou Saut rapide"
+ },
+ "Merchant": {
+  "nom": "Marchand",
+  "texte": "Boutique, étal ou caravane, on a appris à marchander, et une bonne affaire sur une armure peut sauver une vie. Primes : Intelligence ou Charisme, plus une prime libre. Qualifié en Diplomatie et en Connaissance (commerce). Don de compétence : Chasseur de bonnes affaires.",
+  "competences": [
+   "Diplomatie",
+   "Connaissance (commerce)"
+  ],
+  "don": "Chasseur de bonnes affaires"
+ },
+ "Miner": {
+  "nom": "Mineur",
+  "texte": "On arrachait des minerais aux profondeurs ; si l'on y redescend, ce sera cette fois avec une vraie arme. Primes : Force ou Sagesse, plus une prime libre. Qualifié en Survie et en Connaissance (mines). Don de compétence : Expert d'un terrain (souterrain).",
+  "competences": [
+   "Survie",
+   "Connaissance (mines)"
+  ],
+  "don": "Expert d'un terrain"
+ },
+ "Noble": {
+  "nom": "Noble",
+  "texte": "Né dans la noblesse, on sait que ce rang est fait d'obligations et d'intrigues, troquées contre la route. Primes : Intelligence ou Charisme, plus une prime libre. Qualifié en Société et en Connaissance (généalogie) ou Connaissance (héraldique). Don de compétence : Manières de cour.",
+  "competences": [
+   "Société",
+   "Connaissance (généalogie) ou Connaissance (héraldique)"
+  ],
+  "don": "Manières de cour"
+ },
+ "Nomad": {
+  "nom": "Nomade",
+  "texte": "Toujours en route, on a appris à survivre avec peu dans des terres inconnues. Primes : Constitution ou Sagesse, plus une prime libre. Qualifié en Survie et en Connaissance d'un milieu parcouru (désert, marais...). Don de compétence : Assurance (Survie).",
+  "competences": [
+   "Survie",
+   "Connaissance d'un milieu parcouru (désert, marais...)"
+  ],
+  "don": "Assurance"
+ },
+ "Prisoner": {
+  "nom": "Prisonnier",
+  "texte": "Enfermé, coupable ou non, ou réduit en servitude, on profite pleinement d'une liberté retrouvée. Primes : Force ou Constitution, plus une prime libre. Qualifié en Discrétion et en Connaissance (pègre). Don de compétence : Contrebandier aguerri.",
+  "competences": [
+   "Discrétion",
+   "Connaissance (pègre)"
+  ],
+  "don": "Contrebandier aguerri"
+ },
+ "Raised by Belief": {
+  "nom": "Élevé dans la foi",
+  "texte": "Une enfance baignée dans une foi ou une philosophie, qu'on y soit resté fidèle ou non. Primes : la caractéristique divine de sa divinité, plus une prime libre. Qualifié dans la compétence liée à sa divinité et en Connaissance liée à sa divinité. Don de compétence : Assurance (compétence de sa divinité).",
+  "competences": [
+   "la compétence liée à sa divinité",
+   "Connaissance liée à sa divinité"
+  ],
+  "don": "Assurance"
+ },
+ "Sailor": {
+  "nom": "Marin",
+  "texte": "L'appel de la mer a mené sur un navire marchand, de guerre, ou parmi des pirates. Primes : Force ou Dextérité, plus une prime libre. Qualifié en Athlétisme et en Connaissance (navigation). Don de compétence : Combattant aquatique.",
+  "competences": [
+   "Athlétisme",
+   "Connaissance (navigation)"
+  ],
+  "don": "Combattant aquatique"
+ },
+ "Scholar": {
+  "nom": "Érudit",
+  "texte": "Avide de savoir, on a lu tant de merveilles dans les livres qu'on a voulu les voir de ses yeux. Primes : Intelligence ou Sagesse, plus une prime libre. Qualifié au choix en Arcanes, Nature, Occultisme ou Religion et en Connaissance (académique). Don de compétence : Assurance (compétence choisie).",
+  "competences": [
+   "Arcanes",
+   "Nature",
+   "Occultisme",
+   "Religion",
+   "Connaissance (académique)"
+  ],
+  "don": "Assurance"
+ },
+ "Scout": {
+  "nom": "Éclaireur",
+  "texte": "La nature sauvage était son foyer : on y trouvait les pistes et l'on guidait les voyageurs. Primes : Dextérité ou Sagesse, plus une prime libre. Qualifié en Survie et en Connaissance d'un milieu exploré (forêt, cavernes...). Don de compétence : Fourrageur.",
+  "competences": [
+   "Survie",
+   "Connaissance d'un milieu exploré (forêt, cavernes...)"
+  ],
+  "don": "Fourrageur"
+ },
+ "Street Urchin": {
+  "nom": "Gamin des rues",
+  "texte": "On survivait en faisant les poches dans une grande ville, sans savoir d'où viendrait le prochain repas. Primes : Dextérité ou Constitution, plus une prime libre. Qualifié en Larcin et en Connaissance de la ville où l'on a grandi. Don de compétence : Pickpocket.",
+  "competences": [
+   "Larcin",
+   "Connaissance de la ville où l'on a grandi"
+  ],
+  "don": "Pickpocket"
+ },
+ "Teacher": {
+  "nom": "Enseignant",
+  "texte": "On aime transmettre le savoir, et l'aventure permet d'apprendre directement pour mieux enseigner. Primes : Intelligence ou Sagesse, plus une prime libre. Qualifié au choix en Représentation ou Société et en Connaissance (académique). Don de compétence : Professionnel aguerri.",
+  "competences": [
+   "Représentation",
+   "Société",
+   "Connaissance (académique)"
+  ],
+  "don": "Professionnel aguerri"
+ },
+ "Tinker": {
+  "nom": "Bricoleur",
+  "texte": "Inventer de petits engins règle sa soif de problèmes à résoudre, même si certains explosent. Primes : Dextérité ou Intelligence, plus une prime libre. Qualifié en Artisanat et en Connaissance (ingénierie). Don de compétence : Artisanat spécialisé.",
+  "competences": [
+   "Artisanat",
+   "Connaissance (ingénierie)"
+  ],
+  "don": "Artisanat spécialisé"
+ },
+ "Warrior": {
+  "nom": "Guerrier",
+  "texte": "Mercenaire, défenseur d'un peuple nomade ou milicien, on a connu la bataille très jeune. Primes : Force ou Constitution, plus une prime libre. Qualifié en Intimidation et en Connaissance (guerre). Don de compétence : Regard intimidant.",
+  "competences": [
+   "Intimidation",
+   "Connaissance (guerre)"
+  ],
+  "don": "Regard intimidant"
+ }
+}

@@ -14,6 +14,10 @@ table, so French is complete too.
 Compatible with the fifth edition rules (2024 revision), **free part only**: the System Reference Document 5.2.1 (see `NOTICE.md`).
 Independent project, not affiliated with Wizards of the Coast.
 
+**Pathfinder Second Edition too (beta)**: the Remaster rules under the ORC License, with a character creation that guides you step
+by step (and can choose for you), level-ups to 5, *Monster Core* creatures, traps played with Pathfinder's saves and five adventures,
+in English and French. Start the server with `DND_PF2=1` to offer it when a table is made. Pathfinder is a trademark of Paizo Inc.; this project is not published, endorsed, or specifically approved by Paizo Inc.
+
 [![Watch the two-minute demo, sound on: a player types what her wizard does, the game master answers aloud, a d20 thrown on the map, a Fire Bolt, a critical hit](docs/screenshots/demo_poster.jpg)](https://hal-xp.github.io/halxp-voice-gamemaster/screenshots/demo.mp4)
 
 **▶ [Watch the two-minute demo](https://hal-xp.github.io/halxp-voice-gamemaster/screenshots/demo.mp4)** (sound on: voices, music, dice).
@@ -22,7 +26,7 @@ Independent project, not affiliated with Wizards of the Coast.
 follows a script (recorded voices); the map, the figurines, the 3D dice, the fog, the light and the trap are the real table's.
 Install it (below) to play with the real AI game master. Also in French: **[jouer la démo en français](https://hal-xp.github.io/halxp-voice-gamemaster/play/?lang=fr)**.
 
-🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: [0.9.1](https://github.com/HAL-XP/halxp-voice-gamemaster/releases/tag/v0.9.1), after [0.9.0](https://github.com/HAL-XP/halxp-voice-gamemaster/releases/tag/v0.9.0): characters picked from lists and shared by their players across tables, one steady narrator voice, and the table on a rented server with listening by Scribe and the room's lamps through a relay).
+🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: [0.10.0](https://github.com/HAL-XP/halxp-voice-gamemaster/releases/tag/v0.10.0): Pathfinder Second Edition as a beta next to the fifth edition, with a guided character creation, level-ups and five adventures, in English and French).
 
 💬 **Questions, ideas, play reports**: [Discussions](https://github.com/HAL-XP/halxp-voice-gamemaster/discussions). Bugs go in Issues.
 
@@ -76,6 +80,9 @@ with a flick of the finger.
 
 *The Ember Beneath* is a campaign for levels 1 to 20: its first sixteen chapters (levels 1 to 17) are here, the rest is coming.
 
+**In Pathfinder too (beta)**: *The Lighthouse of Mistsalt*, *Master Cadran's Clock*, *The Hollow Moon Market* and *The Ember
+Beneath* chapters 1 and 2, with the same stories and maps, *Monster Core* creatures and fights sized with the *GM Core* budgets.
+
 ## What you get
 
 - Original adventures (above): six one-shots for levels 1 to 17, *The Ember Beneath* (sixteen chapters so far, levels 1 to 17, of a
@@ -97,6 +104,10 @@ with a flick of the finger.
   `data/lights.json`) with 13 moods (night outside, fog, tavern, campfire, torch, cave, tension, combat, ghost, lighthouse,
   dawn, darkness, and a lightning flash that comes back to the scene's light). The lamps are put back as they were when the game
   ends, and a switch in Settings leaves them alone. *Google Home support is coming.*
+- **Pathfinder Second Edition (beta, `DND_PF2=1`)**: a table made with Pathfinder plays the Remaster rules: three actions and a
+  reaction held by the screen, the multiple attack penalty, four degrees of success, conditions with values, Hero Points, dying
+  kept by the table. Character creation from the *Player Core* options (7 ancestries, 40 backgrounds, 4 classes, 255 feats,
+  153 spells) with a guide at each step that marks the advised choice and can fill in one step or all the rest; level-ups to 5.
 - Settings per device: language, voice and music volumes, narration pace, microphone test, 3D dice, room lamp.
 
 ![Settings of a device: screen language, sound, narration pace, microphone, map, room lamp](docs/screenshots/settings.jpg)
@@ -167,6 +178,7 @@ changes, test on a scripted table first).
   included, must publish its source under the same licence. A commercial licence is available from the maintainer.
 - Original content (adventures, campaigns, maps, pictures, figurines, music): CC BY-NC-SA 4.0 (`LICENSE-CONTENT.md`).
 - Rules content: SRD 5.2.1, Creative Commons Attribution 4.0 (`NOTICE.md`).
+- Pathfinder rules data (`data/pf2/`): ORC License, Pathfinder Player Core, GM Core and Monster Core (ORC Notice in `NOTICE.md`).
 - Pictures, maps and figurines were generated for this project (FLUX and TRELLIS through fal.ai); the adventures, the world and the
   characters are original.
 - The demo video is a screen recording of the table (scripted game master); its voices are ElevenLabs voices, its music ACE-Step (MIT).

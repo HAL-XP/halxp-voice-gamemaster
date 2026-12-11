@@ -1,0 +1,170 @@
+{
+ "Blinded": {
+  "nom": "Blinded",
+  "texte": "You can't see. All normal terrain is difficult terrain for you. Perception checks that require sight automatically critically fail; if vision is your only precise sense, -4 status penalty to Perception. Immune to visual effects. Overrides dazzled."
+ },
+ "Broken": {
+  "nom": "Broken",
+  "texte": "Objects only: at or below its Broken Threshold, the object no longer serves its function and grants no bonuses. Exception: broken armor keeps its item bonus to AC but imposes a status penalty to AC of -1 (light), -2 (medium) or -3 (heavy). Its drawbacks (penalties, Dex cap, Bulk) remain."
+ },
+ "Clumsy": {
+  "nom": "Clumsy",
+  "texte": "Status penalty equal to the value on Dexterity-based rolls and DCs: AC, Reflex, ranged attacks, Acrobatics, Stealth and Thievery."
+ },
+ "Concealed": {
+  "nom": "Concealed",
+  "texte": "Fog or another obstruction: you are hard to make out, though your position is known. Anyone targeting you with an attack, spell or effect must succeed at a DC 5 flat check or miss you; area effects aren't affected."
+ },
+ "Confused": {
+  "nom": "Confused",
+  "texte": "You lash out at random: you are off-guard, you have no allies and you can't Delay, Ready or use reactions. Your actions go to Striking or casting offensive cantrips at targets the GM picks at random (yourself, hit without a critical, if there is no one else). Each time an attack or spell damages you, DC 11 flat check to come to your senses."
+ },
+ "Controlled": {
+  "nom": "Controlled",
+  "texte": "Your will is subdued: whoever controls you chooses all your actions, including reactions and Delay, usually without spending their own."
+ },
+ "Dazzled": {
+  "nom": "Dazzled",
+  "texte": "Your sight is blurred: if vision is your only precise sense, all creatures and objects are concealed from you (DC 5 flat check to target them)."
+ },
+ "Deafened": {
+  "nom": "Deafened",
+  "texte": "You can't hear: Perception checks that require hearing automatically critically fail, and -2 status penalty to initiative and to checks where sound matters along with other senses. An auditory action requires a DC 5 flat check or it is lost. Immune to auditory effects."
+ },
+ "Doomed": {
+  "nom": "Doomed",
+  "texte": "The dying value at which you die drops by that much (doomed 1: you die at dying 3); if it drops to 0, you die instantly. The value decreases by 1 after each full night's rest."
+ },
+ "Drained": {
+  "nom": "Drained",
+  "texte": "Status penalty equal to the value on Constitution-based rolls and DCs (Fortitude included). You lose level x value HP (at least 1 HP per point), and your max HP drops by the same amount. The value decreases by 1 after each full night's rest: your max HP goes back up, not the HP you lost."
+ },
+ "Dying": {
+  "nom": "Dying",
+  "texte": "You are unconscious, between life and death; at dying 4, you die. At the start of each turn, recovery check (flat check DC 10 + value): critical success -2, success -1, failure +1, critical failure +2. Damage increases it by 1 (by 2 on an enemy critical hit or your critical failure); at 1 HP or more, it goes away, and you then gain wounded 1 (or +1)."
+ },
+ "Encumbered": {
+  "nom": "Encumbered",
+  "texte": "You carry too much: you are clumsy 1 and all your Speeds drop by 10 feet (never below 5 feet)."
+ },
+ "Enfeebled": {
+  "nom": "Enfeebled",
+  "texte": "Status penalty equal to the value on Strength-based rolls and DCs: melee attacks and Strength-based damage, Athletics."
+ },
+ "Fascinated": {
+  "nom": "Fascinated",
+  "texte": "-2 status penalty to Perception and skill checks; no concentrate actions unrelated to what fascinates you. Ends if anyone acts with hostility against you or your allies."
+ },
+ "Fatigued": {
+  "nom": "Fatigued",
+  "texte": "-1 status penalty to AC and saves; no exploration activity while traveling. Goes away after a full night's rest."
+ },
+ "Fleeing": {
+  "nom": "Fleeing",
+  "texte": "Each of your actions must be spent escaping the source of the condition as quickly as possible (moving, opening doors in your way...). You can't Delay or Ready."
+ },
+ "Frightened": {
+  "nom": "Frightened",
+  "texte": "Status penalty equal to the value to all checks and DCs. The value decreases by 1 at the end of each of your turns."
+ },
+ "Grabbed": {
+  "nom": "Grabbed",
+  "texte": "A creature is holding you: you are off-guard and immobilized. Each manipulate action requires a DC 5 flat check after you spend it, or it is lost."
+ },
+ "Hidden": {
+  "nom": "Hidden",
+  "texte": "The creature knows which square you are in, nothing more. It is off-guard against you and must succeed at a DC 11 flat check to target you (not for an area). It can Seek to observe you."
+ },
+ "Immobilized": {
+  "nom": "Immobilized",
+  "texte": "No actions with the move trait. To pull you free of what holds you, an outside force must succeed at a check against the effect's DC or the defense (often the Fortitude DC) of the creature holding you."
+ },
+ "Invisible": {
+  "nom": "Invisible",
+  "texte": "You can't be seen: you are undetected by everyone. Anyone who Seeks you and beats your Stealth DC makes you hidden, until you Sneak again. If you become invisible while someone sees you, you are hidden to them; never observed, except through magic or a special ability."
+ },
+ "Off-Guard": {
+  "nom": "Off-Guard",
+  "texte": "-2 circumstance penalty to AC. Some effects impose it only against certain creatures or attacks; if unspecified, it applies against everything."
+ },
+ "Paralyzed": {
+  "nom": "Paralyzed",
+  "texte": "Frozen in place: you are off-guard and can't act except to Recall Knowledge and take purely mental actions. Your senses work, but only where they reach without moving: you can't Seek."
+ },
+ "Persistent Damage": {
+  "nom": "Persistent Damage",
+  "texte": "Written \"X persistent [type] damage\", doubled or halved like other damage. You take it at the end of each of your turns (dice rerolled), then a DC 15 flat check: on a success, it ends. Appropriate help (usually 2 actions: smothering flames, rinsing off acid) grants an extra flat check, once per round, at DC 10 if it is especially effective; otherwise it usually ends on its own after 1 minute."
+ },
+ "Petrified": {
+  "nom": "Petrified",
+  "texte": "Turned to stone: you can't act or perceive. You become an object (double Bulk, AC 9, Hardness 8, same HP), with no Broken Threshold; if the statue is destroyed, you die. You don't age or notice time passing."
+ },
+ "Prone": {
+  "nom": "Prone",
+  "texte": "Off-guard, with a -2 circumstance penalty to attack rolls. Crawl and Stand are the only movement you can use; standing up ends the condition. Taking Cover while prone gives +4 circumstance bonus to AC against ranged attacks."
+ },
+ "Quickened": {
+  "nom": "Quickened",
+  "texte": "One extra action at the start of each of your turns, often restricted to certain uses by the effect that grants it. If you become quickened during your turn, you benefit only on your next turn."
+ },
+ "Restrained": {
+  "nom": "Restrained",
+  "texte": "Tied up or pinned: off-guard and immobilized, you can't take any attack or manipulate actions, except to Escape or Force Open your bonds. Overrides grabbed."
+ },
+ "Sickened": {
+  "nom": "Sickened",
+  "texte": "Status penalty equal to the value to all checks and DCs; you can't willingly ingest anything (elixirs, potions). One action spent retching lets you attempt a Fortitude save against the effect's DC: success -1, critical success -2."
+ },
+ "Slowed": {
+  "nom": "Slowed",
+  "texte": "When you regain your actions at the start of your turn, you regain that many fewer. If you become slowed during your turn, you lose nothing right away."
+ },
+ "Stunned": {
+  "nom": "Stunned",
+  "texte": "You can't act. The value is the total number of actions lost, possibly over several turns: subtract it from the actions you regain and reduce it by that much (stunned 4: 3 actions lost, then 1 on the next turn). With a duration instead of a value, you lose all your actions for that time. Overrides slowed; actions lost to stunned count toward slowed."
+ },
+ "Stupefied": {
+  "nom": "Stupefied",
+  "texte": "Status penalty equal to the value on Intelligence-, Wisdom- or Charisma-based rolls and DCs (Will, spell attacks and spell DCs, related skills). Casting a spell requires a DC 5 + value flat check, or it is lost."
+ },
+ "Unconscious": {
+  "nom": "Unconscious",
+  "texte": "Asleep or knocked out: you can't act; blinded and off-guard, with a -4 status penalty to AC, Perception and Reflex. You fall prone and drop what you are holding. If dying at 0 HP, you wake up only when you return to 1 HP; at 0 HP without dying, healing wakes you, otherwise you return to 1 HP after a time set by the GM (at least 10 minutes). With HP (sleep, an effect), you wake up if you are damaged, healed or shaken (Interact), or at a noise: Perception check at the start of your turn against its DC."
+ },
+ "Undetected": {
+  "nom": "Undetected",
+  "texte": "The creature can't see you, doesn't know your square and can't target you (an area still affects you); it is off-guard against you. It can guess a square and attack: DC 11 flat check and attack roll made in secret by the GM. It can also Seek."
+ },
+ "Unnoticed": {
+  "nom": "Unnoticed",
+  "texte": "The creature doesn't even know you are present; you are also undetected by it. Counts for abilities that require a target entirely unaware of you."
+ },
+ "Wounded": {
+  "nom": "Wounded",
+  "texte": "When you lose the dying condition, you gain wounded 1, or the value increases by 1. If you become dying again, add it to your dying value. Goes away after a successful Treat Wounds, or when you are restored to full HP and then rest for 10 minutes."
+ },
+ "Friendly": {
+  "nom": "Friendly",
+  "texte": "A creature's attitude toward a character (a PC is subject to it only through magic). It likes the character and agrees to simple, safe and inexpensive requests. A hostile act by the character or their allies worsens its attitude."
+ },
+ "Helpful": {
+  "nom": "Helpful",
+  "texte": "A creature's attitude toward a character (a PC is subject to it only through magic). It wants to actively help and agrees to reasonable requests if they harm neither its goals nor its life. A hostile act worsens its attitude."
+ },
+ "Hostile": {
+  "nom": "Hostile",
+  "texte": "A creature's attitude toward a character (a PC is subject to it only through magic). It seeks to harm the character, not necessarily by attacking, and refuses all requests."
+ },
+ "Indifferent": {
+  "nom": "Indifferent",
+  "texte": "A creature's attitude toward a character (a PC is subject to it only through magic). It doesn't care about the character; this is the default attitude."
+ },
+ "Observed": {
+  "nom": "Observed",
+  "texte": "Anything in plain view is observed. You can escape it by hiding (becoming hidden or undetected). Only a precise sense lets you observe; Seeking with an imprecise sense leaves the target hidden."
+ },
+ "Unfriendly": {
+  "nom": "Unfriendly",
+  "texte": "A creature's attitude toward a character (a PC is subject to it only through magic). It dislikes and distrusts the character and refuses their requests."
+ }
+}

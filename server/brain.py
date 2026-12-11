@@ -19,7 +19,7 @@ from typing import AsyncIterator
 from . import engines
 from .engines import BRAIN_CWD, ROOT  # noqa: F401  (kept for the scripts that read them here)
 
-LINE_RE = re.compile(r"^\[(MJ|PNJ|AMBIANCE|MUSIQUE|SFX|LUMIERE|ETAT|DE|JET|CARTE|MONDE|BASTION)(?::([^\]]+))?\]\s*(.*)$", re.S)
+LINE_RE = re.compile(r"^\[(MJ|PNJ|AMBIANCE|MUSIQUE|SFX|LUMIERE|ETAT|DE|JET|CARTE|MONDE|BASTION|EVEIL)(?::([^\]]+))?\]\s*(.*)$", re.S)
 SPOKEN_RE = re.compile(r"^\[(?:MJ|PNJ:[^\]]+)\]")
 SENTENCE_END = re.compile(r"[.!?…][»\"]?\s+(?=\S)")
 
@@ -49,10 +49,10 @@ def parse_line(line: str) -> dict | None:
             return {"kind": "ask", "ask": ask} if isinstance(ask, dict) and ask.get("qui") else None
         except ValueError:
             return None
-    if tag in ("CARTE", "MONDE", "BASTION"):
+    if tag in ("CARTE", "MONDE", "BASTION", "EVEIL"):
         try:
             patch = json.loads(rest)
-            return {"kind": {"CARTE": "map", "MONDE": "world", "BASTION": "bastion"}[tag], "patch": patch} if isinstance(patch, dict) else None
+            return {"kind": {"CARTE": "map", "MONDE": "world", "BASTION": "bastion", "EVEIL": "eveil"}[tag], "patch": patch} if isinstance(patch, dict) else None
         except ValueError:
             return None
     if tag == "ETAT":

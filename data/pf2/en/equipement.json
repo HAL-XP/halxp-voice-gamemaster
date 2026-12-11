@@ -1,0 +1,731 @@
+{
+ "Fist": {
+  "nom": "Fist",
+  "texte": "The punch anyone can throw, with nothing in hand.",
+  "traits": [
+   "agile",
+   "finesse",
+   "nonlethal",
+   "unarmed"
+  ]
+ },
+ "Club": {
+  "nom": "Club",
+  "texte": "A good piece of carved or found wood for knocking heads, which can also be thrown.",
+  "traits": [
+   "thrown 10 feet"
+  ]
+ },
+ "Dagger": {
+  "nom": "Dagger",
+  "texte": "A short one-handed blade, for striking up close or throwing.",
+  "traits": [
+   "agile",
+   "finesse",
+   "thrown 10 feet",
+   "versatile S"
+  ]
+ },
+ "Gauntlet": {
+  "nom": "Gauntlet",
+  "texte": "Metal gloves that protect the hands and make punches hit harder.",
+  "traits": [
+   "agile",
+   "free-hand"
+  ]
+ },
+ "Light Mace": {
+  "nom": "Light Mace",
+  "texte": "A short haft topped with a small metal head, handy and quick.",
+  "traits": [
+   "agile",
+   "finesse",
+   "shove"
+  ]
+ },
+ "Longspear": {
+  "nom": "Longspear",
+  "texte": "A very long two-handed thrusting spear, for keeping foes at bay.",
+  "traits": [
+   "reach"
+  ]
+ },
+ "Mace": {
+  "nom": "Mace",
+  "texte": "A sturdy haft and a heavy metal head that dents armor.",
+  "traits": [
+   "shove"
+  ]
+ },
+ "Morningstar": {
+  "nom": "Morningstar",
+  "texte": "A spiked metal ball at the end of a short haft.",
+  "traits": [
+   "versatile P"
+  ]
+ },
+ "Sickle": {
+  "nom": "Sickle",
+  "texte": "A curved-bladed harvesting tool turned into a one-handed weapon.",
+  "traits": [
+   "agile",
+   "finesse",
+   "trip"
+  ]
+ },
+ "Spiked Gauntlet": {
+  "nom": "Spiked Gauntlet",
+  "texte": "A gauntlet with spikes on the knuckles, for piercing punches.",
+  "traits": [
+   "agile",
+   "free-hand"
+  ]
+ },
+ "Bastard Sword": {
+  "nom": "Bastard Sword",
+  "texte": "A broad sword with a long grip, held in one hand or in two to hit harder.",
+  "traits": [
+   "two-hand d12"
+  ]
+ },
+ "Battle Axe": {
+  "nom": "Battle Axe",
+  "texte": "An axe made for war, lighter and sharper than a tool.",
+  "traits": [
+   "sweep"
+  ]
+ },
+ "Falchion": {
+  "nom": "Falchion",
+  "texte": "A heavy curved two-handed blade, weighted toward the tip.",
+  "traits": [
+   "forceful",
+   "sweep"
+  ]
+ },
+ "Flail": {
+  "nom": "Flail",
+  "texte": "A spiked ball or cylinder linked to a haft by a chain.",
+  "traits": [
+   "disarm",
+   "sweep",
+   "trip"
+  ]
+ },
+ "Greataxe": {
+  "nom": "Greataxe",
+  "texte": "A huge battle axe, too heavy for a single hand.",
+  "traits": [
+   "sweep"
+  ]
+ },
+ "Greatclub": {
+  "nom": "Greatclub",
+  "texte": "A massive club that must be wielded in two hands.",
+  "traits": [
+   "backswing",
+   "shove"
+  ]
+ },
+ "Greatpick": {
+  "nom": "Greatpick",
+  "texte": "A long-hafted war pick, two-handed.",
+  "traits": [
+   "fatal d12"
+  ]
+ },
+ "Greatsword": {
+  "nom": "Greatsword",
+  "texte": "An enormous sword almost as tall as its wielder.",
+  "traits": [
+   "versatile P"
+  ]
+ },
+ "Guisarme": {
+  "nom": "Guisarme",
+  "texte": "A polearm with a curved blade and a hook, for sweeping legs out from a distance.",
+  "traits": [
+   "reach",
+   "trip"
+  ]
+ },
+ "Halberd": {
+  "nom": "Halberd",
+  "texte": "A polearm combining a thrusting point and an axe blade.",
+  "traits": [
+   "reach",
+   "versatile S"
+  ]
+ },
+ "Hatchet": {
+  "nom": "Hatchet",
+  "texte": "A small axe for melee or throwing.",
+  "traits": [
+   "agile",
+   "sweep",
+   "thrown 10 feet"
+  ]
+ },
+ "Lance": {
+  "nom": "Lance",
+  "texte": "A long spear made for charging on horseback.",
+  "traits": [
+   "deadly d8",
+   "jousting d6",
+   "reach"
+  ]
+ },
+ "Light Hammer": {
+  "nom": "Light Hammer",
+  "texte": "A small war hammer light enough to be thrown.",
+  "traits": [
+   "agile",
+   "thrown 20 feet"
+  ]
+ },
+ "Light Pick": {
+  "nom": "Light Pick",
+  "texte": "A miner's pick modified to punch through flesh and armor.",
+  "traits": [
+   "agile",
+   "fatal d8"
+  ]
+ },
+ "Longsword": {
+  "nom": "Longsword",
+  "texte": "A one-handed sword, single- or double-edged, about 3 feet long.",
+  "traits": [
+   "versatile P"
+  ]
+ },
+ "Main-gauche": {
+  "nom": "Main-gauche",
+  "texte": "A parrying dagger with a reinforced guard, held in the off hand.",
+  "traits": [
+   "agile",
+   "disarm",
+   "finesse",
+   "parry",
+   "versatile S"
+  ]
+ },
+ "Maul": {
+  "nom": "Maul",
+  "texte": "A huge war hammer wielded in two hands.",
+  "traits": [
+   "shove"
+  ]
+ },
+ "Pick": {
+  "nom": "Pick",
+  "texte": "A combat pick with a heavy, pointed head.",
+  "traits": [
+   "fatal d10"
+  ]
+ },
+ "Ranseur": {
+  "nom": "Ranseur",
+  "texte": "A polearm shaped like a long trident whose middle tine sticks out.",
+  "traits": [
+   "disarm",
+   "reach"
+  ]
+ },
+ "Rapier": {
+  "nom": "Rapier",
+  "texte": "A long, thin thrusting blade with a basket hilt, favored by duelists.",
+  "traits": [
+   "deadly d8",
+   "disarm",
+   "finesse"
+  ]
+ },
+ "Sap": {
+  "nom": "Sap",
+  "texte": "A weighted, leather-wrapped baton, made to knock out without killing.",
+  "traits": [
+   "agile",
+   "nonlethal"
+  ]
+ },
+ "Scimitar": {
+  "nom": "Scimitar",
+  "texte": "A curved, single-edged one-handed blade.",
+  "traits": [
+   "forceful",
+   "sweep"
+  ]
+ },
+ "Scythe": {
+  "nom": "Scythe",
+  "texte": "A mowing tool fitted as a weapon, its blade at a right angle to the haft.",
+  "traits": [
+   "deadly d10",
+   "trip"
+  ]
+ },
+ "Shield Bash": {
+  "nom": "Shield Bash",
+  "texte": "Not really a weapon: you hit the enemy with your shield.",
+  "traits": []
+ },
+ "Shield Boss": {
+  "nom": "Shield Boss",
+  "texte": "A metal bump fixed to the middle of the shield, for heavier shield bashes.",
+  "traits": [
+   "attached to shield"
+  ]
+ },
+ "Shield Spikes": {
+  "nom": "Shield Spikes",
+  "texte": "Spikes fixed to the shield, for piercing shield bashes.",
+  "traits": [
+   "attached to shield"
+  ]
+ },
+ "Shortsword": {
+  "nom": "Shortsword",
+  "texte": "A blade about 2 feet long, quick and handy.",
+  "traits": [
+   "agile",
+   "finesse",
+   "versatile S"
+  ]
+ },
+ "Trident": {
+  "nom": "Trident",
+  "texte": "A three-tined one-handed weapon that can also be thrown.",
+  "traits": [
+   "thrown 20 feet"
+  ]
+ },
+ "War Flail": {
+  "nom": "War Flail",
+  "texte": "A large two-handed flail with a long haft.",
+  "traits": [
+   "disarm",
+   "sweep",
+   "trip"
+  ]
+ },
+ "Warhammer": {
+  "nom": "Warhammer",
+  "texte": "A wooden haft and a heavy metal head for crushing blows.",
+  "traits": [
+   "shove"
+  ]
+ },
+ "Whip": {
+  "nom": "Whip",
+  "texte": "A long braided leather lash that stings from a distance without killing.",
+  "traits": [
+   "disarm",
+   "finesse",
+   "nonlethal",
+   "reach",
+   "trip"
+  ]
+ },
+ "Blowgun": {
+  "nom": "Blowgun",
+  "texte": "A long tube for blowing thin darts, often poisoned.",
+  "traits": [
+   "agile",
+   "nonlethal"
+  ]
+ },
+ "Crossbow": {
+  "nom": "Crossbow",
+  "texte": "A bow mounted on a stock, with a trigger mechanism; two-handed.",
+  "traits": []
+ },
+ "Dart": {
+  "nom": "Dart",
+  "texte": "A small metal-tipped projectile, for throwing.",
+  "traits": [
+   "agile",
+   "thrown"
+  ]
+ },
+ "Hand Crossbow": {
+  "nom": "Hand Crossbow",
+  "texte": "A small crossbow fired with one hand.",
+  "traits": []
+ },
+ "Javelin": {
+  "nom": "Javelin",
+  "texte": "A thin, balanced spear for throwing.",
+  "traits": [
+   "thrown"
+  ]
+ },
+ "Sling": {
+  "nom": "Sling",
+  "texte": "A leather pouch between two cords, for hurling stones and bullets.",
+  "traits": [
+   "propulsive"
+  ]
+ },
+ "Alchemical Bomb": {
+  "nom": "Alchemical Bomb",
+  "texte": "A bomb you throw so it bursts; its effect depends on the bomb chosen.",
+  "traits": []
+ },
+ "Arbalest": {
+  "nom": "Arbalest",
+  "texte": "A large, fine crossbow with a powerful and precise mechanism.",
+  "traits": [
+   "backstabber"
+  ]
+ },
+ "Bola": {
+  "nom": "Bola",
+  "texte": "Weights joined by cords, for striking or tangling legs.",
+  "traits": [
+   "nonlethal",
+   "ranged trip",
+   "thrown"
+  ]
+ },
+ "Composite Shortbow": {
+  "nom": "Composite Shortbow",
+  "texte": "A shortbow of horn, wood and sinew, compact and powerful.",
+  "traits": [
+   "deadly d10",
+   "propulsive"
+  ]
+ },
+ "Longbow": {
+  "nom": "Longbow",
+  "texte": "A tall, high-tension bow for shooting very far.",
+  "traits": [
+   "deadly d10",
+   "volley 30 feet"
+  ]
+ },
+ "Blowgun Darts": {
+  "nom": "Blowgun Darts",
+  "texte": "Blowgun ammunition, thin and light.",
+  "traits": []
+ },
+ "Bolts": {
+  "nom": "Bolts",
+  "texte": "Crossbow ammunition.",
+  "traits": []
+ },
+ "Sling Bullets": {
+  "nom": "Sling Bullets",
+  "texte": "Small iron or lead pellets for the sling.",
+  "traits": []
+ },
+ "Arrows": {
+  "nom": "Arrows",
+  "texte": "Bow ammunition.",
+  "traits": []
+ },
+ "Unarmored": {
+  "nom": "Unarmored",
+  "texte": "No armor at all: you defend yourself by agility alone.",
+  "traits": []
+ },
+ "Explorer's Clothing": {
+  "nom": "Explorer's Clothing",
+  "texte": "Sturdy traveling clothes; not armor, but they can hold protective runes.",
+  "traits": [
+   "comfort"
+  ]
+ },
+ "Padded Armor": {
+  "nom": "Padded Armor",
+  "texte": "A thick layer of quilted cloth, very cheap but fragile.",
+  "traits": [
+   "comfort"
+  ]
+ },
+ "Leather Armor": {
+  "nom": "Leather Armor",
+  "texte": "Supple and boiled leather: little protection, lots of freedom.",
+  "traits": []
+ },
+ "Studded Leather Armor": {
+  "nom": "Studded Leather Armor",
+  "texte": "Leather reinforced with studs and small metal plates.",
+  "traits": []
+ },
+ "Chain Shirt": {
+  "nom": "Chain Shirt",
+  "texte": "A shirt of metal rings covering the torso and upper limbs.",
+  "traits": [
+   "flexible",
+   "noisy"
+  ]
+ },
+ "Hide Armor": {
+  "nom": "Hide Armor",
+  "texte": "Thick furs and hides in layers, protective but cumbersome.",
+  "traits": []
+ },
+ "Scale Mail": {
+  "nom": "Scale Mail",
+  "texte": "Metal scales sewn onto a leather backing.",
+  "traits": []
+ },
+ "Chain Mail": {
+  "nom": "Chain Mail",
+  "texte": "A full suit of interlocking metal rings, coif included.",
+  "traits": [
+   "flexible",
+   "noisy"
+  ]
+ },
+ "Breastplate": {
+  "nom": "Breastplate",
+  "texte": "Plates that mainly protect the torso, lighter than full plate.",
+  "traits": []
+ },
+ "Splint Mail": {
+  "nom": "Splint Mail",
+  "texte": "Chain mail reinforced with metal strips, with padding and gauntlets.",
+  "traits": []
+ },
+ "Half Plate": {
+  "nom": "Half Plate",
+  "texte": "Plates on the upper body and lighter protection on the limbs, with padding and gauntlets.",
+  "traits": []
+ },
+ "Full Plate": {
+  "nom": "Full Plate",
+  "texte": "Steel plates covering nearly the whole body, with padding and gauntlets.",
+  "traits": [
+   "bulwark"
+  ]
+ },
+ "Buckler": {
+  "nom": "Buckler",
+  "texte": "A very small shield strapped to the forearm: you can Raise a Shield even while holding a light object that is not a weapon.",
+  "traits": []
+ },
+ "Wooden Shield": {
+  "nom": "Wooden Shield",
+  "texte": "A wooden shield, cheaper than steel but more fragile.",
+  "traits": []
+ },
+ "Steel Shield": {
+  "nom": "Steel Shield",
+  "texte": "A steel shield, pricier than wood but much sturdier.",
+  "traits": []
+ },
+ "Tower Shield": {
+  "nom": "Tower Shield",
+  "texte": "A huge shield covering almost the whole body: raised, +2 to AC, and +4 if you Take Cover behind it.",
+  "traits": []
+ },
+ "Acid Flask": {
+  "nom": "Acid Flask",
+  "texte": "A flask to throw: 1 acid damage on impact, plus persistent acid and splash depending on its grade.",
+  "traits": [
+   "acid",
+   "alchemical",
+   "bomb",
+   "consumable",
+   "splash"
+  ]
+ },
+ "Alchemist's Fire": {
+  "nom": "Alchemist's Fire",
+  "texte": "A mixture that ignites in the air: fire damage, persistent fire and splash depending on its grade.",
+  "traits": [
+   "alchemical",
+   "bomb",
+   "consumable",
+   "fire",
+   "splash"
+  ]
+ },
+ "Antidote": {
+  "nom": "Antidote",
+  "texte": "Once drunk, an item bonus to Fortitude saves against poisons for 6 hours.",
+  "traits": [
+   "alchemical",
+   "consumable",
+   "elixir",
+   "healing"
+  ]
+ },
+ "Elixir of Life": {
+  "nom": "Elixir of Life",
+  "texte": "Once drunk, it restores Hit Points and gives an item bonus to saves against diseases and poisons for 10 minutes.",
+  "traits": [
+   "alchemical",
+   "consumable",
+   "elixir",
+   "healing"
+  ]
+ },
+ "Smoke Ball": {
+  "nom": "Smoke Ball",
+  "texte": "Smashed on the ground, it creates an opaque cloud from a corner of its square: everyone inside is concealed, and everything else is concealed to them, for 1 minute or until a strong wind.",
+  "traits": [
+   "alchemical",
+   "consumable"
+  ]
+ },
+ "Healing Potion (Minor)": {
+  "nom": "Healing Potion (Minor)",
+  "texte": "A red vial that restores 1d8 Hit Points when you drink it.",
+  "traits": [
+   "consumable",
+   "healing",
+   "magical",
+   "potion",
+   "vitality",
+   "positive"
+  ]
+ },
+ "Healing Potion (Lesser)": {
+  "nom": "Healing Potion (Lesser)",
+  "texte": "A red vial that restores 2d8+5 Hit Points when you drink it.",
+  "traits": [
+   "consumable",
+   "healing",
+   "magical",
+   "potion",
+   "vitality",
+   "positive"
+  ]
+ },
+ "Potion of Swimming": {
+  "nom": "Potion of Swimming",
+  "texte": "Once drunk, a swim Speed equal to your land Speed for 10 minutes (1 hour for the greater version).",
+  "traits": [
+   "consumable",
+   "magical",
+   "potion"
+  ]
+ },
+ "Holy Water": {
+  "nom": "Holy Water",
+  "texte": "A vial thrown as a Strike (simple weapon, range increment 20 feet): 1d6 spirit damage and 1 splash, only against unholy creatures.",
+  "traits": [
+   "consumable",
+   "divine",
+   "holy",
+   "splash"
+  ]
+ },
+ "Adventurer's Pack": {
+  "nom": "Adventurer's Pack",
+  "texte": "The starting kit: backpack, bedroll, 10 pieces of chalk, flint and steel, 50 feet of rope, 2 weeks of rations, soap, 5 torches and a waterskin.",
+  "traits": []
+ },
+ "Backpack": {
+  "nom": "Backpack",
+  "texte": "Holds up to 4 Bulk, the first 2 of which don't count while it is worn on your back.",
+  "traits": []
+ },
+ "Bedroll": {
+  "nom": "Bedroll",
+  "texte": "A rolled blanket for sleeping under the stars.",
+  "traits": []
+ },
+ "Caltrops": {
+  "nom": "Caltrops",
+  "texte": "Scattered with an Interact action in an adjacent empty square: the first creature to enter succeeds at a DC 14 Acrobatics check or takes 1d4 piercing, 1 persistent bleed and a 5-foot penalty to Speed while it bleeds.",
+  "traits": []
+ },
+ "Candle": {
+  "nom": "Candle",
+  "texte": "Gives dim light in a 10-foot radius for 8 hours.",
+  "traits": []
+ },
+ "Chalk": {
+  "nom": "Chalk",
+  "texte": "For marking walls and paths.",
+  "traits": []
+ },
+ "Climbing Kit": {
+  "nom": "Climbing Kit",
+  "texte": "Rope, pulleys, pitons, hammer, grappling hook and crampons: you secure yourself to the wall (moving at half speed) and a DC 5 flat check avoids falling on a critical failure.",
+  "traits": []
+ },
+ "Crowbar": {
+  "nom": "Crowbar",
+  "texte": "A lever to Force Open what can be forced (without it, you take a penalty); the levered version gives a +1 item bonus to Athletics.",
+  "traits": []
+ },
+ "Flint and Steel": {
+  "nom": "Flint and Steel",
+  "texte": "For lighting a fire, in at least 3 actions, often much longer.",
+  "traits": []
+ },
+ "Grappling Hook": {
+  "nom": "Grappling Hook",
+  "texte": "Thrown at the end of a rope to make a climb easier: secret ranged attack (simple weapon) against a DC, often 20 or more.",
+  "traits": []
+ },
+ "Hammer": {
+  "nom": "Hammer",
+  "texte": "A tool hammer, useful for driving in pitons.",
+  "traits": []
+ },
+ "Healer's Toolkit": {
+  "nom": "Healer's Toolkit",
+  "texte": "Bandages, herbs and suturing thread, needed to Administer First Aid and to Treat Wounds, a Disease or a Poison.",
+  "traits": []
+ },
+ "Lantern (Hooded)": {
+  "nom": "Lantern (Hooded)",
+  "texte": "Bright light in a 30-foot radius and dim light 30 feet beyond; its shutters close with an Interact action.",
+  "traits": []
+ },
+ "Oil": {
+  "nom": "Oil",
+  "texte": "A flask for lanterns, which can also be lit and thrown (DC 10 flat check for it to catch): 1d6 fire damage.",
+  "traits": []
+ },
+ "Piton": {
+  "nom": "Piton",
+  "texte": "A small spike driven in with a hammer to secure yourself while climbing.",
+  "traits": []
+ },
+ "Rations": {
+  "nom": "Rations",
+  "texte": "A week of trail food.",
+  "traits": []
+ },
+ "Religious Symbol (Wooden)": {
+  "nom": "Religious Symbol (Wooden)",
+  "texte": "A deity's emblem, worn or held, needed by some divine spellcasters such as clerics.",
+  "traits": []
+ },
+ "Repair Toolkit": {
+  "nom": "Repair Toolkit",
+  "texte": "Portable anvil, tongs, tools and oils to Repair items on the road with Crafting.",
+  "traits": []
+ },
+ "Rope": {
+  "nom": "Rope",
+  "texte": "A long, strong rope, always useful.",
+  "traits": []
+ },
+ "Spellbook (Blank)": {
+  "nom": "Spellbook (Blank)",
+  "texte": "A book to record up to 100 spells, essential for wizards.",
+  "traits": []
+ },
+ "Thieves' Toolkit": {
+  "nom": "Thieves' Toolkit",
+  "texte": "Needed to Pick a Lock or Disable some devices with Thievery.",
+  "traits": []
+ },
+ "Torch": {
+  "nom": "Torch",
+  "texte": "Bright light in a 20-foot radius and dim light 20 feet beyond for 1 hour; improvised weapon dealing 1d4 bludgeoning plus 1 fire.",
+  "traits": []
+ },
+ "Waterskin": {
+  "nom": "Waterskin",
+  "texte": "When full, about a day of water for one person.",
+  "traits": []
+ }
+}

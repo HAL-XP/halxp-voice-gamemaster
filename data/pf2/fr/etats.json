@@ -1,0 +1,170 @@
+{
+ "Blinded": {
+  "nom": "Aveuglé",
+  "texte": "Vous ne voyez rien. Tout terrain normal est difficile pour vous. Les tests de Perception qui demandent la vue sont des échecs critiques d'office ; si la vue est votre seul sens précis, malus de statut de -4 à la Perception. Immunisé aux effets visuels. Remplace ébloui."
+ },
+ "Broken": {
+  "nom": "Brisé",
+  "texte": "Pour les objets seulement : tombé à son seuil de rupture ou en dessous, l'objet ne remplit plus sa fonction et n'apporte plus de bonus. Exception : une armure brisée garde son bonus d'objet à la CA mais inflige un malus de statut à la CA de -1 (légère), -2 (intermédiaire) ou -3 (lourde). Ses contraintes (malus, Dextérité maximale, encombrement) restent."
+ },
+ "Clumsy": {
+  "nom": "Maladroit",
+  "texte": "Malus de statut égal à la valeur aux jets et DD basés sur la Dextérité : CA, Réflexes, attaques à distance, Acrobatie, Discrétion et Larcin."
+ },
+ "Concealed": {
+  "nom": "Masqué",
+  "texte": "Brouillard ou autre gêne : on vous distingue mal, sans perdre votre position. Qui vous cible d'une attaque, d'un sort ou d'un effet doit réussir un test nu DD 5, sinon il vous rate ; les effets de zone ne sont pas concernés."
+ },
+ "Confused": {
+  "nom": "Confus",
+  "texte": "Vous frappez au hasard : pris au dépourvu, vous n'avez plus d'alliés et ne pouvez ni Retarder, ni Préparer, ni réagir. Vos actions servent à Frapper ou à lancer des tours de magie offensifs sur des cibles tirées au sort par le MJ (vous-même, touché sans critique, s'il n'y en a pas d'autre). Chaque fois qu'une attaque ou un sort vous blesse, test nu DD 11 pour reprendre vos esprits."
+ },
+ "Controlled": {
+  "nom": "Contrôlé",
+  "texte": "Votre volonté est soumise : celui qui vous contrôle choisit toutes vos actions, réactions et Retarder compris, en général sans dépenser les siennes."
+ },
+ "Dazzled": {
+  "nom": "Ébloui",
+  "texte": "Votre vue est brouillée : si la vue est votre seul sens précis, toutes les créatures et tous les objets sont masqués pour vous (test nu DD 5 pour les cibler)."
+ },
+ "Deafened": {
+  "nom": "Assourdi",
+  "texte": "Vous n'entendez rien : les tests de Perception qui demandent l'ouïe sont des échecs critiques d'office, et malus de statut de -2 à l'initiative et aux tests où le son compte avec d'autres sens. Une action auditive exige un test nu DD 5, sinon elle est perdue. Immunisé aux effets auditifs."
+ },
+ "Doomed": {
+  "nom": "Condamné",
+  "texte": "La valeur de mourant qui vous tue baisse d'autant (condamné 1 : vous mourez à mourant 3) ; si elle tombe à 0, vous mourez sur-le-champ. La valeur baisse de 1 après chaque nuit complète de repos."
+ },
+ "Drained": {
+  "nom": "Drainé",
+  "texte": "Malus de statut égal à la valeur aux jets et DD basés sur la Constitution (Vigueur comprise). Vous perdez niveau × valeur PV (1 PV par point au minimum), et vos PV max baissent d'autant. La valeur baisse de 1 après chaque nuit complète de repos : les PV max remontent, pas les PV perdus."
+ },
+ "Dying": {
+  "nom": "Mourant",
+  "texte": "Vous êtes inconscient, entre la vie et la mort ; à mourant 4, vous mourez. Au début de chaque tour, test de récupération (test nu DD 10 + valeur) : réussite critique -2, réussite -1, échec +1, échec critique +2. Des dégâts l'augmentent de 1 (de 2 sur un critique ennemi ou votre échec critique) ; à 1 PV ou plus, il disparaît, et vous gagnez alors blessé 1 (ou +1)."
+ },
+ "Encumbered": {
+  "nom": "Encombré",
+  "texte": "Vous portez trop : vous êtes maladroit 1 et toutes vos vitesses baissent de 3 m (jamais sous 1,5 m)."
+ },
+ "Enfeebled": {
+  "nom": "Affaibli",
+  "texte": "Malus de statut égal à la valeur aux jets et DD basés sur la Force : attaques au corps à corps et dégâts basés sur la Force, Athlétisme."
+ },
+ "Fascinated": {
+  "nom": "Fasciné",
+  "texte": "Malus de statut de -2 à la Perception et aux tests de compétence ; pas d'action de concentration sans rapport avec ce qui vous fascine. Prend fin si quelqu'un agit avec hostilité contre vous ou vos alliés."
+ },
+ "Fatigued": {
+  "nom": "Fatigué",
+  "texte": "Malus de statut de -1 à la CA et aux sauvegardes ; pas d'activité d'exploration en voyage. Disparaît après une nuit complète de repos."
+ },
+ "Fleeing": {
+  "nom": "En fuite",
+  "texte": "Chacune de vos actions doit servir à fuir au plus vite la source de l'état (vous déplacer, ouvrir les portes qui bloquent...). Impossible de Retarder ou de Préparer."
+ },
+ "Frightened": {
+  "nom": "Effrayé",
+  "texte": "Malus de statut égal à la valeur à tous les tests et DD. La valeur baisse de 1 à la fin de chacun de vos tours."
+ },
+ "Grabbed": {
+  "nom": "Agrippé",
+  "texte": "Une créature vous tient : vous êtes pris au dépourvu et immobilisé. Chaque action de manipulation exige un test nu DD 5 après l'avoir dépensée, sinon elle est perdue."
+ },
+ "Hidden": {
+  "nom": "Caché",
+  "texte": "La créature sait dans quelle case vous êtes, sans plus. Elle est prise au dépourvu contre vous et doit réussir un test nu DD 11 pour vous cibler (pas pour une zone). Elle peut Chercher pour vous observer."
+ },
+ "Immobilized": {
+  "nom": "Immobilisé",
+  "texte": "Aucune action avec le trait déplacement. Pour vous arracher à ce qui vous retient, une force extérieure doit réussir un test contre le DD de l'effet ou la défense (souvent le DD de Vigueur) de la créature qui vous tient."
+ },
+ "Invisible": {
+  "nom": "Invisible",
+  "texte": "On ne peut pas vous voir : vous êtes non détecté pour tous. Qui vous Cherche et bat votre DD de Discrétion vous rend caché, jusqu'à ce que vous soyez de nouveau furtif. Devenu invisible sous les yeux de quelqu'un, vous êtes caché pour lui ; jamais observé, sauf magie ou capacité spéciale."
+ },
+ "Off-Guard": {
+  "nom": "Pris au dépourvu",
+  "texte": "Malus de circonstance de -2 à la CA. Certains effets ne le donnent que contre certaines créatures ou attaques ; sans précision, il vaut contre tout."
+ },
+ "Paralyzed": {
+  "nom": "Paralysé",
+  "texte": "Figé sur place : vous êtes pris au dépourvu et ne pouvez rien faire sauf Se souvenir et des actions purement mentales. Vos sens marchent, mais seulement là où ils portent sans bouger : impossible de Chercher."
+ },
+ "Persistent Damage": {
+  "nom": "Dégâts persistants",
+  "texte": "Notés « X dégâts persistants de [type] », doublés ou réduits de moitié comme les autres. Vous les subissez à la fin de chacun de vos tours (dés relancés), puis test nu DD 15 : réussi, ils cessent. Une aide adaptée (en général 2 actions : étouffer les flammes, rincer l'acide) donne un test nu de plus, une fois par round, à DD 10 si elle est vraiment efficace ; sinon ils s'éteignent seuls en général au bout de 1 minute."
+ },
+ "Petrified": {
+  "nom": "Pétrifié",
+  "texte": "Changé en pierre : vous ne pouvez ni agir ni percevoir. Vous devenez un objet (encombrement double, CA 9, Solidité 8, mêmes PV), sans seuil de rupture ; si la statue est détruite, vous mourez. Vous ne vieillissez pas et ne sentez pas le temps passer."
+ },
+ "Prone": {
+  "nom": "À terre",
+  "texte": "Pris au dépourvu, avec un malus de circonstance de -2 aux jets d'attaque. Seuls Ramper et Se relever sont possibles comme déplacements ; vous relever met fin à l'état. Vous mettre à l'abri à terre donne +4 de circonstance à la CA contre les attaques à distance."
+ },
+ "Quickened": {
+  "nom": "Accéléré",
+  "texte": "Une action de plus au début de chacun de vos tours, souvent réservée à certains usages par l'effet qui l'accorde. Accéléré pendant votre tour, vous n'en profitez qu'au tour suivant."
+ },
+ "Restrained": {
+  "nom": "Entravé",
+  "texte": "Ligoté ou plaqué : pris au dépourvu et immobilisé, vous ne pouvez faire aucune action d'attaque ou de manipulation, sauf pour vous Échapper ou Ouvrir de force vos liens. Remplace agrippé."
+ },
+ "Sickened": {
+  "nom": "Malade",
+  "texte": "Malus de statut égal à la valeur à tous les tests et DD ; vous ne pouvez rien avaler volontairement (élixirs, potions). Une action pour vous forcer à vomir permet un jet de Vigueur contre le DD de l'effet : réussite -1, réussite critique -2."
+ },
+ "Slowed": {
+  "nom": "Ralenti",
+  "texte": "Quand vous regagnez vos actions au début du tour, vous en avez autant de moins que la valeur. Ralenti pendant votre tour, vous ne perdez rien tout de suite."
+ },
+ "Stunned": {
+  "nom": "Étourdi",
+  "texte": "Vous ne pouvez pas agir. La valeur est le total d'actions perdues, parfois sur plusieurs tours : retirez-la des actions regagnées et baissez-la d'autant (étourdi 4 : 3 actions perdues, puis 1 au tour suivant). Avec une durée au lieu d'une valeur, vous perdez toutes vos actions pendant ce temps. Remplace ralenti ; les actions perdues à l'étourdissement comptent pour le ralenti."
+ },
+ "Stupefied": {
+  "nom": "Stupéfié",
+  "texte": "Malus de statut égal à la valeur aux jets et DD basés sur l'Intelligence, la Sagesse ou le Charisme (Volonté, attaques et DD de sorts, compétences liées). Lancer un sort exige un test nu DD 5 + valeur, sinon il est perdu."
+ },
+ "Unconscious": {
+  "nom": "Inconscient",
+  "texte": "Endormi ou assommé : vous ne pouvez pas agir ; aveuglé et pris au dépourvu, avec un malus de statut de -4 à la CA, à la Perception et aux Réflexes. Vous tombez à terre et lâchez ce que vous tenez. Mourant à 0 PV, vous ne vous réveillez qu'en remontant à 1 PV ; à 0 PV sans être mourant, un soin vous réveille, sinon vous revenez à 1 PV au bout d'un temps fixé par le MJ (10 minutes au moins). Avec des PV (sommeil, effet), vous vous réveillez si l'on vous blesse, vous soigne ou vous secoue (Interagir), ou sur un bruit : test de Perception au début de votre tour contre son DD."
+ },
+ "Undetected": {
+  "nom": "Non détecté",
+  "texte": "La créature ne vous voit pas, ignore votre case et ne peut pas vous cibler (une zone vous touche quand même) ; elle est prise au dépourvu contre vous. Elle peut deviner une case et attaquer : test nu DD 11 et jet d'attaque lancés en secret par le MJ. Elle peut aussi Chercher."
+ },
+ "Unnoticed": {
+  "nom": "Inaperçu",
+  "texte": "La créature ignore jusqu'à votre présence ; vous êtes aussi non détecté pour elle. Compte pour les capacités qui exigent une cible totalement inconsciente de vous."
+ },
+ "Wounded": {
+  "nom": "Blessé",
+  "texte": "En perdant l'état mourant, vous gagnez blessé 1, ou la valeur augmente de 1. Si vous redevenez mourant, ajoutez-la à votre valeur de mourant. Disparaît après un Soigner les blessures réussi, ou en revenant au maximum de PV suivi de 10 minutes de repos."
+ },
+ "Friendly": {
+  "nom": "Amical",
+  "texte": "Attitude d'une créature envers un personnage (un PJ ne la subit que par magie). Elle l'apprécie et accepte ses demandes simples, sans danger et peu coûteuses. Un acte hostile du personnage ou de ses alliés dégrade son attitude."
+ },
+ "Helpful": {
+  "nom": "Serviable",
+  "texte": "Attitude d'une créature envers un personnage (un PJ ne la subit que par magie). Elle veut l'aider activement et accepte ses demandes raisonnables si elles ne nuisent ni à ses buts ni à sa vie. Un acte hostile dégrade son attitude."
+ },
+ "Hostile": {
+  "nom": "Hostile",
+  "texte": "Attitude d'une créature envers un personnage (un PJ ne la subit que par magie). Elle cherche à lui nuire, sans forcément l'attaquer, et refuse toutes ses demandes."
+ },
+ "Indifferent": {
+  "nom": "Indifférent",
+  "texte": "Attitude d'une créature envers un personnage (un PJ ne la subit que par magie). Le personnage lui est égal ; c'est l'attitude par défaut."
+ },
+ "Observed": {
+  "nom": "Observé",
+  "texte": "Ce qui est bien en vue est observé. On peut s'y soustraire en se cachant (on devient caché ou non détecté). Seul un sens précis permet d'observer ; Chercher avec un sens imprécis laisse la cible cachée."
+ },
+ "Unfriendly": {
+  "nom": "Inamical",
+  "texte": "Attitude d'une créature envers un personnage (un PJ ne la subit que par magie). Elle le déteste, se méfie de lui et refuse ses demandes."
+ }
+}

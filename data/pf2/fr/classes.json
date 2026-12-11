@@ -1,0 +1,256 @@
+{
+ "Fighter": {
+  "nom": "Guerrier",
+  "texte": "Le maître des armes et des armures, en première ligne, qui frappe plus juste et plus souvent que quiconque. Il joue sur ses trois actions par tour : frapper, lever le bouclier, se placer, et punir l'ennemi qui baisse sa garde.",
+  "capacites": {
+   "Reactive Strike": {
+    "nom": "Attaque réactive",
+    "niveau": 1,
+    "texte": "Gagne la réaction Attaque réactive : quand une créature à portée d'allonge fait une action de manipulation ou de mouvement, une attaque à distance, ou quitte une case en se déplaçant, une Frappe au corps à corps contre lui, sans pénalité d'attaques multiples et sans en compter ; sur un coup critique contre une action de manipulation, cette action est interrompue."
+   },
+   "Shield Block": {
+    "nom": "Blocage au bouclier",
+    "niveau": 1,
+    "texte": "Gagne le don général Blocage au bouclier : en réaction, quand on subit des dégâts avec le bouclier levé, celui-ci absorbe un montant égal à sa Solidité ; le reste est partagé entre soi et le bouclier, qui peut se briser."
+   },
+   "Bravery": {
+    "nom": "Bravoure",
+    "niveau": 3,
+    "texte": "Volonté passe à expert ; une réussite à un jet de Volonté contre un effet de peur devient une réussite critique, et chaque fois qu'on devient effrayé, la valeur baisse de 1."
+   },
+   "fighter weapon mastery": {
+    "nom": "Maîtrise martiale du guerrier",
+    "niveau": 5,
+    "texte": "On choisit un groupe d'armes : maître avec les armes simples, de guerre et les attaques à mains nues de ce groupe, expert avec ses armes évoluées, et accès aux effets de spécialisation critique de toutes les armes qu'on maîtrise."
+   }
+  },
+  "choix": {},
+  "maitrises": "Perception expert. Vigueur expert, Réflexes expert, Volonté qualifié. Armes simples, armes de guerre et attaques à mains nues : expert ; armes évoluées : qualifié. Toutes les armures et la défense sans armure : qualifié. Compétences : Acrobatie ou Athlétisme au choix, plus 3 + modificateur d'Intelligence compétences. DD de classe de guerrier : qualifié. Caractéristique clé : Force ou Dextérité ; 10 points de vie + Constitution par niveau."
+ },
+ "Cleric": {
+  "nom": "Prêtre",
+  "texte": "Le serviteur d'une divinité choisie par la table, qui prépare chaque matin des sorts divins et canalise des soins (ou des blessures) en abondance. Selon sa doctrine, il soutient le groupe de loin par sa magie ou se bat en armure au premier rang.",
+  "capacites": {
+   "deity": {
+    "nom": "Divinité",
+    "niveau": 1,
+    "texte": "On sert une divinité, inventée ou choisie avec la table : elle rend qualifié dans une compétence et avec son arme de prédilection, ajoute des sorts à sa liste, et impose des interdits (anathèmes) dont la transgression coupe des pouvoirs divins jusqu'à un rituel d'expiation. Selon elle, on peut ou on doit être sacré ou impie."
+   },
+   "cleric spellcasting": {
+    "nom": "Sorts de prêtre",
+    "niveau": 1,
+    "texte": "Lanceur de sorts divins préparés, basé sur la Sagesse : au niveau 1, chaque matin, 2 sorts de rang 1 et 5 tours de magie tirés de la liste divine courante. Les tours de magie se lancent à volonté et montent au rang égal à la moitié du niveau, arrondi au supérieur."
+   },
+   "divine font": {
+    "nom": "Source divine",
+    "niveau": 1,
+    "texte": "En plus de ses emplacements, 4 emplacements de son plus haut rang de sort réservés à guérison (ou à mise à mal, selon la divinité), 5 au niveau 5 et 6 au niveau 15. Ce choix est définitif."
+   },
+   "doctrine": {
+    "nom": "Doctrine",
+    "niveau": 1,
+    "texte": "On choisit prêtre cloîtré ou prêtre combattant, qui donne un premier avantage au niveau 1, puis un nouveau au niveau 3 et tous les 4 niveaux ensuite."
+   },
+   "second doctrine": {
+    "nom": "Deuxième doctrine",
+    "niveau": 3,
+    "texte": "Le deuxième avantage de sa doctrine : Vigueur experte pour le prêtre cloîtré, armes de guerre qualifiées pour le prêtre combattant."
+   },
+   "perception expertise": {
+    "nom": "Perception experte",
+    "niveau": 5,
+    "texte": "Perception passe à expert."
+   }
+  },
+  "choix": {
+   "doctrine": {
+    "nom": "Doctrine",
+    "texte": "Le chemin suivi au service de sa divinité.",
+    "options": {
+     "Cloistered Cleric": {
+      "nom": "Prêtre cloîtré",
+      "texte": "Le prêtre d'étude et de magie, tourné vers les domaines de sa divinité. Niveau 1 : le don de prêtre Initié du domaine (un sort de domaine, réserve de 1 point de focalisation). Ensuite : Vigueur experte (niveau 3), attaque et DD de sort experts (7), arme de prédilection, armes simples et mains nues expertes avec la spécialisation critique de l'arme de prédilection (11), sorts maîtres (15) puis légendaires (19)."
+     },
+     "Warpriest": {
+      "nom": "Prêtre combattant",
+      "texte": "Le prêtre militant, entre sorts et combat. Niveau 1 : qualifié en armures légères et intermédiaires, Vigueur experte, don Blocage au bouclier, et Simplicité mortelle si l'arme de sa divinité est simple ou une attaque à mains nues (armures expertes au niveau 13 avec la défense divine). Ensuite : armes de guerre qualifiées (niveau 3), arme de prédilection, armes de guerre, simples et mains nues expertes avec la spécialisation critique de l'arme de prédilection (7), sorts experts (11), Vigueur maître où une réussite devient critique (15), arme de prédilection et sorts maîtres (19)."
+     }
+    }
+   },
+   "divine font": {
+    "nom": "Source divine",
+    "texte": "Le genre de sorts que remplissent les emplacements de la source, fixé par la divinité (au choix si elle permet les deux).",
+    "options": {
+     "Healing Font": {
+      "nom": "Source de guérison",
+      "texte": "Les emplacements supplémentaires ne servent qu'à préparer guérison : soigner les vivants et blesser les morts-vivants."
+     },
+     "Harmful Font": {
+      "nom": "Source de mise à mal",
+      "texte": "Les emplacements supplémentaires ne servent qu'à préparer mise à mal : blesser les vivants et soigner les morts-vivants."
+     }
+    }
+   }
+  },
+  "maitrises": "Perception qualifié. Vigueur qualifié, Réflexes qualifié, Volonté expert. Armes simples, arme de prédilection de sa divinité et attaques à mains nues : qualifié. Aucune armure (sauf doctrine), défense sans armure : qualifié. Compétences : Religion, la compétence de sa divinité, plus 2 + modificateur d'Intelligence compétences. Sorts divins (attaque et DD) : qualifié. Caractéristique clé : Sagesse ; 8 points de vie + Constitution par niveau."
+ },
+ "Rogue": {
+  "nom": "Roublard",
+  "texte": "L'as des compétences, discret, rusé et mobile, qui profite de la moindre faille dans la garde adverse. Il cherche à prendre l'ennemi au dépourvu (pris en tenaille, caché, feinté) pour ajouter ses dés d'attaque sournoise.",
+  "capacites": {
+   "rogue’s racket": {
+    "nom": "Spécialité de roublard",
+    "niveau": 1,
+    "texte": "On choisit sa façon de travailler : elle donne des compétences, un avantage en combat et parfois une autre caractéristique clé que la Dextérité."
+   },
+   "sneak attack 1d6": {
+    "nom": "Attaque sournoise",
+    "niveau": 1,
+    "texte": "Une Frappe contre une cible prise au dépourvu, avec une arme ou une attaque à mains nues agile ou de finesse au corps à corps, ou avec une arme à distance, ajoute 1d6 dégâts de précision ; 2d6 au niveau 5, 3d6 au niveau 11, 4d6 au niveau 17. Une arme de corps à corps lancée doit elle aussi être agile ou de finesse."
+   },
+   "surprise attack": {
+    "nom": "Attaque surprise",
+    "niveau": 1,
+    "texte": "Au premier round, si on lance Supercherie ou Discrétion pour l'initiative, les créatures qui n'ont pas encore agi sont prises au dépourvu contre soi."
+   },
+   "Deny advantage": {
+    "nom": "Refus d'avantage",
+    "niveau": 3,
+    "texte": "On n'est pas pris au dépourvu face aux créatures cachées, non détectées, qui prennent en tenaille ou font une attaque surprise, si elles sont de son niveau ou moins (elles aident quand même leurs alliés à prendre en tenaille)."
+   },
+   "sneak attack 2d6": {
+    "nom": "Attaque sournoise 2d6",
+    "niveau": 5,
+    "texte": "L'attaque sournoise passe à 2d6."
+   },
+   "weapon tricks": {
+    "nom": "Astuces d'arme",
+    "niveau": 5,
+    "texte": "Armes simples, de guerre et attaques à mains nues passent à expert ; un succès critique contre une cible prise au dépourvu avec une arme agile ou de finesse applique l'effet de spécialisation critique de l'arme."
+   }
+  },
+  "choix": {
+   "racket": {
+    "nom": "Spécialité de roublard",
+    "texte": "Le style de l'escroc, choisi au niveau 1.",
+    "options": {
+     "Mastermind": {
+      "nom": "Cerveau",
+      "texte": "Toujours dix coups d'avance. Quand on identifie une créature avec Se souvenir, elle est prise au dépourvu contre ses attaques jusqu'au début de son prochain tour, et pendant 1 minute sur un succès critique. Qualifié en Société et, au choix, en Arcanes, Nature, Occultisme ou Religion ; l'Intelligence peut être sa caractéristique clé."
+     },
+     "Ruffian": {
+      "nom": "Brute",
+      "texte": "La manière forte. L'attaque sournoise marche avec n'importe quelle arme, sauf une arme simple à dé de plus de d8 ou une arme de guerre ou évoluée à dé de plus de d6 ; avec ces armes, un coup critique contre une cible prise au dépourvu applique la spécialisation critique. Qualifié en Intimidation et en armures intermédiaires (expert puis maître en même temps que les armures légères) ; la Force peut être sa caractéristique clé."
+     },
+     "Scoundrel": {
+      "nom": "Canaille",
+      "texte": "Le beau parleur. Une Feinte réussie laisse la cible prise au dépourvu contre ses attaques au corps à corps jusqu'à la fin de son prochain tour (contre celles de tout le monde sur un succès critique) ; en feintant avec une arme agile ou de finesse au corps à corps, un Pas gratuit juste après. Qualifié en Supercherie et en Diplomatie ; le Charisme peut être sa caractéristique clé."
+     },
+     "Thief": {
+      "nom": "Voleur",
+      "texte": "Le voleur discret aux armes légères. Avec une arme ou une attaque à mains nues de finesse au corps à corps, on peut ajouter sa Dextérité aux dégâts au lieu de sa Force. Qualifié en Larcin."
+     }
+    }
+   }
+  },
+  "maitrises": "Perception expert. Vigueur qualifié, Réflexes expert, Volonté expert. Armes simples, armes de guerre et attaques à mains nues : qualifié. Armures légères et défense sans armure : qualifié. Compétences : Discrétion, celles de sa spécialité, plus 7 + modificateur d'Intelligence compétences. DD de classe de roublard : qualifié. Caractéristique clé : Dextérité ou celle de sa spécialité ; 8 points de vie + Constitution par niveau."
+ },
+ "Wizard": {
+  "nom": "Magicien",
+  "texte": "L'érudit de la magie arcanique, qui étudie son grimoire chaque matin pour préparer les sorts les plus variés du jeu. Fragile au contact, il change le cours d'un combat par le bon sort au bon moment, et règle bien des problèmes hors combat.",
+  "capacites": {
+   "wizard spellcasting": {
+    "nom": "Sorts de magicien",
+    "niveau": 1,
+    "texte": "Lanceur de sorts arcaniques préparés, basé sur l'Intelligence : au niveau 1, chaque matin, 2 sorts de rang 1 et 5 tours de magie tirés de son grimoire, plus un tour et un sort par rang venus du programme de son école. Le grimoire de départ contient 10 tours de magie et 5 sorts de rang 1, plus 2 sorts de rang 1 de l'école ; on y ajoute 2 sorts à chaque niveau."
+   },
+   "arcane thesis": {
+    "nom": "Thèse arcanique",
+    "niveau": 1,
+    "texte": "Le sujet de ses recherches, qui donne un avantage particulier au choix."
+   },
+   "arcane school": {
+    "nom": "École arcanique",
+    "niveau": 1,
+    "texte": "L'école où on a étudié : elle ajoute des sorts au programme (et un emplacement supplémentaire par rang pour eux), plus un sort d'école à focalisation avec 1 point de focalisation."
+   },
+   "arcane bond": {
+    "nom": "Lien arcanique",
+    "niveau": 1,
+    "texte": "Chaque matin, on désigne un objet qu'on possède (baguette, anneau, bâton, arme...) comme objet lié ; une fois par jour, l'action gratuite Puiser dans l'objet lié permet de relancer pendant ce tour un sort préparé déjà lancé aujourd'hui, sans dépenser d'emplacement."
+   },
+   "reflex expertise": {
+    "nom": "Réflexes experts",
+    "niveau": 5,
+    "texte": "Réflexes passe à expert."
+   }
+  },
+  "choix": {
+   "arcane school": {
+    "nom": "École arcanique",
+    "texte": "L'enseignement reçu, choisi au niveau 1.",
+    "options": {
+     "School of Ars Grammatica": {
+      "nom": "École de la grammaire arcanique",
+      "texte": "Runes, mots et protections, les fondations de toute magie. Tours du programme : message, sceau ; sorts de rang 1 : injonction, déguisement de la magie, corps runique, arme runique. Sort d'école : protections glyphiques (+1 de statut à la CA pour soi et les alliés dans une émanation qui grandit de 1,5 m à chaque maintien, jusqu'à 9 m)."
+     },
+     "School of Battle Magic": {
+      "nom": "École de magie de guerre",
+      "texte": "La magie au service de la bataille, de l'attaque comme de la défense. Tours du programme : bouclier, projectile télékinésique ; sorts de rang 1 : souffle de feu, salve de force, armure mystique. Sort d'école : trait de force (touche à coup sûr une cible à 9 m, 1d4+1 dégâts de force)."
+     },
+     "School of the Boundary": {
+      "nom": "École de la frontière",
+      "texte": "Les forces d'au-delà du monde : esprits, ombres, dimensions et plans. Tours du programme : main télékinésique, distorsion du néant ; sorts de rang 1 : vrilles sinistres, serviteur fantasmatique, convocation de mort-vivant. Sort d'école : renfort de convocation (+1 de statut à tous les tests et DD, CA comprise, d'une créature qu'on a convoquée à 9 m)."
+     },
+     "School of Civic Wizardry": {
+      "nom": "École de magie civique",
+      "texte": "La magie utile à tous : bâtir, retrouver, se déplacer en ville, ou démolir. Tours du programme : prestidigitation, lecture d'aura ; sorts de rang 1 : poussée hydraulique, éboulis martelant, convocation de créature artificielle. Sort d'école : terrassement (1 à 3 actions, terrain difficile en explosion à 18 m ou moins, plus large selon les actions)."
+     },
+     "School of Mentalism": {
+      "nom": "École du mentalisme",
+      "texte": "L'art de tromper les esprits par les illusions, les sensations et les souvenirs. Tours du programme : hébètement, chimère ; sorts de rang 1 : couleurs étourdissantes, sommeil, coup assuré. Sort d'école : poussée charmeuse (une cible à 9 m, jet de Volonté, détourne son hostilité)."
+     },
+     "School of Protean Form": {
+      "nom": "École de la forme changeante",
+      "texte": "La chair et le vivant qu'on persuade de changer de forme. Tours du programme : griffe lacérante, liane entravante ; sorts de rang 1 : saut, forme de nuisible, dard d'araignée. Sort d'école : chamboulement du corps (une créature vivante à 9 m, jet de Vigueur : malade 1, ou malade 2 et ralenti 1 sur un échec critique)."
+     },
+     "School of Unified Magical Theory": {
+      "nom": "École de la théorie magique unifiée",
+      "texte": "L'étude libre du meilleur de chaque école. Pas de programme ni d'emplacements d'école ; à la place, un don de magicien de niveau 1 supplémentaire, un sort de rang 1 de plus dans le grimoire, et Puiser dans l'objet lié une fois par jour pour chaque rang de sort qu'on sait lancer (chaque fois pour un sort de ce rang). Sort d'école : main de l'apprenti (lance son arme de corps à corps tenue sur une cible jusqu'à 150 m, jet d'attaque de sort)."
+     }
+    }
+   },
+   "arcane thesis": {
+    "nom": "Thèse arcanique",
+    "texte": "Le sujet de sa recherche, choisi au niveau 1.",
+    "options": {
+     "Experimental Spellshaping": {
+      "nom": "Façonnage expérimental",
+      "texte": "Un don de magicien de façonnage de sort de niveau 1 au choix. Dès le niveau 4, à chaque préparation quotidienne, un autre don de façonnage de magicien d'un niveau au plus égal à la moitié du sien, utilisable jusqu'aux préparatifs suivants."
+     },
+     "Improved Familiar Attunement": {
+      "nom": "Lien renforcé avec le familier",
+      "texte": "Gagne le don de magicien Familier ; le familier a une capacité supplémentaire, puis une de plus aux niveaux 6, 12 et 18. Le lien arcanique passe par lui : l'action gratuite Puiser dans le familier remplace Puiser dans l'objet lié et marche de la même façon."
+     },
+     "Spell Blending": {
+      "nom": "Fusion de sorts",
+      "texte": "Aux préparatifs, deux emplacements d'un même rang s'échangent contre un emplacement bonus jusqu'à 2 rangs plus haut (un rang qu'on sait lancer, un seul bonus par rang, autant d'échanges qu'on veut) ; on peut aussi échanger un seul emplacement contre deux tours de magie de plus."
+     },
+     "Spell Substitution": {
+      "nom": "Substitution de sorts",
+      "texte": "En 10 minutes, on vide un emplacement préparé pour y préparer un autre sort de son grimoire ; si on est interrompu, le sort d'origine reste préparé."
+     },
+     "Staff Nexus": {
+      "nom": "Nexus du bâton",
+      "texte": "On commence avec un bâton de fortune magique contenant un tour de magie et un sort de rang 1 de son grimoire. Aux préparatifs, sacrifier un sort lui donne autant de charges que son rang (perdues après 24 heures) ; le sort de rang 1 coûte 1 charge, le tour aucune. Refait en 1 heure s'il est détruit, fusionnable avec un autre bâton ; deux sorts sacrifiés au niveau 8, trois au niveau 16."
+     }
+    }
+   },
+   "arcane bond": {
+    "nom": "Lien arcanique",
+    "texte": "Chaque matin, on désigne un objet qu'on possède (souvent baguette, anneau ou bâton, mais une arme ou autre convient) comme objet lié, qui donne l'action gratuite Puiser dans l'objet lié."
+   }
+  },
+  "maitrises": "Perception qualifié. Vigueur qualifié, Réflexes qualifié, Volonté expert. Armes simples et attaques à mains nues : qualifié. Aucune armure, défense sans armure : qualifié. Compétences : Arcanes, plus 2 + modificateur d'Intelligence compétences. Sorts arcaniques (attaque et DD) : qualifié. Caractéristique clé : Intelligence ; 6 points de vie + Constitution par niveau."
+ }
+}

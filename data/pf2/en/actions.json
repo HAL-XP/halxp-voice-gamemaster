@@ -1,0 +1,601 @@
+{
+ "Administer First Aid": {
+  "nom": "Administer First Aid",
+  "texte": "With a healer's toolkit, you treat an adjacent creature that is dying or bleeding (if both, choose before the roll). Stabilize: Medicine against DC 5 + its recovery check DC (usually 15 + its dying value). Stop bleeding: Medicine against the DC of the effect that caused it.",
+  "resultats": {
+   "reussite": "Stabilized, it is no longer dying but stays unconscious; or, for bleeding, it gets an extra flat check at a reduced DC to stop it.",
+   "echec_critique": "Its dying value increases by 1; or, for bleeding, it immediately takes its persistent bleed damage."
+  }
+ },
+ "Aid": {
+  "nom": "Aid",
+  "texte": "Reaction when a willing ally is about to attempt a skill check or attack roll, if you prepared to help (usually an action on your turn, explained to the GM). You attempt the check the GM chooses, usually DC 15.",
+  "resultats": {
+   "reussite_critique": "+2 circumstance bonus to the ally's check (+3 if you are a master in that check, +4 if legendary).",
+   "reussite": "+1 circumstance bonus to the ally's check.",
+   "echec_critique": "-1 circumstance penalty to the ally's check."
+  }
+ },
+ "Arrest a Fall": {
+  "nom": "Arrest a Fall",
+  "texte": "Reaction when you fall, if you have a fly Speed. Acrobatics or Reflex, your choice, usually DC 15 (higher in turbulent air).",
+  "resultats": {
+   "reussite": "You take no damage from the fall."
+  }
+ },
+ "Avert Gaze": {
+  "nom": "Avert Gaze",
+  "texte": "Until the start of your next turn, you avoid looking at the threat: +2 circumstance bonus to saves against visual effects that require you to look at a creature or object (a petrifying gaze, for example)."
+ },
+ "Avoid Notice": {
+  "nom": "Avoid Notice",
+  "texte": "Exploration: you travel at half speed while staying stealthy. If an encounter begins, you usually roll Stealth instead of Perception for initiative, and that result is compared to the enemies' Perception DCs to see whether they notice you."
+ },
+ "Balance": {
+  "nom": "Balance",
+  "texte": "On a narrow surface or uneven ground, you move with an Acrobatics check against the terrain's Balance DC. You are off-guard while on it.",
+  "resultats": {
+   "reussite_critique": "You move up to your Speed.",
+   "reussite": "You move up to your Speed, as difficult terrain (each square costs double).",
+   "echec": "You stay where you are (action lost) or you fall; a fall ends your turn.",
+   "echec_critique": "You fall and your turn ends."
+  }
+ },
+ "Borrow an Arcane Spell": {
+  "nom": "Borrow an Arcane Spell",
+  "texte": "Exploration, for an arcane spellcaster who prepares spells: you try to prepare a spell from someone else's spellbook (or a similar source). Arcana check against a DC the GM sets by rank and rarity, a bit easier than learning it.",
+  "resultats": {
+   "reussite": "You prepare the spell along with your other spells.",
+   "echec": "The spell isn't prepared but the slot stays open; no new attempt until your next preparations."
+  }
+ },
+ "Burrow": {
+  "nom": "Burrow",
+  "texte": "With a burrow Speed, you move through dirt, sand or loose material up to that Speed. Rock remains impossible without a special ability."
+ },
+ "Climb": {
+  "nom": "Climb",
+  "texte": "With both hands free, Athletics check to move up to 5 feet along a wall or slope (DC set by the GM). You are off-guard while climbing, unless you have a climb Speed. With a land Speed of 40 feet or more, +5 feet of distance for every 20 feet above 20 feet.",
+  "resultats": {
+   "reussite_critique": "You move, 5 feet farther than the maximum distance.",
+   "reussite": "You move.",
+   "echec_critique": "You fall; if you started on stable ground, you land prone."
+  }
+ },
+ "Coerce": {
+  "nom": "Coerce",
+  "texte": "Exploration: at least 1 minute of threats, veiled or not, then an Intimidation check against the target's Will DC.",
+  "resultats": {
+   "reussite_critique": "It gives you information or obeys as long as that's safe for it, for a duration set by the GM (1 day at most), then becomes unfriendly; it is too scared to retaliate any time soon.",
+   "reussite": "Same, but once unfriendly it may turn on you (report you, help your enemies).",
+   "echec": "It refuses and becomes unfriendly if it wasn't already.",
+   "echec_critique": "It refuses, becomes hostile and is no longer afraid of your threats for at least 1 week."
+  }
+ },
+ "Command an Animal": {
+  "nom": "Command an Animal",
+  "texte": "Nature check against the animal's Will DC; automatic failure if it is hostile or unfriendly to you, one degree better if it is helpful to you. To make it perform an activity, or several basic actions on its next turn, spend as many actions as they cost.",
+  "resultats": {
+   "reussite": "The animal obeys on its next turn.",
+   "echec": "It hesitates and does nothing.",
+   "echec_critique": "It misunderstands or disobeys, and does something else of the GM's choice."
+  }
+ },
+ "Conceal an Object": {
+  "nom": "Conceal an Object",
+  "texte": "You hide a small object on your person (a light Bulk weapon, for example) or in a place. The GM rolls your Stealth once in secret and compares it to each passive observer's Perception DC; someone who searches you or Seeks attempts a Perception check against your Stealth DC.",
+  "resultats": {
+   "reussite": "The object stays undetected.",
+   "echec": "The object is found."
+  }
+ },
+ "Cover Tracks": {
+  "nom": "Cover Tracks",
+  "texte": "Exploration at half travel speed, no roll: anyone tracking you must succeed at a Survival check against your Survival DC if it is higher than the normal DC. In an encounter, it is a single action, without the exploration trait."
+ },
+ "Craft": {
+  "nom": "Craft",
+  "texte": "Downtime: a common (or available) item of your level or lower, with the right tools and materials worth at least half the price; master in Crafting for level 9 and up, legendary for 17 and up. After 2 days of setup (1 with the formula), Crafting check against a DC set by the GM. Then pay the rest in materials or work more days to reduce it.",
+  "resultats": {
+   "reussite_critique": "Success; each extra day reduces the remaining cost based on your level + 1 and your Crafting rank.",
+   "reussite": "Success; each extra day reduces the remaining cost based on your level and your Crafting rank.",
+   "echec": "Failed; you salvage the materials at full value, and must start over.",
+   "echec_critique": "Failed; 10% of the materials are lost, the rest salvaged, and you must start over."
+  }
+ },
+ "Crawl": {
+  "nom": "Crawl",
+  "texte": "While prone and with a Speed of at least 10 feet, you move 5 feet while staying prone."
+ },
+ "Create Forgery": {
+  "nom": "Create Forgery",
+  "texte": "Downtime, with the right writing supplies: a forged document in one day to a week. The GM rolls a secret DC 20 Society check. Copying specific handwriting requires a sample; otherwise, having seen a document of the same kind gives up to a +4 circumstance bonus.",
+  "resultats": {
+   "reussite": "The forgery fools passive observers.",
+   "echec": "The forgery has flaws: each passive observer compares your result to their Perception or Society DC (whichever is higher) and sees through it if you don't beat it."
+  }
+ },
+ "Create a Diversion": {
+  "nom": "Create a Diversion",
+  "texte": "With a gesture or trick (manipulate trait) or with words (auditory and linguistic traits), a single Deception check against the Perception DC of each targeted creature. Whatever the result, they gain +4 circumstance bonus to that DC against your diversions for 1 minute.",
+  "resultats": {
+   "reussite": "You are hidden to those whose DC your result meets or beats, until the end of the turn or until you do anything other than Step, Hide or Sneak. A Strike finds its target off-guard, then you are observed.",
+   "echec": "Those whose DC beats your result aren't distracted and know you tried to fool them."
+  }
+ },
+ "Defend": {
+  "nom": "Defend",
+  "texte": "Exploration: you travel at half speed with your shield raised. If a fight breaks out, you benefit from Raise a Shield even before your first turn."
+ },
+ "Delay": {
+  "nom": "Delay",
+  "texte": "Free action at the start of your turn: you leave the initiative order and return at the end of any other creature's turn, permanently in that new place. Meanwhile, no reactions; if you don't return during the whole round, that turn is lost and your place doesn't change. Harmful effects at the start or end of your turn apply as soon as you Delay, and beneficial effects that would end during the turn end."
+ },
+ "Demoralize": {
+  "nom": "Demoralize",
+  "texte": "A shout, a well-placed taunt: Intimidation check against the Will DC of a creature you perceive within 30 feet. -4 circumstance penalty if it doesn't understand your language or you don't speak. Whatever the result, it is no longer afraid of your attempts for 10 minutes.",
+  "resultats": {
+   "reussite_critique": "The target is frightened 2.",
+   "reussite": "The target is frightened 1."
+  }
+ },
+ "Detect Magic": {
+  "nom": "Detect Magic",
+  "texte": "Exploration: you cast detect magic at regular intervals while moving at half speed or slower. At up to 300 feet per minute, you miss no auras; to sense them before the group walks into them, don't exceed 150 feet per minute."
+ },
+ "Disable a Device": {
+  "nom": "Disable a Device",
+  "texte": "Thievery check to disable a trap or complex mechanism. Some require several successes, thieves' toolkit or a minimum proficiency rank in the skill.",
+  "resultats": {
+   "reussite_critique": "Disabled (or 2 successes if several are needed), leaving no trace; you can rearm it later if possible.",
+   "reussite": "Disabled (or 1 success if several are needed).",
+   "echec_critique": "You trigger the device."
+  }
+ },
+ "Disarm": {
+  "nom": "Disarm",
+  "texte": "One free hand, target no more than one size larger than you: Athletics check against its Reflex DC to make it drop a held item.",
+  "resultats": {
+   "reussite_critique": "The item falls to the ground, in the target's space.",
+   "reussite": "Its grip weakens: +2 circumstance bonus to your next attempts to take that item, and -2 circumstance penalty to its attacks and checks with it, until it regains its grip (Interact).",
+   "echec_critique": "You lose your balance: off-guard until the start of your next turn."
+  }
+ },
+ "Dismiss": {
+  "nom": "Dismiss",
+  "texte": "You end one of your effects that can be dismissed; the whole effect ends, unless stated otherwise."
+ },
+ "Drop Prone": {
+  "nom": "Drop Prone",
+  "texte": "You fall prone."
+ },
+ "Escape": {
+  "nom": "Escape",
+  "texte": "Against a single source making you grabbed, immobilized or restrained: check with your unarmed attack modifier (or Acrobatics, or Athletics) against its DC, often the Athletics DC of whoever holds you, the Thievery DC of whoever tied you up or the spell DC. The action keeps the attack trait.",
+  "resultats": {
+   "reussite_critique": "You are freed from all three conditions imposed by that source and can Stride up to 5 feet.",
+   "reussite": "You are freed from all three conditions imposed by that source.",
+   "echec_critique": "You stay caught and can't try to Escape again until your next turn."
+  }
+ },
+ "Feint": {
+  "nom": "Feint",
+  "texte": "Against an enemy within your reach: Deception check against its Perception DC.",
+  "resultats": {
+   "reussite_critique": "It is off-guard against your melee attacks until the end of your next turn.",
+   "reussite": "It is off-guard against your next melee attack this turn.",
+   "echec_critique": "You are off-guard against its melee attacks until the end of your next turn."
+  }
+ },
+ "Fly": {
+  "nom": "Fly",
+  "texte": "With a fly Speed, you move through the air up to that Speed; moving upward counts as difficult terrain, and descending straight down covers 10 feet for every 5 feet spent (landing this way deals no falling damage). Flying 0 feet lets you hover. If you are in the air at the end of your turn without having Flown this round, you fall."
+ },
+ "Follow the Expert": {
+  "nom": "Follow the Expert",
+  "texte": "Exploration: you copy a willing ally who is at least an expert in the skill they are using (climbing, Avoid Notice...). You add your level as a proficiency bonus even if untrained, plus a circumstance bonus based on their rank: +2 expert, +3 master, +4 legendary."
+ },
+ "Force Open": {
+  "nom": "Force Open",
+  "texte": "Athletics check to force a door, window, chest or portcullis, or even break through a wall with a high enough result. -2 item penalty without a crowbar.",
+  "resultats": {
+   "reussite_critique": "It opens, without damaging anything.",
+   "reussite": "It opens, but the object is broken (or only damaged if it is very sturdy).",
+   "echec_critique": "It jams: -2 circumstance penalty to later attempts."
+  }
+ },
+ "Gather Information": {
+  "nom": "Gather Information",
+  "texte": "Exploration: you canvass markets and taverns for information about a person or subject, usually in 2 hours. Diplomacy check; the GM sets the DC, the time and what a little coin can buy.",
+  "resultats": {
+   "reussite": "You gather information; the GM decides what.",
+   "echec_critique": "You collect false information."
+  }
+ },
+ "Grab an Edge": {
+  "nom": "Grab an Edge",
+  "texte": "Reaction when you fall from an edge or handhold, if your hands aren't tied: Acrobatics or Reflex, your choice, usually against the Climb DC. Once you hold on, you can climb back up.",
+  "resultats": {
+   "reussite_critique": "You catch hold, even without a free hand (while holding an item); the distance already fallen counts as 30 feet less for damage.",
+   "reussite": "With a free hand, you catch hold; the distance already fallen counts as 20 feet less. Without a free hand, you keep falling.",
+   "echec_critique": "You keep falling; after falling 20 feet or more, 10 extra bludgeoning damage for every 20 feet."
+  }
+ },
+ "Grapple": {
+  "nom": "Grapple",
+  "texte": "One free hand, target no more than one size larger than you: Athletics check against its Fortitude DC. No free hand needed if you are already grabbing or restraining it.",
+  "resultats": {
+   "reussite_critique": "The target is restrained until the end of your next turn, unless you move or it Escapes.",
+   "reussite": "The target is grabbed until the end of your next turn, unless you move or it Escapes.",
+   "echec": "Failed; if you were already holding it, it is released.",
+   "echec_critique": "If you were holding it, it gets free; it can also grab you or knock you prone."
+  }
+ },
+ "Hide": {
+  "nom": "Hide",
+  "texte": "Behind cover or while concealed, the GM rolls your Stealth in secret against the Perception DC of each creature observing you. +2 circumstance bonus with cover, +4 with greater cover.",
+  "resultats": {
+   "reussite": "You become hidden instead of observed (or stay hidden). It ends if you lose cover, or if you do anything other than Hide, Sneak or Step; a Strike finds its target off-guard, then you are observed."
+  }
+ },
+ "High Jump": {
+  "nom": "High Jump",
+  "texte": "You Stride, then attempt a DC 30 Athletics check (the GM can adjust it). If you moved less than 10 feet, it is an automatic failure.",
+  "resultats": {
+   "reussite_critique": "Leap 8 feet up and 10 feet forward.",
+   "reussite": "Leap 5 feet up and 5 feet forward.",
+   "echec": "You make a normal Leap.",
+   "echec_critique": "You fall prone in your space."
+  }
+ },
+ "Hustle": {
+  "nom": "Hustle",
+  "texte": "Exploration: you travel at double speed for a number of minutes equal to your Constitution modifier x 10 (at least 10 minutes). In a group, the lowest modifier applies."
+ },
+ "Identify Alchemy": {
+  "nom": "Identify Alchemy",
+  "texte": "Exploration: 10 minutes of tests with alchemist's tools (Crafting check) to learn what an alchemical item is. An interruption means starting over.",
+  "resultats": {
+   "reussite": "You know what it is and how to activate it.",
+   "echec": "You can't tell, but you can try again.",
+   "echec_critique": "You mistake it for another item, of the GM's choice."
+  }
+ },
+ "Identify Magic": {
+  "nom": "Identify Magic",
+  "texte": "Exploration: 10 minutes to figure out an item, location or effect you know is magical (Arcana, Nature, Occultism or Religion depending on the tradition). The GM sets the DC, higher for a curse or an obscure subject; an interruption means starting over.",
+  "resultats": {
+   "reussite_critique": "You learn everything: its name, what it does, how to activate it and whether it is cursed.",
+   "reussite": "Item or location: what it does and how to activate it; ongoing effect: its name and what it does. No new attempt to aim for a better result.",
+   "echec": "You learn nothing and can't try again for 1 day.",
+   "echec_critique": "You mistake it for something else, of the GM's choice."
+  }
+ },
+ "Impersonate": {
+  "nom": "Impersonate",
+  "texte": "Exploration: 10 minutes and a disguise kit to pass yourself off as someone else. People see through you only by Seeking (Perception against your Deception DC); if you talk to someone, the GM rolls your Deception in secret against their Perception DC.",
+  "resultats": {
+   "reussite": "They take you for the person you imitate; a change in behavior may require a new check.",
+   "echec": "They can tell you aren't who you claim to be.",
+   "echec_critique": "They see through the ruse and recognize you if they know you."
+  }
+ },
+ "Interact": {
+  "nom": "Interact",
+  "texte": "With your hand, you handle an object or the terrain: pick up an object set down or stowed, draw a weapon, swap a held item, open a door... A check is rarely needed."
+ },
+ "Investigate": {
+  "nom": "Investigate",
+  "texte": "Exploration at half speed: you use Recall Knowledge as a secret check to notice clues along the way, with any skill that allows it if the GM finds it relevant."
+ },
+ "Leap": {
+  "nom": "Leap",
+  "texte": "Short jump. Horizontal: 10 feet if your Speed is at least 15 feet, 15 feet if it is at least 30 feet (impossible below 15 feet). Vertical: 3 feet up and 5 feet forward, onto a higher surface. Beyond that, you must High Jump or Long Jump."
+ },
+ "Learn a Spell": {
+  "nom": "Learn a Spell",
+  "texte": "Exploration, for a spellcaster: you learn a spell of your tradition from someone who knows it or from a written source, in 1 hour per rank, with materials to pay for. Check with your tradition's skill (Arcana, Nature, Occultism or Religion); usual prices and DCs: rank 1 or cantrip 2 gp DC 15, rank 2 6 gp DC 18, rank 3 16 gp DC 20, rank 4 36 gp DC 23, rank 5 70 gp DC 26, higher for an uncommon or rare spell.",
+  "resultats": {
+   "reussite_critique": "You learn the spell for half the materials.",
+   "reussite": "You learn the spell and spend the materials.",
+   "echec": "Failed; materials kept, new attempt at your next level.",
+   "echec_critique": "As a failure, but half the materials are lost."
+  }
+ },
+ "Lie": {
+  "nom": "Lie",
+  "texte": "At least 1 round of talking: a single Deception check against the Perception DC of each person to deceive; the GM can give them a circumstance bonus if the lie is outrageous. Later, a victim who finds evidence can Sense Motive against your Deception DC.",
+  "resultats": {
+   "reussite": "The target believes you.",
+   "echec": "It doesn't believe you, gains +4 circumstance bonus against your lies until the end of the conversation and will be wary of you."
+  }
+ },
+ "Long Jump": {
+  "nom": "Long Jump",
+  "texte": "You Stride, then attempt a DC 15 Athletics check (the GM can adjust it) to jump in the same direction. If you moved less than 10 feet, it is an automatic failure.",
+  "resultats": {
+   "reussite": "You leap a number of feet equal to the result rounded down to a multiple of 5 (23 gives 20 feet), no farther than your land Speed.",
+   "echec": "You make a normal horizontal Leap.",
+   "echec_critique": "Normal horizontal Leap, then you fall prone."
+  }
+ },
+ "Make an Impression": {
+  "nom": "Make an Impression",
+  "texte": "Exploration: at least 1 minute of friendly conversation, then a Diplomacy check against the Will DC of one target (or up to five, with a -2 penalty). The effect usually lasts only for the length of the exchange.",
+  "resultats": {
+   "reussite_critique": "Its attitude toward you improves by two steps.",
+   "reussite": "Its attitude toward you improves by one step.",
+   "echec_critique": "Its attitude toward you worsens by one step."
+  }
+ },
+ "Maneuver in Flight": {
+  "nom": "Maneuver in Flight",
+  "texte": "With a fly Speed, Acrobatics check for a tricky move (steep climb, flying into the wind, reversing direction...). The GM says what is possible.",
+  "resultats": {
+   "reussite": "The maneuver succeeds.",
+   "echec": "It fails: you don't move or suffer a fitting setback, of the GM's choice.",
+   "echec_critique": "As a failure, but worse."
+  }
+ },
+ "Mount": {
+  "nom": "Mount",
+  "texte": "Adjacent to a willing creature at least one size larger, you climb onto its back. If you are already mounted, this action lets you dismount into an adjacent square."
+ },
+ "Palm an Object": {
+  "nom": "Palm an Object",
+  "texte": "You discreetly pick up a small unattended object (usually of negligible Bulk): a single Thievery check against the Perception DC of each creature observing you.",
+  "resultats": {
+   "reussite": "It notices nothing.",
+   "echec": "It sees you do it."
+  }
+ },
+ "Perform": {
+  "nom": "Perform",
+  "texte": "A short act (a song, a dance, a few jokes) to show off your talent: Performance check. Rarely decisive alone, it can change the DC of your later Diplomacy checks with that audience, or even its attitude.",
+  "resultats": {
+   "reussite_critique": "The audience is won over and will talk about you.",
+   "reussite": "The audience appreciates your talent.",
+   "echec": "The act falls flat.",
+   "echec_critique": "You come across as incompetent."
+  }
+ },
+ "Pick a Lock": {
+  "nom": "Pick a Lock",
+  "texte": "With thieves' toolkit, Thievery check against the lock's DC; good locks require several successes. Without tools, the GM can allow improvised picks, counting as shoddy tools.",
+  "resultats": {
+   "reussite_critique": "Open (or 2 successes if several are needed), with no trace at all.",
+   "reussite": "Open (or 1 success if several are needed); a careful look reveals the tampering.",
+   "echec_critique": "Your tools break and the lock is left with obvious marks; you must Repair them or buy new picks (3 sp, 3 gp for an infiltrator's toolkit)."
+  }
+ },
+ "Point Out": {
+  "nom": "Point Out",
+  "texte": "With a gesture and a call, you point out a creature you detect but your allies don't: it becomes hidden to them instead of undetected. They must see you; if they can't hear or understand you, a Perception check against its Stealth DC keeps them from mislocating it."
+ },
+ "Raise a Shield": {
+  "nom": "Raise a Shield",
+  "texte": "With a shield in hand, you gain its circumstance bonus to AC until the start of your next turn."
+ },
+ "Ready": {
+  "nom": "Ready",
+  "texte": "You choose an action (or a free action without a trigger) and a trigger, then your turn ends. If the trigger occurs before your next turn, you take the action as a reaction, if you still meet its requirements. A readied attack keeps the multiple attack penalty you had."
+ },
+ "Recall Knowledge": {
+  "nom": "Recall Knowledge",
+  "texte": "You propose a skill and ask the GM a question; the GM sets the DC; you can back out before rolling if you don't like the options. The check is secret.",
+  "resultats": {
+   "reussite_critique": "Correct answer, with an extra detail or a second question.",
+   "reussite": "Correct answer.",
+   "echec_critique": "Wrong answer (or none, at the GM's choice)."
+  }
+ },
+ "Release": {
+  "nom": "Release",
+  "texte": "Free action: you let go of what you are holding, or remove one hand from your weapon. Unlike other manipulate actions, it doesn't trigger reactions."
+ },
+ "Repair": {
+  "nom": "Repair",
+  "texte": "Exploration: 10 minutes, with both hands and a repair toolkit, on a damaged item resting on a stable surface. Crafting check, DC close to that for crafting it; a destroyed item can't be repaired.",
+  "resultats": {
+   "reussite_critique": "The item regains 10 HP + 10 per Crafting rank (20 trained, 30 expert, 40 master, 50 legendary).",
+   "reussite": "The item regains 5 HP + 5 per rank (10 trained, 15 expert, 20 master, 25 legendary).",
+   "echec_critique": "You deal 2d6 damage to the item, reduced by its Hardness."
+  }
+ },
+ "Repeat a Spell": {
+  "nom": "Repeat a Spell",
+  "texte": "Exploration at half speed: you cast the same spell over and over (usually a cantrip of 2 actions or fewer) so it is active if a fight breaks out. A spell that requires complex choices may make you fatigued."
+ },
+ "Reposition": {
+  "nom": "Reposition",
+  "texte": "One free hand (or the target already grabbed or restrained by you), target no more than one size larger than you: Athletics check against its Fortitude DC.",
+  "resultats": {
+   "reussite_critique": "You move it up to 10 feet, without taking it out of your reach or pushing it into an obstacle.",
+   "reussite": "You move it 5 feet, without taking it out of your reach or pushing it into an obstacle.",
+   "echec_critique": "It can move you 5 feet instead."
+  }
+ },
+ "Request": {
+  "nom": "Request",
+  "texte": "You ask a friendly or helpful creature for something, in terms it can accept; the GM sets the DC (Diplomacy) by difficulty. Some requests are refused no matter what.",
+  "resultats": {
+   "reussite_critique": "It agrees with no strings attached.",
+   "reussite": "It agrees, perhaps with conditions or changes.",
+   "echec": "It refuses, but sometimes offers a less extreme alternative.",
+   "echec_critique": "It refuses and its attitude toward you worsens by one step."
+  }
+ },
+ "Scout": {
+  "nom": "Scout",
+  "texte": "Exploration at half speed: you range ahead of and behind the group to watch for danger. At the start of the next encounter, the whole group gains +1 circumstance bonus to initiative."
+ },
+ "Search": {
+  "nom": "Search",
+  "texte": "Exploration at half speed: you Seek secret doors, traps and hidden objects. To cover everything, no more than 300 feet per minute (150 feet to spot everything before walking into it). Near a secret, the GM rolls a free secret check to Seek for you."
+ },
+ "Seek": {
+  "nom": "Seek",
+  "texte": "You scan an area (usually 30 feet at most): the GM makes a secret Perception check against the Stealth DC of hidden or undetected creatures, and against the DC of each concealed object. An imprecise sense or an effect such as invisibility can leave the creature merely hidden.",
+  "resultats": {
+   "reussite_critique": "Hidden or undetected creatures become observed; you locate the objects.",
+   "reussite": "An undetected creature becomes hidden, a hidden creature becomes observed; you locate an object or get a clue."
+  }
+ },
+ "Sense Direction": {
+  "nom": "Sense Direction",
+  "texte": "Exploration: using the sun, the stars, the land or the animals, Survival check, usually once per day; the GM sets the DC. -2 item penalty without a compass.",
+  "resultats": {
+   "reussite_critique": "You know exactly where you are and where the cardinal directions are.",
+   "reussite": "You don't get lost and can guess the cardinal directions."
+  }
+ },
+ "Sense Motive": {
+  "nom": "Sense Motive",
+  "texte": "You watch a creature to tell whether it is lying or acting oddly: the GM makes a secret Perception check against its Deception DC (or the DC of a mental spell affecting it). No new attempt on it without a significant change.",
+  "resultats": {
+   "reussite_critique": "You see through to its true intentions and sense any mental magic on it.",
+   "reussite": "You know whether its behavior is normal, without knowing its intentions.",
+   "echec": "You believe what a liar wants you to believe; if it is sincere, it seems normal to you.",
+   "echec_critique": "You misjudge its intentions."
+  }
+ },
+ "Shove": {
+  "nom": "Shove",
+  "texte": "One free hand, target no more than one size larger than you: Athletics check against its Fortitude DC.",
+  "resultats": {
+   "reussite_critique": "You push it back up to 10 feet; you can follow it by Striding the same distance, in the same direction.",
+   "reussite": "You push it back 5 feet; you can follow it the same way.",
+   "echec_critique": "You lose your balance and fall prone."
+  }
+ },
+ "Sneak": {
+  "nom": "Sneak",
+  "texte": "You move at half your Speed (on foot, or burrowing, climbing, flying or swimming). At the end, the GM rolls your Stealth in secret against the Perception DC of each creature you were hidden from or undetected by; +2 with cover the whole way, +4 with greater cover. Without cover or concealment at the end, you are automatically observed.",
+  "resultats": {
+   "reussite": "You stay undetected. It ends as soon as you do anything other than Hide, Sneak or Step; speaking or making noise makes you merely hidden.",
+   "echec": "A noise gives you away: you are hidden during and after the movement.",
+   "echec_critique": "Spotted: you are observed (merely hidden if you are invisible)."
+  }
+ },
+ "Squeeze": {
+  "nom": "Squeeze",
+  "texte": "Exploration: Acrobatics check to get through a space barely wide enough for you (shoulders: trained; head: master).",
+  "resultats": {
+   "reussite_critique": "You get through at 1 minute per 10 feet.",
+   "reussite": "You get through at 1 minute per 5 feet.",
+   "echec_critique": "You get stuck; each minute, a new check at the same DC frees you, except on a critical failure."
+  }
+ },
+ "Stand": {
+  "nom": "Stand",
+  "texte": "You stand up and are no longer prone."
+ },
+ "Steal": {
+  "nom": "Steal",
+  "texte": "With one free hand, you take a small object (usually of negligible Bulk) from a creature: Thievery check against its Perception DC, +5 if the object is in a pocket or held; automatic failure if it is in combat or on guard. Other witnesses may also need to be fooled.",
+  "resultats": {
+   "reussite": "You take the object without the owner or witness noticing.",
+   "echec": "The owner or a witness catches you; the GM decides their reaction."
+  }
+ },
+ "Step": {
+  "nom": "Step",
+  "texte": "With a Speed of at least 10 feet, you move 5 feet without triggering reactions (such as Reactive Strike). Impossible in difficult terrain, and only with your land Speed."
+ },
+ "Stride": {
+  "nom": "Stride",
+  "texte": "You move up to your Speed."
+ },
+ "Strike": {
+  "nom": "Strike",
+  "texte": "With a weapon or unarmed, you attack a creature within your reach (melee) or in range (ranged): attack roll against its AC. Later attacks in the same turn take the multiple attack penalty (-5 then -10, or -4 then -8 with an agile weapon).",
+  "resultats": {
+   "reussite_critique": "You deal double damage.",
+   "reussite": "You deal the weapon's or attack's damage."
+  }
+ },
+ "Subsist": {
+  "nom": "Subsist",
+  "texte": "Downtime: you find food and shelter, in the wild (Survival) or in a city (Society), against a DC the GM sets by location. Possible after 8 hours or less of exploration, but with a -5 penalty.",
+  "resultats": {
+   "reussite_critique": "Subsistence living for you and one other creature, or a comfortable living for you alone.",
+   "reussite": "Subsistence living: food and basic shelter.",
+   "echec": "Exposed and poorly fed, you are fatigued until you find a living.",
+   "echec_critique": "Trouble: -2 circumstance penalty to Subsist for 1 week, and nothing to eat; without supplies, hunger and thirst threaten."
+  }
+ },
+ "Sustain": {
+  "nom": "Sustain",
+  "texte": "You extend one of your sustained effects until the end of your next turn (only once per turn), or gain the bonus it provides. With no stated duration, you can sustain it for 10 minutes at most. If the action is disrupted, the effect ends."
+ },
+ "Sustain an Effect": {
+  "nom": "Sustain an Effect",
+  "texte": "Exploration at half speed: you sustain an effect continuously, usually for 10 minutes at most. An effect that requires complex choices may make you fatigued."
+ },
+ "Swim": {
+  "nom": "Swim",
+  "texte": "Athletics check to move up to 10 feet through water; in calm water, it is usually an automatic critical success. With a land Speed of 40 feet or more, +5 feet for every 20 feet above 20 feet. If you end your turn in water without having succeeded at Swimming, you sink 10 feet or the current carries you away (unless your last action was entering it).",
+  "resultats": {
+   "reussite_critique": "You move, 5 feet farther than the maximum distance.",
+   "reussite": "You move.",
+   "echec_critique": "You make no progress; if holding your breath, you lose 1 round of air."
+  }
+ },
+ "Take Cover": {
+  "nom": "Take Cover",
+  "texte": "With cover, next to an obstacle or while prone: standard cover becomes greater cover (+4 circumstance bonus to AC, to Reflex against areas and to Stealth to Hide), otherwise you gain standard cover (+2). While prone, you have greater cover against ranged attacks. It lasts until you move, attack, fall unconscious or end it (free action)."
+ },
+ "Track": {
+  "nom": "Track",
+  "texte": "Exploration at half speed: Survival check at the start, then every hour and at each significant change in the trail; the DC depends on how fresh it is, the weather and the ground. In an encounter, it is a single action.",
+  "resultats": {
+   "reussite": "You find the trail or keep following it.",
+   "echec": "You lose it; new attempt possible after 1 hour.",
+   "echec_critique": "You lose it; no new attempt for 24 hours."
+  }
+ },
+ "Treat Disease": {
+  "nom": "Treat Disease",
+  "texte": "Downtime, with a healer's toolkit: at least 8 hours at a patient's bedside, then a Medicine check against the disease's DC. No new attempt until their next save against it.",
+  "resultats": {
+   "reussite_critique": "+4 circumstance bonus to their next save against the disease.",
+   "reussite": "+2 circumstance bonus to their next save against the disease.",
+   "echec_critique": "-2 circumstance penalty to their next save against the disease."
+  }
+ },
+ "Treat Poison": {
+  "nom": "Treat Poison",
+  "texte": "With a healer's toolkit, Medicine check against the poison's DC. No new attempt until the patient's next save against that poison.",
+  "resultats": {
+   "reussite_critique": "+4 circumstance bonus to their next save against the poison.",
+   "reussite": "+2 circumstance bonus to their next save against the poison.",
+   "echec_critique": "-2 circumstance penalty to their next save against the poison."
+  }
+ },
+ "Treat Wounds": {
+  "nom": "Treat Wounds",
+  "texte": "Exploration: 10 minutes with a healer's toolkit on a living creature (yourself included). Medicine DC 15; if you want, expert DC 20 for +10 HP, master DC 30 for +30, legendary DC 40 for +50. The patient is then immune for 1 hour; treated for a whole hour, they regain double.",
+  "resultats": {
+   "reussite_critique": "The patient regains 4d8 HP (+ the chosen DC's bonus) and is no longer wounded.",
+   "reussite": "The patient regains 2d8 HP (+ the chosen DC's bonus) and is no longer wounded.",
+   "echec_critique": "The patient takes 1d8 damage."
+  }
+ },
+ "Trip": {
+  "nom": "Trip",
+  "texte": "One free hand, target no more than one size larger than you: Athletics check against its Reflex DC.",
+  "resultats": {
+   "reussite_critique": "It falls prone and takes 1d6 bludgeoning damage.",
+   "reussite": "It falls prone.",
+   "echec_critique": "You lose your balance and fall prone."
+  }
+ },
+ "Tumble Through": {
+  "nom": "Tumble Through",
+  "texte": "You Stride (or Climb, Fly, Swim) and can move through an enemy's space: Acrobatics check against its Reflex DC when you enter it.",
+  "resultats": {
+   "reussite": "You get through; its squares count as difficult terrain. If you lack the Speed to get out, it is as a failure.",
+   "echec": "Your movement stops and triggers reactions as if you were leaving your starting square."
+  }
+ }
+}

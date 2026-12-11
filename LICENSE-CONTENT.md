@@ -16,5 +16,6 @@ adaptations under the same licence. Commercial use needs the maintainer's writte
 The code is under the GNU AGPL v3 (`LICENSE`).
 For a commercial licence of the code or the content, contact the maintainer by opening an issue: https://github.com/HAL-XP/halxp-voice-gamemaster/issues
 
-Not covered: the rules content of the SRD 5.2.1 (Creative Commons Attribution 4.0, see `NOTICE.md`), the code (GNU AGPL v3,
+Not covered: the rules content of the SRD 5.2.1 (Creative Commons Attribution 4.0, see `NOTICE.md`), the Pathfinder rules data
+(`data/pf2/`, ORC License, see the ORC Notice in `NOTICE.md`), the code (GNU AGPL v3,
 see `LICENSE`), and third-party files under their own licences (fonts, three.js).

@@ -1,0 +1,368 @@
+{
+ "Acolyte": {
+  "nom": "Acolyte",
+  "texte": "Raised in a monastery or cloister, you still carry the lessons of your faith deep inside, whether you serve it or have left it. Ability boosts: Intelligence or Wisdom, plus one free ability boost. Trained in Religion and Scribing Lore. Skill feat: Student of the Canon.",
+  "competences": [
+   "Religion",
+   "Scribing Lore"
+  ],
+  "don": "Student of the Canon"
+ },
+ "Acrobat": {
+  "nom": "Acrobat",
+  "texte": "A circus or street performer, you earned your living with leaps and tumbles before seeking adventure. Ability boosts: Strength or Dexterity, plus one free ability boost. Trained in Acrobatics and Circus Lore. Skill feat: Steady Balance.",
+  "competences": [
+   "Acrobatics",
+   "Circus Lore"
+  ],
+  "don": "Steady Balance"
+ },
+ "Animal Whisperer": {
+  "nom": "Animal Whisperer",
+  "texte": "A natural bond with animals, which you tame and train as you meet them. Ability boosts: Wisdom or Charisma, plus one free ability boost. Trained in Nature and a Lore for a terrain inhabited by animals you like (Plains Lore, Swamp Lore...). Skill feat: Train Animal.",
+  "competences": [
+   "Nature",
+   "Lore for a terrain inhabited by animals you like (Plains Lore, Swamp Lore...)"
+  ],
+  "don": "Train Animal"
+ },
+ "Artisan": {
+  "nom": "Artisan",
+  "texte": "An apprentice smith, tailor or carpenter, you learned a manual trade through long hours in the workshop. Ability boosts: Strength or Intelligence, plus one free ability boost. Trained in Crafting and Guild Lore. Skill feat: Specialty Crafting.",
+  "competences": [
+   "Crafting",
+   "Guild Lore"
+  ],
+  "don": "Specialty Crafting"
+ },
+ "Artist": {
+  "nom": "Artist",
+  "texte": "Art is your great passion, and adventure is a source of inspiration or a way to survive while waiting for fame. Ability boosts: Dexterity or Charisma, plus one free ability boost. Trained in Crafting and Art Lore. Skill feat: Specialty Crafting.",
+  "competences": [
+   "Crafting",
+   "Art Lore"
+  ],
+  "don": "Specialty Crafting"
+ },
+ "Bandit": {
+  "nom": "Bandit",
+  "texte": "You robbed travelers on country roads before a life of adventure caught up with you. Ability boosts: Dexterity or Charisma, plus one free ability boost. Trained in Intimidation and a Lore for the terrain you worked in (Desert Lore, Plains Lore...). Skill feat: Group Coercion.",
+  "competences": [
+   "Intimidation",
+   "Lore for the terrain you worked in (Desert Lore, Plains Lore...)"
+  ],
+  "don": "Group Coercion"
+ },
+ "Barkeep": {
+  "nom": "Barkeep",
+  "texte": "Behind a bar, you learned to roll barrels, hold your liquor and liven up a room. Ability boosts: Constitution or Charisma, plus one free ability boost. Trained in Diplomacy and Alcohol Lore. Skill feat: Hobnobber.",
+  "competences": [
+   "Diplomacy",
+   "Alcohol Lore"
+  ],
+  "don": "Hobnobber"
+ },
+ "Barrister": {
+  "nom": "Barrister",
+  "texte": "Law codes, strict mentors and court hearings made you someone who can argue a case and knows the local laws. Ability boosts: Intelligence or Charisma, plus one free ability boost. Trained in Diplomacy and Legal Lore. Skill feat: Group Impression.",
+  "competences": [
+   "Diplomacy",
+   "Legal Lore"
+  ],
+  "don": "Group Impression"
+ },
+ "Bounty Hunter": {
+  "nom": "Bounty Hunter",
+  "texte": "Hunting outlaws filled your purse, and those tracking methods serve adventure just as well. Ability boosts: Strength or Wisdom, plus one free ability boost. Trained in Survival and Legal Lore. Skill feat: Experienced Tracker.",
+  "competences": [
+   "Survival",
+   "Legal Lore"
+  ],
+  "don": "Experienced Tracker"
+ },
+ "Charlatan": {
+  "nom": "Charlatan",
+  "texte": "From town to town, you sold fake remedies and false promises, and playing the hero may be your next con. Ability boosts: Intelligence or Charisma, plus one free ability boost. Trained in Deception and Underworld Lore. Skill feat: Charming Liar.",
+  "competences": [
+   "Deception",
+   "Underworld Lore"
+  ],
+  "don": "Charming Liar"
+ },
+ "Cook": {
+  "nom": "Cook",
+  "texte": "Raised in the kitchens of an inn, you became an excellent cook there before wanting to see the world. Ability boosts: Constitution or Intelligence, plus one free ability boost. Trained in Survival and Cooking Lore. Skill feat: Seasoned.",
+  "competences": [
+   "Survival",
+   "Cooking Lore"
+  ],
+  "don": "Seasoned"
+ },
+ "Criminal": {
+  "nom": "Criminal",
+  "texte": "Alone or in a gang, you lived by crime, and adventure offers redemption, escape or better loot. Ability boosts: Dexterity or Intelligence, plus one free ability boost. Trained in Stealth and Underworld Lore. Skill feat: Experienced Smuggler.",
+  "competences": [
+   "Stealth",
+   "Underworld Lore"
+  ],
+  "don": "Experienced Smuggler"
+ },
+ "Cultist": {
+  "nom": "Cultist",
+  "texte": "You belong, or once belonged, to a cult with strange rites, whose goals you serve or which you seek to escape. Ability boosts: Intelligence or Charisma, plus one free ability boost. Trained in Occultism and a Lore related to your deity or cult. Skill feat: Schooled in Secrets.",
+  "competences": [
+   "Occultism",
+   "Lore related to your deity or cult"
+  ],
+  "don": "Schooled in Secrets"
+ },
+ "Detective": {
+  "nom": "Detective",
+  "texte": "An inspector or private investigator, you solved crimes, and an old case may have set off your adventuring. Ability boosts: Intelligence or Wisdom, plus one free ability boost. Trained in Society and Underworld Lore. Skill feat: Streetwise.",
+  "competences": [
+   "Society",
+   "Underworld Lore"
+  ],
+  "don": "Streetwise"
+ },
+ "Emissary": {
+  "nom": "Emissary",
+  "texte": "A diplomat or messenger, you traveled many lands to forge alliances. Ability boosts: Intelligence or Charisma, plus one free ability boost. Trained in Society and a Lore for a city you have often visited. Skill feat: Multilingual.",
+  "competences": [
+   "Society",
+   "Lore for a city you have often visited"
+  ],
+  "don": "Multilingual"
+ },
+ "Entertainer": {
+  "nom": "Entertainer",
+  "texte": "An actor, dancer, musician or street illusionist, you learned to captivate crowds. Ability boosts: Dexterity or Charisma, plus one free ability boost. Trained in Performance and Theater Lore. Skill feat: Fascinating Performance.",
+  "competences": [
+   "Performance",
+   "Theater Lore"
+  ],
+  "don": "Fascinating Performance"
+ },
+ "Farmhand": {
+  "nom": "Farmhand",
+  "texte": "A strong back and a feel for the seasons: you worked the land until the day adventure won out. Ability boosts: Constitution or Wisdom, plus one free ability boost. Trained in Athletics and Farming Lore. Skill feat: Assurance (Athletics).",
+  "competences": [
+   "Athletics",
+   "Farming Lore"
+  ],
+  "don": "Assurance"
+ },
+ "Field Medic": {
+  "nom": "Field Medic",
+  "texte": "In the thick of battle, you tended the wounded and learned the logistics of armies. Ability boosts: Constitution or Wisdom, plus one free ability boost. Trained in Medicine and Warfare Lore. Skill feat: Battle Medicine.",
+  "competences": [
+   "Medicine",
+   "Warfare Lore"
+  ],
+  "don": "Battle Medicine"
+ },
+ "Fortune Teller": {
+  "nom": "Fortune Teller",
+  "texte": "Cards, palm lines or tea leaves: you read the future, and this gift touches occult mysteries. Ability boosts: Intelligence or Charisma, plus one free ability boost. Trained in Occultism and Fortune-Telling Lore. Skill feat: Oddity Identification.",
+  "competences": [
+   "Occultism",
+   "Fortune-Telling Lore"
+  ],
+  "don": "Oddity Identification"
+ },
+ "Gambler": {
+  "nom": "Gambler",
+  "texte": "The thrill of winning made you a regular at games of chance, for better or worse. Ability boosts: Dexterity or Charisma, plus one free ability boost. Trained in Deception and Games Lore. Skill feat: Lie to Me.",
+  "competences": [
+   "Deception",
+   "Games Lore"
+  ],
+  "don": "Lie to Me"
+ },
+ "Gladiator": {
+  "nom": "Gladiator",
+  "texte": "The bloody fights of the arena taught you to fight and to rouse a crowd, before you left or escaped. Ability boosts: Strength or Charisma, plus one free ability boost. Trained in Performance and Gladiatorial Lore. Skill feat: Impressive Performance.",
+  "competences": [
+   "Performance",
+   "Gladiatorial Lore"
+  ],
+  "don": "Impressive Performance"
+ },
+ "Guard": {
+  "nom": "Guard",
+  "texte": "Serving in the guard, out of duty or for the pay, you learned to make a reluctant suspect talk. Ability boosts: Strength or Charisma, plus one free ability boost. Trained in Intimidation and Legal Lore or Warfare Lore. Skill feat: Quick Coercion.",
+  "competences": [
+   "Intimidation",
+   "Legal Lore or Warfare Lore"
+  ],
+  "don": "Quick Coercion"
+ },
+ "Herbalist": {
+  "nom": "Herbalist",
+  "texte": "A trained apothecary or village healer, you know the virtues of plants and the art of preparing them. Ability boosts: Constitution or Wisdom, plus one free ability boost. Trained in Nature and Herbalism Lore. Skill feat: Natural Medicine.",
+  "competences": [
+   "Nature",
+   "Herbalism Lore"
+  ],
+  "don": "Natural Medicine"
+ },
+ "Hermit": {
+  "nom": "Hermit",
+  "texte": "In a cave, an oasis or a secluded manor, you lived alone for a long time and remain a little rough around the edges. Ability boosts: Constitution or Intelligence, plus one free ability boost. Trained in your choice of Nature or Occultism, and in a Lore for the terrain of your hermitage (Cave Lore, Desert Lore...). Skill feat: Dubious Knowledge.",
+  "competences": [
+   "Nature",
+   "Occultism",
+   "Lore for the terrain of your hermitage (Cave Lore, Desert Lore...)"
+  ],
+  "don": "Dubious Knowledge"
+ },
+ "Hunter": {
+  "nom": "Hunter",
+  "texte": "You stalked game, skinned it and cooked it, skills that are very useful far from towns. Ability boosts: Dexterity or Wisdom, plus one free ability boost. Trained in Survival and Tanning Lore. Skill feat: Survey Wildlife.",
+  "competences": [
+   "Survival",
+   "Tanning Lore"
+  ],
+  "don": "Survey Wildlife"
+ },
+ "Laborer": {
+  "nom": "Laborer",
+  "texte": "Years of grueling physical work forged a body that can take a beating. Ability boosts: Strength or Constitution, plus one free ability boost. Trained in Athletics and Labor Lore. Skill feat: Hefty Hauler.",
+  "competences": [
+   "Athletics",
+   "Labor Lore"
+  ],
+  "don": "Hefty Hauler"
+ },
+ "Martial Disciple": {
+  "nom": "Martial Disciple",
+  "texte": "Monastery, military academy or mercenary company: relentless training made you a true combatant. Ability boosts: Strength or Dexterity, plus one free ability boost. Trained in your choice of Acrobatics or Athletics, and in Warfare Lore. Skill feat: Cat Fall with Acrobatics, or Quick Jump with Athletics.",
+  "competences": [
+   "Acrobatics",
+   "Athletics",
+   "Warfare Lore"
+  ],
+  "don": "Cat Fall or Quick Jump"
+ },
+ "Merchant": {
+  "nom": "Merchant",
+  "texte": "Shop, stall or caravan, you learned to haggle, and a good deal on armor can save a life. Ability boosts: Intelligence or Charisma, plus one free ability boost. Trained in Diplomacy and Mercantile Lore. Skill feat: Bargain Hunter.",
+  "competences": [
+   "Diplomacy",
+   "Mercantile Lore"
+  ],
+  "don": "Bargain Hunter"
+ },
+ "Miner": {
+  "nom": "Miner",
+  "texte": "You tore ore from the depths; if you go back down, this time it will be with a real weapon. Ability boosts: Strength or Wisdom, plus one free ability boost. Trained in Survival and Mining Lore. Skill feat: Terrain Expertise (underground).",
+  "competences": [
+   "Survival",
+   "Mining Lore"
+  ],
+  "don": "Terrain Expertise"
+ },
+ "Noble": {
+  "nom": "Noble",
+  "texte": "Born into nobility, you know that this rank is made of obligations and intrigue, traded for the open road. Ability boosts: Intelligence or Charisma, plus one free ability boost. Trained in Society and Genealogy Lore or Heraldry Lore. Skill feat: Courtly Graces.",
+  "competences": [
+   "Society",
+   "Genealogy Lore or Heraldry Lore"
+  ],
+  "don": "Courtly Graces"
+ },
+ "Nomad": {
+  "nom": "Nomad",
+  "texte": "Always on the move, you learned to survive with little in unknown lands. Ability boosts: Constitution or Wisdom, plus one free ability boost. Trained in Survival and a Lore for a terrain you traveled (Desert Lore, Swamp Lore...). Skill feat: Assurance (Survival).",
+  "competences": [
+   "Survival",
+   "Lore for a terrain you traveled (Desert Lore, Swamp Lore...)"
+  ],
+  "don": "Assurance"
+ },
+ "Prisoner": {
+  "nom": "Prisoner",
+  "texte": "Locked up, guilty or not, or forced into servitude, you make the most of your regained freedom. Ability boosts: Strength or Constitution, plus one free ability boost. Trained in Stealth and Underworld Lore. Skill feat: Experienced Smuggler.",
+  "competences": [
+   "Stealth",
+   "Underworld Lore"
+  ],
+  "don": "Experienced Smuggler"
+ },
+ "Raised by Belief": {
+  "nom": "Raised by Belief",
+  "texte": "A childhood steeped in a faith or a philosophy, whether you stayed true to it or not. Ability boosts: your deity's divine attribute, plus one free ability boost. Trained in your deity's divine skill and a Lore related to your deity. Skill feat: Assurance (your deity's skill).",
+  "competences": [
+   "your deity's divine skill",
+   "Lore related to your deity"
+  ],
+  "don": "Assurance"
+ },
+ "Sailor": {
+  "nom": "Sailor",
+  "texte": "The call of the sea led you aboard a merchant ship, a warship, or among pirates. Ability boosts: Strength or Dexterity, plus one free ability boost. Trained in Athletics and Sailing Lore. Skill feat: Underwater Marauder.",
+  "competences": [
+   "Athletics",
+   "Sailing Lore"
+  ],
+  "don": "Underwater Marauder"
+ },
+ "Scholar": {
+  "nom": "Scholar",
+  "texte": "Hungry for knowledge, you read of so many wonders in books that you wanted to see them with your own eyes. Ability boosts: Intelligence or Wisdom, plus one free ability boost. Trained in your choice of Arcana, Nature, Occultism or Religion, and in Academia Lore. Skill feat: Assurance (chosen skill).",
+  "competences": [
+   "Arcana",
+   "Nature",
+   "Occultism",
+   "Religion",
+   "Academia Lore"
+  ],
+  "don": "Assurance"
+ },
+ "Scout": {
+  "nom": "Scout",
+  "texte": "The wilderness was your home: you found trails there and guided travelers. Ability boosts: Dexterity or Wisdom, plus one free ability boost. Trained in Survival and a Lore for a terrain you scouted (Forest Lore, Cavern Lore...). Skill feat: Forager.",
+  "competences": [
+   "Survival",
+   "Lore for a terrain you scouted (Forest Lore, Cavern Lore...)"
+  ],
+  "don": "Forager"
+ },
+ "Street Urchin": {
+  "nom": "Street Urchin",
+  "texte": "You survived by picking pockets in a big city, never knowing where your next meal would come from. Ability boosts: Dexterity or Constitution, plus one free ability boost. Trained in Thievery and a Lore for the city where you grew up. Skill feat: Pickpocket.",
+  "competences": [
+   "Thievery",
+   "Lore for the city where you grew up"
+  ],
+  "don": "Pickpocket"
+ },
+ "Teacher": {
+  "nom": "Teacher",
+  "texte": "You love passing on knowledge, and adventure lets you learn firsthand to teach better. Ability boosts: Intelligence or Wisdom, plus one free ability boost. Trained in your choice of Performance or Society, and in Academia Lore. Skill feat: Experienced Professional.",
+  "competences": [
+   "Performance",
+   "Society",
+   "Academia Lore"
+  ],
+  "don": "Experienced Professional"
+ },
+ "Tinker": {
+  "nom": "Tinker",
+  "texte": "Inventing little gadgets satisfies your thirst for problems to solve, even if some of them explode. Ability boosts: Dexterity or Intelligence, plus one free ability boost. Trained in Crafting and Engineering Lore. Skill feat: Specialty Crafting.",
+  "competences": [
+   "Crafting",
+   "Engineering Lore"
+  ],
+  "don": "Specialty Crafting"
+ },
+ "Warrior": {
+  "nom": "Warrior",
+  "texte": "A mercenary, defender of a nomadic people or militia member, you knew battle from a very young age. Ability boosts: Strength or Constitution, plus one free ability boost. Trained in Intimidation and Warfare Lore. Skill feat: Intimidating Glare.",
+  "competences": [
+   "Intimidation",
+   "Warfare Lore"
+  ],
+  "don": "Intimidating Glare"
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "Human": {
+  "nom": "Humain",
+  "texte": "Le peuple le plus répandu, ambitieux et adaptable, qu'on croise partout et qui réussit dans n'importe quelle voie. À la table : 8 points de vie, 7,5 m de vitesse, taille moyenne, deux primes libres et aucun défaut, plus une langue supplémentaire au choix en plus de son modificateur d'Intelligence.",
+  "langues": [
+   "commun"
+  ]
+ },
+ "Elf": {
+  "nom": "Elfe",
+  "texte": "Un peuple gracieux à la vie très longue, attaché aux forêts et aux arts de la magie, qui voit passer les siècles avec patience. À la table : 6 points de vie, 9 m de vitesse, taille moyenne, primes en Dextérité, Intelligence et une prime libre, défaut en Constitution, et vision nocturne.",
+  "langues": [
+   "commun",
+   "elfique"
+  ]
+ },
+ "Dwarf": {
+  "nom": "Nain",
+  "texte": "Un peuple trapu et tenace des montagnes et des profondeurs, fidèle à son clan, à la pierre et au travail bien fait. À la table : 10 points de vie, 6 m de vitesse, taille moyenne, primes en Constitution, Sagesse et une prime libre, défaut en Charisme, vision dans le noir, et une dague de clan reçue à la naissance, gratuite, qu'il serait honteux de vendre.",
+  "langues": [
+   "commun",
+   "nain"
+  ]
+ },
+ "Gnome": {
+  "nom": "Gnome",
+  "texte": "Un petit peuple curieux et haut en couleur, venu du monde des fées, qui a besoin de nouveauté pour ne pas se faner. À la table : 8 points de vie, 7,5 m de vitesse, petite taille, primes en Constitution, Charisme et une prime libre, défaut en Force, et vision nocturne.",
+  "langues": [
+   "commun",
+   "féerique",
+   "gnome"
+  ]
+ },
+ "Halfling": {
+  "nom": "Halfelin",
+  "texte": "Un petit peuple jovial et débrouillard, souvent installé parmi les autres, qui compte sur sa chance et son œil vif. À la table : 6 points de vie, 7,5 m de vitesse, petite taille, primes en Dextérité, Sagesse et une prime libre, défaut en Force, et Yeux perçants : +2 de circonstance pour Chercher une créature cachée ou non détectée à 9 m ou moins, et le test nu pour toucher une cible masquée passe à DD 3 (cachée : DD 9).",
+  "langues": [
+   "commun",
+   "halfelin"
+  ]
+ },
+ "Goblin": {
+  "nom": "Gobelin",
+  "texte": "Un petit peuple vif, bruyant et inventif, amoureux du feu et des chansons, qui se fait peu à peu sa place auprès des autres. À la table : 6 points de vie, 7,5 m de vitesse, petite taille, primes en Dextérité, Charisme et une prime libre, défaut en Sagesse, et vision dans le noir.",
+  "langues": [
+   "commun",
+   "gobelin"
+  ]
+ },
+ "Orc": {
+  "nom": "Orc",
+  "texte": "Un peuple robuste et fier, endurci par une existence rude, qui honore la force, l'endurance et les cicatrices. À la table : 10 points de vie, 7,5 m de vitesse, taille moyenne, deux primes libres et aucun défaut, et vision dans le noir.",
+  "langues": [
+   "commun",
+   "orque"
+  ]
+ }
+}

@@ -1,0 +1,1129 @@
+{
+ "Deadly Simplicity": {
+  "nom": "Deadly Simplicity",
+  "texte": "With your deity's favored weapon in hand, its weapon damage die increases by one step. If that weapon is an unarmed attack with a damage die smaller than d6, it becomes d6.",
+  "prerequis": "deity with a simple or unarmed attack favored weapon; trained with that weapon"
+ },
+ "Divine Castigation": {
+  "nom": "Divine Castigation",
+  "texte": "You can give your holy or unholy trait to your heal and harm spells. They then hurt creatures of the opposite trait, even ones they would not normally affect, dealing spirit damage.",
+  "prerequis": "holy or unholy trait"
+ },
+ "Domain Initiate": {
+  "nom": "Domain Initiate",
+  "texte": "You choose a domain of your deity and learn its domain spell, a focus spell. You gain a focus pool of 1 Focus Point (3 at most), regained by Refocusing for 10 minutes. You can take it several times, a different domain each time."
+ },
+ "Harming Hands": {
+  "nom": "Harming Hands",
+  "texte": "Your harm spell rolls d10s instead of d8s.",
+  "prerequis": "harmful font"
+ },
+ "Healing Hands": {
+  "nom": "Healing Hands",
+  "texte": "Your heal spell rolls d10s instead of d8s.",
+  "prerequis": "healing font"
+ },
+ "Premonition of Avoidance": {
+  "nom": "Premonition of Avoidance",
+  "texte": "Reaction, triggered when you are about to attempt a saving throw against a hazard: you gain a +2 circumstance bonus to that save."
+ },
+ "Reach Spell": {
+  "nom": "Reach Spell",
+  "texte": "1 action. If your next action is to cast a spell that has a range, that range increases by 30 feet; a touch spell gets a range of 30 feet."
+ },
+ "Cantrip Expansion": {
+  "nom": "Cantrip Expansion",
+  "texte": "Prepared caster: you prepare two more cantrips each day. Spontaneous caster: you add two cantrips from your list to your repertoire."
+ },
+ "Communal Healing": {
+  "nom": "Communal Healing",
+  "texte": "When your heal spell restores Hit Points to a single creature, another willing living creature within range also regains Hit Points equal to the spell's rank (it can be you)."
+ },
+ "Emblazon Armament": {
+  "nom": "Emblazon Armament",
+  "texte": "In 10 minutes, you engrave your deity's symbol on a weapon or shield for a year, and it then serves as a religious symbol. For followers of that deity: a shield gets a +1 status bonus to its Hardness, a weapon a +1 status bonus to damage rolls. A new emblem erases the old one."
+ },
+ "Panic the Dead": {
+  "nom": "Panic the Dead",
+  "texte": "When your heal spell damages undead, those that fail their save become frightened 1; on a critical failure, they are also fleeing until the start of your next turn. Mindless undead are not spared."
+ },
+ "Rapid Response": {
+  "nom": "Rapid Response",
+  "texte": "Reaction, triggered when an ally drops to 0 Hit Points: you Stride toward them with a +10-foot circumstance bonus to your Speed for that movement."
+ },
+ "Sap Life": {
+  "nom": "Sap Life",
+  "texte": "When your harm spell damages at least one living creature, you regain Hit Points equal to the spell's rank, as long as you are living yourself."
+ },
+ "Versatile Font": {
+  "nom": "Versatile Font",
+  "texte": "In your divine font slots, you can prepare either heal or harm.",
+  "prerequis": "harmful font or healing font; deity that allows both fonts"
+ },
+ "Warpriest’s Armor": {
+  "nom": "Warpriest’s Armor",
+  "texte": "You become trained in heavy armor, and every proficiency increase in medium armor applies to heavy armor too. Worn armor of Bulk 2 or more counts as 1 Bulk lighter (minimum 1).",
+  "prerequis": "warpriest doctrine"
+ },
+ "Channel Smite": {
+  "nom": "Channel Smite",
+  "texte": "2 actions. You make a melee Strike; if it hits, you also cast the 1-action version of heal or harm on the foe, which automatically fails its save (critical failure on a critical hit). The spell is lost if the Strike misses or if the energy has no effect on that foe."
+ },
+ "Directed Channel": {
+  "nom": "Directed Channel",
+  "texte": "When you cast an area version of heal or harm, its area can become a 60-foot cone instead of a 30-foot emanation."
+ },
+ "Divine Infusion": {
+  "nom": "Divine Infusion",
+  "texte": "1 action. If your next action heals a single creature with heal or harm, it deals 1d6 extra damage (vitality or void) with its melee weapons and unarmed attacks until the end of its next turn; 2d6 if the spell is rank 5 or higher, 3d6 at rank 8 or higher."
+ },
+ "Raise Symbol": {
+  "nom": "Raise Symbol",
+  "texte": "1 action. +2 circumstance bonus to your saving throws until the start of your next turn; a success against a vitality or void effect becomes a critical success. If your symbol is a shield, this action and Raise a Shield trigger each other."
+ },
+ "Restorative Strike": {
+  "nom": "Restorative Strike",
+  "texte": "2 actions. You heal yourself with a 1-action version of heal or harm, then make a melee Strike (+1 status bonus with your deity's weapon). If it hits, a second willing ally adjacent to the foe you hit regains as many Hit Points."
+ },
+ "Sacred Ground": {
+  "nom": "Sacred Ground",
+  "texte": "After 1 minute of prayer, a 30-foot burst centered on you lasts 10 minutes; anyone who stays in it that whole time regains Hit Points equal to your level. Heals living creatures with a healing font, undead with a harmful font; never deals damage.",
+  "prerequis": "harmful font or healing font"
+ },
+ "Additional Lore": {
+  "nom": "Additional Lore",
+  "texte": "You become trained in a Lore subcategory, which also gets a free skill increase at levels 3, 7 and 15. You can take it several times, a new subcategory each time."
+ },
+ "Alchemical Crafting": {
+  "nom": "Alchemical Crafting",
+  "texte": "You can Craft alchemical items, and you immediately add four common 1st-level alchemical items to your formula book.",
+  "prerequis": "trained in Crafting"
+ },
+ "Arcane Sense": {
+  "nom": "Arcane Sense",
+  "texte": "You can cast detect magic at will at rank 1 as an arcane innate spell; rank 3 if you are a master in Arcana, rank 4 if legendary.",
+  "prerequis": "trained in Arcana"
+ },
+ "Assurance": {
+  "nom": "Assurance",
+  "texte": "For a skill you are trained in, you can forgo the roll and take a result of 10 + your proficiency bonus, with no other modifiers. You can take it several times, a different skill each time.",
+  "prerequis": "trained in at least one skill"
+ },
+ "Bargain Hunter": {
+  "nom": "Bargain Hunter",
+  "texte": "You can Earn Income with Diplomacy by hunting for bargains, or use what you earn as a discount on an item (free if the earnings reach its price). If taken at 1st level, you start with 2 gp more.",
+  "prerequis": "trained in Diplomacy"
+ },
+ "Battle Medicine": {
+  "nom": "Battle Medicine",
+  "texte": "1 action. You attempt a Medicine check at the same DC as Treat Wounds and restore the matching Hit Points, without removing the wounded condition. The patient is then immune to your Battle Medicine for 1 day.",
+  "prerequis": "trained in Medicine"
+ },
+ "Cat Fall": {
+  "nom": "Cat Fall",
+  "texte": "Treat falls as 10 feet shorter; 25 feet if you are an expert in Acrobatics, 50 feet if a master. Legendary, you always land on your feet and take no damage.",
+  "prerequis": "trained in Acrobatics"
+ },
+ "Charming Liar": {
+  "nom": "Charming Liar",
+  "texte": "On a critical success to Lie, the target's attitude toward you improves by one step, as with Make an Impression. Once per conversation, and only for a lie that truly matters.",
+  "prerequis": "trained in Deception"
+ },
+ "Combat Climber": {
+  "nom": "Combat Climber",
+  "texte": "You are not off-guard while Climbing and can climb with one hand occupied (you still need the other hand and both legs).",
+  "prerequis": "trained in Athletics"
+ },
+ "Courtly Graces": {
+  "nom": "Courtly Graces",
+  "texte": "People take you for a noble or someone close to nobility. You can use Society to Make an Impression on a noble or to Impersonate a noble; with the usual skills, you gain a +1 circumstance bonus.",
+  "prerequis": "trained in Society"
+ },
+ "Dubious Knowledge": {
+  "nom": "Dubious Knowledge",
+  "texte": "On a failure (not a critical failure) to Recall Knowledge, you learn the right answer and a false one, without knowing which is which.",
+  "prerequis": "trained in a skill with the Recall Knowledge action"
+ },
+ "Experienced Professional": {
+  "nom": "Experienced Professional",
+  "texte": "When you Earn Income with Lore, a critical failure becomes a failure. Expert in Lore, a failure (not originally a critical failure) earns you double.",
+  "prerequis": "trained in Lore"
+ },
+ "Experienced Smuggler": {
+  "nom": "Experienced Smuggler",
+  "texte": "When the GM rolls your Stealth for a small concealed item against a passive observer, the die counts as at least 10 (15 if you are a master); legendary, you succeed automatically. No effect against an active search.",
+  "prerequis": "trained in Stealth"
+ },
+ "Experienced Tracker": {
+  "nom": "Experienced Tracker",
+  "texte": "You can Track at full Speed with a -5 penalty to the Survival check; master, without the penalty. Legendary, you no longer need to roll again every hour, unless the trail changes significantly.",
+  "prerequis": "trained in Survival"
+ },
+ "Fascinating Performance": {
+  "nom": "Fascinating Performance",
+  "texte": "When you Perform, compare your result to an onlooker's Will DC: a success makes them fascinated for 1 round (a critical success is needed in combat, and the action then gains the incapacitation trait). They are immune for 1 hour afterward. Expert: 4 onlookers, master: 10, legendary: as many as you like.",
+  "prerequis": "trained in Performance"
+ },
+ "Forager": {
+  "nom": "Forager",
+  "texte": "When you Subsist with Survival, any result below a success becomes a success. A success feeds you and 4 other creatures (twice as many on a critical success); 8 if expert, 16 if master, 32 if legendary. You can shelter half as many in comfort.",
+  "prerequis": "trained in Survival"
+ },
+ "Group Coercion": {
+  "nom": "Group Coercion",
+  "texte": "When you Coerce, you compare your Intimidation check to the Will DCs of 5 targets at once; 10 if expert, 25 if master, 50 if legendary. Each target gets its own degree of success.",
+  "prerequis": "trained in Intimidation"
+ },
+ "Group Impression": {
+  "nom": "Group Impression",
+  "texte": "When you Make an Impression, you compare your Diplomacy to the Will DCs of 10 targets without a penalty; 20 if expert, 50 if master, 100 if legendary.",
+  "prerequis": "trained in Diplomacy"
+ },
+ "Hefty Hauler": {
+  "nom": "Hefty Hauler",
+  "texte": "Your maximum and encumbered Bulk limits increase by 2.",
+  "prerequis": "trained in Athletics"
+ },
+ "Hobnobber": {
+  "nom": "Hobnobber",
+  "texte": "Gathering Information takes you half as long (often 1 hour). Master in Diplomacy, a critical failure to Gather Information becomes a failure. Rumors remain unreliable.",
+  "prerequis": "trained in Diplomacy"
+ },
+ "Impressive Performance": {
+  "nom": "Impressive Performance",
+  "texte": "You can Make an Impression with Performance instead of Diplomacy. After 10 minutes of performing, you target up to 10 onlookers present from start to finish, without a penalty; 20 for 1 hour, 50 for 2 hours.",
+  "prerequis": "trained in Performance"
+ },
+ "Intimidating Glare": {
+  "nom": "Intimidating Glare",
+  "texte": "You Demoralize with a mere glare: the action loses the auditory trait, gains the visual trait, and you take no penalty if the target does not understand your language.",
+  "prerequis": "trained in Intimidation"
+ },
+ "Lengthy Diversion": {
+  "nom": "Lengthy Diversion",
+  "texte": "On a critical success to Create a Diversion, you remain hidden after the end of your turn, for a duration set by the GM (at least 1 more round).",
+  "prerequis": "trained in Deception"
+ },
+ "Lie to Me": {
+  "nom": "Lie to Me",
+  "texte": "Against someone who Lies to you over a real back-and-forth conversation, they must beat your Deception DC if it is higher than your Perception DC. Without an exchange (a long speech), no effect.",
+  "prerequis": "trained in Deception"
+ },
+ "Multilingual": {
+  "nom": "Multilingual",
+  "texte": "You learn two new languages from those available to you, plus one more if you are or become a master in Society, and another if legendary. You can take it several times.",
+  "prerequis": "trained in Society"
+ },
+ "Natural Medicine": {
+  "nom": "Natural Medicine",
+  "texte": "You can Treat Wounds with Nature instead of Medicine (only for that use, not for prerequisites). In the wilderness, the GM can grant a +2 circumstance bonus.",
+  "prerequis": "trained in Nature"
+ },
+ "No Cause for Alarm": {
+  "nom": "No Cause for Alarm",
+  "texte": "3 actions. Diplomacy check against the Will DC of every frightened creature in a 10-foot emanation: critical success, its frightened condition drops by 2; success, by 1. Each is then immune for 1 hour.",
+  "prerequis": "trained in Diplomacy"
+ },
+ "Oddity Identification": {
+  "nom": "Oddity Identification",
+  "texte": "Faced with a magical effect or a spell being cast, you know at once whether it is mental, fortune or misfortune, or detection, prediction, revelation or scrying. To Identify Magic or Recall Knowledge about these effects, you can use Occultism without a penalty and with a +2 circumstance bonus.",
+  "prerequis": "trained in Occultism"
+ },
+ "Pickpocket": {
+  "nom": "Pickpocket",
+  "texte": "You Steal or Palm an Object that is closely guarded (in a pocket) without the -5 penalty, but not an item worn or held in hand. Master in Thievery, you can steal from a creature that is alert or in combat: 2 actions and a -5 penalty.",
+  "prerequis": "trained in Thievery"
+ },
+ "Quick Coercion": {
+  "nom": "Quick Coercion",
+  "texte": "You can Coerce after 1 round of conversation instead of 1 minute, but never in the middle of combat or without talking.",
+  "prerequis": "trained in Intimidation"
+ },
+ "Quick Identification": {
+  "nom": "Quick Identification",
+  "texte": "Identifying the magic of an item, effect or location takes you 1 minute instead of 10; master, a 3-action activity; legendary, 1 action.",
+  "prerequis": "trained in Arcana, Nature, Occultism, or Religion"
+ },
+ "Quick Jump": {
+  "nom": "Quick Jump",
+  "texte": "High Jump and Long Jump cost you only one action, but without the Stride beforehand (and no automatic failure for not moving 10 feet first).",
+  "prerequis": "trained in Athletics"
+ },
+ "Quick Repair": {
+  "nom": "Quick Repair",
+  "texte": "Repair loses the exploration trait and takes 1 minute instead of 10; master in Crafting, 3 actions; legendary, 1 action.",
+  "prerequis": "trained in Crafting"
+ },
+ "Quick Squeeze": {
+  "nom": "Quick Squeeze",
+  "texte": "You Squeeze 5 feet per round (10 feet on a critical success); legendary in Acrobatics, at full Speed.",
+  "prerequis": "trained in Acrobatics"
+ },
+ "Read Lips": {
+  "nom": "Read Lips",
+  "texte": "You read the lips of nearby people you can see clearly, in a language you know. In calm conditions it is automatic; in combat or in a hard case, you are fascinated and off-guard that round, and you must succeed at a Society check at a DC set by the GM.",
+  "prerequis": "trained in Society"
+ },
+ "Recognize Spell": {
+  "nom": "Recognize Spell",
+  "texte": "Reaction, when a spell you do not have is cast within your sight. The GM secretly rolls the tradition's skill check (Arcana, Nature, Occultism or Religion); a common spell of rank 2 or lower is recognized automatically (rank 4 if expert, 6 if master, 10 if legendary). Critical success: +1 circumstance bonus to your save or AC against it; critical failure: you mistake it for another spell.",
+  "prerequis": "trained in Arcana, Nature, Occultism, or Religion"
+ },
+ "Schooled in Secrets": {
+  "nom": "Schooled in Secrets",
+  "texte": "You spot the signs of cults and secret societies: Occultism replaces Diplomacy to Gather Information about them and Deception to Impersonate one of their members. Members of your own group and you recognize each other automatically, unless concealed.",
+  "prerequis": "trained in Occultism"
+ },
+ "Seasoned": {
+  "nom": "Seasoned",
+  "texte": "+1 circumstance bonus to Craft food and drink (elixirs and potions included if you have the right feat); +2 if you are a master in one of the required skills.",
+  "prerequis": "trained in Alcohol Lore, Cooking Lore, or Crafting"
+ },
+ "Sign Language": {
+  "nom": "Sign Language",
+  "texte": "You sign and understand the sign languages tied to the languages you speak. They require both hands, are visual, and are hard to understand in combat or in dim light.",
+  "prerequis": "trained in Society"
+ },
+ "Skill Training": {
+  "nom": "Skill Training",
+  "texte": "You become trained in the skill of your choice. You can take it several times, a new skill each time.",
+  "prerequis": "Intelligence +1"
+ },
+ "Specialty Crafting": {
+  "nom": "Specialty Crafting",
+  "texte": "Choose a specialty (alchemy, artistry, blacksmithing, bookmaking, glassmaking, leatherworking, pottery, shipbuilding, stonemasonry, tailoring, weaving, woodworking): +1 circumstance bonus to Crafting checks for those items, +2 if master. The GM decides mixed cases.",
+  "prerequis": "trained in Crafting"
+ },
+ "Steady Balance": {
+  "nom": "Steady Balance",
+  "texte": "Every success to Balance becomes a critical success, and you are not off-guard on a narrow surface or uneven ground.",
+  "prerequis": "trained in Acrobatics"
+ },
+ "Streetwise": {
+  "nom": "Streetwise",
+  "texte": "You use Society instead of Diplomacy to Gather Information. In a city you frequent, you can Recall Knowledge with Society about what you would learn by Gathering Information, at a higher DC but without spending time on it.",
+  "prerequis": "trained in Society"
+ },
+ "Student of the Canon": {
+  "nom": "Student of the Canon",
+  "texte": "A critical failure with Religion to decipher a religious text or Recall Knowledge about a faith's tenets becomes a failure. About your own faith, a failure becomes a success and a success becomes a critical success.",
+  "prerequis": "trained in Religion"
+ },
+ "Subtle Theft": {
+  "nom": "Subtle Theft",
+  "texte": "When you successfully Steal, observers (other than the victim) take a -2 circumstance penalty to their Perception DC to notice it. After Creating a Diversion, a single Steal or Palm an Object does not end your undetected condition.",
+  "prerequis": "trained in Thievery"
+ },
+ "Survey Wildlife": {
+  "nom": "Survey Wildlife",
+  "texte": "After 10 minutes studying the signs, you attempt a Survival check at a DC set by the GM; on a success, you can Recall Knowledge about the creatures in the area with a -2 penalty (no penalty if master).",
+  "prerequis": "trained in Survival"
+ },
+ "Terrain Expertise": {
+  "nom": "Terrain Expertise",
+  "texte": "+1 circumstance bonus to Survival checks in a chosen type of terrain: aquatic, arctic, desert, forest, mountain, plains, sky, swamp or underground. You can take it several times.",
+  "prerequis": "trained in Survival"
+ },
+ "Terrain Stalker": {
+  "nom": "Terrain Stalker",
+  "texte": "Choose rubble, snow or underbrush: while undetected in that terrain, you Sneak without a check if you move 5 feet or less and do not come within 10 feet of an enemy. In exploration, you approach to within 15 feet without being noticed, except against watchful guards. You can take it several times.",
+  "prerequis": "trained in Stealth"
+ },
+ "Titan Wrestler": {
+  "nom": "Titan Wrestler",
+  "texte": "You can Disarm, Grapple, Reposition, Shove or Trip creatures up to two sizes larger than you, three if you are legendary in Athletics.",
+  "prerequis": "trained in Athletics"
+ },
+ "Train Animal": {
+  "nom": "Train Animal",
+  "texte": "You spend time (often a week or more, DC set by the GM) teaching a simple action to an animal. If it already knew it, you can Command it to do so without a Nature check; otherwise it joins the commands it can follow, with a check.",
+  "prerequis": "trained in Nature"
+ },
+ "Trick Magic Item": {
+  "nom": "Trick Magic Item",
+  "texte": "1 action. Check with the tradition's skill (Arcana, Nature, Occultism or Religion) at a DC based on the item's level: on a success, you can activate it this turn as if you were allowed to. Without proficiency, you use your level and your best modifier among Int, Wis, Cha.",
+  "prerequis": "trained in Arcana, Nature, Occultism, or Religion"
+ },
+ "Underwater Marauder": {
+  "nom": "Underwater Marauder",
+  "texte": "In water, you are not off-guard and do not take the usual penalties with bludgeoning or slashing melee weapons.",
+  "prerequis": "trained in Athletics"
+ },
+ "Virtuosic Performer": {
+  "nom": "Virtuosic Performer",
+  "texte": "Choose an art (acting, comedy, dance, keyboards, oratory, percussion, singing, strings, winds): +1 circumstance bonus to Performance checks of that type, +2 if master.",
+  "prerequis": "trained in Performance"
+ },
+ "Automatic Knowledge": {
+  "nom": "Automatic Knowledge",
+  "texte": "For a skill you are an expert in and have Assurance in, you can Recall Knowledge as a free action once per round, using Assurance. Can be taken for other skills, still once per round in total.",
+  "prerequis": "expert in a skill with the Recall Knowledge action; Assurance in that skill"
+ },
+ "Bonded Animal": {
+  "nom": "Bonded Animal",
+  "texte": "After 7 days of downtime with a friendly animal, a Nature check against its Will DC bonds you to it. A bonded animal of level -1 becomes your minion (level 3 if you are a master, 11 if legendary). Incompatible with an animal companion.",
+  "prerequis": "expert in Nature"
+ },
+ "Communal Crafting": {
+  "nom": "Communal Crafting",
+  "texte": "Other PCs can help you Craft an item with a relevant skill; their checks reduce the cost of materials as with Earn Income (at their level - 1), if they stay with you throughout. You can also help others.",
+  "prerequis": "expert in Crafting"
+ },
+ "Confabulator": {
+  "nom": "Confabulator",
+  "texte": "A target's bonus against your repeated lies or diversions drops from +4 to +2; +1 if you are a master in Deception, none if legendary.",
+  "prerequis": "expert in Deception"
+ },
+ "Continual Recovery": {
+  "nom": "Continual Recovery",
+  "texte": "When you Treat Wounds, the patient is immune for only 10 minutes instead of 1 hour (against your treatment only).",
+  "prerequis": "expert in Medicine"
+ },
+ "Glad-Hand": {
+  "nom": "Glad-Hand",
+  "texte": "At a social encounter, you Make an Impression at once with a Diplomacy check, without the minute of conversation. On a failure, you can talk for 1 minute and try again instead of accepting the failure.",
+  "prerequis": "expert in Diplomacy"
+ },
+ "Intimidating Prowess": {
+  "nom": "Intimidating Prowess",
+  "texte": "When you can physically threaten the target to Coerce or Demoralize, +1 circumstance bonus to the Intimidation check and no language penalty; +2 with Strength +5 or higher and master in Intimidation.",
+  "prerequis": "Strength +3; expert in Intimidation"
+ },
+ "Inventor": {
+  "nom": "Inventor",
+  "texte": "During downtime, you invent an unknown common formula the way you Craft an item: half the price up front, a Crafting check, then pay the rest or work longer. The GM can allow uncommon or rare formulas at a higher DC.",
+  "prerequis": "expert in Crafting"
+ },
+ "Lasting Coercion": {
+  "nom": "Lasting Coercion",
+  "texte": "A target you successfully Coerce can comply for up to a week (duration set by the GM), a month if you are legendary.",
+  "prerequis": "expert in Intimidation"
+ },
+ "Magical Crafting": {
+  "nom": "Magical Crafting",
+  "texte": "You can Craft magic items (some have other requirements) and receive the formulas for four common magic items of 2nd level or lower.",
+  "prerequis": "expert in Crafting"
+ },
+ "Magical Shorthand": {
+  "nom": "Magical Shorthand",
+  "texte": "Learning a Spell successfully takes 10 minutes whatever its rank, and a success becomes a critical success; after a failure, you try again after a week or at your next level. In downtime, you can earn a discount on learning a spell as with Earn Income.",
+  "prerequis": "expert in Arcana, Nature, Occultism, or Religion"
+ },
+ "Nimble Crawl": {
+  "nom": "Nimble Crawl",
+  "texte": "You Crawl up to half your Speed instead of 5 feet; master in Acrobatics, at full Speed; legendary, you are no longer off-guard while prone.",
+  "prerequis": "expert in Acrobatics"
+ },
+ "Powerful Leap": {
+  "nom": "Powerful Leap",
+  "texte": "A vertical Leap lifts you 5 feet without a High Jump, and all your horizontal jumps gain 5 feet.",
+  "prerequis": "expert in Athletics"
+ },
+ "Quick Disguise": {
+  "nom": "Quick Disguise",
+  "texte": "You disguise yourself in a tenth of the time (often 1 minute); master in Deception, a full disguise and Impersonate in 3 actions; legendary, in 1 action.",
+  "prerequis": "expert in Deception"
+ },
+ "Quiet Allies": {
+  "nom": "Quiet Allies",
+  "texte": "When you Avoid Notice and your allies Follow the Expert, the group rolls a single Stealth check using the lowest modifier (not for initiative).",
+  "prerequis": "expert in Stealth"
+ },
+ "Rapid Mantel": {
+  "nom": "Rapid Mantel",
+  "texte": "When you Grab an Edge, you can pull yourself onto it and Stand, using Athletics instead of a Reflex save. If a Climb or Leap brings you within 5 feet of the top, you pull yourself up as part of that same action.",
+  "prerequis": "expert in Athletics"
+ },
+ "Robust Recovery": {
+  "nom": "Robust Recovery",
+  "texte": "When you treat a disease or poison (yours or your patient's), the circumstance bonus from a success becomes +4, and a successful save by the patient becomes a critical success.",
+  "prerequis": "expert in Medicine"
+ },
+ "Unmistakable Lore": {
+  "nom": "Unmistakable Lore",
+  "texte": "When you Recall Knowledge with a Lore you are trained in, a critical failure becomes a failure. If you are a master in that Lore, a critical success yields even more information.",
+  "prerequis": "expert in Lore"
+ },
+ "Unusual Treatment": {
+  "nom": "Unusual Treatment",
+  "texte": "When you succeed at Treat Wounds at DC 20, you also reduce a patient's clumsy, enfeebled or stupefied condition by 1 (once per day per patient). Master: drained too, at DC 30; legendary: reduce by 2.",
+  "prerequis": "expert in Medicine"
+ },
+ "Ward Medic": {
+  "nom": "Ward Medic",
+  "texte": "When you treat a disease or Treat Wounds, you treat 2 patients at once; 4 if master in Medicine, 8 if legendary.",
+  "prerequis": "expert in Medicine"
+ },
+ "Wary Disarmament": {
+  "nom": "Wary Disarmament",
+  "texte": "If you trigger a trap or device while disarming it, you gain a +2 circumstance bonus to AC or to the save against that specific trigger only.",
+  "prerequis": "expert in Thievery"
+ },
+ "Dwarven Doughtiness": {
+  "nom": "Dwarven Doughtiness",
+  "texte": "At the end of your turn, your frightened condition goes down by 2 instead of 1."
+ },
+ "Dwarven Lore": {
+  "nom": "Dwarven Lore",
+  "texte": "You become trained in Crafting and Religion (another skill of your choice if you already were), and you gain Additional Lore for Dwarf Lore."
+ },
+ "Dwarven Weapon Familiarity": {
+  "nom": "Dwarven Weapon Familiarity",
+  "texte": "Access to uncommon dwarf weapons. For proficiency, dwarf weapons plus the battle axe, pick and warhammer count one step lower (martial as simple, advanced as martial). From level 5, your critical hits with them apply their critical specialization effect."
+ },
+ "Mountain Strategy": {
+  "nom": "Mountain Strategy",
+  "texte": "+1 circumstance bonus to damage (one per weapon damage die) against giants, goblins, hryngars and orcs. A creature that hurts you with a critical success on an attack also takes this bonus from you for 1 minute."
+ },
+ "Rock Runner": {
+  "nom": "Rock Runner",
+  "texte": "You ignore difficult terrain made of stone and uneven ground of stone or earth. When you Balance on such surfaces, you are not off-guard and a success becomes a critical success."
+ },
+ "Stonemason's Eye": {
+  "nom": "Stonemason's Eye",
+  "texte": "You become trained in Crafting (if already trained, you gain Specialty Crafting for stonemasonry). +2 circumstance bonus to Perception to notice unusual stonework or a stone trap; the GM rolls a secret check even when you are not Searching, without that bonus."
+ },
+ "Unburdened Iron": {
+  "nom": "Unburdened Iron",
+  "texte": "Your armor no longer reduces your Speed. Any other Speed penalty (encumbered, a spell...) is reduced by 5 feet; with several penalties, only one is reduced."
+ },
+ "Boulder Roll": {
+  "nom": "Boulder Roll",
+  "texte": "2 actions. You Step into the square of a foe your size or smaller, who moves back into the open square behind it. It can attempt a Fortitude save against your Athletics DC to block you, but then takes bludgeoning damage equal to your level + your Strength, unless it critically succeeds.",
+  "prerequis": "Rock Runner"
+ },
+ "Defy the Darkness": {
+  "nom": "Defy the Darkness",
+  "texte": "You gain greater darkvision, which sees even through magical darkness. In exchange, you can no longer use any spell, item or ability with the darkness trait.",
+  "prerequis": "darkvision"
+ },
+ "Dwarven Reinforcement": {
+  "nom": "Dwarven Reinforcement",
+  "texte": "With 1 hour of work, an object or section of a structure (a door, a 10-foot cube) gains a +1 circumstance bonus to its Hardness for 24 hours; +2 if you are a master in Crafting, +3 if legendary.",
+  "prerequis": "expert in Crafting"
+ },
+ "Ancestral Longevity": {
+  "nom": "Ancestral Longevity",
+  "texte": "During your daily preparations, you become trained in one skill of your choice until your next preparations. This proficiency does not count for prerequisites.",
+  "prerequis": "at least 100 years old"
+ },
+ "Elven Lore": {
+  "nom": "Elven Lore",
+  "texte": "You become trained in Arcana and Nature (another skill of your choice if you already were), and you gain Additional Lore for Elf Lore."
+ },
+ "Elven Weapon Familiarity": {
+  "nom": "Elven Weapon Familiarity",
+  "texte": "Access to uncommon elf weapons. For proficiency, elf weapons plus longbows, shortbows (composite included) and rapiers count one step lower. From level 5, your critical hits with them apply their critical specialization effect."
+ },
+ "Forlorn": {
+  "nom": "Forlorn",
+  "texte": "+1 circumstance bonus to saves against emotion effects, and a success against them becomes a critical success."
+ },
+ "Nimble Elf": {
+  "nom": "Nimble Elf",
+  "texte": "Your Speed increases by 5 feet."
+ },
+ "Otherworldly Magic": {
+  "nom": "Otherworldly Magic",
+  "texte": "Choose an arcane cantrip: you can cast it at will as an arcane innate spell, at a rank equal to half your level rounded up."
+ },
+ "Unwavering Mien": {
+  "nom": "Unwavering Mien",
+  "texte": "A mental effect that lasts at least 2 rounds lasts 1 round less for you. Your saves against magical sleep get one degree of success better."
+ },
+ "Ageless Patience": {
+  "nom": "Ageless Patience",
+  "texte": "You can take twice as long on a Perception or skill check that takes at least 1 action: +2 circumstance bonus, and a natural 1 no longer lowers your degree of success. The GM can refuse if waiting would be harmful."
+ },
+ "Ancestral Suspicion": {
+  "nom": "Ancestral Suspicion",
+  "texte": "+2 circumstance bonus to saves against control effects, and to Perception to Sense Motive and to notice a creature being controlled. A success against a control effect becomes a critical success."
+ },
+ "Martial Experience": {
+  "nom": "Martial Experience",
+  "texte": "With a weapon you are untrained in, your level counts as your proficiency bonus. At level 11, you become trained in all weapons."
+ },
+ "Combat Assessment": {
+  "nom": "Combat Assessment",
+  "texte": "1 action. Melee Strike; if it hits, you can immediately Recall Knowledge about the foe (+2 circumstance bonus on a critical hit). That foe is then immune for 1 day."
+ },
+ "Double Slice": {
+  "nom": "Double Slice",
+  "texte": "2 actions, a melee weapon in each hand. Two Strikes against the same foe, one with each weapon, at your current multiple attack penalty; -2 to the second if its weapon is not agile. If both hit, the damage is combined (precision only once). Counts as two attacks."
+ },
+ "Exacting Strike": {
+  "nom": "Exacting Strike",
+  "texte": "1 action. You make a Strike; on a failure, it does not count toward your multiple attack penalty."
+ },
+ "Point Blank Stance": {
+  "nom": "Point Blank Stance",
+  "texte": "1 action, stance, ranged weapon in hand. No penalty from the volley trait; with a weapon without volley, +2 circumstance bonus to damage within the first range increment."
+ },
+ "Reactive Shield": {
+  "nom": "Reactive Shield",
+  "texte": "Reaction, shield in hand, when a foe hits you with a melee attack: you Raise your Shield at once, and its AC bonus already applies against that hit."
+ },
+ "Snagging Strike": {
+  "nom": "Snagging Strike",
+  "texte": "1 action, one hand free and the foe within its reach. You make a Strike while keeping that hand free; if it hits, the foe is off-guard until the start of your next turn or as long as it stays within reach of your hand."
+ },
+ "Sudden Charge": {
+  "nom": "Sudden Charge",
+  "texte": "2 actions. You Stride twice; if you end adjacent to a foe, you can make a melee Strike against it. Also works while Burrowing, Climbing, Flying or Swimming if you have that Speed."
+ },
+ "Vicious Swing": {
+  "nom": "Vicious Swing",
+  "texte": "2 actions. Melee Strike that counts as two attacks for your multiple attack penalty; if it hits, one extra weapon damage die (two at level 10, three at level 18)."
+ },
+ "Aggressive Block": {
+  "nom": "Aggressive Block",
+  "texte": "Free action, when you use Shield Block against an adjacent foe your size or smaller. It chooses: be Shoved 5 feet (in a direction you choose) or be off-guard until the start of your next turn. If an obstacle blocks the push, it is off-guard."
+ },
+ "Assisting Shot": {
+  "nom": "Assisting Shot",
+  "texte": "1 action, ranged weapon in hand. Ranged Strike; if it hits, the next ally who attacks that foe before your next turn gains a +1 circumstance bonus (+2 if your shot was a critical hit)."
+ },
+ "Blade Brake": {
+  "nom": "Blade Brake",
+  "texte": "Reaction, when an effect would forcibly move you, melee weapon in hand near a hard surface. You dig in your weapon: a move of 20 feet or more is reduced to 5 feet, otherwise you do not move at all."
+ },
+ "Brutish Shove": {
+  "nom": "Brutish Shove",
+  "texte": "1 action, two-handed melee weapon. Strike; if you hit a foe your size or smaller, it is off-guard until the end of your turn and you automatically Shove it (critical effect on a critical hit), following it without triggering reactions. On a failure, it is only off-guard until the end of your turn."
+ },
+ "Combat Grab": {
+  "nom": "Combat Grab",
+  "texte": "1 action, one hand free and the foe within its reach. Melee Strike while keeping that hand free; if it hits, the foe is grabbed until the end of your next turn or until it Escapes."
+ },
+ "Dueling Parry (Fighter)": {
+  "nom": "Dueling Parry",
+  "texte": "1 action, a single one-handed melee weapon and nothing else in your hands. +2 circumstance bonus to AC until the start of your next turn, as long as you keep meeting that condition."
+ },
+ "Intimidating Strike": {
+  "nom": "Intimidating Strike",
+  "texte": "2 actions. Melee Strike; if it hits and deals damage, the foe is frightened 1 (frightened 2 on a critical hit)."
+ },
+ "Lightning Swap": {
+  "nom": "Lightning Swap",
+  "texte": "1 action. You stow everything you are holding, then draw up to two weapons, or a shield and a weapon."
+ },
+ "Lunge": {
+  "nom": "Lunge",
+  "texte": "1 action, melee weapon in hand. Strike with your reach increased by 5 feet; with a disarm, shove or trip weapon, you can make that maneuver instead."
+ },
+ "Rebounding Toss": {
+  "nom": "Rebounding Toss",
+  "texte": "2 actions, thrown weapon in hand. Ranged Strike; if it hits, the weapon bounces toward a foe within 10 feet of the first target for a second Strike. Your multiple attack penalty increases only after both."
+ },
+ "Sleek Reposition": {
+  "nom": "Sleek Reposition",
+  "texte": "1 action, finesse or polearm weapon. Melee Strike; if you hit a foe your size or smaller, you automatically Reposition it (critical effect on a critical hit), using the weapon's reach. On a failure, it is off-guard until the end of your turn."
+ },
+ "Barreling Charge": {
+  "nom": "Barreling Charge",
+  "texte": "2 actions. You Stride through foes: an Athletics check against each one's Fortitude DC lets you pass on a success, and stops you before it on a failure. Then you can make a Strike.",
+  "prerequis": "trained in Athletics"
+ },
+ "Double Shot": {
+  "nom": "Double Shot",
+  "texte": "2 actions, ranged weapon with reload 0. Two Strikes against two different targets, each at -2; your multiple attack penalty increases only after both."
+ },
+ "Dual-Handed Assault": {
+  "nom": "Dual-Handed Assault",
+  "texte": "1 action, one-handed weapon and a free hand. Strike while gripping the weapon in both hands for the blow: its damage die goes up one step, or, if it already has the two-hand trait, you gain a circumstance bonus to damage equal to its number of dice. Your stances that require a free hand do not end."
+ },
+ "Parting Shot": {
+  "nom": "Parting Shot",
+  "texte": "2 actions, a loaded ranged weapon or one with reload 0. You Step, then make a ranged Strike against a foe that is off-guard against this shot."
+ },
+ "Powerful Shove": {
+  "nom": "Powerful Shove",
+  "texte": "Aggressive Block and Brutish Shove work against creatures up to two sizes larger than you. A foe you Shove or push back that hits an obstacle takes damage equal to your Strength (minimum 1).",
+  "prerequis": "Aggressive Block or Brutish Shove"
+ },
+ "Quick Reversal": {
+  "nom": "Quick Reversal",
+  "texte": "1 action, flanked by at least two foes. Melee Strike against one, then a second Strike against another flanking foe, at the same multiple attack penalty and without increasing it."
+ },
+ "Shielded Stride": {
+  "nom": "Shielded Stride",
+  "texte": "With your shield raised, you can Stride up to half your Speed without triggering reactions caused by movement (Reactive Strike included). Also works while Flying or Swimming."
+ },
+ "Slam Down": {
+  "nom": "Slam Down",
+  "texte": "2 actions. Melee Strike; if it hits and deals damage, an Athletics check to Trip the foe, without a free hand if your weapon is two-handed. Your multiple attack penalty increases only after both.",
+  "prerequis": "trained in Athletics"
+ },
+ "Swipe": {
+  "nom": "Swipe",
+  "texte": "2 actions. One melee Strike compared to the AC of two foes adjacent to each other and within your reach; one damage roll for each one hit. Counts as two attacks; the sweep trait applies to both."
+ },
+ "Twin Parry": {
+  "nom": "Twin Parry",
+  "texte": "1 action, a melee weapon in each hand. +1 circumstance bonus to AC until the start of your next turn, +2 if one has the parry trait, as long as you keep wielding both weapons."
+ },
+ "Adopted Ancestry": {
+  "nom": "Adopted Ancestry",
+  "texte": "Choose another common or accessible ancestry: you can take its ancestry feats, except those that require a physical trait you lack."
+ },
+ "Armor Proficiency": {
+  "nom": "Armor Proficiency",
+  "texte": "You become trained in light armor, or else medium, or else heavy; expert in that category from level 13. Can be taken several times for the next category."
+ },
+ "Breath Control": {
+  "nom": "Breath Control",
+  "texte": "You hold your breath 25 times longer. +1 circumstance bonus to saves against inhaled threats, and a success against them becomes a critical success."
+ },
+ "Canny Acumen": {
+  "nom": "Canny Acumen",
+  "texte": "You become an expert in Fortitude, Reflex, Will or Perception (your choice), then a master at level 17."
+ },
+ "Diehard": {
+  "nom": "Diehard",
+  "texte": "You die only at dying 5 instead of dying 4."
+ },
+ "Fast Recovery": {
+  "nom": "Fast Recovery",
+  "texte": "Resting restores twice as many HP to you. A successful Fortitude save against an ongoing disease or poison reduces its stage by 2 (3 on a critical success), 1 less if it is virulent. A full night's rest reduces your drained condition by 2.",
+  "prerequis": "Constitution +2"
+ },
+ "Feather Step": {
+  "nom": "Feather Step",
+  "texte": "You can Step into difficult terrain.",
+  "prerequis": "Dexterity +2"
+ },
+ "Fleet": {
+  "nom": "Fleet",
+  "texte": "Your Speed increases by 5 feet."
+ },
+ "Incredible Initiative": {
+  "nom": "Incredible Initiative",
+  "texte": "+2 circumstance bonus to your initiative rolls."
+ },
+ "Pet": {
+  "nom": "Pet",
+  "texte": "You have a Tiny animal (cat, bird, rodent...), a minion that acts on command without a Nature check and never attacks. It has your level, your saves and your AC, 5 HP per level, low-light vision, a 25-foot Speed (or swim Speed if aquatic), +3 + level to Perception, Acrobatics and Stealth, and two abilities of your choice."
+ },
+ "Ride": {
+  "nom": "Ride",
+  "texte": "Commanding your mount to move succeeds automatically, and it acts on your turn as a minion. If you mount it mid-combat, it skips its next turn, then acts on yours."
+ },
+ "Shield Block": {
+  "nom": "Shield Block",
+  "texte": "Reaction, shield raised, when an attack would deal bludgeoning, piercing or slashing damage to you: the shield prevents damage equal to its Hardness, and you and the shield each take the remainder."
+ },
+ "Toughness": {
+  "nom": "Toughness",
+  "texte": "Your maximum HP increase by your level, and the DC of your recovery checks goes down by 1."
+ },
+ "Weapon Proficiency": {
+  "nom": "Weapon Proficiency",
+  "texte": "You become trained in all martial weapons, or, if you already are, in one advanced weapon of your choice; expert with them from level 11. Can be taken again for another advanced weapon."
+ },
+ "Ancestral Paragon": {
+  "nom": "Ancestral Paragon",
+  "texte": "You gain a 1st-level ancestry feat."
+ },
+ "Prescient Planner": {
+  "nom": "Prescient Planner",
+  "texte": "Once between chances to shop, you spend 1 minute to pull from your pack a common adventuring item you would have bought ahead of time: level at most half yours, no weapon, armor, alchemical or magic item, and without making you encumbered."
+ },
+ "Untrained Improvisation": {
+  "nom": "Untrained Improvisation",
+  "texte": "In a skill you are untrained in, your proficiency bonus equals your level - 2, then level - 1 at level 5 and your full level at level 7. Actions restricted to trained characters remain off-limits."
+ },
+ "Animal Accomplice": {
+  "nom": "Animal Accomplice",
+  "texte": "An animal bonds magically with you: you gain a familiar, of the species of your choice (often a burrowing animal)."
+ },
+ "Animal Elocutionist": {
+  "nom": "Animal Elocutionist",
+  "texte": "You understand animal sounds as speech and can answer them, ask them questions and use Diplomacy with them. +1 circumstance bonus to Make an Impression on an animal."
+ },
+ "Fey Fellowship": {
+  "nom": "Fey Fellowship",
+  "texte": "+2 circumstance bonus to Perception and saves against fey. When you meet a fey in a social situation, you immediately try to Make an Impression with a -5 penalty, and after a failure you can talk for 1 minute and try again."
+ },
+ "First World Magic": {
+  "nom": "First World Magic",
+  "texte": "Choose a primal cantrip: you can cast it at will as a primal innate spell, at a rank equal to half your level rounded up."
+ },
+ "Gnome Obsession": {
+  "nom": "Gnome Obsession",
+  "texte": "You gain Additional Lore and Assurance for that Lore. You can change the specialty with 1 day of downtime."
+ },
+ "Gnome Weapon Familiarity": {
+  "nom": "Gnome Weapon Familiarity",
+  "texte": "Access to the kukri and uncommon gnome weapons. For proficiency, gnome weapons plus the glaive and kukri count one step lower. From level 5, your critical hits with them apply their critical specialization effect."
+ },
+ "Illusion Sense": {
+  "nom": "Illusion Sense",
+  "texte": "+1 circumstance bonus to Perception and Will saves against illusions. Within 10 feet of an illusion that can be disbelieved, the GM rolls a secret check for you to disbelieve it."
+ },
+ "Razzle-Dazzle": {
+  "nom": "Razzle-Dazzle",
+  "texte": "Free action, once per hour, when you blind or dazzle a creature: that condition lasts 1 extra round."
+ },
+ "Energized Font": {
+  "nom": "Energized Font",
+  "texte": "1 action, once per day: you regain 1 Focus Point, up to your maximum.",
+  "prerequis": "focus pool; a gnome innate spell sharing a tradition with one of your focus spells"
+ },
+ "Project Persona": {
+  "nom": "Project Persona",
+  "texte": "1 action. Your armor takes the look of ordinary or fine clothing of your choice, without changing its statistics, as long as you stay conscious and wear it. A creature sees through the illusion by Seeking or touching it, against your Will DC."
+ },
+ "Burn It!": {
+  "nom": "Burn It!",
+  "texte": "Your fire spells and alchemical items gain a status bonus to damage equal to half the spell's rank or one-quarter of the item's level (minimum +1). Your persistent fire damage gains a +1 status bonus."
+ },
+ "City Scavenger": {
+  "nom": "City Scavenger",
+  "texte": "+1 circumstance bonus to Subsist, using Society or Survival in a city. In a city, you Earn Income at the same time with Society or Survival, with a +1 circumstance bonus. Irongut goblin heritage: the bonuses rise to +2."
+ },
+ "Goblin Lore": {
+  "nom": "Goblin Lore",
+  "texte": "You become trained in Nature and Stealth (another skill of your choice if you already were), and you gain Additional Lore for Goblin Lore."
+ },
+ "Goblin Scuttle": {
+  "nom": "Goblin Scuttle",
+  "texte": "Reaction, when an ally ends a move adjacent to you: you Step."
+ },
+ "Goblin Song": {
+  "nom": "Goblin Song",
+  "texte": "1 action. Performance check against the Will DC of one enemy within 30 feet (2 if expert, 4 if master, 8 if legendary): -1 status penalty to Perception and Will for 1 minute on a critical success, 1 round on a success. Critical failure: immune for 1 hour."
+ },
+ "Goblin Weapon Familiarity": {
+  "nom": "Goblin Weapon Familiarity",
+  "texte": "Access to uncommon goblin weapons, which count as one category lower for proficiency. From level 5, your critical hits with them trigger the critical specialization effect."
+ },
+ "Junk Tinker": {
+  "nom": "Junk Tinker",
+  "texte": "You Craft level 0 items (weapons and armor included) from junk, at a quarter of the price: they are shoddy, but you take no penalty from that. Junk also reduces the cost of any item as one extra day of work."
+ },
+ "Rough Rider": {
+  "nom": "Rough Rider",
+  "texte": "You gain the Ride feat, and a +1 circumstance bonus to Command a goblin dog or wolf mount. A wolf animal companion gains the mount special ability."
+ },
+ "Very Sneaky": {
+  "nom": "Very Sneaky",
+  "texte": "You Sneak 5 feet farther (up to your Speed). As long as your Stealth checks succeed, you don't become observed for lacking cover at the end of the action, provided you have it at the end of your turn."
+ },
+ "Kneecap": {
+  "nom": "Kneecap",
+  "texte": "1 action. Melee Strike that deals no damage; if it hits, the enemy takes a -10-foot status penalty to its land Speed for 1 round (-15 feet on a critical hit), never below 5 feet. Only against a creature that walks."
+ },
+ "Loud Singer": {
+  "nom": "Loud Singer",
+  "texte": "Your Goblin Song reaches 60 feet and affects one additional enemy.",
+  "prerequis": "Goblin Song"
+ },
+ "Vandal": {
+  "nom": "Vandal",
+  "texte": "You become trained in Thievery (another skill of your choice if you already were). Your Strikes against a trap or an unattended object ignore 5 points of Hardness."
+ },
+ "Distracting Shadows": {
+  "nom": "Distracting Shadows",
+  "texte": "Creatures at least one size larger than you count as cover for you to Hide and Sneak, but not to Take Cover."
+ },
+ "Folksy Patter": {
+  "nom": "Folksy Patter",
+  "texte": "You slip a three-word message into everyday phrases: the recipient catches it with a DC 20 Perception check (DC 15 if a halfling or has this feat, DC 10 with both). An eavesdropper must beat your Deception DC."
+ },
+ "Halfling Lore": {
+  "nom": "Halfling Lore",
+  "texte": "You become trained in Acrobatics and Stealth (another skill of your choice if you already were), and you gain Additional Lore for Halfling Lore."
+ },
+ "Halfling Luck": {
+  "nom": "Halfling Luck",
+  "texte": "Free action, once per day, when you fail a skill check or a saving throw: you reroll and keep the new result, even if worse."
+ },
+ "Halfling Weapon Familiarity": {
+  "nom": "Halfling Weapon Familiarity",
+  "texte": "Access to uncommon halfling weapons. For proficiency, halfling weapons plus the sling and the shortsword count as one category lower. From level 5, your critical hits with them trigger the critical specialization effect."
+ },
+ "Prairie Rider": {
+  "nom": "Prairie Rider",
+  "texte": "You become trained in Nature (another skill of your choice if you already were), and gain a +1 circumstance bonus to Command a pony or a riding dog."
+ },
+ "Sure Feet": {
+  "nom": "Sure Feet",
+  "texte": "A success to Balance or Climb becomes a critical success, and you aren't off-guard while doing so."
+ },
+ "Titan Slinger": {
+  "nom": "Titan Slinger",
+  "texte": "When you hit a Large or bigger creature with a weapon of the sling group, its weapon damage die increases by one step."
+ },
+ "Unfettered Halfling": {
+  "nom": "Unfettered Halfling",
+  "texte": "A success to Escape or against an effect that would grab, immobilize or restrain you becomes a critical success. An enemy that fails to Grapple you gets a critical failure instead."
+ },
+ "Watchful Halfling": {
+  "nom": "Watchful Halfling",
+  "texte": "+2 circumstance bonus to Perception to Sense Motive and to notice enchantment or possession; otherwise the GM rolls a secret check without the bonus. You can also Aid an ally's saving throw against these effects."
+ },
+ "Cultural Adaptability": {
+  "nom": "Cultural Adaptability",
+  "texte": "You gain Adopted Ancestry and a 1st-level ancestry feat from the chosen ancestry."
+ },
+ "Step Lively": {
+  "nom": "Step Lively",
+  "texte": "Reaction, when a Large or bigger enemy ends a move adjacent to you: you Step to another square adjacent to it."
+ },
+ "Adapted Cantrip": {
+  "nom": "Adapted Cantrip",
+  "texte": "Choose a cantrip from another tradition: you can prepare it, or it replaces a cantrip in your repertoire, and you cast it as a spell of your class's tradition.",
+  "prerequis": "spellcasting class feature"
+ },
+ "Cooperative Nature": {
+  "nom": "Cooperative Nature",
+  "texte": "+4 circumstance bonus to your checks to Aid."
+ },
+ "General Training": {
+  "nom": "General Training",
+  "texte": "You gain a 1st-level general feat whose prerequisites you meet (it can be chosen later during character creation). Can be taken multiple times."
+ },
+ "Haughty Obstinacy": {
+  "nom": "Haughty Obstinacy",
+  "texte": "A success against a mental effect that tries to direct your actions becomes a critical success. Anyone who fails to Coerce you gets a critical failure (no new attempt for 1 week)."
+ },
+ "Natural Ambition": {
+  "nom": "Natural Ambition",
+  "texte": "You gain a 1st-level class feat whose prerequisites you meet (it can be chosen later during character creation)."
+ },
+ "Natural Skill": {
+  "nom": "Natural Skill",
+  "texte": "You become trained in two skills of your choice."
+ },
+ "Unconventional Weaponry": {
+  "nom": "Unconventional Weaponry",
+  "texte": "Choose an uncommon simple or martial weapon tied to an ancestry or another culture: you have access to it and it counts as simple for proficiency. If you are already trained in all martial weapons, you can choose an advanced weapon, which counts as martial."
+ },
+ "Adaptive Adept": {
+  "nom": "Adaptive Adept",
+  "texte": "You gain a cantrip or a 1st-rank spell from the same tradition as your Adapted Cantrip, cast as a spell of your class's tradition. A 1st-rank spell gained this way can't be heightened.",
+  "prerequis": "Adapted Cantrip; can cast 3rd-rank spells"
+ },
+ "Clever Improviser": {
+  "nom": "Clever Improviser",
+  "texte": "You gain Untrained Improvisation, and you can attempt skill actions that require training even when untrained."
+ },
+ "Sense Allies": {
+  "nom": "Sense Allies",
+  "texte": "Willing allies within 60 feet who would be undetected by you are only hidden to you instead, and the flat check to target them drops to 5 instead of 11."
+ },
+ "Beast Trainer": {
+  "nom": "Beast Trainer",
+  "texte": "You become trained in Nature and gain your choice of Pet or Train Animal."
+ },
+ "Hold Mark": {
+  "nom": "Hold Mark",
+  "texte": "You bear a tattoo or brand of your hold. Choose: Burning Sun (Diplomacy, arcane), Death's Head (Survival, primal), Defiled Corpse (Religion, divine) or Empty Hand (Intimidation, occult). You become trained in that skill and gain a +1 status bonus to saving throws against spells of that tradition."
+ },
+ "Iron Fists": {
+  "nom": "Iron Fists",
+  "texte": "Your fist attacks lose the nonlethal trait and gain the shove trait."
+ },
+ "Orc Ferocity": {
+  "nom": "Orc Ferocity",
+  "texte": "Reaction, once per day, when you would drop to 0 HP without being killed outright: you stay at 1 HP, but your wounded condition increases by 1."
+ },
+ "Orc Lore": {
+  "nom": "Orc Lore",
+  "texte": "You become trained in Athletics and Survival (another skill of your choice if you already were), and you gain Additional Lore for Orc Lore."
+ },
+ "Orc Superstition": {
+  "nom": "Orc Superstition",
+  "texte": "Reaction, before you roll a saving throw against a spell or magical effect: +1 circumstance bonus to that save."
+ },
+ "Orc Weapon Familiarity": {
+  "nom": "Orc Weapon Familiarity",
+  "texte": "Access to uncommon orc weapons. For proficiency, orc weapons plus the falchion and the greataxe count as one category lower. From level 5, your critical hits with them trigger the critical specialization effect."
+ },
+ "Tusks": {
+  "nom": "Tusks",
+  "texte": "You gain a tusks unarmed attack: 1d6 piercing, brawling group, finesse and unarmed traits. Only at 1st level, and the tusks can be removed only by drastic means."
+ },
+ "Athletic Might": {
+  "nom": "Athletic Might",
+  "texte": "A success on an Athletics check to Climb or Swim becomes a critical success."
+ },
+ "Bloody Blows": {
+  "nom": "Bloody Blows",
+  "texte": "A critical hit with a lethal unarmed attack also deals 1d4 persistent bleed damage."
+ },
+ "Defy Death": {
+  "nom": "Defy Death",
+  "texte": "The DC of your recovery checks is 9 + your dying value (8 + the value with Toughness). When magically brought back to life, you don't suffer the usual week of weakness.",
+  "prerequis": "Orc Ferocity"
+ },
+ "Scar-Thick Skin": {
+  "nom": "Scar-Thick Skin",
+  "texte": "The DC of your flat checks to end persistent bleed damage drops from 15 to 10, or from 10 to 5 with appropriate help."
+ },
+ "Nimble Dodge": {
+  "nom": "Nimble Dodge",
+  "texte": "Reaction, when an enemy you can see attacks you and you aren't encumbered: +2 circumstance bonus to AC against that attack."
+ },
+ "Overextending Feint": {
+  "nom": "Overextending Feint",
+  "texte": "On a successful Feint, you can choose this effect instead: the enemy takes a -2 circumstance penalty to its next attack against you before the end of its next turn, or to all its attacks against you on a critical success.",
+  "prerequis": "trained in Deception"
+ },
+ "Plant Evidence": {
+  "nom": "Plant Evidence",
+  "texte": "1 action. You slip a light or negligible-Bulk item you hold onto someone, with a Thievery check against their Perception DC. With the ruffian racket, you can do it for free when you succeed at a Shove.",
+  "prerequis": "Pickpocket"
+ },
+ "Trap Finder": {
+  "nom": "Trap Finder",
+  "texte": "+1 circumstance bonus to Perception to find traps, to AC and to saving throws against them, and a check to notice them even when not Searching. You can disable traps that require master in Thievery; if you are a master, those that require legendary, and the bonuses rise to +2."
+ },
+ "Tumble Behind (Rogue)": {
+  "nom": "Tumble Behind",
+  "texte": "When you move through an enemy's space with a successful Tumble Through, it is off-guard against your next attack this turn."
+ },
+ "Twin Feint": {
+  "nom": "Twin Feint",
+  "texte": "2 actions, a melee weapon in each hand. One Strike with each weapon against the same enemy, which is off-guard against the second. Normal multiple attack penalty."
+ },
+ "You're Next": {
+  "nom": "You're Next",
+  "texte": "Reaction, when you reduce an enemy to 0 HP: you attempt to Demoralize a creature within 60 feet with a +2 circumstance bonus. If legendary in Intimidation, it is a free action instead.",
+  "prerequis": "trained in Intimidation"
+ },
+ "Brutal Beating": {
+  "nom": "Brutal Beating",
+  "texte": "When your Strike is a critical hit that deals damage, the enemy becomes frightened 1.",
+  "prerequis": "ruffian racket"
+ },
+ "Clever Gambit": {
+  "nom": "Clever Gambit",
+  "texte": "Reaction, when your critical Strike damages a creature you identified with Recall Knowledge: you Step or Stride without triggering its reactions.",
+  "prerequis": "mastermind racket"
+ },
+ "Distracting Feint": {
+  "nom": "Distracting Feint",
+  "texte": "While a creature is off-guard from your Feint, it also takes a -2 circumstance penalty to Perception and Reflex saves.",
+  "prerequis": "scoundrel racket"
+ },
+ "Mobility": {
+  "nom": "Mobility",
+  "texte": "When you Stride half your Speed or less, you don't trigger reactions. Also works when you Climb, Fly or Swim."
+ },
+ "Quick Draw": {
+  "nom": "Quick Draw",
+  "texte": "1 action. You Interact to draw a weapon and Strike with it."
+ },
+ "Strong Arm": {
+  "nom": "Strong Arm",
+  "texte": "The range increment of your thrown weapons increases by 10 feet."
+ },
+ "Unbalancing Blow": {
+  "nom": "Unbalancing Blow",
+  "texte": "When your Strike is a critical hit that deals damage, the enemy is off-guard against your attacks until the end of your next turn.",
+  "prerequis": "thief racket"
+ },
+ "Underhanded Assault": {
+  "nom": "Underhanded Assault",
+  "texte": "2 actions. You Sneak toward an enemy adjacent to an ally, as if hidden even if it sees you, with a -2 penalty to Stealth. If the check succeeds against it, you make a melee Strike against it at the end of the move.",
+  "prerequis": "trained in Stealth"
+ },
+ "Dread Striker": {
+  "nom": "Dread Striker",
+  "texte": "Any frightened creature is also off-guard against your attacks."
+ },
+ "Head Stomp": {
+  "nom": "Head Stomp",
+  "texte": "1 action. Unarmed Strike against a prone enemy; if it hits, the enemy is stupefied 1 (2 on a critical hit) and off-guard until the end of your next turn."
+ },
+ "Mug": {
+  "nom": "Mug",
+  "texte": "2 actions. Melee Strike against an adjacent enemy; if it hits and deals sneak attack damage, you can also Steal from it, even in combat."
+ },
+ "Poison Weapon": {
+  "nom": "Poison Weapon",
+  "texte": "1 action, weapon in hand. You apply a contact or injury poison to the weapon (drawing it in the same action if you have a free hand). Each day, you prepare simple poisons equal to your level: 1d4 poison damage with no saving throw, usable only by you until your next daily preparations."
+ },
+ "Predictable!": {
+  "nom": "Predictable!",
+  "texte": "1 action. Perception check against the enemy's Deception DC (or a hard DC of its level, whichever is higher): +2 circumstance bonus to AC against it and to your next saving throw against it until your next turn on a critical success, +1 on a success, -1 on a critical failure."
+ },
+ "Reactive Pursuit": {
+  "nom": "Reactive Pursuit",
+  "texte": "Reaction, when an adjacent enemy moves away: you Stride to end adjacent to it, without triggering its reactions. Also works when you Burrow, Climb, Fly or Swim."
+ },
+ "Sabotage": {
+  "nom": "Sabotage",
+  "texte": "1 action, free hand. Target an item with moving parts carried by a creature within your reach: Thievery check against its Reflex DC. Damage equal to four times your Thievery proficiency bonus on a critical success, twice on a success, without going past the Broken Threshold. Critical failure: immune for 1 day."
+ },
+ "Scoundrel's Surprise": {
+  "nom": "Scoundrel's Surprise",
+  "texte": "1 action. After Impersonating with a disguise kit, you throw off your disguise with a theatrical flourish: those who were fooled by it are off-guard against your next attack this turn."
+ },
+ "Scout's Warning": {
+  "nom": "Scout's Warning",
+  "texte": "Free action, just before you roll Perception or Survival for initiative: you warn your allies with a gesture or a shout, giving them a +1 circumstance bonus to initiative (+2 if you were Scouting)."
+ },
+ "The Harder They Fall (Rogue)": {
+  "nom": "The Harder They Fall",
+  "texte": "A successful Trip against an off-guard enemy deals 1d6 bludgeoning damage to it, plus your sneak attack damage on a critical success."
+ },
+ "Twin Distraction": {
+  "nom": "Twin Distraction",
+  "texte": "With Twin Feint, if both your Strikes damage the enemy, it must succeed at a Will save against your class DC or be stupefied 1 until the end of your next turn.",
+  "prerequis": "Twin Feint"
+ },
+ "Counterspell": {
+  "nom": "Counterspell",
+  "texte": "Reaction, when a creature you can see casts a spell you have prepared: you expend that prepared spell and attempt to counteract its spell."
+ },
+ "Familiar": {
+  "nom": "Familiar",
+  "texte": "You gain a familiar, a creature bonded to you that aids your magic."
+ },
+ "Spellbook Prodigy": {
+  "nom": "Spellbook Prodigy",
+  "texte": "You gain Magical Shorthand even without meeting its prerequisites, and a critical failure to Learn a Spell becomes a failure.",
+  "prerequis": "trained in Arcana"
+ },
+ "Widen Spell": {
+  "nom": "Widen Spell",
+  "texte": "1 action. If your next action casts a spell without a duration with a burst, cone or line area: a burst with a radius of at least 10 feet grows by 5 feet; a cone or line of 15 feet or shorter grows by 5 feet, a longer one grows by 10 feet."
+ },
+ "Conceal Spell": {
+  "nom": "Conceal Spell",
+  "texte": "1 action. If your next action casts a spell, it gains the subtle trait: its gestures, words and visible signs go unnoticed, but not its effects."
+ },
+ "Energy Ablation": {
+  "nom": "Energy Ablation",
+  "texte": "1 action. If your next action casts a spell that deals energy damage (acid, cold, electricity, fire, force, sonic, vitality, void), you gain resistance to one energy type of your choice equal to the spell's rank until the end of your next turn, even if the spell damaged no one."
+ },
+ "Enhanced Familiar": {
+  "nom": "Enhanced Familiar",
+  "texte": "Each day you choose four familiar or master abilities instead of two.",
+  "prerequis": "a familiar"
+ },
+ "Nonlethal Spell": {
+  "nom": "Nonlethal Spell",
+  "texte": "1 action. If your next action casts a damaging spell without the death or void trait, it gains the nonlethal trait."
+ },
+ "Bespell Strikes": {
+  "nom": "Bespell Strikes",
+  "texte": "Free action, once per turn, just after casting a spell that isn't a cantrip: until the end of the turn, one weapon or unarmed attack deals an extra 1d6 force damage (or the damage type the spell dealt) and gains the trait of your tradition."
+ },
+ "Call Wizardly Tools": {
+  "nom": "Call Wizardly Tools",
+  "texte": "1 action. You teleport your bonded item or your spellbook to you (from 1 mile away at most, Bulk 1 or less), into your free hand or at your feet.",
+  "prerequis": "arcane bond"
+ },
+ "Linked Focus": {
+  "nom": "Linked Focus",
+  "texte": "Once per day, when you Drain your Bonded Item to cast a spell from your school's curriculum, you also regain 1 Focus Point.",
+  "prerequis": "arcane bond; arcane school"
+ },
+ "Spell Protection Array": {
+  "nom": "Spell Protection Array",
+  "texte": "1 action. A glowing circle in a 5-foot burst within 30 feet: creatures inside it gain a +1 status bonus to saving throws against magic. Lasts until the end of your next turn, and you can extend it up to 1 minute by Sustaining it."
+ }
+}

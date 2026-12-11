@@ -1,0 +1,70 @@
+{
+ "Acrobatics": {
+  "nom": "Acrobatics",
+  "texte": "Balance, flexibility and agility: Balance, Tumble Through an enemy, Maneuver in Flight, Squeeze, Grab an Edge when falling."
+ },
+ "Arcana": {
+  "nom": "Arcana",
+  "texte": "Knowledge of arcane magic, constructs and other planes: Recall Knowledge, Identify arcane Magic, Learn an arcane Spell."
+ },
+ "Athletics": {
+  "nom": "Athletics",
+  "texte": "Physical might: Climb, Swim, High Jump or Long Jump, Force Open, and combat maneuvers (Grapple, Shove, Trip, Disarm, Reposition)."
+ },
+ "Crafting": {
+  "nom": "Crafting",
+  "texte": "Craft and Repair items, Identify Alchemy; knowledge of items, mechanisms and constructs."
+ },
+ "Deception": {
+  "nom": "Deception",
+  "texte": "Deceiving: Lie, Feint in combat, Create a Diversion, Impersonate."
+ },
+ "Diplomacy": {
+  "nom": "Diplomacy",
+  "texte": "Persuading and charming: Make an Impression, Request a favor, Gather Information."
+ },
+ "Intimidation": {
+  "nom": "Intimidation",
+  "texte": "Frightening: Demoralize an enemy in combat, Coerce someone outside combat."
+ },
+ "Lore": {
+  "nom": "Lore",
+  "texte": "Specialized knowledge of a single subject (a city, a trade, a war...); each Lore is a separate skill. Mostly used to Recall Knowledge and Earn Income."
+ },
+ "Medicine": {
+  "nom": "Medicine",
+  "texte": "Healing: Administer First Aid, Treat Wounds, Treat Poison or Treat Disease; knowledge of the body and its ailments."
+ },
+ "Nature": {
+  "nom": "Nature",
+  "texte": "Knowledge of beasts, plants, weather and primal magic: Recall Knowledge, Command an Animal, Identify primal Magic."
+ },
+ "Occultism": {
+  "nom": "Occultism",
+  "texte": "Knowledge of the strange, spirits, mysteries and occult magic: Recall Knowledge, Identify occult Magic."
+ },
+ "Performance": {
+  "nom": "Performance",
+  "texte": "Entertainment (singing, dancing, music, acting): Perform for an audience, Earn Income on stage."
+ },
+ "Religion": {
+  "nom": "Religion",
+  "texte": "Knowledge of gods, faiths, divine planes and undead: Recall Knowledge, Identify divine Magic."
+ },
+ "Society": {
+  "nom": "Society",
+  "texte": "Knowledge of peoples, cities, laws and history: Recall Knowledge, Create Forgery, Subsist in a city, decipher writing."
+ },
+ "Stealth": {
+  "nom": "Stealth",
+  "texte": "Not being seen or heard: Hide, Sneak, Conceal an Object, Avoid Notice during exploration."
+ },
+ "Survival": {
+  "nom": "Survival",
+  "texte": "The wilds: Sense Direction, Track, Cover Tracks, Subsist in the wild."
+ },
+ "Thievery": {
+  "nom": "Thievery",
+  "texte": "Nimble hands: Palm an Object, Steal, Pick a Lock, Disable a Device."
+ }
+}

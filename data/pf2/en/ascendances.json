@@ -1,0 +1,58 @@
+{
+ "Human": {
+  "nom": "Human",
+  "texte": "The most widespread people, ambitious and adaptable, found everywhere and successful on any path. At the table: 8 Hit Points, 25-foot Speed, Medium size, two free ability boosts and no flaw, plus one additional language of your choice on top of your Intelligence modifier.",
+  "langues": [
+   "Common"
+  ]
+ },
+ "Elf": {
+  "nom": "Elf",
+  "texte": "A graceful, very long-lived people, bound to forests and to the arts of magic, who watch the centuries pass with patience. At the table: 6 Hit Points, 30-foot Speed, Medium size, ability boosts to Dexterity, Intelligence and one free ability boost, a flaw in Constitution, and low-light vision.",
+  "langues": [
+   "Common",
+   "Elven"
+  ]
+ },
+ "Dwarf": {
+  "nom": "Dwarf",
+  "texte": "A stocky, stubborn people of the mountains and the depths, loyal to their clan, to stone and to a job well done. At the table: 10 Hit Points, 20-foot Speed, Medium size, ability boosts to Constitution, Wisdom and one free ability boost, a flaw in Charisma, darkvision, and a clan dagger received at birth, free, that it would be shameful to sell.",
+  "langues": [
+   "Common",
+   "Dwarven"
+  ]
+ },
+ "Gnome": {
+  "nom": "Gnome",
+  "texte": "A small, curious and colorful people, come from the fey world, who need novelty so as not to wither. At the table: 8 Hit Points, 25-foot Speed, Small size, ability boosts to Constitution, Charisma and one free ability boost, a flaw in Strength, and low-light vision.",
+  "langues": [
+   "Common",
+   "Fey",
+   "Gnomish"
+  ]
+ },
+ "Halfling": {
+  "nom": "Halfling",
+  "texte": "A small, jovial and resourceful people, often settled among others, who count on their luck and their sharp eye. At the table: 6 Hit Points, 25-foot Speed, Small size, ability boosts to Dexterity, Wisdom and one free ability boost, a flaw in Strength, and Keen Eyes: +2 circumstance bonus to Seek a hidden or undetected creature within 30 feet, and the flat check to target a concealed creature drops to DC 3 (hidden: DC 9).",
+  "langues": [
+   "Common",
+   "Halfling"
+  ]
+ },
+ "Goblin": {
+  "nom": "Goblin",
+  "texte": "A small, quick, noisy and inventive people, in love with fire and songs, who are slowly earning their place among the others. At the table: 6 Hit Points, 25-foot Speed, Small size, ability boosts to Dexterity, Charisma and one free ability boost, a flaw in Wisdom, and darkvision.",
+  "langues": [
+   "Common",
+   "Goblin"
+  ]
+ },
+ "Orc": {
+  "nom": "Orc",
+  "texte": "A sturdy, proud people, hardened by a rough existence, who honor strength, endurance and scars. At the table: 10 Hit Points, 25-foot Speed, Medium size, two free ability boosts and no flaw, and darkvision.",
+  "langues": [
+   "Common",
+   "Orcish"
+  ]
+ }
+}

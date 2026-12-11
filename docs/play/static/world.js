@@ -2,10 +2,25 @@
    the places and roads of the maps it carries and those it has been to; the rest of the picture stays in the dark.
    The data comes in the state (state.monde, see server/world.py). */
 (() => {
-  const NS = "http://www.w3.org/2000/svg", W = 1000;
+  const NS = "http://www.w3.org/2000/svg";
   const KINDS = { ville: t("world.place_kind.city"), village: t("world.place_kind.village"), port: t("world.place_kind.port"), phare: t("world.place_kind.lighthouse"), ruine: t("world.place_kind.ruins"), abbaye: t("world.place_kind.abbey"), foret: t("world.place_kind.forest"), danger: t("world.place_kind.disreputable_place"), lieu: t("world.place_kind.place") };
   const svg = (tag, attrs = {}) => { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) e.setAttribute(k, v); return e; };
   const html = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  /* The part of the picture shown: the land as first painted ("cadre"), grown to take in every known place and road that lies outside it
+     (a region added later in the unknown lands around), at the picture's own proportions. Coordinates 0..1 on the whole picture. */
+  const view = (d, ratio) => {
+    let [x0, y0, x1, y1] = d.cadre || [0, 0, 1, 1];
+    const pad = .035;
+    for (const q of [...d.lieux.map(p => [p.x, p.y]), ...d.routes.flatMap(r => r.trace)]) {
+      x0 = Math.min(x0, q[0] - pad); y0 = Math.min(y0, q[1] - pad); x1 = Math.max(x1, q[0] + pad); y1 = Math.max(y1, q[1] + pad);
+    }
+    const want = (d.cadre ? (d.cadre[2] - d.cadre[0]) / (d.cadre[3] - d.cadre[1]) : 1);          // keep the frame's shape: widen or heighten around the middle
+    let w = x1 - x0, h = y1 - y0;
+    if (w / h < want) { const g = h * want - w; x0 -= g / 2; w = h * want; } else { const g = w / want - h; y0 -= g / 2; h = w / want; }
+    w = Math.min(w, 1); h = Math.min(h, 1);
+    x0 = Math.max(0, Math.min(1 - w, x0)); y0 = Math.max(0, Math.min(1 - h, y0));
+    return { x: x0, y: y0, w, h };
+  };
   const days = n => `${String(n).replace(".", ",")} jour${n > 1 ? "s" : ""}`;
 
   const world = {
@@ -27,7 +42,7 @@
     },
 
     draw(had) {
-      const d = this.data, H = Math.round(W * this.ratio), frame = document.getElementById("world-frame"), art = document.getElementById("world-art");
+      const d = this.data, W = 1000 * (d.echelle || 1), H = Math.round(W * this.ratio), v = view(d, this.ratio), frame = document.getElementById("world-frame"), art = document.getElementById("world-art");
       document.getElementById("world-name").textContent = d.nom;
       document.getElementById("world-where").textContent = d.groupe?.route ? t("world.group_traveling", {location: d.groupe.nom, days: days(d.groupe.jours - d.groupe.jour)})
         : d.groupe?.nom ? t("world.group_at", {location: d.groupe.nom}) : "";
@@ -36,8 +51,12 @@
         fog.onload = () => { this.ratio = fog.naturalHeight / fog.naturalWidth || 0.66; this.draw(); };
         fog.src = d.image;
       }
-      frame.style.aspectRatio = `${W} / ${H}`;
-      art.setAttribute("viewBox", `0 0 ${W} ${H}`);
+      // W is 1000 units for the land as first painted, whatever the picture grew to around it: patches, roads and blur keep their size on the land
+      const pos = q => [(q[0] - v.x) / v.w * 100, (q[1] - v.y) / v.h * 100];
+      frame.style.aspectRatio = `${v.w * W} / ${v.h * H}`;
+      frame.style.setProperty("--wide", (v.w * W) / (v.h * H));
+      Object.assign(fog.style, { inset: "auto", width: 100 / v.w + "%", height: 100 / v.h + "%", left: -v.x / v.w * 100 + "%", top: -v.y / v.h * 100 + "%" });
+      art.setAttribute("viewBox", `${v.x * W} ${v.y * H} ${v.w * W} ${v.h * H}`);
       art.replaceChildren();
       const at = p => [p[0] * W, p[1] * H], line = r => r.trace.map(p => at(p).map(v => v.toFixed(1)).join(",")).join(" ");
       // what is known shows through the dark: a soft patch around each place, a ribbon along each road
@@ -60,13 +79,13 @@
       for (const r of d.routes) {                 // how long each road is, written at its middle
         const mid = r.trace[Math.floor((r.trace.length - 1) / 2)], nxt = r.trace[Math.floor((r.trace.length - 1) / 2) + 1] || mid;
         const tag = html("span", "world-days" + (onCard && !onCard.routes.includes(r.id) ? " off" : ""), days(r.jours));
-        tag.style.left = (mid[0] + nxt[0]) / 2 * 100 + "%"; tag.style.top = (mid[1] + nxt[1]) / 2 * 100 + "%";
+        [tag.style.left, tag.style.top] = pos([(mid[0] + nxt[0]) / 2, (mid[1] + nxt[1]) / 2]).map(n => n + "%");
         pins.append(tag);
       }
       for (const p of d.lieux) {
         const pin = html("button", `world-pin ${p.genre}` + (d.groupe?.lieu === p.id ? " here" : "") + (this.picked === p.id ? " picked" : "") + (onCard && !onCard.lieux.includes(p.id) ? " off" : ""));
         pin.type = "button"; pin.dataset.id = p.id;
-        pin.style.left = p.x * 100 + "%"; pin.style.top = p.y * 100 + "%";
+        [pin.style.left, pin.style.top] = pos([p.x, p.y]).map(n => n + "%");
         pin.append(html("i"), html("span", "", p.nom));
         pin.onclick = () => { this.picked = this.picked === p.id ? null : p.id; this.draw(); };
         pins.append(pin);
@@ -75,9 +94,9 @@
       if (point) {
         const was = had?.groupe?.point, party = html("div", "world-party" + (d.groupe.route ? " walking" : ""));
         party.id = "world-party"; party.title = t("world.party_title");
-        party.style.left = (was || point)[0] * 100 + "%"; party.style.top = (was || point)[1] * 100 + "%";
+        [party.style.left, party.style.top] = pos(was || point).map(n => n + "%");
         pins.append(party);
-        if (was && (was[0] !== point[0] || was[1] !== point[1])) requestAnimationFrame(() => requestAnimationFrame(() => { party.style.left = point[0] * 100 + "%"; party.style.top = point[1] * 100 + "%"; }));      // a day's march is seen
+        if (was && (was[0] !== point[0] || was[1] !== point[1])) requestAnimationFrame(() => requestAnimationFrame(() => { [party.style.left, party.style.top] = pos(point).map(n => n + "%"); }));      // a day's march is seen
       }
 
       const side = document.getElementById("world-side");
@@ -105,6 +124,14 @@
         side.append(b);
       }
       if (d.cartes.length) side.append(html("p", "muted small", t("world.touch_map")));
+      if (d.presages?.length) {          // what the party has seen of the two old powers under the land: words only, last seen first
+        const box = html("section", "world-omens");
+        box.append(html("h3", "", t("world.omens")), html("p", "muted small", t("world.omens_note")));
+        const ul = html("ul");
+        for (const o of [...d.presages].reverse()) ul.append(html("li", "", o.texte));
+        box.append(ul);
+        side.append(box);
+      }
     },
   };
   window.world = world;

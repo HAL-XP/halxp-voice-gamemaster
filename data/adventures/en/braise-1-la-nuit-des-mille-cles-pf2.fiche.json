@@ -1,0 +1,21 @@
+{
+ "accroche": "A city of a thousand locks, a festival, and a key entrusted to you for the night.",
+ "resume": "The same Night of a Thousand Keys as the D&D chapter, played with the Pathfinder rules: a city of locks in festival, an old key to escort, the Dark Minute, a thief with warm hands, and a clerk who sniffs a little too much.",
+ "duree": "One to two sessions of an hour and a half",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  1,
+  2
+ ],
+ "ambiance": [
+  "City",
+  "Adventure",
+  "Campaign"
+ ],
+ "image": "aventure_braise-1-la-nuit-des-mille-cles.jpg",
+ "cadrage": "50% 50%",
+ "systeme": "pf2"
+}

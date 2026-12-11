@@ -1,0 +1,138 @@
+[
+ {
+  "id": "acrobatics",
+  "en": "Acrobatics",
+  "source": "Player Core p. 233",
+  "carac": "DEX",
+  "nom": "Acrobatie",
+  "texte": "Équilibre, souplesse et agilité : Garder l'équilibre, Passer en roulant à travers un ennemi, Manœuvrer en vol, Se faufiler, Se rattraper en tombant."
+ },
+ {
+  "id": "arcana",
+  "en": "Arcana",
+  "source": "Player Core p. 234",
+  "carac": "INT",
+  "nom": "Arcanes",
+  "texte": "Savoir sur la magie arcanique, les créatures artificielles et les autres plans : Se souvenir, Identifier la magie arcanique, Apprendre un sort arcanique."
+ },
+ {
+  "id": "athletics",
+  "en": "Athletics",
+  "source": "Player Core p. 234",
+  "carac": "FOR",
+  "nom": "Athlétisme",
+  "texte": "Force physique : Escalader, Nager, Sauter en hauteur ou en longueur, Ouvrir de force, et les manœuvres de combat (Saisir, Pousser, Croc-en-jambe, Désarmer, Repositionner)."
+ },
+ {
+  "id": "crafting",
+  "en": "Crafting",
+  "source": "Player Core p. 236",
+  "carac": "INT",
+  "nom": "Artisanat",
+  "texte": "Fabriquer et Réparer des objets, Identifier un objet alchimique ; savoir sur les objets, les mécanismes et les créatures artificielles."
+ },
+ {
+  "id": "deception",
+  "en": "Deception",
+  "source": "Player Core p. 237",
+  "carac": "CHA",
+  "nom": "Supercherie",
+  "texte": "Tromper : Mentir, Feinter en combat, Faire diversion, Usurper une identité."
+ },
+ {
+  "id": "diplomacy",
+  "en": "Diplomacy",
+  "source": "Player Core p. 239",
+  "carac": "CHA",
+  "nom": "Diplomatie",
+  "texte": "Convaincre et charmer : Faire bonne impression, Demander un service, Recueillir des informations."
+ },
+ {
+  "id": "intimidation",
+  "en": "Intimidation",
+  "source": "Player Core p. 240",
+  "carac": "CHA",
+  "nom": "Intimidation",
+  "texte": "Faire peur : Démoraliser un ennemi en combat, Contraindre quelqu'un hors combat."
+ },
+ {
+  "id": "lore",
+  "en": "Lore",
+  "source": "Player Core p. 240",
+  "carac": "INT",
+  "nom": "Connaissance",
+  "texte": "Savoir pointu sur un seul sujet (une ville, un métier, une guerre...) ; chaque Connaissance est une compétence à part. Sert surtout à Se souvenir et à gagner sa vie."
+ },
+ {
+  "id": "medicine",
+  "en": "Medicine",
+  "source": "Player Core p. 241",
+  "carac": "SAG",
+  "nom": "Médecine",
+  "texte": "Soigner : Prodiguer les premiers soins, Soigner les blessures, Soigner un empoisonnement ou une maladie ; savoir sur le corps et les maux."
+ },
+ {
+  "id": "nature",
+  "en": "Nature",
+  "source": "Player Core p. 242",
+  "carac": "SAG",
+  "nom": "Nature",
+  "texte": "Savoir sur les bêtes, les plantes, le climat et la magie primordiale : Se souvenir, Commander un animal, Identifier la magie primordiale."
+ },
+ {
+  "id": "occultism",
+  "en": "Occultism",
+  "source": "Player Core p. 243",
+  "carac": "INT",
+  "nom": "Occultisme",
+  "texte": "Savoir sur l'étrange, les esprits, les mystères et la magie occulte : Se souvenir, Identifier la magie occulte."
+ },
+ {
+  "id": "performance",
+  "en": "Performance",
+  "source": "Player Core p. 243",
+  "carac": "CHA",
+  "nom": "Représentation",
+  "texte": "Le spectacle (chant, danse, musique, comédie) : Se produire devant un public, gagner sa vie sur scène."
+ },
+ {
+  "id": "religion",
+  "en": "Religion",
+  "source": "Player Core p. 244",
+  "carac": "SAG",
+  "nom": "Religion",
+  "texte": "Savoir sur les dieux, les cultes, les plans divins et les morts-vivants : Se souvenir, Identifier la magie divine."
+ },
+ {
+  "id": "society",
+  "en": "Society",
+  "source": "Player Core p. 244",
+  "carac": "INT",
+  "nom": "Société",
+  "texte": "Savoir sur les peuples, les villes, les lois et l'histoire : Se souvenir, Faire un faux, Subsister en ville, déchiffrer un écrit."
+ },
+ {
+  "id": "stealth",
+  "en": "Stealth",
+  "source": "Player Core p. 244",
+  "carac": "DEX",
+  "nom": "Discrétion",
+  "texte": "Ne pas être vu ni entendu : Se cacher, Être furtif, Dissimuler un objet, Passer inaperçu en exploration."
+ },
+ {
+  "id": "survival",
+  "en": "Survival",
+  "source": "Player Core p. 246",
+  "carac": "SAG",
+  "nom": "Survie",
+  "texte": "La vie sauvage : S'orienter, Pister, Effacer ses traces, Subsister dans la nature."
+ },
+ {
+  "id": "thievery",
+  "en": "Thievery",
+  "source": "Player Core p. 246",
+  "carac": "DEX",
+  "nom": "Larcin",
+  "texte": "Mains agiles : Escamoter, Subtiliser, Crocheter une serrure, Désamorcer un dispositif."
+ }
+]

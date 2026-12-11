@@ -1,0 +1,21 @@
+{
+ "accroche": "Une ville de mille serrures, une fête, et une clé qu'on vous confie pour la nuit.",
+ "resume": "La même Nuit des Mille Clés que le chapitre D&D, jouée avec les règles de Pathfinder : une ville de serrures en fête, une vieille clé à escorter, la Minute Noire, une voleuse aux mains chaudes, et un greffier qui renifle un peu trop.",
+ "duree": "Une à deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  1,
+  2
+ ],
+ "ambiance": [
+  "Ville",
+  "Aventure",
+  "Campagne"
+ ],
+ "image": "aventure_braise-1-la-nuit-des-mille-cles.jpg",
+ "cadrage": "50% 50%",
+ "systeme": "pf2"
+}

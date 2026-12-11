@@ -1,0 +1,146 @@
+{
+ "Skilled Human": {
+  "nom": "Humain doué",
+  "texte": "Qualifié dans une compétence au choix, qui passe au rang expert au niveau 5."
+ },
+ "Versatile Human": {
+  "nom": "Humain polyvalent",
+  "texte": "Un don général au choix dont on remplit les prérequis, pris à n'importe quel moment de la création du personnage."
+ },
+ "Ancient Elf": {
+  "nom": "Elfe ancien",
+  "texte": "Au moins un siècle de vie : on choisit une autre classe que la sienne et on gagne son don de dévouement multiclasse sans condition de niveau (les autres prérequis restent)."
+ },
+ "Arctic Elf": {
+  "nom": "Elfe arctique",
+  "texte": "Résistance au froid égale à la moitié du niveau (1 au minimum), et les effets de froid du milieu comptent un cran moins rudes (un froid extrême est traité comme sévère, etc.)."
+ },
+ "Cavern Elf": {
+  "nom": "Elfe des cavernes",
+  "texte": "Vision dans le noir."
+ },
+ "Seer Elf": {
+  "nom": "Elfe voyant",
+  "texte": "Lance à volonté le tour de magie détection de la magie comme sort inné arcanique (rang égal à la moitié du niveau, arrondi au supérieur), et +1 de circonstance pour Identifier la magie et pour Déchiffrer un écrit magique."
+ },
+ "Whisper Elf": {
+  "nom": "Elfe des murmures",
+  "texte": "Oreille fine : +2 de circonstance pour Chercher une créature cachée ou non détectée à 9 m ou moins, et le test nu contre une cible masquée passe à DD 3 (cachée : DD 9), sauf si l'elfe n'entend rien ou si la cible ne fait aucun bruit."
+ },
+ "Woodland Elf": {
+  "nom": "Elfe des bois",
+  "texte": "Pour Escalader arbres, lianes et feuillages : moitié de sa vitesse sur une réussite, vitesse entière sur une réussite critique ; en forêt, peut toujours Se mettre à couvert, même sans obstacle à côté."
+ },
+ "Death Warden Dwarf": {
+  "nom": "Nain gardien des morts",
+  "texte": "Une réussite à un jet de sauvegarde contre un effet de néant ou venu d'un mort-vivant devient une réussite critique."
+ },
+ "Forge Dwarf": {
+  "nom": "Nain de la forge",
+  "texte": "Résistance au feu égale à la moitié du niveau (1 au minimum), et les effets de chaleur du milieu comptent un cran moins rudes."
+ },
+ "Rock Dwarf": {
+  "nom": "Nain des roches",
+  "texte": "+2 de circonstance au DD de Vigueur ou de Réflexes contre Repositionner, Pousser et Croc-en-jambe, et aux jets contre les effets qui déplacent ou jettent à terre ; un déplacement forcé de 3 m ou plus est réduit de moitié."
+ },
+ "Strong-Blooded Dwarf": {
+  "nom": "Nain au sang fort",
+  "texte": "Résistance au poison égale à la moitié du niveau (1 au minimum) ; chaque jet réussi contre une affliction de poison la fait baisser de 2 stades (1 si virulente), et une réussite critique de 3 stades (2 si virulente)."
+ },
+ "Ancient-Blooded Dwarf": {
+  "nom": "Nain au sang ancien",
+  "texte": "Réaction Appel du sang ancien : juste avant un jet de sauvegarde contre un effet magique, +1 de circonstance à ce jet et jusqu'à la fin du tour."
+ },
+ "Chameleon Gnome": {
+  "nom": "Gnome caméléon",
+  "texte": "Peau et cheveux changent de teinte ; d'une action, on se fond dans un décor de couleur proche et on gagne +2 de circonstance en Discrétion tant que le décor ne change pas."
+ },
+ "Fey-touched Gnome": {
+  "nom": "Gnome touché par les fées",
+  "texte": "Gagne le trait fée et un tour de magie primordial au choix, lancé à volonté comme sort inné (rang égal à la moitié du niveau, arrondi au supérieur), qu'on peut changer une fois par jour par 10 minutes de méditation."
+ },
+ "Sensate Gnome": {
+  "nom": "Gnome sensitif",
+  "texte": "Odorat imprécis à 9 m (portée doublée sous le vent, réduite de moitié contre le vent), et +2 de circonstance en Perception pour localiser une créature non détectée à portée de ce flair."
+ },
+ "Umbral Gnome": {
+  "nom": "Gnome des ombres",
+  "texte": "Vision dans le noir."
+ },
+ "Wellspring Gnome": {
+  "nom": "Gnome de la source",
+  "texte": "Choisit la tradition arcanique, divine ou occulte : un tour de magie de cette liste, lancé à volonté comme sort inné de cette tradition ; les sorts innés primordiaux de ses dons de gnome passent eux aussi dans cette tradition."
+ },
+ "Gutsy Halfling": {
+  "nom": "Halfelin intrépide",
+  "texte": "Une réussite à un jet de sauvegarde contre un effet d'émotion devient une réussite critique."
+ },
+ "Hillock Halfling": {
+  "nom": "Halfelin des collines",
+  "texte": "Ajoute son niveau aux points de vie regagnés pendant la nuit, et aussi à ceux rendus par Soigner les blessures s'il grignote un en-cas pendant les soins."
+ },
+ "Nomadic Halfling": {
+  "nom": "Halfelin nomade",
+  "texte": "Deux langues supplémentaires au choix (courantes ou peu courantes accessibles), et une de plus chaque fois qu'on prend le don Polyglotte."
+ },
+ "Twilight Halfling": {
+  "nom": "Halfelin du crépuscule",
+  "texte": "Vision nocturne."
+ },
+ "Wildwood Halfling": {
+  "nom": "Halfelin des forêts sauvages",
+  "texte": "Ignore le terrain difficile dû aux plantes et aux champignons (buissons, lianes, sous-bois)."
+ },
+ "Jinxed Halfling": {
+  "nom": "Halfelin porte-poisse",
+  "texte": "Ne peut jamais prendre le don Chance halfeline, mais gagne Mauvais sort (2 actions, une fois par jour) : une cible visible à 9 m ou moins fait un jet de Volonté contre le plus haut de ses DD de classe ou de sort ; échec : maladroit 1 pendant 1 minute ; échec critique : maladroit 2 ; réussite : rien, et immunisée 24 heures."
+ },
+ "Charhide Goblin": {
+  "nom": "Gobelin peau-de-braise",
+  "texte": "Résistance au feu égale à la moitié du niveau (1 au minimum), et le test nu pour éteindre un feu persistant est DD 10 au lieu de 15 (DD 5 avec une aide bien adaptée)."
+ },
+ "Irongut Goblin": {
+  "nom": "Gobelin estomac-de-fer",
+  "texte": "Se nourrit de déchets en ville sans activité de subsistance, peut manger même malade, et gagne +2 de circonstance contre les afflictions et l'état malade venus de ce qu'il a avalé (une réussite en Vigueur devient alors une réussite critique)."
+ },
+ "Razortooth Goblin": {
+  "nom": "Gobelin dents-de-rasoir",
+  "texte": "Attaque à mains nues de mâchoires : 1d6 perçant, groupe pugilat, traits finesse et mains nues."
+ },
+ "Snow Goblin": {
+  "nom": "Gobelin des neiges",
+  "texte": "Résistance au froid égale à la moitié du niveau (1 au minimum), et les effets de froid du milieu comptent un cran moins rudes."
+ },
+ "Unbreakable Goblin": {
+  "nom": "Gobelin incassable",
+  "texte": "10 points de vie d'ascendance au lieu de 6, et une chute fait les dégâts de la moitié de sa hauteur."
+ },
+ "Badlands Orc": {
+  "nom": "Orc des terres arides",
+  "texte": "Peut Forcer l'allure deux fois plus longtemps en exploration, et les effets de chaleur du milieu comptent un cran moins rudes."
+ },
+ "Battle-Ready Orc": {
+  "nom": "Orc prêt au combat",
+  "texte": "Qualifié en Intimidation, avec le don de compétence Regard intimidant."
+ },
+ "Deep Orc": {
+  "nom": "Orc des profondeurs",
+  "texte": "Gagne les dons de compétence Expert d'un terrain (souterrain) et Grimpeur combattant."
+ },
+ "Grave Orc": {
+  "nom": "Orc des tombes",
+  "texte": "Résistance au néant égale à la moitié du niveau (1 au minimum), et +1 de circonstance aux jets de sauvegarde contre les effets de mort ou de néant."
+ },
+ "Hold-Scarred Orc": {
+  "nom": "Orc aux cicatrices rituelles",
+  "texte": "12 points de vie d'ascendance au lieu de 10, et le don Dur à cuire."
+ },
+ "Rainfall Orc": {
+  "nom": "Orc des forêts pluvieuses",
+  "texte": "+2 de circonstance en Athlétisme pour Escalader ou Nager, et +1 de circonstance aux jets de sauvegarde contre les maladies."
+ },
+ "Winter Orc": {
+  "nom": "Orc de l'hiver",
+  "texte": "Qualifié en Survie, et les effets de froid du milieu comptent un cran moins rudes."
+ }
+}

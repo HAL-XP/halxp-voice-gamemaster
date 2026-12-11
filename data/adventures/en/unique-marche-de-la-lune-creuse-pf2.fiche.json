@@ -1,0 +1,21 @@
+{
+ "accroche": "Six children have been asleep for a week, and nothing wakes them.",
+ "resume": "The same black-moon tale as the D&D adventure, played with the Pathfinder rules: a shepherds' village, six children who will not wake, a healer without her memory, and under the hill a market of goblins and fey where even dreams are for sale.",
+ "duree": "One evening of about two hours",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  3,
+  5
+ ],
+ "ambiance": [
+  "Fairy tale",
+  "Haggling",
+  "Heist",
+  "For children"
+ ],
+ "image": "aventure_unique-marche-de-la-lune-creuse.jpg",
+ "systeme": "pf2"
+}

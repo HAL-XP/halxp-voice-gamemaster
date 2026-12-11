@@ -1,0 +1,21 @@
+{
+ "accroche": "Six enfants dorment depuis une semaine, et rien ne les réveille.",
+ "resume": "Le même conte de lune noire que l'aventure D&D, joué avec les règles de Pathfinder : un village de bergers, six enfants qui ne se réveillent plus, une guérisseuse sans mémoire, et sous la colline un marché de gobelins et de fées où même les rêves se vendent.",
+ "duree": "Une soirée d'environ deux heures",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  3,
+  5
+ ],
+ "ambiance": [
+  "Conte de fées",
+  "Marchandage",
+  "Cambriolage",
+  "Pour les enfants"
+ ],
+ "image": "aventure_unique-marche-de-la-lune-creuse.jpg",
+ "systeme": "pf2"
+}

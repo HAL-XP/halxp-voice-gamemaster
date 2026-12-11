@@ -1,0 +1,1129 @@
+{
+ "Deadly Simplicity": {
+  "nom": "Simplicité mortelle",
+  "texte": "Avec l'arme de prédilection de votre divinité en main, son dé de dégâts monte d'un cran. Si cette arme est une attaque à mains nues au dé inférieur à d6, elle passe à d6.",
+  "prerequis": "divinité dont l'arme de prédilection est simple ou à mains nues ; qualifié avec cette arme"
+ },
+ "Divine Castigation": {
+  "nom": "Châtiment divin",
+  "texte": "Vous pouvez donner votre trait sacré ou impie à vos sorts de guérison et de mise à mal. Ils blessent alors les créatures du trait opposé, même celles qu'ils n'atteindraient pas d'habitude, en infligeant des dégâts d'esprit.",
+  "prerequis": "trait sacré ou impie"
+ },
+ "Domain Initiate": {
+  "nom": "Initié du domaine",
+  "texte": "Vous choisissez un domaine de votre divinité et apprenez son sort de domaine, un sort focalisé. Vous gagnez une réserve de 1 point de focalisation (3 au plus), récupérée en se recueillant 10 minutes. Peut être pris plusieurs fois, un domaine différent à chaque fois."
+ },
+ "Harming Hands": {
+  "nom": "Mains destructrices",
+  "texte": "Votre sort de mise à mal lance des d10 au lieu des d8.",
+  "prerequis": "source de mise à mal"
+ },
+ "Healing Hands": {
+  "nom": "Mains guérisseuses",
+  "texte": "Votre sort de guérison lance des d10 au lieu des d8.",
+  "prerequis": "source de guérison"
+ },
+ "Premonition of Avoidance": {
+  "nom": "Prémonition d'esquive",
+  "texte": "Réaction, déclenchée quand vous allez faire un jet de sauvegarde contre un danger : vous obtenez un bonus de circonstance de +2 à ce jet."
+ },
+ "Reach Spell": {
+  "nom": "Sort à portée accrue",
+  "texte": "1 action. Si votre action suivante consiste à lancer un sort doté d'une portée, cette portée augmente de 9 m ; un sort de contact passe à 9 m."
+ },
+ "Cantrip Expansion": {
+  "nom": "Tours de magie supplémentaires",
+  "texte": "Lanceur préparé : vous préparez chaque jour deux tours de magie de plus. Lanceur spontané : vous ajoutez deux tours de magie de votre liste à votre répertoire."
+ },
+ "Communal Healing": {
+  "nom": "Guérison partagée",
+  "texte": "Quand votre sort de guérison soigne une seule créature, une autre créature vivante consentante à portée récupère aussi autant de PV que le rang du sort (cela peut être vous)."
+ },
+ "Emblazon Armament": {
+  "nom": "Arme blasonnée",
+  "texte": "En 10 minutes, vous gravez le symbole de votre divinité sur une arme ou un bouclier, pour un an, qui sert alors de symbole religieux. Pour les fidèles de cette divinité : bouclier +1 de statut à la Solidité, arme +1 de statut aux jets de dégâts. Un nouveau blason efface l'ancien."
+ },
+ "Panic the Dead": {
+  "nom": "Panique des morts",
+  "texte": "Quand votre guérison blesse des morts-vivants, ceux qui ratent leur sauvegarde deviennent effrayés 1 ; sur un échec critique, ils sont aussi en fuite jusqu'au début de votre prochain tour. Les morts-vivants sans esprit n'y échappent pas."
+ },
+ "Rapid Response": {
+  "nom": "Intervention rapide",
+  "texte": "Réaction, déclenchée quand un allié tombe à 0 PV : vous Marchez rapidement vers lui avec un bonus de circonstance de +3 m à votre Vitesse pour ce déplacement."
+ },
+ "Sap Life": {
+  "nom": "Siphon de vie",
+  "texte": "Quand votre mise à mal blesse au moins une créature vivante, vous récupérez autant de PV que le rang du sort, à condition d'être vous-même vivant."
+ },
+ "Versatile Font": {
+  "nom": "Source polyvalente",
+  "texte": "Dans les emplacements de votre source divine, vous pouvez préparer au choix guérison ou mise à mal.",
+  "prerequis": "source de guérison ou de mise à mal ; divinité permettant les deux sources"
+ },
+ "Warpriest’s Armor": {
+  "nom": "Armure du prêtre combattant",
+  "texte": "Vous devenez qualifié en armure lourde, et chaque hausse de maîtrise en armure intermédiaire s'applique aussi à l'armure lourde. Une armure portée d'Encombrement 2 ou plus compte pour 1 de moins (minimum 1).",
+  "prerequis": "doctrine du prêtre combattant"
+ },
+ "Channel Smite": {
+  "nom": "Châtiment canalisé",
+  "texte": "2 actions. Vous faites une Frappe au corps à corps ; si elle touche, vous lancez en plus la version à 1 action de guérison ou mise à mal sur l'ennemi, qui rate d'office sa sauvegarde (échec critique sur un coup critique). Le sort est perdu si la Frappe échoue ou si l'énergie est sans effet sur cet ennemi."
+ },
+ "Directed Channel": {
+  "nom": "Canalisation dirigée",
+  "texte": "Quand vous lancez une version de zone de guérison ou de mise à mal, sa zone peut devenir un cône de 18 m au lieu d'une émanation de 9 m."
+ },
+ "Divine Infusion": {
+  "nom": "Infusion divine",
+  "texte": "1 action. Si votre action suivante soigne une seule créature avec guérison ou mise à mal, elle inflige 1d6 dégâts supplémentaires (vitalité ou néant) avec ses armes de corps à corps et ses attaques à mains nues jusqu'à la fin de son prochain tour ; 2d6 si le sort est de rang 5 ou plus, 3d6 au rang 8 ou plus."
+ },
+ "Raise Symbol": {
+  "nom": "Brandir le symbole",
+  "texte": "1 action. Bonus de circonstance de +2 à vos jets de sauvegarde jusqu'au début de votre prochain tour ; une réussite contre un effet de vitalité ou de néant devient une réussite critique. Si votre symbole est un bouclier, cette action et Lever un bouclier se déclenchent l'une l'autre."
+ },
+ "Restorative Strike": {
+  "nom": "Frappe réparatrice",
+  "texte": "2 actions. Vous vous soignez avec une version à 1 action de guérison ou mise à mal, puis vous faites une Frappe au corps à corps (+1 de statut avec l'arme de votre divinité). Si elle touche, un second allié consentant adjacent à l'ennemi touché récupère autant de PV."
+ },
+ "Sacred Ground": {
+  "nom": "Terre sacrée",
+  "texte": "Après 1 minute de prière, une explosion de 9 m centrée sur vous dure 10 minutes ; qui y reste tout ce temps récupère autant de PV que votre niveau. Soigne les vivants avec une source de guérison, les morts-vivants avec une source de mise à mal ; ne blesse jamais.",
+  "prerequis": "source de guérison ou de mise à mal"
+ },
+ "Additional Lore": {
+  "nom": "Connaissance supplémentaire",
+  "texte": "Vous devenez qualifié dans une spécialité de Connaissance, qui reçoit en plus une hausse de compétence gratuite aux niveaux 3, 7 et 15. Peut être pris plusieurs fois, une spécialité nouvelle à chaque fois."
+ },
+ "Alchemical Crafting": {
+  "nom": "Artisanat alchimique",
+  "texte": "Vous pouvez fabriquer des objets alchimiques avec Artisanat, et vous ajoutez aussitôt à votre livre de formules quatre objets alchimiques courants de niveau 1.",
+  "prerequis": "qualifié en Artisanat"
+ },
+ "Arcane Sense": {
+  "nom": "Sens des arcanes",
+  "texte": "Vous lancez à volonté détection de la magie au rang 1 comme sort inné arcanique ; rang 3 si vous êtes maître en Arcanes, rang 4 si légendaire.",
+  "prerequis": "qualifié en Arcanes"
+ },
+ "Assurance": {
+  "nom": "Assurance",
+  "texte": "Pour une compétence où vous êtes qualifié, vous pouvez renoncer au dé et prendre un résultat de 10 + votre bonus de maîtrise, sans aucun autre modificateur. Peut être pris plusieurs fois, une compétence différente à chaque fois.",
+  "prerequis": "qualifié dans au moins une compétence"
+ },
+ "Bargain Hunter": {
+  "nom": "Chasseur de bonnes affaires",
+  "texte": "Vous pouvez Gagner de l'argent avec Diplomatie en dénichant des affaires, ou utiliser ce gain comme rabais sur un objet (gratuit si le gain atteint son prix). Pris au niveau 1, vous démarrez avec 2 po de plus.",
+  "prerequis": "qualifié en Diplomatie"
+ },
+ "Battle Medicine": {
+  "nom": "Médecine de guerre",
+  "texte": "1 action. Vous faites un test de Médecine au même DD que Soigner les blessures et rendez les PV correspondants, sans retirer l'état blessé. Le patient est ensuite immunisé contre votre Médecine de guerre pendant 1 jour.",
+  "prerequis": "qualifié en Médecine"
+ },
+ "Cat Fall": {
+  "nom": "Chute féline",
+  "texte": "Vos chutes comptent pour 3 m de moins ; 7,5 m si vous êtes expert en Acrobatie, 15 m si maître. Légendaire, vous retombez toujours sur vos pieds sans aucun dégât.",
+  "prerequis": "qualifié en Acrobatie"
+ },
+ "Charming Liar": {
+  "nom": "Menteur charmant",
+  "texte": "Sur une réussite critique pour Mentir, l'attitude de la cible envers vous s'améliore d'un cran, comme une bonne impression. Une fois par conversation, et seulement pour un mensonge qui compte vraiment.",
+  "prerequis": "qualifié en Supercherie"
+ },
+ "Combat Climber": {
+  "nom": "Grimpeur combattant",
+  "texte": "Vous n'êtes pas pris au dépourvu en Escaladant et pouvez grimper une main occupée (il vous faut toujours l'autre main et les deux jambes).",
+  "prerequis": "qualifié en Athlétisme"
+ },
+ "Courtly Graces": {
+  "nom": "Manières de cour",
+  "texte": "On vous prend pour un noble ou un proche de la noblesse. Vous pouvez utiliser Société pour faire bonne impression sur un noble ou vous faire passer pour un noble ; avec les compétences habituelles, vous gagnez un bonus de circonstance de +1.",
+  "prerequis": "qualifié en Société"
+ },
+ "Dubious Knowledge": {
+  "nom": "Savoir douteux",
+  "texte": "Sur un échec (non critique) pour Se souvenir, vous apprenez la bonne réponse et une fausse, sans savoir laquelle est laquelle.",
+  "prerequis": "qualifié dans une compétence permettant de Se souvenir"
+ },
+ "Experienced Professional": {
+  "nom": "Professionnel aguerri",
+  "texte": "En gagnant de l'argent avec Connaissance, un échec critique devient un échec. Expert en Connaissance, un échec (non critique à l'origine) vous rapporte le double.",
+  "prerequis": "qualifié en Connaissance"
+ },
+ "Experienced Smuggler": {
+  "nom": "Contrebandier aguerri",
+  "texte": "Quand le MJ teste votre Discrétion pour un petit objet caché face à un observateur passif, le dé vaut au moins 10 (15 si vous êtes maître) ; légendaire, la réussite est automatique. Aucun effet contre une fouille active.",
+  "prerequis": "qualifié en Discrétion"
+ },
+ "Experienced Tracker": {
+  "nom": "Pisteur aguerri",
+  "texte": "Vous pouvez Pister à pleine Vitesse avec un malus de -5 au test de Survie ; maître, sans malus. Légendaire, plus besoin de relancer chaque heure, sauf si la piste change nettement.",
+  "prerequis": "qualifié en Survie"
+ },
+ "Fascinating Performance": {
+  "nom": "Représentation fascinante",
+  "texte": "Quand vous vous produisez, comparez votre résultat au DD de Volonté d'un spectateur : une réussite le rend fasciné 1 round (réussite critique exigée en combat, l'action gagne alors le trait mise hors de combat). Immunité 1 heure ensuite. Expert : 4 spectateurs, maître : 10, légendaire : autant que vous voulez.",
+  "prerequis": "qualifié en Représentation"
+ },
+ "Forager": {
+  "nom": "Fourrageur",
+  "texte": "Pour Subsister avec Survie, tout résultat sous la réussite devient une réussite. Une réussite nourrit vous et 4 autres créatures (le double sur une réussite critique) ; 8 si expert, 16 si maître, 32 si légendaire. Vous pouvez en loger moitié moins dans le confort.",
+  "prerequis": "qualifié en Survie"
+ },
+ "Group Coercion": {
+  "nom": "Contrainte collective",
+  "texte": "Pour Contraindre, vous comparez votre test d'Intimidation au DD de Volonté de 5 cibles à la fois ; 10 si expert, 25 si maître, 50 si légendaire. Chaque cible a son propre degré de réussite.",
+  "prerequis": "qualifié en Intimidation"
+ },
+ "Group Impression": {
+  "nom": "Impression collective",
+  "texte": "Pour faire bonne impression, vous comparez votre Diplomatie au DD de Volonté de 10 interlocuteurs sans malus ; 20 si expert, 50 si maître, 100 si légendaire.",
+  "prerequis": "qualifié en Diplomatie"
+ },
+ "Hefty Hauler": {
+  "nom": "Porteur costaud",
+  "texte": "Vos limites d'Encombrement (maximum et surchargé) augmentent de 2.",
+  "prerequis": "qualifié en Athlétisme"
+ },
+ "Hobnobber": {
+  "nom": "Mondain",
+  "texte": "S'informer vous prend moitié moins de temps (souvent 1 heure). Maître en Diplomatie, un échec critique pour s'informer devient un échec. Les rumeurs restent peu sûres.",
+  "prerequis": "qualifié en Diplomatie"
+ },
+ "Impressive Performance": {
+  "nom": "Représentation impressionnante",
+  "texte": "Vous pouvez faire bonne impression avec Représentation au lieu de Diplomatie. Après 10 minutes de spectacle, vous visez jusqu'à 10 spectateurs présents du début à la fin, sans malus ; 20 pour 1 heure, 50 pour 2 heures.",
+  "prerequis": "qualifié en Représentation"
+ },
+ "Intimidating Glare": {
+  "nom": "Regard intimidant",
+  "texte": "Vous Démoralisez d'un simple regard : l'action perd le trait auditif, gagne le trait visuel, et vous n'avez aucun malus si la cible ignore votre langue.",
+  "prerequis": "qualifié en Intimidation"
+ },
+ "Lengthy Diversion": {
+  "nom": "Diversion prolongée",
+  "texte": "Sur une réussite critique pour Faire diversion, vous restez caché après la fin de votre tour, pendant une durée fixée par le MJ (au moins 1 round de plus).",
+  "prerequis": "qualifié en Supercherie"
+ },
+ "Lie to Me": {
+  "nom": "Mens-moi donc",
+  "texte": "Face à quelqu'un qui vous Ment au fil d'un vrai dialogue, il doit battre votre DD de Supercherie s'il dépasse votre DD de Perception. Sans échange (un long discours), aucun effet.",
+  "prerequis": "qualifié en Supercherie"
+ },
+ "Multilingual": {
+  "nom": "Polyglotte",
+  "texte": "Vous apprenez deux langues nouvelles parmi celles auxquelles vous avez accès, plus une si vous êtes ou devenez maître en Société, et une autre si légendaire. Peut être pris plusieurs fois.",
+  "prerequis": "qualifié en Société"
+ },
+ "Natural Medicine": {
+  "nom": "Médecine naturelle",
+  "texte": "Vous pouvez Soigner les blessures avec Nature au lieu de Médecine (seulement pour cet usage, pas pour les prérequis). En pleine nature, le MJ peut accorder un bonus de circonstance de +2.",
+  "prerequis": "qualifié en Nature"
+ },
+ "No Cause for Alarm": {
+  "nom": "Pas de panique",
+  "texte": "3 actions. Test de Diplomatie contre le DD de Volonté de chaque créature effrayée dans une émanation de 3 m : réussite critique, son état effrayé baisse de 2 ; réussite, de 1. Chacune est ensuite immunisée 1 heure.",
+  "prerequis": "qualifié en Diplomatie"
+ },
+ "Oddity Identification": {
+  "nom": "Repérage des bizarreries",
+  "texte": "Face à un effet magique ou un sort lancé, vous savez d'emblée s'il est mental, de fortune ou d'infortune, ou de détection, prédiction, révélation ou scrutation. Pour Identifier la magie ou Se souvenir sur ces effets, vous pouvez utiliser Occultisme sans malus avec un bonus de circonstance de +2.",
+  "prerequis": "qualifié en Occultisme"
+ },
+ "Pickpocket": {
+  "nom": "Pickpocket",
+  "texte": "Vous Volez ou Escamotez un objet bien gardé (dans une poche) sans le malus de -5, mais pas un objet porté ou tenu en main. Maître en Larcin, vous pouvez voler une créature en alerte ou en combat : 2 actions et malus de -5.",
+  "prerequis": "qualifié en Larcin"
+ },
+ "Quick Coercion": {
+  "nom": "Contrainte rapide",
+  "texte": "Vous pouvez Contraindre après 1 round de conversation au lieu de 1 minute, mais jamais en plein combat ni sans parler.",
+  "prerequis": "qualifié en Intimidation"
+ },
+ "Quick Identification": {
+  "nom": "Identification rapide",
+  "texte": "Identifier la magie d'un objet, d'un effet ou d'un lieu vous prend 1 minute au lieu de 10 ; maître, une activité de 3 actions ; légendaire, 1 action.",
+  "prerequis": "qualifié en Arcanes, Nature, Occultisme ou Religion"
+ },
+ "Quick Jump": {
+  "nom": "Saut rapide",
+  "texte": "Saut en hauteur et Saut en longueur ne vous coûtent qu'une action, mais sans le déplacement préalable (et sans échec faute d'avoir parcouru 3 m).",
+  "prerequis": "qualifié en Athlétisme"
+ },
+ "Quick Repair": {
+  "nom": "Réparation rapide",
+  "texte": "Réparer perd le trait exploration et prend 1 minute au lieu de 10 ; maître en Artisanat, 3 actions ; légendaire, 1 action.",
+  "prerequis": "qualifié en Artisanat"
+ },
+ "Quick Squeeze": {
+  "nom": "Faufilement rapide",
+  "texte": "Vous vous Faufilez de 1,5 m par round (3 m sur une réussite critique) ; légendaire en Acrobatie, à pleine Vitesse.",
+  "prerequis": "qualifié en Acrobatie"
+ },
+ "Read Lips": {
+  "nom": "Lire sur les lèvres",
+  "texte": "Vous lisez sur les lèvres des gens proches et bien visibles, dans une langue connue. Au calme c'est automatique ; en combat ou en cas difficile, vous êtes fasciné et pris au dépourvu ce round-là, et il faut réussir un test de Société au DD du MJ.",
+  "prerequis": "qualifié en Société"
+ },
+ "Recognize Spell": {
+  "nom": "Reconnaître un sort",
+  "texte": "Réaction, quand un sort que vous n'avez pas est lancé à votre vue. Le MJ fait en secret le test de la tradition (Arcanes, Nature, Occultisme ou Religion) ; un sort courant de rang 2 ou moins est reconnu d'office (rang 4 si expert, 6 si maître, 10 si légendaire). Réussite critique : +1 de circonstance à votre sauvegarde ou CA contre lui ; échec critique : vous le confondez avec un autre.",
+  "prerequis": "qualifié en Arcanes, Nature, Occultisme ou Religion"
+ },
+ "Schooled in Secrets": {
+  "nom": "Initié aux secrets",
+  "texte": "Vous repérez les signes des cultes et sociétés secrètes : Occultisme remplace Diplomatie pour s'informer sur eux et Supercherie pour se faire passer pour l'un des leurs. Les membres de votre propre groupe et vous vous reconnaissez d'office, sauf dissimulation.",
+  "prerequis": "qualifié en Occultisme"
+ },
+ "Seasoned": {
+  "nom": "Fin cuisinier",
+  "texte": "Bonus de circonstance de +1 pour fabriquer nourriture et boissons (élixirs et potions compris si vous avez le don adéquat) ; +2 si maître dans une des compétences requises.",
+  "prerequis": "qualifié en Connaissance (alcools), Connaissance (cuisine) ou Artisanat"
+ },
+ "Sign Language": {
+  "nom": "Langue des signes",
+  "texte": "Vous signez et comprenez les langues des signes liées aux langues que vous parlez. Elles demandent les deux mains, sont visuelles, et se comprennent mal en combat ou dans la pénombre.",
+  "prerequis": "qualifié en Société"
+ },
+ "Skill Training": {
+  "nom": "Formation à une compétence",
+  "texte": "Vous devenez qualifié dans la compétence de votre choix. Peut être pris plusieurs fois, une compétence nouvelle à chaque fois.",
+  "prerequis": "Intelligence +1"
+ },
+ "Specialty Crafting": {
+  "nom": "Artisanat spécialisé",
+  "texte": "Choisissez une spécialité (alchimie, joaillerie, forge, reliure, verrerie, maroquinerie, poterie, charpente navale, maçonnerie, couture, tissage, menuiserie) : bonus de circonstance de +1 aux tests d'Artisanat pour ces objets, +2 si maître. Le MJ tranche les cas mixtes.",
+  "prerequis": "qualifié en Artisanat"
+ },
+ "Steady Balance": {
+  "nom": "Équilibre stable",
+  "texte": "Chaque réussite pour garder l'Équilibre devient critique, et vous n'êtes pas pris au dépourvu sur une surface étroite ou un sol inégal.",
+  "prerequis": "qualifié en Acrobatie"
+ },
+ "Streetwise": {
+  "nom": "Connaissance de la rue",
+  "texte": "Vous utilisez Société au lieu de Diplomatie pour s'informer. Dans une ville que vous fréquentez, vous pouvez Se souvenir avec Société de ce que vous apprendriez en vous informant, à un DD plus haut mais sans y passer de temps.",
+  "prerequis": "qualifié en Société"
+ },
+ "Student of the Canon": {
+  "nom": "Érudit des cultes",
+  "texte": "Un échec critique de Religion pour déchiffrer un texte religieux ou Se souvenir des préceptes d'une foi devient un échec. Sur votre propre foi, un échec devient une réussite et une réussite devient critique.",
+  "prerequis": "qualifié en Religion"
+ },
+ "Subtle Theft": {
+  "nom": "Vol discret",
+  "texte": "Quand vous Volez avec succès, les témoins (hors la victime) ont un malus de circonstance de -2 à leur DD de Perception pour s'en apercevoir. Après avoir fait diversion, un seul vol ou escamotage ne met pas fin à votre état non détecté.",
+  "prerequis": "qualifié en Larcin"
+ },
+ "Survey Wildlife": {
+  "nom": "Étude de la faune",
+  "texte": "En 10 minutes d'examen des traces, vous faites un test de Survie au DD du MJ ; en cas de réussite, vous pouvez Se souvenir sur les créatures des environs avec un malus de -2 (aucun malus si maître).",
+  "prerequis": "qualifié en Survie"
+ },
+ "Terrain Expertise": {
+  "nom": "Expert d'un terrain",
+  "texte": "Bonus de circonstance de +1 aux tests de Survie dans un type de terrain choisi : aquatique, arctique, désert, forêt, montagne, plaine, ciel, marais ou souterrain. Peut être pris plusieurs fois.",
+  "prerequis": "qualifié en Survie"
+ },
+ "Terrain Stalker": {
+  "nom": "Rôdeur de terrain",
+  "texte": "Choisissez éboulis, neige ou broussailles : non détecté dans ce terrain, vous vous Faufilez sans test si vous bougez de 1,5 m au plus sans passer à moins de 3 m d'un ennemi. En exploration, vous approchez à 4,5 m sans être repéré, sauf face à des gardes attentifs. Peut être pris plusieurs fois.",
+  "prerequis": "qualifié en Discrétion"
+ },
+ "Titan Wrestler": {
+  "nom": "Lutteur de titans",
+  "texte": "Vous pouvez Désarmer, Saisir, Repositionner, Pousser ou faire un Croc-en-jambe à des créatures jusqu'à deux tailles au-dessus de la vôtre, trois si vous êtes légendaire en Athlétisme.",
+  "prerequis": "qualifié en Athlétisme"
+ },
+ "Train Animal": {
+  "nom": "Dresser un animal",
+  "texte": "Vous passez du temps (souvent une semaine ou plus, DD du MJ) à apprendre une action simple à un animal. S'il la connaissait déjà, vous pouvez la lui ordonner sans test de Nature ; sinon elle s'ajoute à ses ordres possibles, avec test.",
+  "prerequis": "qualifié en Nature"
+ },
+ "Trick Magic Item": {
+  "nom": "Duper un objet magique",
+  "texte": "1 action. Test de la compétence de la tradition (Arcanes, Nature, Occultisme ou Religion) au DD lié au niveau de l'objet : sur une réussite, vous pouvez l'activer ce tour comme si vous en aviez le droit. Faute de maîtrise, vous utilisez votre niveau et votre meilleur modificateur parmi Int, Sag, Cha.",
+  "prerequis": "qualifié en Arcanes, Nature, Occultisme ou Religion"
+ },
+ "Underwater Marauder": {
+  "nom": "Combattant aquatique",
+  "texte": "Dans l'eau, vous n'êtes pas pris au dépourvu et n'avez pas les malus habituels avec les armes contondantes ou tranchantes de corps à corps.",
+  "prerequis": "qualifié en Athlétisme"
+ },
+ "Virtuosic Performer": {
+  "nom": "Virtuose",
+  "texte": "Choisissez un art (théâtre, comédie, danse, claviers, éloquence, percussions, chant, cordes, vents) : bonus de circonstance de +1 aux tests de Représentation de ce type, +2 si maître.",
+  "prerequis": "qualifié en Représentation"
+ },
+ "Automatic Knowledge": {
+  "nom": "Savoir automatique",
+  "texte": "Pour une compétence où vous êtes expert et avez Assurance, vous pouvez Se souvenir par une action gratuite une fois par round, en utilisant Assurance. Peut être pris pour d'autres compétences, toujours une fois par round au total.",
+  "prerequis": "expert dans une compétence permettant de Se souvenir, avec Assurance dans cette compétence"
+ },
+ "Bonded Animal": {
+  "nom": "Animal lié",
+  "texte": "Après 7 jours d'intermède avec un animal amical, un test de Nature contre son DD de Volonté vous lie à lui. Un animal lié de niveau -1 devient votre sbire (niveau 3 si vous êtes maître, 11 si légendaire). Incompatible avec un compagnon animal.",
+  "prerequis": "expert en Nature"
+ },
+ "Communal Crafting": {
+  "nom": "Artisanat collectif",
+  "texte": "D'autres PJ peuvent vous aider à fabriquer un objet avec une compétence pertinente ; leurs tests réduisent le coût des matériaux comme un gain d'argent (à leur niveau - 1), s'ils restent avec vous tout le long. Vous pouvez aussi aider les autres.",
+  "prerequis": "expert en Artisanat"
+ },
+ "Confabulator": {
+  "nom": "Affabulateur",
+  "texte": "Le bonus d'une cible contre vos mensonges ou diversions répétés passe de +4 à +2 ; +1 si vous êtes maître en Supercherie, aucun si légendaire.",
+  "prerequis": "expert en Supercherie"
+ },
+ "Continual Recovery": {
+  "nom": "Soins continus",
+  "texte": "Quand vous Soignez les blessures, le patient n'est immunisé que 10 minutes au lieu de 1 heure (contre vos soins seulement).",
+  "prerequis": "expert en Médecine"
+ },
+ "Glad-Hand": {
+  "nom": "Poignée de main",
+  "texte": "À une rencontre sociale, vous faites aussitôt bonne impression par un test de Diplomatie, sans la minute de conversation. En cas d'échec, vous pouvez parler 1 minute et retenter plutôt que subir l'échec.",
+  "prerequis": "expert en Diplomatie"
+ },
+ "Intimidating Prowess": {
+  "nom": "Prouesse intimidante",
+  "texte": "Quand vous pouvez menacer physiquement la cible pour Contraindre ou Démoraliser, bonus de circonstance de +1 au test d'Intimidation et aucun malus de langue ; +2 avec Force +5 ou plus et maître en Intimidation.",
+  "prerequis": "Force +3 ; expert en Intimidation"
+ },
+ "Inventor": {
+  "nom": "Inventeur",
+  "texte": "Pendant l'intermède, vous inventez une formule courante inconnue comme on fabrique un objet : moitié du prix d'avance, test d'Artisanat, puis payer le reste ou travailler plus longtemps. Le MJ peut permettre des formules peu courantes ou rares à DD plus haut.",
+  "prerequis": "expert en Artisanat"
+ },
+ "Lasting Coercion": {
+  "nom": "Contrainte durable",
+  "texte": "Une cible Contrainte avec succès peut obéir jusqu'à une semaine (durée fixée par le MJ), un mois si vous êtes légendaire.",
+  "prerequis": "expert en Intimidation"
+ },
+ "Magical Crafting": {
+  "nom": "Artisanat magique",
+  "texte": "Vous pouvez fabriquer des objets magiques (certains ont d'autres exigences) et recevez les formules de quatre objets magiques courants de niveau 2 ou moins.",
+  "prerequis": "expert en Artisanat"
+ },
+ "Magical Shorthand": {
+  "nom": "Sténographie magique",
+  "texte": "Apprendre un sort réussi prend 10 minutes quel que soit son rang, et une réussite devient critique ; après un échec, vous retentez au bout d'une semaine ou au niveau suivant. En intermède, vous pouvez gagner un rabais sur l'apprentissage d'un sort comme un gain d'argent.",
+  "prerequis": "expert en Arcanes, Nature, Occultisme ou Religion"
+ },
+ "Nimble Crawl": {
+  "nom": "Reptation agile",
+  "texte": "Vous Rampez jusqu'à la moitié de votre Vitesse au lieu de 1,5 m ; maître en Acrobatie, à pleine Vitesse ; légendaire, vous n'êtes plus pris au dépourvu à terre.",
+  "prerequis": "expert en Acrobatie"
+ },
+ "Powerful Leap": {
+  "nom": "Bond puissant",
+  "texte": "Un Bond vertical vous élève de 1,5 m sans Saut en hauteur, et tous vos sauts horizontaux gagnent 1,5 m.",
+  "prerequis": "expert en Athlétisme"
+ },
+ "Quick Disguise": {
+  "nom": "Déguisement rapide",
+  "texte": "Vous vous déguisez en dix fois moins de temps (souvent 1 minute) ; maître en Supercherie, déguisement complet et Usurper une identité en 3 actions ; légendaire, en 1 action.",
+  "prerequis": "expert en Supercherie"
+ },
+ "Quiet Allies": {
+  "nom": "Alliés silencieux",
+  "texte": "Quand vous Passez inaperçu et que vos alliés Suivent l'expert, le groupe fait un seul test de Discrétion avec le plus faible modificateur (pas pour l'initiative).",
+  "prerequis": "expert en Discrétion"
+ },
+ "Rapid Mantel": {
+  "nom": "Rétablissement rapide",
+  "texte": "Quand vous vous Agrippez à un rebord, vous pouvez vous hisser dessus et vous relever, avec Athlétisme au lieu d'un jet de Réflexes. Si une Escalade ou un Bond vous amène à 1,5 m ou moins du sommet, vous vous hissez dans la même action.",
+  "prerequis": "expert en Athlétisme"
+ },
+ "Robust Recovery": {
+  "nom": "Rétablissement robuste",
+  "texte": "Quand on soigne une maladie ou un poison (vous ou votre patient), le bonus de circonstance d'une réussite passe à +4, et une sauvegarde réussie du patient devient critique.",
+  "prerequis": "expert en Médecine"
+ },
+ "Unmistakable Lore": {
+  "nom": "Savoir infaillible",
+  "texte": "Pour Se souvenir avec une Connaissance où vous êtes qualifié, un échec critique devient un échec. Maître dans cette spécialité, une réussite critique livre encore plus d'informations.",
+  "prerequis": "expert en Connaissance"
+ },
+ "Unusual Treatment": {
+  "nom": "Traitement inhabituel",
+  "texte": "En réussissant Soigner les blessures au DD 20, vous réduisez aussi de 1 un état maladroit, affaibli ou stupéfié d'un patient (une fois par jour et par patient). Maître : aussi drainé, au DD 30 ; légendaire : réduction de 2.",
+  "prerequis": "expert en Médecine"
+ },
+ "Ward Medic": {
+  "nom": "Médecin de salle",
+  "texte": "Pour soigner une maladie ou Soigner les blessures, vous traitez 2 patients à la fois ; 4 si maître en Médecine, 8 si légendaire.",
+  "prerequis": "expert en Médecine"
+ },
+ "Wary Disarmament": {
+  "nom": "Désamorçage prudent",
+  "texte": "Si vous déclenchez un piège ou un mécanisme en le désamorçant, vous gagnez un bonus de circonstance de +2 à la CA ou à la sauvegarde contre ce déclenchement-là seulement.",
+  "prerequis": "expert en Larcin"
+ },
+ "Dwarven Doughtiness": {
+  "nom": "Ténacité naine",
+  "texte": "À la fin de votre tour, votre état effrayé baisse de 2 au lieu de 1."
+ },
+ "Dwarven Lore": {
+  "nom": "Savoir nain",
+  "texte": "Vous devenez qualifié en Artisanat et en Religion (une autre compétence au choix si vous l'étiez déjà), et vous gagnez Connaissance supplémentaire pour Connaissance (nains)."
+ },
+ "Dwarven Weapon Familiarity": {
+  "nom": "Familiarité avec les armes naines",
+  "texte": "Accès aux armes peu courantes naines. Pour la maîtrise, les armes naines plus la hache d'armes, le pic et le marteau de guerre comptent un cran plus bas (martiale comme simple, avancée comme martiale). Dès le niveau 5, leurs coups critiques déclenchent la spécialisation critique."
+ },
+ "Mountain Strategy": {
+  "nom": "Stratégie des montagnes",
+  "texte": "Bonus de circonstance de +1 aux dégâts (un par dé de l'arme) contre les géants, gobelins, hryngars et orques. Une créature qui vous blesse sur une réussite critique d'attaque subit aussi ce bonus pendant 1 minute."
+ },
+ "Rock Runner": {
+  "nom": "Coureur des roches",
+  "texte": "Vous ignorez le terrain difficile de pierre et le sol inégal de pierre ou de terre. Pour garder l'Équilibre sur ces surfaces, vous n'êtes pas pris au dépourvu et une réussite devient critique."
+ },
+ "Stonemason's Eye": {
+  "nom": "Œil du tailleur de pierre",
+  "texte": "Vous devenez qualifié en Artisanat (sinon vous gagnez Artisanat spécialisé en maçonnerie). Bonus de circonstance de +2 en Perception pour remarquer une maçonnerie inhabituelle ou un piège de pierre ; le MJ fait un test secret même sans fouille, sans ce bonus."
+ },
+ "Unburdened Iron": {
+  "nom": "Fer sans fardeau",
+  "texte": "Votre armure ne réduit plus votre Vitesse. Un autre malus de Vitesse (surchargé, sort...) est réduit de 1,5 m ; avec plusieurs malus, un seul est réduit."
+ },
+ "Boulder Roll": {
+  "nom": "Roulé du rocher",
+  "texte": "2 actions. Vous Faites un pas dans la case d'un ennemi de votre taille ou plus petit, qui recule dans la case libre derrière lui. Il peut tenter un jet de Vigueur contre votre DD d'Athlétisme pour vous bloquer, mais subit alors des dégâts contondants égaux à votre niveau + votre Force, sauf réussite critique.",
+  "prerequis": "Coureur des roches"
+ },
+ "Defy the Darkness": {
+  "nom": "Défier les ténèbres",
+  "texte": "Vous obtenez la vision dans le noir supérieure, qui perce même les ténèbres magiques. En échange, vous ne pouvez plus utiliser aucun sort, objet ou pouvoir de ténèbres.",
+  "prerequis": "vision dans le noir"
+ },
+ "Dwarven Reinforcement": {
+  "nom": "Renfort nain",
+  "texte": "En 1 heure de travail, un objet ou une portion de structure (une porte, un cube de 3 m) gagne un bonus de circonstance de +1 à sa Solidité pendant 24 heures ; +2 si vous êtes maître en Artisanat, +3 si légendaire.",
+  "prerequis": "expert en Artisanat"
+ },
+ "Ancestral Longevity": {
+  "nom": "Longévité ancestrale",
+  "texte": "À vos préparatifs quotidiens, vous devenez qualifié dans une compétence au choix jusqu'aux préparatifs suivants. Cette maîtrise ne compte pas comme prérequis.",
+  "prerequis": "au moins 100 ans"
+ },
+ "Elven Lore": {
+  "nom": "Savoir elfique",
+  "texte": "Vous devenez qualifié en Arcanes et en Nature (une autre compétence au choix si vous l'étiez déjà), et vous gagnez Connaissance supplémentaire pour Connaissance (elfes)."
+ },
+ "Elven Weapon Familiarity": {
+  "nom": "Familiarité avec les armes elfiques",
+  "texte": "Accès aux armes peu courantes elfiques. Pour la maîtrise, les armes elfiques plus arcs longs, arcs courts (composites compris) et rapières comptent un cran plus bas. Dès le niveau 5, leurs coups critiques déclenchent la spécialisation critique."
+ },
+ "Forlorn": {
+  "nom": "Mélancolique",
+  "texte": "Bonus de circonstance de +1 aux sauvegardes contre les effets d'émotion, et une réussite contre eux devient critique."
+ },
+ "Nimble Elf": {
+  "nom": "Elfe agile",
+  "texte": "Votre Vitesse augmente de 1,5 m."
+ },
+ "Otherworldly Magic": {
+  "nom": "Magie d'un autre monde",
+  "texte": "Choisissez un tour de magie arcanique : vous le lancez à volonté comme sort inné arcanique, à un rang égal à la moitié de votre niveau arrondie au supérieur."
+ },
+ "Unwavering Mien": {
+  "nom": "Air imperturbable",
+  "texte": "Un effet mental qui dure au moins 2 rounds dure 1 round de moins pour vous. Vos sauvegardes contre le sommeil magique comptent un degré de réussite de mieux."
+ },
+ "Ageless Patience": {
+  "nom": "Patience éternelle",
+  "texte": "Vous pouvez prendre deux fois plus de temps pour un test de Perception ou de compétence d'au moins 1 action : bonus de circonstance de +2, et un 1 naturel ne baisse plus le degré de réussite. Le MJ peut refuser si l'attente nuit."
+ },
+ "Ancestral Suspicion": {
+  "nom": "Méfiance ancestrale",
+  "texte": "Bonus de circonstance de +2 aux sauvegardes contre les effets de contrôle, et en Perception pour Deviner les intentions et repérer un contrôle. Une réussite contre un contrôle devient critique."
+ },
+ "Martial Experience": {
+  "nom": "Expérience martiale",
+  "texte": "Avec une arme que vous ne maîtrisez pas, votre niveau sert de bonus de maîtrise. Au niveau 11, vous devenez qualifié avec toutes les armes."
+ },
+ "Combat Assessment": {
+  "nom": "Évaluation au combat",
+  "texte": "1 action. Frappe au corps à corps ; si elle touche, vous pouvez aussitôt Se souvenir sur l'ennemi (+2 de circonstance sur un coup critique). Il est ensuite immunisé 1 jour."
+ },
+ "Double Slice": {
+  "nom": "Double taillade",
+  "texte": "2 actions, une arme de corps à corps dans chaque main. Deux Frappes sur le même ennemi, une par arme, au malus d'attaques multiples actuel ; -2 à la seconde si son arme n'est pas agile. Si les deux touchent, les dégâts s'additionnent (précision une seule fois). Compte comme deux attaques."
+ },
+ "Exacting Strike": {
+  "nom": "Frappe exigeante",
+  "texte": "1 action. Vous faites une Frappe ; sur un échec, elle ne compte pas pour le malus d'attaques multiples."
+ },
+ "Point Blank Stance": {
+  "nom": "Posture à bout portant",
+  "texte": "1 action, posture, arme à distance en main. Plus de malus du trait volée ; avec une arme sans volée, bonus de circonstance de +2 aux dégâts dans le premier facteur de portée."
+ },
+ "Reactive Shield": {
+  "nom": "Bouclier réactif",
+  "texte": "Réaction, bouclier en main, quand un ennemi vous touche au corps à corps : vous Levez votre bouclier aussitôt, et son bonus à la CA compte déjà contre ce coup."
+ },
+ "Snagging Strike": {
+  "nom": "Frappe accrocheuse",
+  "texte": "1 action, une main libre et l'ennemi à sa portée. Vous faites une Frappe en gardant cette main libre ; si elle touche, l'ennemi est pris au dépourvu jusqu'au début de votre prochain tour ou tant qu'il reste à portée de votre main."
+ },
+ "Sudden Charge": {
+  "nom": "Charge soudaine",
+  "texte": "2 actions. Vous Marchez rapidement deux fois ; si vous finissez au contact d'un ennemi, vous pouvez lui porter une Frappe au corps à corps. Marche aussi en creusant, escaladant, volant ou nageant si vous en avez la vitesse."
+ },
+ "Vicious Swing": {
+  "nom": "Coup brutal",
+  "texte": "2 actions. Frappe au corps à corps qui compte comme deux attaques pour le malus d'attaques multiples ; si elle touche, un dé de dégâts d'arme en plus (deux au niveau 10, trois au niveau 18)."
+ },
+ "Aggressive Block": {
+  "nom": "Blocage agressif",
+  "texte": "Action gratuite, quand vous utilisez Blocage au bouclier contre un adversaire adjacent de votre taille ou plus petit. Il choisit : être Poussé de 1,5 m (direction à votre choix) ou être pris au dépourvu jusqu'au début de votre prochain tour. Si un obstacle bloque la poussée, il est pris au dépourvu."
+ },
+ "Assisting Shot": {
+  "nom": "Tir d'appui",
+  "texte": "1 action, arme à distance en main. Frappe à distance ; si elle touche, le prochain allié qui attaque cet ennemi avant votre prochain tour gagne un bonus de circonstance de +1 (+2 si votre tir était critique)."
+ },
+ "Blade Brake": {
+  "nom": "Lame-frein",
+  "texte": "Réaction, quand un effet va vous déplacer de force, arme de corps à corps en main près d'une surface dure. Vous plantez votre arme : un déplacement de 6 m ou plus est réduit à 1,5 m, sinon vous ne bougez pas du tout."
+ },
+ "Brutish Shove": {
+  "nom": "Poussée brutale",
+  "texte": "1 action, arme de corps à corps à deux mains. Frappe ; si vous touchez un ennemi de votre taille ou plus petit, il est pris au dépourvu jusqu'à la fin de votre tour et vous le Poussez d'office (effet critique sur un coup critique), en le suivant sans provoquer de réactions. Sur un échec, il est seulement pris au dépourvu jusqu'à la fin du tour."
+ },
+ "Combat Grab": {
+  "nom": "Empoignade de combat",
+  "texte": "1 action, une main libre et l'ennemi à sa portée. Frappe au corps à corps en gardant la main libre ; si elle touche, l'ennemi est agrippé jusqu'à la fin de votre prochain tour ou jusqu'à ce qu'il s'Échappe."
+ },
+ "Dueling Parry (Fighter)": {
+  "nom": "Parade du duelliste",
+  "texte": "1 action, une seule arme de corps à corps à une main et rien d'autre en main. Bonus de circonstance de +2 à la CA jusqu'au début de votre prochain tour, tant que vous gardez cette condition."
+ },
+ "Intimidating Strike": {
+  "nom": "Frappe intimidante",
+  "texte": "2 actions. Frappe au corps à corps ; si elle touche et blesse, l'ennemi est effrayé 1 (effrayé 2 sur un coup critique)."
+ },
+ "Lightning Swap": {
+  "nom": "Échange éclair",
+  "texte": "1 action. Vous rangez tout ce que vous tenez, puis dégainez jusqu'à deux armes, ou un bouclier et une arme."
+ },
+ "Lunge": {
+  "nom": "Fente",
+  "texte": "1 action, arme de corps à corps en main. Frappe avec une allonge accrue de 1,5 m ; avec une arme désarmement, poussée ou croc-en-jambe, vous pouvez faire cette manœuvre à la place."
+ },
+ "Rebounding Toss": {
+  "nom": "Lancer à rebond",
+  "texte": "2 actions, arme de jet en main. Frappe à distance ; si elle touche, l'arme rebondit vers un ennemi à 3 m ou moins de la première cible pour une seconde Frappe. Le malus d'attaques multiples n'augmente qu'après les deux."
+ },
+ "Sleek Reposition": {
+  "nom": "Repositionnement habile",
+  "texte": "1 action, arme de finesse ou d'hast. Frappe au corps à corps ; si vous touchez un ennemi de votre taille ou plus petit, vous le Repositionnez d'office (effet critique sur un coup critique), avec l'allonge de l'arme. Sur un échec, il est pris au dépourvu jusqu'à la fin de votre tour."
+ },
+ "Barreling Charge": {
+  "nom": "Charge renversante",
+  "texte": "2 actions. Vous Marchez rapidement à travers les ennemis : un test d'Athlétisme contre le DD de Vigueur de chacun vous laisse passer sur une réussite, vous arrête avant lui sur un échec. Puis vous pouvez faire une Frappe.",
+  "prerequis": "qualifié en Athlétisme"
+ },
+ "Double Shot": {
+  "nom": "Double tir",
+  "texte": "2 actions, arme à distance de rechargement 0. Deux Frappes sur deux cibles différentes, chacune à -2 ; le malus d'attaques multiples n'augmente qu'après les deux."
+ },
+ "Dual-Handed Assault": {
+  "nom": "Assaut à deux mains",
+  "texte": "1 action, arme à une main et main libre. Frappe en saisissant l'arme à deux mains le temps du coup : son dé de dégâts monte d'un cran, ou, si elle a déjà le trait deux mains, vous en profitez avec un bonus de circonstance aux dégâts égal à son nombre de dés. Vos postures exigeant une main libre ne cessent pas."
+ },
+ "Parting Shot": {
+  "nom": "Tir de retraite",
+  "texte": "2 actions, arme à distance chargée ou de rechargement 0. Vous Faites un pas puis une Frappe à distance contre un ennemi pris au dépourvu pour ce tir."
+ },
+ "Powerful Shove": {
+  "nom": "Poussée puissante",
+  "texte": "Blocage agressif et Poussée brutale marchent contre des créatures jusqu'à deux tailles au-dessus de la vôtre. Un ennemi que vous Poussez ou repoussez et qui heurte un obstacle subit des dégâts égaux à votre Force (minimum 1).",
+  "prerequis": "Blocage agressif ou Poussée brutale"
+ },
+ "Quick Reversal": {
+  "nom": "Retournement rapide",
+  "texte": "1 action, pris en tenaille par au moins deux ennemis. Frappe au corps à corps contre l'un, puis seconde Frappe contre un autre preneur de tenaille, au même malus d'attaques multiples et sans l'augmenter."
+ },
+ "Shielded Stride": {
+  "nom": "Marche protégée",
+  "texte": "Bouclier levé, vous pouvez Marcher rapidement de la moitié de votre Vitesse sans provoquer les réactions liées au déplacement (Attaque réactive comprise). Marche aussi en vol ou à la nage."
+ },
+ "Slam Down": {
+  "nom": "Plaquage",
+  "texte": "2 actions. Frappe au corps à corps ; si elle touche et blesse, test d'Athlétisme pour un Croc-en-jambe sur l'ennemi, sans main libre si votre arme est à deux mains. Le malus d'attaques multiples n'augmente qu'après les deux.",
+  "prerequis": "qualifié en Athlétisme"
+ },
+ "Swipe": {
+  "nom": "Balayage large",
+  "texte": "2 actions. Une Frappe au corps à corps comparée à la CA de deux ennemis adjacents l'un à l'autre et à votre portée ; un seul jet de dégâts pour chacun touché. Compte comme deux attaques ; le trait balayage s'applique aux deux."
+ },
+ "Twin Parry": {
+  "nom": "Parade jumelle",
+  "texte": "1 action, une arme de corps à corps dans chaque main. Bonus de circonstance de +1 à la CA jusqu'au début de votre prochain tour, +2 si l'une a le trait parade, tant que vous gardez les deux armes."
+ },
+ "Adopted Ancestry": {
+  "nom": "Ascendance adoptive",
+  "texte": "Choisissez une autre ascendance courante ou accessible : vous pouvez prendre ses dons d'ascendance, sauf ceux qui exigent un trait physique que vous n'avez pas."
+ },
+ "Armor Proficiency": {
+  "nom": "Port d'armure",
+  "texte": "Vous devenez qualifié en armure légère, sinon intermédiaire, sinon lourde ; expert dans ce type dès le niveau 13. Peut être pris plusieurs fois pour la catégorie suivante."
+ },
+ "Breath Control": {
+  "nom": "Maîtrise du souffle",
+  "texte": "Vous retenez votre souffle 25 fois plus longtemps. Bonus de circonstance de +1 aux sauvegardes contre les menaces inhalées, et une réussite contre elles devient critique."
+ },
+ "Canny Acumen": {
+  "nom": "Perspicacité avisée",
+  "texte": "Vous devenez expert en Vigueur, Réflexes, Volonté ou Perception (au choix), puis maître au niveau 17."
+ },
+ "Diehard": {
+  "nom": "Dur à cuire",
+  "texte": "Vous ne mourez qu'à mourant 5 au lieu de mourant 4."
+ },
+ "Fast Recovery": {
+  "nom": "Récupération rapide",
+  "texte": "Le repos vous rend deux fois plus de PV. Une réussite de Vigueur contre une maladie ou un poison en cours baisse son stade de 2 (3 sur une réussite critique), 1 de moins s'il est virulent. Une nuit de repos baisse votre état drainé de 2.",
+  "prerequis": "Constitution +2"
+ },
+ "Feather Step": {
+  "nom": "Pas léger",
+  "texte": "Vous pouvez Faire un pas dans un terrain difficile.",
+  "prerequis": "Dextérité +2"
+ },
+ "Fleet": {
+  "nom": "Rapide",
+  "texte": "Votre Vitesse augmente de 1,5 m."
+ },
+ "Incredible Initiative": {
+  "nom": "Initiative incroyable",
+  "texte": "Bonus de circonstance de +2 à vos jets d'initiative."
+ },
+ "Pet": {
+  "nom": "Animal familier",
+  "texte": "Vous avez un petit animal Très Petit (chat, oiseau, rongeur...), un sbire qui agit sur ordre sans test de Nature et n'attaque jamais. Il a votre niveau, vos sauvegardes et votre CA, 5 PV par niveau, vision nocturne, 7,5 m de Vitesse (ou de nage s'il est aquatique), +3 + niveau en Perception, Acrobatie et Discrétion, et deux capacités au choix."
+ },
+ "Ride": {
+  "nom": "Équitation",
+  "texte": "Ordonner un déplacement à votre monture réussit d'office, et elle agit à votre tour comme un sbire. Montée en plein combat, elle saute son prochain tour puis agit au vôtre."
+ },
+ "Shield Block": {
+  "nom": "Blocage au bouclier",
+  "texte": "Réaction, bouclier levé, quand une attaque va vous infliger des dégâts contondants, perforants ou tranchants : le bouclier absorbe autant de dégâts que sa Solidité, et vous et lui subissez chacun le reste."
+ },
+ "Toughness": {
+  "nom": "Robustesse",
+  "texte": "Vos PV maximum augmentent de votre niveau, et le DD de vos tests de récupération baisse de 1."
+ },
+ "Weapon Proficiency": {
+  "nom": "Maniement des armes",
+  "texte": "Vous devenez qualifié avec toutes les armes martiales, ou, si c'est déjà fait, avec une arme avancée au choix ; expert avec elles dès le niveau 11. Peut être repris pour une autre arme avancée."
+ },
+ "Ancestral Paragon": {
+  "nom": "Parangon ancestral",
+  "texte": "Vous gagnez un don d'ascendance de niveau 1."
+ },
+ "Prescient Planner": {
+  "nom": "Planificateur prévoyant",
+  "texte": "Une fois entre deux occasions d'achat, vous prenez 1 minute pour sortir de votre sac un objet d'aventurier courant que vous auriez acheté d'avance : niveau au plus la moitié du vôtre, sans arme, armure ni objet alchimique ou magique, et sans vous rendre surchargé."
+ },
+ "Untrained Improvisation": {
+  "nom": "Improvisation",
+  "texte": "Dans une compétence où vous n'êtes pas qualifié, votre bonus de maîtrise vaut votre niveau - 2, puis niveau - 1 au niveau 5 et votre niveau entier au niveau 7. Les actions réservées aux qualifiés restent interdites."
+ },
+ "Animal Accomplice": {
+  "nom": "Complice animal",
+  "texte": "Un animal se lie magiquement à vous : vous gagnez un familier, de l'espèce de votre choix (souvent un fouisseur)."
+ },
+ "Animal Elocutionist": {
+  "nom": "Orateur animalier",
+  "texte": "Vous comprenez les cris des animaux comme des paroles et pouvez leur répondre, les questionner et utiliser Diplomatie avec eux. Bonus de circonstance de +1 pour faire bonne impression sur un animal."
+ },
+ "Fey Fellowship": {
+  "nom": "Amitié féerique",
+  "texte": "Bonus de circonstance de +2 en Perception et aux sauvegardes contre les fées. Face à une fée en situation sociale, vous tentez aussitôt de faire bonne impression avec un malus de -5, et après un échec vous pouvez parler 1 minute et retenter."
+ },
+ "First World Magic": {
+  "nom": "Magie féerique",
+  "texte": "Choisissez un tour de magie primordial : vous le lancez à volonté comme sort inné primordial, à un rang égal à la moitié de votre niveau arrondie au supérieur."
+ },
+ "Gnome Obsession": {
+  "nom": "Obsession gnome",
+  "texte": "Vous gagnez Connaissance supplémentaire et Assurance pour cette Connaissance. Vous pouvez changer de spécialité en 1 jour d'intermède."
+ },
+ "Gnome Weapon Familiarity": {
+  "nom": "Familiarité avec les armes gnomes",
+  "texte": "Accès au kukri et aux armes peu courantes gnomes. Pour la maîtrise, les armes gnomes plus la guisarme et le kukri comptent un cran plus bas. Dès le niveau 5, leurs coups critiques déclenchent la spécialisation critique."
+ },
+ "Illusion Sense": {
+  "nom": "Sens des illusions",
+  "texte": "Bonus de circonstance de +1 en Perception et aux jets de Volonté contre les illusions. À 3 m d'une illusion qu'on peut percer, le MJ fait pour vous un test secret pour ne plus y croire."
+ },
+ "Razzle-Dazzle": {
+  "nom": "Éblouissement",
+  "texte": "Action gratuite, une fois par heure, quand vous aveuglez ou éblouissez une créature : cet état dure 1 round de plus."
+ },
+ "Energized Font": {
+  "nom": "Source énergisée",
+  "texte": "1 action, une fois par jour : vous récupérez 1 point de focalisation, sans dépasser votre maximum.",
+  "prerequis": "réserve de focalisation ; un sort inné gnome de la même tradition qu'un de vos sorts focalisés"
+ },
+ "Project Persona": {
+  "nom": "Projeter un personnage",
+  "texte": "1 action. Votre armure prend l'apparence de vêtements ordinaires ou raffinés de votre choix, sans changer ses statistiques, tant que vous restez conscient et la portez. On perce l'illusion en Cherchant ou en la touchant, contre votre DD de Volonté."
+ },
+ "Burn It!": {
+  "nom": "Brûle-moi ça !",
+  "texte": "Vos sorts et objets alchimiques de feu gagnent un bonus de statut aux dégâts égal à la moitié du rang du sort ou au quart du niveau de l'objet (minimum +1). Vos dégâts de feu persistants ont +1 de statut."
+ },
+ "City Scavenger": {
+  "nom": "Fouineur des villes",
+  "texte": "Bonus de circonstance de +1 pour Subsister, avec Société ou Survie en ville. En ville, vous Gagnez de l'argent en même temps avec Société ou Survie, avec +1 de circonstance. Héritage ventre-de-fer : bonus portés à +2."
+ },
+ "Goblin Lore": {
+  "nom": "Savoir gobelin",
+  "texte": "Vous devenez qualifié en Nature et en Discrétion (une autre compétence au choix si vous l'étiez déjà), et vous gagnez Connaissance supplémentaire pour Connaissance (gobelins)."
+ },
+ "Goblin Scuttle": {
+  "nom": "Détalage gobelin",
+  "texte": "Réaction, quand un allié finit un déplacement à côté de vous : vous Faites un pas."
+ },
+ "Goblin Song": {
+  "nom": "Chanson gobeline",
+  "texte": "1 action. Test de Représentation contre le DD de Volonté d'un ennemi à 9 m (2 si expert, 4 si maître, 8 si légendaire) : malus de statut de -1 en Perception et en Volonté pendant 1 minute sur une réussite critique, 1 round sur une réussite. Échec critique : immunité 1 heure."
+ },
+ "Goblin Weapon Familiarity": {
+  "nom": "Familiarité avec les armes gobelines",
+  "texte": "Accès aux armes peu courantes gobelines, qui comptent un cran plus bas pour la maîtrise. Dès le niveau 5, leurs coups critiques déclenchent la spécialisation critique."
+ },
+ "Junk Tinker": {
+  "nom": "Bricoleur de rebut",
+  "texte": "Vous fabriquez des objets de niveau 0 (armes et armures comprises) avec des déchets, au quart du prix : ils sont de piètre qualité, mais vous n'en subissez pas le malus. Les rebuts réduisent aussi le coût de tout objet comme un jour de travail en plus."
+ },
+ "Rough Rider": {
+  "nom": "Cavalier rustique",
+  "texte": "Vous gagnez le don Équitation, et +1 de circonstance pour commander un chien gobelin ou un loup monté. Un loup compagnon gagne la capacité monture."
+ },
+ "Very Sneaky": {
+  "nom": "Très furtif",
+  "texte": "Vous vous Faufilez de 1,5 m de plus (jusqu'à votre Vitesse). Tant que vos tests de Discrétion réussissent, vous ne devenez pas observé sans abri en fin d'action, pourvu d'en avoir un en fin de tour."
+ },
+ "Kneecap": {
+  "nom": "Coup au genou",
+  "texte": "1 action. Frappe au corps à corps sans dégâts ; si elle touche, malus de statut de -3 m à la Vitesse au sol de l'ennemi pendant 1 round (-4,5 m sur un coup critique), sans descendre sous 1,5 m. Seulement contre une créature qui marche."
+ },
+ "Loud Singer": {
+  "nom": "Chanteur braillard",
+  "texte": "Votre Chanson gobeline porte à 18 m et touche un ennemi de plus.",
+  "prerequis": "Chanson gobeline"
+ },
+ "Vandal": {
+  "nom": "Vandale",
+  "texte": "Vous devenez qualifié en Larcin (une autre compétence au choix si vous l'étiez déjà). Vos Frappes contre un piège ou un objet sans porteur ignorent 5 points de Solidité."
+ },
+ "Distracting Shadows": {
+  "nom": "Ombres trompeuses",
+  "texte": "Les créatures d'au moins une taille de plus que vous vous servent d'abri pour vous Cacher et vous Faufiler, mais pas pour Se mettre à l'abri."
+ },
+ "Folksy Patter": {
+  "nom": "Parler fleuri",
+  "texte": "Vous glissez un message de trois mots dans des expressions banales : le destinataire le saisit sur un test de Perception DD 20 (DD 15 s'il est halfelin ou a ce don, DD 10 s'il a les deux). Un indiscret doit battre votre DD de Supercherie."
+ },
+ "Halfling Lore": {
+  "nom": "Savoir halfelin",
+  "texte": "Vous devenez qualifié en Acrobatie et en Discrétion (une autre compétence au choix si vous l'étiez déjà), et vous gagnez Connaissance supplémentaire pour Connaissance (halfelins)."
+ },
+ "Halfling Luck": {
+  "nom": "Chance halfeline",
+  "texte": "Action gratuite, une fois par jour, quand vous ratez un test de compétence ou une sauvegarde : vous relancez et gardez le nouveau résultat, même pire."
+ },
+ "Halfling Weapon Familiarity": {
+  "nom": "Familiarité avec les armes halfelines",
+  "texte": "Accès aux armes peu courantes halfelines. Pour la maîtrise, les armes halfelines plus la fronde et l'épée courte comptent un cran plus bas. Dès le niveau 5, leurs coups critiques déclenchent la spécialisation critique."
+ },
+ "Prairie Rider": {
+  "nom": "Cavalier des prairies",
+  "texte": "Vous devenez qualifié en Nature (une autre compétence au choix si vous l'étiez déjà), et +1 de circonstance pour commander un poney ou un chien de selle."
+ },
+ "Sure Feet": {
+  "nom": "Pied sûr",
+  "texte": "Une réussite pour garder l'Équilibre ou Escalader devient critique, et vous n'êtes pas pris au dépourvu en le faisant."
+ },
+ "Titan Slinger": {
+  "nom": "Frondeur de titans",
+  "texte": "Quand vous touchez une créature Grande ou plus avec une arme du groupe des frondes, son dé de dégâts monte d'un cran."
+ },
+ "Unfettered Halfling": {
+  "nom": "Halfelin sans entraves",
+  "texte": "Une réussite pour vous Échapper ou contre un effet qui vous agripperait, immobiliserait ou entraverait devient critique. Un ennemi qui rate sa tentative de vous Saisir obtient un échec critique."
+ },
+ "Watchful Halfling": {
+  "nom": "Halfelin vigilant",
+  "texte": "Bonus de circonstance de +2 en Perception pour Deviner les intentions et repérer un envoûtement ou une possession ; sinon le MJ fait un test secret sans ce bonus. Vous pouvez aussi Aider la sauvegarde d'un allié contre ces effets."
+ },
+ "Cultural Adaptability": {
+  "nom": "Adaptation culturelle",
+  "texte": "Vous gagnez Ascendance adoptive et un don d'ascendance de niveau 1 de l'ascendance choisie."
+ },
+ "Step Lively": {
+  "nom": "Pas leste",
+  "texte": "Réaction, quand un ennemi Grand ou plus finit un déplacement à côté de vous : vous Faites un pas vers une autre case adjacente à lui."
+ },
+ "Adapted Cantrip": {
+  "nom": "Tour de magie adapté",
+  "texte": "Choisissez un tour de magie d'une autre tradition : vous pouvez le préparer, ou il remplace un tour de votre répertoire, et il se lance dans la tradition de votre classe.",
+  "prerequis": "capacité de classe d'incantation"
+ },
+ "Cooperative Nature": {
+  "nom": "Nature coopérative",
+  "texte": "Bonus de circonstance de +4 à vos tests pour Aider."
+ },
+ "General Training": {
+  "nom": "Formation générale",
+  "texte": "Vous gagnez un don général de niveau 1 dont vous remplissez les prérequis (choix possible plus tard à la création). Peut être pris plusieurs fois."
+ },
+ "Haughty Obstinacy": {
+  "nom": "Obstination hautaine",
+  "texte": "Une réussite contre un effet mental qui veut diriger vos actes devient critique. Qui rate sa tentative de vous Contraindre obtient un échec critique (pas de nouvel essai avant 1 semaine)."
+ },
+ "Natural Ambition": {
+  "nom": "Ambition naturelle",
+  "texte": "Vous gagnez un don de classe de niveau 1 dont vous remplissez les prérequis (choix possible plus tard à la création)."
+ },
+ "Natural Skill": {
+  "nom": "Talent naturel",
+  "texte": "Vous devenez qualifié dans deux compétences de votre choix."
+ },
+ "Unconventional Weaponry": {
+  "nom": "Armement inhabituel",
+  "texte": "Choisissez une arme simple ou martiale peu courante liée à une ascendance ou à une autre culture : vous y avez accès et elle compte comme simple pour la maîtrise. Si vous maîtrisez déjà toutes les armes martiales, vous pouvez choisir une arme avancée, qui compte comme martiale."
+ },
+ "Adaptive Adept": {
+  "nom": "Adepte adaptatif",
+  "texte": "Vous gagnez un tour de magie ou un sort de rang 1 de la même tradition que votre Tour de magie adapté, lancé dans la tradition de votre classe. Un sort de rang 1 pris ainsi ne s'intensifie pas.",
+  "prerequis": "Tour de magie adapté ; sorts de rang 3"
+ },
+ "Clever Improviser": {
+  "nom": "Improvisateur astucieux",
+  "texte": "Vous gagnez Improvisation, et vous pouvez tenter les actions de compétence réservées aux qualifiés même sans l'être."
+ },
+ "Sense Allies": {
+  "nom": "Sentir ses alliés",
+  "texte": "Vos alliés consentants à 18 m ou moins, qui seraient non détectés, sont seulement cachés pour vous, et le test nu pour les cibler tombe à 5 au lieu de 11."
+ },
+ "Beast Trainer": {
+  "nom": "Dompteur de bêtes",
+  "texte": "Vous devenez qualifié en Nature et gagnez au choix Animal familier ou Dresser un animal."
+ },
+ "Hold Mark": {
+  "nom": "Marque du clan",
+  "texte": "Vous portez un tatouage ou une marque au fer de votre clan. Choisissez : Soleil ardent (Diplomatie, arcanique), Tête de mort (Survie, primordial), Cadavre profané (Religion, divin) ou Main vide (Intimidation, occulte). Vous devenez qualifié dans la compétence et gagnez +1 de statut aux sauvegardes contre les sorts de cette tradition."
+ },
+ "Iron Fists": {
+  "nom": "Poings de fer",
+  "texte": "Vos coups de poing perdent le trait non-mortel et gagnent le trait poussée."
+ },
+ "Orc Ferocity": {
+  "nom": "Férocité orque",
+  "texte": "Réaction, une fois par jour, quand vous allez tomber à 0 PV sans mourir sur le coup : vous restez à 1 PV, mais votre état blessé augmente de 1."
+ },
+ "Orc Lore": {
+  "nom": "Savoir orque",
+  "texte": "Vous devenez qualifié en Athlétisme et en Survie (une autre compétence au choix si vous l'étiez déjà), et vous gagnez Connaissance supplémentaire pour Connaissance (orques)."
+ },
+ "Orc Superstition": {
+  "nom": "Superstition orque",
+  "texte": "Réaction, avant votre jet de sauvegarde contre un sort ou un effet magique : bonus de circonstance de +1 à ce jet."
+ },
+ "Orc Weapon Familiarity": {
+  "nom": "Familiarité avec les armes orques",
+  "texte": "Accès aux armes peu courantes orques. Pour la maîtrise, les armes orques plus le cimeterre à deux mains et la grande hache comptent un cran plus bas. Dès le niveau 5, leurs coups critiques déclenchent la spécialisation critique."
+ },
+ "Tusks": {
+  "nom": "Défenses",
+  "texte": "Vous gagnez une attaque à mains nues de défenses : 1d6 perforants, groupe pugilat, traits finesse et mains nues. Seulement au niveau 1, et on ne s'en défait que par des moyens radicaux."
+ },
+ "Athletic Might": {
+  "nom": "Puissance athlétique",
+  "texte": "Une réussite d'Athlétisme pour Escalader ou Nager devient critique."
+ },
+ "Bloody Blows": {
+  "nom": "Coups sanglants",
+  "texte": "Un coup critique avec une attaque à mains nues mortelle inflige aussi 1d4 dégâts de saignement persistants."
+ },
+ "Defy Death": {
+  "nom": "Défier la mort",
+  "texte": "Le DD de vos tests de récupération vaut 9 + votre valeur de mourant (8 + valeur avec Robustesse). Ramené à la vie par magie, vous ne subissez pas la semaine d'affaiblissement habituelle.",
+  "prerequis": "Férocité orque"
+ },
+ "Scar-Thick Skin": {
+  "nom": "Peau couturée",
+  "texte": "Le DD de vos tests nus pour arrêter un saignement persistant passe de 15 à 10, ou de 10 à 5 avec une aide adaptée."
+ },
+ "Nimble Dodge": {
+  "nom": "Esquive agile",
+  "texte": "Réaction, quand un ennemi visible vous attaque et que vous n'êtes pas surchargé : bonus de circonstance de +2 à la CA contre cette attaque."
+ },
+ "Overextending Feint": {
+  "nom": "Feinte d'entraînement",
+  "texte": "Sur une Feinte réussie, vous pouvez choisir cet effet : l'ennemi a un malus de circonstance de -2 à sa prochaine attaque contre vous avant la fin de son prochain tour, ou à toutes ses attaques contre vous sur une réussite critique.",
+  "prerequis": "qualifié en Supercherie"
+ },
+ "Plant Evidence": {
+  "nom": "Placer une preuve",
+  "texte": "1 action. Vous glissez sur quelqu'un un objet léger ou négligeable que vous tenez, sur un test de Larcin contre son DD de Perception. Avec le métier de voyou, vous le faites gratuitement en réussissant une Poussée.",
+  "prerequis": "Pickpocket"
+ },
+ "Trap Finder": {
+  "nom": "Dénicheur de pièges",
+  "texte": "Bonus de circonstance de +1 en Perception pour trouver les pièges, à la CA et aux sauvegardes contre eux, et un test pour les repérer même sans fouiller. Vous désamorcez les pièges exigeant maître en Larcin ; si vous êtes maître, ceux exigeant légendaire, et les bonus passent à +2."
+ },
+ "Tumble Behind (Rogue)": {
+  "nom": "Roulade dans le dos",
+  "texte": "Quand vous traversez un ennemi par une roulade réussie, il est pris au dépourvu contre votre prochaine attaque de ce tour."
+ },
+ "Twin Feint": {
+  "nom": "Feinte jumelle",
+  "texte": "2 actions, une arme de corps à corps dans chaque main. Une Frappe avec chaque arme sur le même ennemi, qui est pris au dépourvu contre la seconde. Malus d'attaques multiples normal."
+ },
+ "You're Next": {
+  "nom": "T'es le prochain",
+  "texte": "Réaction, quand vous faites tomber un ennemi à 0 PV : vous tentez de Démoraliser une créature à 18 m avec un bonus de circonstance de +2. Légendaire en Intimidation, c'est une action gratuite.",
+  "prerequis": "qualifié en Intimidation"
+ },
+ "Brutal Beating": {
+  "nom": "Raclée brutale",
+  "texte": "Quand votre Frappe est un coup critique qui blesse, l'ennemi est effrayé 1.",
+  "prerequis": "métier de voyou"
+ },
+ "Clever Gambit": {
+  "nom": "Coup astucieux",
+  "texte": "Réaction, quand votre Frappe critique blesse une créature identifiée en vous Souvenant : vous Faites un pas ou Marchez rapidement sans provoquer ses réactions.",
+  "prerequis": "métier de cerveau"
+ },
+ "Distracting Feint": {
+  "nom": "Feinte déroutante",
+  "texte": "Tant qu'une créature est prise au dépourvu par votre Feinte, elle a aussi un malus de circonstance de -2 en Perception et aux jets de Réflexes.",
+  "prerequis": "métier de scélérat"
+ },
+ "Mobility": {
+  "nom": "Mobilité",
+  "texte": "Quand vous Marchez rapidement de la moitié de votre Vitesse ou moins, vous ne provoquez pas de réactions. Marche aussi en escalade, en vol ou à la nage."
+ },
+ "Quick Draw": {
+  "nom": "Dégainer vite",
+  "texte": "1 action. Vous dégainez une arme et faites une Frappe avec elle."
+ },
+ "Strong Arm": {
+  "nom": "Bras puissant",
+  "texte": "Le facteur de portée de vos armes de jet augmente de 3 m."
+ },
+ "Unbalancing Blow": {
+  "nom": "Coup déséquilibrant",
+  "texte": "Quand votre Frappe est un coup critique qui blesse, l'ennemi est pris au dépourvu contre vos attaques jusqu'à la fin de votre prochain tour.",
+  "prerequis": "métier de voleur"
+ },
+ "Underhanded Assault": {
+  "nom": "Assaut sournois",
+  "texte": "2 actions. Vous vous Faufilez vers un ennemi adjacent à un allié, comme si vous étiez caché même s'il vous voit, avec -2 en Discrétion. Si le test réussit contre lui, vous lui portez une Frappe au corps à corps en fin de déplacement.",
+  "prerequis": "qualifié en Discrétion"
+ },
+ "Dread Striker": {
+  "nom": "Frappeur terrifiant",
+  "texte": "Toute créature effrayée est aussi prise au dépourvu contre vos attaques."
+ },
+ "Head Stomp": {
+  "nom": "Coup de talon",
+  "texte": "1 action. Frappe à mains nues contre un ennemi à terre ; si elle touche, il est stupéfié 1 (2 sur un coup critique) et pris au dépourvu jusqu'à la fin de votre prochain tour."
+ },
+ "Mug": {
+  "nom": "Détrousser",
+  "texte": "2 actions. Frappe au corps à corps contre un ennemi adjacent ; si elle touche avec l'attaque sournoise, vous pouvez aussi le Voler, même en combat."
+ },
+ "Poison Weapon": {
+  "nom": "Arme empoisonnée",
+  "texte": "1 action, arme en main. Vous enduisez l'arme d'un poison de contact ou de blessure (en le sortant dans la même action si une main est libre). Chaque jour, vous préparez autant de poisons simples que votre niveau : 1d4 dégâts de poison sans sauvegarde, utilisables par vous seul jusqu'aux préparatifs suivants."
+ },
+ "Predictable!": {
+  "nom": "Prévisible !",
+  "texte": "1 action. Test de Perception contre le DD de Supercherie de l'ennemi (ou un DD difficile de son niveau, le plus haut) : bonus de circonstance de +2 à la CA contre lui et à votre prochaine sauvegarde contre lui jusqu'à votre prochain tour sur une réussite critique, +1 sur une réussite, -1 sur un échec critique."
+ },
+ "Reactive Pursuit": {
+  "nom": "Poursuite réactive",
+  "texte": "Réaction, quand un ennemi adjacent s'éloigne : vous Marchez rapidement pour finir à côté de lui, sans provoquer ses réactions. Marche aussi en creusant, escaladant, volant ou nageant."
+ },
+ "Sabotage": {
+  "nom": "Sabotage",
+  "texte": "1 action, main libre. Visez un objet à pièces mobiles porté par une créature à votre portée : test de Larcin contre son DD de Réflexes. Dégâts égaux à quatre fois votre bonus de maîtrise en Larcin sur une réussite critique, deux fois sur une réussite, sans passer sous le seuil de rupture. Échec critique : immunité 1 jour."
+ },
+ "Scoundrel's Surprise": {
+  "nom": "Surprise du scélérat",
+  "texte": "1 action. Après avoir usurpé une identité avec un kit de déguisement, vous jetez votre déguisement d'un geste théâtral : ceux qui s'y étaient laissé prendre sont pris au dépourvu contre votre prochaine attaque de ce tour."
+ },
+ "Scout's Warning": {
+  "nom": "Alerte de l'éclaireur",
+  "texte": "Action gratuite, juste avant votre jet d'initiative en Perception ou Survie : vous prévenez vos alliés d'un geste ou d'un cri, ce qui leur donne un bonus de circonstance de +1 à l'initiative (+2 si vous étiez en éclaireur)."
+ },
+ "The Harder They Fall (Rogue)": {
+  "nom": "Plus dure sera la chute",
+  "texte": "Un Croc-en-jambe réussi sur un ennemi pris au dépourvu lui inflige 1d6 contondants, plus votre attaque sournoise sur une réussite critique."
+ },
+ "Twin Distraction": {
+  "nom": "Distraction jumelle",
+  "texte": "Avec Feinte jumelle, si vos deux Frappes blessent l'ennemi, il doit réussir un jet de Volonté contre votre DD de classe ou être stupéfié 1 jusqu'à la fin de votre prochain tour.",
+  "prerequis": "Feinte jumelle"
+ },
+ "Counterspell": {
+  "nom": "Contresort",
+  "texte": "Réaction, quand une créature visible lance un sort que vous avez préparé : vous dépensez ce sort préparé et tentez de contrer le sien."
+ },
+ "Familiar": {
+  "nom": "Familier",
+  "texte": "Vous gagnez un familier, une créature liée à vous qui aide votre magie."
+ },
+ "Spellbook Prodigy": {
+  "nom": "Prodige du grimoire",
+  "texte": "Vous gagnez Sténographie magique sans en remplir les prérequis, et un échec critique pour Apprendre un sort devient un échec.",
+  "prerequis": "qualifié en Arcanes"
+ },
+ "Widen Spell": {
+  "nom": "Sort élargi",
+  "texte": "1 action. Si votre action suivante lance un sort sans durée en explosion, cône ou ligne : une explosion d'au moins 3 m de rayon gagne 1,5 m ; un cône ou une ligne de 4,5 m ou moins gagne 1,5 m, plus long il gagne 3 m."
+ },
+ "Conceal Spell": {
+  "nom": "Sort dissimulé",
+  "texte": "1 action. Si votre action suivante lance un sort, il gagne le trait subtil : ses gestes, paroles et signes visibles passent inaperçus, mais pas ses effets."
+ },
+ "Energy Ablation": {
+  "nom": "Ablation d'énergie",
+  "texte": "1 action. Si votre action suivante lance un sort à dégâts d'énergie (acide, froid, électricité, feu, force, son, vitalité, néant), vous gagnez une résistance à une énergie au choix égale au rang du sort jusqu'à la fin de votre prochain tour, même s'il n'a blessé personne."
+ },
+ "Enhanced Familiar": {
+  "nom": "Familier amélioré",
+  "texte": "Vous choisissez chaque jour quatre capacités de familier ou de maître au lieu de deux.",
+  "prerequis": "un familier"
+ },
+ "Nonlethal Spell": {
+  "nom": "Sort non létal",
+  "texte": "1 action. Si votre action suivante lance un sort à dégâts sans trait mort ni néant, il gagne le trait non-mortel."
+ },
+ "Bespell Strikes": {
+  "nom": "Frappes ensorcelées",
+  "texte": "Action gratuite, une fois par tour, juste après un sort qui n'est pas un tour de magie : jusqu'à la fin du tour, une arme ou attaque à mains nues inflige 1d6 dégâts de force en plus (ou du type infligé par le sort) et gagne le trait de votre tradition."
+ },
+ "Call Wizardly Tools": {
+  "nom": "Appel des outils du mage",
+  "texte": "1 action. Vous téléportez à vous votre objet lié ou votre grimoire (à 1,5 km au plus, Encombrement 1 ou moins), dans votre main libre ou à vos pieds.",
+  "prerequis": "lien arcanique"
+ },
+ "Linked Focus": {
+  "nom": "Focalisation liée",
+  "texte": "Une fois par jour, quand vous Videz votre objet lié pour lancer un sort du programme de votre école, vous récupérez aussi 1 point de focalisation.",
+  "prerequis": "lien arcanique ; école arcanique"
+ },
+ "Spell Protection Array": {
+  "nom": "Cercle de protection magique",
+  "texte": "1 action. Un cercle lumineux en explosion de 1,5 m à 9 m ou moins : qui s'y trouve gagne +1 de statut aux sauvegardes contre la magie. Dure jusqu'à la fin de votre prochain tour, prolongeable jusqu'à 1 minute en le Maintenant."
+ }
+}
