@@ -108,7 +108,8 @@ const figs = {
   /* The camera looks down at the angle of the painting: a point of the ground above square (x, y) shows on that square of the picture. */
   fit(cols, rows) {
     const box = this.canvas.getBoundingClientRect(), ratio = Math.min(2, devicePixelRatio || 1);
-    if (this.canvas.width !== Math.round(box.width * ratio) || this.canvas.height !== Math.round(box.height * ratio)) {
+    const moving = window.camera && camera.z !== camera.settled && this.canvas.width;          // the shared screen's camera on its way: the size is set when it stops
+    if (!moving && (this.canvas.width !== Math.round(box.width * ratio) || this.canvas.height !== Math.round(box.height * ratio))) {
       this.renderer.setPixelRatio(ratio); this.renderer.setSize(box.width, box.height, false);
     }
     if (cols === this.cols && rows === this.rows) return;

@@ -516,6 +516,7 @@ const isAttack = label => /attaque|je lance|morsure|griffe/.test(fold(L10N.canon
 function flourish(nat, r) {
   audio.cue("sfx", nat === "nat20" ? "critique" : "echec_critique");
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  window.camera?.shake(nat);
   const hit = isAttack(r.jet), word = nat === "nat20" ? (hit ? t("dice.crit") : t("dice.nat20")) : (hit ? t("dice.fail") : t("dice.nat1"));
   const stamp = el("div", { className: "nat-stamp " + nat }, el("b", { textContent: nat === "nat20" ? "20" : "1" }), el("span", { textContent: word }), el("small", { textContent: r.qui || "" }));
   if (nat === "nat20") for (let i = 0; i < 14; i++) {
@@ -2511,6 +2512,7 @@ function applyState(next) {
     reveal.next();
   } else if (state.carte) for (const t of state.carte.pions) reveal.seen.add(t.img);      // already there when this screen arrived
   renderState();
+  window.camera?.follow();          // the shared screen's camera: the creature whose turn it is (web/camera.js)
   window.world?.update(state.started ? state.monde : null);
   const area = state.carte?.effet, areaKey = area?.cells?.length ? area.nom + "|" + area.cells.length + "|" + area.cells[0] : "";
   if (areaKey && areaKey !== applyState.area && window.fx) {          // a spell's area has just been laid: it is seen filling up, in the colour of its magic
@@ -3058,6 +3060,11 @@ function connect() {
       }
     }
     else if (m.type === "characters") { if ($("#view-sheets").hidden) loadCharacters(); }      // a sheet was saved on another screen
+    else if (m.type === "gather") gather.show(m);
+    else if (m.type === "seat" && m.given) {          // a campaign going on: the table ticked this player's own characters
+      device.seat = characters.filter(c => m.given.includes(c.nom)).map(c => c.id); device.watch = false;
+      device.save(); renderWho(); renderSeat(); adventureCards();
+    }
     else if (m.type === "seat") {              // the character was chosen on another screen first
       const gone = m.refused || [];
       device.seat = device.seat.filter(id => !gone.includes((characters.find(c => c.id === id) || {}).nom));
@@ -3093,6 +3100,8 @@ function connect() {
       audio.push(m.seq, { type: "say", chars: m.text.length, speaker: m.speaker });
     }
     else if (m.type === "audio") audio.push(m.seq, { type: "say", url: m.url, speaker: m.speaker });
+    else if (m.type === "spend") spend.show(m);
+    else if (m.type === "gm_model") gmModel.load();
     else if (m.type === "dice") { addDice(m.seq, m.roll, m.ts); audio.push(m.seq, { type: "dice" }); }
     else if (m.type === "cue") audio.push(m.seq, { type: "cue", cue: m.cue, id: m.id });
     else if (m.type === "closing") { $("#closing p").textContent = serverText(m); $("#closing").hidden = false; $("#settings").hidden = true; }
@@ -3370,7 +3379,7 @@ function applyEditLock() {
   if (!f) return;
   const locked = !editFree, made = !!(current && current.id);
   f.classList.toggle("by-rules", locked);
-  for (const sel of ["#feature-own", "[data-open-homebrew]", "#add-attack", "#calc-hint", "#ac-hint"]) for (const e of $$(sel)) e.classList.toggle("gm-only", locked);
+  for (const sel of ["#feature-own", "[data-open-homebrew]", "#add-attack", "#calc-hint", "#ac-hint", "#new-char"]) for (const e of $$(sel)) e.classList.toggle("gm-only", locked);          // #new-char: a blank sheet typed freely is the GM's (DND-4tu); players use the guided creation
   const other = f.elements.sorts?.closest("label");
   if (other) other.classList.toggle("gm-only", locked);
   const loose = f.elements.equipement;               // « Autres objets », typed freely: what is there stays readable, nothing is added by the player
@@ -5160,6 +5169,83 @@ function refreshSubclassSpells() {          // the spell list or the subclass da
 }
 
 /* ---------- Wiring ---------- */
+/* Réglages, the GM's model: Sonnet, Opus, or another provider's when the server has its key (server/models.py). For the whole table,
+   from its next game; with accounts only the table's master may change it. */
+const gmModel = {
+  async load() {
+    const got = await fetch("/api/gm-model").then(r => r.ok ? r.json() : null).catch(() => null);
+    if (got) this.show(got);
+  },
+  show(g) {
+    const box = $("#gm-model");
+    box.replaceChildren(...g.offered.map(m => el("option", { value: m.id, textContent: t("gm_model.option", {label: m.label, input: spend.money(m.price[0]), output: spend.money(m.price[1])}) })));
+    box.value = g.model;
+    box.disabled = !g.may_change;
+    const note = $("#gm-model-note"), next = g.playing && !g.playing.includes(g.model);
+    note.textContent = !g.may_change ? t("gm_model.master_only") : next ? t("gm_model.next_game") : t("gm_model.whole_table");
+    note.hidden = false;
+  },
+  async pick(id) {
+    const got = await fetch("/api/gm-model", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: id }) })
+      .then(r => r.ok ? r.json() : null).catch(() => null);
+    if (got) { this.show(got); spend.load(); } else this.load();
+  },
+};
+
+/* Réglages, the GM's spending: what its model has cost this table tonight, this month and since the start (Alex, 11 Dec 2026: a
+   counter, no cap). On the subscription nothing is billed: the amounts are what the same turns would cost by the API. */
+const spend = {
+  money(usd) { return new Intl.NumberFormat(L10N.lang === "en" ? "en-US" : "fr-FR", { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol" }).format(usd || 0); },
+  async load() {
+    const got = await fetch("/api/spend").then(r => r.ok ? r.json() : null).catch(() => null);
+    if (got) this.show(got);
+  },
+  show(s) {
+    const box = $("#spend");
+    if (!box || !s.total) return;
+    const row = (key, part) => el("div", { className: "spend-row" }, el("span", {}, t(key)), el("b", {}, this.money(part.usd)),
+      el("span", { className: "muted" }, tn("spend.turns", part.tours || 0, {count: part.tours || 0})),
+      part.non_facture > 0 ? el("small", { className: "muted spend-free" }, t("spend.not_billed", {money: this.money(part.non_facture)})) : "");
+    const model = String(s.modele || "").replace(/^claude-/, "").replace(/-(\d+)-(\d+)$/, " $1.$2").replace(/^\w/, c => c.toUpperCase());
+    box.replaceChildren(row("spend.tonight", s.ce_soir), row("spend.month", s.mois), row("spend.total", s.total),
+      el("p", { className: "muted" }, t(s.facture ? "spend.billed" : "spend.subscription", {model})));
+  },
+};
+/* « Ready? » (Alex, 13 Dec 2026): a game asked for on one screen waits for every player's screen; each one's own characters are already
+   ticked online, and the narrator starts when all who play are ready, or when the one who asked starts without waiting. */
+const gather = {
+  show(m) {
+    let box = $("#gather");
+    if (m.done || m.cancel) { if (box) box.remove(); $("#start").disabled = false; return; }
+    if (!box) { box = el("section", { id: "gather", role: "dialog" }); box.setAttribute("aria-live", "polite"); document.body.append(box); }
+    const me = (PROJECTOR ? screenId + ":projecteur" : screenId), mine = m.roster.find(r => r.id === me), seated = device.mine().length > 0;
+    const advName = String((allAdventures.find(a => a.id === m.adventure) || {}).title || "").replace(/^#+\s*/, "");
+    const what = m.campaign_name || advName || t("gather.the_game");
+    const line = r => el("li", { className: r.pret ? "ready" : "" }, el("span", { textContent: r.noms.length ? r.noms.join(", ") : t("gather.watching") }),
+      el("b", { textContent: r.noms.length ? (r.pret ? t("gather.ready") : t("gather.waiting")) : "" }));
+    const ready = el("button", { type: "button", className: "primary big", disabled: !seated && !mine?.pret,
+      textContent: mine?.pret ? t("gather.not_ready") : seated ? t("gather.im_ready") : t("gather.tick_first") });
+    ready.onclick = () => { audio.unlock(); send({ type: "ready", on: !mine?.pret }); };
+    const mineAsked = m.by === me;
+    box.replaceChildren(el("h2", { textContent: t("gather.title", {what}) }),
+      el("p", { className: "muted small", textContent: seated ? t("gather.as", {names: device.mine().map(c => c.nom).join(", ")}) : t("gather.pick") }),
+      el("ul", { className: "gather-roster" }, ...m.roster.map(line)), el("div", { className: "row" }, ready,
+        ...(mineAsked ? [el("button", { type: "button", textContent: t("gather.go_now"), onclick: () => { audio.unlock(); send({ type: "gather_go" }); } }),
+          el("button", { type: "button", className: "ghost", textContent: t("gather.cancel"), onclick: () => send({ type: "gather_cancel" }) })] : [])));
+    $("#start").disabled = true;
+  },
+};
+
+/* One's workshop (POST /api/atelier, from the lobby): the character editor alone, no game; « back » goes to the lobby, where a character
+   made here is added to the tables one plays at (Alex, 13 Dec 2026). */
+function atelier() {
+  document.body.classList.add("atelier");
+  $("#view-sheets").hidden = false;
+  const back = $("#view-sheets [data-close='view-sheets']");
+  if (back) { back.textContent = t("atelier.back"); back.onclick = e => { e.preventDefault(); e.stopImmediatePropagation(); location.assign("/"); }; }
+  const intro = el("p", { className: "atelier-intro small", textContent: t("atelier.intro") });
+  $("#sheet-list h2")?.after(intro);
+}
 function openOnly(id) {
   if (matchMedia("(min-width: 1101px)").matches && document.body.classList.contains("playing")) {      // the history is docked: only the settings open and close
     if (id === "settings") $("#settings").hidden = !$("#settings").hidden;
@@ -5183,7 +5269,8 @@ async function init() {
   connect();
 
   $("#open-history").onclick = () => openOnly("history");
-  $("#open-settings").onclick = () => openOnly("settings");
+  $("#open-settings").onclick = () => { openOnly("settings"); if (!$("#settings").hidden) { spend.load(); gmModel.load(); } };
+  $("#gm-model").onchange = e => gmModel.pick(e.target.value);
   $("#open-sheets").onclick = $("#start-sheets").onclick = () => { $("#view-sheets").hidden = false; };
   for (const b of $$("[data-close]")) b.onclick = () => { $("#" + b.dataset.close).hidden = true; };
   $("#start").onclick = () => {
@@ -5191,7 +5278,7 @@ async function init() {
     if (v === "+" && !name) { $("#campaign-name").focus(); $("#campaign-note").textContent = t("campaign.name_needed"); return; }
     if (ws?.readyState !== 1) { $("#campaign-note").textContent = t("campaign.not_connected_yet"); return; }
     audio.unlock();
-    send({ type: "start", adventure: $("#adventure").value, campaign: v === "+" ? "" : v, campaign_name: v === "+" ? name : "" });
+    send({ type: "gather", adventure: $("#adventure").value, campaign: v === "+" ? "" : v, campaign_name: v === "+" ? name : "" });          // every screen says it is ready first
     $("#start").disabled = true;
   };
   $("#campaign").onchange = renderCampaign;
@@ -5321,7 +5408,7 @@ async function init() {
     else calc(true);
   });
   $("#calc-apply").onclick = applyCalc;
-  $("#quick-open").onclick = () => rulesOf(device) === "pf2" && window.pf2 ? pf2.create() : openQuick();          // Pathfinder: its guided creation
+  $("#quick-open").onclick = () => rulesOf(device) === "pf2" && window.pf2 ? pf2.create() : window.dndCreate ? dndCreate.open() : openQuick();          // both rules: a guided creation (D&D: DND-4tu)
   $("#look-close").onclick = () => $("#look").close();
   $("#look").onclick = e => { if (e.target === $("#look")) $("#look").close(); };
   for (const b of $$("#sheet-tabs button")) b.onclick = () => showTab(b.dataset.tab);
@@ -5368,6 +5455,7 @@ async function init() {
   $("#feat-pick").onkeydown = e => { if (e.key === "Enter") { e.preventDefault(); addFeat(); } };
   loadOptions().then(() => { renderSheet(); renderTray(); renderFormOwed(); refreshSubclassSpells(); });
   fetch("/api/health").then(r => r.json()).then(h => { editFree = h.edit === "free" || h.edition === "libre"; applyEditLock(); }).catch(() => applyEditLock());
+  fetch("/api/health").then(r => r.json()).then(h => { if (h.atelier) atelier(); }).catch(() => {});
   new MutationObserver(() => applyEditLock()).observe($("#attacks"), { childList: true });
   new MutationObserver(() => renderFormOwed()).observe($("#spells"), { childList: true });
   new MutationObserver(() => renderGearBar()).observe($("#items"), { childList: true });

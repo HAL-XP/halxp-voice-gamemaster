@@ -165,7 +165,12 @@
   <h3 data-l10n="page.index.carte">Carte</h3>
   <label class="check"><input type="checkbox" id="dice3d-on"> <span data-l10n="page.index.des_en_relief_lances_a_la_main_sur_la_ca">Dés en relief, lancés à la main sur la carte</span></label>
   <label class="check" id="lamp-row" hidden><input type="checkbox" id="lamp-on" checked> <span data-l10n="page.index.lampe_de_la_piece_pilotee_par_le_jeu_pou">Lampe de la pièce pilotée par le jeu (pour toute la table)</span></label>
+  <label class="check"><input type="checkbox" id="camera-on" checked> <span data-l10n="page.index.camera_cinematique">Caméra qui suit le combat (zoom sur le tour en cours, secousse sur un critique)</span></label>
   <label class="check"><input type="checkbox" id="figs-on"> <span data-l10n="page.index.figurines_en_relief_sur_la_carte_essai">Figurines en relief sur la carte (essai)</span></label>
+  <h3 data-l10n="page.index.depenses_du_mj">Maître du jeu</h3>
+  <label class="field"><span data-l10n="page.index.modele_du_mj">Modèle</span> <select id="gm-model"></select></label>
+  <p id="gm-model-note" class="small muted" hidden></p>
+  <div id="spend" class="spend small" aria-live="polite"></div>
   <h3 data-l10n="page.index.ce_poste">Ce poste</h3>
   <button id="change-seat" data-l10n="page.index.changer_les_personnages_de_ce_poste">Changer les personnages de ce poste</button>
   <a class="button" href="./?vue=projecteur" target="_blank" rel="noopener" data-l10n="page.index.ouvrir_la_vue_projecteur">Ouvrir la vue projecteur</a>
@@ -191,7 +196,7 @@
     <button class="close" data-close="view-sheets" data-l10n="page.index.revenir_a_la_table">Revenir à la table</button>
     <h2 data-l10n="page.index.personnages">Personnages</h2>
     <ul id="chars"></ul>
-    <button id="quick-open" class="primary" data-l10n="page.index.personnage_rapide">Personnage rapide</button>
+    <button id="quick-open" class="primary" data-l10n="page.index.personnage_rapide">Créer un personnage</button>
     <button id="new-char" data-l10n="page.index.nouveau_personnage_fiche_vide">Nouveau personnage, fiche vide</button>
     <button type="button" id="bring-char" hidden>Amener un de mes persos</button>
     <button type="button" id="open-homebrew" data-open-homebrew data-l10n="page.index.contenu_maison">Contenu maison</button>
@@ -497,9 +502,11 @@
 <script src="./static/floor.js"></script>
 <script src="./static/app.js"></script>
 <script src="./static/pf2.js"></script>
+<script src="./static/dnd_create.js"></script>
 <script src="./static/music.js"></script>
 <script src="./static/voices.js"></script>
 <script src="./static/phone.js"></script>
+<script src="./static/camera.js"></script>
 <script type="importmap">{ "imports": { "three": "./static/vendor/three.module.min.js" } }</script>
 <script type="module" src="./static/figs.js"></script>
 <script type="module" src="./static/figview.js"></script>

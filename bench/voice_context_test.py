@@ -54,7 +54,11 @@ try:
     check("a plain narrator line goes to the steady model, not v3 (v3 drifted from line to line)", sent[0]["model"] != tts.EXPRESSIVE, sent[0]["model"])
     check("the same question after another line is a new recording", a != b and len(sent) >= 2)
     check("the same question after the same line is the same recording (no cost twice)", b == c)
-    check("a line acted by v3 (a tag) goes without context (v3 does not take it)", sent[-2]["model"] == tts.EXPRESSIVE and sent[-2]["before"] is None, str(sent[-2]))
+    steady = voices["eleven"].get("model")
+    if steady.startswith(tts.ACTS):
+        check("a line acted with a tag stays on the table's model (v4 Turbo acts the tags), with its context", sent[-2]["model"] == steady and sent[-2]["before"], str(sent[-2]))
+    else:
+        check("a line acted by v3 (a tag) goes without context (v3 does not take it)", sent[-2]["model"] == tts.EXPRESSIVE and sent[-2]["before"] is None, str(sent[-2]))
     check("after a change of model the same line is recorded again (an old file would sound like another narrator)", e != c and sent[-1]["model"] != sent[1]["model"], str(sent[-1]))
 finally:
     shutil.rmtree(tmp, ignore_errors=True)

@@ -59,6 +59,11 @@ FAST = {
     "bench/chapters_test.py": [],
     "bench/bastion_test.py": [],
     "bench/meta_test.py": [],
+    "bench/spend_test.py": [],
+    "bench/gm_model_test.py": [],
+    "bench/nobody_seated_test.py": [],
+    "bench/creation_data_test.py": [],
+    "bench/creation_srd_test.py": [],
     "bench/roll_twice_test.py": [],
     "bench/instant_area_test.py": [],
     "bench/reply_length_test.py": [],
@@ -120,6 +125,8 @@ BROWSER = [
     B("bench/feats_test.py"),
     B("bench/fig_sheet_test.py"),
     B("bench/fight_fx_test.py"),
+    B("bench/camera_test.py"),
+    B("bench/dnd_create_test.py"),
     B("bench/figs_default_test.py"),
     B("bench/figs_test.py"),
     B("bench/fig_click_test.py"),
@@ -201,6 +208,8 @@ GOOGLE = {"DND_ACCOUNTS": "on", "DND_TABLES": "multi", "DND_TABLES_DIR": "runtim
           "DND_GOOGLE_CLIENT_SECRET": "essai-secret", "DND_SUPER_ADMIN_EMAIL": "chef@exemple.test"}
 BROWSER.append(B("bench/invites_test.py", env=GOOGLE))
 BROWSER.append(B("bench/shared_chars_test.py", env=GOOGLE))          # characters shared by account across tables
+BROWSER.append(B("bench/atelier_test.py", env=GOOGLE))
+BROWSER.append(B("bench/gather_test.py", env=GOOGLE))          # « Ready? » on every screen before the narrator starts          # a character made before any table, in one's workshop
 BROWSER.append(B("bench/lobby_rules_test.py", env={**GOOGLE, "DND_PF2": "1"}))          # the lobby: rules first, tables and characters of those rules
 BROWSER.append(B("bench/lights_relay_test.py", env={"DND_LIGHTS": "relay", "DND_LIGHTS_FILE": "runtime/test/lights_relay.json",
                                                     "DND_LIGHTS_RELAY_TOKEN": "test-relay-token-4dec"}))          # the lamps through the relay at home, a fake bulb          # one table with accounts; the test answers as Google on 8455 itself
@@ -271,7 +280,7 @@ EXCLUDED = {
 }
 
 # Fast tests that need the family's own data (books, purchased sounds): skipped when it is missing (the public copy).
-PRIVATE_DATA = {"bench/bastion_test.py": ["data/bastion.json"], "bench/meta_test.py": ["data/meta_terres.json", "data/monde/terres.json"]}          # bastions are the Dungeon Master's Guide's
+PRIVATE_DATA = {"bench/creation_data_test.py": ["web/creation.json", "web/origins.json"], "bench/bastion_test.py": ["data/bastion.json"], "bench/meta_test.py": ["data/meta_terres.json", "data/monde/terres.json"]}          # bastions are the Dungeon Master's Guide's
 
 
 def needs_private(test):
@@ -349,7 +358,8 @@ def start_table(port, env_extra=None, script=None, log=None):
            "DND_TABLES_DIR": "runtime/test/tables", "DND_VOICE_NOTES": "runtime/test/voix_avis.json",
            "DND_MUSIC_NOTES": "runtime/test/musiques_avis.json",          # the house's music is read from audio/music, as tools/test_server.sh does;
            "DND_MUSIC_OWN_DIR": "runtime/test/musique_perso",          # the table's own files go here, never into the family's data/musique_perso
-           "DND_TTS": "off", "DND_LIGHTS": "off", "DND_ART": "off", "DND_ENGINE": "script", "PYTHONIOENCODING": "utf-8"}
+           "DND_TTS": "off", "DND_LIGHTS": "off", "DND_ART": "off", "DND_ENGINE": "script", "PYTHONIOENCODING": "utf-8",
+           "DND_JOURNALS": "runtime/test/journaux"}          # never the family's runtime/sessions, which tools/cloud_sync.py copies online
     env.pop("DND_SCRIPT", None)
     env.update(env_extra or {})
     accounts_dir = (ROOT / env["DND_TABLES_DIR"]).resolve()

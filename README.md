@@ -26,7 +26,7 @@ in English and French. Start the server with `DND_PF2=1` to offer it when a tabl
 follows a script (recorded voices); the map, the figurines, the 3D dice, the fog, the light and the trap are the real table's.
 Install it (below) to play with the real AI game master. Also in French: **[jouer la démo en français](https://hal-xp.github.io/halxp-voice-gamemaster/play/?lang=fr)**.
 
-🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: [0.10.0](https://github.com/HAL-XP/halxp-voice-gamemaster/releases/tag/v0.10.0): Pathfinder Second Edition as a beta next to the fifth edition, with a guided character creation, level-ups and five adventures, in English and French).
+🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: [0.11.0](https://github.com/HAL-XP/halxp-voice-gamemaster/releases/tag/v0.11.0): a guided character creation that keeps every number within a level-1 sheet, your own backgrounds, « Ready? » before a game starts, the game master's model as a setting with what it costs, a cinematic camera).
 
 💬 **Questions, ideas, play reports**: [Discussions](https://github.com/HAL-XP/halxp-voice-gamemaster/discussions). Bugs go in Issues.
 

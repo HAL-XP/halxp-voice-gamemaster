@@ -22,6 +22,7 @@ BRAIN_CWD = ROOT / "runtime" / "brain_cwd"  # neutral directory: no project CLAU
 class ClaudeCli:
     """One persistent headless Claude Code session, streamed. It keeps the conversation itself, and caches the instructions."""
     name = "claude-cli"
+    provider = "anthropic"
 
     def __init__(self, model: str, extra: list[str] | None = None, env: dict[str, str] | None = None):
         self.model, self.extra, self.env = model, list(extra or []), dict(env or {})
@@ -160,6 +161,7 @@ class AnthropicApi:
     turn pays full price only for what is new.
     """
     name = "anthropic-api"
+    provider = "anthropic"
     MODELS = {"opus": "claude-opus-5-5", "sonnet": "claude-sonnet-5-5", "haiku": "claude-haiku-5-5"}
     # Dollars per million tokens (input, output, cache read), first-party API, as listed on 2026-11-03. Cache writes: 1.25 x input (5 min), 2 x input (1 h).
     PRICES = {"claude-opus-5-5": (4.0, 20.0, 0.20), "claude-sonnet-5-5": (2.0, 10.0, 0.10), "claude-haiku-5-5": (0.10, 0.50, 0.01)}
@@ -170,6 +172,11 @@ class AnthropicApi:
         extra = list(extra or [])
         self.effort = extra[extra.index("--effort") + 1] if "--effort" in extra[:-1] else None
         self.client, self.system, self.messages, self.cost = None, "", [], 0.0
+
+    @staticmethod
+    def ready() -> bool:
+        """Its key is there: a model of this engine can be offered even on a server whose own engine is another (server/models.py)."""
+        return bool(_secret("DND_ANTHROPIC_API_KEY"))
 
     @staticmethod
     def _client():
@@ -264,9 +271,10 @@ ENGINES = {e.name: e for e in (ClaudeCli, Script, AnthropicApi)}
 DEFAULT = "claude-cli"
 
 
-def named(engine: str | None = None):
-    """The engine class a table uses: DND_ENGINE, else the name given (data/config.json "engine", or the older "moteur"), else the subscription."""
-    name = os.environ.get("DND_ENGINE") or engine or DEFAULT
+def named(engine: str | None = None, exact: bool = False):
+    """The engine class a table uses: DND_ENGINE, else the name given (data/config.json "engine", or the older "moteur"), else the subscription.
+    exact: the name given wins over DND_ENGINE (a model of another provider than the server's engine, server/models.py)."""
+    name = (engine if exact and engine else None) or os.environ.get("DND_ENGINE") or engine or DEFAULT
     if name not in ENGINES:
         raise ValueError(f"moteur inconnu : {name!r}. Moteurs connus : {', '.join(ENGINES)}")
     return ENGINES[name]

@@ -173,7 +173,8 @@ def strip_tags(text: str) -> str:
     return re.sub(r"\s{2,}", " ", TAG.sub("", text)).strip()
 
 
-EXPRESSIVE = "eleven_v3"          # the ElevenLabs model that acts the tags
+EXPRESSIVE = "eleven_v3"          # the model that acts the tags when the table's own model cannot (Flash, Multilingual v2)
+ACTS = ("eleven_v3", "eleven_v4")          # models that act the tags themselves: v4 and v4 Turbo play every line, acted or not (Alex, 13 Dec 2026)
 
 
 def acts_tags(voices: dict, engine: str, speaker: str = "MJ", choices: dict | None = None) -> bool:
@@ -220,7 +221,7 @@ async def _eleven(text: str, voice: dict, out: Path, model: str, lang: str = "fr
         body["language_code"] = lang
     if voice.get("settings"):
         body["voice_settings"] = voice["settings"]
-    if before and model != EXPRESSIVE:          # the line before, for the tone to carry on (v3 does not take it)
+    if before and not model.startswith("eleven_v3"):          # the line before, for the tone to carry on (v3 does not take it)
         body["previous_text"] = before
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{voice['voice']}?output_format=mp3_44100_128"
     async with _gate(), httpx.AsyncClient(timeout=60) as client:
@@ -281,13 +282,15 @@ async def synth(text: str, speaker: str = "MJ", voice: dict | None = None, chose
     tagged = acts_tags(voices, engine, speaker, choices) and bool(TAG.search(text))
     if not tagged:
         text = strip_tags(text)
-    if tagged:          # v3 takes only three stabilities
+    steady = voices["eleven"].get("model", "eleven_flash_v2_5") if engine == "eleven" else None
+    acted = steady if steady and steady.startswith(ACTS) else EXPRESSIVE          # v4 Turbo acts the tags itself: one model, one voice, half v3's price
+    if tagged and acted.startswith("eleven_v3"):          # v3 takes only three stabilities
         st = dict(voice.get("settings", {}))
         if "stability" in st:
             st["stability"] = min((0.0, 0.5, 1.0), key=lambda x: abs(x - float(st["stability"])))
         voice = {**voice, "settings": st} if st else voice
-    before = strip_tags(clean(before))[-300:] if before and engine == "eleven" and not tagged else None
-    model = EXPRESSIVE if tagged else voices["eleven"].get("model", "eleven_flash_v2_5") if engine == "eleven" else None
+    model = acted if tagged else steady
+    before = strip_tags(clean(before))[-300:] if before and engine == "eleven" and not (model or "").startswith("eleven_v3") else None
     # the model is in the key: after a change of model a line kept from the old one would sound like another narrator (Alex, 4 Dec 2026)
     key = hashlib.sha1(json.dumps([engine, voice["voice"], voice.get("rate"), voice.get("pitch"), text] + ([voice["settings"]] if voice.get("settings") else [])
                                   + ([before] if before else [])

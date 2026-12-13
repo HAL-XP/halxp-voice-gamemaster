@@ -29,6 +29,7 @@ try:          # Pathfinder: a copy may leave it out (the server runs without it)
     from .pf2 import balance as pf2_balance, bestiary as pf2_bestiary, lang as pf2_lang, prompt as pf2_prompt, rules as pf2_rules
 except ImportError:
     pf2_balance = pf2_bestiary = pf2_lang = pf2_prompt = pf2_rules = None
+from . import models
 from . import bastion, bastion_map, floorgrid, opportunity, names, accounts, backup, balance, content, engines, rules, shove, studio, tables, traps, treasure, tts
 from .brain import Brain, ask as brain_ask
 from .lights import Lights, RELAY
@@ -38,6 +39,7 @@ from .monsters import Bestiary
 from .tactical import Board, _key as token_key
 from .world import World
 from .meta import Meta
+from .spend import Ledger
 
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
@@ -116,6 +118,10 @@ class Table:
         self.campaigns = Campaigns(self.char_dir.parent / "campaigns")      # the table's own data, next to its character sheets
         self.meta = Meta(DATA / "meta_terres.json", self.char_dir.parent / "monde_meta.json")          # the two Dormants under all its games (DND-y6m)
         self.meta_on = False
+        self.gathering: dict | None = None          # a game asked for, waiting for every screen to say it is ready (Alex, 13 Dec 2026)
+        self.spend = Ledger((folder or self.char_dir.parent) / "depenses.json")          # what the GM's model cost: tonight, this month, in all (Settings)
+        self.cost_seen = 0.0                                           # the session's cost already counted
+        self.choice_file = (folder or self.char_dir.parent) / "choix_mj.json"          # the GM's model chosen in Settings, for the next game
         self.campaign: dict | None = None                              # the campaign being played, None for a one-off game
         self.history: list[dict] = []                                  # what was said this game, for a screen that arrives or reloads
 
@@ -127,7 +133,43 @@ class Table:
             cfg = {}
         if os.environ.get("DND_LANGUAGE"):                                       # a test table in another language
             cfg["language"] = os.environ["DND_LANGUAGE"]
-        return {**cfg, **{k: v for k, v in self.settings.items() if k in ("model", "engine", "effort", "archivist", "language") and v}}
+        if os.environ.get("DND_MODEL"):                                          # the GM's model on this server (online: sonnet, Alex 11 Dec 2026); a table's own choice still wins
+            cfg["model"] = os.environ["DND_MODEL"]
+        cfg = {**cfg, **{k: v for k, v in self.settings.items() if k in ("model", "engine", "effort", "archivist", "language") and v}}
+        chosen = self.chosen_model()
+        return {**cfg, "model": chosen} if chosen else cfg
+
+    def chosen_model(self) -> str | None:
+        """The model picked in Settings for this table (choix_mj.json), if it is still in the catalog."""
+        try:
+            got = json.loads(self.choice_file.read_text(encoding="utf-8")).get("model")
+        except (OSError, ValueError, AttributeError):
+            return None
+        return got if models.known(got) else None
+
+    def engine_for(self, cfg: dict) -> tuple[str, bool]:
+        """The engine that plays the configured model, and whether it was picked for that model over the server's own."""
+        own = engines.named(cfg.get("engine")).name
+        chosen = models.engine_for(cfg.get("model", "opus"), own, engines.ENGINES)
+        return chosen, chosen != own
+
+    def count_cost(self, session_usd: float) -> None:
+        """The turn's cost into the table's ledger: the engines give what the session has cost so far (a session started again counts from 0)."""
+        try:
+            session_usd = float(session_usd)
+        except (TypeError, ValueError):
+            return
+        turn = session_usd - self.cost_seen if session_usd >= self.cost_seen else session_usd
+        self.cost_seen = session_usd
+        brain = self.brain
+        engine = engines.named(brain.engine if brain else None, getattr(brain, "exact", False)).name
+        self.spend.add(turn, brain.model if brain else "?", billed=engine == "anthropic-api")
+
+    def spending(self) -> dict:
+        """What Settings shows: the ledger, the model and whether it is billed."""
+        cfg = self.config()
+        engine = self.engine_for(cfg)[0]
+        return {**self.spend.summary(), "modele": (self.brain.model if self.brain else None) or cfg.get("model", "opus"), "facture": engine == "anthropic-api"}
 
     def world_view(self) -> dict | None:
         """What the screens draw of the world map, with the omens the party has seen when the Dormants are in play."""
@@ -188,6 +230,77 @@ class Table:
             except Exception:
                 self.clients.discard(ws)
 
+    def players_here(self) -> list[tuple]:
+        """The screens of players at the table now: not the shared screen, not a spectator, not the projector view."""
+        return [(w, d) for w, d in self.devices.items() if w in self.clients and d.get("role") not in ("ecran", "spectateur")
+                and not str(d.get("id", "")).endswith(":projecteur")]
+
+    async def gather(self, ws, adventure_id: str, campaign_id: str = "", campaign_name: str = "") -> None:
+        """« Start » or « Take the campaign up again » on one screen: every screen of the table shows « Ready? », each player's own
+        character already ticked, and the narrator starts when all who play are ready, or when the one who asked starts without waiting
+        (Alex, 13 Dec 2026: « que tout le monde soit prêt avant que le narrateur commence à parler »; « reprendre la campagne, ça va le
+        lancer chez tout le monde »). A table with one screen of players starts at once."""
+        if self.state.get("started") or self.gathering:
+            return
+        me = self.devices.get(ws, {})
+        self.gathering = {"adventure": adventure_id, "campaign": campaign_id, "campaign_name": campaign_name, "by": me.get("id", ""), "ready": {me.get("id", "")}}
+        await self.auto_seat(campaign_id)
+        if not accounts.ON or len(self.players_here()) <= 1:          # the home wifi starts as before; one screen of players: nobody to wait for
+            return await self.gather_go()
+        await self.gather_news()
+
+    async def auto_seat(self, campaign_id: str) -> None:
+        """Online, a player's screen with nothing ticked gets that player's own characters of this table (those of the campaign's last
+        session when it has some), so nobody has to tick before a campaign goes on."""
+        if not accounts.ON:
+            return
+        rules = adventure_system((self.gathering or {}).get("adventure", "")) if (self.gathering or {}).get("adventure") else getattr(self, "systeme", "dnd5")
+        sheets = [s for s in (json.loads(p.read_text(encoding="utf-8")) for p in sorted(self.char_dir.glob("*.json"))) if system_of(s) == rules]
+        last = (self.campaigns.load(campaign_id) or {}).get("seances") or [] if campaign_id else []
+        party = set(((last[-1] if last else {}).get("etat_fin") or {}).get("joueurs") or []) if last and isinstance(last[-1].get("etat_fin"), dict) else set()
+        taken = {n for w, d in self.players_here() for n in d.get("seat", [])}
+        asker = next((d for w, d in self.players_here() if d.get("id") == (self.gathering or {}).get("by")), None)
+        order = sorted(self.players_here(), key=lambda wd: wd[1] is not asker)          # the one who asked first: his characters on his own screen
+        served = {d.get("account") for w, d in self.players_here() if d.get("seat")}          # an account already seated somewhere
+        for w, d in order:
+            if d.get("seat") or not d.get("account") or d.get("account") in served:
+                continue          # one screen per account: a second tab or device of the same player only watches (Alex, 13 Dec 2026, stuck on « Ready? »)
+            served.add(d["account"])
+            own = [s["nom"] for s in sheets if s.get("compte") == d["account"] and s.get("nom") and s["nom"] not in taken]
+            mine = [n for n in own if n in party] or own
+            if mine:
+                d["seat"] = mine[:3]
+                taken |= set(d["seat"])
+                try:
+                    await w.send_json({"type": "seat", "given": d["seat"]})
+                except Exception:
+                    self.clients.discard(w)
+        await self.presence()
+
+    async def gather_news(self) -> None:
+        """Who is ready, to every screen; everybody who plays ready: the game starts."""
+        g = self.gathering
+        if not g:
+            return
+        roster = [{"id": d.get("id", ""), "noms": d.get("seat", []), "pret": d.get("id", "") in g["ready"]} for w, d in self.players_here()]
+        playing = [r for r in roster if r["noms"]]
+        if playing and all(r["pret"] for r in playing):
+            return await self.gather_go()
+        name = g["campaign_name"] or ((self.campaigns.load(g["campaign"]) or {}).get("nom", "") if g["campaign"] else "")
+        await self.send({"type": "gather", "adventure": g["adventure"], "campaign": g["campaign"], "campaign_name": name, "by": g["by"], "roster": roster}, log=False)
+
+    async def gather_go(self) -> None:
+        g, self.gathering = self.gathering, None
+        if not g:
+            return
+        await self.send({"type": "gather", "done": True}, log=False)
+        await self.start(g["adventure"], g["campaign"], g["campaign_name"])
+
+    async def gather_cancel(self) -> None:
+        if self.gathering:
+            self.gathering = None
+            await self.send({"type": "gather", "cancel": True}, log=False)
+
     def party(self) -> list[dict]:
         """The characters of the game: those ticked on the screens when the game starts, so that a player who is not there tonight
         does not play (all the sheets if nobody ticked anything)."""
@@ -204,6 +317,9 @@ class Table:
         if self.pf2:          # Pathfinder: the D&D prompt with its own sections laid over (server/pf2/prompt.py)
             base = pf2_prompt.merge(base, (ROOT / "prompts" / "gm_system_pf2.md").read_text(encoding="utf-8"))
         parts = [base]
+        own = models.prompt(self.config().get("model", "opus"))          # what this model tends to get wrong at a spoken table (prompts/models/)
+        if own:
+            parts.append(own)
         adv = adventure_path(adventure_id, self.lang)
         if adv.exists():
             parts.append("# AVENTURE (secret du MJ, ne jamais lire tel quel aux joueurs)\n\n" + adv.read_text(encoding="utf-8"))
@@ -263,6 +379,10 @@ class Table:
         return "\n\n".join(parts)
 
     async def start(self, adventure_id: str, campaign_id: str = "", campaign_name: str = "") -> None:
+        if accounts.ON and not any(d.get("seat") for w, d in self.devices.items() if w in self.clients):
+            # online nobody ticked who plays: never every sheet of the table (Alex, 13 Dec 2026: « il a ajouté tous les personnages possibles, Golgoth inclus »)
+            await self.send({"type": "error", "key": "server.nobody_seated", "text": "Personne n'est coché : sur chaque écran, cochez d'abord qui y joue, puis lancez la partie."}, log=False)
+            return
         self.cast = None
         if self.brain:
             await self.brain.stop()
@@ -285,10 +405,14 @@ class Table:
         self.meta_on = self.meta.applies(adventure_id)
         if self.meta_on:
             self.meta.load()
-        self.brain = Brain(self.system_prompt(adventure_id), model=cfg.get("model", "opus"), engine=cfg.get("engine"))
+        engine, exact = self.engine_for(cfg)
+        self.brain = Brain(self.system_prompt(adventure_id), model=cfg.get("model", "opus"), engine=engine if exact else cfg.get("engine"))
+        self.brain.exact = exact
+        self.cost_seen = 0.0
         if cfg.get("effort"):
             self.brain.extra = ["--effort", cfg["effort"]]
-        journals = self.folder / "journaux" if self.folder else RUNTIME / "sessions"
+        # a test table keeps its journals to itself (DND_JOURNALS): runtime/sessions is the family's, copied online by tools/cloud_sync.py
+        journals = self.folder / "journaux" if self.folder else Path(os.environ["DND_JOURNALS"]) if os.environ.get("DND_JOURNALS") else RUNTIME / "sessions"
         journals.mkdir(parents=True, exist_ok=True)
         self.log_file = journals / f"{dt.datetime.now():%Y%m%d-%H%M%S}.jsonl"
         self.history = []
@@ -327,13 +451,13 @@ class Table:
     @staticmethod
     def too_long(spoken: list[str], new_scene: bool = False) -> str:
         """A reply that ran long (Alex, 3 Dec 2026: "le MJ est parfois trop descriptif et ça lasse"; tonight one reply in ten passed 90
-        words): the GM hears it with the next message. One to five lines, about eighty words; a new place may take six lines."""
+        words): the GM hears it with the next message. One to five lines, sixty words at most; a new place may take six lines and ninety words."""
         lines, words = len(spoken), sum(len(str(t).split()) for t in spoken)
-        top_lines, top_words = (6, 110) if new_scene else (5, 80)
+        top_lines, top_words = (6, 90) if new_scene else (5, 60)          # 60 words (Alex, 11 Dec 2026: Sonnet's replies ran 40 % longer than Opus's)
         if lines <= top_lines and words <= top_words:
             return ""
         return (f"pour toi seul : ta dernière réponse faisait {lines} lignes et {words} mots, c'est trop long à écouter. Reviens à une à cinq "
-                "lignes courtes : l'essentiel, puis la question aux joueurs. Pas de récapitulatif, pas de décor déjà décrit.")
+                "lignes courtes, soixante mots au plus : l'essentiel, puis la question aux joueurs. Pas de récapitulatif, pas de décor déjà décrit.")
 
     @staticmethod
     def roll_name(jet) -> str:
@@ -1057,6 +1181,7 @@ class Table:
 
     async def reset(self) -> None:
         """End the game in progress and bring every screen back to the start panel."""
+        self.gathering = None
         try:
             self.record_played()
         except Exception:          # never stand in the way of ending a game
@@ -1272,6 +1397,8 @@ class Table:
                     await self.send({"type": "error", "text": ev["text"], **({"key": ev["key"]} if ev.get("key") else {})})
                 elif kind == "end" and ev.get("cost_usd") is not None:
                     await self.send({"type": "meter", "cost_usd": ev["cost_usd"]})
+                    self.count_cost(ev["cost_usd"])
+                    await self.send({"type": "spend", **self.spending()}, log=False)
             await self.send({"type": "thinking", "on": False})
             self.length_note = self.too_long(spoken, self.board.place != place_was)
             if pending:
@@ -1383,8 +1510,19 @@ async def lifespan(_app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 
 
+@app.middleware("http")
+async def fresh_code(request: Request, call_next):
+    """The screens' code and styles are checked again at each load (an unchanged file costs a 304): a phone that kept yesterday's style
+    sheet with today's script drew the « Ready? » card nowhere (Alex, 13 Dec 2026, « ça fait juste griser le bouton »)."""
+    response = await call_next(request)
+    path = request.url.path
+    if "/static/" in path and path.rsplit(".", 1)[-1] in ("js", "css", "html", "json") and "cache-control" not in response.headers:
+        response.headers["Cache-Control"] = "no-cache"
+    return response
+
+
 OPEN = ("/api/health", "/api/me", "/api/mentions")          # what a stranger may ask of a server that has accounts
-ACCOUNT_WIDE = ("/api/tables", "/api/mes-personnages", "/api/systems")          # asked of the server by a signed-in account, about all its tables
+ACCOUNT_WIDE = ("/api/tables", "/api/mes-personnages", "/api/systems", "/api/atelier")          # asked of the server by a signed-in account, about all its tables
 
 
 async def who_asks(request: Request, call_next):
@@ -1653,7 +1791,9 @@ async def health():
     return {"ok": True, "stt_ready": SCRIBE or _whisper is not None, "started": table.state.get("started", False), "brain": bool(table.brain and table.brain.alive),
             "trial": bool(os.environ.get("DND_ESSAI")), "lamp": {"available": table.lights.enabled, "active": not table.lights.paused},
             "language": table.lang, "edit": "free" if names.edit_free() else "locked", "content": "srd" if table.free else "books", "engine": engines.named(table.config().get("engine")).name,
-            "table": table.id, "name": table.settings.get("name", ""), "tables": tables.MULTI, "accounts": accounts.ON}
+            "table": table.id, "name": table.settings.get("name", ""), "tables": tables.MULTI, "accounts": accounts.ON,
+            "atelier": bool(table.settings.get("atelier")),
+            "rassemblement": [{"noms": d.get("seat", []), "pret": d.get("id", "") in table.gathering["ready"]} for w, d in table.players_here()] if table.gathering else None}
 
 
 @app.get("/static/{name}.json")
@@ -1693,7 +1833,33 @@ async def list_tables(request: Request):
         return registry.list()
     account = request.state.account
     mine = people.tables_of(account)
-    return [dict(t, role=mine.get(t["id"], "super_admin")) for t in registry.list() if t["id"] in mine or account["role"] == "super_admin"]
+    return [dict(t, role=mine.get(t["id"], "super_admin")) for t in registry.list() if not t.get("atelier") and (t["id"] in mine or account["role"] == "super_admin")]
+
+
+@app.post("/api/atelier")
+async def workshop(body: dict, request: Request):
+    """One's own workshop for these rules, made the first time: a character is created there, without joining any table (Alex, 13 Dec
+    2026: « quand quelqu'un se logue online, il faut qu'il puisse créer ses personnages sans avoir à rentrer dans une table »). It is a
+    table of its own that nobody plays at and no list shows; its characters are the account's, brought to a table from the lobby."""
+    account = getattr(request.state, "account", None) if accounts.ON else None
+    if not tables.MULTI or not account:
+        raise HTTPException(404)
+    wanted = str(body.get("rules") or "srd")
+    systeme = "pf2" if wanted == "pf2" else None
+    rules = "srd" if systeme else names.RULES.get(wanted, wanted)
+    if rules not in ("srd", "books"):
+        raise HTTPException(400, "règles inconnues")
+    plays_books = any((registry.settings(t) or {}).get("rules") == "books" for t in people.tables_of(account))          # a player of a table with the books
+    if rules == "books" and not names.has_books(account["packs"]) and not plays_books:
+        raise HTTPException(403, "ces règles ne sont pas ouvertes à votre compte")
+    if systeme and not os.environ.get("DND_PF2"):
+        raise HTTPException(400, "Pathfinder n'est pas encore ouvert sur ce serveur")
+    for t in registry.list():
+        if t.get("atelier") == account["id"] and t.get("rules", "srd") == rules and t.get("systeme") == systeme:
+            return {"id": t["id"]}
+    made = registry.create(f"Atelier de {account.get('nom') or 'joueur'}"[:60], rules, systeme=systeme, atelier=account["id"])
+    people.join(made["id"], account["id"], "maitre")
+    return {"id": made["id"]}
 
 
 @app.post("/api/tables")
@@ -1856,6 +2022,7 @@ async def my_characters_everywhere(request: Request):
         raise HTTPException(401)
     mine = people.tables_of(account)
     names_of = {t["id"]: t["name"] for t in registry.list()}
+    workshops = {t["id"] for t in registry.list() if t.get("atelier")}
     out: dict[str, dict] = {}
     for tid, role in mine.items():
         live = registry.live.get(tid)
@@ -1872,7 +2039,8 @@ async def my_characters_everywhere(request: Request):
                                      "systeme": sheet.get("systeme") or "dnd5", "portrait": sheet.get("portrait", ""), "a_moi": owned,
                                      "pour": "" if owned else str(sheet.get("compte_email") or ""), "tables": []})
             playing = bool(live and live.state.get("started") and sheet.get("nom") in {s.get("nom") for s in live.party()})
-            c["tables"].append({"id": tid, "nom": names_of.get(tid, tid), "campagne": campaign_with(registry.home / tid, sheet.get("nom", "")), "en_partie": playing})
+            c["tables"].append({"id": tid, "nom": names_of.get(tid, tid), "campagne": campaign_with(registry.home / tid, sheet.get("nom", "")), "en_partie": playing,
+                                "atelier": tid in workshops})
     return sorted(out.values(), key=lambda c: c["nom"].lower())
 
 
@@ -2074,6 +2242,38 @@ def adventure_system(adventure_id: str) -> str:
         return "dnd5"
 
 
+@app.get("/api/spend")
+async def spend():
+    """What the game master's model has cost this table: tonight, this month, since the start (Settings)."""
+    return table.spending()
+
+
+@app.get("/api/gm-model")
+async def gm_model(request: Request):
+    """The GM's model for this table, the ones it may pick, and whether this screen may change it (Settings)."""
+    cfg = table.config()
+    own = engines.named(cfg.get("engine")).name
+    playing = (table.brain.model if table.brain and table.brain.alive else None)
+    return {"model": cfg.get("model", "opus"), "playing": playing,
+            "offered": models.offered(own, engines.ENGINES, lambda e: e in engines.ENGINES and getattr(engines.ENGINES[e], "ready", lambda: False)()),
+            "may_change": not accounts.ON or getattr(request.state, "role", "") in ("maitre", "super_admin")}
+
+
+@app.post("/api/gm-model")
+async def gm_model_set(request: Request):
+    """Pick the GM's model for this table: it plays from the next game (a game going on keeps its model and its conversation)."""
+    if accounts.ON and getattr(request.state, "role", "") not in ("maitre", "super_admin"):
+        raise HTTPException(403, {"key": "master", "text": "réservé au maître de table"})
+    body = await request.json()
+    entry = models.known(str(body.get("model") or ""))
+    if entry is None:
+        raise HTTPException(400, {"key": "gm_model.unknown", "text": "modèle inconnu"})
+    table.choice_file.parent.mkdir(parents=True, exist_ok=True)
+    table.choice_file.write_text(json.dumps({"model": entry["id"]}) + "\n", encoding="utf-8")
+    await table.send({"type": "gm_model", "model": entry["id"]}, log=False)
+    return await gm_model(request)
+
+
 @app.get("/api/systems")
 async def systems():
     """The rules a screen may choose: Pathfinder is playable only on a table started with DND_PF2=1 (the trial and test tables) until
@@ -2168,6 +2368,45 @@ async def story_help(ask: dict):
     story = out.get("histoire")
     return {"dire": str(out.get("dire") or "")[:1500], "propositions": [str(x)[:200] for x in (out.get("propositions") or []) if x][:4] if not story else [],
             "histoire": str(story)[:3000] if story else None}
+
+
+SKILL_NAMES = ("Acrobaties", "Arcanes", "Athlétisme", "Discrétion", "Dressage", "Escamotage", "Histoire", "Intimidation", "Investigation", "Médecine",
+               "Nature", "Perception", "Perspicacité", "Persuasion", "Religion", "Représentation", "Survie", "Tromperie")          # the sheets' skills (web/app.js SKILL_AB)
+
+
+@app.post("/api/historique-perso")
+async def own_background(ask: dict):
+    """A background of one's own (Alex, 13 Dec 2026: « créer un historique custom, peut-être avec même un assistant »), as the SRD's
+    « Creating a Background » builds one: three abilities, one Origin feat, two skills, one tool, 50 gp of gear. The player says in a
+    sentence what the character did before; the model proposes the name and the choices, and only names from the table's own lists come
+    back (the page lets the player change any of them)."""
+    texte = str(ask.get("texte") or "").strip()[:600]
+    if not texte:
+        raise HTTPException(400, "décrivez l'historique en une phrase")
+    lists = ask.get("listes") if isinstance(ask.get("listes"), dict) else {}
+    feats = [str(x) for x in lists.get("dons") or []][:40]
+    tools = [str(x) for x in lists.get("outils") or []][:80]
+    skills = list(SKILL_NAMES)
+    prompt = ("Tu aides un joueur de D&D (règles 2024) à créer un historique sur mesure, selon la méthode du SRD : trois caractéristiques "
+              "en rapport avec le passé du personnage (FOR ou DEX pour un passé physique, CON pour l'endurance, INT ou SAG pour l'esprit, CHA pour "
+              "le contact), un don d'origine, deux compétences, un outil. Réponds uniquement par un objet JSON : "
+              '{"nom": "nom court de l\'historique", "resume": "une phrase à la deuxième personne", "caracteristiques": ["XXX","XXX","XXX"], '
+              '"don": "...", "competences": ["...","..."], "outil": "..."}. '
+              f"Caractéristiques : FOR DEX CON INT SAG CHA. Dons possibles : {', '.join(feats)}. Compétences possibles : {', '.join(skills)}. "
+              f"Outils possibles : {', '.join(tools)}. N'utilise que ces noms, exactement.")
+    cfg = table.config()
+    answer = await brain_ask(prompt, f"Classe du personnage : {str(ask.get('classe') or '?')[:40]}. Son passé : {texte}", model=cfg.get("assistant", "sonnet"), timeout=60)
+    m = re.search(r"\{.*\}", answer or "", re.S)
+    try:
+        out = json.loads(m.group(0)) if m else {}
+    except ValueError:
+        out = {}
+    if not isinstance(out, dict) or not out.get("nom"):
+        raise HTTPException(502, "l'assistant n'a pas répondu")
+    abil = [a for a in dict.fromkeys(str(x).upper()[:3] for x in out.get("caracteristiques") or []) if a in ("FOR", "DEX", "CON", "INT", "SAG", "CHA")][:3]
+    return {"nom": str(out.get("nom"))[:40], "resume": str(out.get("resume") or "")[:300], "caracteristiques": abil,
+            "don": next((f for f in feats if f == out.get("don")), None), "competences": [x for x in dict.fromkeys(out.get("competences") or []) if x in skills][:2],
+            "outil": next((x for x in tools if x == out.get("outil")), None)}
 
 
 # ---- the floor of a map's painting (DND-9j9): the calibration page web/calage.html, on the trial and test tables only ----------------
@@ -2956,7 +3195,7 @@ async def lights_relay(ws: WebSocket):
 
 @app.websocket("/ws")
 async def ws_endpoint(ws: WebSocket):
-    role = ""
+    role, account = "", None
     if accounts.ON:          # a screen is let in by its account: a member of the table, or the server's owner for the server's own table
         account = people.who(ws.cookies.get(accounts.COOKIE))
         role = (people.role(table.id, account) if table.id else ("super_admin" if account and account["role"] == "super_admin" else "")) if account else ""
@@ -2997,14 +3236,28 @@ async def ws_endpoint(ws: WebSocket):
                 if taken & set(seat):
                     await ws.send_json({"type": "seat", "refused": sorted(taken & set(seat))})
                     seat = [n for n in seat if n not in taken]
-                table.devices[ws] = {"sound": bool(msg.get("sound")), "seat": seat, "id": screen}
+                table.devices[ws] = {"sound": bool(msg.get("sound")), "seat": seat, "id": screen, "role": role, "account": (account or {}).get("id")}
                 await table.presence()
+                if table.gathering:          # a screen arriving or ticking during « Ready? »: it is in the list
+                    await table.gather_news()
                 for name in seat:          # sitting down during a game with a character not in it: it joins
                     if table.state.get("started") and table.cast and name not in table.cast:
                         asyncio.create_task(table.join(name))
             elif kind == "leave":
                 mine = table.devices.get(ws, {}).get("seat", [])
                 asyncio.create_task(table.leave([str(n)[:40] for n in msg.get("noms") or [] if str(n) in mine]))
+            elif kind == "gather" and not table.settings.get("atelier"):
+                asyncio.create_task(table.gather(ws, str(msg.get("adventure", "")), str(msg.get("campaign") or ""), str(msg.get("campaign_name") or "")))
+            elif kind == "ready" and table.gathering:
+                me = table.devices.get(ws, {}).get("id", "")
+                (table.gathering["ready"].add if msg.get("on", True) else table.gathering["ready"].discard)(me)
+                await table.gather_news()
+            elif kind == "gather_go" and table.gathering:
+                await table.gather_go()
+            elif kind == "gather_cancel" and table.gathering:
+                await table.gather_cancel()
+            elif kind == "start" and table.settings.get("atelier"):          # a workshop makes characters; nobody plays there
+                await ws.send_json({"type": "error", "text": "Ici, on crée ses personnages : la partie se joue à une table."})
             elif kind == "start":
                 asyncio.create_task(table.start(str(msg.get("adventure", "")), str(msg.get("campaign") or ""), str(msg.get("campaign_name") or "")))
             elif kind == "end":
@@ -3121,6 +3374,8 @@ async def ws_endpoint(ws: WebSocket):
         table.clients.discard(ws)
         table.devices.pop(ws, None)
         await table.presence()
+        if table.gathering:
+            await table.gather_news()
 
 
 app.mount("/audio", StaticFiles(directory=ROOT / "audio"), name="audio")

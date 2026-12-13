@@ -70,11 +70,12 @@ class Brain:
         self.engine = engine                 # a name of engines.ENGINES; None: the table's default
         self.extra: list[str] = []           # options of the engine, set before the first turn
         self.env: dict[str, str] = {}
+        self.exact = False                   # the engine was chosen for the model (server/models.py): DND_ENGINE does not replace it
         self.backend = None
         self.lock = asyncio.Lock()
 
     async def start(self) -> None:
-        self.backend = engines.named(self.engine)(self.model, self.extra, self.env)
+        self.backend = engines.named(self.engine, self.exact)(self.model, self.extra, self.env)
         await self.backend.start(self.system_prompt)
 
     @property

@@ -2,6 +2,41 @@
 
 Newest first. Each entry is also a release on GitHub (Releases, on the right of the repository page).
 
+## 0.11.0 — 13 December 2026
+
+### Characters
+- **Guided character creation for the fifth edition**, in the order of a modern role-playing game: species (and its lineage),
+  class, background, abilities, skills, the class's level-1 choices, equipment, spells, name. Everything is worked out and kept
+  within a level-1 sheet: the 27-point buy (8 to 15) or the standard array, the background's +2/+1 or +1/+1/+1 on its three
+  abilities, 17 at most; the background's skills plus exactly the class's number from its list; cantrips and prepared spells as
+  the class gives. « Choose for me » for one step, « The rest for me » for all of it. Free tables get the SRD 5.2.1's 12 classes,
+  9 species and 4 backgrounds.
+- **Your own background**, by the SRD's rules for creating one: a name, three abilities (then +2/+1 or +1/+1/+1), an origin feat,
+  two skills, a tool and 50 gp. « Propose » fills it from one sentence describing it; everything stays editable.
+- **A workshop** (with accounts): a player makes and edits characters without joining a table.
+
+### Starting a game together (with accounts)
+- **« Ready? » before the narrator speaks**: starting or resuming a campaign asks every player first; each picks a character and
+  taps « I'm ready », and the game opens for all at once. One screen per account; « Start without waiting » for the late ones.
+- A game no longer starts with every character on the table when nobody has taken a seat.
+
+### The game master
+- **The model is a setting**: Sonnet or Opus (Settings → Game master), each with its own prompt, ready for other providers.
+  Opus stays the default; `DND_MODEL=sonnet` makes Sonnet the server's default: half Opus's price, and ahead of it in our blind
+  review of the same 40-turn game.
+- **What it costs, in Settings**: tonight, this month and in total, from the API's own counts.
+- Shorter replies (40-60 words out of a new scene); a creature's dice are never read out as numbers; a failed check reveals nothing.
+
+### The map and the voices
+- **A cinematic camera** on the shared screen (on by default, a box in Settings turns it off): in a fight the map moves in on the
+  creature whose turn it is and the nearest one it faces, eases back when the fight ends, and shakes on a natural 20 or a natural 1.
+  Never on a phone, never while a player aims or has a hand on the map.
+- **Voices on ElevenLabs v4 Turbo everywhere**, the acted lines included.
+
+### Running a table
+- The screens' code and styles are checked again at every load: a phone no longer mixes yesterday's styles with today's script.
+- `tools/cloud_push.sh` refuses to update a server while a game or a « Ready? » is going on (`FORCE=1` to pass).
+
 ## 0.10.0 — 11 December 2026
 
 ### Pathfinder Second Edition (beta, opt-in)

@@ -1,0 +1,1560 @@
+{
+ "correspondance_competences": {
+  "Intuition": "Perspicacité"
+ },
+ "point_buy": {
+  "budget": 27,
+  "min": 8,
+  "max": 15,
+  "cost": {
+   "8": 0,
+   "9": 1,
+   "10": 2,
+   "11": 3,
+   "12": 4,
+   "13": 5,
+   "14": 7,
+   "15": 9
+  },
+  "source": "SRD 5.2.1 l. 2354-2381"
+ },
+ "standard_array": [
+  15,
+  14,
+  13,
+  12,
+  10,
+  8
+ ],
+ "max_level1": 17,
+ "max_absolu": 20,
+ "background_bonus": "L'historique nomme trois caractéristiques : augmenter l'une de 2 et une autre de 1, ou augmenter chacune des trois de 1. Aucune ne peut dépasser 20. (SRD 5.2.1 l. 2484-2488)",
+ "langues": {
+  "connues": "Commun et deux langues standard au choix (SRD 5.2.1 l. 2279-2283)",
+  "standard": [
+   "Commun",
+   "Langue des signes commune",
+   "Draconique",
+   "Nain",
+   "Elfique",
+   "Géant",
+   "Gnome",
+   "Gobelin",
+   "Halfelin",
+   "Orc"
+  ],
+  "rares": [
+   "Abyssal",
+   "Céleste",
+   "Profond",
+   "Druidique",
+   "Infernal",
+   "Primordial",
+   "Sylvestre",
+   "Argot des voleurs",
+   "Commun des profondeurs"
+  ]
+ },
+ "note": "Le libre seulement (System Reference Document 5.2.1, CC-BY-4.0) : les nombres de la création guidée pour les 12 classes, les 9 espèces et les 4 historiques du SRD, en nos propres mots. Fait par tools/build_creation_srd.py depuis la version complète.",
+ "classes": {
+  "Barbare": {
+   "competences": {
+    "nombre": 2,
+    "liste": [
+     "Dressage",
+     "Athlétisme",
+     "Intimidation",
+     "Nature",
+     "Perception",
+     "Survie"
+    ]
+   },
+   "armures": [
+    "Armures légères",
+    "Armures intermédiaires",
+    "Boucliers"
+   ],
+   "armes": "Armes courantes et armes de guerre",
+   "outils": "",
+   "equipement": {
+    "A": {
+     "objets": [
+      "Hache à deux mains",
+      "Hachette",
+      "Sac d'explorateur"
+     ],
+     "po": 15,
+     "quantites": {
+      "Hachette": 4
+     }
+    },
+    "B": {
+     "po": 75
+    }
+   },
+   "niveau1": {
+    "sorts_mineurs": 0,
+    "sorts_prepares": 0,
+    "emplacements": {},
+    "choix": [
+     {
+      "id": "bottes",
+      "nom": "Bottes d'arme",
+      "nombre": 2,
+      "options": "armes",
+      "filtre": "corps_a_corps"
+     }
+    ]
+   },
+   "caracteristique_principale": [
+    "FOR"
+   ],
+   "source": "SRD 5.2.1 l. 3528-3547, 3740",
+   "sous_classe_niveau": 3,
+   "repartition_conseillee": {
+    "FOR": 15,
+    "DEX": 13,
+    "CON": 14,
+    "INT": 10,
+    "SAG": 12,
+    "CHA": 8
+   }
+  },
+  "Barde": {
+   "competences": {
+    "nombre": 3,
+    "liste": [
+     "Acrobaties",
+     "Arcanes",
+     "Athlétisme",
+     "Discrétion",
+     "Dressage",
+     "Escamotage",
+     "Histoire",
+     "Intimidation",
+     "Investigation",
+     "Médecine",
+     "Nature",
+     "Perception",
+     "Perspicacité",
+     "Persuasion",
+     "Religion",
+     "Représentation",
+     "Survie",
+     "Tromperie"
+    ]
+   },
+   "armures": [
+    "Armures légères"
+   ],
+   "armes": "Armes courantes",
+   "outils": "Trois instruments de musique au choix",
+   "equipement": {
+    "A": {
+     "objets": [
+      "Armure de cuir",
+      "Dague",
+      "Sac d'artiste"
+     ],
+     "po": 19,
+     "quantites": {
+      "Dague": 2
+     },
+     "choix_objet": [
+      {
+       "nom": "Instrument de musique au choix",
+       "nombre": 1,
+       "options": [
+        "Cornemuse",
+        "Tambour",
+        "Tympanon",
+        "Flûte",
+        "Cor",
+        "Luth",
+        "Lyre",
+        "Flûte de Pan",
+        "Chalemie",
+        "Viole"
+       ]
+      }
+     ]
+    },
+    "B": {
+     "po": 90
+    }
+   },
+   "niveau1": {
+    "sorts_mineurs": 2,
+    "sorts_prepares": 4,
+    "emplacements": {
+     "1": 2
+    },
+    "choix": [
+     {
+      "id": "instruments",
+      "nom": "Instruments de musique maîtrisés",
+      "nombre": 3,
+      "options": [
+       "Cornemuse",
+       "Tambour",
+       "Tympanon",
+       "Flûte",
+       "Cor",
+       "Luth",
+       "Lyre",
+       "Flûte de Pan",
+       "Chalemie",
+       "Viole"
+      ]
+     }
+    ]
+   },
+   "caracteristique_principale": [
+    "CHA"
+   ],
+   "source": "SRD 5.2.1 l. 3916-3939, 4307-4330",
+   "sous_classe_niveau": 3,
+   "repartition_conseillee": {
+    "FOR": 8,
+    "DEX": 14,
+    "CON": 12,
+    "INT": 13,
+    "SAG": 10,
+    "CHA": 15
+   }
+  },
+  "Clerc": {
+   "competences": {
+    "nombre": 2,
+    "liste": [
+     "Histoire",
+     "Perspicacité",
+     "Médecine",
+     "Persuasion",
+     "Religion"
+    ]
+   },
+   "armures": [
+    "Armures légères",
+    "Armures intermédiaires",
+    "Boucliers"
+   ],
+   "armes": "Armes courantes",
+   "outils": "",
+   "equipement": {
+    "A": {
+     "objets": [
+      "Chemise de mailles",
+      "Bouclier",
+      "Masse d'armes",
+      "Sac d'ecclésiastique"
+     ],
+     "po": 7,
+     "choix_objet": [
+      {
+       "nom": "Symbole sacré au choix",
+       "nombre": 1,
+       "options": [
+        "Amulette",
+        "Emblème",
+        "Reliquaire"
+       ]
+      }
+     ]
+    },
+    "B": {
+     "po": 110
+    }
+   },
+   "niveau1": {
+    "sorts_mineurs": 3,
+    "sorts_prepares": 4,
+    "emplacements": {
+     "1": 2
+    },
+    "choix": [
+     {
+      "id": "ordre_divin",
+      "nom": "Ordre divin",
+      "nombre": 1,
+      "options": [
+       "Protecteur",
+       "Thaumaturge"
+      ],
+      "details": {
+       "Protecteur": "formation aux armes de guerre et aux armures lourdes",
+       "Thaumaturge": "un sort mineur de clerc en plus ; ajoute le modificateur de Sagesse aux tests d'Arcanes et de Religion"
+      }
+     }
+    ]
+   },
+   "caracteristique_principale": [
+    "SAG"
+   ],
+   "source": "SRD 5.2.1 l. 4921-4942, 4959, 5331-5341",
+   "sous_classe_niveau": 3,
+   "repartition_conseillee": {
+    "FOR": 14,
+    "DEX": 8,
+    "CON": 13,
+    "INT": 10,
+    "SAG": 15,
+    "CHA": 12
+   }
+  },
+  "Druide": {
+   "competences": {
+    "nombre": 2,
+    "liste": [
+     "Dressage",
+     "Arcanes",
+     "Perspicacité",
+     "Médecine",
+     "Nature",
+     "Perception",
+     "Religion",
+     "Survie"
+    ]
+   },
+   "armures": [
+    "Armures légères",
+    "Boucliers"
+   ],
+   "armes": "Armes courantes",
+   "outils": "Matériel d'herboriste",
+   "equipement": {
+    "A": {
+     "objets": [
+      "Armure de cuir",
+      "Bouclier",
+      "Serpe",
+      "Bâton en bois",
+      "Sac d'explorateur",
+      "Matériel d'herboriste"
+     ],
+     "po": 9
+    },
+    "B": {
+     "po": 50
+    }
+   },
+   "niveau1": {
+    "sorts_mineurs": 2,
+    "sorts_prepares": 4,
+    "emplacements": {
+     "1": 2
+    },
+    "choix": [
+     {
+      "id": "ordre_primitif",
+      "nom": "Ordre primitif",
+      "nombre": 1,
+      "options": [
+       "Gardien",
+       "Mage"
+      ],
+      "details": {
+       "Gardien": "formation aux armes de guerre et aux armures intermédiaires",
+       "Mage": "un sort mineur de druide en plus ; ajoute le modificateur de Sagesse aux tests d'Arcanes et de Nature"
+      }
+     }
+    ],
+    "acquis": [
+     "Druidique (langue secrète)",
+     "Sort toujours préparé : Communication avec les animaux"
+    ]
+   },
+   "caracteristique_principale": [
+    "SAG"
+   ],
+   "source": "SRD 5.2.1 l. 5894-5918, 6311-6332",
+   "sous_classe_niveau": 3,
+   "repartition_conseillee": {
+    "FOR": 8,
+    "DEX": 12,
+    "CON": 14,
+    "INT": 13,
+    "SAG": 15,
+    "CHA": 10
+   }
+  },
+  "Ensorceleur": {
+   "competences": {
+    "nombre": 2,
+    "liste": [
+     "Arcanes",
+     "Tromperie",
+     "Perspicacité",
+     "Intimidation",
+     "Persuasion",
+     "Religion"
+    ]
+   },
+   "armures": [],
+   "armes": "Armes courantes",
+   "outils": "",
+   "equipement": {
+    "A": {
+     "objets": [
+      "Lance",
+      "Dague",
+      "Cristal",
+      "Sac d'exploration souterraine"
+     ],
+     "po": 28,
+     "quantites": {
+      "Dague": 2
+     }
+    },
+    "B": {
+     "po": 50
+    }
+   },
+   "niveau1": {
+    "sorts_mineurs": 4,
+    "sorts_prepares": 2,
+    "emplacements": {
+     "1": 2
+    },
+    "choix": []
+   },
+   "caracteristique_principale": [
+    "CHA"
+   ],
+   "source": "SRD 5.2.1 l. 9407-9427, 9444",
+   "sous_classe_niveau": 3,
+   "repartition_conseillee": {
+    "FOR": 10,
+    "DEX": 13,
+    "CON": 14,
+    "INT": 8,
+    "SAG": 12,
+    "CHA": 15
+   }
+  },
+  "Guerrier": {
+   "competences": {
+    "nombre": 2,
+    "liste": [
+     "Acrobaties",
+     "Dressage",
+     "Athlétisme",
+     "Histoire",
+     "Perspicacité",
+     "Intimidation",
+     "Persuasion",
+     "Perception",
+     "Survie"
+    ]
+   },
+   "armures": [
+    "Armures légères",
+    "Armures intermédiaires",
+    "Armures lourdes",
+    "Boucliers"
+   ],
+   "armes": "Armes courantes et armes de guerre",
+   "outils": "",
+   "equipement": {
+    "A": {
+     "objets": [
+      "Cotte de mailles",
+      "Épée à deux mains",
+      "Fléau d'armes",
+      "Javeline",
+      "Sac d'exploration souterraine"
+     ],
+     "po": 4,
+     "quantites": {
+      "Javeline": 8
+     }
+    },
+    "B": {
+     "objets": [
+      "Armure de cuir clouté",
+      "Cimeterre",
+      "Épée courte",
+      "Arc long",
+      "Flèches",
+      "Carquois",
+      "Sac d'exploration souterraine"
+     ],
+     "po": 11,
+     "quantites": {
+      "Flèches": 20
+     }
+    },
+    "C": {
+     "po": 155
+    }
+   },
+   "niveau1": {
+    "sorts_mineurs": 0,
+    "sorts_prepares": 0,
+    "emplacements": {},
+    "choix": [
+     {
+      "id": "style_de_combat",
+      "nom": "Style de combat",
+      "nombre": 1,
+      "options": [
+       "Archerie",
+       "Combat à deux armes",
+       "Combat à mains nues",
+       "Combat aux armes à deux mains",
+       "Combat aux armes de lancer",
+       "Combat en aveugle",
+       "Défense",
+       "Duel",
+       "Interception",
+       "Protection"
+      ]
+     },
+     {
+      "id": "bottes",
+      "nom": "Bottes d'arme",
+      "nombre": 3,
+      "options": "armes",
+      "filtre": "toutes"
+     }
+    ]
+   },
+   "caracteristique_principale": [
+    "FOR",
+    "DEX"
+   ],
+   "principale_lien": "ou",
+   "source": "SRD 5.2.1 l. 7046-7072, 7088-7093, 7220-7224",
+   "sous_classe_niveau": 3,
+   "repartition_conseillee": {
+    "FOR": 15,
+    "DEX": 14,
+    "CON": 13,
+    "INT": 8,
+    "SAG": 10,
+    "CHA": 12
+   }
+  },
+  "Magicien": {
+   "competences": {
+    "nombre": 2,
+    "liste": [
+     "Arcanes",
+     "Histoire",
+     "Perspicacité",
+     "Investigation",
+     "Médecine",
+     "Nature",
+     "Religion"
+    ]
+   },
+   "armures": [],
+   "armes": "Armes courantes",
+   "outils": "",
+   "equipement": {
+    "A": {
+     "objets": [
+      "Dague",
+      "Bâton arcanique",
+      "Robe",
+      "Sac d'érudit"
+     ],
+     "po": 5,
+     "objets_manquants": [
+      "Grimoire"
+     ],
+     "quantites": {
+      "Dague": 2
+     }
+    },
+    "B": {
+     "po": 55
+    }
+   },
+   "niveau1": {
+    "sorts_mineurs": 3,
+    "sorts_prepares": 4,
+    "emplacements": {
+     "1": 2
+    },
+    "choix": [
+     {
+      "id": "grimoire",
+      "nom": "Sorts du grimoire (niveau 1, de magicien)",
+      "nombre": 6,
+      "options": "sorts_niveau1"
+     }
+    ]
+   },
+   "caracteristique_principale": [
+    "INT"
+   ],
+   "source": "SRD 5.2.1 l. 11491-11511, 11527-11535, 11870-11878",
+   "sous_classe_niveau": 3,
+   "repartition_conseillee": {
+    "FOR": 8,
+    "DEX": 12,
+    "CON": 13,
+    "INT": 15,
+    "SAG": 14,
+    "CHA": 10
+   }
+  },
+  "Moine": {
+   "competences": {
+    "nombre": 2,
+    "liste": [
+     "Acrobaties",
+     "Athlétisme",
+     "Histoire",
+     "Perspicacité",
+     "Religion",
+     "Discrétion"
+    ]
+   },
+   "armures": [],
+   "armes": "Armes courantes et armes de guerre ayant la propriété légère",
+   "outils": "Un outil d'artisan ou un instrument de musique au choix",
+   "equipement": {
+    "A": {
+     "objets": [
+      "Lance",
+      "Dague",
+      "Sac d'explorateur"
+     ],
+     "po": 11,
+     "quantites": {
+      "Dague": 5
+     },
+     "choix_objet": [
+      {
+       "nom": "L'outil d'artisan ou l'instrument de musique choisi pour la maîtrise",
+       "nombre": 1,
+       "options": [
+        "Matériel d'alchimiste",
+        "Matériel de brasseur",
+        "Matériel de calligraphe",
+        "Outils de charpentier",
+        "Outils de cartographe",
+        "Outils de cordonnier",
+        "Ustensiles de cuisinier",
+        "Outils de souffleur de verre",
+        "Outils de joaillier",
+        "Outils de tanneur",
+        "Outils de maçon",
+        "Matériel de peintre",
+        "Outils de potier",
+        "Outils de forgeron",
+        "Outils de bricoleur",
+        "Outils de tisserand",
+        "Outils de sculpteur sur bois",
+        "Cornemuse",
+        "Tambour",
+        "Tympanon",
+        "Flûte",
+        "Cor",
+        "Luth",
+        "Lyre",
+        "Flûte de Pan",
+        "Chalemie",
+        "Viole"
+       ],
+       "lie_a": "outil"
+      }
+     ]
+    },
+    "B": {
+     "po": 50
+    }
+   },
+   "niveau1": {
+    "sorts_mineurs": 0,
+    "sorts_prepares": 0,
+    "emplacements": {},
+    "choix": [
+     {
+      "id": "outil",
+      "nom": "Outil d'artisan ou instrument de musique maîtrisé",
+      "nombre": 1,
+      "options": [
+       "Matériel d'alchimiste",
+       "Matériel de brasseur",
+       "Matériel de calligraphe",
+       "Outils de charpentier",
+       "Outils de cartographe",
+       "Outils de cordonnier",
+       "Ustensiles de cuisinier",
+       "Outils de souffleur de verre",
+       "Outils de joaillier",
+       "Outils de tanneur",
+       "Outils de maçon",
+       "Matériel de peintre",
+       "Outils de potier",
+       "Outils de forgeron",
+       "Outils de bricoleur",
+       "Outils de tisserand",
+       "Outils de sculpteur sur bois",
+       "Cornemuse",
+       "Tambour",
+       "Tympanon",
+       "Flûte",
+       "Cor",
+       "Luth",
+       "Lyre",
+       "Flûte de Pan",
+       "Chalemie",
+       "Viole"
+      ]
+     }
+    ]
+   },
+   "caracteristique_principale": [
+    "DEX",
+    "SAG"
+   ],
+   "source": "SRD 5.2.1 l. 7338-7366",
+   "sous_classe_niveau": 3,
+   "repartition_conseillee": {
+    "FOR": 12,
+    "DEX": 15,
+    "CON": 13,
+    "INT": 10,
+    "SAG": 14,
+    "CHA": 8
+   }
+  },
+  "Occultiste": {
+   "competences": {
+    "nombre": 2,
+    "liste": [
+     "Arcanes",
+     "Tromperie",
+     "Histoire",
+     "Intimidation",
+     "Investigation",
+     "Nature",
+     "Religion"
+    ]
+   },
+   "armures": [
+    "Armures légères"
+   ],
+   "armes": "Armes courantes",
+   "outils": "",
+   "equipement": {
+    "A": {
+     "objets": [
+      "Armure de cuir",
+      "Serpe",
+      "Dague",
+      "Orbe",
+      "Livre",
+      "Sac d'érudit"
+     ],
+     "po": 15,
+     "quantites": {
+      "Dague": 2
+     }
+    },
+    "B": {
+     "po": 100
+    }
+   },
+   "niveau1": {
+    "sorts_mineurs": 2,
+    "sorts_prepares": 2,
+    "emplacements": {
+     "1": 1
+    },
+    "choix": [
+     {
+      "id": "invocations",
+      "nom": "Manifestation occulte",
+      "nombre": 1,
+      "options": [
+       "Armure d'ombres",
+       "Esprit occulte",
+       "Pacte de la chaîne",
+       "Pacte de la lame",
+       "Pacte du grimoire"
+      ],
+      "details": {
+       "Armure d'ombres": "lance Armure de mage sur soi sans emplacement",
+       "Esprit occulte": "avantage aux sauvegardes de Constitution pour garder la concentration",
+       "Pacte de la chaîne": "apprend Appel de familier, lancé sans emplacement, avec des formes spéciales ; le familier peut attaquer à la place d'une de vos attaques",
+       "Pacte de la lame": "action bonus : arme de pacte, Charisme pour l'attaque et les dégâts, dégâts nécrotiques, psychiques ou radiants au choix",
+       "Pacte du grimoire": "Livre des ombres : trois sorts mineurs et deux rituels de niveau 1 de n'importe quelle liste"
+      }
+     }
+    ]
+   },
+   "caracteristique_principale": [
+    "CHA"
+   ],
+   "source": "SRD 5.2.1 l. 10561-10582, 10599-10660, 10911-11104",
+   "sous_classe_niveau": 3,
+   "repartition_conseillee": {
+    "FOR": 8,
+    "DEX": 14,
+    "CON": 13,
+    "INT": 12,
+    "SAG": 10,
+    "CHA": 15
+   }
+  },
+  "Paladin": {
+   "competences": {
+    "nombre": 2,
+    "liste": [
+     "Athlétisme",
+     "Perspicacité",
+     "Intimidation",
+     "Médecine",
+     "Persuasion",
+     "Religion"
+    ]
+   },
+   "armures": [
+    "Armures légères",
+    "Armures intermédiaires",
+    "Armures lourdes",
+    "Boucliers"
+   ],
+   "armes": "Armes courantes et armes de guerre",
+   "outils": "",
+   "equipement": {
+    "A": {
+     "objets": [
+      "Cotte de mailles",
+      "Bouclier",
+      "Épée longue",
+      "Javeline",
+      "Sac d'ecclésiastique"
+     ],
+     "po": 9,
+     "quantites": {
+      "Javeline": 6
+     },
+     "choix_objet": [
+      {
+       "nom": "Symbole sacré au choix",
+       "nombre": 1,
+       "options": [
+        "Amulette",
+        "Emblème",
+        "Reliquaire"
+       ]
+      }
+     ]
+    },
+    "B": {
+     "po": 150
+    }
+   },
+   "niveau1": {
+    "sorts_mineurs": 0,
+    "sorts_prepares": 2,
+    "emplacements": {
+     "1": 2
+    },
+    "choix": [
+     {
+      "id": "bottes",
+      "nom": "Bottes d'arme",
+      "nombre": 2,
+      "options": "armes",
+      "filtre": "maitrisees"
+     }
+    ]
+   },
+   "caracteristique_principale": [
+    "FOR",
+    "CHA"
+   ],
+   "source": "SRD 5.2.1 l. 7758-7779, 8082-8085",
+   "sous_classe_niveau": 3,
+   "repartition_conseillee": {
+    "FOR": 15,
+    "DEX": 10,
+    "CON": 13,
+    "INT": 8,
+    "SAG": 12,
+    "CHA": 14
+   }
+  },
+  "Rôdeur": {
+   "competences": {
+    "nombre": 3,
+    "liste": [
+     "Dressage",
+     "Athlétisme",
+     "Perspicacité",
+     "Investigation",
+     "Nature",
+     "Perception",
+     "Discrétion",
+     "Survie"
+    ]
+   },
+   "armures": [
+    "Armures légères",
+    "Armures intermédiaires",
+    "Boucliers"
+   ],
+   "armes": "Armes courantes et armes de guerre",
+   "outils": "",
+   "equipement": {
+    "A": {
+     "objets": [
+      "Armure de cuir clouté",
+      "Cimeterre",
+      "Épée courte",
+      "Arc long",
+      "Flèches",
+      "Carquois",
+      "Branche de gui",
+      "Sac d'explorateur"
+     ],
+     "po": 7,
+     "quantites": {
+      "Flèches": 20
+     }
+    },
+    "B": {
+     "po": 150
+    }
+   },
+   "niveau1": {
+    "sorts_mineurs": 0,
+    "sorts_prepares": 2,
+    "emplacements": {
+     "1": 2
+    },
+    "choix": [
+     {
+      "id": "bottes",
+      "nom": "Bottes d'arme",
+      "nombre": 2,
+      "options": "armes",
+      "filtre": "maitrisees"
+     }
+    ]
+   },
+   "caracteristique_principale": [
+    "DEX",
+    "SAG"
+   ],
+   "source": "SRD 5.2.1 l. 8437-8461, 8531-8533",
+   "sous_classe_niveau": 3,
+   "repartition_conseillee": {
+    "FOR": 12,
+    "DEX": 15,
+    "CON": 13,
+    "INT": 8,
+    "SAG": 14,
+    "CHA": 10
+   }
+  },
+  "Roublard": {
+   "competences": {
+    "nombre": 4,
+    "liste": [
+     "Acrobaties",
+     "Athlétisme",
+     "Tromperie",
+     "Perspicacité",
+     "Intimidation",
+     "Investigation",
+     "Perception",
+     "Persuasion",
+     "Escamotage",
+     "Discrétion"
+    ]
+   },
+   "armures": [
+    "Armures légères"
+   ],
+   "armes": "Armes courantes et armes de guerre ayant la propriété finesse ou légère",
+   "outils": "Outils de voleur",
+   "equipement": {
+    "A": {
+     "objets": [
+      "Armure de cuir",
+      "Dague",
+      "Épée courte",
+      "Arc court",
+      "Flèches",
+      "Carquois",
+      "Outils de voleur",
+      "Sac de cambrioleur"
+     ],
+     "po": 8,
+     "quantites": {
+      "Dague": 2,
+      "Flèches": 20
+     }
+    },
+    "B": {
+     "po": 100
+    }
+   },
+   "niveau1": {
+    "sorts_mineurs": 0,
+    "sorts_prepares": 0,
+    "emplacements": {},
+    "choix": [
+     {
+      "id": "expertise",
+      "nom": "Expertise",
+      "nombre": 2,
+      "options": "competences_maitrisees",
+      "conseil": [
+       "Escamotage",
+       "Discrétion"
+      ]
+     },
+     {
+      "id": "langue",
+      "nom": "Langue en plus de l'argot des voleurs",
+      "nombre": 1,
+      "options": "langues"
+     },
+     {
+      "id": "bottes",
+      "nom": "Bottes d'arme",
+      "nombre": 2,
+      "options": "armes",
+      "filtre": "maitrisees"
+     }
+    ],
+    "acquis": [
+     "Argot des voleurs"
+    ]
+   },
+   "caracteristique_principale": [
+    "DEX"
+   ],
+   "source": "SRD 5.2.1 l. 9071-9098, 9115-9150",
+   "sous_classe_niveau": 3,
+   "repartition_conseillee": {
+    "FOR": 12,
+    "DEX": 15,
+    "CON": 13,
+    "INT": 14,
+    "SAG": 10,
+    "CHA": 8
+   }
+  }
+ },
+ "especes": {
+  "Drakéide": {
+   "source": "SRD 5.2.1 l. 12875-12940",
+   "taille": "Moyenne",
+   "vitesse": 9,
+   "choix": [
+    {
+     "id": "ascendance",
+     "nom": "Ascendance draconique",
+     "nombre": 1,
+     "options": [
+      "Airain",
+      "Argent",
+      "Blanc",
+      "Bleu",
+      "Bronze",
+      "Cuivre",
+      "Noir",
+      "Or",
+      "Rouge",
+      "Vert"
+     ],
+     "details": {
+      "Noir": "acide",
+      "Cuivre": "acide",
+      "Bleu": "foudre",
+      "Bronze": "foudre",
+      "Airain": "feu",
+      "Or": "feu",
+      "Rouge": "feu",
+      "Vert": "poison",
+      "Argent": "froid",
+      "Blanc": "froid"
+     },
+     "note": "le détail donne le type de dégâts du souffle et de la résistance"
+    }
+   ],
+   "competences_fixes": []
+  },
+  "Elfe": {
+   "source": "SRD 5.2.1 l. 12963-12996, tableau des lignages",
+   "taille": "Moyenne",
+   "vitesse": 9,
+   "choix": [
+    {
+     "id": "lignage",
+     "nom": "Lignage elfique",
+     "nombre": 1,
+     "options": [
+      "Drow",
+      "Haut-elfe",
+      "Elfe sylvain"
+     ],
+     "details": {
+      "Drow": "vision dans le noir portée à 36 m ; sort mineur Lumières dansantes ; niveau 3 Lueurs féeriques, niveau 5 Ténèbres",
+      "Haut-elfe": "sort mineur Prestidigitation, échangeable à chaque repos long contre un sort mineur de magicien ; niveau 3 Détection de la magie, niveau 5 Pas brumeux",
+      "Elfe sylvain": "vitesse 10,5 m ; sort mineur Druidisme ; niveau 3 Grande foulée, niveau 5 Passage sans trace"
+     }
+    },
+    {
+     "id": "carac_incantation",
+     "nom": "Caractéristique d'incantation de ces sorts",
+     "nombre": 1,
+     "options": [
+      "INT",
+      "SAG",
+      "CHA"
+     ]
+    },
+    {
+     "id": "competence",
+     "nom": "Sens aiguisés",
+     "nombre": 1,
+     "options": [
+      "Perspicacité",
+      "Perception",
+      "Survie"
+     ]
+    }
+   ],
+   "competences_fixes": []
+  },
+  "Gnome": {
+   "source": "SRD 5.2.1 l. 12997-13036",
+   "taille": "Petite",
+   "vitesse": 9,
+   "choix": [
+    {
+     "id": "lignage",
+     "nom": "Lignage gnomique",
+     "nombre": 1,
+     "options": [
+      "Gnome des forêts",
+      "Gnome des roches"
+     ],
+     "details": {
+      "Gnome des forêts": "sort mineur Illusion mineure ; Communication avec les animaux toujours préparé, lançable sans emplacement (bonus de maîtrise fois par repos long)",
+      "Gnome des roches": "sorts mineurs Réparation et Prestidigitation ; petits mécanismes d'horlogerie (trois à la fois, 8 heures)"
+     }
+    },
+    {
+     "id": "carac_incantation",
+     "nom": "Caractéristique d'incantation de ces sorts",
+     "nombre": 1,
+     "options": [
+      "INT",
+      "SAG",
+      "CHA"
+     ]
+    }
+   ],
+   "competences_fixes": []
+  },
+  "Goliath": {
+   "source": "SRD 5.2.1 l. 13037-13107 ; errata PHB p. 192 (Construction puissante)",
+   "taille": "Moyenne",
+   "vitesse": 10.5,
+   "choix": [
+    {
+     "id": "ascendance",
+     "nom": "Ascendance de géant",
+     "nombre": 1,
+     "noms_a_confirmer": true,
+     "options": [
+      "Bond des nuages",
+      "Brûlure du feu",
+      "Froid du givre",
+      "Culbute des collines",
+      "Endurance de la pierre",
+      "Tonnerre de la tempête"
+     ],
+     "details": {
+      "Bond des nuages": "géant des nuages ; action bonus : téléportation jusqu'à 9 m",
+      "Brûlure du feu": "géant du feu ; après une attaque qui touche et blesse : 1d10 feu en plus",
+      "Froid du givre": "géant du givre ; après une attaque qui touche et blesse : 1d6 froid en plus et vitesse de la cible -3 m",
+      "Culbute des collines": "géant des collines ; après une attaque qui touche et blesse une créature Grande ou moins : à terre",
+      "Endurance de la pierre": "géant des pierres ; réaction en subissant des dégâts : les réduit de 1d12 + Constitution",
+      "Tonnerre de la tempête": "géant des tempêtes ; réaction quand une créature à 18 m le blesse : 1d8 tonnerre"
+     },
+     "note": "utilisable bonus de maîtrise fois par repos long"
+    }
+   ],
+   "competences_fixes": []
+  },
+  "Halfelin": {
+   "source": "SRD 5.2.1 l. 13108-13123",
+   "taille": "Petite",
+   "vitesse": 9,
+   "choix": [],
+   "competences_fixes": []
+  },
+  "Humain": {
+   "source": "SRD 5.2.1 l. 13124-13135",
+   "taille": [
+    "Moyenne",
+    "Petite"
+   ],
+   "vitesse": 9,
+   "choix": [
+    {
+     "id": "competence",
+     "nom": "Polyvalent : une compétence",
+     "nombre": 1,
+     "options": "toutes"
+    },
+    {
+     "id": "don_origine",
+     "nom": "Don d'origine",
+     "nombre": 1,
+     "options": [
+      "Bagarreur de taverne",
+      "Chanceux",
+      "Doué",
+      "Fabricant",
+      "Guérisseur",
+      "Initié à la magie",
+      "Musicien",
+      "Robuste",
+      "Sauvagerie martiale",
+      "Vigilant"
+     ],
+     "conseil": "Doué"
+    }
+   ],
+   "competences_fixes": []
+  },
+  "Nain": {
+   "source": "SRD 5.2.1 l. 12941-12962",
+   "taille": "Moyenne",
+   "vitesse": 9,
+   "choix": [],
+   "competences_fixes": []
+  },
+  "Orc": {
+   "source": "SRD 5.2.1 l. 13136-13153",
+   "taille": "Moyenne",
+   "vitesse": 9,
+   "choix": [],
+   "competences_fixes": []
+  },
+  "Tieffelin": {
+   "source": "SRD 5.2.1 l. 13154-13200",
+   "taille": [
+    "Moyenne",
+    "Petite"
+   ],
+   "vitesse": 9,
+   "choix": [
+    {
+     "id": "heritage",
+     "nom": "Héritage fiélon",
+     "nombre": 1,
+     "options": [
+      "Abyssal",
+      "Chthonien",
+      "Infernal"
+     ],
+     "details": {
+      "Abyssal": "résistance au poison ; sort mineur Bouffée de poison ; niveau 3 Rayon empoisonné, niveau 5 Immobilisation de personne",
+      "Chthonien": "résistance aux dégâts nécrotiques ; sort mineur Contact glacial ; niveau 3 Simulacre de vie, niveau 5 Rayon affaiblissant",
+      "Infernal": "résistance au feu ; sort mineur Trait de feu ; niveau 3 Représailles infernales, niveau 5 Ténèbres"
+     }
+    },
+    {
+     "id": "carac_incantation",
+     "nom": "Caractéristique d'incantation de ces sorts",
+     "nombre": 1,
+     "options": [
+      "INT",
+      "SAG",
+      "CHA"
+     ]
+    }
+   ],
+   "competences_fixes": []
+  }
+ },
+ "origines": {
+  "especes": {
+   "Drakéide": {
+    "resume": "Ancêtre des dragons, tu respires le feu de ta lignée dracique et tu peux prendre une forme volante en grandissant.",
+    "taille": "Moyenne",
+    "vitesse": "9 m",
+    "traits": [
+     [
+      "Ascendance draconique",
+      "ton type de dégâts et ta résistance dépendent du dragon dont tu descends"
+     ],
+     [
+      "Arme de souffle",
+      "15 m de cône ou 30 m de ligne, 1d10 dégâts du type de ton ascendance, plus un dégât par tranche de 5 niveaux"
+     ],
+     [
+      "Vision dans le noir",
+      "60 m"
+     ],
+     [
+      "Vol draconique",
+      "à partir du niveau 5, tu peux créer des ailes spectrales et voler"
+     ]
+    ],
+    "source": "SRD 5.2.1"
+   },
+   "Elfe": {
+    "resume": "Tu traverses les siècles en trance et tu choisis une parenté magique : drow de l'Outreterre, elfe de haut lignage des terres féériques, ou elfe sylvain des forêts.",
+    "taille": "Moyenne",
+    "vitesse": "9 m",
+    "traits": [
+     [
+      "Vision dans le noir",
+      "60 m"
+     ],
+     [
+      "Lignage elfique",
+      "drow gagnent 60 m de vision nocturne supplémentaire ; elfe de haut lignage connaît Prestidigitation ; elfe sylvain va à 10,5 m et connaît Rituel de druide"
+     ],
+     [
+      "Ancrage féerique",
+      "tu as l'avantage aux sauvegardes contre être charmé"
+     ],
+     [
+      "Sens aiguisés",
+      "tu maîtrises Perspicacité, Perception ou Survie"
+     ],
+     [
+      "Transe",
+      "tu ne dors pas, tu te reposes en 4 heures de méditation consciente"
+     ]
+    ],
+    "source": "SRD 5.2.1"
+   },
+   "Gnome": {
+    "resume": "Petit et malin, tu créas de la magie avec astuce et tu peux inventer des artefacts ou parler avec les bêtes selon tes origines.",
+    "taille": "Petite",
+    "vitesse": "9 m",
+    "traits": [
+     [
+      "Vision dans le noir",
+      "60 m"
+     ],
+     [
+      "Astuce gnomique",
+      "tu as l'avantage aux sauvegardes d'INT, SAG et CHA"
+     ],
+     [
+      "Lignage gnomique",
+      "gnome des forêts : sort mineur Illusion mineure et sort Parler avec les animaux préparé ; gnome des roches : sorts mineurs Réparation et Prestidigitation, et tu crées des appareils mécaniques"
+     ]
+    ],
+    "source": "SRD 5.2.1"
+   },
+   "Goliath": {
+    "resume": "Géant en miniature, tu hérites des dons surnaturels de tes ancêtres titans et tu peux grandir temporairement.",
+    "taille": "Moyenne",
+    "vitesse": "10,5 m",
+    "traits": [
+     [
+      "Ascendance de géant",
+      "tu choisis un don : Cloud's Jaunt (téléportation 9 m), Fire's Burn (1d10 feu), Frost's Chill (1d6 froid et ralentis), Hill's Tumble (mise à terre), Stone's Endurance (réduis les dégâts), ou Storm's Thunder (1d8 tonnerre)"
+     ],
+     [
+      "Grande forme",
+      "à partir du niveau 5, tu deviens Grand avec avantage aux tests de Force et +3 m de vitesse pendant 10 minutes"
+     ],
+     [
+      "Construction puissante",
+      "tu as l'avantage contre être entravé et tu comptes comme une taille plus grande pour porter"
+     ]
+    ],
+    "source": "SRD 5.2.1"
+   },
+   "Halfelin": {
+    "resume": "Petit et chanceux, tu glisses entre les dangers et ta chance légendaire te sauve quand tout semble perdu.",
+    "taille": "Petite",
+    "vitesse": "9 m",
+    "traits": [
+     [
+      "Brave",
+      "tu as l'avantage aux sauvegardes contre être effrayé"
+     ],
+     [
+      "Agilité halfeline",
+      "tu peux passer à travers un espace occupé par une créature plus grande"
+     ],
+     [
+      "Chance",
+      "si tu fais un 1 au d20, tu peux relancer"
+     ],
+     [
+      "Discrétion naturelle",
+      "tu peux te cacher même si tu n'es que légèrement couvert"
+     ]
+    ],
+    "source": "SRD 5.2.1"
+   },
+   "Humain": {
+    "resume": "Ambitieux et créatif, tu te construis une place où tu peux et tu fais plus que d'autres dans peu de temps.",
+    "taille": "Moyenne",
+    "vitesse": "9 m",
+    "traits": [
+     [
+      "Inspiré",
+      "tu gagnes une inspiration héroïque après un repos long"
+     ],
+     [
+      "Doué",
+      "tu maîtrises une compétence au choix"
+     ],
+     [
+      "Polyvalent",
+      "tu prends un don d'origine"
+     ]
+    ],
+    "source": "SRD 5.2.1"
+   },
+   "Nain": {
+    "resume": "Né de la pierre, tu creuses les montagnes et tu construis pour des siècles. Ton corps de roc t'endure où d'autres s'épuisent.",
+    "taille": "Moyenne",
+    "vitesse": "9 m",
+    "traits": [
+     [
+      "Vision dans le noir",
+      "36 m (le double de la plupart)"
+     ],
+     [
+      "Résilience naine",
+      "tu as la résistance aux dégâts de poison et l'avantage contre être empoisonné"
+     ],
+     [
+      "Robustesse naine",
+      "tes points de vie augmentent de 1 par niveau en plus du bonus de CON"
+     ],
+     [
+      "Sens du rocher",
+      "tu peux sentir les tremblements dans la pierre jusqu'à 18 m une fois par repos long"
+     ]
+    ],
+    "source": "SRD 5.2.1"
+   },
+   "Orc": {
+    "resume": "Endurant et déterminé, tu as la force brute dans les veines et tu résilies quand tout s'effondre.",
+    "taille": "Moyenne",
+    "vitesse": "9 m",
+    "traits": [
+     [
+      "Ruée d'adrénaline",
+      "tu peux Sprinter en action bonus et gagner des points de vie temporaires égaux à ton bonus de maîtrise"
+     ],
+     [
+      "Vision dans le noir",
+      "36 m"
+     ],
+     [
+      "Endurance implacable",
+      "une fois par repos long, si tu tombes à 0, tu peux rester à 1 point de vie à la place"
+     ]
+    ],
+    "source": "SRD 5.2.1"
+   },
+   "Tieffelin": {
+    "resume": "Héritage infernal : tu portes les marques d'une ascendance fiélonne et tu canalises des pouvoirs des plans inférieurs.",
+    "taille": "Moyenne",
+    "vitesse": "9 m",
+    "traits": [
+     [
+      "Vision dans le noir",
+      "60 m"
+     ],
+     [
+      "Héritage infernal",
+      "tu choisis ton lignage : abyssal (résistance au poison, Traits de poison), chtonien (résistance à la nécrose, Traits de froid), ou infernal (résistance au feu, Traits de feu)"
+     ],
+     [
+      "Présence Otherworldly",
+      "tu connais Thaumaturgie"
+     ]
+    ],
+    "source": "SRD 5.2.1"
+   }
+  },
+  "historiques": {
+   "Acolyte": {
+    "resume": "Tu as servi dans un temple et appris à canaliser un peu de pouvoir divin.",
+    "caracteristiques": [
+     "Intelligence",
+     "Sagesse",
+     "Charisme"
+    ],
+    "don": "Initié à la magie (Clerc)",
+    "don_effet": "Tu connais deux sorts mineurs de Clerc et tu as préparé un sort de niveau 1 que tu peux lancer une fois sans emplacement de sort",
+    "competences": [
+     "Intuition",
+     "Religion"
+    ],
+    "outil": "Fournitures de calligraphe",
+    "equipement": "Au choix : (A) fournitures de calligraphe, livre de prières, symbole sacré, parchemin (10 feuilles), robe, 8 po ; ou (B) 50 po",
+    "source": "SRD 5.2.1"
+   },
+   "Criminel": {
+    "resume": "Tu as survécu dans les ruelles et les ombres : vol, cambriolage, fourberie.",
+    "caracteristiques": [
+     "Dextérité",
+     "Constitution",
+     "Intelligence"
+    ],
+    "don": "Vigilant",
+    "don_effet": "Tu ajoutes ton bonus de maîtrise à l'initiative et tu peux inverser ta l'initiative avec un allié consentant",
+    "competences": [
+     "Escamotage",
+     "Discrétion"
+    ],
+    "outil": "Outils de voleur",
+    "equipement": "Au choix : (A) 2 poignards, outils de voleur, pied-de-biche, 2 bourses, vêtements de voyageur, 16 po ; ou (B) 50 po",
+    "source": "SRD 5.2.1"
+   },
+   "Sage": {
+    "resume": "Tu as étudié dans les bibliothèques et les monastères, apprenantl'histoire et les secrets du multivers.",
+    "caracteristiques": [
+     "Constitution",
+     "Intelligence",
+     "Sagesse"
+    ],
+    "don": "Initié à la magie (Magicien)",
+    "don_effet": "Tu connais deux sorts mineurs de Magicien et tu as préparé un sort de niveau 1 que tu peux lancer une fois sans emplacement de sort",
+    "competences": [
+     "Arcanes",
+     "Histoire"
+    ],
+    "outil": "Fournitures de calligraphe",
+    "equipement": "Au choix : (A) bâton, fournitures de calligraphe, livre (histoire), parchemin (8 feuilles), robe, 8 po ; ou (B) 50 po",
+    "source": "SRD 5.2.1"
+   },
+   "Soldat": {
+    "resume": "Tu t'es entraîné au combat dès l'enfance et la bataille coule dans tes veines.",
+    "caracteristiques": [
+     "Force",
+     "Dextérité",
+     "Constitution"
+    ],
+    "don": "Sauvagerie martiale",
+    "don_effet": "Une fois par tour, tu peux relancer tous les dés de dégâts d'une attaque à l'arme",
+    "competences": [
+     "Athlétisme",
+     "Intimidation"
+    ],
+    "outil": "Jeu de hasard (un au choix)",
+    "equipement": "Au choix : (A) pique, arc court, 20 flèches, jeu de hasard, trousse de soins, carquois, vêtements de voyageur, 14 po ; ou (B) 50 po",
+    "source": "SRD 5.2.1"
+   }
+  }
+ }
+}

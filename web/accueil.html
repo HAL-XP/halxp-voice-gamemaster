@@ -45,6 +45,7 @@
   .panel ul { list-style: none; padding: 0; margin: 0; }
   .panel li { display: flex; gap: 10px; justify-content: space-between; align-items: center; padding: 6px 0; border-top: 1px solid var(--line); }
   .panel li small { color: var(--fog); }
+  .panel .close-panel { margin-top: 14px; padding: 9px 18px; }
   .panel li button { background: none; box-shadow: inset 0 0 0 1px var(--line); color: var(--fog); padding: 4px 11px; }
   #offer { background: var(--deep); border-left: 4px solid var(--lamp); border-radius: 12px; padding: 16px 18px; margin: 0 0 26px; }
   #offer p { margin: 0 0 12px; font-size: 1.1rem; }
@@ -70,6 +71,9 @@
   .hero .warn { grid-column: 2; color: var(--lamp); margin: 4px 0 0; font-size: .92rem; }
   .hero .said { grid-column: 2; color: var(--fog); margin: 4px 0 0; font-size: .92rem; }
   #no-heroes { color: var(--fog); font-family: var(--tale); font-style: italic; }
+  #create-hero { padding: 11px 20px; border-radius: 10px; }
+  #create-note { margin: 0; font-size: .92rem; }
+  .hero .edit { color: var(--lamp); font-size: .92rem; }
   @media (max-width: 560px) { form { grid-template-columns: 1fr; } h1 { font-size: 1.8rem; } }
 </style>
 </head>
@@ -98,7 +102,9 @@
     <p id="none" hidden>Aucune table de ces règles pour l'instant. Créez la vôtre, ou ouvrez le lien d'invitation qu'on vous a envoyé.</p>
     <h2>Mes personnages</h2>
     <div id="heroes"></div>
-    <p id="no-heroes" hidden>Aucun personnage de ces règles. Créez-le depuis une table : il vous suivra ensuite sur les autres.</p>
+    <p id="no-heroes" hidden>Aucun personnage de ces règles pour l'instant.</p>
+    <p><button type="button" class="primary" id="create-hero">Créer un personnage</button></p>
+    <p class="lead" id="create-note">Sans entrer dans une table : vous l'ajoutez ensuite à celles où vous jouez.</p>
     <h2>Ouvrir une nouvelle table</h2>
     <form id="new">
       <label>Nom de la table<input id="nom" maxlength="60" required autocomplete="off" placeholder="Les Brumes de Brémesel"></label>
@@ -152,9 +158,12 @@ async function heroes() {
   const mine = all.filter(c => (c.systeme || "dnd5") === choice().systeme);
   const here = allTables.filter(t => tableRules(t) === rules && t.role !== "spectateur");
   $("#heroes").replaceChildren(...mine.map(c => {
+    const shelf = c.tables.find(t => t.atelier);          // made in one's workshop: edited there, until and after it joins tables
+    c.tables = c.tables.filter(t => !t.atelier);
     const where = el("div", { className: "places" }, ...(c.tables.length ? c.tables.map(t => el("span", { textContent: t.nom + (t.campagne ? ` — campagne « ${t.campagne} »` : "") + (t.en_partie ? " — en partie" : "") })) : [el("span", { textContent: "sur aucune table" })]));
     const card = el("div", { className: "hero" }, el("img", { src: "/static/art/" + (c.portrait || "tok_inconnu.jpg"), alt: "" }),
       el("b", { textContent: c.nom }), el("small", { className: "where", textContent: [c.classe, c.niveau && `niveau ${c.niveau}`, c.a_moi ? "" : c.pour ? `pour ${c.pour}, à sa première connexion` : "sans joueur"].filter(Boolean).join(", ") }), where);
+    if (shelf && c.a_moi) card.append(el("a", { className: "edit", href: `/t/${shelf.id}/`, textContent: "Modifier dans mon atelier" }));
     const free = here.filter(t => !c.tables.some(x => x.id === t.id));
     if (!c.a_moi && c.pour) return card;
     if (!c.a_moi) {
@@ -176,7 +185,7 @@ async function heroes() {
         go.textContent = "Ajouter quand même";
         return;
       }
-      const from = c.tables[0]?.id;
+      const from = (shelf || c.tables[0])?.id;
       const got = await call(`/t/${pick.value}/api/characters/amener`, "POST", { table: from, id: c.id });
       card.querySelector(".warn")?.remove();
       card.append(el("p", { className: "said", role: "status", textContent: got.ok ? `${c.nom} est à « ${pick.selectedOptions[0].textContent} ».` : ((await got.json().catch(() => ({}))).detail || "Impossible.") }));
@@ -197,11 +206,14 @@ async function tables() {
     if (t.role === "maitre" || t.role === "super_admin") {          // the master lets people in: a link for friends, a code for the shared screen
       const more = el("button", { type: "button", className: "more", textContent: "Inviter" });
       more.setAttribute("aria-expanded", "false");
-      more.onclick = async () => {
-        const open = row.querySelector(".panel");
-        if (open) { open.remove(); more.setAttribute("aria-expanded", "false"); return; }
+      const shut = () => { row.querySelector(".panel")?.remove(); more.setAttribute("aria-expanded", "false"); more.textContent = "Inviter"; };
+      more.onclick = async () => {          // the same button closes it, named so (Alex, 13 Dec 2026: « je ne peux pas fermer ce menu »), and a Close at its foot
+        if (row.querySelector(".panel")) return shut();
         more.setAttribute("aria-expanded", "true");
-        row.append(await panel(t));
+        more.textContent = "Fermer";
+        const p = await panel(t);
+        p.append(el("p", {}, el("button", { type: "button", className: "close-panel", textContent: "Fermer", onclick: () => { shut(); more.focus(); } })));
+        row.append(p);
       };
       row.classList.add("master");
       row.append(more);
@@ -283,10 +295,13 @@ async function start() {
   }
   $("#in").hidden = false;
   $("#name").textContent = me.compte.nom;
-  const books = me.compte.packs.some(p => p === "books" || p === "livres");
+  allTables = await (await fetch("/api/tables")).json().catch(() => []);
+  // the books' rules: one's own right to them, or a table one plays at with them (Alex, 13 Dec 2026: two players did not see the family's table)
+  const books = me.compte.packs.some(p => p === "books" || p === "livres") || allTables.some(t => tableRules(t) === "books");
   const pf2 = await fetch("/api/systems").then(r => r.ok ? r.json() : []).then(l => l.some(x => x.id === "pf2" && x.jouable)).catch(() => false);
   choices = CHOICES.filter(c => (c.id !== "books" || books) && (c.id !== "pf2" || pf2));
-  rules = choices.some(c => c.id === recalled()) ? recalled() : books ? "books" : "srd";
+  const played = [...new Set(allTables.map(tableRules))];          // first time here: the rules of the tables one is at
+  rules = choices.some(c => c.id === recalled()) ? recalled() : played.length === 1 && choices.some(c => c.id === played[0]) ? played[0] : books ? "books" : "srd";
   showRules();
   await tables();
   await heroes();
@@ -306,6 +321,11 @@ $("#pair").onsubmit = async e => {
   const r = await call("/api/ecran", "POST", { code: $("#code").value });
   if (r.ok) return void location.replace(`/t/${(await r.json()).table}/`);
   $("#paired").textContent = "Ce code n'est pas reconnu, ou il a expiré. Demandez-en un nouveau au maître de table.";
+};
+$("#create-hero").onclick = async () => {          // one's workshop for these rules, made the first time: the character editor, no table to join
+  const r = await call("/api/atelier", "POST", { rules });
+  if (r.ok) return void location.assign(`/t/${(await r.json()).id}/`);
+  $("#error").textContent = (await r.json().catch(() => ({}))).detail || "L'atelier n'a pas pu s'ouvrir."; $("#error").hidden = false;
 };
 $("#leave").onclick = async () => { await fetch("/auth/logout", { method: "POST" }); location.replace("/"); };
 start();
