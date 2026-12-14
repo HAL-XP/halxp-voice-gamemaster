@@ -5122,7 +5122,12 @@ async function bringCharacter() {
       const b = el("button", { type: "button", className: "bring-pick" }, el("b", { textContent: c.nom }), el("small", { textContent: ` ${c.classe || ""} niveau ${c.niveau || 1}, de « ${c.table_nom} »` }));
       b.onclick = async () => {
         const r = await fetch("/api/characters/amener", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ table: c.table, id: c.id }) });
-        if (r.ok) { d.close(); await loadCharacters(); } else b.querySelector("small").textContent = " " + ((await r.json().catch(() => ({}))).detail || "impossible");
+        const body = await r.json().catch(() => ({}));
+        if (r.ok && body.ecart) {          // it keeps its level (Alex, 14 Dec 2026): say how far above the table it is, then close
+          b.querySelector("small").textContent = ` arrivé, niveau ${body.ecart.niveau} : ${body.ecart.de_plus} niveaux au-dessus des autres (niveau ${body.ecart.table}). Le MJ compte chacun à son niveau pour tailler les combats.`;
+          b.disabled = true; await loadCharacters(); return;
+        }
+        if (r.ok) { d.close(); await loadCharacters(); } else b.querySelector("small").textContent = " " + (body.detail || "impossible");
       };
       return b;
     }), close);
@@ -5189,6 +5194,39 @@ const gmModel = {
     const got = await fetch("/api/gm-model", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ model: id }) })
       .then(r => r.ok ? r.json() : null).catch(() => null);
     if (got) { this.show(got); spend.load(); } else this.load();
+  },
+};
+
+/* Réglages, the world instance the table plays in (Alex, 14 Dec 2026): Les Terres, shared by every table (what one group makes true,
+   the others' GMs know), or another instance, made fresh. Only the table's master changes it; it plays from the next game. */
+const worldPick = {
+  async load() {
+    const got = await fetch("/api/mondes").then(r => r.ok ? r.json() : null).catch(() => null);
+    if (got) this.show(got);
+  },
+  show(g) {
+    const box = $("#world-pick");
+    box.replaceChildren(...g.mondes.map(w => el("option", { value: w.id, textContent: w.tables.length ? t("world.option_tables", {name: w.nom, tables: w.tables.join(", ")}) : w.nom })),
+      ...(g.may_change ? [el("option", { value: "+", textContent: t("world.new") })] : []));
+    box.value = g.monde;
+    box.disabled = !g.may_change;
+    const note = $("#world-note");
+    note.textContent = !g.may_change ? t("world.master_only") : g.monde === "terres" ? t("world.shared") : t("world.own");
+    note.hidden = false;
+    const facts = $("#world-facts"), list = g.chronique || [];          // what the tables of this world made true lately (the master only)
+    facts.replaceChildren(...list.slice().reverse().map(f => el("li", { textContent: f.table ? t("world.fact_at", {fact: f.fait, table: f.table}) : f.fait })));
+    facts.hidden = !list.length;
+  },
+  async pick(id) {
+    let body = { monde: id };
+    if (id === "+") {
+      const name = (prompt(t("world.new_name")) || "").trim();
+      if (!name) return this.load();
+      body = { nouveau: name };
+    }
+    const got = await fetch("/api/mondes", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(r => r.ok ? r.json() : null).catch(() => null);
+    if (got) this.show(got); else this.load();
   },
 };
 
@@ -5269,8 +5307,9 @@ async function init() {
   connect();
 
   $("#open-history").onclick = () => openOnly("history");
-  $("#open-settings").onclick = () => { openOnly("settings"); if (!$("#settings").hidden) { spend.load(); gmModel.load(); } };
+  $("#open-settings").onclick = () => { openOnly("settings"); if (!$("#settings").hidden) { spend.load(); gmModel.load(); worldPick.load(); } };
   $("#gm-model").onchange = e => gmModel.pick(e.target.value);
+  $("#world-pick").onchange = e => worldPick.pick(e.target.value);
   $("#open-sheets").onclick = $("#start-sheets").onclick = () => { $("#view-sheets").hidden = false; };
   for (const b of $$("[data-close]")) b.onclick = () => { $("#" + b.dataset.close).hidden = true; };
   $("#start").onclick = () => {

@@ -29,7 +29,7 @@ try:          # Pathfinder: a copy may leave it out (the server runs without it)
     from .pf2 import balance as pf2_balance, bestiary as pf2_bestiary, lang as pf2_lang, prompt as pf2_prompt, rules as pf2_rules
 except ImportError:
     pf2_balance = pf2_bestiary = pf2_lang = pf2_prompt = pf2_rules = None
-from . import models
+from . import models, worlds
 from . import bastion, bastion_map, floorgrid, opportunity, names, accounts, backup, balance, content, engines, rules, shove, studio, tables, traps, treasure, tts
 from .brain import Brain, ask as brain_ask
 from .lights import Lights, RELAY
@@ -44,6 +44,7 @@ from .spend import Ledger
 ROOT = Path(__file__).resolve().parent.parent
 WEB = ROOT / "web"
 DATA = ROOT / "data"
+WORLDS = worlds.Instances(Path(os.environ["DND_TABLES_DIR"]) if os.environ.get("DND_TABLES_DIR") else DATA / "tables")          # the world's memory, in instances shared by tables
 # test instances keep their own sheets, so they never show up on the live table
 CHAR_DIR = Path(os.environ["DND_CHARS"]) if os.environ.get("DND_CHARS") else DATA / "characters"
 RUNTIME = ROOT / "runtime"
@@ -116,7 +117,8 @@ class Table:
         self.lights = Lights(DATA / "lights.json" if tid == os.environ.get("DND_LIGHTS_TABLE", "") else DATA / "tables" / "aucune_lampe.json")
         self.seq = 0
         self.campaigns = Campaigns(self.char_dir.parent / "campaigns")      # the table's own data, next to its character sheets
-        self.meta = Meta(DATA / "meta_terres.json", self.char_dir.parent / "monde_meta.json")          # the two Dormants under all its games (DND-y6m)
+        self.world_folder = folder or self.char_dir.parent          # where its choice of world instance is kept (monde.json)
+        self.use_world()          # the two Dormants under all its games (DND-y6m) and the world's chronicle: its instance's, shared by tables
         self.meta_on = False
         self.gathering: dict | None = None          # a game asked for, waiting for every screen to say it is ready (Alex, 13 Dec 2026)
         self.spend = Ledger((folder or self.char_dir.parent) / "depenses.json")          # what the GM's model cost: tonight, this month, in all (Settings)
@@ -347,6 +349,8 @@ class Table:
             parts.append(self.world.prompt_section())
         if self.meta_on:
             parts.append(self.meta.prompt_section())
+        if self.meta_on or self.world.data:          # what every table of this world has made true (Alex, 14 Dec 2026)
+            parts.append(self.chronicle.section(WORLDS.name(self.world_id)))
         if self.bastions:
             parts.append(bastion.prompt_section(self.bastions, chars, self.day(), self.char_dir.parent / "bastions"))
         if self.lights.enabled:
@@ -402,6 +406,7 @@ class Table:
         elif not isinstance(self.bestiary, Bestiary):          # back to D&D after a Pathfinder game
             self.bestiary = Bestiary(*content.books(DATA / "monstres.json", DATA / "monstres_mm.json", free=self.free))
         self.world.open(adventure_id, (self.campaign or {}).get("monde"))
+        self.use_world()          # the instance its master picked, read again: it may have changed since the last game
         self.meta_on = self.meta.applies(adventure_id)
         if self.meta_on:
             self.meta.load()
@@ -1179,6 +1184,51 @@ class Table:
             sheet["deja_joue"] = done + [{"id": adv, "date": day}]
             write_sheet(path, sheet)
 
+    def use_world(self) -> None:
+        """The world instance this table plays in (Les Terres, shared, unless another was picked): its Dormants and its chronicle."""
+        wid = worlds.chosen(self.world_folder)
+        self.world_id = wid if WORLDS.exists(wid) else worlds.DEFAULT
+        seeds = sorted(WORLDS.home.parent.glob("*/monde_meta.json")) + [self.world_folder / "monde_meta.json"]          # each table's own, before 14 Dec 2026
+        self.meta = Meta(DATA / "meta_terres.json", WORLDS.meta_file(self.world_id, seeds))
+        self.chronicle = WORLDS.chronicle(self.world_id)
+
+    def world_facts(self, patch: dict) -> None:
+        """[MONDE] facts: one the GM states for every table of this world, a contract done (on the sheets of those who did it, and in the chronicle)."""
+        where = {"table": self.settings.get("name", ""), "aventure": self.state.get("adventure", "")}
+        if patch.get("fait"):
+            self.chronicle.add(patch["fait"], **where)
+        if patch.get("contrat_fait"):
+            who = self.record_contract(patch["contrat_fait"])
+            if who:
+                self.chronicle.add(f"Contrat « {' '.join(str(patch['contrat_fait']).split())[:80]} » mené à bien par {', '.join(who)}", **where)
+
+    def record_contract(self, name: str) -> list[str]:
+        """A contract of the open world done goes on the sheet of each character who played it, in its « contrats_faits » (Alex, 14 Dec 2026:
+        characters levelled up on other tables then join the family's; its GM reads what they lived there). The names written."""
+        name = " ".join(str(name or "").split())[:80]
+        if not name:
+            return []
+        seated = {n for d in self.devices.values() for n in d.get("seat", [])}
+        played = (set(self.state.get("pv") or {}) | seated) & {s.get("nom") for s in self.party()} or {s.get("nom") for s in self.party()}
+        entry = {"contrat": name, "date": dt.date.today().isoformat(), "aventure": self.state.get("adventure", ""),
+                 **({"table": self.settings["name"]} if self.settings.get("name") else {}),
+                 **({"lieu": self.world.data["lieux"][self.world.party["lieu"]]["nom"]} if self.world.data and self.world.party.get("lieu") in self.world.data["lieux"] else {})}
+        done = []
+        for path in self.char_dir.glob("*.json"):
+            try:
+                sheet = json.loads(path.read_text(encoding="utf-8"))
+            except (OSError, ValueError):
+                continue
+            if sheet.get("nom") not in played:
+                continue
+            log = [x for x in sheet.get("contrats_faits") or [] if isinstance(x, dict)]
+            if any(x.get("contrat") == name and x.get("aventure") == entry["aventure"] for x in log):
+                continue
+            sheet["contrats_faits"] = log + [entry]
+            write_sheet(path, sheet)
+            done.append(sheet.get("nom"))
+        return done
+
     async def reset(self) -> None:
         """End the game in progress and bring every screen back to the start panel."""
         self.gathering = None
@@ -1311,6 +1361,7 @@ class Table:
                 elif kind == "world" and self.world.data:
                     was = dict(self.world.party)
                     self.notes_due += ["(monde : " + n + ")" for n in self.world.apply(ev["patch"])]
+                    self.world_facts(ev["patch"])          # a fact for every table of this world, a contract done
                     walked = self.travel_days(was, self.world.party)          # days of travel: the bastions' time goes on
                     if walked:
                         await self.pass_days(walked)
@@ -1320,6 +1371,8 @@ class Table:
                         self.campaigns.save(self.campaign)
                     self.seq += 1
                     await self.send({"type": "state", "state": self.state, "seq": self.seq})
+                elif kind == "world":          # a game without a world map still says what it made true
+                    self.world_facts(ev["patch"])
                 elif kind == "eveil":
                     if self.meta_on:
                         self.notes_due += ["(" + n + ")" for n in self.meta.apply(ev["patch"], day=self.day())]
@@ -1463,14 +1516,36 @@ def load_whisper():
     return _whisper
 
 
+def scribe_terms(words: list[str] | None) -> list[str]:
+    """The names Scribe listens for, as it takes them: five words at most each (« Each keyword can contain at most 4 spaces »: an
+    adventure's long title made every sentence of a game fail, 13 Dec 2026), so a longer one gives its capitalised words instead
+    (the places of a title), 40 characters, 50 terms."""
+    out = []
+    for w in words or []:
+        w = " ".join(str(w or "").split())
+        if not w:
+            continue
+        if len(w.split()) > 5:
+            out += [x.strip(".,:;!?«»()\"'’—–-") for x in w.split() if x[:1].isupper()]
+        else:
+            out.append(w[:40])
+    return sorted({x for x in out if x and len(x.split()) <= 5})[:50]
+
+
 def scribe(path: str, lang: str = "fr", words: list[str] | None = None) -> str:
     """Speech to text by ElevenLabs Scribe, in the table's language, listening for the names of the game."""
     import httpx
     data = {"model_id": "scribe_v3", "language_code": {"fr": "fra", "en": "eng"}.get(lang, lang), "tag_audio_events": "false"}
-    terms = sorted({w.strip()[:40] for w in words or [] if w and w.strip()})[:50]
-    with open(path, "rb") as f:
-        r = httpx.post("https://api.elevenlabs.io/v1/speech-to-text", headers={"xi-api-key": tts.credential("ELEVENLABS_API_KEY")},
-                       data={**data, **({"keyterms": terms} if terms else {})}, files={"file": (Path(path).name, f, "audio/webm")}, timeout=60)
+    terms = scribe_terms(words)
+
+    def ask(terms):
+        with open(path, "rb") as f:
+            return httpx.post("https://api.elevenlabs.io/v1/speech-to-text", headers={"xi-api-key": tts.credential("ELEVENLABS_API_KEY")},
+                              data={**data, **({"keyterms": terms} if terms else {})}, files={"file": (Path(path).name, f, "audio/webm")}, timeout=60)
+    r = ask(terms)
+    if r.status_code == 400 and terms:          # a name Scribe refuses never costs the player his sentence: once more, without the names
+        print(f"scribe refused the names ({r.text[:200]}); heard without them", flush=True)
+        r = ask([])
     r.raise_for_status()
     return (r.json().get("text") or "").strip()
 
@@ -1881,6 +1956,15 @@ async def create_table(body: dict, request: Request):
         raise HTTPException(400, str(e))
     if account:
         people.join(made["id"], account["id"], "maitre")
+    try:          # the world it plays in: Les Terres shared by every table, unless another instance was picked (Alex, 14 Dec 2026)
+        wid = WORLDS.create(body["nouveau_monde"]) if body.get("nouveau_monde") else str(body.get("monde") or worlds.DEFAULT)
+    except ValueError:
+        wid = worlds.DEFAULT
+    if wid != worlds.DEFAULT and WORLDS.exists(wid):
+        worlds.choose(registry.home / made["id"], wid)
+        live = registry.live.get(made["id"])
+        if live:
+            live.use_world()
     return made
 
 
@@ -1967,10 +2051,11 @@ async def save_character(char_id: str, sheet: dict, request: Request):
         sheet["compte"] = before["compte"]
     elif not before and who:
         sheet["compte"] = who["id"]
-    if before and before.get("deja_joue") is not None:          # what the character has played is the table's record, not the player's
-        sheet["deja_joue"] = before["deja_joue"]
-    elif not before:
-        sheet.pop("deja_joue", None)
+    for key in ("deja_joue", "contrats_faits"):          # what the character has played and lived is the table's record, not the player's
+        if before and before.get(key) is not None:
+            sheet[key] = before[key]
+        elif not before:
+            sheet.pop(key, None)
     if isinstance(loaded, dict) and before:          # the table wrote the purse or the bag since this screen loaded the sheet: what the player did not change is the table's
         same = lambda a, b: json.dumps(a, sort_keys=True, ensure_ascii=False) == json.dumps(b, sort_keys=True, ensure_ascii=False)
         for key in ("po", "pa", "pc", "inventaire"):
@@ -2076,9 +2161,32 @@ async def bring_character(body: dict, request: Request):
     if dest.exists():
         raise HTTPException(409, "un personnage du même nom est déjà à cette table")
     table.char_dir.mkdir(parents=True, exist_ok=True)
+    gap = level_gap(sheet, table.char_dir)
     write_sheet(dest, sheet)
     asyncio.create_task(table.send({"type": "characters"}, log=False))
-    return sheet
+    return {**sheet, **({"ecart": gap} if gap else {})}
+
+
+def level_gap(sheet: dict, char_dir: Path) -> dict | None:
+    """A character brought to a table keeps its level (Alex, 14 Dec 2026: « il garde son niveau »; the fights are sized with each character at its own
+    level); when it is more than two levels above the table's highest character of the same rules, the screens say so. None otherwise."""
+    rules = system_of(sheet)
+    others = []
+    for f in char_dir.glob("*.json"):
+        try:
+            other = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        if other.get("id") != sheet.get("id") and system_of(other) == rules:
+            with contextlib.suppress(TypeError, ValueError):
+                others.append(int(other.get("niveau") or 1))
+    try:
+        mine = int(sheet.get("niveau") or 1)
+    except (TypeError, ValueError):
+        return None
+    if others and mine - max(others) > 2:
+        return {"niveau": mine, "table": max(others), "de_plus": mine - max(others)}
+    return None
 
 
 @app.post("/api/characters/{char_id}/joueur")
@@ -2272,6 +2380,38 @@ async def gm_model_set(request: Request):
     table.choice_file.write_text(json.dumps({"model": entry["id"]}) + "\n", encoding="utf-8")
     await table.send({"type": "gm_model", "model": entry["id"]}, log=False)
     return await gm_model(request)
+
+
+@app.get("/api/mondes")
+async def world_instances(request: Request):
+    """The world instance this table plays in, the others there are, which tables play in each, and whether this screen may change it."""
+    users: dict[str, list[str]] = {}
+    if tables.MULTI:
+        for t in registry.list():
+            if not t.get("atelier"):
+                users.setdefault(worlds.chosen(registry.home / t["id"]), []).append(t.get("name") or t["id"])
+    master = bool(table.id) and (not accounts.ON or getattr(request.state, "role", "") in ("maitre", "super_admin"))
+    return {"monde": table.world_id, "mondes": [{**w, "tables": users.get(w["id"], [])} for w in WORLDS.all()], "may_change": master,
+            # the latest facts of this world, for the table's master only (a GM may write there what the players have not learnt yet)
+            **({"chronique": [{k: f[k] for k in ("fait", "date", "table") if f.get(k)} for f in table.chronicle.facts()[-10:]]} if master else {})}
+
+
+@app.post("/api/mondes")
+async def world_instance_set(request: Request):
+    """Play in another instance of the world from the next game: an existing one ({"monde": id}) or a new one ({"nouveau": "name"})."""
+    if not table.id or (accounts.ON and getattr(request.state, "role", "") not in ("maitre", "super_admin")):
+        raise HTTPException(403, {"key": "master", "text": "réservé au maître de table"})
+    body = await request.json()
+    try:
+        wid = WORLDS.create(body["nouveau"]) if body.get("nouveau") else str(body.get("monde") or "")
+    except ValueError as e:
+        raise HTTPException(400, str(e))
+    if not WORLDS.exists(wid):
+        raise HTTPException(400, {"key": "world.unknown", "text": "monde inconnu"})
+    worlds.choose(table.world_folder, wid)
+    if not (table.state.get("started") and table.brain):          # between games: at once; a game going on keeps its world until it ends
+        table.use_world()
+    return await world_instances(request)
 
 
 @app.get("/api/systems")

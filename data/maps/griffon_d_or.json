@@ -1,0 +1,596 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_griffon_d_or.jpg",
+ "sombre": false,
+ "arrivee": "place de Griffemont",
+ "description": "Le Griffon d'Or, l'auberge de la place de Griffemont, vue de haut sans son toit, le soir, à la lueur du feu : au sud, les pavés de la place, le griffon de pierre du baron sur son socle, la porte voûtée de l'auberge au milieu de la façade et, à droite de la porte, le tableau de bois des contrats ; dedans, la grande salle en équerre, un plancher ciré, au milieu un foyer ouvert dans son cercle de pierres, deux longues tables et leurs bancs, deux tables rondes à l'ouest, un long comptoir à l'est, des bannières vert et or au mur du nord et, entre elles, la statuette dorée du griffon ; au nord-ouest, le cabinet de l'intendant, un tapis rouge, un bureau et ses registres ; au nord-est, la cuisine carrelée, son âtre dans l'angle ; au sud-est, l'escalier des chambres et des tonneaux.",
+ "zones": {
+  "place de Griffemont": [
+   10,
+   14
+  ],
+  "porte du Griffon d'Or": [
+   10,
+   12
+  ],
+  "tableau des contrats": [
+   14,
+   14
+  ],
+  "grande salle": [
+   13,
+   8
+  ],
+  "foyer": [
+   9,
+   4
+  ],
+  "comptoir": [
+   14,
+   5
+  ],
+  "cabinet de l'intendant": [
+   3,
+   4
+  ],
+  "cuisine": [
+   19,
+   4
+  ],
+  "escalier des chambres": [
+   19,
+   8
+  ],
+  "tables rondes": [
+   3,
+   10
+  ],
+  "griffon de la place": [
+   5,
+   14
+  ]
+ },
+ "grille": [
+  "########################",
+  "#..o..##################",
+  "#.ooo.#....oo..o.#...oo#",
+  "#.....#o...o...o.#.oo.o#",
+  "#.....#o..ooo..o......o#",
+  "#.....#o...o...o.#....o#",
+  "###.###........o.#######",
+  "#.......ooooo..o.#..ooo#",
+  "#.o............oo#...oo#",
+  "#.o.....ooooo........oo#",
+  "#...oo...........#...oo#",
+  "#................#ooo..#",
+  "#########..#############",
+  "#########..#############",
+  "........................",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "tableau des contrats",
+   "cases": [
+    [
+     13,
+     12,
+     15,
+     13
+    ]
+   ],
+   "note": "un panneau de bois sur la façade, à droite de la porte : Maître Foulques y fait afficher les contrats du baron"
+  },
+  {
+   "nom": "foyer",
+   "cases": [
+    [
+     11,
+     3,
+     11,
+     3
+    ],
+    [
+     10,
+     4,
+     12,
+     4
+    ],
+    [
+     11,
+     5,
+     11,
+     5
+    ]
+   ],
+   "note": "un feu ouvert dans son cercle de pierres, au milieu de la salle"
+  },
+  {
+   "nom": "grandes tables",
+   "cases": [
+    [
+     8,
+     7,
+     12,
+     7
+    ],
+    [
+     8,
+     9,
+     12,
+     9
+    ]
+   ],
+   "note": "deux longues tables et leurs bancs : on monte dessus"
+  },
+  {
+   "nom": "comptoir",
+   "cases": [
+    [
+     15,
+     2,
+     15,
+     8
+    ],
+    [
+     16,
+     8,
+     16,
+     8
+    ]
+   ],
+   "note": "long, du chêne ciré, des tonnelets : on saute par-dessus"
+  },
+  {
+   "nom": "console aux écritures",
+   "cases": [
+    [
+     7,
+     3,
+     7,
+     5
+    ]
+   ],
+   "note": "des feuilles, de l'encre : c'est là qu'on signe pour prendre un contrat"
+  },
+  {
+   "nom": "tablette du griffon d'or",
+   "cases": [
+    [
+     11,
+     2,
+     12,
+     2
+    ]
+   ],
+   "note": "une statuette de griffon dorée entre deux bannières vert et or : on boit à la santé du baron en la regardant"
+  },
+  {
+   "nom": "tables rondes",
+   "cases": [
+    [
+     2,
+     8,
+     2,
+     9
+    ],
+    [
+     4,
+     10,
+     5,
+     10
+    ]
+   ]
+  },
+  {
+   "nom": "bureau et fauteuil de l'intendant",
+   "cases": [
+    [
+     3,
+     1,
+     3,
+     1
+    ],
+    [
+     2,
+     2,
+     4,
+     2
+    ]
+   ],
+   "note": "des registres ouverts"
+  },
+  {
+   "nom": "âtre et meubles de la cuisine",
+   "cases": [
+    [
+     21,
+     2,
+     22,
+     2
+    ],
+    [
+     19,
+     3,
+     20,
+     3
+    ],
+    [
+     22,
+     3,
+     22,
+     5
+    ]
+   ]
+  },
+  {
+   "nom": "escalier des chambres",
+   "cases": [
+    [
+     20,
+     7,
+     22,
+     7
+    ],
+    [
+     21,
+     8,
+     22,
+     10
+    ]
+   ],
+   "note": "il monte à l'étage : terrain difficile"
+  },
+  {
+   "nom": "tonneaux",
+   "cases": [
+    [
+     18,
+     11,
+     20,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "place de Griffemont",
+   "cases": [
+    [
+     0,
+     14,
+     23,
+     15
+    ]
+   ],
+   "note": "pavée ; le griffon de pierre du baron sur son socle"
+  },
+  {
+   "nom": "murs du Griffon d'Or",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     6,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     6,
+     2,
+     6,
+     2
+    ],
+    [
+     17,
+     2,
+     17,
+     2
+    ],
+    [
+     23,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     6,
+     3,
+     6,
+     3
+    ],
+    [
+     17,
+     3,
+     17,
+     3
+    ],
+    [
+     23,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     0,
+     4
+    ],
+    [
+     6,
+     4,
+     6,
+     4
+    ],
+    [
+     23,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     0,
+     5
+    ],
+    [
+     6,
+     5,
+     6,
+     5
+    ],
+    [
+     17,
+     5,
+     17,
+     5
+    ],
+    [
+     23,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     2,
+     6
+    ],
+    [
+     4,
+     6,
+     6,
+     6
+    ],
+    [
+     17,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     0,
+     7
+    ],
+    [
+     17,
+     7,
+     17,
+     7
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     0,
+     8
+    ],
+    [
+     17,
+     8,
+     17,
+     8
+    ],
+    [
+     23,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     0,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     0,
+     10
+    ],
+    [
+     17,
+     10,
+     17,
+     10
+    ],
+    [
+     23,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     0,
+     11
+    ],
+    [
+     17,
+     11,
+     17,
+     11
+    ],
+    [
+     23,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     8,
+     12
+    ],
+    [
+     11,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     8,
+     13
+    ],
+    [
+     11,
+     13,
+     23,
+     13
+    ]
+   ],
+   "note": "de la pierre grise ; sans toit sur l'image"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte du Griffon d'Or",
+   "genre": "porte",
+   "case": [
+    9,
+    13
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "sous son arc de pierre ; ouverte tant que la salle est pleine"
+  },
+  {
+   "nom": "porte du cabinet de l'intendant",
+   "genre": "porte",
+   "case": [
+    3,
+    6
+   ],
+   "note": "Maître Foulques la ferme derrière lui"
+  },
+  {
+   "nom": "porte de la cuisine",
+   "genre": "porte",
+   "case": [
+    17,
+    4
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "porte de l'escalier",
+   "genre": "porte",
+   "case": [
+    17,
+    9
+   ]
+  },
+  {
+   "nom": "feu du foyer",
+   "genre": "feu",
+   "case": [
+    11,
+    4
+   ],
+   "note": "le grand feu de la salle",
+   "peint": true
+  },
+  {
+   "nom": "griffon de pierre de la place",
+   "genre": "statue",
+   "case": [
+    3,
+    14
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "le griffon du baron, les ailes ouvertes, sur son socle",
+   "peint": true
+  },
+  {
+   "nom": "registre de l'intendant",
+   "genre": "livre",
+   "case": [
+    3,
+    2
+   ],
+   "etat": "ouvert",
+   "note": "le registre de Maître Foulques : qui a pris quel contrat, et ce que chacun doit au baron"
+  },
+  {
+   "nom": "coffre de l'intendant",
+   "genre": "coffre",
+   "case": [
+    5,
+    3
+   ],
+   "etat": "verrouillé",
+   "note": "l'or des contrats : Maître Foulques paie comptant, et note tout",
+   "variante": "c"
+  }
+ ]
+}

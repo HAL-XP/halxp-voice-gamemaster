@@ -1,0 +1,21 @@
+{
+ "accroche": "Le pacte est rompu : la forêt avale les villages, et trois sorcières veulent le cœur du Cerf Blanc avant le lever de la lune.",
+ "resume": "Septième chapitre de « La Couronne d'Aubry », à jouer après « La Crypte des Rois ». Depuis que la couronne a été prise, la Vieille-Chasse reprend ce qu'elle avait donné. Un village de meuniers avalé en une nuit, où il faut sonner la cloche et sortir les gens de l'église ; une chasse au gué des Hêtres, où les veneurs du griffon ont acculé le Cerf Blanc blessé ; et, au plus noir de la forêt, une ronde de pierres levées où trois sœurs sorcières attendent la lune, un couteau à la main.",
+ "duree": "Une à deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  9,
+  10
+ ],
+ "ambiance": [
+  "Forêt",
+  "Sauvetage",
+  "Sorcières",
+  "Campagne"
+ ],
+ "image": "aventure_couronne-7-la-foret-se-leve.jpg",
+ "cadrage": "50% 50%"
+}

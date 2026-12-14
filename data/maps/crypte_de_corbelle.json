@@ -1,0 +1,297 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_crypte_de_corbelle.jpg",
+ "sombre": true,
+ "arrivee": "bas de l'escalier",
+ "description": "La crypte des Corbelle, sous le donjon, vue de haut, dans le noir, à la lueur de quelques bougies bleues : au nord, au milieu, un escalier étroit descend dans une longue salle voûtée aux grandes dalles grises ; quatre grosses colonnes carrées, et entre elles quatre tombeaux de pierre, un chevalier couché sur chaque couvercle ; au sud, sur une estrade, le long tombeau de Dame Ysaline en pierre blanche, un corbeau de pierre à ses pieds ; à l'ouest, derrière le mur, l'ossuaire, un couloir étroit aux niches pleines de crânes, son bout sud effondré ; à l'est, un mur nu ; derrière lui, un petit caveau fermé, poussiéreux ; des toiles d'araignée, des feuilles mortes tombées de l'escalier.",
+ "zones": {
+  "bas de l'escalier": [
+   11,
+   4
+  ],
+  "allée des gisants": [
+   11,
+   8
+  ],
+  "tombeau de la Dame": [
+   11,
+   11
+  ],
+  "ossuaire": [
+   3,
+   7
+  ],
+  "caveau secret": [
+   21,
+   8
+  ]
+ },
+ "grille": [
+  "###########..###########",
+  "###########..###########",
+  "###.##............######",
+  "###.##............######",
+  "###.##............######",
+  "###.##....#..#....##...#",
+  "###.###...#..#...###...#",
+  "###.#..oo.....oo...#...#",
+  "###....................#",
+  "###.#..oo.....oo...#...#",
+  "##oo###...#..#...#######",
+  "##oo##............######",
+  "##oo##....oooo....######",
+  "##oo##....oooo....######",
+  "##oo##.....oo.....######",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "escalier de la crypte",
+   "cases": [
+    [
+     11,
+     0,
+     12,
+     4
+    ]
+   ],
+   "note": "étroit, entre deux murets ; il remonte au grand donjon"
+  },
+  {
+   "nom": "colonnes carrées",
+   "cases": [
+    [
+     10,
+     5,
+     10,
+     6
+    ],
+    [
+     13,
+     5,
+     13,
+     6
+    ],
+    [
+     10,
+     10,
+     10,
+     10
+    ],
+    [
+     13,
+     10,
+     13,
+     10
+    ]
+   ]
+  },
+  {
+   "nom": "estrade de la Dame",
+   "cases": [
+    [
+     9,
+     11,
+     14,
+     14
+    ]
+   ],
+   "note": "une marche plus haut ; le corbeau de pierre regarde vers l'est"
+  },
+  {
+   "nom": "corbeau de pierre",
+   "cases": [
+    [
+     11,
+     14,
+     12,
+     14
+    ]
+   ],
+   "note": "aux pieds de la Dame ; il regarde à droite, vers le mur de l'est"
+  },
+  {
+   "nom": "niches à crânes de l'ossuaire",
+   "cases": [
+    [
+     1,
+     1,
+     2,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "coin effondré de l'ossuaire",
+   "cases": [
+    [
+     2,
+     10,
+     3,
+     14
+    ]
+   ],
+   "note": "terrain difficile"
+  },
+  {
+   "nom": "renfoncements des murs, bougies bleues",
+   "cases": [
+    [
+     5,
+     7,
+     5,
+     9
+    ],
+    [
+     18,
+     7,
+     18,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "caveau fermé",
+   "cases": [
+    [
+     20,
+     5,
+     22,
+     9
+    ]
+   ],
+   "note": "derrière le mur de l'est ; on n'y entre que par la porte secrète"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "tombeau de Dame Ysaline",
+   "genre": "tombeau",
+   "case": [
+    10,
+    12
+   ],
+   "taille": [
+    4,
+    2
+   ],
+   "note": "en pierre blanche, sur l'estrade",
+   "peint": true
+  },
+  {
+   "nom": "gisant de Messire Hugon",
+   "genre": "tombeau",
+   "case": [
+    7,
+    7
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "gisant de Messire Thibaut",
+   "genre": "tombeau",
+   "case": [
+    14,
+    7
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "gisant de la Dame Aliénor",
+   "genre": "tombeau",
+   "case": [
+    7,
+    9
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "gisant du vieux comte",
+   "genre": "tombeau",
+   "case": [
+    14,
+    9
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "porte secrète du caveau",
+   "genre": "porte secrète",
+   "case": [
+    19,
+    8
+   ],
+   "note": "dans le mur de l'est ; on la pousse",
+   "trouver": {
+    "comp": "Investigation",
+    "dd": 15
+   }
+  },
+  {
+   "nom": "coffret du caveau",
+   "genre": "coffre",
+   "case": [
+    21,
+    7
+   ],
+   "etat": "verrouillé",
+   "note": "la clé de Père Clément l'ouvre ; outils de voleur difficulté 18, Force difficulté 18",
+   "variante": "b"
+  },
+  {
+   "nom": "brasero de gauche",
+   "genre": "brasier",
+   "case": [
+    9,
+    12
+   ],
+   "etat": "éteint",
+   "note": "un vieux brasero de fer ; il s'allume d'une flamme grise quand on arrive devant l'estrade"
+  },
+  {
+   "nom": "brasero de droite",
+   "genre": "brasier",
+   "case": [
+    14,
+    12
+   ],
+   "etat": "éteint",
+   "note": "un vieux brasero de fer ; il s'allume d'une flamme grise quand on arrive devant l'estrade"
+  },
+  {
+   "nom": "dalle qui cède",
+   "genre": "plafond piégé",
+   "case": [
+    11,
+    6
+   ],
+   "note": "au bas de l'escalier, juste après les deux colonnes : des pierres tombent de la voûte ; indices : poussière fraîche, une dalle qui bouge"
+  },
+  {
+   "nom": "porte de l'ossuaire",
+   "genre": "porte",
+   "case": [
+    4,
+    8
+   ],
+   "note": "une porte basse dans le mur de l'ouest"
+  }
+ ]
+}

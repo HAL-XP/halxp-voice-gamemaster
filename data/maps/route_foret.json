@@ -1,0 +1,547 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_route_foret.jpg",
+ "sombre": false,
+ "arrivee": "route de l'ouest",
+ "description": "La route de la forêt, vue de haut, dans le jour vert et bas d'une vieille futaie : une route de terre noire aux ornières profondes, pleines de flaques, traverse toute l'image d'ouest en est ; un grand arbre mort est tombé en travers, du nord au sud, son tronc moussu sur la route, sa souche arrachée dressée au nord ; de grands chênes aux racines moussues, larges de trois pas, de chaque côté de la route ; au sud-est, un creux, une cuvette aux bords raides pleine de feuilles mortes ; des fougères, des souches couvertes de champignons, des feuilles mortes ; au nord et au sud, le sous-bois s'épaissit jusqu'à ne plus laisser passer personne.",
+ "zones": {
+  "route de l'ouest": [
+   1,
+   7
+  ],
+  "route de l'est": [
+   22,
+   7
+  ],
+  "devant l'arbre couché": [
+   9,
+   7
+  ],
+  "derrière l'arbre couché": [
+   13,
+   7
+  ],
+  "souche arrachée": [
+   11,
+   3
+  ],
+  "creux": [
+   18,
+   11
+  ],
+  "bord du creux": [
+   18,
+   10
+  ],
+  "chêne de l'ouest": [
+   5,
+   3
+  ],
+  "chêne de l'est": [
+   16,
+   3
+  ],
+  "fougères du sud": [
+   7,
+   12
+  ]
+ },
+ "grille": [
+  "########################",
+  "ooooooo#ooooooooooo##ooo",
+  "ooooooo##.ooooooooo##ooo",
+  "#..##.o##o..ooo..o##ooo#",
+  "##o.#o.oo.o##o.ooooo.o##",
+  "oo....o....oo..oo....o#o",
+  "...........o............",
+  "...........o............",
+  "...........o............",
+  "o...o......o.oo.o....ooo",
+  "##o.o.....oo.o.ooooooooo",
+  "##o...oo..o....o.....o.o",
+  "......oo..o..o..oo..ooo#",
+  "..ooooooooooooooo...oooo",
+  "oooooooooooooooooooooooo",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "grand arbre couché en travers de la route, un seul tronc",
+   "cases": [
+    [
+     11,
+     5,
+     11,
+     9
+    ],
+    [
+     12,
+     5,
+     12,
+     5
+    ],
+    [
+     10,
+     10,
+     11,
+     10
+    ],
+    [
+     10,
+     11,
+     10,
+     13
+    ]
+   ],
+   "note": "un tronc moussu épais comme un homme : on l'escalade (terrain difficile), on s'abrite derrière ; un chariot ne passe pas"
+  },
+  {
+   "nom": "bords du creux, tout autour sauf au sud",
+   "cases": [
+    [
+     15,
+     10,
+     21,
+     10
+    ],
+    [
+     15,
+     11,
+     15,
+     11
+    ],
+    [
+     21,
+     11,
+     21,
+     11
+    ],
+    [
+     16,
+     12,
+     17,
+     12
+    ],
+    [
+     20,
+     12,
+     21,
+     12
+    ]
+   ],
+   "note": "un talus de terre raide sous les fougères : terrain difficile ; d'en haut, on voit tout le creux"
+  },
+  {
+   "nom": "racines des grands chênes",
+   "cases": [
+    [
+     6,
+     3,
+     6,
+     3
+    ],
+    [
+     9,
+     3,
+     9,
+     3
+    ],
+    [
+     7,
+     4,
+     8,
+     4
+    ],
+    [
+     17,
+     3,
+     17,
+     3
+    ],
+    [
+     20,
+     3,
+     20,
+     3
+    ],
+    [
+     18,
+     4,
+     19,
+     4
+    ],
+    [
+     2,
+     4,
+     2,
+     4
+    ],
+    [
+     0,
+     5,
+     1,
+     5
+    ],
+    [
+     5,
+     4,
+     5,
+     4
+    ],
+    [
+     21,
+     4,
+     21,
+     5
+    ],
+    [
+     23,
+     5,
+     23,
+     5
+    ],
+    [
+     2,
+     10,
+     2,
+     11
+    ],
+    [
+     22,
+     12,
+     22,
+     12
+    ],
+    [
+     10,
+     4,
+     10,
+     4
+    ],
+    [
+     13,
+     4,
+     13,
+     4
+    ]
+   ],
+   "note": "moussues, hautes jusqu'au genou : terrain difficile"
+  },
+  {
+   "nom": "souches moussues aux champignons",
+   "cases": [
+    [
+     4,
+     9,
+     4,
+     10
+    ],
+    [
+     13,
+     12,
+     13,
+     12
+    ],
+    [
+     6,
+     5,
+     6,
+     5
+    ]
+   ]
+  },
+  {
+   "nom": "fougères et sous-bois",
+   "cases": [
+    [
+     0,
+     1,
+     6,
+     1
+    ],
+    [
+     8,
+     1,
+     18,
+     1
+    ],
+    [
+     21,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     6,
+     2
+    ],
+    [
+     10,
+     2,
+     18,
+     2
+    ],
+    [
+     21,
+     2,
+     23,
+     2
+    ],
+    [
+     12,
+     3,
+     14,
+     3
+    ],
+    [
+     21,
+     3,
+     22,
+     3
+    ],
+    [
+     15,
+     4,
+     17,
+     4
+    ],
+    [
+     15,
+     5,
+     16,
+     5
+    ],
+    [
+     0,
+     9,
+     0,
+     9
+    ],
+    [
+     13,
+     9,
+     14,
+     9
+    ],
+    [
+     16,
+     9,
+     16,
+     9
+    ],
+    [
+     21,
+     9,
+     23,
+     9
+    ],
+    [
+     13,
+     10,
+     13,
+     10
+    ],
+    [
+     22,
+     10,
+     23,
+     10
+    ],
+    [
+     23,
+     11,
+     23,
+     11
+    ],
+    [
+     6,
+     11,
+     7,
+     12
+    ],
+    [
+     2,
+     13,
+     16,
+     13
+    ],
+    [
+     20,
+     13,
+     23,
+     13
+    ],
+    [
+     0,
+     14,
+     23,
+     14
+    ]
+   ],
+   "note": "terrain difficile ; on s'y cache"
+  },
+  {
+   "nom": "souche arrachée de l'arbre couché",
+   "cases": [
+    [
+     11,
+     4,
+     12,
+     4
+    ]
+   ],
+   "note": "une galette de racines et de terre haute de deux mètres : on ne voit pas au travers"
+  },
+  {
+   "nom": "grands chênes",
+   "cases": [
+    [
+     7,
+     1,
+     7,
+     3
+    ],
+    [
+     8,
+     2,
+     8,
+     3
+    ],
+    [
+     19,
+     1,
+     20,
+     2
+    ],
+    [
+     19,
+     3,
+     19,
+     3
+    ],
+    [
+     18,
+     3,
+     18,
+     3
+    ],
+    [
+     0,
+     3,
+     0,
+     4
+    ],
+    [
+     1,
+     4,
+     1,
+     4
+    ],
+    [
+     3,
+     3,
+     4,
+     3
+    ],
+    [
+     4,
+     4,
+     4,
+     4
+    ],
+    [
+     23,
+     3,
+     23,
+     4
+    ],
+    [
+     22,
+     4,
+     22,
+     5
+    ],
+    [
+     0,
+     10,
+     1,
+     11
+    ],
+    [
+     23,
+     12,
+     23,
+     12
+    ]
+   ],
+   "note": "des troncs larges de trois pas : on ne voit pas au travers, on se cache derrière"
+  },
+  {
+   "nom": "creux, un seul",
+   "cases": [
+    [
+     16,
+     11,
+     20,
+     11
+    ],
+    [
+     18,
+     12,
+     19,
+     12
+    ]
+   ],
+   "note": "une cuvette pleine de feuilles mortes, un bon mètre plus bas que la route : qui s'y couche est caché ; on y descend sans peine par le sud"
+  },
+  {
+   "nom": "mur de la forêt",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     15,
+     23,
+     15
+    ]
+   ],
+   "note": "trop serré pour passer"
+  },
+  {
+   "nom": "route forestière",
+   "cases": [
+    [
+     0,
+     6,
+     23,
+     8
+    ]
+   ],
+   "note": "de la terre noire, des ornières profondes, des flaques"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "cache sous la souche",
+   "genre": "sac",
+   "case": [
+    10,
+    4
+   ],
+   "note": "un sac de braconnier glissé sous les racines de l'arbre couché : des collets, une corde de quinze mètres, un briquet à amadou",
+   "cache": true,
+   "trouver": {
+    "comp": "Perception",
+    "dd": 13
+   }
+  }
+ ]
+}

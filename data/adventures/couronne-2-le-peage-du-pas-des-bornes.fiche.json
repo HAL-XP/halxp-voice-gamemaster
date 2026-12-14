@@ -1,0 +1,20 @@
+{
+ "accroche": "Des loups sortis de la forêt, un col fermé par les hommes du griffon, et un chariot qui passe à minuit sans payer.",
+ "resume": "Deuxième chapitre de « La Couronne d'Aubry », à jouer après « Les Bannières de Hautemure ». La reine dort dans le givre, et la seule herboriste qui pourrait l'aider est enfermée au Pas des Bornes, où le nouveau Gardien des Routes a fermé le col. Sur la route du Roi, des loups trop hardis ; au péage, un sergent honnête qui obéit aux ordres ; et à minuit, un chariot noir monte des Terres avec un cercueil que personne ne doit ouvrir.",
+ "duree": "Une à deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  4,
+  5
+ ],
+ "ambiance": [
+  "Montagne",
+  "Enquête",
+  "Campagne"
+ ],
+ "image": "aventure_couronne-2-le-peage-du-pas-des-bornes.jpg",
+ "cadrage": "50% 50%"
+}

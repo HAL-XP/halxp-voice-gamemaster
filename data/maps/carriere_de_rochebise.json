@@ -1,0 +1,389 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_carriere_de_rochebise.jpg",
+ "sombre": false,
+ "arrivee": "route du village",
+ "description": "La carrière de Rochebise, vue de haut, par un jour froid et clair : une carrière à ciel ouvert taillée dans la montagne grise, des faces de roche tout autour, de la neige sur leurs sommets ; à l'ouest et à l'est, des gradins de roc taillé, comme un escalier de géant, percés de trous de barre à mine ; le sol plat, de la poussière de pierre et des éclats ; au nord, au milieu, la bouche noire des mines de Gris-Fer, étayée de grosses poutres, d'où sortent deux rails rouillés et un wagonnet ; au bout des rails, au milieu, le quai de chargement, un plancher épais, et la grue de bois des carriers, sa corde et son crochet ; au nord-est, un abri de planches pour les outils ; des blocs de pierre taillée, un traîneau chargé, des coins et des masses ; la carrière s'ouvre au sud sur la route du village.",
+ "zones": {
+  "route du village": [
+   12,
+   14
+  ],
+  "quai de chargement": [
+   11,
+   9
+  ],
+  "grue": [
+   16,
+   9
+  ],
+  "entrée de Gris-Fer": [
+   10,
+   2
+  ],
+  "rails": [
+   10,
+   6
+  ],
+  "gradins de l'ouest": [
+   3,
+   6
+  ],
+  "gradins de l'est": [
+   20,
+   7
+  ],
+  "abri des outils": [
+   17,
+   6
+  ],
+  "blocs taillés": [
+   4,
+   12
+  ]
+ },
+ "grille": [
+  "########################",
+  "##########..############",
+  "##########..############",
+  "###ooooooo.....ooooooo##",
+  "###oooo....o...oooooo###",
+  "###ooo.o...o.....ooooo##",
+  "###oo..o............oo##",
+  "###oo...............oo##",
+  "##ooo.........oo....oo##",
+  "##ooo...............oo##",
+  "##o..................o##",
+  "##o.ooo..........o...o##",
+  "##o..o..............oo##",
+  "###o....oo..........oo##",
+  "##########.....#########",
+  "##########.....#########"
+ ],
+ "decor": [
+  {
+   "nom": "parois de la carrière",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     9,
+     2
+    ],
+    [
+     12,
+     1,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     2,
+     7
+    ],
+    [
+     0,
+     8,
+     1,
+     13
+    ],
+    [
+     2,
+     13,
+     2,
+     13
+    ],
+    [
+     21,
+     4,
+     23,
+     4
+    ],
+    [
+     22,
+     3,
+     23,
+     13
+    ],
+    [
+     0,
+     14,
+     9,
+     15
+    ],
+    [
+     15,
+     14,
+     23,
+     15
+    ]
+   ],
+   "note": "des faces de roche grise hautes de six mètres : Athlétisme difficulté 15 pour les escalader"
+  },
+  {
+   "nom": "escalier taillé dans le roc",
+   "cases": [
+    [
+     4,
+     8,
+     4,
+     9
+    ]
+   ],
+   "note": "des marches étroites : par là, on monte aux gradins de l'ouest sans peine"
+  },
+  {
+   "nom": "gradins de l'ouest",
+   "cases": [
+    [
+     3,
+     3,
+     9,
+     3
+    ],
+    [
+     3,
+     4,
+     6,
+     4
+    ],
+    [
+     3,
+     5,
+     5,
+     5
+    ],
+    [
+     3,
+     6,
+     4,
+     7
+    ],
+    [
+     2,
+     8,
+     3,
+     9
+    ],
+    [
+     2,
+     10,
+     2,
+     12
+    ],
+    [
+     3,
+     13,
+     3,
+     13
+    ]
+   ],
+   "note": "des marches de géant taillées dans le roc, un mètre cinquante chacune : on y grimpe (terrain difficile) ; d'en haut, on domine la carrière"
+  },
+  {
+   "nom": "gradins de l'est",
+   "cases": [
+    [
+     15,
+     3,
+     21,
+     3
+    ],
+    [
+     15,
+     4,
+     20,
+     4
+    ],
+    [
+     20,
+     5,
+     21,
+     9
+    ],
+    [
+     21,
+     10,
+     21,
+     11
+    ],
+    [
+     20,
+     12,
+     21,
+     13
+    ]
+   ],
+   "note": "des marches de géant taillées dans le roc : on y grimpe (terrain difficile) ; d'en haut, on domine la carrière"
+  },
+  {
+   "nom": "abri des outils",
+   "cases": [
+    [
+     17,
+     5,
+     19,
+     5
+    ]
+   ],
+   "note": "un toit de planches sur ses poteaux, ouvert au sud : des coins, des masses, des cordes dessous"
+  },
+  {
+   "nom": "wagonnet",
+   "cases": [
+    [
+     11,
+     4,
+     11,
+     5
+    ]
+   ],
+   "note": "rouillé, sur les rails : poussé, il roule tout seul jusqu'au quai de chargement"
+  },
+  {
+   "nom": "blocs de pierre taillée",
+   "cases": [
+    [
+     7,
+     5,
+     7,
+     6
+    ],
+    [
+     4,
+     11,
+     6,
+     11
+    ],
+    [
+     5,
+     12,
+     5,
+     12
+    ],
+    [
+     17,
+     11,
+     17,
+     11
+    ]
+   ],
+   "note": "des cubes d'un mètre : on y grimpe ; abri"
+  },
+  {
+   "nom": "traîneau chargé",
+   "cases": [
+    [
+     8,
+     13,
+     9,
+     13
+    ]
+   ],
+   "note": "un bloc dessus ; il faut six hommes pour le tirer, ou un géant"
+  },
+  {
+   "nom": "grue des carriers",
+   "cases": [
+    [
+     14,
+     8,
+     15,
+     8
+    ]
+   ],
+   "note": "un bras de bois, une corde, un crochet de fer : elle lève un bloc d'une tonne"
+  },
+  {
+   "nom": "quai de chargement",
+   "cases": [
+    [
+     9,
+     8,
+     13,
+     9
+    ]
+   ],
+   "note": "un plancher épais, une marche au-dessus du sol"
+  },
+  {
+   "nom": "rails de Gris-Fer",
+   "cases": [
+    [
+     10,
+     3,
+     11,
+     7
+    ]
+   ],
+   "note": "rouillés, de la mine au quai"
+  },
+  {
+   "nom": "entrée de Gris-Fer",
+   "cases": [
+    [
+     10,
+     1,
+     11,
+     2
+    ]
+   ],
+   "note": "la bouche noire des vieilles mines naines, étayée de grosses poutres"
+  },
+  {
+   "nom": "route du village",
+   "cases": [
+    [
+     10,
+     14,
+     14,
+     15
+    ]
+   ],
+   "note": "des ornières de traîneaux"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "grue des carriers",
+   "genre": "treuil",
+   "case": [
+    14,
+    8
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "un bloc pend à son crochet quand on la charge ; le frein lâché, il tombe sur ce qui est dessous",
+   "peint": true
+  },
+  {
+   "nom": "frein de la grue",
+   "genre": "levier",
+   "case": [
+    14,
+    9
+   ],
+   "note": "baissé, la grue lâche sa charge d'un coup"
+  },
+  {
+   "nom": "coffre à outils",
+   "genre": "coffre",
+   "case": [
+    16,
+    6
+   ],
+   "note": "sous l'abri : des coins de fer, deux masses, quinze mètres de chaîne, de la corde",
+   "variante": ""
+  }
+ ]
+}

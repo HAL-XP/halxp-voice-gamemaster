@@ -1,0 +1,21 @@
+{
+ "accroche": "A silent abbey, a bronze door standing open, and at midnight a chant rising from under the ground.",
+ "resume": "Sixth chapter of \"The Crown of Aubry.\" The Vale is in mourning, the Great Seal has vanished, and the Abbey of the Effigies sings no more. Under its tower, the Door of Kings stands open. In the aisle of the sleeping kings, the old guardians stir; at its end, before a carved door, candles burn around signs drawn in chalk. And behind that door sleeps the first king of the Vale, who still has something to give.",
+ "duree": "One or two sessions of an hour and a half",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  8,
+  9
+ ],
+ "ambiance": [
+  "Crypt",
+  "Tombs",
+  "Trials",
+  "Campaign"
+ ],
+ "image": "aventure_couronne-6-la-crypte-des-rois.jpg",
+ "cadrage": "50% 50%"
+}

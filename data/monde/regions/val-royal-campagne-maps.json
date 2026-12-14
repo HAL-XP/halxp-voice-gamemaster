@@ -1,0 +1,2016 @@
+{
+ "note": "Plan des nouvelles cartes de combat de la campagne « La Couronne d'Aubry » (Val-Royal, DND-vb7, 14 Dec 2026), même format que val-royal-maps.json. Les huit cartes sont construites et peintes (phase B, tools/build_couronne_maps.py) et les chapitres sont dans data/adventures/ : data/maps/<id>.json fait foi, ce plan reste la trace de ce qui était voulu ; la peinture a déplacé des murs, des zones et des objets (les portes prévues au bord de l'image sont rentrées dans une ligne de mur, la cage de ronces est une cellule fermée d'une grille). Grille : « . » libre, « # » mur, « o » escalade / terrain difficile, « ~ » eau, « x » vide. Les cartes existantes que les chapitres réutilisent sont listées dans « reutilisees ».",
+ "reutilisees": {
+  "basse_cour_de_hautemure": "la basse-cour de Hautemure (les lices du tournoi ; la ville assiégée) (chapitres 1, 8)",
+  "cachot_du_guet": "les caves du château de Hautemure (chapitres 1, 8)",
+  "hotel_de_la_prevote": "le cabinet de la reine (chapitres 1)",
+  "gue_du_bois": "un gué de la route du Roi ; un gué de la Vieille-Chasse (chapitres 2, 7)",
+  "taverne": "la salle du Pavillon du Cerf Blanc (chapitres 3)",
+  "ferme_avalee": "la ferme des charbonniers de Grand-Essart (chapitres 3)",
+  "chene_qui_dort": "le Chêne-Roi (chapitres 3, 8)",
+  "antre_de_la_ronce": "l'antre de Mère Épine et de Mère Nielle (chapitres 3)",
+  "abbaye_cloitre": "l'Abbaye des Gisants (chapitres 4, 6)",
+  "chapelle_froide": "la chapelle basse de l'abbaye, autrefois au Forgeron (chapitres 4)",
+  "camp_des_bucherons": "le rendez-vous de chasse du baron (chapitres 5)"
+ },
+ "cartes": [
+  {
+   "id": "grande_salle_de_hautemure",
+   "nom": "La grande salle de Hautemure",
+   "nom_en": "The Great Hall of Highwall",
+   "cols": 24,
+   "rows": 16,
+   "sombre": false,
+   "sert": [
+    "couronne-1 (scène 2, le banquet)",
+    "couronne-8 (scène 3, le sacre du baron)"
+   ],
+   "peinture": "The great hall of a royal castle seen straight from above, roof removed, at night lit by many candles and torches: grey flagstone floor with a long blue runner from the double doors at the bottom middle up to a raised wooden dais along the top wall; on the dais a long high table with a white cloth, a carved oak throne in its middle with two smaller armchairs; two very long banquet tables with benches running down the hall, laden with silver dishes, roast meats, bread and wine jugs; four thick stone pillars; a huge fireplace with a roaring fire in the middle of the left wall; a sideboard with goblets and a silver hanap near a small door in the right wall; behind that wall a narrow serving room with wine barrels and shelves of jugs, and stone stairs going down at its bottom right; blue and silver banners with a white stag on the walls.",
+   "arrivee": "grandes portes",
+   "zones": [
+    {
+     "nom": "grandes portes",
+     "case": [
+      9,
+      14
+     ],
+     "role": "arrivée, la double porte de la salle"
+    },
+    {
+     "nom": "milieu de la salle",
+     "case": [
+      9,
+      8
+     ],
+     "role": "entre les deux longues tables"
+    },
+    {
+     "nom": "estrade",
+     "case": [
+      9,
+      3
+     ],
+     "role": "devant la haute table"
+    },
+    {
+     "nom": "devant la cheminée",
+     "case": [
+      2,
+      9
+     ],
+     "role": "la grande cheminée du mur ouest"
+    },
+    {
+     "nom": "dressoir de l'échanson",
+     "case": [
+      17,
+      8
+     ],
+     "role": "là où l'on remplit les coupes"
+    },
+    {
+     "nom": "porte de la passe",
+     "case": [
+      18,
+      4
+     ],
+     "role": "la petite porte vers la passe des cuisines"
+    },
+    {
+     "nom": "passe des cuisines",
+     "case": [
+      21,
+      4
+     ],
+     "role": "la réserve de vin et de cruches"
+    },
+    {
+     "nom": "escalier des cuisines",
+     "case": [
+      21,
+      13
+     ],
+     "role": "l'escalier qui descend aux cuisines et aux caves"
+    }
+   ],
+   "murs_portes": "Murs épais tout autour. Grandes portes au sud (9-10,15). Mur entre la salle et la passe (19, du nord au sud), percé d'une porte (19,4). Dans la passe, une cloison (20-22,9) ouverte en (21,9). L'escalier des cuisines (20-22,12-14) est un terrain difficile qui descend aux caves (carte cachot_du_guet). Quatre piliers (4,5), (4,10), (15,5), (15,10).",
+   "objets": [
+    {
+     "nom": "grandes portes",
+     "genre": "porte",
+     "case": [
+      9,
+      15
+     ],
+     "taille": [
+      2,
+      1
+     ],
+     "etat": "ouverte"
+    },
+    {
+     "nom": "haute table",
+     "genre": "table",
+     "case": [
+      6,
+      2
+     ],
+     "taille": [
+      7,
+      1
+     ]
+    },
+    {
+     "nom": "trône de la reine",
+     "genre": "trône",
+     "case": [
+      9,
+      1
+     ]
+    },
+    {
+     "nom": "fauteuil du prince",
+     "genre": "chaise",
+     "case": [
+      11,
+      1
+     ]
+    },
+    {
+     "nom": "fauteuil du baron",
+     "genre": "chaise",
+     "case": [
+      7,
+      1
+     ]
+    },
+    {
+     "nom": "longue table de l'ouest",
+     "genre": "table",
+     "case": [
+      6,
+      5
+     ],
+     "taille": [
+      1,
+      7
+     ]
+    },
+    {
+     "nom": "banc de l'ouest",
+     "genre": "banc",
+     "case": [
+      5,
+      5
+     ],
+     "taille": [
+      1,
+      7
+     ]
+    },
+    {
+     "nom": "longue table de l'est",
+     "genre": "table",
+     "case": [
+      12,
+      5
+     ],
+     "taille": [
+      1,
+      7
+     ]
+    },
+    {
+     "nom": "banc de l'est",
+     "genre": "banc",
+     "case": [
+      13,
+      5
+     ],
+     "taille": [
+      1,
+      7
+     ]
+    },
+    {
+     "nom": "feu de la grande cheminée",
+     "genre": "feu",
+     "case": [
+      1,
+      7
+     ],
+     "taille": [
+      1,
+      2
+     ]
+    },
+    {
+     "nom": "dressoir de l'échanson",
+     "genre": "table",
+     "case": [
+      17,
+      6
+     ],
+     "taille": [
+      1,
+      2
+     ],
+     "note": "le hanap du Cerf, les coupes"
+    },
+    {
+     "nom": "porte de la passe",
+     "genre": "porte",
+     "case": [
+      19,
+      4
+     ]
+    },
+    {
+     "nom": "tonneaux de vin",
+     "genre": "tonneau",
+     "case": [
+      22,
+      2
+     ]
+    },
+    {
+     "nom": "étagères aux cruches",
+     "genre": "étagères",
+     "case": [
+      20,
+      1
+     ]
+    },
+    {
+     "nom": "lanterne murale de l'estrade",
+     "genre": "lanterne murale",
+     "case": [
+      3,
+      1
+     ]
+    },
+    {
+     "nom": "lanterne murale des portes",
+     "genre": "lanterne murale",
+     "case": [
+      12,
+      14
+     ]
+    }
+   ],
+   "croquis": [
+    "########################",
+    "#..................#...#",
+    "#..................#...#",
+    "#..................#...#",
+    "#......................#",
+    "#...#..........#...#...#",
+    "#..................#...#",
+    "#..................#...#",
+    "#..................#...#",
+    "#..................##.##",
+    "#...#..........#...#...#",
+    "#..................#...#",
+    "#..................#ooo#",
+    "#..................#ooo#",
+    "#..................#ooo#",
+    "#########..#############"
+   ]
+  },
+  {
+   "id": "peage_des_bornes",
+   "nom": "Le péage du Pas des Bornes",
+   "nom_en": "The Bounds Pass Toll",
+   "cols": 24,
+   "rows": 16,
+   "sombre": false,
+   "sert": [
+    "couronne-2 (scènes 2 et 3, le jour puis la nuit)"
+   ],
+   "peinture": "A mountain pass seen straight from above in late autumn light: a wide paved royal road crosses the whole picture from left to right between grey rock walls and scree slopes at the top and bottom edges; a square stone toll tower with a slate-less open top on the upper side of the road, its door facing the road, inside a table with a ledger, an iron-bound chest and a camp bed; a heavy wooden barrier painted red and white across the road just left of the tower; two tall carved boundary stones with a stag and a river on the road edges, one far left, one far right; below the road on the left a small stone lockup with a barred door and a straw pallet inside; on the right a soldiers' camp: a fire, a weapon rack, griffon banners on poles; a halfling's covered herb cart with its mule tied near it; barrels by the tower.",
+   "arrivee": "route du Val",
+   "zones": [
+    {
+     "nom": "route du Val",
+     "case": [
+      23,
+      8
+     ],
+     "role": "arrivée, la route du Roi qui vient de Hautemure"
+    },
+    {
+     "nom": "route des Terres",
+     "case": [
+      0,
+      8
+     ],
+     "role": "la route qui descend vers les Terres et Clavière"
+    },
+    {
+     "nom": "devant la barrière",
+     "case": [
+      13,
+      8
+     ],
+     "role": "côté Val, devant la barrière du péage"
+    },
+    {
+     "nom": "porte de la tour",
+     "case": [
+      16,
+      6
+     ],
+     "role": "devant la tour du péage"
+    },
+    {
+     "nom": "salle de la tour",
+     "case": [
+      16,
+      3
+     ],
+     "role": "dans la tour, la table du péager"
+    },
+    {
+     "nom": "devant la remise",
+     "case": [
+      6,
+      9
+     ],
+     "role": "devant la porte de la remise"
+    },
+    {
+     "nom": "remise",
+     "case": [
+      6,
+      11
+     ],
+     "role": "la remise fermée où l'on enferme"
+    },
+    {
+     "nom": "feu des soldats",
+     "case": [
+      18,
+      12
+     ],
+     "role": "le camp des hommes du griffon"
+    },
+    {
+     "nom": "charrette de l'herboriste",
+     "case": [
+      11,
+      12
+     ],
+     "role": "la charrette bâchée, arrêtée"
+    },
+    {
+     "nom": "éboulis du nord",
+     "case": [
+      4,
+      2
+     ],
+     "role": "les éboulis au-dessus de la route"
+    }
+   ],
+   "murs_portes": "Parois de roche au nord et au sud, éboulis (terrain difficile) au pied. Tour du péage (13-19,1-5), porte (16,5). Remise (3-8,10-13), porte (6,10). La barrière du péage barre toute la route (12,6-9).",
+   "objets": [
+    {
+     "nom": "barrière du péage",
+     "genre": "grille",
+     "case": [
+      12,
+      6
+     ],
+     "taille": [
+      1,
+      4
+     ],
+     "etat": "fermée"
+    },
+    {
+     "nom": "porte de la tour",
+     "genre": "porte",
+     "case": [
+      16,
+      5
+     ]
+    },
+    {
+     "nom": "porte de la remise",
+     "genre": "porte",
+     "case": [
+      6,
+      10
+     ],
+     "etat": "verrouillée"
+    },
+    {
+     "nom": "borne royale de l'ouest",
+     "genre": "pierre levée",
+     "case": [
+      3,
+      5
+     ]
+    },
+    {
+     "nom": "borne royale de l'est",
+     "genre": "pierre levée",
+     "case": [
+      21,
+      5
+     ]
+    },
+    {
+     "nom": "coffre du péage",
+     "genre": "coffre",
+     "case": [
+      18,
+      2
+     ],
+     "etat": "verrouillé"
+    },
+    {
+     "nom": "registre du péage",
+     "genre": "livre",
+     "case": [
+      14,
+      3
+     ]
+    },
+    {
+     "nom": "table du péager",
+     "genre": "table",
+     "case": [
+      15,
+      2
+     ]
+    },
+    {
+     "nom": "lit de camp du sergent",
+     "genre": "couchage",
+     "case": [
+      18,
+      4
+     ]
+    },
+    {
+     "nom": "feu des soldats",
+     "genre": "feu",
+     "case": [
+      19,
+      11
+     ]
+    },
+    {
+     "nom": "râtelier des soldats",
+     "genre": "râtelier",
+     "case": [
+      21,
+      11
+     ]
+    },
+    {
+     "nom": "charrette de l'herboriste",
+     "genre": "charrette",
+     "case": [
+      9,
+      11
+     ],
+     "taille": [
+      2,
+      1
+     ]
+    },
+    {
+     "nom": "paillasse de la remise",
+     "genre": "paillasse",
+     "case": [
+      4,
+      11
+     ]
+    },
+    {
+     "nom": "tonneaux du péage",
+     "genre": "tonneau",
+     "case": [
+      10,
+      4
+     ]
+    }
+   ],
+   "croquis": [
+    "########################",
+    "##oooo.......#######oo##",
+    "#ooo.........#.....#ooo#",
+    "#oo..........#.....#.oo#",
+    "#o...........#.....#..o#",
+    ".............###.###....",
+    "........................",
+    "........................",
+    "........................",
+    "........................",
+    "...###.##...............",
+    "...#....#.............oo",
+    "...#....#...........oooo",
+    "o..######.........oo####",
+    "oooooo........oooo######",
+    "########################"
+   ]
+  },
+  {
+   "id": "salle_de_griffemont",
+   "nom": "La grande salle de Griffemont",
+   "nom_en": "The Great Hall of Griffemont",
+   "cols": 24,
+   "rows": 16,
+   "sombre": false,
+   "sert": [
+    "couronne-5 (scène 1, le festin ; scène 3, le cabinet du baron la nuit)"
+   ],
+   "peinture": "Inside a baron's castle seen straight from above, roof removed, evening torchlight: on the left a great hall with dark oak floorboards, a raised high table and a carved chair along the top wall, two long feast tables with benches, a large stone statue of a griffon with spread wings in the middle of the hall, a bearskin rug, a fireplace in the left wall, hunting trophies and green and silver banners with a griffon; on the right of the hall a narrow corridor running top to bottom; top right a rich study with a writing desk covered in letters and maps, an armchair, shelves of ledgers, an iron-bound chest; bottom right a small armoury and bedroom with a weapon rack, a plain bed and a travel chest.",
+   "arrivee": "grande porte",
+   "zones": [
+    {
+     "nom": "grande porte",
+     "case": [
+      6,
+      14
+     ],
+     "role": "arrivée, la porte de la grande salle"
+    },
+    {
+     "nom": "milieu de la salle",
+     "case": [
+      6,
+      11
+     ],
+     "role": "devant le griffon de pierre"
+    },
+    {
+     "nom": "haut bout",
+     "case": [
+      6,
+      3
+     ],
+     "role": "devant la haute table du baron"
+    },
+    {
+     "nom": "devant la cheminée",
+     "case": [
+      2,
+      9
+     ],
+     "role": "la cheminée du mur ouest"
+    },
+    {
+     "nom": "couloir",
+     "case": [
+      14,
+      7
+     ],
+     "role": "le couloir des appartements"
+    },
+    {
+     "nom": "porte du cabinet",
+     "case": [
+      15,
+      3
+     ],
+     "role": "devant la porte du cabinet du baron"
+    },
+    {
+     "nom": "cabinet du baron",
+     "case": [
+      19,
+      4
+     ],
+     "role": "le bureau, les lettres"
+    },
+    {
+     "nom": "armurerie",
+     "case": [
+      19,
+      11
+     ],
+     "role": "l'armurerie et la chambre de Lothaire"
+    },
+    {
+     "nom": "porte du couloir",
+     "case": [
+      14,
+      14
+     ],
+     "role": "la petite porte vers la cour"
+    },
+    {
+     "nom": "porte secrète",
+     "case": [
+      22,
+      3
+     ],
+     "role": "derrière les étagères, l'escalier dérobé"
+    }
+   ],
+   "murs_portes": "Murs épais. Grande porte au sud (6-7,15). Mur entre la salle et le couloir (13), porte (13,7). Mur entre le couloir et les appartements (16), portes du cabinet (16,3) et de l'armurerie (16,11). Mur entre le cabinet et l'armurerie (16-23,7). Porte du couloir vers la cour (14,15). Porte secrète du cabinet (23,3) : un escalier dérobé qui descend dans la cour.",
+   "objets": [
+    {
+     "nom": "grande porte",
+     "genre": "porte",
+     "case": [
+      6,
+      15
+     ],
+     "taille": [
+      2,
+      1
+     ],
+     "etat": "ouverte"
+    },
+    {
+     "nom": "haute table du baron",
+     "genre": "table",
+     "case": [
+      4,
+      2
+     ],
+     "taille": [
+      5,
+      1
+     ]
+    },
+    {
+     "nom": "siège du baron",
+     "genre": "trône",
+     "case": [
+      6,
+      1
+     ]
+    },
+    {
+     "nom": "table du festin de l'ouest",
+     "genre": "table",
+     "case": [
+      3,
+      4
+     ],
+     "taille": [
+      1,
+      8
+     ]
+    },
+    {
+     "nom": "table du festin de l'est",
+     "genre": "table",
+     "case": [
+      9,
+      4
+     ],
+     "taille": [
+      1,
+      8
+     ]
+    },
+    {
+     "nom": "griffon de pierre",
+     "genre": "statue",
+     "case": [
+      6,
+      7
+     ],
+     "taille": [
+      2,
+      2
+     ]
+    },
+    {
+     "nom": "tapis d'ours",
+     "genre": "tapis",
+     "case": [
+      10,
+      12
+     ],
+     "taille": [
+      2,
+      2
+     ]
+    },
+    {
+     "nom": "feu de la cheminée",
+     "genre": "feu",
+     "case": [
+      1,
+      8
+     ],
+     "taille": [
+      1,
+      2
+     ]
+    },
+    {
+     "nom": "porte du couloir",
+     "genre": "porte",
+     "case": [
+      13,
+      7
+     ]
+    },
+    {
+     "nom": "porte du cabinet",
+     "genre": "porte",
+     "case": [
+      16,
+      3
+     ],
+     "etat": "verrouillée"
+    },
+    {
+     "nom": "porte de l'armurerie",
+     "genre": "porte",
+     "case": [
+      16,
+      11
+     ]
+    },
+    {
+     "nom": "bureau du baron",
+     "genre": "bureau",
+     "case": [
+      19,
+      2
+     ],
+     "taille": [
+      2,
+      1
+     ]
+    },
+    {
+     "nom": "fauteuil du baron",
+     "genre": "chaise",
+     "case": [
+      19,
+      1
+     ]
+    },
+    {
+     "nom": "étagères des registres",
+     "genre": "étagères",
+     "case": [
+      17,
+      1
+     ]
+    },
+    {
+     "nom": "coffre du baron",
+     "genre": "coffre",
+     "case": [
+      22,
+      1
+     ],
+     "etat": "verrouillé"
+    },
+    {
+     "nom": "aiguille du coffre du baron",
+     "genre": "aiguille empoisonnée",
+     "case": [
+      22,
+      1
+     ]
+    },
+    {
+     "nom": "porte secrète du cabinet",
+     "genre": "porte secrète",
+     "case": [
+      23,
+      3
+     ]
+    },
+    {
+     "nom": "râtelier de l'armurerie",
+     "genre": "râtelier",
+     "case": [
+      18,
+      8
+     ],
+     "taille": [
+      2,
+      1
+     ]
+    },
+    {
+     "nom": "lit de Lothaire",
+     "genre": "lit",
+     "case": [
+      21,
+      13
+     ]
+    },
+    {
+     "nom": "coffre de Lothaire",
+     "genre": "coffre",
+     "case": [
+      22,
+      9
+     ],
+     "etat": "verrouillé"
+    },
+    {
+     "nom": "porte de la cour",
+     "genre": "porte",
+     "case": [
+      14,
+      15
+     ]
+    },
+    {
+     "nom": "lanterne du couloir",
+     "genre": "lanterne murale",
+     "case": [
+      14,
+      1
+     ]
+    }
+   ],
+   "croquis": [
+    "########################",
+    "#............#..#......#",
+    "#............#..#......#",
+    "#............#..........",
+    "#............#..#......#",
+    "#............#..#......#",
+    "#............#..#......#",
+    "#..............#########",
+    "#............#..#......#",
+    "#............#..#......#",
+    "#............#..#......#",
+    "#............#.........#",
+    "#............#..#......#",
+    "#............#..#......#",
+    "#............#..#......#",
+    "######..######.#########"
+   ]
+  },
+  {
+   "id": "cour_de_griffemont",
+   "nom": "La cour de Griffemont",
+   "nom_en": "The Bailey of Griffemont",
+   "cols": 24,
+   "rows": 16,
+   "sombre": true,
+   "sert": [
+    "couronne-5 (scène 4, la fuite de nuit avec le prince)"
+   ],
+   "peinture": "The bailey of a baron's castle at night seen straight from above, moonlight and a few braziers: thick curtain walls all round; along the top the stone front of the great keep with a wide oak door at its middle and steps; on the left a long wooden stable with horses in open stalls and hay; on the right a stone kennel behind an iron grille, big hunting dogs inside; a round well in the middle of the cobbled yard; a hay cart, a woodpile; at the bottom middle a gatehouse passage with a raised iron portcullis and a winch beside it, and beyond it the planks of a lowered drawbridge over a dark dry moat; stone stairs up to the wall walk in the bottom corners; a small postern door in the right wall; green and silver griffon banners.",
+   "arrivee": "perron du donjon",
+   "zones": [
+    {
+     "nom": "perron du donjon",
+     "case": [
+      11,
+      5
+     ],
+     "role": "arrivée, devant la grande porte du donjon"
+    },
+    {
+     "nom": "milieu de la cour",
+     "case": [
+      8,
+      7
+     ],
+     "role": "les pavés de la cour"
+    },
+    {
+     "nom": "puits",
+     "case": [
+      10,
+      9
+     ],
+     "role": "à côté du puits"
+    },
+    {
+     "nom": "écuries",
+     "case": [
+      3,
+      8
+     ],
+     "role": "les stalles des chevaux"
+    },
+    {
+     "nom": "devant le chenil",
+     "case": [
+      17,
+      8
+     ],
+     "role": "devant la grille du chenil"
+    },
+    {
+     "nom": "chenil",
+     "case": [
+      20,
+      8
+     ],
+     "role": "les chiens du baron"
+    },
+    {
+     "nom": "passage de la porte",
+     "case": [
+      11,
+      12
+     ],
+     "role": "sous la voûte de la porte, avant la herse"
+    },
+    {
+     "nom": "pont-levis",
+     "case": [
+      11,
+      15
+     ],
+     "role": "le pont-levis, au-dessus des douves sèches"
+    },
+    {
+     "nom": "poterne",
+     "case": [
+      22,
+      12
+     ],
+     "role": "la petite porte du mur est"
+    },
+    {
+     "nom": "chemin de ronde ouest",
+     "case": [
+      1,
+      14
+     ],
+     "role": "l'escalier du chemin de ronde"
+    },
+    {
+     "nom": "chemin de ronde est",
+     "case": [
+      22,
+      14
+     ],
+     "role": "l'escalier du chemin de ronde"
+    }
+   ],
+   "murs_portes": "Courtine tout autour. Le donjon ferme le nord (7-16,0-4), grande porte (11-12,4). Écuries (1-5,6-11), ouvertes à l'est. Chenil (18-22,6-10), fermé d'une grille (18,8). Passage de la porte (10-13,12-15) entre deux murs (9 et 14), herse (10-13,13). Poterne (23,12). Escaliers du chemin de ronde (terrain difficile) aux coins du sud.",
+   "objets": [
+    {
+     "nom": "grande porte du donjon",
+     "genre": "porte",
+     "case": [
+      11,
+      4
+     ],
+     "taille": [
+      2,
+      1
+     ]
+    },
+    {
+     "nom": "herse de la porte",
+     "genre": "grille",
+     "case": [
+      10,
+      13
+     ],
+     "taille": [
+      4,
+      1
+     ],
+     "etat": "ouverte"
+    },
+    {
+     "nom": "treuil du pont-levis",
+     "genre": "treuil",
+     "case": [
+      8,
+      12
+     ]
+    },
+    {
+     "nom": "grille du chenil",
+     "genre": "grille",
+     "case": [
+      18,
+      8
+     ],
+     "etat": "verrouillée"
+    },
+    {
+     "nom": "puits de la cour",
+     "genre": "puits",
+     "case": [
+      11,
+      8
+     ],
+     "taille": [
+      2,
+      2
+     ]
+    },
+    {
+     "nom": "charrette de foin",
+     "genre": "charrette",
+     "case": [
+      6,
+      13
+     ],
+     "taille": [
+      2,
+      1
+     ]
+    },
+    {
+     "nom": "poterne",
+     "genre": "porte",
+     "case": [
+      23,
+      12
+     ],
+     "etat": "verrouillée"
+    },
+    {
+     "nom": "râtelier des gardes",
+     "genre": "râtelier",
+     "case": [
+      15,
+      13
+     ]
+    },
+    {
+     "nom": "feu des gardes",
+     "genre": "feu",
+     "case": [
+      17,
+      14
+     ]
+    },
+    {
+     "nom": "paillasse du palefrenier",
+     "genre": "paillasse",
+     "case": [
+      2,
+      7
+     ]
+    },
+    {
+     "nom": "tas de bois",
+     "genre": "tas de bois",
+     "case": [
+      20,
+      5
+     ]
+    }
+   ],
+   "croquis": [
+    "########################",
+    "#......##########......#",
+    "#......##########......#",
+    "#......##########......#",
+    "#......####..####......#",
+    "#......................#",
+    "######............######",
+    "#.................#....#",
+    "#......................#",
+    "#.................#....#",
+    "#.................######",
+    "######.................#",
+    "#........#....#.........",
+    "#o.......#....#.......o#",
+    "#oo......#....#......oo#",
+    "##########....##########"
+   ]
+  },
+  {
+   "id": "crypte_des_rois",
+   "nom": "La Crypte des Rois",
+   "nom_en": "The Kings' Crypt",
+   "cols": 24,
+   "rows": 16,
+   "sombre": true,
+   "sert": [
+    "couronne-6 (scènes 2 et 3, l'allée des rois et le rite des Gisants)"
+   ],
+   "peinture": "A vast royal crypt under an abbey seen straight from above, in darkness lit by a few braziers and candles: worn stone stairs coming down in the top left corner into a small vestibule; below it a tall bronze double door standing open, engraved with a stag above a river; a long vaulted hall running across the whole picture from left to right, lined with stone tombs topped by carved recumbent kings and queens with crowns and swords; two small chapels opening off the top of the hall, each with a stone statue of a crowned figure; at the bottom left an ossuary with skulls and bones heaped along the walls; at the bottom right a side chapel with grey straw pallets, a chest and lead masks; at the right end of the hall a black stone altar with candles, chalk circles and spilled wax before a sealed carved door in the right wall.",
+   "arrivee": "bas de l'escalier",
+   "zones": [
+    {
+     "nom": "bas de l'escalier",
+     "case": [
+      2,
+      3
+     ],
+     "role": "arrivée, l'escalier qui descend de l'abbaye"
+    },
+    {
+     "nom": "devant la Porte des Rois",
+     "case": [
+      2,
+      7
+     ],
+     "role": "la porte de bronze, ouverte"
+    },
+    {
+     "nom": "allée des rois",
+     "case": [
+      9,
+      8
+     ],
+     "role": "le milieu de l'allée, entre les gisants"
+    },
+    {
+     "nom": "chapelle du Chasseur",
+     "case": [
+      10,
+      2
+     ],
+     "role": "la statue d'Aubry le Chasseur"
+    },
+    {
+     "nom": "chapelle de la Reine",
+     "case": [
+      18,
+      2
+     ],
+     "role": "la statue de la reine Ermessinde"
+    },
+    {
+     "nom": "ossuaire",
+     "case": [
+      4,
+      13
+     ],
+     "role": "les os des anciens moines"
+    },
+    {
+     "nom": "chapelle des Gisants",
+     "case": [
+      16,
+      13
+     ],
+     "role": "là où dorment les Gisants"
+    },
+    {
+     "nom": "autel des Gisants",
+     "case": [
+      19,
+      8
+     ],
+     "role": "le cercle de craie et l'autel noir"
+    },
+    {
+     "nom": "devant la porte d'Aubry",
+     "case": [
+      22,
+      8
+     ],
+     "role": "la porte du tombeau d'Aubry"
+    }
+   ],
+   "murs_portes": "Roc tout autour. Escalier (1-3,1-2, terrain difficile) vers l'abbaye (carte abbaye_cloitre). Porte des Rois (2,5), ouverte. Allée (1-22,6-10). Chapelles du nord ouvertes en (10,4-5) et (18,4-5). Ossuaire (1-7,12-14), ouvert en (4,11), tas d'os (terrain difficile) au fond. Chapelle des Gisants (14-18,12-14), ouverte en (16,11). Porte d'Aubry (23,8) vers la carte tombeau_d_aubry.",
+   "objets": [
+    {
+     "nom": "Porte des Rois",
+     "genre": "porte",
+     "case": [
+      2,
+      5
+     ],
+     "etat": "ouverte",
+     "note": "ouverte avec le Grand Sceau"
+    },
+    {
+     "nom": "tombeau de Gautier Ier",
+     "genre": "tombeau",
+     "case": [
+      6,
+      6
+     ],
+     "taille": [
+      2,
+      1
+     ]
+    },
+    {
+     "nom": "tombeau de la reine Bertrade",
+     "genre": "tombeau",
+     "case": [
+      13,
+      6
+     ],
+     "taille": [
+      2,
+      1
+     ]
+    },
+    {
+     "nom": "tombeau d'Aubry II",
+     "genre": "tombeau",
+     "case": [
+      6,
+      10
+     ],
+     "taille": [
+      2,
+      1
+     ]
+    },
+    {
+     "nom": "tombeau de Gautier IV",
+     "genre": "tombeau",
+     "case": [
+      13,
+      10
+     ],
+     "taille": [
+      2,
+      1
+     ],
+     "note": "le père de la Reine Grise"
+    },
+    {
+     "nom": "tombeau préparé",
+     "genre": "tombeau",
+     "case": [
+      17,
+      10
+     ],
+     "taille": [
+      2,
+      1
+     ],
+     "note": "vide, prêt pour la reine Ermengarde"
+    },
+    {
+     "nom": "brasero de l'ouest",
+     "genre": "brasier",
+     "case": [
+      4,
+      8
+     ]
+    },
+    {
+     "nom": "brasero de l'est",
+     "genre": "brasier",
+     "case": [
+      16,
+      8
+     ]
+    },
+    {
+     "nom": "autel des Gisants",
+     "genre": "autel",
+     "case": [
+      20,
+      7
+     ],
+     "taille": [
+      1,
+      2
+     ]
+    },
+    {
+     "nom": "porte d'Aubry",
+     "genre": "porte",
+     "case": [
+      23,
+      8
+     ],
+     "etat": "fermée"
+    },
+    {
+     "nom": "dalle creuse",
+     "genre": "fosse cachée",
+     "case": [
+      11,
+      8
+     ],
+     "note": "trois mètres de chute dans un caveau effondré"
+    },
+    {
+     "nom": "voûte fendue",
+     "genre": "plafond piégé",
+     "case": [
+      15,
+      7
+     ]
+    },
+    {
+     "nom": "statue d'Aubry le Chasseur",
+     "genre": "statue",
+     "case": [
+      10,
+      1
+     ]
+    },
+    {
+     "nom": "statue de la reine Ermessinde",
+     "genre": "statue",
+     "case": [
+      18,
+      1
+     ]
+    },
+    {
+     "nom": "coffre des offrandes",
+     "genre": "coffre",
+     "case": [
+      6,
+      12
+     ]
+    },
+    {
+     "nom": "paillasses des Gisants",
+     "genre": "paillasse",
+     "case": [
+      15,
+      13
+     ]
+    },
+    {
+     "nom": "coffre des Gisants",
+     "genre": "coffre",
+     "case": [
+      17,
+      12
+     ],
+     "etat": "verrouillé"
+    },
+    {
+     "nom": "torche du vestibule",
+     "genre": "torche",
+     "case": [
+      1,
+      4
+     ]
+    }
+   ],
+   "croquis": [
+    "########################",
+    "#ooo#####...#####...####",
+    "#ooo#####...#####...####",
+    "#...#####...#####...####",
+    "#...######.#######.#####",
+    "##.#######.#######.#####",
+    "#......................#",
+    "#......................#",
+    "#.......................",
+    "#......................#",
+    "#......................#",
+    "####.###########.#######",
+    "#.......######.....#####",
+    "#.......######.....#####",
+    "#ooooooo######.....#####",
+    "########################"
+   ]
+  },
+  {
+   "id": "tombeau_d_aubry",
+   "nom": "Le tombeau d'Aubry",
+   "nom_en": "Aubry's Tomb",
+   "cols": 24,
+   "rows": 16,
+   "sombre": true,
+   "sert": [
+    "couronne-6 (scène 4, l'épreuve d'Aubry)"
+   ],
+   "peinture": "A round domed burial chamber deep under the earth seen straight from above, dim golden light from a single old lamp: smooth pale stone floor engraved with a great oak leaf pattern; in the centre on a low step a long stone tomb with the carved figure of a bearded king holding a hunting horn, an empty velvet cushion at his head and a small bronze lamp burning with an orange flame; just below the tomb a huge stone knight statue kneeling on one knee, sword point down; thick oak roots breaking through the vault in the upper right and hanging to the floor; three shallow niches at the top, right and bottom of the round wall, two with iron braziers; the entrance arch on the left; one engraved floor slab a few steps inside the entrance.",
+   "arrivee": "entrée",
+   "zones": [
+    {
+     "nom": "entrée",
+     "case": [
+      1,
+      8
+     ],
+     "role": "arrivée, l'arche qui vient de la crypte"
+    },
+    {
+     "nom": "devant le tombeau",
+     "case": [
+      10,
+      10
+     ],
+     "role": "au pied du tombeau, devant le Gardien"
+    },
+    {
+     "nom": "tête du tombeau",
+     "case": [
+      11,
+      5
+     ],
+     "role": "à la tête d'Aubry, la lampe et le coussin vide"
+    },
+    {
+     "nom": "racines du Chêne",
+     "case": [
+      17,
+      4
+     ],
+     "role": "les racines qui crèvent la voûte"
+    },
+    {
+     "nom": "niche du nord",
+     "case": [
+      11,
+      1
+     ],
+     "role": "la niche du courage"
+    },
+    {
+     "nom": "niche de l'est",
+     "case": [
+      21,
+      8
+     ],
+     "role": "la niche de la vérité"
+    },
+    {
+     "nom": "niche du sud",
+     "case": [
+      10,
+      14
+     ],
+     "role": "la niche de la pitié"
+    }
+   ],
+   "murs_portes": "Salle ronde dans le roc. Entrée à l'ouest (0,8), vers la carte crypte_des_rois. Trois niches : nord (9-14,1), est (22,8), sud (9-14,14). La niche de l'est cache la porte secrète du boyau des Gisants (22,8). Racines (terrain difficile) au nord-est.",
+   "objets": [
+    {
+     "nom": "tombeau d'Aubry le Premier",
+     "genre": "tombeau",
+     "case": [
+      11,
+      7
+     ],
+     "taille": [
+      2,
+      3
+     ]
+    },
+    {
+     "nom": "le Gardien d'Aubry",
+     "genre": "statue",
+     "case": [
+      11,
+      11
+     ],
+     "taille": [
+      2,
+      2
+     ],
+     "note": "le chevalier de pierre ; c'est le golem de pierre"
+    },
+    {
+     "nom": "lampe de Gris-Fer",
+     "genre": "lanterne",
+     "case": [
+      11,
+      6
+     ],
+     "note": "allumée au feu d'Ardéon, il y a quatre cents ans"
+    },
+    {
+     "nom": "coussin de la couronne",
+     "genre": "sac",
+     "case": [
+      12,
+      6
+     ],
+     "note": "vide"
+    },
+    {
+     "nom": "brasero du nord",
+     "genre": "brasier",
+     "case": [
+      12,
+      1
+     ]
+    },
+    {
+     "nom": "brasero du sud",
+     "genre": "brasier",
+     "case": [
+      12,
+      14
+     ]
+    },
+    {
+     "nom": "porte secrète du boyau",
+     "genre": "porte secrète",
+     "case": [
+      22,
+      8
+     ]
+    },
+    {
+     "nom": "dalle du parjure",
+     "genre": "statue de feu",
+     "case": [
+      5,
+      8
+     ],
+     "note": "le Gardien souffle le feu sur qui ment ou vole"
+    }
+   ],
+   "croquis": [
+    "########################",
+    "#########......#########",
+    "######............######",
+    "####............ooo.####",
+    "###.............ooo..###",
+    "##..............ooo...##",
+    "##....................##",
+    "#.....................##",
+    ".......................#",
+    "#.....................##",
+    "##....................##",
+    "###..................###",
+    "####................####",
+    "######............######",
+    "#########......#########",
+    "########################"
+   ]
+  },
+  {
+   "id": "village_avale",
+   "nom": "Le village avalé",
+   "nom_en": "The Swallowed Village",
+   "cols": 24,
+   "rows": 16,
+   "sombre": true,
+   "sert": [
+    "couronne-7 (scène 1, Pré-sur-Sauvelle pris par la forêt)"
+   ],
+   "peinture": "A small farming village square at night seen straight from above, roofs removed, swallowed overnight by a wild forest: at the top middle a small stone church with wooden pews and a bell hanging inside, its double door shut and barricaded; four stone and timber cottages on the left and right, one with a huge oak tree grown right through its middle, another full of brambles; a round stone well in the middle of the square; brambles, ivy, ferns and young trees pushing up through the cobbles everywhere; an overturned cart, a woodpile; fruit trees of an orchard pressing in on the right; a dirt road coming in at the bottom middle; moonlight, a few lanterns lying on the ground.",
+   "arrivee": "route du village",
+   "zones": [
+    {
+     "nom": "route du village",
+     "case": [
+      11,
+      15
+     ],
+     "role": "arrivée, la route qui entre au village"
+    },
+    {
+     "nom": "puits",
+     "case": [
+      10,
+      9
+     ],
+     "role": "à côté du puits"
+    },
+    {
+     "nom": "parvis de l'église",
+     "case": [
+      11,
+      5
+     ],
+     "role": "devant la porte barricadée"
+    },
+    {
+     "nom": "nef",
+     "case": [
+      11,
+      3
+     ],
+     "role": "dans l'église, avec les villageois"
+    },
+    {
+     "nom": "maison de l'ouest",
+     "case": [
+      3,
+      7
+     ],
+     "role": "la maison de l'ouest"
+    },
+    {
+     "nom": "maison de l'est",
+     "case": [
+      19,
+      7
+     ],
+     "role": "la maison au chêne"
+    },
+    {
+     "nom": "maison du sud-ouest",
+     "case": [
+      3,
+      12
+     ],
+     "role": "la maison du sud-ouest"
+    },
+    {
+     "nom": "maison du sud-est",
+     "case": [
+      19,
+      12
+     ],
+     "role": "la maison aux ronces"
+    },
+    {
+     "nom": "verger de l'est",
+     "case": [
+      22,
+      10
+     ],
+     "role": "les arbres du verger qui avancent"
+    },
+    {
+     "nom": "lisière du nord-ouest",
+     "case": [
+      1,
+      0
+     ],
+     "role": "les ronces de la lisière"
+    }
+   ],
+   "murs_portes": "Église (8-15,0-4), porte (11-12,4), barricadée de l'intérieur. Maisons : ouest (1-5,4-8, porte 5,6), est (18-22,4-8, porte 18,6, un chêne au milieu), sud-ouest (1-5,11-14, porte 5,12), sud-est (18-22,11-14, porte 18,13, pleine de ronces). Ronces et broussailles (terrain difficile) partout où il y a des « o ».",
+   "objets": [
+    {
+     "nom": "porte de l'église",
+     "genre": "porte",
+     "case": [
+      11,
+      4
+     ],
+     "taille": [
+      2,
+      1
+     ],
+     "etat": "verrouillée",
+     "note": "barricadée de l'intérieur"
+    },
+    {
+     "nom": "cloche de l'église",
+     "genre": "cloche",
+     "case": [
+      11,
+      1
+     ]
+    },
+    {
+     "nom": "corde de la cloche",
+     "genre": "corde de cloche",
+     "case": [
+      12,
+      2
+     ]
+    },
+    {
+     "nom": "banc de l'église",
+     "genre": "banc",
+     "case": [
+      9,
+      2
+     ],
+     "taille": [
+      1,
+      2
+     ]
+    },
+    {
+     "nom": "second banc de l'église",
+     "genre": "banc",
+     "case": [
+      14,
+      2
+     ],
+     "taille": [
+      1,
+      2
+     ]
+    },
+    {
+     "nom": "puits du village",
+     "genre": "puits",
+     "case": [
+      11,
+      8
+     ],
+     "taille": [
+      2,
+      2
+     ]
+    },
+    {
+     "nom": "charrette renversée",
+     "genre": "charrette",
+     "case": [
+      7,
+      10
+     ],
+     "taille": [
+      2,
+      1
+     ]
+    },
+    {
+     "nom": "tas de bois du charron",
+     "genre": "tas de bois",
+     "case": [
+      16,
+      9
+     ]
+    },
+    {
+     "nom": "porte de la maison de l'ouest",
+     "genre": "porte",
+     "case": [
+      5,
+      6
+     ]
+    },
+    {
+     "nom": "porte de la maison de l'est",
+     "genre": "porte",
+     "case": [
+      18,
+      6
+     ]
+    },
+    {
+     "nom": "porte de la maison du sud-ouest",
+     "genre": "porte",
+     "case": [
+      5,
+      12
+     ]
+    },
+    {
+     "nom": "porte de la maison du sud-est",
+     "genre": "porte",
+     "case": [
+      18,
+      13
+     ]
+    },
+    {
+     "nom": "cave éventrée",
+     "genre": "fosse cachée",
+     "case": [
+      14,
+      10
+     ],
+     "note": "une cave dont le plancher a cédé sous les racines"
+    },
+    {
+     "nom": "ronces sous les feuilles",
+     "genre": "fosse cachée",
+     "case": [
+      8,
+      13
+     ]
+    },
+    {
+     "nom": "huche à pain",
+     "genre": "coffre",
+     "case": [
+      3,
+      6
+     ]
+    },
+    {
+     "nom": "lit de la maison du sud-ouest",
+     "genre": "lit",
+     "case": [
+      3,
+      13
+     ]
+    }
+   ],
+   "croquis": [
+    "oooo....########....oooo",
+    "o#o.....#......#.....#oo",
+    "oo......#......#......oo",
+    "........#......#........",
+    ".#####..###..###..#####.",
+    ".#...#..oo....oo..#.#.#.",
+    ".#....oo........oo..###.",
+    ".#...#............#...#.",
+    ".#####............#####.",
+    "oo....................oo",
+    "oo..................oooo",
+    ".#####.....oo.....#####.",
+    ".#.........oooo...#.oo#.",
+    ".#...#..............oo#.",
+    ".#####............#####.",
+    "oooooooooo....oooooooooo"
+   ]
+  },
+  {
+   "id": "cercle_des_commeres",
+   "nom": "Le cercle des Commères",
+   "nom_en": "The Gossips' Ring",
+   "cols": 24,
+   "rows": 16,
+   "sombre": true,
+   "sert": [
+    "couronne-7 (scène 3, le sabbat des sorcières et le Cerf Blanc)"
+   ],
+   "peinture": "A dead clearing deep in an old dark forest at night seen straight from above, under a sickly green moon: a rough ring of six tall mossy standing stones around a bare trampled ground; in the middle a huge black iron cauldron on a green fire; near the top a cage woven of living black brambles as big as a hut, a white stag with great antlers trapped inside; a chair made of antlers and bones; a pile of firewood, a sack of bones; a hunters' net hidden in the leaves and a covered wolf pit near the bottom; a black peat bog with dead reeds on the right; gnarled dead trees and thick brambles all around the edge; a narrow path entering at the bottom middle.",
+   "arrivee": "sentier du sud",
+   "zones": [
+    {
+     "nom": "sentier du sud",
+     "case": [
+      11,
+      15
+     ],
+     "role": "arrivée, le sentier qui entre dans la clairière"
+    },
+    {
+     "nom": "cage du Cerf",
+     "case": [
+      11,
+      4
+     ],
+     "role": "devant la cage de ronces"
+    },
+    {
+     "nom": "chaudron",
+     "case": [
+      11,
+      10
+     ],
+     "role": "devant le chaudron vert"
+    },
+    {
+     "nom": "pierre de l'ouest",
+     "case": [
+      5,
+      8
+     ],
+     "role": "au pied de la pierre levée de l'ouest"
+    },
+    {
+     "nom": "pierre de l'est",
+     "case": [
+      20,
+      7
+     ],
+     "role": "au pied de la pierre levée de l'est"
+    },
+    {
+     "nom": "tourbière de l'est",
+     "case": [
+      18,
+      9
+     ],
+     "role": "la tourbière noire"
+    },
+    {
+     "nom": "ronciers du nord-ouest",
+     "case": [
+      3,
+      3
+     ],
+     "role": "les ronces au bord de la clairière"
+    },
+    {
+     "nom": "bord du sud",
+     "case": [
+      11,
+      13
+     ],
+     "role": "le bas de la clairière"
+    }
+   ],
+   "murs_portes": "Troncs morts et ronces épaisses (infranchissables) tout autour ; broussailles (terrain difficile) au bord. Tourbière à l'est (17-19,9-10, terrain difficile). Sentier au sud (10-13,15). La cage de ronces (11-12,2-3) est fermée.",
+   "objets": [
+    {
+     "nom": "cage de ronces du Cerf",
+     "genre": "grille",
+     "case": [
+      11,
+      2
+     ],
+     "taille": [
+      2,
+      2
+     ],
+     "etat": "verrouillée",
+     "note": "ronces vivantes ; elles s'ouvrent si les Commères tombent, ou se tranchent"
+    },
+    {
+     "nom": "chaudron des Commères",
+     "genre": "brasier",
+     "case": [
+      11,
+      7
+     ],
+     "taille": [
+      2,
+      2
+     ],
+     "note": "feu vert ; qui y tombe : brûlure"
+    },
+    {
+     "nom": "pierre levée du nord-ouest",
+     "genre": "pierre levée",
+     "case": [
+      6,
+      4
+     ]
+    },
+    {
+     "nom": "pierre levée du nord-est",
+     "genre": "pierre levée",
+     "case": [
+      17,
+      4
+     ]
+    },
+    {
+     "nom": "pierre levée de l'ouest",
+     "genre": "pierre levée",
+     "case": [
+      4,
+      8
+     ]
+    },
+    {
+     "nom": "pierre levée de l'est",
+     "genre": "pierre levée",
+     "case": [
+      19,
+      7
+     ]
+    },
+    {
+     "nom": "pierre levée du sud-ouest",
+     "genre": "pierre levée",
+     "case": [
+      7,
+      12
+     ]
+    },
+    {
+     "nom": "pierre levée du sud-est",
+     "genre": "pierre levée",
+     "case": [
+      16,
+      12
+     ]
+    },
+    {
+     "nom": "siège de Mère Nielle",
+     "genre": "trône",
+     "case": [
+      14,
+      10
+     ]
+    },
+    {
+     "nom": "filet des veneurs",
+     "genre": "filet piégé",
+     "case": [
+      9,
+      13
+     ]
+    },
+    {
+     "nom": "fosse aux loups",
+     "genre": "fosse à pieux",
+     "case": [
+      14,
+      13
+     ]
+    },
+    {
+     "nom": "fagots du bûcher",
+     "genre": "tas de bois",
+     "case": [
+      8,
+      6
+     ]
+    },
+    {
+     "nom": "sac aux os",
+     "genre": "sac",
+     "case": [
+      15,
+      6
+     ]
+    }
+   ],
+   "croquis": [
+    "########oo####oo########",
+    "######oo........oo######",
+    "####oo............oo####",
+    "###o................o###",
+    "##o..................o##",
+    "##o..................o##",
+    "#o....................o#",
+    "#o....................o#",
+    "oo....................oo",
+    "#o...............ooo..o#",
+    "#oo..............ooo.oo#",
+    "##o..................o##",
+    "##oo................oo##",
+    "###ooo............ooo###",
+    "#####ooo........ooo#####",
+    "##########....##########"
+   ]
+  }
+ ]
+}

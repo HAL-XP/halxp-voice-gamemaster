@@ -1,0 +1,20 @@
+{
+ "accroche": "Pas d'histoire imposée ce soir : une carte, des routes, et des contrats punaisés au mur de la taverne.",
+ "resume": "Le monde ouvert des Terres, entre deux aventures. Le groupe se promène de Brumesel à Clavière, des Monts-Chauves aux Hautes-Cendres, prend des contrats en ville (des rats dans une cave, un dragon qui emprunte la lentille d'un phare, un vampire évadé), entend des rumeurs qui mènent aux aventures et aux campagnes, et choisit où il va.",
+ "duree": "Une séance d'une heure à une heure et demie par contrat",
+ "joueurs": [
+  1,
+  5
+ ],
+ "niveaux": [
+  1,
+  20
+ ],
+ "ambiance": [
+  "Monde ouvert",
+  "Voyage",
+  "Libre"
+ ],
+ "image": "monde_terres.jpg",
+ "cadrage": "50% 50%"
+}

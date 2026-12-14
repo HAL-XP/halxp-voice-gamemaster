@@ -1,0 +1,364 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_basse_cour_de_hautemure.jpg",
+ "sombre": false,
+ "arrivee": "porte du château",
+ "description": "La basse-cour du château de Hautemure, vue de haut, un matin de fête : une courtine de pierre grise tout autour, des pavés ; au sud, au milieu, le passage de la porte sous la herse ; au nord, au milieu, un large perron de pierre claire monte à la grande porte du donjon, entre deux bannières bleu et argent ; au nord-ouest, la petite chapelle, son autel aux cierges et ses six bancs ; au nord-est, les cuisines carrelées de rouge, deux âtres allumés, une longue table, des tonneaux ; à l'ouest, les écuries de bois, quatre stalles pleines de foin ; à l'est, la lice de sable fermée d'une barrière basse, trois mannequins de paille, un râtelier d'épées ; au milieu, le puits rond ; une charrette de foin près de la chapelle, le tableau des requêtes à l'est du perron, deux étals aux toiles rayées près de la porte, des guirlandes de fanions.",
+ "zones": {
+  "porte du château": [
+   11,
+   15
+  ],
+  "tableau des requêtes": [
+   14,
+   5
+  ],
+  "milieu de la cour": [
+   12,
+   10
+  ],
+  "puits de la cour": [
+   11,
+   8
+  ],
+  "perron du donjon": [
+   11,
+   3
+  ],
+  "chapelle": [
+   3,
+   3
+  ],
+  "cuisines": [
+   19,
+   2
+  ],
+  "écuries": [
+   5,
+   10
+  ],
+  "lice": [
+   18,
+   10
+  ]
+ },
+ "grille": [
+  "###########..###########",
+  "###oo######..###########",
+  "#.....#.###..##..#...o##",
+  "#.o.oo#..........#.oo..#",
+  "#.o.oo#oo......oo#...oo#",
+  "###.###oo........###.###",
+  "##...............o...o##",
+  "##oo.....oo...........##",
+  "#o.o..o..oo....ooooooo##",
+  "#o.o..o........o.o..o.##",
+  "#o.o.................o##",
+  "#oooo.o......ooo...o.o##",
+  "#o.o..oooo...ooo.oo..o##",
+  "##.o..ooo##..##o......##",
+  "###########..###########",
+  "###########..###########"
+ ],
+ "decor": [
+  {
+   "nom": "perron du donjon, marches de pierre claire",
+   "cases": [
+    [
+     9,
+     2,
+     14,
+     4
+    ]
+   ],
+   "note": "on y monte sans peine ; la grande porte est en haut, au nord"
+  },
+  {
+   "nom": "tableau des requêtes",
+   "cases": [
+    [
+     15,
+     4,
+     16,
+     4
+    ]
+   ],
+   "note": "le panneau de bois où le Sénéchal fait clouer les contrats"
+  },
+  {
+   "nom": "chapelle : autel aux cierges, six bancs",
+   "cases": [
+    [
+     1,
+     1,
+     5,
+     4
+    ]
+   ]
+  },
+  {
+   "nom": "cuisines : deux âtres allumés, longue table, tonneaux",
+   "cases": [
+    [
+     18,
+     1,
+     22,
+     4
+    ]
+   ],
+   "note": "la trappe de la cave est près de la table"
+  },
+  {
+   "nom": "écuries : quatre stalles, cloisons de planches, foin",
+   "cases": [
+    [
+     1,
+     8,
+     5,
+     13
+    ]
+   ],
+   "note": "les cloisons s'enjambent ; ouvertes à l'est"
+  },
+  {
+   "nom": "lice de sable et sa barrière basse",
+   "cases": [
+    [
+     15,
+     8,
+     21,
+     13
+    ]
+   ],
+   "note": "on enjambe la barrière ; ouverte à l'ouest ; trois mannequins de paille"
+  },
+  {
+   "nom": "tas de foin",
+   "cases": [
+    [
+     2,
+     7,
+     3,
+     7
+    ],
+    [
+     6,
+     8,
+     6,
+     9
+    ],
+    [
+     6,
+     11,
+     6,
+     12
+    ]
+   ],
+   "note": "terrain difficile ; on s'y cache"
+  },
+  {
+   "nom": "tonneaux de la cour",
+   "cases": [
+    [
+     17,
+     6,
+     17,
+     6
+    ],
+    [
+     21,
+     6,
+     21,
+     6
+    ],
+    [
+     6,
+     13,
+     6,
+     13
+    ]
+   ],
+   "note": "abri bas"
+  },
+  {
+   "nom": "guirlandes de fanions",
+   "cases": [
+    [
+     4,
+     5,
+     10,
+     13
+    ],
+    [
+     13,
+     5,
+     17,
+     12
+    ]
+   ],
+   "note": "tendues en travers de la cour, à trois mètres de haut"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "herse de la porte",
+   "genre": "grille",
+   "case": [
+    11,
+    14
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "levée les jours de fête ; le guet la baisse d'une action, au treuil du corps de garde"
+  },
+  {
+   "nom": "grande porte du donjon",
+   "genre": "porte",
+   "case": [
+    11,
+    1
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "les deux vantaux de chêne du donjon ; gardée, elle ne s'ouvre qu'au laissez-passer"
+  },
+  {
+   "nom": "porte de la chapelle",
+   "genre": "porte",
+   "case": [
+    3,
+    5
+   ]
+  },
+  {
+   "nom": "porte des cuisines",
+   "genre": "porte",
+   "case": [
+    20,
+    5
+   ]
+  },
+  {
+   "nom": "autel de la chapelle",
+   "genre": "autel",
+   "case": [
+    3,
+    1
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "trappe de la cave",
+   "genre": "trappe",
+   "case": [
+    22,
+    3
+   ],
+   "note": "mène aux caves du château (carte cachot_du_guet dans Le Sceau de Hautemure)"
+  },
+  {
+   "nom": "puits de la cour",
+   "genre": "puits",
+   "case": [
+    9,
+    7
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "charrette de foin",
+   "genre": "charrette",
+   "case": [
+    7,
+    4
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "râtelier de la lice",
+   "genre": "râtelier",
+   "case": [
+    17,
+    12
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "des épées d'exercice, émoussées",
+   "peint": true
+  },
+  {
+   "nom": "étal du marché",
+   "genre": "étal",
+   "case": [
+    7,
+    12
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "toile rayée rouge et blanc",
+   "peint": true
+  },
+  {
+   "nom": "second étal",
+   "genre": "étal",
+   "case": [
+    13,
+    11
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "toile rayée bleu et blanc",
+   "peint": true
+  },
+  {
+   "nom": "tonneaux des cuisines",
+   "genre": "tonneau",
+   "case": [
+    21,
+    4
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table des cuisines",
+   "genre": "table",
+   "case": [
+    19,
+    3
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  }
+ ]
+}

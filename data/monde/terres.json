@@ -1,0 +1,732 @@
+{
+ "nom": "Les Terres",
+ "image": "/static/art/monde_terres.jpg",
+ "aventures": [
+  "monde-ouvert",
+  "unique-sceau-de-hautemure",
+  "unique-chasse-du-cerf-blanc",
+  "unique-veilleurs-de-corbelle",
+  "unique-siege-de-fort-gue",
+  "couronne-1-les-bannieres-de-hautemure",
+  "couronne-2-le-peage-du-pas-des-bornes",
+  "couronne-3-la-foret-qui-se-ferme",
+  "couronne-4-les-archives-de-l-abbaye",
+  "couronne-5-la-chasse-de-griffemont",
+  "couronne-6-la-crypte-des-rois",
+  "couronne-7-la-foret-se-leve",
+  "couronne-8-la-couronne-d-aubry"
+ ],
+ "depart": {
+  "lieu": "brumesel",
+  "cartes": [
+   "terres"
+  ]
+ },
+ "lieux": {
+  "port": {
+   "nom": "Port-Lumineux",
+   "genre": "ville",
+   "note": "la grande ville du port et son Fanal-Roi ; le Prévôt des Lumières y tient la ville",
+   "x": 0.12,
+   "y": 0.85
+  },
+  "brumesel": {
+   "nom": "Brumesel",
+   "genre": "phare",
+   "note": "le village du phare, la taverne du Fanal",
+   "x": 0.12,
+   "y": 0.525
+  },
+  "baie": {
+   "nom": "Baie-Sacrée",
+   "genre": "village",
+   "note": "un hameau de pêcheurs dans sa baie",
+   "x": 0.205,
+   "y": 0.635
+  },
+  "abbaye": {
+   "nom": "Abbaye du Silence",
+   "genre": "abbaye",
+   "note": "l'abbaye où l'on ne parle pas, dans le Bois-Muet",
+   "x": 0.31,
+   "y": 0.7
+  },
+  "selgris": {
+   "nom": "Sel-Gris",
+   "genre": "ville",
+   "note": "la ville du sel au milieu des Mares-Grises, et sa Foire aux Sels",
+   "x": 0.3,
+   "y": 0.86
+  },
+  "hautcorn": {
+   "nom": "Haut-Corn",
+   "genre": "village",
+   "note": "le village des bergers des Monts-Chauves, au pied de l'Orgue de pierre",
+   "x": 0.29,
+   "y": 0.545
+  },
+  "col": {
+   "nom": "Porte du Col",
+   "genre": "route",
+   "note": "la porte de pierre du grand col, entre la côte et les terres de l'est",
+   "x": 0.455,
+   "y": 0.61
+  },
+  "cimeclaire": {
+   "nom": "Cimeclaire",
+   "genre": "abbaye",
+   "note": "le monastère des quatre cloches, dans les neiges",
+   "x": 0.535,
+   "y": 0.505
+  },
+  "aubehaute": {
+   "nom": "Aube-Haute",
+   "genre": "ville",
+   "note": "la ville volante, amarrée à son aiguille au-dessus des nuages",
+   "x": 0.655,
+   "y": 0.54
+  },
+  "claviere": {
+   "nom": "Clavière",
+   "genre": "ville",
+   "note": "la Cité aux Mille Serrures sur sa colline sèche",
+   "x": 0.81,
+   "y": 0.49
+  },
+  "foret": {
+   "nom": "La Forêt qui Marche",
+   "genre": "danger",
+   "note": "la forêt rouge, arrêtée au pied des Hautes-Cendres",
+   "x": 0.77,
+   "y": 0.655
+  },
+  "lunecreuse": {
+   "nom": "La Lune Creuse",
+   "genre": "village",
+   "note": "une vallée en croissant où se tient un marché de nuit",
+   "x": 0.535,
+   "y": 0.72
+  },
+  "orogrand": {
+   "nom": "Orogrand",
+   "genre": "ruine",
+   "note": "des collines qui ont la forme d'un géant endormi",
+   "x": 0.47,
+   "y": 0.86
+  },
+  "fondebrune": {
+   "nom": "Fondebrune",
+   "genre": "ville",
+   "note": "la ville-forge sur sa coulée, porte des Hautes-Cendres",
+   "x": 0.68,
+   "y": 0.79
+  },
+  "cratere": {
+   "nom": "Le Cratère du Maître",
+   "genre": "ruine",
+   "note": "le squelette du dieu dans son cratère",
+   "x": 0.83,
+   "y": 0.875
+  },
+  "pas-des-bornes": {
+   "nom": "Le Pas des Bornes",
+   "genre": "lieu",
+   "note": "les bornes royales et le péage, à l'entrée du Val, au sortir des Terres Sèches",
+   "x": 0.385,
+   "y": 0.46
+  },
+  "rochebise": {
+   "nom": "Rochebise",
+   "genre": "village",
+   "note": "le village des bergers et des carriers sous les Crêtes d'Hiver, au pied du petit château de Sire Bertrand",
+   "x": 0.52,
+   "y": 0.055
+  },
+  "mines-de-gris-fer": {
+   "nom": "Les Mines de Gris-Fer",
+   "genre": "danger",
+   "note": "des mines naines abandonnées dans les Crêtes d'Hiver ; on y entend frapper la nuit",
+   "x": 0.77,
+   "y": 0.055
+  },
+  "abbaye-des-gisants": {
+   "nom": "L'Abbaye des Gisants",
+   "genre": "abbaye",
+   "note": "une abbaye en ruine sur son rocher, au-dessus de la Crypte des Rois où dort Aubry le Premier",
+   "x": 0.42,
+   "y": 0.13
+  },
+  "hautemure": {
+   "nom": "Hautemure",
+   "genre": "ville",
+   "note": "la ville du château royal, sur sa butte au bord de la Sauvelle ; la Reine Grise y tient sa cour",
+   "x": 0.635,
+   "y": 0.125
+  },
+  "corbelle": {
+   "nom": "Le Donjon de Corbelle",
+   "genre": "ruine",
+   "note": "un donjon noirci sur son rocher, vide depuis la Nuit des Corbeaux",
+   "x": 0.49,
+   "y": 0.385
+  },
+  "vieille-chasse": {
+   "nom": "La Forêt de Vieille-Chasse",
+   "genre": "foret",
+   "note": "la grande forêt royale, où chassent les rois du Val depuis quatre cents ans",
+   "x": 0.83,
+   "y": 0.16
+  },
+  "pavillon-du-cerf": {
+   "nom": "Le Pavillon du Cerf Blanc",
+   "genre": "lieu",
+   "note": "le pavillon de chasse royal, maison de l'Ordre du Cerf",
+   "x": 0.725,
+   "y": 0.2
+  },
+  "chene-roi": {
+   "nom": "Le Chêne-Roi",
+   "genre": "lieu",
+   "note": "un chêne immense au cœur de la forêt, là où le premier roi fit son pacte",
+   "x": 0.81,
+   "y": 0.265
+  },
+  "grand-essart": {
+   "nom": "Grand-Essart",
+   "genre": "village",
+   "note": "le village des bûcherons et des charbonniers, dans sa clairière",
+   "x": 0.715,
+   "y": 0.305
+  },
+  "pre-sauvelle": {
+   "nom": "Pré-sur-Sauvelle",
+   "genre": "village",
+   "note": "le village des meuniers, ses moulins sur la rivière et ses vergers",
+   "x": 0.555,
+   "y": 0.195
+  },
+  "fort-gue": {
+   "nom": "Fort-Gué",
+   "genre": "lieu",
+   "note": "le petit château qui garde le seul pont de pierre de la basse Sauvelle",
+   "x": 0.475,
+   "y": 0.25
+  },
+  "griffemont": {
+   "nom": "Griffemont",
+   "genre": "lieu",
+   "note": "le château du baron Hugues, sur ses collines boisées",
+   "x": 0.63,
+   "y": 0.37
+  },
+  "tertres": {
+   "nom": "Les Tertres de la Lande",
+   "genre": "ruine",
+   "note": "des tombes de rois plus anciens que le Val, sous la lande",
+   "x": 0.22,
+   "y": 0.115
+  },
+  "aigueport": {
+   "nom": "Aigueport",
+   "genre": "port",
+   "note": "le port marchand de l'estuaire, au bout de la Sauvelle",
+   "x": 0.385,
+   "y": 0.3
+  }
+ },
+ "routes": [
+  {
+   "id": "port-brumesel",
+   "de": "port",
+   "a": "brumesel",
+   "jours": 2,
+   "genre": "route",
+   "trace": [
+    [
+     0.14,
+     0.77
+    ],
+    [
+     0.15,
+     0.69
+    ],
+    [
+     0.18,
+     0.62
+    ]
+   ],
+   "note": "la route de la côte"
+  },
+  {
+   "id": "brumesel-baie",
+   "de": "brumesel",
+   "a": "baie",
+   "jours": 1,
+   "genre": "route",
+   "trace": []
+  },
+  {
+   "id": "baie-abbaye",
+   "de": "baie",
+   "a": "abbaye",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [],
+   "note": "par le gué du Bois-Muet"
+  },
+  {
+   "id": "abbaye-selgris",
+   "de": "abbaye",
+   "a": "selgris",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [],
+   "note": "par la chaussée noyée"
+  },
+  {
+   "id": "selgris-port",
+   "de": "selgris",
+   "a": "port",
+   "jours": 1,
+   "genre": "route",
+   "trace": []
+  },
+  {
+   "id": "brumesel-hautcorn",
+   "de": "brumesel",
+   "a": "hautcorn",
+   "jours": 2,
+   "genre": "sentier",
+   "trace": [],
+   "note": "le chemin des bergers"
+  },
+  {
+   "id": "hautcorn-col",
+   "de": "hautcorn",
+   "a": "col",
+   "jours": 2,
+   "genre": "sentier",
+   "trace": [],
+   "note": "par le pont de corde"
+  },
+  {
+   "id": "col-cimeclaire",
+   "de": "col",
+   "a": "cimeclaire",
+   "jours": 2,
+   "genre": "sentier",
+   "trace": [],
+   "note": "le Pont du Ciel, dans la neige"
+  },
+  {
+   "id": "col-claviere",
+   "de": "col",
+   "a": "claviere",
+   "jours": 3,
+   "genre": "route",
+   "trace": [],
+   "note": "la grand-route de l'est"
+  },
+  {
+   "id": "col-lunecreuse",
+   "de": "col",
+   "a": "lunecreuse",
+   "jours": 2,
+   "genre": "route",
+   "trace": []
+  },
+  {
+   "id": "lunecreuse-orogrand",
+   "de": "lunecreuse",
+   "a": "orogrand",
+   "jours": 2,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "lunecreuse-foret",
+   "de": "lunecreuse",
+   "a": "foret",
+   "jours": 2,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "claviere-foret",
+   "de": "claviere",
+   "a": "foret",
+   "jours": 1,
+   "genre": "route",
+   "trace": [],
+   "note": "la Porte du Couchant"
+  },
+  {
+   "id": "foret-fondebrune",
+   "de": "foret",
+   "a": "fondebrune",
+   "jours": 3,
+   "genre": "route",
+   "trace": [],
+   "note": "par le Pied des Hautes-Cendres"
+  },
+  {
+   "id": "fondebrune-cratere",
+   "de": "fondebrune",
+   "a": "cratere",
+   "jours": 3,
+   "genre": "sentier",
+   "trace": [],
+   "note": "par le Désert de Verre"
+  },
+  {
+   "id": "claviere-aubehaute",
+   "de": "claviere",
+   "a": "aubehaute",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [],
+   "note": "en nef volante, depuis les Carrières"
+  },
+  {
+   "id": "selgris-orogrand",
+   "de": "selgris",
+   "a": "orogrand",
+   "jours": 2,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "brumesel-aigueport",
+   "de": "brumesel",
+   "a": "aigueport",
+   "jours": 3,
+   "genre": "route",
+   "trace": [
+    [
+     0.15,
+     0.45
+    ],
+    [
+     0.22,
+     0.41
+    ],
+    [
+     0.3,
+     0.395
+    ],
+    [
+     0.35,
+     0.35
+    ]
+   ]
+  },
+  {
+   "id": "hautcorn-pas-des-bornes",
+   "de": "hautcorn",
+   "a": "pas-des-bornes",
+   "jours": 2,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "claviere-griffemont",
+   "de": "claviere",
+   "a": "griffemont",
+   "jours": 3,
+   "genre": "route",
+   "trace": [
+    [
+     0.74,
+     0.445
+    ]
+   ]
+  },
+  {
+   "id": "pas-des-bornes-hautemure",
+   "de": "pas-des-bornes",
+   "a": "hautemure",
+   "jours": 1,
+   "genre": "route",
+   "trace": [
+    [
+     0.44,
+     0.38
+    ],
+    [
+     0.52,
+     0.3
+    ],
+    [
+     0.585,
+     0.21
+    ]
+   ],
+   "note": "la route du Roi"
+  },
+  {
+   "id": "pas-des-bornes-corbelle",
+   "de": "pas-des-bornes",
+   "a": "corbelle",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "hautemure-rochebise",
+   "de": "hautemure",
+   "a": "rochebise",
+   "jours": 1,
+   "genre": "route",
+   "trace": []
+  },
+  {
+   "id": "rochebise-mines-de-gris-fer",
+   "de": "rochebise",
+   "a": "mines-de-gris-fer",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [],
+   "note": "le chemin des carriers, dans la neige"
+  },
+  {
+   "id": "hautemure-abbaye-des-gisants",
+   "de": "hautemure",
+   "a": "abbaye-des-gisants",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "hautemure-pavillon-du-cerf",
+   "de": "hautemure",
+   "a": "pavillon-du-cerf",
+   "jours": 1,
+   "genre": "route",
+   "trace": [],
+   "note": "l'allée des Veneurs"
+  },
+  {
+   "id": "pavillon-du-cerf-vieille-chasse",
+   "de": "pavillon-du-cerf",
+   "a": "vieille-chasse",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [],
+   "note": "sous les grands chênes"
+  },
+  {
+   "id": "vieille-chasse-chene-roi",
+   "de": "vieille-chasse",
+   "a": "chene-roi",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "chene-roi-grand-essart",
+   "de": "chene-roi",
+   "a": "grand-essart",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "pavillon-du-cerf-grand-essart",
+   "de": "pavillon-du-cerf",
+   "a": "grand-essart",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [],
+   "note": "le chemin des charbonniers"
+  },
+  {
+   "id": "hautemure-pre-sauvelle",
+   "de": "hautemure",
+   "a": "pre-sauvelle",
+   "jours": 1,
+   "genre": "route",
+   "trace": [],
+   "note": "le long de la Sauvelle"
+  },
+  {
+   "id": "corbelle-pre-sauvelle",
+   "de": "corbelle",
+   "a": "pre-sauvelle",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "pre-sauvelle-fort-gue",
+   "de": "pre-sauvelle",
+   "a": "fort-gue",
+   "jours": 1,
+   "genre": "route",
+   "trace": [],
+   "note": "le chemin de halage"
+  },
+  {
+   "id": "fort-gue-griffemont",
+   "de": "fort-gue",
+   "a": "griffemont",
+   "jours": 1,
+   "genre": "route",
+   "trace": []
+  },
+  {
+   "id": "grand-essart-griffemont",
+   "de": "grand-essart",
+   "a": "griffemont",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "fort-gue-aigueport",
+   "de": "fort-gue",
+   "a": "aigueport",
+   "jours": 1,
+   "genre": "route",
+   "trace": [],
+   "note": "le chemin de halage jusqu'à l'estuaire"
+  },
+  {
+   "id": "aigueport-tertres",
+   "de": "aigueport",
+   "a": "tertres",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": [
+    [
+     0.34,
+     0.245
+    ],
+    [
+     0.27,
+     0.2
+    ]
+   ],
+   "note": "la route des Tertres, dans la lande"
+  }
+ ],
+ "cartes": {
+  "terres": {
+   "nom": "Carte des Terres",
+   "aspect": "une grande carte de voyageur, pliée en huit, annotée de plusieurs mains",
+   "lieux": [
+    "port",
+    "brumesel",
+    "baie",
+    "abbaye",
+    "selgris",
+    "hautcorn",
+    "col",
+    "cimeclaire",
+    "aubehaute",
+    "claviere",
+    "foret",
+    "lunecreuse",
+    "orogrand",
+    "fondebrune",
+    "cratere"
+   ],
+   "routes": [
+    "port-brumesel",
+    "brumesel-baie",
+    "baie-abbaye",
+    "abbaye-selgris",
+    "selgris-port",
+    "brumesel-hautcorn",
+    "hautcorn-col",
+    "col-cimeclaire",
+    "col-claviere",
+    "col-lunecreuse",
+    "lunecreuse-orogrand",
+    "lunecreuse-foret",
+    "claviere-foret",
+    "foret-fondebrune",
+    "fondebrune-cratere",
+    "claviere-aubehaute",
+    "selgris-orogrand"
+   ],
+   "note": "La côte des brumes à l'ouest, le grand col au milieu, Clavière, la forêt rouge et les montagnes de feu à l'est, et tout ce qu'il y a entre."
+  },
+  "val-royal": {
+   "nom": "Carte du Val-Royal",
+   "aspect": "une carte de veneur sur parchemin fin, la forêt peinte en vert sombre, les châteaux en rouge, le sceau du cerf et de la rivière dans un coin",
+   "lieux": [
+    "pas-des-bornes",
+    "rochebise",
+    "mines-de-gris-fer",
+    "abbaye-des-gisants",
+    "hautemure",
+    "corbelle",
+    "vieille-chasse",
+    "pavillon-du-cerf",
+    "chene-roi",
+    "grand-essart",
+    "pre-sauvelle",
+    "fort-gue",
+    "griffemont",
+    "tertres",
+    "aigueport"
+   ],
+   "routes": [
+    "brumesel-aigueport",
+    "hautcorn-pas-des-bornes",
+    "claviere-griffemont",
+    "pas-des-bornes-hautemure",
+    "pas-des-bornes-corbelle",
+    "hautemure-rochebise",
+    "rochebise-mines-de-gris-fer",
+    "hautemure-abbaye-des-gisants",
+    "hautemure-pavillon-du-cerf",
+    "pavillon-du-cerf-vieille-chasse",
+    "vieille-chasse-chene-roi",
+    "chene-roi-grand-essart",
+    "pavillon-du-cerf-grand-essart",
+    "hautemure-pre-sauvelle",
+    "corbelle-pre-sauvelle",
+    "pre-sauvelle-fort-gue",
+    "fort-gue-griffemont",
+    "grand-essart-griffemont",
+    "fort-gue-aigueport",
+    "aigueport-tertres"
+   ],
+   "note": "Le Val-Royal, de l'estuaire d'Aigueport aux Crêtes d'Hiver."
+  }
+ },
+ "cadre": [
+  0.06,
+  0.43,
+  0.89,
+  0.935
+ ],
+ "echelle": 1.2048,
+ "regions": [
+  {
+   "id": "val-royal",
+   "nom": "Le Val-Royal",
+   "boite": [
+    0.17,
+    0.005,
+    0.88,
+    0.51
+   ],
+   "aventures": [
+    "unique-sceau-de-hautemure",
+    "unique-chasse-du-cerf-blanc",
+    "unique-veilleurs-de-corbelle",
+    "unique-siege-de-fort-gue",
+    "couronne-1-les-bannieres-de-hautemure",
+    "couronne-2-le-peage-du-pas-des-bornes",
+    "couronne-3-la-foret-qui-se-ferme",
+    "couronne-4-les-archives-de-l-abbaye",
+    "couronne-5-la-chasse-de-griffemont",
+    "couronne-6-la-crypte-des-rois",
+    "couronne-7-la-foret-se-leve",
+    "couronne-8-la-couronne-d-aubry"
+   ]
+  }
+ ]
+}

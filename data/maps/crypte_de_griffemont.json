@@ -1,0 +1,473 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_crypte_de_griffemont.jpg",
+ "sombre": true,
+ "arrivee": "bas de l'escalier",
+ "description": "La crypte des Griffemont, sous la chapelle du château, vue de haut, dans le noir, à la lueur de quelques cierges : au nord, au milieu, l'escalier étroit qui descend de la chapelle dans la salle du milieu, de grandes dalles fendues, des toiles d'araignée ; au milieu de la salle, le puits aux os, un trou rond et noir dans sa margelle sculptée, et à l'est du puits le portique de chêne où pend la vieille cloche des morts, verte de bronze ; à l'ouest, derrière une grille, le caveau des barons, quatre tombeaux aux gisants de chevaliers, des couvercles brisés par terre, des tombeaux ouverts et vides ; à l'est, derrière une grille, le caveau des dames, quatre tombeaux, des couvercles fendus ; au sud, derrière le mur, la chambre du fondateur, son grand tombeau de marbre blanc entre deux griffons de pierre aux ailes ouvertes.",
+ "vide_m": 10,
+ "zones": {
+  "bas de l'escalier": [
+   11,
+   3
+  ],
+  "escalier de la chapelle": [
+   11,
+   0
+  ],
+  "puits aux os": [
+   9,
+   7
+  ],
+  "cloche des morts": [
+   13,
+   7
+  ],
+  "caveau des barons": [
+   4,
+   7
+  ],
+  "caveau des dames": [
+   19,
+   8
+  ],
+  "chambre du fondateur": [
+   11,
+   12
+  ],
+  "tombeau au gisant de plomb": [
+   6,
+   9
+  ]
+ },
+ "grille": [
+  "###########..###########",
+  "###########..###########",
+  "###########..###########",
+  "########........########",
+  "########........########",
+  "#oooooo#........#ooooo.#",
+  "#.oo...#..xxo.o.#oo.oo.#",
+  "#.........xxo.o........#",
+  "#.........oo...........#",
+  "#.oooo.#........#...oo.#",
+  "#oooooo#........#ooooo.#",
+  "###########..###########",
+  "######............######",
+  "######....oooo....######",
+  "######....oooo....######",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "puits aux os",
+   "cases": [
+    [
+     10,
+     6,
+     11,
+     7
+    ]
+   ],
+   "note": "un trou rond et noir : dix mètres, des siècles d'ossements au fond"
+  },
+  {
+   "nom": "margelle du puits aux os",
+   "cases": [
+    [
+     12,
+     6,
+     12,
+     7
+    ],
+    [
+     10,
+     8,
+     11,
+     8
+    ]
+   ],
+   "note": "un muret sculpté de griffons, à hauteur de genou : on l'enjambe"
+  },
+  {
+   "nom": "portique de la cloche des morts",
+   "cases": [
+    [
+     14,
+     6,
+     14,
+     7
+    ]
+   ],
+   "note": "deux poteaux de chêne, une vieille cloche de bronze vert : elle sonne seule quand un mort de la famille se lève"
+  },
+  {
+   "nom": "couvercles brisés",
+   "cases": [
+    [
+     2,
+     6,
+     3,
+     6
+    ],
+    [
+     2,
+     9,
+     5,
+     9
+    ],
+    [
+     17,
+     6,
+     18,
+     6
+    ],
+    [
+     20,
+     6,
+     21,
+     6
+    ],
+    [
+     20,
+     9,
+     21,
+     9
+    ]
+   ],
+   "note": "certains poussés de l'intérieur, d'autres soulevés au levier : terrain difficile"
+  },
+  {
+   "nom": "tombeaux des barons",
+   "cases": [
+    [
+     1,
+     5,
+     6,
+     5
+    ],
+    [
+     1,
+     10,
+     6,
+     10
+    ]
+   ],
+   "note": "un chevalier couché sur chaque couvercle ; deux sont ouverts et vides ; on monte dessus"
+  },
+  {
+   "nom": "tombeaux des dames",
+   "cases": [
+    [
+     17,
+     5,
+     21,
+     5
+    ],
+    [
+     17,
+     10,
+     21,
+     10
+    ]
+   ],
+   "note": "une dame couchée sur chaque couvercle ; on monte dessus"
+  },
+  {
+   "nom": "tombeau du fondateur",
+   "cases": [
+    [
+     10,
+     13,
+     13,
+     14
+    ]
+   ],
+   "note": "du marbre blanc, intact : Guilhem le Griffon, premier baron"
+  },
+  {
+   "nom": "escalier de la chapelle",
+   "cases": [
+    [
+     11,
+     0,
+     12,
+     2
+    ]
+   ],
+   "note": "étroit ; il remonte derrière l'autel de la chapelle du château"
+  },
+  {
+   "nom": "roc et murs de la crypte",
+   "cases": [
+    [
+     0,
+     0,
+     10,
+     2
+    ],
+    [
+     13,
+     0,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     7,
+     4
+    ],
+    [
+     16,
+     3,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     0,
+     10
+    ],
+    [
+     7,
+     5,
+     7,
+     6
+    ],
+    [
+     7,
+     9,
+     7,
+     10
+    ],
+    [
+     16,
+     5,
+     16,
+     6
+    ],
+    [
+     16,
+     9,
+     16,
+     10
+    ],
+    [
+     23,
+     5,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     10,
+     11
+    ],
+    [
+     13,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     5,
+     14
+    ],
+    [
+     18,
+     12,
+     23,
+     14
+    ],
+    [
+     0,
+     15,
+     23,
+     15
+    ]
+   ],
+   "note": "de la pierre grise, des griffons sculptés partout"
+  },
+  {
+   "nom": "caveau des barons",
+   "cases": [
+    [
+     1,
+     5,
+     6,
+     10
+    ]
+   ]
+  },
+  {
+   "nom": "caveau des dames",
+   "cases": [
+    [
+     17,
+     5,
+     22,
+     10
+    ]
+   ]
+  },
+  {
+   "nom": "chambre du fondateur",
+   "cases": [
+    [
+     6,
+     12,
+     17,
+     14
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "grille du caveau des barons",
+   "genre": "grille",
+   "case": [
+    7,
+    7
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "note": "des barreaux de fer rouillés ; tordue de l'intérieur",
+   "peint": true
+  },
+  {
+   "nom": "grille du caveau des dames",
+   "genre": "grille",
+   "case": [
+    16,
+    7
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "note": "des barreaux de fer rouillés",
+   "peint": true
+  },
+  {
+   "nom": "grille du fondateur",
+   "genre": "grille",
+   "case": [
+    11,
+    11
+   ],
+   "etat": "verrouillée",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "la seule que personne n'a forcée ; Maître Foulques en a la clé"
+  },
+  {
+   "nom": "cloche des morts",
+   "genre": "cloche",
+   "case": [
+    14,
+    7
+   ],
+   "note": "une vieille cloche de bronze vert sous son portique ; elle sonne seule la nuit : la faire taire (un chiffon sur le battant) calme les morts un tour",
+   "peint": true
+  },
+  {
+   "nom": "griffon de pierre de l'ouest",
+   "genre": "statue",
+   "case": [
+    7,
+    13
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "note": "les ailes ouvertes, il garde le fondateur",
+   "peint": true
+  },
+  {
+   "nom": "griffon de pierre de l'est",
+   "genre": "statue",
+   "case": [
+    16,
+    13
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "note": "les ailes ouvertes, il garde le fondateur",
+   "peint": true
+  },
+  {
+   "nom": "tombeau ouvert du baron Aymar",
+   "genre": "tombeau",
+   "case": [
+    4,
+    10
+   ],
+   "taille": [
+    3,
+    1
+   ],
+   "note": "ouvert de l'extérieur, au levier ; au fond, à la place de ce qu'on y a pris, un petit gisant de plomb long comme la main : le signe de la confrérie des Gisants",
+   "peint": true
+  },
+  {
+   "nom": "cierges de l'escalier",
+   "genre": "torche",
+   "case": [
+    13,
+    3
+   ],
+   "note": "un cierge dans une niche",
+   "peint": true
+  },
+  {
+   "nom": "cierges de la salle",
+   "genre": "torche",
+   "case": [
+    9,
+    10
+   ],
+   "note": "deux cierges posés par terre",
+   "peint": true
+  },
+  {
+   "nom": "cierge du caveau des barons",
+   "genre": "torche",
+   "case": [
+    4,
+    6
+   ],
+   "peint": true
+  },
+  {
+   "nom": "cierge du caveau des dames",
+   "genre": "torche",
+   "case": [
+    22,
+    7
+   ],
+   "peint": true
+  },
+  {
+   "nom": "cierge du fondateur",
+   "genre": "torche",
+   "case": [
+    14,
+    12
+   ],
+   "peint": true
+  }
+ ]
+}

@@ -109,6 +109,8 @@
     <form id="new">
       <label>Nom de la table<input id="nom" maxlength="60" required autocomplete="off" placeholder="Les Brumes de Brémesel"></label>
       <label>Règles<select id="regles"></select></label>
+      <label>Monde<select id="monde"></select></label>
+      <label id="monde-nom-row" hidden>Nom du nouveau monde<input id="monde-nom" maxlength="40" autocomplete="off" placeholder="Les Terres d'Emma"></label>
       <button type="submit" class="primary">Créer la table</button>
     </form>
     <p id="made" role="status"></p>
@@ -188,8 +190,11 @@ async function heroes() {
       const from = (shelf || c.tables[0])?.id;
       const got = await call(`/t/${pick.value}/api/characters/amener`, "POST", { table: from, id: c.id });
       card.querySelector(".warn")?.remove();
-      card.append(el("p", { className: "said", role: "status", textContent: got.ok ? `${c.nom} est à « ${pick.selectedOptions[0].textContent} ».` : ((await got.json().catch(() => ({}))).detail || "Impossible.") }));
-      if (got.ok) setTimeout(heroes, 900);
+      const body = await got.json().catch(() => ({}));
+      card.append(el("p", { className: "said", role: "status", textContent: got.ok ? `${c.nom} est à « ${pick.selectedOptions[0].textContent} ».` : (body.detail || "Impossible.") }));
+      if (got.ok && body.ecart)          // it keeps its level (Alex, 14 Dec 2026): the table is told how far above the others it is
+        card.append(el("p", { className: "warn", role: "alert", textContent: `${c.nom} est niveau ${body.ecart.niveau}, ${body.ecart.de_plus} niveaux au-dessus des autres persos de cette table (niveau ${body.ecart.table}). Il garde son niveau : le MJ compte chacun à son niveau pour tailler les combats.` }));
+      if (got.ok) setTimeout(heroes, body.ecart ? 6000 : 900);
     };
     card.append(el("div", { className: "bring" }, pick, go));
     return card;
@@ -303,15 +308,26 @@ async function start() {
   const played = [...new Set(allTables.map(tableRules))];          // first time here: the rules of the tables one is at
   rules = choices.some(c => c.id === recalled()) ? recalled() : played.length === 1 && choices.some(c => c.id === played[0]) ? played[0] : books ? "books" : "srd";
   showRules();
+  await worldChoices();
   await tables();
   await heroes();
+}
+
+// the world a new table plays in (Alex, 14 Dec 2026): Les Terres, shared with one's other tables, another instance, or a new one
+async function worldChoices() {
+  const got = await fetch("/api/mondes").then(r => r.ok ? r.json() : null).catch(() => null);
+  const list = got?.mondes || [{ id: "terres", nom: "Les Terres", tables: [] }];
+  $("#monde").replaceChildren(...list.map(w => new Option(w.id === "terres" ? `${w.nom} (le monde partagé)` : w.nom, w.id)), new Option("Un nouveau monde…", "+"));
+  $("#monde").value = "terres";
+  $("#monde").onchange = () => { $("#monde-nom-row").hidden = $("#monde").value !== "+"; $("#monde-nom").required = $("#monde").value === "+"; };
 }
 
 $("#new").onsubmit = async e => {
   e.preventDefault();
   const c = CHOICES.find(x => x.id === $("#regles").value) || CHOICES[0];
   const r = await fetch("/api/tables", { method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: $("#nom").value, rules: c.id === "pf2" ? "srd" : c.id, ...(c.systeme === "pf2" ? { systeme: "pf2" } : {}) }) });
+    body: JSON.stringify({ name: $("#nom").value, rules: c.id === "pf2" ? "srd" : c.id, ...(c.systeme === "pf2" ? { systeme: "pf2" } : {}),
+      ...($("#monde").value === "+" ? { nouveau_monde: $("#monde-nom").value } : { monde: $("#monde").value }) }) });
   const body = await r.json();
   $("#made").textContent = r.ok ? `La table « ${body.nom} » est ouverte.` : (body.detail || "La table n'a pas pu être créée.");
   if (r.ok) { $("#nom").value = ""; if (c.id !== rules) { rules = c.id; remember(c.id); showRules(); } await tables(); await heroes(); }

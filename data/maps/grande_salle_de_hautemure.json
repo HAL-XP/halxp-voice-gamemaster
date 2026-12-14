@@ -1,0 +1,464 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_grande_salle_de_hautemure.jpg",
+ "sombre": false,
+ "arrivee": "grandes portes",
+ "description": "La grande salle du château de Hautemure, vue de haut, un soir de banquet, à la lueur de cent chandelles : des murs épais de pierre grise, un dallage gris ; au sud, au milieu, les grandes portes ; un long tapis bleu monte des portes jusqu'à l'estrade ; au nord, l'estrade de bois, la haute table sous sa nappe blanche, et derrière elle, contre le mur, le trône de chêne sculpté entre deux fauteuils ; de chaque côté du tapis, une très longue table chargée de rôtis, de pains et de chandelles, un banc de chaque côté ; quatre gros piliers ; à l'ouest, la grande cheminée et son feu ; à l'est, contre le mur, le dressoir de l'échanson, ses coupes et son grand hanap d'argent ; au nord-est, la porte de la passe ; derrière le mur de l'est, la passe des cuisines, étroite : deux gros tonneaux de vin sur leur chantier, une étagère de cruches, une cloison, et au sud l'escalier qui descend aux cuisines et aux caves ; des bancs et deux tonnelets le long du mur du sud.",
+ "zones": {
+  "grandes portes": [
+   9,
+   13
+  ],
+  "milieu de la salle": [
+   9,
+   8
+  ],
+  "estrade": [
+   9,
+   3
+  ],
+  "devant la cheminée": [
+   4,
+   8
+  ],
+  "dressoir de l'échanson": [
+   16,
+   7
+  ],
+  "porte de la passe": [
+   17,
+   4
+  ],
+  "passe des cuisines": [
+   21,
+   4
+  ],
+  "escalier des cuisines": [
+   21,
+   12
+  ]
+ },
+ "grille": [
+  "########################",
+  "#####.o......o.#####ooo#",
+  "###...ooooooo.....##ooo#",
+  "###...............##...#",
+  "#####..........#.......#",
+  "###.#ooo...ooo.#..##..o#",
+  "####.ooo...ooo...o##..o#",
+  "####.ooo...ooo...o##..o#",
+  "####.ooo...ooo...o##..o#",
+  "####.ooo...ooo...o###.##",
+  "##.##ooo...ooo.#..##...#",
+  "##...ooo...ooo....##...#",
+  "##................##ooo#",
+  "##ooooo......ooooo##ooo#",
+  "#########..#########ooo#",
+  "#########..#############"
+ ],
+ "decor": [
+  {
+   "nom": "estrade de bois",
+   "cases": [
+    [
+     5,
+     1,
+     14,
+     4
+    ]
+   ],
+   "note": "une marche plus haut que la salle ; le trône et les deux fauteuils sont contre le mur du nord"
+  },
+  {
+   "nom": "haute table, nappe blanche et vaisselle d'argent",
+   "cases": [
+    [
+     6,
+     2,
+     12,
+     2
+    ]
+   ],
+   "note": "on monte dessus ; on se glisse dessous"
+  },
+  {
+   "nom": "longue table du banquet et ses bancs, à l'ouest",
+   "cases": [
+    [
+     5,
+     5,
+     7,
+     11
+    ]
+   ],
+   "note": "chargée de plats ; on monte dessus, on se glisse dessous"
+  },
+  {
+   "nom": "longue table du banquet et ses bancs, à l'est",
+   "cases": [
+    [
+     11,
+     5,
+     13,
+     11
+    ]
+   ],
+   "note": "chargée de plats ; on monte dessus, on se glisse dessous"
+  },
+  {
+   "nom": "tapis bleu",
+   "cases": [
+    [
+     9,
+     4,
+     10,
+     13
+    ]
+   ]
+  },
+  {
+   "nom": "piliers de pierre",
+   "cases": [
+    [
+     3,
+     4,
+     4,
+     5
+    ],
+    [
+     15,
+     4,
+     15,
+     5
+    ],
+    [
+     3,
+     10,
+     4,
+     10
+    ],
+    [
+     15,
+     10,
+     15,
+     10
+    ]
+   ],
+   "note": "on se cache derrière"
+  },
+  {
+   "nom": "grande cheminée",
+   "cases": [
+    [
+     1,
+     5,
+     3,
+     9
+    ]
+   ],
+   "note": "son manteau de pierre avance dans la salle ; le feu est dedans"
+  },
+  {
+   "nom": "dressoir de l'échanson",
+   "cases": [
+    [
+     17,
+     6,
+     17,
+     9
+    ]
+   ],
+   "note": "les coupes, le hanap du Cerf"
+  },
+  {
+   "nom": "candélabres de l'estrade",
+   "cases": [
+    [
+     6,
+     1,
+     6,
+     1
+    ],
+    [
+     13,
+     1,
+     13,
+     1
+    ]
+   ]
+  },
+  {
+   "nom": "bancs et tonnelets du mur du sud",
+   "cases": [
+    [
+     2,
+     13,
+     6,
+     13
+    ],
+    [
+     13,
+     13,
+     17,
+     13
+    ]
+   ]
+  },
+  {
+   "nom": "tonneaux de vin sur leur chantier",
+   "cases": [
+    [
+     20,
+     1,
+     22,
+     2
+    ]
+   ],
+   "note": "deux gros tonneaux couchés"
+  },
+  {
+   "nom": "étagère aux cruches et tonnelet",
+   "cases": [
+    [
+     22,
+     5,
+     22,
+     8
+    ]
+   ]
+  },
+  {
+   "nom": "escalier des cuisines",
+   "cases": [
+    [
+     20,
+     12,
+     22,
+     14
+    ]
+   ],
+   "note": "il descend aux cuisines et aux caves"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "grandes portes",
+   "genre": "porte",
+   "case": [
+    9,
+    14
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "les deux vantaux de la grande salle"
+  },
+  {
+   "nom": "haute table",
+   "genre": "table",
+   "case": [
+    6,
+    2
+   ],
+   "taille": [
+    7,
+    1
+   ],
+   "note": "sur l'estrade, sous sa nappe blanche",
+   "peint": true
+  },
+  {
+   "nom": "trône de la reine",
+   "genre": "trône",
+   "case": [
+    9,
+    1
+   ],
+   "note": "en chêne sculpté, contre le mur du nord",
+   "peint": true
+  },
+  {
+   "nom": "fauteuil du prince",
+   "genre": "chaise",
+   "case": [
+    11,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "fauteuil du baron",
+   "genre": "chaise",
+   "case": [
+    7,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "longue table de l'ouest",
+   "genre": "table",
+   "case": [
+    6,
+    5
+   ],
+   "taille": [
+    1,
+    7
+   ],
+   "peint": true
+  },
+  {
+   "nom": "banc de l'ouest",
+   "genre": "banc",
+   "case": [
+    5,
+    5
+   ],
+   "taille": [
+    1,
+    7
+   ],
+   "peint": true
+  },
+  {
+   "nom": "banc du milieu, à l'ouest",
+   "genre": "banc",
+   "case": [
+    7,
+    5
+   ],
+   "taille": [
+    1,
+    7
+   ],
+   "peint": true
+  },
+  {
+   "nom": "longue table de l'est",
+   "genre": "table",
+   "case": [
+    12,
+    5
+   ],
+   "taille": [
+    1,
+    7
+   ],
+   "peint": true
+  },
+  {
+   "nom": "banc de l'est",
+   "genre": "banc",
+   "case": [
+    13,
+    5
+   ],
+   "taille": [
+    1,
+    7
+   ],
+   "peint": true
+  },
+  {
+   "nom": "banc du milieu, à l'est",
+   "genre": "banc",
+   "case": [
+    11,
+    5
+   ],
+   "taille": [
+    1,
+    7
+   ],
+   "peint": true
+  },
+  {
+   "nom": "feu de la grande cheminée",
+   "genre": "feu",
+   "case": [
+    3,
+    7
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "note": "dans la grande cheminée du mur de l'ouest",
+   "peint": true
+  },
+  {
+   "nom": "dressoir de l'échanson",
+   "genre": "table",
+   "case": [
+    17,
+    6
+   ],
+   "taille": [
+    1,
+    4
+   ],
+   "note": "le hanap du Cerf, les coupes",
+   "peint": true
+  },
+  {
+   "nom": "porte de la passe",
+   "genre": "porte",
+   "case": [
+    19,
+    4
+   ],
+   "note": "la petite porte vers la passe des cuisines"
+  },
+  {
+   "nom": "tonneaux de vin",
+   "genre": "tonneau",
+   "case": [
+    20,
+    1
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "note": "deux gros tonneaux couchés sur leur chantier",
+   "peint": true
+  },
+  {
+   "nom": "étagères aux cruches",
+   "genre": "étagères",
+   "case": [
+    22,
+    5
+   ],
+   "taille": [
+    1,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lanterne murale de l'estrade",
+   "genre": "lanterne murale",
+   "case": [
+    2,
+    2
+   ],
+   "note": "une torche au mur, à l'ouest de l'estrade",
+   "peint": true
+  },
+  {
+   "nom": "lanterne murale des portes",
+   "genre": "lanterne murale",
+   "case": [
+    13,
+    13
+   ],
+   "note": "une lanterne posée au pied du mur, à l'est des grandes portes",
+   "peint": true
+  }
+ ]
+}

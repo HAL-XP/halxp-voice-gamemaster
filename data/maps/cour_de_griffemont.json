@@ -1,0 +1,410 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_cour_de_griffemont.jpg",
+ "sombre": true,
+ "arrivee": "perron du donjon",
+ "description": "La cour du château de Griffemont, vue de haut, la nuit, sous la lune, à la lueur de deux feux et de quelques torches : des courtines épaisses tout autour, des pavés ; au nord, au milieu, la façade de pierre du grand donjon, sa grande porte et son perron de marches claires ; à l'ouest, les écuries de bois, trois stalles pleines de paille, ouvertes à l'est ; à l'est, le chenil de pierre, de la paille dedans, sa grille à l'ouest ; au milieu de la cour, le puits rond ; au sud, au milieu, le passage de la porte sous le treuil du pont-levis, puis le pont-levis baissé au-dessus des douves sèches ; des escaliers de pierre montent au chemin de ronde dans les deux angles du sud ; au nord-est, dans le mur de l'est, la poterne, sous une torche ; une charrette de foin et un râtelier près du perron, des bottes de foin devant les écuries, du bois en tas.",
+ "zones": {
+  "perron du donjon": [
+   11,
+   5
+  ],
+  "milieu de la cour": [
+   8,
+   7
+  ],
+  "puits": [
+   10,
+   9
+  ],
+  "écuries": [
+   3,
+   8
+  ],
+  "devant le chenil": [
+   17,
+   8
+  ],
+  "chenil": [
+   20,
+   8
+  ],
+  "passage de la porte": [
+   11,
+   12
+  ],
+  "pont-levis": [
+   11,
+   14
+  ],
+  "poterne": [
+   20,
+   4
+  ],
+  "chemin de ronde ouest": [
+   1,
+   12
+  ],
+  "chemin de ronde est": [
+   22,
+   12
+  ]
+ },
+ "grille": [
+  "###..##############..###",
+  "###...#############..###",
+  "###...#####..#####...###",
+  "###....####..#####...###",
+  "###...........oo.......#",
+  "###o....oo..........o###",
+  "######.............#####",
+  "##................o#..##",
+  "##.........oo.........##",
+  "##.........oo......#..##",
+  "##.................#####",
+  "#o.o.oo...............o#",
+  "#oooo...o#o..o#oo...ooo#",
+  "###########..###########",
+  "xxxxxxxxxxx..xxxxxxxxxxx",
+  "xxxxxxxxxxx..xxxxxxxxxxx"
+ ],
+ "decor": [
+  {
+   "nom": "façade du grand donjon",
+   "cases": [
+    [
+     5,
+     0,
+     18,
+     3
+    ]
+   ],
+   "note": "un mur de pierre haut de vingt mètres ; on n'y entre que par la grande porte"
+  },
+  {
+   "nom": "perron du donjon, marches de pierre claire",
+   "cases": [
+    [
+     10,
+     4,
+     13,
+     5
+    ]
+   ],
+   "note": "quatre marches ; on y monte sans peine"
+  },
+  {
+   "nom": "écuries de bois, trois stalles",
+   "cases": [
+    [
+     1,
+     6,
+     5,
+     10
+    ]
+   ],
+   "note": "des cloisons de planches qu'on enjambe, de la paille ; ouvertes à l'est ; les chevaux y sont"
+  },
+  {
+   "nom": "chenil de pierre",
+   "cases": [
+    [
+     19,
+     6,
+     21,
+     10
+    ]
+   ],
+   "note": "la meute du baron est dedans ; une seule grille, à l'ouest"
+  },
+  {
+   "nom": "auvent du chenil",
+   "cases": [
+    [
+     18,
+     7,
+     18,
+     7
+    ]
+   ],
+   "note": "un abri de planches contre le mur du chenil"
+  },
+  {
+   "nom": "margelle du puits",
+   "cases": [
+    [
+     11,
+     8,
+     12,
+     9
+    ]
+   ],
+   "note": "on y grimpe ; elle ne cache rien"
+  },
+  {
+   "nom": "treuil du pont-levis et sa charpente",
+   "cases": [
+    [
+     10,
+     12,
+     13,
+     12
+    ]
+   ],
+   "note": "au-dessus du passage ; la manivelle est à l'ouest"
+  },
+  {
+   "nom": "tours de la porte",
+   "cases": [
+    [
+     9,
+     12,
+     9,
+     13
+    ],
+    [
+     14,
+     12,
+     14,
+     13
+    ]
+   ]
+  },
+  {
+   "nom": "pont-levis",
+   "cases": [
+    [
+     11,
+     14,
+     12,
+     15
+    ]
+   ],
+   "note": "deux cases de large, sans garde-fou ; relevé, il ferme la sortie"
+  },
+  {
+   "nom": "douves sèches",
+   "cases": [
+    [
+     0,
+     14,
+     10,
+     15
+    ],
+    [
+     13,
+     14,
+     23,
+     15
+    ]
+   ],
+   "note": "six mètres de chute"
+  },
+  {
+   "nom": "escaliers du chemin de ronde",
+   "cases": [
+    [
+     1,
+     11,
+     1,
+     12
+    ],
+    [
+     2,
+     12,
+     4,
+     12
+    ],
+    [
+     20,
+     12,
+     22,
+     12
+    ],
+    [
+     22,
+     11,
+     22,
+     11
+    ]
+   ],
+   "note": "terrain difficile ; d'en haut, on voit et on tire sur toute la cour"
+  },
+  {
+   "nom": "bottes de foin",
+   "cases": [
+    [
+     5,
+     11,
+     6,
+     11
+    ]
+   ],
+   "note": "on s'y cache"
+  },
+  {
+   "nom": "tas de bûches et souche",
+   "cases": [
+    [
+     8,
+     12,
+     8,
+     12
+    ],
+    [
+     15,
+     12,
+     16,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "courtine de l'est et son chemin de ronde",
+   "cases": [
+    [
+     22,
+     0,
+     23,
+     10
+    ]
+   ],
+   "note": "la poterne la traverse"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "grande porte du donjon",
+   "genre": "porte",
+   "case": [
+    11,
+    3
+   ],
+   "taille": [
+    2,
+    1
+   ]
+  },
+  {
+   "nom": "herse de la porte",
+   "genre": "grille",
+   "case": [
+    11,
+    13
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "levée ; deux gardes la baissent d'une action ; la relever : Athlétisme difficulté 18"
+  },
+  {
+   "nom": "treuil du pont-levis",
+   "genre": "treuil",
+   "case": [
+    10,
+    12
+   ],
+   "note": "deux rounds de manivelle relèvent le pont ; classe d'armure 15, 20 points de vie",
+   "peint": true
+  },
+  {
+   "nom": "grille du chenil",
+   "genre": "grille",
+   "case": [
+    19,
+    8
+   ],
+   "etat": "verrouillée",
+   "note": "outils de voleur difficulté 12, Force difficulté 15 ; les chiens du baron sont derrière"
+  },
+  {
+   "nom": "puits de la cour",
+   "genre": "puits",
+   "case": [
+    11,
+    8
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "charrette de foin",
+   "genre": "charrette",
+   "case": [
+    8,
+    5
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "poterne",
+   "genre": "porte",
+   "case": [
+    21,
+    4
+   ],
+   "etat": "verrouillée",
+   "note": "dans le mur de l'est, sous une torche ; outils de voleur difficulté 15, ou la clé du capitaine ; à pied seulement"
+  },
+  {
+   "nom": "râtelier des gardes",
+   "genre": "râtelier",
+   "case": [
+    14,
+    4
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "feu des gardes",
+   "genre": "feu",
+   "case": [
+    17,
+    11
+   ],
+   "peint": true
+  },
+  {
+   "nom": "feu du perron",
+   "genre": "feu",
+   "case": [
+    14,
+    6
+   ],
+   "peint": true,
+   "dx": 0.5
+  },
+  {
+   "nom": "paillasse du palefrenier",
+   "genre": "paillasse",
+   "case": [
+    2,
+    7
+   ],
+   "peint": true
+  },
+  {
+   "nom": "tas de bois",
+   "genre": "tas de bois",
+   "case": [
+    20,
+    5
+   ],
+   "peint": true
+  }
+ ]
+}

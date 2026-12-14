@@ -1,0 +1,20 @@
+{
+ "accroche": "A horde comes out of the Dry Lands. A small castle, a stone bridge, one night and one dawn to hold.",
+ "resume": "Fordkeep guards the only stone bridge of the lower Sauvelle, with twenty-four soldiers and a castellan who does not step back. The Horde of Ashes is camped on the other side: hobgoblins, ogres, a giant and a wyvern. The queen's army is two days away, the baron's reinforcements are late, and the heroes carry a letter from the queen that gives them the right to speak in her name.",
+ "duree": "One evening of two and a half to three hours",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  7,
+  8
+ ],
+ "ambiance": [
+  "Siege",
+  "Night missions",
+  "Moral choice",
+  "Epic final fight"
+ ],
+ "image": "aventure_unique-siege-de-fort-gue.jpg"
+}

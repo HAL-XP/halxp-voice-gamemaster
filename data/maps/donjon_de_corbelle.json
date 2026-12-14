@@ -1,0 +1,305 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_donjon_de_corbelle.jpg",
+ "sombre": true,
+ "arrivee": "porte brûlée",
+ "description": "La cour du donjon de Corbelle, vue de haut, la nuit, sous une lune pâle : un château brûlé il y a quatre-vingts ans, des courtines noires de suie tout autour, des orties entre les dalles, une brume basse ; au sud, au milieu, la porte brûlée et ses vantaux calcinés ; à l'ouest, la brèche, un éboulis de pierres qui entre dans la cour ; au nord-est, le grand donjon carré, sans toit, son plancher de planches noircies et trouées, un tas de pierres tombées dans son angle sud-est, sa porte au sud ; au nord-ouest, les casernes en ruine, le toit effondré dedans, deux châlits pourris ; au nord, au milieu, la petite porte voûtée de la chapelle ; à l'ouest du milieu, le vieux puits rond ; dans le bas de la cour, une bannière noir et argent tombée, un gibet de bois, deux taches de gravats calcinés.",
+ "zones": {
+  "porte brûlée": [
+   11,
+   15
+  ],
+  "cour": [
+   11,
+   10
+  ],
+  "puits": [
+   9,
+   9
+  ],
+  "brèche de l'ouest": [
+   1,
+   8
+  ],
+  "casernes en ruine": [
+   4,
+   3
+  ],
+  "grand donjon": [
+   16,
+   5
+  ],
+  "trappe de la crypte": [
+   20,
+   4
+  ],
+  "porte de la chapelle": [
+   11,
+   2
+  ],
+  "gibet aux corbeaux": [
+   12,
+   12
+  ]
+ },
+ "grille": [
+  "###########.############",
+  "###########.############",
+  "##oo.ooo#......#########",
+  "##oo.ooo#......#.....###",
+  "##...ooo#......#.....###",
+  "#####.###......#...oo###",
+  "###oo..........#...oo###",
+  "##ooo..........#..ooo###",
+  "ooo....oo......##.######",
+  "ooooo..oo.............##",
+  "##oooo................##",
+  "###......o............##",
+  "###.ooo..o...o..ooo...##",
+  "###..oo..........oo...##",
+  "###########..###########",
+  "###########..###########"
+ ],
+ "decor": [
+  {
+   "nom": "éboulis de la brèche",
+   "cases": [
+    [
+     0,
+     8,
+     4,
+     9
+    ],
+    [
+     2,
+     10,
+     5,
+     10
+    ],
+    [
+     2,
+     6,
+     4,
+     7
+    ]
+   ],
+   "note": "terrain difficile ; c'est par là que l'assaut est entré"
+  },
+  {
+   "nom": "margelle du vieux puits",
+   "cases": [
+    [
+     7,
+     8,
+     8,
+     9
+    ]
+   ],
+   "note": "on y grimpe ; elle ne cache rien"
+  },
+  {
+   "nom": "courtines noircies",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     1
+    ],
+    [
+     0,
+     10,
+     2,
+     15
+    ],
+    [
+     22,
+     0,
+     23,
+     15
+    ]
+   ],
+   "note": "on les escalade : Athlétisme difficulté 13"
+  },
+  {
+   "nom": "grand donjon : plancher de planches noircies et trouées",
+   "cases": [
+    [
+     16,
+     3,
+     20,
+     7
+    ]
+   ],
+   "note": "sans toit ; les planches craquent"
+  },
+  {
+   "nom": "pierres tombées dans le donjon",
+   "cases": [
+    [
+     19,
+     5,
+     20,
+     7
+    ],
+    [
+     18,
+     7,
+     18,
+     7
+    ]
+   ],
+   "note": "terrain difficile ; abri"
+  },
+  {
+   "nom": "casernes : toit effondré, poutres calcinées",
+   "cases": [
+    [
+     5,
+     2,
+     7,
+     4
+    ]
+   ],
+   "note": "terrain difficile"
+  },
+  {
+   "nom": "gravats calcinés",
+   "cases": [
+    [
+     4,
+     12,
+     6,
+     13
+    ],
+    [
+     16,
+     12,
+     18,
+     13
+    ]
+   ],
+   "note": "terrain difficile"
+  },
+  {
+   "nom": "bannière de Corbelle tombée, noir et argent, un corbeau",
+   "cases": [
+    [
+     9,
+     11,
+     9,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "gibet de bois",
+   "cases": [
+    [
+     13,
+     12,
+     13,
+     12
+    ]
+   ],
+   "note": "les corbeaux y guettent"
+  },
+  {
+   "nom": "vantaux calcinés de la porte",
+   "cases": [
+    [
+     11,
+     14,
+     12,
+     15
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte du donjon",
+   "genre": "porte",
+   "case": [
+    17,
+    8
+   ],
+   "note": "coincée ; Force difficulté 15, ou elle s'ouvre quand l'image d'Anseau la pousse"
+  },
+  {
+   "nom": "porte de la chapelle",
+   "genre": "porte",
+   "case": [
+    11,
+    1
+   ],
+   "note": "la petite porte voûtée du nord (lieu chapelle_froide)"
+  },
+  {
+   "nom": "trappe de la crypte",
+   "genre": "trappe",
+   "case": [
+    20,
+    3
+   ],
+   "note": "l'escalier de la crypte (lieu crypte_de_corbelle)"
+  },
+  {
+   "nom": "puits de Corbelle",
+   "genre": "puits",
+   "case": [
+    7,
+    8
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "coffre du capitaine",
+   "genre": "coffre",
+   "case": [
+    16,
+    3
+   ],
+   "etat": "verrouillé",
+   "note": "ferré, au couvercle bombé ; outils de voleur difficulté 15, Force difficulté 17, ou la clé d'Anseau",
+   "variante": "c"
+  },
+  {
+   "nom": "plancher pourri",
+   "genre": "fosse cachée",
+   "case": [
+    17,
+    5
+   ],
+   "note": "trois mètres de chute dans la cave du donjon ; indices : planches noires qui plient, trous dans le plancher"
+  },
+  {
+   "nom": "râtelier rouillé",
+   "genre": "râtelier",
+   "case": [
+    5,
+    4
+   ],
+   "note": "sous les poutres tombées des casernes : des lances rouillées",
+   "peint": true
+  },
+  {
+   "nom": "lits pourris",
+   "genre": "couchage",
+   "case": [
+    2,
+    2
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  }
+ ]
+}

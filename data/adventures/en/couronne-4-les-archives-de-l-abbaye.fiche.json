@@ -1,0 +1,21 @@
+{
+ "accroche": "An abbey where no one rings the hours, monks who sleep on stone, and a testament someone copied wrong.",
+ "resume": "Fourth chapter of \"The Crown of Aubry.\" The Grey Queen has woken, and she wants the exact words of the old rite of the crown: they are in the testament of Aubry the First, in the archives of the Abbey of the Effigies. With Perrine, the apprentice archivist, up the rock you go. The welcome is very warm. Too warm. The registers have pages cut out, the crypt grille has just been oiled, and at night something walks in the galleries.",
+ "duree": "One or two sessions of an hour and a half",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  6,
+  7
+ ],
+ "ambiance": [
+  "Investigation",
+  "Heist",
+  "Mystery",
+  "Campaign"
+ ],
+ "image": "aventure_couronne-4-les-archives-de-l-abbaye.jpg",
+ "cadrage": "50% 50%"
+}

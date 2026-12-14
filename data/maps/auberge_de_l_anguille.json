@@ -1,0 +1,464 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_auberge_de_l_anguille.jpg",
+ "sombre": true,
+ "arrivee": "porte de la rue",
+ "description": "L'auberge de l'Anguille, à Aigueport, vue de haut sans son toit, la nuit, à la lueur du feu et des chandelles : à l'ouest, la grande salle commune, un vieux plancher sombre, la grosse cheminée de pierre dans le mur de l'ouest, un comptoir de chêne en équerre au nord devant l'étagère aux tonnelets, quatre tables rondes et une grande table entre deux bancs ; au sud, la porte de la rue, pavée ; au nord-est, la cuisine carrelée de rouge, son âtre dans l'angle, sa table, et tout le long du mur du nord les casseroles de cuivre qui brillent ; au sud-est, le cellier de terre battue, quatre grands tonneaux, des jambons et des cruches pendus, des caisses ; dans le mur est du cellier, un trou percé dans la maçonnerie, des gravats, et derrière, un boyau de terre étayé de bois qui file vers l'est.",
+ "zones": {
+  "porte de la rue": [
+   6,
+   15
+  ],
+  "salle commune": [
+   7,
+   10
+  ],
+  "comptoir": [
+   10,
+   5
+  ],
+  "derrière le comptoir": [
+   11,
+   3
+  ],
+  "cheminée": [
+   4,
+   7
+  ],
+  "cuisine": [
+   18,
+   5
+  ],
+  "cellier": [
+   17,
+   9
+  ],
+  "trou du mur": [
+   20,
+   10
+  ],
+  "boyau des contrebandiers": [
+   22,
+   10
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "##......ooooooo#ooooooo#",
+  "##.oo...o.....o#..oo.oo#",
+  "##......ooooo.........o#",
+  "##o............#......o#",
+  "####...........#########",
+  "###o...oo...o..#oooo####",
+  "####........o..#...o####",
+  "##o.........o.......#...",
+  "##.oo..........#....o...",
+  "##.oo......oo..#oooo#...",
+  "##.............#oooo#...",
+  "#####..#################",
+  "........................",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "cheminée de la salle",
+   "cases": [
+    [
+     2,
+     6,
+     3,
+     6
+    ],
+    [
+     2,
+     7,
+     2,
+     7
+    ],
+    [
+     2,
+     8,
+     3,
+     8
+    ]
+   ],
+   "note": "un gros manteau de pierre"
+  },
+  {
+   "nom": "feu de la cheminée",
+   "cases": [
+    [
+     3,
+     7,
+     3,
+     7
+    ]
+   ],
+   "note": "il éclaire la salle ; éteint, il ne reste que les chandelles des tables"
+  },
+  {
+   "nom": "murs de l'auberge",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     1,
+     13
+    ],
+    [
+     2,
+     13,
+     4,
+     13
+    ],
+    [
+     7,
+     13,
+     23,
+     13
+    ],
+    [
+     15,
+     2,
+     15,
+     3
+    ],
+    [
+     15,
+     5,
+     15,
+     8
+    ],
+    [
+     15,
+     10,
+     15,
+     12
+    ],
+    [
+     16,
+     6,
+     23,
+     6
+    ],
+    [
+     23,
+     2,
+     23,
+     5
+    ],
+    [
+     20,
+     7,
+     23,
+     8
+    ],
+    [
+     20,
+     9,
+     20,
+     9
+    ],
+    [
+     20,
+     11,
+     20,
+     12
+    ]
+   ],
+   "note": "de la pierre et du torchis ; sans toit sur l'image"
+  },
+  {
+   "nom": "comptoir",
+   "cases": [
+    [
+     8,
+     2,
+     8,
+     4
+    ],
+    [
+     9,
+     4,
+     12,
+     4
+    ]
+   ],
+   "note": "en équerre, du chêne épais : on saute par-dessus, on s'abrite derrière"
+  },
+  {
+   "nom": "étagère aux tonnelets",
+   "cases": [
+    [
+     9,
+     2,
+     13,
+     2
+    ],
+    [
+     14,
+     2,
+     14,
+     3
+    ]
+   ],
+   "note": "des tonnelets de bière et de cidre, des chopes"
+  },
+  {
+   "nom": "tables rondes",
+   "cases": [
+    [
+     3,
+     3,
+     4,
+     3
+    ],
+    [
+     7,
+     7,
+     8,
+     7
+    ],
+    [
+     3,
+     10,
+     4,
+     11
+    ],
+    [
+     11,
+     11,
+     12,
+     11
+    ]
+   ],
+   "note": "une chandelle sur chacune ; on monte dessus, on les renverse pour s'abriter"
+  },
+  {
+   "nom": "grande table",
+   "cases": [
+    [
+     12,
+     7,
+     12,
+     9
+    ]
+   ],
+   "note": "entre deux bancs"
+  },
+  {
+   "nom": "tonnelet et bûches",
+   "cases": [
+    [
+     2,
+     5,
+     2,
+     5
+    ],
+    [
+     2,
+     9,
+     2,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "casseroles de cuivre",
+   "cases": [
+    [
+     16,
+     2,
+     19,
+     2
+    ]
+   ],
+   "note": "pendues au mur et rangées sur l'étagère, astiquées, brillantes : pour un kobold, le trésor d'un dragon"
+  },
+  {
+   "nom": "âtre de la cuisine",
+   "cases": [
+    [
+     20,
+     2,
+     22,
+     2
+    ],
+    [
+     21,
+     3,
+     22,
+     3
+    ]
+   ],
+   "note": "un feu sous une hotte de pierre"
+  },
+  {
+   "nom": "table de la cuisine",
+   "cases": [
+    [
+     18,
+     3,
+     19,
+     3
+    ]
+   ]
+  },
+  {
+   "nom": "buffet de la cuisine",
+   "cases": [
+    [
+     22,
+     4,
+     22,
+     5
+    ]
+   ],
+   "note": "des pots, des louches"
+  },
+  {
+   "nom": "grands tonneaux du cellier",
+   "cases": [
+    [
+     16,
+     7,
+     19,
+     7
+    ],
+    [
+     19,
+     8,
+     19,
+     8
+    ]
+   ],
+   "note": "du vin de la Sauvelle ; on se cache entre deux"
+  },
+  {
+   "nom": "caisses du cellier",
+   "cases": [
+    [
+     16,
+     11,
+     17,
+     12
+    ]
+   ],
+   "note": "on monte dessus"
+  },
+  {
+   "nom": "gravats du mur percé",
+   "cases": [
+    [
+     18,
+     11,
+     19,
+     12
+    ],
+    [
+     20,
+     10,
+     20,
+     10
+    ]
+   ],
+   "note": "terrain difficile ; par le trou du mur, un homme passe courbé"
+  },
+  {
+   "nom": "boyau des contrebandiers",
+   "cases": [
+    [
+     21,
+     9,
+     23,
+     12
+    ]
+   ],
+   "note": "un tunnel de terre étayé de bois, bas de plafond ; il file vers l'est, jusqu'à la berge de la Sauvelle"
+  },
+  {
+   "nom": "rue",
+   "cases": [
+    [
+     0,
+     14,
+     23,
+     15
+    ]
+   ],
+   "note": "pavée, déserte la nuit"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de la rue",
+   "genre": "porte",
+   "case": [
+    5,
+    13
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "l'aubergiste la ferme à la barre quand tout le monde est couché"
+  },
+  {
+   "nom": "porte de la cuisine",
+   "genre": "porte",
+   "case": [
+    15,
+    4
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "porte du cellier",
+   "genre": "porte",
+   "case": [
+    15,
+    9
+   ],
+   "note": "une vieille porte de planches ; on entend gratter derrière"
+  },
+  {
+   "nom": "feu de la cheminée",
+   "genre": "feu",
+   "case": [
+    3,
+    7
+   ],
+   "note": "le feu de la grande salle",
+   "peint": true
+  },
+  {
+   "nom": "feu de l'âtre",
+   "genre": "feu",
+   "case": [
+    21,
+    2
+   ],
+   "note": "des braises sous la marmite",
+   "peint": true
+  },
+  {
+   "nom": "coffre du comptoir",
+   "genre": "coffre",
+   "case": [
+    13,
+    3
+   ],
+   "etat": "verrouillé",
+   "note": "la recette de la semaine : une trentaine de pièces d'argent, quelques pièces d'or",
+   "variante": "b"
+  }
+ ]
+}

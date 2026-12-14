@@ -1,0 +1,400 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_lande_des_tertres.jpg",
+ "sombre": false,
+ "arrivee": "route de l'ouest",
+ "description": "La lande des Tertres, vue de haut, par un après-midi gris et venteux : de la bruyère brune et mauve, de l'herbe jaune ; la route des Tertres, de la boue, des ornières et des flaques, traverse toute l'image d'ouest en est ; au nord-ouest, le grand tertre, une butte d'herbe et sa porte de trois pierres fermée d'une dalle, des couronnes de fleurs fanées devant ; au nord-est, un tertre plus petit, sa porte de pierre au sud ; au sud, au milieu, un troisième tertre, effondré, ses dalles tombées dans l'herbe ; au sud-est, un cercle de six petites pierres levées ; au bord sud de la route, une charrette renversée, une roue en l'air, des caisses et de la paille répandues ; des ajoncs en fleur et deux gros rochers gris.",
+ "zones": {
+  "route de l'ouest": [
+   1,
+   8
+  ],
+  "route de l'est": [
+   22,
+   7
+  ],
+  "grand tertre": [
+   5,
+   6
+  ],
+  "tertre du nord-est": [
+   18,
+   5
+  ],
+  "tertre effondré": [
+   13,
+   10
+  ],
+  "charrette renversée": [
+   10,
+   11
+  ],
+  "cercle de pierres": [
+   19,
+   12
+  ],
+  "rocher de l'ouest": [
+   2,
+   6
+  ]
+ },
+ "grille": [
+  "........................",
+  "....ooo.........ooooo...",
+  "...ooooo........oooooo..",
+  "..ooooooo.......ooooooo.",
+  "..ooooooo.....oooo#oooo.",
+  ".o.oo#oo......o.........",
+  ".o......................",
+  "........................",
+  "........................",
+  "..........oo............",
+  "oo....o...ooo...o...o...",
+  "oooo.....o..oo....o..o..",
+  ".ooo.......ooooo..o..o..",
+  ".oo.....oo.ooooo....o...",
+  "........oo..ooo.........",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "porte de pierre du grand tertre",
+   "cases": [
+    [
+     5,
+     5,
+     5,
+     5
+    ]
+   ],
+   "note": "deux montants et un linteau, fermés par une dalle : Athlétisme difficulté 17 pour la faire bouger ; des couronnes fanées devant"
+  },
+  {
+   "nom": "porte de pierre du tertre du nord-est",
+   "cases": [
+    [
+     18,
+     4,
+     18,
+     4
+    ]
+   ],
+   "note": "fermée d'une dalle moussue : Athlétisme difficulté 17"
+  },
+  {
+   "nom": "ajoncs en fleur",
+   "cases": [
+    [
+     14,
+     4,
+     15,
+     4
+    ],
+    [
+     14,
+     5,
+     14,
+     5
+    ],
+    [
+     21,
+     3,
+     22,
+     4
+    ],
+    [
+     0,
+     10,
+     1,
+     10
+    ],
+    [
+     0,
+     11,
+     3,
+     11
+    ],
+    [
+     1,
+     12,
+     3,
+     12
+    ],
+    [
+     1,
+     13,
+     2,
+     13
+    ],
+    [
+     8,
+     13,
+     9,
+     14
+    ]
+   ],
+   "note": "épineux, hauts comme un homme : terrain difficile, on s'y cache"
+  },
+  {
+   "nom": "grand tertre",
+   "cases": [
+    [
+     4,
+     1,
+     6,
+     1
+    ],
+    [
+     3,
+     2,
+     7,
+     2
+    ],
+    [
+     2,
+     3,
+     8,
+     4
+    ],
+    [
+     3,
+     5,
+     4,
+     5
+    ],
+    [
+     6,
+     5,
+     7,
+     5
+    ]
+   ],
+   "note": "une butte d'herbe haute de trois mètres : on y grimpe (terrain difficile) ; d'en haut, on voit toute la lande"
+  },
+  {
+   "nom": "tertre du nord-est",
+   "cases": [
+    [
+     16,
+     1,
+     20,
+     1
+    ],
+    [
+     16,
+     2,
+     21,
+     2
+    ],
+    [
+     16,
+     3,
+     20,
+     3
+    ],
+    [
+     16,
+     4,
+     17,
+     4
+    ],
+    [
+     19,
+     4,
+     20,
+     4
+    ]
+   ],
+   "note": "une butte plus basse : on y grimpe (terrain difficile)"
+  },
+  {
+   "nom": "dalles tombées du tertre effondré",
+   "cases": [
+    [
+     12,
+     11,
+     13,
+     11
+    ]
+   ],
+   "note": "on s'abrite derrière, accroupi"
+  },
+  {
+   "nom": "tertre effondré",
+   "cases": [
+    [
+     11,
+     12,
+     15,
+     13
+    ],
+    [
+     12,
+     14,
+     14,
+     14
+    ]
+   ],
+   "note": "une butte basse, crevée, de la bruyère et des trous : terrain difficile"
+  },
+  {
+   "nom": "charrette renversée",
+   "cases": [
+    [
+     10,
+     9,
+     11,
+     10
+    ]
+   ],
+   "note": "sur le flanc, une roue en l'air, de la paille partout : on s'abrite derrière"
+  },
+  {
+   "nom": "caisses tombées de la charrette",
+   "cases": [
+    [
+     6,
+     10,
+     6,
+     10
+    ],
+    [
+     12,
+     10,
+     12,
+     10
+    ],
+    [
+     9,
+     11,
+     9,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "rochers gris",
+   "cases": [
+    [
+     1,
+     5,
+     1,
+     6
+    ],
+    [
+     16,
+     10,
+     16,
+     10
+    ]
+   ],
+   "note": "on y grimpe ; on s'abrite derrière"
+  },
+  {
+   "nom": "pierres levées du cercle",
+   "cases": [
+    [
+     20,
+     10,
+     20,
+     10
+    ],
+    [
+     18,
+     11,
+     18,
+     12
+    ],
+    [
+     21,
+     11,
+     21,
+     12
+    ],
+    [
+     20,
+     13,
+     20,
+     13
+    ]
+   ],
+   "note": "six pierres usées, hautes comme un enfant : abri à moitié"
+  },
+  {
+   "nom": "route des Tertres",
+   "cases": [
+    [
+     0,
+     8,
+     9,
+     9
+    ],
+    [
+     8,
+     7,
+     17,
+     8
+    ],
+    [
+     14,
+     6,
+     23,
+     7
+    ]
+   ],
+   "note": "de la boue, des ornières, des flaques"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "charrette renversée",
+   "genre": "charrette",
+   "case": [
+    10,
+    9
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "sur le flanc, une roue brisée ; ce qu'elle portait est tombé dans la paille",
+   "peint": true
+  },
+  {
+   "nom": "caisse clouée",
+   "genre": "caisse",
+   "case": [
+    12,
+    10
+   ],
+   "note": "tombée de la charrette, encore clouée ; selon le contrat : les trois œufs de griffon des braconniers dans la paille, ou les cierges et les offrandes pris aux pèlerins",
+   "peint": true
+  },
+  {
+   "nom": "caisse éventrée",
+   "genre": "caisse",
+   "case": [
+    9,
+    11
+   ],
+   "etat": "ouverte",
+   "note": "de la paille, rien d'autre",
+   "peint": true
+  },
+  {
+   "nom": "sac caché du cercle",
+   "genre": "sac",
+   "case": [
+    19,
+    12
+   ],
+   "note": "glissé au pied d'une pierre levée : ce que les pèlerins dépouillés ont perdu, une quarantaine de pièces d'argent et un chapelet de buis",
+   "cache": true,
+   "trouver": {
+    "comp": "Perception",
+    "dd": 13
+   }
+  }
+ ]
+}

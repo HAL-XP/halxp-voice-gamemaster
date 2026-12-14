@@ -1,0 +1,21 @@
+{
+ "accroche": "On sacre un roi dans la grande salle pendant que la forêt assiège la ville : reprendre la couronne, puis la donner sous le Chêne-Roi.",
+ "resume": "Huitième et dernier chapitre de « La Couronne d'Aubry », à jouer après « La Forêt se lève ». Les fidèles se rassemblent au Pavillon du Cerf Blanc ; il faut entrer dans Hautemure sans passer par ses portes, retourner des seigneurs qui hésitent dans une basse-cour pleine de ronces, et monter jusqu'à la grande salle où, sous cent chandelles, on couronne un roi. Puis une dernière route, derrière le Cerf Blanc, jusqu'au Chêne-Roi : là, il faudra choisir ce que devient la couronne.",
+ "duree": "Une à deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  10,
+  10
+ ],
+ "ambiance": [
+  "Château",
+  "Forêt",
+  "Épique",
+  "Campagne"
+ ],
+ "image": "aventure_couronne-8-la-couronne-d-aubry.jpg",
+ "cadrage": "50% 50%"
+}

@@ -1,0 +1,494 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_salle_de_griffemont.jpg",
+ "sombre": false,
+ "arrivee": "grande porte",
+ "description": "Le château de Griffemont, vu de haut, le soir, à la lueur des torches : à l'ouest, la grande salle au plancher de chêne sombre ; au nord, la haute table du baron sous sa nappe verte, et son siège sculpté contre le mur ; deux très longues tables de festin chargées de sangliers rôtis, un banc de chaque côté ; au milieu, entre elles, le grand griffon de pierre, ailes ouvertes, sur son socle ; devant la grande porte, au sud, un tapis d'ours ; la cheminée dans le mur de l'ouest ; à l'est de la salle, le couloir dallé de gris, du nord au sud, sa petite porte vers la cour tout au sud ; au nord-est, le cabinet du baron, un tapis rouge, le bureau couvert de lettres et de cartes, un fauteuil, une étagère de registres, une table de cartes ; au sud-est, l'armurerie dallée de pierre, un râtelier d'épées et de lances, un lit étroit.",
+ "zones": {
+  "grande porte": [
+   6,
+   13
+  ],
+  "milieu de la salle": [
+   6,
+   10
+  ],
+  "haut bout": [
+   6,
+   3
+  ],
+  "devant la cheminée": [
+   5,
+   8
+  ],
+  "couloir": [
+   14,
+   6
+  ],
+  "porte du cabinet": [
+   15,
+   3
+  ],
+  "cabinet du baron": [
+   19,
+   4
+  ],
+  "armurerie": [
+   19,
+   11
+  ],
+  "porte du couloir": [
+   14,
+   13
+  ],
+  "porte secrète": [
+   21,
+   3
+  ]
+ },
+ "grille": [
+  "########################",
+  "######.#######..########",
+  "##..ooooo....#..#ooooo##",
+  "##...........#..........",
+  "##ooo...ooo..#..#.....##",
+  "##ooo...ooo..#..#.....##",
+  "##ooo...ooo..#..#..ooo##",
+  "##ooo...ooo.....########",
+  "##ooo...ooo.....#.oooo.#",
+  "##ooo...ooo..#..#.oooo.#",
+  "##ooo...ooo..#..#......#",
+  "##ooo...ooo..#.......oo#",
+  "##...........#..#....oo#",
+  "##...........#..#....oo#",
+  "######..######.#########",
+  "######..######.#########"
+ ],
+ "decor": [
+  {
+   "nom": "haute table du baron, nappe verte",
+   "cases": [
+    [
+     4,
+     2,
+     8,
+     2
+    ]
+   ],
+   "note": "on monte dessus"
+  },
+  {
+   "nom": "table du festin de l'ouest et ses bancs",
+   "cases": [
+    [
+     2,
+     4,
+     4,
+     11
+    ]
+   ],
+   "note": "chargée de plats ; on monte dessus, on se glisse dessous"
+  },
+  {
+   "nom": "table du festin de l'est et ses bancs",
+   "cases": [
+    [
+     8,
+     4,
+     10,
+     11
+    ]
+   ],
+   "note": "chargée de plats ; on monte dessus, on se glisse dessous"
+  },
+  {
+   "nom": "griffon de pierre sur son socle",
+   "cases": [
+    [
+     6,
+     6,
+     7,
+     8
+    ]
+   ],
+   "note": "grand comme un cheval, ailes ouvertes ; on se cache derrière"
+  },
+  {
+   "nom": "tapis d'ours",
+   "cases": [
+    [
+     6,
+     11,
+     7,
+     13
+    ]
+   ]
+  },
+  {
+   "nom": "cheminée de la grande salle",
+   "cases": [
+    [
+     0,
+     7,
+     1,
+     8
+    ]
+   ],
+   "note": "dans le mur de l'ouest"
+  },
+  {
+   "nom": "couloir dallé",
+   "cases": [
+    [
+     14,
+     1,
+     15,
+     15
+    ]
+   ],
+   "note": "étroit : deux de front, pas plus"
+  },
+  {
+   "nom": "tapis rouge du cabinet",
+   "cases": [
+    [
+     17,
+     3,
+     21,
+     6
+    ]
+   ]
+  },
+  {
+   "nom": "bureau du baron, lettres et cartes",
+   "cases": [
+    [
+     19,
+     2,
+     21,
+     2
+    ]
+   ]
+  },
+  {
+   "nom": "étagère des registres",
+   "cases": [
+    [
+     17,
+     1,
+     18,
+     2
+    ]
+   ]
+  },
+  {
+   "nom": "table aux cartes",
+   "cases": [
+    [
+     19,
+     6,
+     21,
+     6
+    ]
+   ],
+   "note": "des plans de coupe de la forêt"
+  },
+  {
+   "nom": "râtelier de l'armurerie",
+   "cases": [
+    [
+     18,
+     8,
+     21,
+     9
+    ]
+   ],
+   "note": "des épées, des lances, un bouclier"
+  },
+  {
+   "nom": "lit de l'armurerie",
+   "cases": [
+    [
+     21,
+     11,
+     22,
+     13
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "grande porte",
+   "genre": "porte",
+   "case": [
+    6,
+    14
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ]
+  },
+  {
+   "nom": "haute table du baron",
+   "genre": "table",
+   "case": [
+    4,
+    2
+   ],
+   "taille": [
+    5,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "siège du baron",
+   "genre": "trône",
+   "case": [
+    6,
+    1
+   ],
+   "note": "sculpté, contre le mur du nord",
+   "peint": true
+  },
+  {
+   "nom": "table du festin de l'ouest",
+   "genre": "table",
+   "case": [
+    3,
+    4
+   ],
+   "taille": [
+    1,
+    8
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table du festin de l'est",
+   "genre": "table",
+   "case": [
+    9,
+    4
+   ],
+   "taille": [
+    1,
+    8
+   ],
+   "peint": true
+  },
+  {
+   "nom": "griffon de pierre",
+   "genre": "statue",
+   "case": [
+    6,
+    6
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "note": "ailes ouvertes, sur son socle",
+   "peint": true
+  },
+  {
+   "nom": "tapis d'ours",
+   "genre": "tapis",
+   "case": [
+    6,
+    11
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "feu de la cheminée",
+   "genre": "feu",
+   "case": [
+    1,
+    7
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "note": "dans la cheminée du mur de l'ouest",
+   "peint": true
+  },
+  {
+   "nom": "porte du couloir",
+   "genre": "porte",
+   "case": [
+    13,
+    7
+   ],
+   "taille": [
+    1,
+    2
+   ]
+  },
+  {
+   "nom": "porte du cabinet",
+   "genre": "porte",
+   "case": [
+    16,
+    3
+   ],
+   "etat": "verrouillée",
+   "note": "outils de voleur difficulté 15, Force difficulté 18"
+  },
+  {
+   "nom": "porte de l'armurerie",
+   "genre": "porte",
+   "case": [
+    16,
+    11
+   ]
+  },
+  {
+   "nom": "bureau du baron",
+   "genre": "bureau",
+   "case": [
+    19,
+    2
+   ],
+   "taille": [
+    3,
+    1
+   ],
+   "note": "couvert de cartes et de lettres",
+   "peint": true
+  },
+  {
+   "nom": "fauteuil du baron",
+   "genre": "chaise",
+   "case": [
+    20,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "étagères des registres",
+   "genre": "étagères",
+   "case": [
+    17,
+    1
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table aux cartes",
+   "genre": "table",
+   "case": [
+    19,
+    6
+   ],
+   "taille": [
+    3,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "coffre du baron",
+   "genre": "coffre",
+   "case": [
+    17,
+    6
+   ],
+   "etat": "verrouillé",
+   "note": "cerclé de fer ; outils de voleur difficulté 16 ; la clé est au cou du baron",
+   "variante": "c"
+  },
+  {
+   "nom": "aiguille du coffre du baron",
+   "genre": "aiguille empoisonnée",
+   "case": [
+    17,
+    6
+   ],
+   "note": "indices : une tache sombre au bord de la serrure, une odeur d'amande"
+  },
+  {
+   "nom": "porte secrète du cabinet",
+   "genre": "porte secrète",
+   "case": [
+    22,
+    3
+   ],
+   "note": "dans le mur de l'est ; derrière, un escalier dérobé descend dans la cour",
+   "trouver": {
+    "comp": "Investigation",
+    "dd": 15
+   }
+  },
+  {
+   "nom": "râtelier de l'armurerie",
+   "genre": "râtelier",
+   "case": [
+    18,
+    8
+   ],
+   "taille": [
+    4,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lit de Lothaire",
+   "genre": "lit",
+   "case": [
+    21,
+    11
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "coffre de Lothaire",
+   "genre": "coffre",
+   "case": [
+    22,
+    9
+   ],
+   "etat": "verrouillé",
+   "note": "outils de voleur difficulté 15",
+   "variante": "b"
+  },
+  {
+   "nom": "porte de la cour",
+   "genre": "porte",
+   "case": [
+    14,
+    14
+   ],
+   "note": "la petite porte du couloir, vers la cour"
+  },
+  {
+   "nom": "lanterne du couloir",
+   "genre": "lanterne murale",
+   "case": [
+    14,
+    4
+   ],
+   "note": "une torche au mur ; le garde somnole dessous",
+   "peint": true
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "accroche": "Une abbaye où personne ne sonne l'heure, des moines qui dorment sur la pierre, et un testament que quelqu'un a recopié de travers.",
+ "resume": "Quatrième chapitre de « La Couronne d'Aubry ». La Reine Grise s'est réveillée, et elle veut les mots exacts du vieux rite de la couronne : ils sont dans le testament d'Aubry le Premier, aux archives de l'Abbaye des Gisants. Avec Perrine, l'apprentie archiviste, on monte sur le rocher. L'accueil est très chaleureux. Trop. Les registres ont des pages coupées, la grille de la crypte est huilée de frais, et la nuit, quelque chose marche dans les galeries.",
+ "duree": "Une à deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  6,
+  7
+ ],
+ "ambiance": [
+  "Enquête",
+  "Cambriolage",
+  "Mystère",
+  "Campagne"
+ ],
+ "image": "aventure_couronne-4-les-archives-de-l-abbaye.jpg",
+ "cadrage": "50% 50%"
+}

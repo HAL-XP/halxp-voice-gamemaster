@@ -1,0 +1,8 @@
+{"monde": "terres", "id": "exemple-iles", "nom": "Les Îles du Couchant (exemple)",
+ "boite": [0.015, 0.3, 0.16, 0.66],
+ "peinture": "three small rocky islands in the open grey sea, one with a fishing village and a little harbour, one with a ruined tower on a cliff, misty water around",
+ "aventures": [],
+ "lieux": {"exemple-havre": {"nom": "Havre-Gris", "genre": "port", "u": 0.55, "v": 0.6, "note": "exemple : le port des îles"},
+           "exemple-tour": {"nom": "La Tour Noyée", "genre": "ruine", "u": 0.35, "v": 0.25}},
+ "routes": [{"id": "exemple-mer", "de": "port", "a": "exemple-havre", "jours": 3, "genre": "mer", "trace": [[0.9, 0.95]]},
+            {"id": "exemple-ile", "de": "exemple-havre", "a": "exemple-tour", "jours": 1, "genre": "mer", "trace": []}]}

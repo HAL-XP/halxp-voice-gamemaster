@@ -1,0 +1,21 @@
+{
+ "accroche": "Un festin chez l'oncle, une chasse au crépuscule, et une nuit pour sortir le prince d'un château.",
+ "resume": "Cinquième chapitre de « La Couronne d'Aubry ». Le baron de Griffemont invite le prince à une grande chasse de réconciliation : un festin sous les bannières vertes et argent, des paysans qui l'acclament, un veneur aux yeux jaunes qui ne mange jamais. Au crépuscule, dans la clairière des bûcherons, une forme blanche passe entre les arbres. Et cette nuit-là, un courrier galope vers Griffemont avec une nouvelle qui change tout.",
+ "duree": "Une à deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  7,
+  8
+ ],
+ "ambiance": [
+  "Château",
+  "Intrigue",
+  "Chasse",
+  "Campagne"
+ ],
+ "image": "aventure_couronne-5-la-chasse-de-griffemont.jpg",
+ "cadrage": "50% 50%"
+}

@@ -1,0 +1,20 @@
+{
+ "accroche": "Chaque année, la nuit des Corbeaux, des lumières s'allument dans le donjon vide de Corbelle. Cette année, la brume descend jusqu'au village.",
+ "resume": "Au-dessus de Pré-sur-Sauvelle, un donjon noirci est vide depuis quatre-vingts ans. Cette année, sa brume descend jusqu'aux moulins, les corbeaux tuent les moutons, et un garçon du moulin est parti dans la nuit sans se réveiller. La meunière et une jeune archiviste de la reine cherchent des gens assez braves pour passer la nuit là-haut, et pour comprendre ce que le donjon veut encore dire.",
+ "duree": "Une soirée de deux heures et quart à deux heures et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  5,
+  6
+ ],
+ "ambiance": [
+  "Nuit hantée",
+  "Donjon en ruine",
+  "Vieille trahison",
+  "Final qui se parle"
+ ],
+ "image": "aventure_unique-veilleurs-de-corbelle.jpg"
+}

@@ -1,0 +1,550 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_egouts_de_griffemont.jpg",
+ "sombre": true,
+ "arrivee": "bas de l'escalier",
+ "description": "Les égouts de Griffemont, sous la tour du baron, vus de haut, dans le noir, à la lueur de quelques torches : de vieux cachots de brique humide qui servent d'égout au château ; en travers de l'image, le grand égout, un canal d'eau verte et trouble large de deux cases, un trottoir de brique de chaque côté, deux passerelles de planches ; l'eau entre à l'est par une grille rouillée ; au milieu, un second canal part vers le sud, une passerelle dessus, et sort par une autre grille ; au nord, quatre petites cellules côte à côte, de la paille pourrie et des chaînes, une grille chacune ; au nord-ouest, le palier et l'escalier qui remonte à la tour ; au sud-ouest, un cachot sec, une paillasse et un seau, derrière une porte ; au sud-est, une grande cellule noyée sous un tas d'ordures, d'os et de déchets ; sur le trottoir du nord, un casque d'acier poli, étrangement propre.",
+ "zones": {
+  "bas de l'escalier": [
+   2,
+   3
+  ],
+  "grand égout": [
+   7,
+   6
+  ],
+  "passerelle de l'ouest": [
+   5,
+   7
+  ],
+  "passerelle de l'est": [
+   15,
+   8
+  ],
+  "cellules": [
+   12,
+   6
+  ],
+  "égout du sud": [
+   8,
+   12
+  ],
+  "grille de sortie": [
+   11,
+   14
+  ],
+  "cellule de l'otyugh": [
+   18,
+   11
+  ],
+  "cachot du messager": [
+   3,
+   12
+  ],
+  "arrivée d'eau": [
+   22,
+   6
+  ]
+ },
+ "grille": [
+  "########################",
+  "#...####..#..#..#..#####",
+  "#...####..#..#..#..#####",
+  "#...####..#..#..#..#####",
+  "#...####..#..#..#..#####",
+  "##.#####.##.##.##.######",
+  "#......................#",
+  "#.~~~.~~~~~~~~~.~~~~~~~#",
+  "#.~~~.~~~~~~~~~.~~~~~~~#",
+  "#........~~............#",
+  "###.####....######..####",
+  "#....###.~~.###ooo..ooo#",
+  "#....###.~~.###oooooooo#",
+  "#....###.~~.###oooooooo#",
+  "#....###.~~.###oooooooo#",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "grille d'arrivée d'eau",
+   "cases": [
+    [
+     23,
+     7,
+     23,
+     8
+    ]
+   ],
+   "note": "des barreaux rouillés : l'eau du château entre par là"
+  },
+  {
+   "nom": "grille de sortie",
+   "cases": [
+    [
+     9,
+     15,
+     10,
+     15
+    ]
+   ],
+   "note": "des barreaux rouillés ; au-delà, l'égout se jette dans les douves"
+  },
+  {
+   "nom": "murs de brique",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     15
+    ],
+    [
+     4,
+     1,
+     7,
+     4
+    ],
+    [
+     10,
+     1,
+     10,
+     4
+    ],
+    [
+     13,
+     1,
+     13,
+     4
+    ],
+    [
+     16,
+     1,
+     16,
+     4
+    ],
+    [
+     19,
+     1,
+     23,
+     5
+    ],
+    [
+     1,
+     5,
+     1,
+     5
+    ],
+    [
+     3,
+     5,
+     7,
+     5
+    ],
+    [
+     9,
+     5,
+     10,
+     5
+    ],
+    [
+     12,
+     5,
+     13,
+     5
+    ],
+    [
+     15,
+     5,
+     16,
+     5
+    ],
+    [
+     18,
+     5,
+     18,
+     5
+    ],
+    [
+     23,
+     6,
+     23,
+     6
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     1,
+     10,
+     2,
+     10
+    ],
+    [
+     4,
+     10,
+     7,
+     10
+    ],
+    [
+     12,
+     10,
+     17,
+     10
+    ],
+    [
+     20,
+     10,
+     23,
+     10
+    ],
+    [
+     5,
+     11,
+     7,
+     14
+    ],
+    [
+     12,
+     11,
+     14,
+     14
+    ],
+    [
+     23,
+     11,
+     23,
+     14
+    ],
+    [
+     1,
+     15,
+     23,
+     15
+    ]
+   ],
+   "note": "de la vieille brique humide, de la vase, de la mousse"
+  },
+  {
+   "nom": "casque poli",
+   "cases": [
+    [
+     13,
+     6,
+     13,
+     6
+    ]
+   ],
+   "note": "un casque de garde, propre comme un sou neuf : tout ce que le cube n'a pas digéré"
+  },
+  {
+   "nom": "tas d'ordures",
+   "cases": [
+    [
+     15,
+     11,
+     17,
+     14
+    ],
+    [
+     18,
+     12,
+     19,
+     14
+    ],
+    [
+     20,
+     11,
+     22,
+     14
+    ]
+   ],
+   "note": "des os, des épluchures, cent ans de déchets : terrain difficile ; ce qui vit là y est chez lui"
+  },
+  {
+   "nom": "grand égout",
+   "cases": [
+    [
+     2,
+     7,
+     4,
+     8
+    ],
+    [
+     6,
+     7,
+     14,
+     8
+    ],
+    [
+     16,
+     7,
+     22,
+     8
+    ]
+   ],
+   "note": "une eau verte et trouble, un mètre de fond, deux cases de large"
+  },
+  {
+   "nom": "égout du sud",
+   "cases": [
+    [
+     9,
+     9,
+     10,
+     9
+    ],
+    [
+     9,
+     11,
+     10,
+     14
+    ]
+   ],
+   "note": "la même eau, qui file vers les douves"
+  },
+  {
+   "nom": "passerelles de planches",
+   "cases": [
+    [
+     5,
+     7,
+     5,
+     8
+    ],
+    [
+     15,
+     7,
+     15,
+     8
+    ],
+    [
+     9,
+     10,
+     10,
+     10
+    ]
+   ],
+   "note": "glissantes"
+  },
+  {
+   "nom": "trottoirs de brique",
+   "cases": [
+    [
+     1,
+     6,
+     22,
+     6
+    ],
+    [
+     1,
+     9,
+     8,
+     9
+    ],
+    [
+     11,
+     9,
+     22,
+     9
+    ],
+    [
+     8,
+     10,
+     8,
+     14
+    ],
+    [
+     11,
+     10,
+     11,
+     14
+    ]
+   ],
+   "note": "étroits, gluants : une personne de front"
+  },
+  {
+   "nom": "escalier de la tour",
+   "cases": [
+    [
+     1,
+     1,
+     3,
+     2
+    ]
+   ],
+   "note": "il remonte sous la tour du baron"
+  },
+  {
+   "nom": "cellules",
+   "cases": [
+    [
+     8,
+     1,
+     9,
+     4
+    ],
+    [
+     11,
+     1,
+     12,
+     4
+    ],
+    [
+     14,
+     1,
+     15,
+     4
+    ],
+    [
+     17,
+     1,
+     18,
+     4
+    ]
+   ],
+   "note": "de la paille pourrie, des chaînes rouillées"
+  },
+  {
+   "nom": "cachot du messager",
+   "cases": [
+    [
+     1,
+     11,
+     4,
+     14
+    ]
+   ],
+   "note": "sec ; une paillasse, un seau"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "grille de la première cellule",
+   "genre": "grille",
+   "case": [
+    8,
+    5
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "grille de la deuxième cellule",
+   "genre": "grille",
+   "case": [
+    11,
+    5
+   ],
+   "note": "quelque chose de gris et de mou colle aux barreaux"
+  },
+  {
+   "nom": "grille de la troisième cellule",
+   "genre": "grille",
+   "case": [
+    14,
+    5
+   ]
+  },
+  {
+   "nom": "grille de la quatrième cellule",
+   "genre": "grille",
+   "case": [
+    17,
+    5
+   ],
+   "note": "quelque chose de gris et de mou colle aux barreaux"
+  },
+  {
+   "nom": "grille de la grande cellule",
+   "genre": "grille",
+   "case": [
+    18,
+    10
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "arrachée de ses gonds depuis longtemps"
+  },
+  {
+   "nom": "porte du cachot",
+   "genre": "porte",
+   "case": [
+    3,
+    10
+   ],
+   "etat": "verrouillée",
+   "note": "neuve, bardée de fer, dans ces vieux murs : la clé de la tour l'ouvre ; quelqu'un frappe derrière"
+  },
+  {
+   "nom": "paillasse du cachot",
+   "genre": "paillasse",
+   "case": [
+    2,
+    13
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "note": "celle du prisonnier",
+   "peint": true
+  },
+  {
+   "nom": "torche du palier",
+   "genre": "torche",
+   "case": [
+    1,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "torche du trottoir de l'ouest",
+   "genre": "torche",
+   "case": [
+    6,
+    6
+   ],
+   "peint": true
+  },
+  {
+   "nom": "torche du trottoir du milieu",
+   "genre": "torche",
+   "case": [
+    12,
+    6
+   ],
+   "peint": true
+  },
+  {
+   "nom": "torche du trottoir de l'est",
+   "genre": "torche",
+   "case": [
+    20,
+    6
+   ],
+   "peint": true
+  },
+  {
+   "nom": "torche du trottoir du sud",
+   "genre": "torche",
+   "case": [
+    14,
+    9
+   ],
+   "peint": true
+  }
+ ]
+}

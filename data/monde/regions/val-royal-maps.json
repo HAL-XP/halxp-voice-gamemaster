@@ -1,0 +1,1183 @@
+{
+ "note": "Plan des nouvelles cartes de combat du Val-Royal (phase A, DND-nxg, 14 Dec 2026). Les six cartes sont construites (phase B, tools/build_val_royal_maps.py) : data/maps/<id>.json fait foi, ce plan reste la trace de ce qui était voulu ; la peinture a déplacé des zones et des objets. Phase B construit data/maps/<id>.json et peint web/art/map_<id>.jpg depuis ce plan (comme tools/build_high_maps.py : la grille esquissée sert de croquis sous la peinture, puis se corrige en regardant la peinture). Grille : « . » libre, « # » mur, « o » escalade / terrain difficile, « ~ » eau, « x » vide. Les cartes existantes réutilisées par les aventures du Val-Royal sont listées dans « reutilisees ».",
+ "reutilisees": {
+  "cachot_du_guet": "les caves du château de Hautemure (Le Sceau de Hautemure)",
+  "hotel_de_la_prevote": "le cabinet de la Reine Grise (Le Sceau de Hautemure)",
+  "taverne": "la salle du Pavillon du Cerf Blanc (La Chasse du Cerf Blanc)",
+  "gue_du_bois": "un gué de la Vieille-Chasse ; le gué des Moulins (monde ouvert) ; le gué d'amont (Le Siège de Fort-Gué)",
+  "camp_des_bucherons": "le camp de la Compagnie Taille-Haut dans la Vieille-Chasse ; le camp de la Horde (Le Siège de Fort-Gué)",
+  "creux_des_araignees": "le vallon des araignées de Grand-Essart (monde ouvert, La Chasse du Cerf Blanc)",
+  "chene_qui_dort": "la clairière du Chêne-Roi (La Chasse du Cerf Blanc)",
+  "chapelle_froide": "la chapelle du Forgeron du donjon de Corbelle (Les Veilleurs de Corbelle)",
+  "route_cotiere": "la route des Tertres, dans la lande d'Aigueport (monde ouvert)"
+ },
+ "cartes": [
+  {
+   "id": "basse_cour_de_hautemure",
+   "nom": "La basse-cour de Hautemure",
+   "nom_en": "The Outer Bailey of Highwall",
+   "cols": 24,
+   "rows": 16,
+   "sombre": false,
+   "sert": [
+    "monde-ouvert (Hautemure : le tableau du Sénéchal)",
+    "unique-sceau-de-hautemure (scènes 1 et 5)"
+   ],
+   "peinture": "The outer bailey of a royal castle seen straight from above, roofs removed, on a bright festival morning: grey stone curtain walls all round; at the bottom middle a gatehouse with a raised portcullis; at the top middle wide stone steps up to the keep's great oak double door, under blue and silver banners; top left a small chapel with an altar, candles and benches; top right the castle kitchens with a big hearth, long tables, barrels and a trapdoor in the floor; on the left wooden stables with four horse stalls and hay; on the right a fenced practice yard with straw dummies and a weapon rack; in the middle a round stone well; garlands and pennants strung across the yard, a hay cart, two market stalls and a wooden notice board by the gate; cobblestones.",
+   "arrivee": "porte du château",
+   "zones": [
+    {
+     "nom": "porte du château",
+     "case": [
+      11,
+      15
+     ],
+     "role": "arrivée, sous la herse"
+    },
+    {
+     "nom": "tableau des requêtes",
+     "case": [
+      8,
+      13
+     ],
+     "role": "le panneau de bois où le Sénéchal fait clouer les contrats"
+    },
+    {
+     "nom": "milieu de la cour",
+     "case": [
+      12,
+      10
+     ],
+     "role": "foule, estrade de la proclamation le jour de la fête"
+    },
+    {
+     "nom": "puits de la cour",
+     "case": [
+      11,
+      8
+     ],
+     "role": "à côté du puits"
+    },
+    {
+     "nom": "perron du donjon",
+     "case": [
+      11,
+      2
+     ],
+     "role": "les marches de la grande porte ; la Reine s'y montre"
+    },
+    {
+     "nom": "chapelle",
+     "case": [
+      3,
+      3
+     ],
+     "role": "petite chapelle, autel et bancs"
+    },
+    {
+     "nom": "cuisines",
+     "case": [
+      20,
+      3
+     ],
+     "role": "grande cheminée, tables ; la trappe de la cave"
+    },
+    {
+     "nom": "écuries",
+     "case": [
+      3,
+      11
+     ],
+     "role": "quatre stalles, foin, sellerie"
+    },
+    {
+     "nom": "lice",
+     "case": [
+      18,
+      10
+     ],
+     "role": "la cour d'exercice : mannequins de paille, râtelier"
+    }
+   ],
+   "murs_portes": "Courtine tout autour (épaisse au sud, autour du passage de la porte). Portes : chapelle (4,5), cuisines (19,5), grande porte du donjon (11-12,1). La lice est fermée d'une barrière de bois basse (terrain difficile, on l'enjambe), ouverte à l'ouest (15,10). Les stalles des écuries sont des cloisons basses.",
+   "objets": [
+    {
+     "nom": "herse de la porte",
+     "genre": "grille",
+     "case": [
+      11,
+      14
+     ],
+     "taille": [
+      2,
+      1
+     ],
+     "etat": "ouverte"
+    },
+    {
+     "nom": "grande porte du donjon",
+     "genre": "porte",
+     "case": [
+      11,
+      1
+     ],
+     "taille": [
+      2,
+      1
+     ],
+     "etat": "fermée"
+    },
+    {
+     "nom": "porte de la chapelle",
+     "genre": "porte",
+     "case": [
+      4,
+      5
+     ]
+    },
+    {
+     "nom": "porte des cuisines",
+     "genre": "porte",
+     "case": [
+      19,
+      5
+     ]
+    },
+    {
+     "nom": "autel de la chapelle",
+     "genre": "autel",
+     "case": [
+      3,
+      1
+     ]
+    },
+    {
+     "nom": "trappe de la cave",
+     "genre": "trappe",
+     "case": [
+      21,
+      2
+     ],
+     "etat": "fermée",
+     "note": "mène aux caves du château (carte cachot_du_guet dans Le Sceau de Hautemure)"
+    },
+    {
+     "nom": "puits de la cour",
+     "genre": "puits",
+     "case": [
+      9,
+      7
+     ],
+     "taille": [
+      2,
+      2
+     ]
+    },
+    {
+     "nom": "charrette de foin",
+     "genre": "charrette",
+     "case": [
+      6,
+      10
+     ],
+     "taille": [
+      2,
+      1
+     ]
+    },
+    {
+     "nom": "râtelier de la lice",
+     "genre": "râtelier",
+     "case": [
+      20,
+      9
+     ]
+    },
+    {
+     "nom": "étal du marché",
+     "genre": "étal",
+     "case": [
+      7,
+      12
+     ]
+    },
+    {
+     "nom": "second étal",
+     "genre": "étal",
+     "case": [
+      16,
+      13
+     ]
+    },
+    {
+     "nom": "tonneaux des cuisines",
+     "genre": "tonneau",
+     "case": [
+      16,
+      4
+     ]
+    },
+    {
+     "nom": "table des cuisines",
+     "genre": "table",
+     "case": [
+      19,
+      2
+     ],
+     "taille": [
+      2,
+      1
+     ]
+    }
+   ],
+   "croquis": [
+    "########################",
+    "#.....#..##..##..#.....#",
+    "#.....#..........#.....#",
+    "#.....#..........#.....#",
+    "#.....#..........#.....#",
+    "####.##..........##.####",
+    "#......................#",
+    "#........##............#",
+    "######...##....ooooooo.#",
+    "#..............o.....o.#",
+    "#.o.o................o.#",
+    "#.o.o..........o.....o.#",
+    "#..............ooooooo.#",
+    "######.................#",
+    "###########..###########",
+    "###########..###########"
+   ]
+  },
+  {
+   "id": "antre_de_la_ronce",
+   "nom": "L'antre de la Ronce",
+   "nom_en": "The Bramble Den",
+   "cols": 24,
+   "rows": 16,
+   "sombre": true,
+   "sert": [
+    "unique-chasse-du-cerf-blanc (final)"
+   ],
+   "peinture": "A hollow deep in an old forest seen straight from above, at night, lit by a green fire: walls of thick black brambles with long thorns all round the edges, a narrow path coming in at the bottom middle; in the middle a big iron cauldron over a fire of green flames; top right a crooked hut of bark and bones standing on tangled roots, its door at the bottom; inside the hut a moss bed, shelves of jars and a small chest; on the left two cages woven of living thorns, one with a sleeping boy inside, one with a hound; top left two twisted dead trees with ribbons, antlers and bones hanging from them; bottom right a still black pool with reeds; dead leaves and mushrooms on the ground.",
+   "arrivee": "sentier du sud",
+   "zones": [
+    {
+     "nom": "sentier du sud",
+     "case": [
+      11,
+      15
+     ],
+     "role": "arrivée"
+    },
+    {
+     "nom": "chaudron",
+     "case": [
+      11,
+      9
+     ],
+     "role": "au bord du feu vert"
+    },
+    {
+     "nom": "hutte de Mère Épine",
+     "case": [
+      17,
+      4
+     ],
+     "role": "dedans : lit de mousse, bocaux, coffre"
+    },
+    {
+     "nom": "cages de ronces",
+     "case": [
+      5,
+      6
+     ],
+     "role": "entre les deux cages (le prince, le limier)"
+    },
+    {
+     "nom": "arbres aux offrandes",
+     "case": [
+      5,
+      2
+     ],
+     "role": "deux arbres morts couverts de rubans et de bois de cerf ; deux d'entre eux peuvent s'éveiller"
+    },
+    {
+     "nom": "bord de la mare noire",
+     "case": [
+      16,
+      11
+     ],
+     "role": "la mare où Mère Épine regarde au loin"
+    },
+    {
+     "nom": "ronciers de l'est",
+     "case": [
+      21,
+      8
+     ],
+     "role": "ronces épaisses, on s'y cache, on s'y écorche"
+    }
+   ],
+   "murs_portes": "Les ronces des bords sont un terrain difficile qui écorche (une case traversée : un dé quatre de dégâts perforants) ; au-delà, le mur de la forêt. La hutte : murs d'écorce, une porte (17,7). Les cages : grilles de ronces vivantes, fermées.",
+   "objets": [
+    {
+     "nom": "chaudron de Mère Épine",
+     "genre": "brasier",
+     "case": [
+      11,
+      8
+     ],
+     "taille": [
+      2,
+      1
+     ],
+     "note": "feu vert ; qui y tombe : deux dés six de dégâts de feu"
+    },
+    {
+     "nom": "cage du prince",
+     "genre": "grille",
+     "case": [
+      3,
+      4
+     ],
+     "taille": [
+      2,
+      1
+     ],
+     "etat": "verrouillée"
+    },
+    {
+     "nom": "cage du limier",
+     "genre": "grille",
+     "case": [
+      3,
+      8
+     ],
+     "taille": [
+      2,
+      1
+     ],
+     "etat": "verrouillée"
+    },
+    {
+     "nom": "porte de la hutte",
+     "genre": "porte",
+     "case": [
+      17,
+      7
+     ]
+    },
+    {
+     "nom": "lit de mousse",
+     "genre": "couchage",
+     "case": [
+      15,
+      3
+     ]
+    },
+    {
+     "nom": "étagère aux bocaux",
+     "genre": "étagères",
+     "case": [
+      19,
+      3
+     ]
+    },
+    {
+     "nom": "coffre de la hutte",
+     "genre": "coffre",
+     "case": [
+      19,
+      6
+     ],
+     "etat": "fermé"
+    },
+    {
+     "nom": "fosse sous les feuilles",
+     "genre": "fosse cachée",
+     "case": [
+      11,
+      12
+     ],
+     "note": "piège près de l'entrée"
+    },
+    {
+     "nom": "mare noire",
+     "genre": "bassin",
+     "case": [
+      17,
+      10
+     ],
+     "taille": [
+      5,
+      4
+     ]
+    }
+   ],
+   "croquis": [
+    "oooooooooooooooooooooooo",
+    "oooooooooooooooooooooooo",
+    "oo............#######.oo",
+    "oo....##......#.....#.oo",
+    "oo.oo.##......#.....#.oo",
+    "oo............#.....#.oo",
+    "oo............#.....#.oo",
+    "oo............###.###.oo",
+    "oo.oo......##.........oo",
+    "oo....................oo",
+    "oo...............~~~~~oo",
+    "oo...............~~~~~oo",
+    "oo#..............~~~~~oo",
+    "oo...............~~~~~oo",
+    "oooooooooo....oooooooooo",
+    "oooooooooo....oooooooooo"
+   ]
+  },
+  {
+   "id": "donjon_de_corbelle",
+   "nom": "Le donjon de Corbelle",
+   "nom_en": "Corbelle Keep",
+   "cols": 24,
+   "rows": 16,
+   "sombre": true,
+   "sert": [
+    "unique-veilleurs-de-corbelle (scènes 1, 2 et 4)"
+   ],
+   "peinture": "The bailey of a ruined, blackened castle keep seen straight from above, at night under a pale moon, roofs gone: soot-stained curtain walls all round, a burnt gate with charred doors at the bottom middle, a wide breach in the left wall full of tumbled stones; top right the great square keep, roofless, its floor of old planks partly rotten, fallen stones in one corner, a trapdoor near the top right; top left the ruined barracks, roof fallen in, rotten bunks; at the top middle a small arched door into the chapel; left of centre a round stone well; a wooden gibbet with ravens, a torn black-and-silver banner with a raven on a pole, scorched rubble, weeds and nettles between the flagstones, a faint pale mist on the ground.",
+   "arrivee": "porte brûlée",
+   "zones": [
+    {
+     "nom": "porte brûlée",
+     "case": [
+      11,
+      15
+     ],
+     "role": "arrivée"
+    },
+    {
+     "nom": "cour",
+     "case": [
+      11,
+      10
+     ],
+     "role": "là où la garnison fantôme rejoue la dernière nuit"
+    },
+    {
+     "nom": "puits",
+     "case": [
+      9,
+      9
+     ],
+     "role": "à côté du vieux puits"
+    },
+    {
+     "nom": "brèche de l'ouest",
+     "case": [
+      1,
+      8
+     ],
+     "role": "là où l'assaut est entré, il y a quatre-vingts ans"
+    },
+    {
+     "nom": "casernes en ruine",
+     "case": [
+      4,
+      3
+     ],
+     "role": "lits pourris, armes rouillées"
+    },
+    {
+     "nom": "grand donjon",
+     "case": [
+      17,
+      5
+     ],
+     "role": "la salle du donjon, sans toit"
+    },
+    {
+     "nom": "trappe de la crypte",
+     "case": [
+      21,
+      2
+     ],
+     "role": "l'escalier qui descend à la crypte"
+    },
+    {
+     "nom": "porte de la chapelle",
+     "case": [
+      10,
+      1
+     ],
+     "role": "la petite porte voûtée du nord"
+    },
+    {
+     "nom": "gibet aux corbeaux",
+     "case": [
+      13,
+      12
+     ],
+     "role": "les corbeaux y guettent"
+    }
+   ],
+   "murs_portes": "Courtine noircie (on l'escalade, Athlétisme difficulté 13) ; brèche à l'ouest (7-9) pleine de gravats (terrain difficile). Porte brûlée au sud (11-12). Porte de la chapelle au nord (10-11,0 : passe à la carte chapelle_froide). Le donjon : murs épais, une porte (15,9). Les casernes : une porte (5,5), un trou dans le mur nord (2-3,1).",
+   "objets": [
+    {
+     "nom": "porte du donjon",
+     "genre": "porte",
+     "case": [
+      15,
+      9
+     ],
+     "etat": "fermée"
+    },
+    {
+     "nom": "porte de la chapelle",
+     "genre": "porte",
+     "case": [
+      10,
+      0
+     ],
+     "taille": [
+      2,
+      1
+     ]
+    },
+    {
+     "nom": "trappe de la crypte",
+     "genre": "trappe",
+     "case": [
+      21,
+      2
+     ],
+     "etat": "fermée",
+     "note": "l'escalier de la crypte (carte crypte_de_corbelle)"
+    },
+    {
+     "nom": "puits de Corbelle",
+     "genre": "puits",
+     "case": [
+      7,
+      8
+     ],
+     "taille": [
+      2,
+      2
+     ]
+    },
+    {
+     "nom": "coffre du capitaine",
+     "genre": "coffre",
+     "case": [
+      16,
+      2
+     ],
+     "etat": "verrouillé"
+    },
+    {
+     "nom": "plancher pourri",
+     "genre": "fosse cachée",
+     "case": [
+      18,
+      6
+     ],
+     "note": "trois mètres de chute dans la cave du donjon"
+    },
+    {
+     "nom": "râtelier rouillé",
+     "genre": "râtelier",
+     "case": [
+      6,
+      2
+     ]
+    },
+    {
+     "nom": "lits pourris",
+     "genre": "couchage",
+     "case": [
+      2,
+      4
+     ]
+    }
+   ],
+   "croquis": [
+    "##########..############",
+    "##..####......##########",
+    "##oo...#......#.......##",
+    "##oo...#......#.......##",
+    "##.....#......#.......##",
+    "#####.##......#.......##",
+    "#oo...........#.......##",
+    ".oo...........#.....oo##",
+    ".oo....##.....#.....oo##",
+    ".oo....##.....#.########",
+    "#oo....................#",
+    "#......................#",
+    "#..oooo.........oooo...#",
+    "#..oooo.........oooo...#",
+    "#......................#",
+    "###########..###########"
+   ]
+  },
+  {
+   "id": "crypte_de_corbelle",
+   "nom": "La crypte de Corbelle",
+   "nom_en": "The Corbelle Crypt",
+   "cols": 24,
+   "rows": 16,
+   "sombre": true,
+   "sert": [
+    "unique-veilleurs-de-corbelle (final)"
+   ],
+   "peinture": "A noble family's crypt under a ruined keep, seen straight from above, in the dark, lit by a few cold blue candles: a narrow stair coming down at the top middle into a long vaulted hall of grey stone; two rows of stone tombs with carved knights lying on their lids, between thick columns; on the left an ossuary with skulls in wall niches and a collapsed corner of fallen stones; at the bottom middle a raised dais with the tomb of a lady carved in white stone, a stone raven at her feet and an old iron brazier on each side; the right wall looks plain but hides a small vault behind it with a chest and a rolled parchment; cobwebs, dust, dead leaves blown down the stairs.",
+   "arrivee": "bas de l'escalier",
+   "zones": [
+    {
+     "nom": "bas de l'escalier",
+     "case": [
+      11,
+      4
+     ],
+     "role": "arrivée"
+    },
+    {
+     "nom": "allée des gisants",
+     "case": [
+      11,
+      8
+     ],
+     "role": "entre les deux rangées de tombeaux"
+    },
+    {
+     "nom": "tombeau de la Dame",
+     "case": [
+      11,
+      12
+     ],
+     "role": "devant l'estrade de Dame Ysaline"
+    },
+    {
+     "nom": "ossuaire",
+     "case": [
+      2,
+      7
+     ],
+     "role": "crânes dans les niches, coin effondré"
+    },
+    {
+     "nom": "caveau secret",
+     "case": [
+      21,
+      8
+     ],
+     "role": "derrière le mur est : la preuve"
+    }
+   ],
+   "murs_portes": "Escalier étroit au nord (11-12, 0-3). Colonnes dans la salle. Le mur est cache une porte secrète (20,8) vers un petit caveau. Le coin sud-ouest de l'ossuaire est effondré (terrain difficile).",
+   "objets": [
+    {
+     "nom": "tombeau de Dame Ysaline",
+     "genre": "tombeau",
+     "case": [
+      10,
+      13
+     ],
+     "taille": [
+      4,
+      1
+     ]
+    },
+    {
+     "nom": "gisant de Messire Hugon",
+     "genre": "tombeau",
+     "case": [
+      7,
+      7
+     ],
+     "taille": [
+      2,
+      1
+     ]
+    },
+    {
+     "nom": "gisant de Messire Thibaut",
+     "genre": "tombeau",
+     "case": [
+      14,
+      7
+     ],
+     "taille": [
+      2,
+      1
+     ]
+    },
+    {
+     "nom": "gisant de la Dame Aliénor",
+     "genre": "tombeau",
+     "case": [
+      7,
+      9
+     ],
+     "taille": [
+      2,
+      1
+     ]
+    },
+    {
+     "nom": "gisant du vieux comte",
+     "genre": "tombeau",
+     "case": [
+      14,
+      9
+     ],
+     "taille": [
+      2,
+      1
+     ]
+    },
+    {
+     "nom": "porte secrète du caveau",
+     "genre": "porte secrète",
+     "case": [
+      20,
+      8
+     ]
+    },
+    {
+     "nom": "coffret du caveau",
+     "genre": "coffre",
+     "case": [
+      22,
+      8
+     ],
+     "etat": "verrouillé"
+    },
+    {
+     "nom": "brasero de gauche",
+     "genre": "brasier",
+     "case": [
+      9,
+      12
+     ]
+    },
+    {
+     "nom": "brasero de droite",
+     "genre": "brasier",
+     "case": [
+      14,
+      12
+     ]
+    },
+    {
+     "nom": "dalle qui cède",
+     "genre": "plafond piégé",
+     "case": [
+      11,
+      5
+     ],
+     "note": "pierres qui tombent de la voûte"
+    }
+   ],
+   "croquis": [
+    "###########..###########",
+    "###########..###########",
+    "###########..###########",
+    "###########..###########",
+    "####................####",
+    "####................####",
+    "#.....#...#..#...#..#..#",
+    "#...................#..#",
+    "#...................#..#",
+    "#ooo................#..#",
+    "#ooo..#...#..#...#..#..#",
+    "#ooo................####",
+    "####................####",
+    "####......####......####",
+    "####................####",
+    "########################"
+   ]
+  },
+  {
+   "id": "fort_gue",
+   "nom": "Fort-Gué",
+   "nom_en": "Fordkeep",
+   "cols": 24,
+   "rows": 16,
+   "sombre": false,
+   "sert": [
+    "unique-siege-de-fort-gue (scènes 1, 3 et 4)"
+   ],
+   "peinture": "A small stone castle guarding a bridge, seen straight from above, at grey dawn: across the middle of the picture a wide river flows from left to right; a stone bridge of four lanes crosses it in the middle; at the top, on the north bank, the castle courtyard with a curtain wall along the river, a gatehouse over the bridge's end with a portcullis, a wall-walk with crenellations and stairs, a guard hall top right with a bell on a post, barrels of pitch, a winch for the portcullis, a small water gate on the left with two moored boats; at the south end of the bridge a squat barbican with two round towers and a gate; below, on the south bank, trampled muddy fields with wooden mantlets, siege ladders, a battering ram on wheels under a hide roof, campfire smoke in the distance.",
+   "arrivee": "cour du fort",
+   "zones": [
+    {
+     "nom": "cour du fort",
+     "case": [
+      11,
+      2
+     ],
+     "role": "arrivée"
+    },
+    {
+     "nom": "salle des gardes",
+     "case": [
+      19,
+      2
+     ],
+     "role": "la cloche d'alarme est devant"
+    },
+    {
+     "nom": "chemin de ronde ouest",
+     "case": [
+      6,
+      4
+     ],
+     "role": "créneaux au-dessus de la rivière (abri)"
+    },
+    {
+     "nom": "chemin de ronde est",
+     "case": [
+      17,
+      4
+     ],
+     "role": "créneaux au-dessus de la rivière (abri)"
+    },
+    {
+     "nom": "porte du pont",
+     "case": [
+      11,
+      4
+     ],
+     "role": "sous la herse"
+    },
+    {
+     "nom": "poterne d'eau",
+     "case": [
+      2,
+      4
+     ],
+     "role": "la petite porte des barques"
+    },
+    {
+     "nom": "milieu du pont",
+     "case": [
+      11,
+      8
+     ],
+     "role": "le pont de pierre"
+    },
+    {
+     "nom": "barbacane",
+     "case": [
+      11,
+      10
+     ],
+     "role": "la porte du sud, entre ses deux tours"
+    },
+    {
+     "nom": "rive sud",
+     "case": [
+      11,
+      13
+     ],
+     "role": "les champs boueux où la Horde attaque"
+    }
+   ],
+   "murs_portes": "Courtine le long de la rivière (rangée 5) avec la porte du pont (10-13) et une poterne d'eau (2-3). Le chemin de ronde (rangée 4) est un terrain surélevé derrière les créneaux : abri à moitié contre les tirs du sud. La barbacane (rangées 10-11) : deux tours pleines, un passage de quatre cases, une porte. La rivière : eau profonde et rapide (nager : Athlétisme difficulté 13, sinon le courant emporte de trois cases vers l'est).",
+   "objets": [
+    {
+     "nom": "herse du pont",
+     "genre": "grille",
+     "case": [
+      10,
+      5
+     ],
+     "taille": [
+      4,
+      1
+     ],
+     "etat": "ouverte"
+    },
+    {
+     "nom": "treuil de la herse",
+     "genre": "treuil",
+     "case": [
+      9,
+      3
+     ]
+    },
+    {
+     "nom": "porte de la barbacane",
+     "genre": "porte",
+     "case": [
+      10,
+      11
+     ],
+     "taille": [
+      4,
+      1
+     ],
+     "etat": "fermée"
+    },
+    {
+     "nom": "cloche d'alarme",
+     "genre": "cloche",
+     "case": [
+      18,
+      4
+     ]
+    },
+    {
+     "nom": "tonneaux de poix",
+     "genre": "tonneau de poix",
+     "case": [
+      5,
+      2
+     ],
+     "taille": [
+      2,
+      1
+     ]
+    },
+    {
+     "nom": "chaudron d'huile",
+     "genre": "brasier",
+     "case": [
+      12,
+      3
+     ]
+    },
+    {
+     "nom": "râtelier des arbalètes",
+     "genre": "râtelier",
+     "case": [
+      14,
+      1
+     ]
+    },
+    {
+     "nom": "barques amarrées",
+     "genre": "barque",
+     "case": [
+      2,
+      6
+     ],
+     "taille": [
+      2,
+      1
+     ]
+    },
+    {
+     "nom": "bélier de la Horde",
+     "genre": "charrette",
+     "case": [
+      11,
+      14
+     ],
+     "taille": [
+      2,
+      2
+     ]
+    },
+    {
+     "nom": "échelle d'assaut de l'ouest",
+     "genre": "echelle",
+     "case": [
+      6,
+      11
+     ]
+    },
+    {
+     "nom": "échelle d'assaut de l'est",
+     "genre": "echelle",
+     "case": [
+      17,
+      11
+     ]
+    }
+   ],
+   "croquis": [
+    "########################",
+    "#...............########",
+    "#...............#.....##",
+    "#...............##.#####",
+    "#ooooooooo....ooooooooo#",
+    "##..######....##########",
+    "~~~~~~~~~~....~~~~~~~~~~",
+    "~~~~~~~~~~....~~~~~~~~~~",
+    "~~~~~~~~~~....~~~~~~~~~~",
+    "~~~~~~~~~~....~~~~~~~~~~",
+    "~~~~~~~###....###~~~~~~~",
+    ".......###....###.......",
+    "........................",
+    "...ooo............ooo...",
+    "...ooo............ooo...",
+    "........................"
+   ]
+  },
+  {
+   "id": "mines_de_gris_fer",
+   "nom": "Les mines de Gris-Fer",
+   "nom_en": "The Greyiron Mines",
+   "cols": 24,
+   "rows": 16,
+   "sombre": true,
+   "sert": [
+    "monde-ouvert (Hautemure : Ce qui frappe à Gris-Fer)",
+    "des aventures et campagnes à venir (un donjon des Crêtes d'Hiver)"
+   ],
+   "peinture": "An abandoned dwarven iron mine seen straight from above, in the dark, lit by a few lanterns: tunnels of grey rock with rusty iron veins, wooden props; bottom left the mine's mouth with daylight and snow; a gallery with old rails and two overturned ore carts running east; on the left a tunnel going north to a shaft room with a wooden winch over a round black hole; in the middle a deep chasm crossed by a narrow plank bridge; top right a great carved hall of the dwarves with square pillars, a cold forge, an anvil, a stone door with runes, and a huge seated stone statue of a dwarf warrior; bottom right a flooded gallery of still black water; some props have fallen.",
+   "arrivee": "entrée de la mine",
+   "zones": [
+    {
+     "nom": "entrée de la mine",
+     "case": [
+      2,
+      14
+     ],
+     "role": "arrivée"
+    },
+    {
+     "nom": "galerie des rails",
+     "case": [
+      8,
+      13
+     ],
+     "role": "rails, wagonnets renversés"
+    },
+    {
+     "nom": "salle du puits",
+     "case": [
+      5,
+      3
+     ],
+     "role": "le treuil au-dessus du puits d'extraction"
+    },
+    {
+     "nom": "pont de planches",
+     "case": [
+      11,
+      7
+     ],
+     "role": "au-dessus du gouffre"
+    },
+    {
+     "nom": "grande salle des nains",
+     "case": [
+      18,
+      6
+     ],
+     "role": "forge froide, porte de pierre, statue du gardien"
+    },
+    {
+     "nom": "galerie noyée",
+     "case": [
+      19,
+      10
+     ],
+     "role": "au bord de l'eau noire"
+    }
+   ],
+   "murs_portes": "Galeries d'une à trois cases dans le roc. Le gouffre (x) se passe par le pont de planches (11-12,7 ; une seule personne à la fois, Acrobaties difficulté 10 en courant). La galerie noyée est profonde. Une porte de pierre runique ferme la grande salle à l'est (le mot du maître l'ouvre).",
+   "objets": [
+    {
+     "nom": "statue du gardien",
+     "genre": "statue",
+     "case": [
+      20,
+      2
+     ],
+     "taille": [
+      2,
+      2
+     ],
+     "note": "le gardien de pierre des nains"
+    },
+    {
+     "nom": "treuil du puits",
+     "genre": "treuil",
+     "case": [
+      4,
+      3
+     ]
+    },
+    {
+     "nom": "puits d'extraction",
+     "genre": "puits",
+     "case": [
+      6,
+      2
+     ]
+    },
+    {
+     "nom": "wagonnet renversé",
+     "genre": "charrette",
+     "case": [
+      6,
+      12
+     ]
+    },
+    {
+     "nom": "second wagonnet",
+     "genre": "charrette",
+     "case": [
+      10,
+      13
+     ]
+    },
+    {
+     "nom": "enclume des nains",
+     "genre": "enclume",
+     "case": [
+      16,
+      2
+     ]
+    },
+    {
+     "nom": "forge froide",
+     "genre": "four",
+     "case": [
+      15,
+      1
+     ]
+    },
+    {
+     "nom": "porte runique",
+     "genre": "porte",
+     "case": [
+      22,
+      6
+     ],
+     "etat": "verrouillée",
+     "note": "le mot du maître, gravé en nain sur l'enclume"
+    },
+    {
+     "nom": "étais fragiles",
+     "genre": "plafond piégé",
+     "case": [
+      9,
+      12
+     ]
+    }
+   ],
+   "croquis": [
+    "########################",
+    "###############........#",
+    "###.....#######........#",
+    "###.....#######........#",
+    "###.....#######..#..#..#",
+    "####...####xx##........#",
+    "####...####xx..........#",
+    "####...................#",
+    "####.......xx..........#",
+    "####...####xx##..#######",
+    "####...####xx##........#",
+    "####...########..~~~~~~#",
+    "###.....o........~~~~~~#",
+    "#........o.......~~~~~~#",
+    "#...#############~~~~~~#",
+    "#...####################"
+   ]
+  }
+ ]
+}

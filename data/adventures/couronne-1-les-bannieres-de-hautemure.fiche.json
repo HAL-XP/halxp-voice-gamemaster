@@ -1,0 +1,20 @@
+{
+ "accroche": "Un tournoi d'automne, une bête lâchée sur les lices, une reine qui s'endort dans le givre, et des tueurs dans la nuit.",
+ "resume": "Premier chapitre de « La Couronne d'Aubry », une campagne originale du Val-Royal. Au château de Hautemure, le Tournoi du Cerf fête l'héritier de la Reine Grise : joutes, flèches, bannières de tous les seigneurs du Val. Mais au banquet, la vieille reine boit à la santé de son petit-fils et ne se réveille plus. Il faudra descendre dans les caves, veiller toute une nuit, et jurer de garder le prince.",
+ "duree": "Une à deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  3,
+  4
+ ],
+ "ambiance": [
+  "Château",
+  "Intrigue de cour",
+  "Campagne"
+ ],
+ "image": "aventure_couronne-1-les-bannieres-de-hautemure.jpg",
+ "cadrage": "50% 50%"
+}

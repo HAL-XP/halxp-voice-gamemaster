@@ -1,0 +1,369 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_mines_de_gris_fer.jpg",
+ "sombre": true,
+ "arrivee": "entrée de la mine",
+ "description": "Les vieilles mines naines de Gris-Fer, vues de haut, dans le noir, à la lueur de quelques lanternes : des galeries taillées dans le roc gris veiné de rouille ; à l'ouest, l'entrée, la neige et le jour ; une galerie file vers l'est avec ses vieux rails et des wagonnets renversés ; un tunnel monte au nord jusqu'à la salle du puits, son treuil de bois et son trou rond et noir ; du tunnel, un boyau part à l'est jusqu'au gouffre, qu'on passe sur un pont de planches ; au-delà, la grande salle des nains, son sol lisse, deux piliers carrés, la forge froide, l'enclume, et dans l'angle nord-est la statue assise d'un guerrier nain ; à l'est de la salle, derrière une porte de pierre, un petit caveau ; au sud de la salle, un passage redescend vers la galerie des rails et, au sud-est, une galerie noyée d'eau noire.",
+ "zones": {
+  "entrée de la mine": [
+   2,
+   13
+  ],
+  "galerie des rails": [
+   7,
+   13
+  ],
+  "salle du puits": [
+   5,
+   4
+  ],
+  "pont de planches": [
+   11,
+   7
+  ],
+  "grande salle des nains": [
+   17,
+   6
+  ],
+  "galerie noyée": [
+   19,
+   10
+  ],
+  "caveau des nains": [
+   21,
+   6
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "###...xo########..######",
+  "###.oox.###xx#..o.######",
+  "###....o###xx#......#oo#",
+  "####o..####xx#.#..#.#.o#",
+  "####o..####xx..........#",
+  "####................#..#",
+  "####...####xx......o#.o#",
+  "####...####xx##..#######",
+  "####..o####xx##o.......#",
+  "####...########..~~~~~~#",
+  "........o........~~~~~~#",
+  ".........oo....oo~~~~~~#",
+  "....#############~~~~~~#",
+  "....####################"
+ ],
+ "decor": [
+  {
+   "nom": "le gouffre",
+   "cases": [
+    [
+     11,
+     3,
+     12,
+     6
+    ],
+    [
+     11,
+     8,
+     12,
+     10
+    ]
+   ],
+   "note": "sans fond visible : vingt mètres de chute"
+  },
+  {
+   "nom": "pont de planches",
+   "cases": [
+    [
+     11,
+     7,
+     12,
+     7
+    ]
+   ],
+   "note": "une seule personne à la fois ; en courant : Acrobaties difficulté 10"
+  },
+  {
+   "nom": "galerie noyée",
+   "cases": [
+    [
+     17,
+     11,
+     22,
+     14
+    ]
+   ],
+   "note": "eau noire, profonde et glacée"
+  },
+  {
+   "nom": "rails rouillés",
+   "cases": [
+    [
+     4,
+     12,
+     16,
+     13
+    ],
+    [
+     5,
+     10,
+     6,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "éboulis et étais tombés",
+   "cases": [
+    [
+     4,
+     5,
+     4,
+     6
+    ],
+    [
+     7,
+     2,
+     7,
+     2
+    ],
+    [
+     7,
+     4,
+     7,
+     4
+    ],
+    [
+     15,
+     10,
+     15,
+     10
+    ],
+    [
+     15,
+     13,
+     16,
+     13
+    ],
+    [
+     9,
+     13,
+     9,
+     13
+    ]
+   ],
+   "note": "terrain difficile"
+  },
+  {
+   "nom": "piliers carrés de la grande salle",
+   "cases": [
+    [
+     15,
+     5,
+     15,
+     5
+    ],
+    [
+     18,
+     5,
+     18,
+     5
+    ]
+   ]
+  },
+  {
+   "nom": "établi et caisse des nains",
+   "cases": [
+    [
+     18,
+     8,
+     19,
+     8
+    ]
+   ]
+  },
+  {
+   "nom": "neige de l'entrée",
+   "cases": [
+    [
+     0,
+     12,
+     3,
+     15
+    ]
+   ],
+   "note": "le jour entre jusqu'aux premiers rails"
+  },
+  {
+   "nom": "gravats du caveau",
+   "cases": [
+    [
+     22,
+     5,
+     22,
+     5
+    ],
+    [
+     22,
+     8,
+     22,
+     8
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "statue du gardien",
+   "genre": "statue",
+   "case": [
+    18,
+    2
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "le gardien de pierre des nains, assis ; il se lève quand on touche aux veines de fer",
+   "peint": true
+  },
+  {
+   "nom": "treuil du puits",
+   "genre": "treuil",
+   "case": [
+    4,
+    3
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "puits d'extraction",
+   "genre": "puits",
+   "case": [
+    6,
+    2
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "note": "trente mètres jusqu'aux galeries d'en bas",
+   "peint": true
+  },
+  {
+   "nom": "wagonnet renversé",
+   "genre": "charrette",
+   "case": [
+    8,
+    12
+   ],
+   "peint": true
+  },
+  {
+   "nom": "second wagonnet",
+   "genre": "charrette",
+   "case": [
+    10,
+    13
+   ],
+   "peint": true
+  },
+  {
+   "nom": "enclume des nains",
+   "genre": "enclume",
+   "case": [
+    16,
+    3
+   ],
+   "note": "le mot du maître y est gravé en nain",
+   "peint": true
+  },
+  {
+   "nom": "forge froide",
+   "genre": "four",
+   "case": [
+    14,
+    1
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "porte runique",
+   "genre": "porte",
+   "case": [
+    20,
+    6
+   ],
+   "etat": "verrouillée",
+   "note": "une porte de pierre ; le mot du maître, gravé en nain sur l'enclume, l'ouvre"
+  },
+  {
+   "nom": "étais fragiles",
+   "genre": "plafond piégé",
+   "case": [
+    12,
+    12
+   ],
+   "note": "indices : un étai fendu, de la poussière qui tombe du plafond"
+  },
+  {
+   "nom": "tonneau des nains",
+   "genre": "tonneau",
+   "case": [
+    21,
+    4
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "dans le caveau",
+   "peint": true
+  },
+  {
+   "nom": "lanterne de la salle du puits",
+   "genre": "lanterne",
+   "case": [
+    3,
+    4
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lanterne du pont",
+   "genre": "lanterne",
+   "case": [
+    13,
+    6
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lanterne de la grande salle",
+   "genre": "lanterne",
+   "case": [
+    19,
+    7
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lanterne de la galerie",
+   "genre": "lanterne",
+   "case": [
+    10,
+    12
+   ],
+   "peint": true
+  }
+ ]
+}

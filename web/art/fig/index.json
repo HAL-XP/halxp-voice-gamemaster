@@ -513,5 +513,190 @@
   "file": "perso_b49b8aef_9cd9_peint.glb",
   "h": 1.8,
   "turn": 0.0
+ },
+ "tok_gobelin.jpg": {
+  "file": "gobelin_peint.glb",
+  "h": 1.2,
+  "turn": 0.0
+ },
+ "tok_hibours.jpg": {
+  "file": "hibours_peint.glb",
+  "h": 2.3,
+  "turn": 0.0
+ },
+ "tok_guenaude_verte.jpg": {
+  "file": "guenaude_verte_peint.glb",
+  "h": 1.75,
+  "turn": 0.0
+ },
+ "tok_guenaude_nocturne.jpg": {
+  "file": "guenaude_nocturne_peint.glb",
+  "h": 1.75,
+  "turn": 0.0
+ },
+ "tok_geant_du_feu.jpg": {
+  "file": "geant_du_feu_peint.glb",
+  "h": 4.2,
+  "turn": 0.0
+ },
+ "tok_geant_des_collines.jpg": {
+  "file": "geant_des_collines_peint.glb",
+  "h": 4.0,
+  "turn": 0.0
+ },
+ "tok_ogre.jpg": {
+  "file": "ogre_peint.glb",
+  "h": 2.8,
+  "turn": 0.0
+ },
+ "tok_troll.jpg": {
+  "file": "troll_peint.glb",
+  "h": 2.9,
+  "turn": 0.0
+ },
+ "tok_ame_en_peine.jpg": {
+  "file": "ame_en_peine_peint.glb",
+  "h": 1.95,
+  "turn": 0.0
+ },
+ "tok_worg.jpg": {
+  "file": "worg_peint.glb",
+  "h": 1.4,
+  "turn": 0.0
+ },
+ "tok_loup_garou.jpg": {
+  "file": "loup_garou_peint.glb",
+  "h": 2.1,
+  "turn": 0.0
+ },
+ "tok_salamandre.jpg": {
+  "file": "salamandre_peint.glb",
+  "h": 2.4,
+  "turn": 0.0
+ },
+ "tok_golem_de_pierre.jpg": {
+  "file": "golem_de_pierre_peint.glb",
+  "h": 3.2,
+  "turn": 0.0
+ },
+ "tok_golem_de_fer.jpg": {
+  "file": "golem_de_fer_peint.glb",
+  "h": 3.6,
+  "turn": 0.0
+ },
+ "tok_vouivre.jpg": {
+  "file": "vouivre_peint.glb",
+  "h": 2.8,
+  "turn": 0.0
+ },
+ "tok_sylvanien.jpg": {
+  "file": "sylvanien_peint.glb",
+  "h": 4.5,
+  "turn": 0.0
+ },
+ "tok_arbre_eveille.jpg": {
+  "file": "arbre_eveille_peint.glb",
+  "h": 3.2,
+  "turn": 0.0
+ },
+ "tok_araignee_geante.jpg": {
+  "file": "araignee_geante_peint.glb",
+  "h": 1.1,
+  "turn": 0.0
+ },
+ "tok_griffon.jpg": {
+  "file": "griffon_peint.glb",
+  "h": 2.0,
+  "turn": 0.0
+ },
+ "tok_hippogriffe.jpg": {
+  "file": "hippogriffe_peint.glb",
+  "h": 1.9,
+  "turn": 0.0
+ },
+ "tok_licorne.jpg": {
+  "file": "licorne_peint.glb",
+  "h": 1.9,
+  "turn": 0.0
+ },
+ "tok_pegase.jpg": {
+  "file": "pegase_peint.glb",
+  "h": 1.9,
+  "turn": 0.0
+ },
+ "tok_jeune_dragon_vert.jpg": {
+  "file": "jeune_dragon_vert_peint.glb",
+  "h": 3.0,
+  "turn": 0.0
+ },
+ "tok_jeune_dragon_rouge.jpg": {
+  "file": "jeune_dragon_rouge_peint.glb",
+  "h": 3.4,
+  "turn": 0.0
+ },
+ "tok_chimere.jpg": {
+  "file": "chimere_peint.glb",
+  "h": 2.0,
+  "turn": 0.0
+ },
+ "tok_harpie.jpg": {
+  "file": "harpie_peint.glb",
+  "h": 1.6,
+  "turn": 0.0
+ },
+ "tok_hobgobelin.jpg": {
+  "file": "hobgobelin_peint.glb",
+  "h": 1.85,
+  "turn": 0.0
+ },
+ "tok_gobelours.jpg": {
+  "file": "gobelours_peint.glb",
+  "h": 2.1,
+  "turn": 0.0
+ },
+ "tok_gnoll.jpg": {
+  "file": "gnoll_peint.glb",
+  "h": 2.1,
+  "turn": 0.0
+ },
+ "tok_bulette.jpg": {
+  "file": "bulette_peint.glb",
+  "h": 1.9,
+  "turn": 0.0
+ },
+ "tok_vampire.jpg": {
+  "file": "vampire_peint.glb",
+  "h": 1.85,
+  "turn": 0.0
+ },
+ "tok_armure_animee.jpg": {
+  "file": "armure_animee_peint.glb",
+  "h": 1.85,
+  "turn": 0.0
+ },
+ "tok_necrophage.jpg": {
+  "file": "necrophage_peint.glb",
+  "h": 1.85,
+  "turn": 0.0
+ },
+ "tok_tertre_errant.jpg": {
+  "file": "tertre_errant_peint.glb",
+  "h": 2.4,
+  "turn": 0.0
+ },
+ "tok_gargouille.jpg": {
+  "file": "gargouille_peint.glb",
+  "h": 1.9,
+  "turn": 0.0
+ },
+ "tok_chien_de_l_enfer.jpg": {
+  "file": "chien_de_l_enfer_peint.glb",
+  "h": 1.3,
+  "turn": -1.5708
+ },
+ "tok_squelette.jpg": {
+  "file": "squelette_peint.glb",
+  "h": 1.8,
+  "turn": 0.0
  }
 }

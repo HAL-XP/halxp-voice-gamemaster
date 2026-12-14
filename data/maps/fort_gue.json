@@ -1,0 +1,354 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_fort_gue.jpg",
+ "sombre": false,
+ "arrivee": "cour du fort",
+ "description": "Fort-Gué, vu de haut, à l'aube grise : la Sauvelle, large et profonde, coule d'ouest en est au milieu de l'image ; au nord, la cour pavée du fort, fermée le long de l'eau par la courtine, son chemin de ronde et ses créneaux, et au milieu la porte du pont ; dans la cour, deux tonneaux de poix, le treuil de la herse à l'ouest de la porte, la cloche d'alarme sur son poteau, et au nord-est la salle des gardes au plancher de bois ; à l'ouest de la courtine, la poterne d'eau et deux barques amarrées ; le pont de pierre, quatre cases de large, sans parapet, traverse la rivière ; à son bout sud, la barbacane, deux grosses tours rondes aux sommets crénelés et une porte entre deux piles ; au-delà, la rive sud, des champs de boue, deux mantelets de bois, et sur le chemin, devant la barbacane, le bélier de la Horde sous son toit de peaux.",
+ "zones": {
+  "cour du fort": [
+   11,
+   1
+  ],
+  "salle des gardes": [
+   19,
+   1
+  ],
+  "chemin de ronde ouest": [
+   6,
+   3
+  ],
+  "chemin de ronde est": [
+   17,
+   3
+  ],
+  "porte du pont": [
+   11,
+   4
+  ],
+  "poterne d'eau": [
+   2,
+   5
+  ],
+  "milieu du pont": [
+   11,
+   7
+  ],
+  "barbacane": [
+   11,
+   10
+  ],
+  "rive sud": [
+   8,
+   13
+  ]
+ },
+ "grille": [
+  "##.............o#......#",
+  "##.............o#......#",
+  "##...oo..o.............#",
+  "#ooooooooo....ooooooooo#",
+  "##..ooooo#....#oooooooo#",
+  "##..~~~~~~....~~~~~~~~~#",
+  "~~~~~~~~~~....~~~~~~~~~~",
+  "~~~~~~~~~~....~~~~~~~~~~",
+  "~~~~~~~~~~....~~~~~~~~~~",
+  "~~~~~~~~o~....~o~~~~~~~~",
+  "~~~~~~~ooo....ooo~~~~~~~",
+  ".......ooo#..#ooo.......",
+  ".......oo......oo.......",
+  "...oo......oo......oo...",
+  "...oo......oo......oo...",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "la Sauvelle",
+   "cases": [
+    [
+     0,
+     5,
+     9,
+     10
+    ],
+    [
+     14,
+     5,
+     23,
+     10
+    ]
+   ],
+   "note": "profonde et rapide : nager, Athlétisme difficulté 13, sinon le courant emporte de trois cases vers l'est"
+  },
+  {
+   "nom": "pont de pierre",
+   "cases": [
+    [
+     10,
+     5,
+     13,
+     10
+    ]
+   ],
+   "note": "quatre cases de large, sans parapet : qui tombe au bord tombe à l'eau"
+  },
+  {
+   "nom": "chemin de ronde et créneaux",
+   "cases": [
+    [
+     1,
+     3,
+     9,
+     3
+    ],
+    [
+     14,
+     3,
+     22,
+     3
+    ]
+   ],
+   "note": "terrain surélevé derrière les créneaux : abri à moitié contre les tirs du sud ; la salle des gardes y donne"
+  },
+  {
+   "nom": "créneaux de la courtine",
+   "cases": [
+    [
+     4,
+     4,
+     8,
+     4
+    ],
+    [
+     15,
+     4,
+     22,
+     4
+    ]
+   ],
+   "note": "on voit et on tire par-dessus ; six mètres au-dessus de l'eau : qui les enjambe saute dans la rivière ; d'en bas, on ne monte qu'à l'échelle ou à la corde"
+  },
+  {
+   "nom": "piles de la porte du pont",
+   "cases": [
+    [
+     9,
+     4,
+     9,
+     4
+    ],
+    [
+     14,
+     4,
+     14,
+     4
+    ]
+   ],
+   "note": "la herse tombe entre elles"
+  },
+  {
+   "nom": "sommets crénelés des deux tours rondes",
+   "cases": [
+    [
+     7,
+     9,
+     9,
+     12
+    ],
+    [
+     14,
+     9,
+     16,
+     12
+    ]
+   ],
+   "note": "des plates-formes à six mètres : on y monte de la barbacane par l'escalier intérieur, de la rive seulement à l'échelle ; abri à moitié derrière les créneaux ; on voit et on tire par-dessus"
+  },
+  {
+   "nom": "piles de la porte de la barbacane",
+   "cases": [
+    [
+     10,
+     11,
+     10,
+     11
+    ],
+    [
+     13,
+     11,
+     13,
+     11
+    ]
+   ],
+   "note": "la porte n'a que deux cases de large"
+  },
+  {
+   "nom": "mantelets de bois",
+   "cases": [
+    [
+     3,
+     13,
+     4,
+     14
+    ],
+    [
+     19,
+     13,
+     20,
+     14
+    ]
+   ],
+   "note": "abri ; la Horde avance derrière"
+  },
+  {
+   "nom": "champs de boue de la rive sud",
+   "cases": [
+    [
+     0,
+     11,
+     23,
+     15
+    ]
+   ]
+  },
+  {
+   "nom": "salle des gardes, plancher de bois",
+   "cases": [
+    [
+     17,
+     0,
+     22,
+     2
+    ]
+   ],
+   "note": "sa porte donne sur la cour, à l'ouest"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "herse du pont",
+   "genre": "grille",
+   "case": [
+    10,
+    4
+   ],
+   "etat": "ouverte",
+   "taille": [
+    4,
+    1
+   ],
+   "note": "on la ferme d'une action au treuil de la herse"
+  },
+  {
+   "nom": "treuil de la herse",
+   "genre": "treuil",
+   "case": [
+    9,
+    2
+   ],
+   "note": "une action pour fermer ou rouvrir la herse du pont ; brisé, la herse reste où elle est",
+   "peint": true
+  },
+  {
+   "nom": "porte de la barbacane",
+   "genre": "porte",
+   "case": [
+    11,
+    11
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "chêne ferré, entre ses deux piles ; elle cède au troisième coup de bélier"
+  },
+  {
+   "nom": "cloche d'alarme",
+   "genre": "cloche",
+   "case": [
+    15,
+    1
+   ],
+   "note": "rameute les gardes du chemin de ronde vers un point de la cour",
+   "peint": true
+  },
+  {
+   "nom": "tonneaux de poix",
+   "genre": "tonneau de poix",
+   "case": [
+    5,
+    2
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "chaudron d'huile",
+   "genre": "brasier",
+   "case": [
+    14,
+    3
+   ],
+   "note": "sur le chemin de ronde, au-dessus de la porte du pont : se verse une seule fois par l'assommoir"
+  },
+  {
+   "nom": "râtelier des arbalètes",
+   "genre": "râtelier",
+   "case": [
+    15,
+    0
+   ],
+   "note": "des arbalètes lourdes pour qui en veut",
+   "peint": true
+  },
+  {
+   "nom": "barques amarrées",
+   "genre": "barque",
+   "case": [
+    2,
+    6
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "deux barques à la poterne d'eau",
+   "peint": true
+  },
+  {
+   "nom": "bélier de la Horde",
+   "genre": "charrette",
+   "case": [
+    11,
+    13
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "un tronc ferré sous un toit de peaux mouillées ; 60 points de vie, classe d'armure 15",
+   "peint": true
+  },
+  {
+   "nom": "échelle d'assaut de l'ouest",
+   "genre": "echelle",
+   "case": [
+    6,
+    11
+   ],
+   "note": "dressée contre la tour ouest de la barbacane"
+  },
+  {
+   "nom": "échelle d'assaut de l'est",
+   "genre": "echelle",
+   "case": [
+    17,
+    11
+   ],
+   "note": "dressée contre la tour est de la barbacane"
+  }
+ ]
+}

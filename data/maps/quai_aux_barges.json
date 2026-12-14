@@ -1,0 +1,518 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_quai_aux_barges.jpg",
+ "sombre": false,
+ "arrivee": "rue de la Halle",
+ "description": "Le quai aux barges d'Aigueport, vu de haut, à l'aube grise, une brume légère sur l'eau : au sud, la Sauvelle, large et lente, et deux longues barges plates chargées de tonneaux de vin, amarrées au quai, une planche jetée vers chacune ; le quai de grosses dalles usées, ses anneaux de fer, la grande grue à roue au milieu, un tas de tonneaux à l'ouest, des caisses et des sacs sous une lanterne, une charrette à bras, et à l'est la guérite de planches du péage de la Reine et sa barrière rouge et blanche ; au nord, deux grands bâtiments de pierre sans toit sur l'image, séparés par la rue pavée de la Halle : à l'ouest la Halle aux Draps, son plancher, ses tables couvertes de coupons de drap, sa large porte au sud et, à côté, le tableau de bois où sont affichés les contrats ; à l'est un entrepôt dallé, plein de tonneaux et de sacs, sa porte au sud.",
+ "zones": {
+  "rue de la Halle": [
+   11,
+   2
+  ],
+  "porte de la Halle aux Draps": [
+   5,
+   7
+  ],
+  "Halle aux Draps": [
+   5,
+   3
+  ],
+  "tableau des contrats": [
+   7,
+   7
+  ],
+  "quai": [
+   9,
+   8
+  ],
+  "grue": [
+   13,
+   9
+  ],
+  "entrepôt": [
+   18,
+   3
+  ],
+  "guérite du péage": [
+   22,
+   9
+  ],
+  "barge de l'ouest": [
+   6,
+   12
+  ],
+  "barge de l'est": [
+   19,
+   13
+  ],
+  "bout est du quai": [
+   22,
+   10
+  ]
+ },
+ "grille": [
+  "##########....##########",
+  "#......oo#....#ooooo.oo#",
+  "#oooo....#....#oooooooo#",
+  "#o....ooo#....#......oo#",
+  "#oooo....#....#oo....oo#",
+  "####..####....####..####",
+  "####..####....####..####",
+  "..............ooo...oo..",
+  ".oooo......oo.......o#..",
+  ".oooo...oo.oo..oo...o#..",
+  "........o..oo...........",
+  "~~~~~~.~~~~~~~~~~~~.~~~~",
+  "~~.oo..oo.~~~~.oo.....~~",
+  "~~.oo.....~~~~.ooo..o.~~",
+  "~~~~~~~~~~~~~~~ooo..o~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~"
+ ],
+ "decor": [
+  {
+   "nom": "tableau des contrats",
+   "cases": [
+    [
+     7,
+     6,
+     8,
+     6
+    ]
+   ],
+   "note": "un panneau de bois sur le mur de la Halle, à droite de la porte : Dame Olinde y fait afficher les contrats de la ville"
+  },
+  {
+   "nom": "murs de la Halle aux Draps",
+   "cases": [
+    [
+     0,
+     0,
+     9,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     6
+    ],
+    [
+     9,
+     1,
+     9,
+     6
+    ],
+    [
+     1,
+     5,
+     3,
+     6
+    ],
+    [
+     6,
+     5,
+     8,
+     6
+    ]
+   ],
+   "note": "de la pierre de taille ; sans toit sur l'image"
+  },
+  {
+   "nom": "murs de l'entrepôt",
+   "cases": [
+    [
+     14,
+     0,
+     23,
+     0
+    ],
+    [
+     14,
+     1,
+     14,
+     6
+    ],
+    [
+     23,
+     1,
+     23,
+     6
+    ],
+    [
+     15,
+     5,
+     17,
+     6
+    ],
+    [
+     20,
+     5,
+     22,
+     6
+    ]
+   ],
+   "note": "de la pierre de taille ; sans toit sur l'image"
+  },
+  {
+   "nom": "tables aux draps",
+   "cases": [
+    [
+     7,
+     1,
+     8,
+     1
+    ],
+    [
+     1,
+     2,
+     4,
+     2
+    ],
+    [
+     1,
+     3,
+     1,
+     4
+    ],
+    [
+     6,
+     3,
+     8,
+     3
+    ],
+    [
+     2,
+     4,
+     4,
+     4
+    ]
+   ],
+   "note": "des coupons de drap rouge, bleu, jaune : on monte dessus, on se cache derrière"
+  },
+  {
+   "nom": "tonneaux de l'entrepôt",
+   "cases": [
+    [
+     15,
+     1,
+     17,
+     2
+    ],
+    [
+     15,
+     4,
+     16,
+     4
+    ],
+    [
+     21,
+     4,
+     22,
+     4
+    ]
+   ],
+   "note": "du vin des coteaux ; on s'abrite derrière"
+  },
+  {
+   "nom": "sacs de l'entrepôt",
+   "cases": [
+    [
+     18,
+     1,
+     19,
+     2
+    ],
+    [
+     20,
+     2,
+     22,
+     2
+    ],
+    [
+     21,
+     1,
+     22,
+     1
+    ],
+    [
+     21,
+     3,
+     22,
+     3
+    ]
+   ],
+   "note": "du grain, en tas : on monte dessus"
+  },
+  {
+   "nom": "tas de tonneaux du quai",
+   "cases": [
+    [
+     1,
+     8,
+     4,
+     9
+    ],
+    [
+     8,
+     9,
+     9,
+     9
+    ],
+    [
+     8,
+     10,
+     8,
+     10
+    ]
+   ],
+   "note": "empilés sur deux rangs : abri ; un tonneau qu'on fait rouler renverse ce qu'il touche"
+  },
+  {
+   "nom": "grue à roue",
+   "cases": [
+    [
+     11,
+     8,
+     12,
+     10
+    ]
+   ],
+   "note": "une grande roue de bois où marche un homme, un bras, une corde et un crochet au-dessus de l'eau : on y grimpe"
+  },
+  {
+   "nom": "caisses et sacs du quai",
+   "cases": [
+    [
+     14,
+     7,
+     16,
+     7
+    ]
+   ],
+   "note": "abri"
+  },
+  {
+   "nom": "charrette à bras",
+   "cases": [
+    [
+     15,
+     9,
+     16,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "barrière du péage",
+   "cases": [
+    [
+     20,
+     7,
+     20,
+     9
+    ]
+   ],
+   "note": "une perche rouge et blanche, baissée : on passe dessous ou par-dessus"
+  },
+  {
+   "nom": "tonnelet de la guérite",
+   "cases": [
+    [
+     21,
+     7,
+     21,
+     7
+    ]
+   ]
+  },
+  {
+   "nom": "guérite du péage",
+   "cases": [
+    [
+     21,
+     8,
+     21,
+     9
+    ]
+   ],
+   "note": "une cabane de planches, sa porte à l'ouest ; le receveur de la Reine y tient son registre"
+  },
+  {
+   "nom": "tonneaux des barges",
+   "cases": [
+    [
+     3,
+     12,
+     4,
+     13
+    ],
+    [
+     7,
+     12,
+     8,
+     12
+    ],
+    [
+     15,
+     12,
+     16,
+     12
+    ],
+    [
+     15,
+     13,
+     17,
+     14
+    ],
+    [
+     20,
+     13,
+     20,
+     14
+    ]
+   ],
+   "note": "du vin des coteaux ; abri"
+  },
+  {
+   "nom": "barge de l'ouest",
+   "cases": [
+    [
+     2,
+     12,
+     9,
+     13
+    ]
+   ],
+   "note": "plate, longue de huit cases ; on y monte par la planche"
+  },
+  {
+   "nom": "barge de l'est",
+   "cases": [
+    [
+     14,
+     12,
+     21,
+     13
+    ],
+    [
+     18,
+     14,
+     19,
+     14
+    ]
+   ],
+   "note": "amarrée un pas plus loin du quai, sa planche est plus longue"
+  },
+  {
+   "nom": "planches des barges",
+   "cases": [
+    [
+     6,
+     11,
+     6,
+     11
+    ],
+    [
+     19,
+     11,
+     19,
+     11
+    ]
+   ],
+   "note": "une personne à la fois ; la planche retirée, il faut sauter ou nager"
+  },
+  {
+   "nom": "la Sauvelle",
+   "cases": [
+    [
+     0,
+     11,
+     23,
+     15
+    ]
+   ],
+   "note": "large, lente et froide : on y nage sans peine, trois mètres de fond au pied du quai"
+  },
+  {
+   "nom": "rue de la Halle",
+   "cases": [
+    [
+     10,
+     0,
+     13,
+     6
+    ]
+   ],
+   "note": "pavée ; elle monte vers la ville"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de la Halle aux Draps",
+   "genre": "porte",
+   "case": [
+    4,
+    6
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "grande ouverte le jour ; la nuit, fermée à clé"
+  },
+  {
+   "nom": "porte de l'entrepôt",
+   "genre": "porte",
+   "case": [
+    18,
+    6
+   ],
+   "taille": [
+    2,
+    1
+   ]
+  },
+  {
+   "nom": "lanterne du coin de la rue",
+   "genre": "lanterne",
+   "case": [
+    13,
+    6
+   ],
+   "note": "accrochée au coin de l'entrepôt",
+   "peint": true
+  },
+  {
+   "nom": "lanterne du péage",
+   "genre": "lanterne",
+   "case": [
+    19,
+    10
+   ],
+   "note": "posée au bord du quai, devant la guérite",
+   "peint": true
+  },
+  {
+   "nom": "registre du péage",
+   "genre": "livre",
+   "case": [
+    22,
+    8
+   ],
+   "note": "le registre du receveur de la Reine : chaque barge, son vin, sa taxe ; celles qui passent la nuit n'y sont pas"
+  },
+  {
+   "nom": "cassette de la barge",
+   "genre": "coffre",
+   "case": [
+    18,
+    13
+   ],
+   "etat": "verrouillé",
+   "note": "sous un banc de la barge de l'est ; au contrat des barges sans péage, le livre de comptes de la capitaine, au sceau d'un seigneur marchand ; sinon, les papiers du batelier",
+   "variante": "c"
+  }
+ ]
+}

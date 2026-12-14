@@ -1,0 +1,20 @@
+{
+ "accroche": "No story imposed tonight: a map, roads, and contracts pinned to the tavern wall.",
+ "resume": "The open world of the Lands, between adventures. The party wanders from Mistsalt to Clavière, from the Bald Mountains to the Ashen Heights, takes contracts in town (rats in a cellar, a dragon borrowing a lighthouse lens, an escaped vampire), hears rumours that lead to the adventures and campaigns, and chooses where to go.",
+ "duree": "One session of an hour to an hour and a half per contract",
+ "joueurs": [
+  1,
+  5
+ ],
+ "niveaux": [
+  1,
+  20
+ ],
+ "ambiance": [
+  "Open world",
+  "Travel",
+  "Free"
+ ],
+ "image": "monde_terres.jpg",
+ "cadrage": "50% 50%"
+}

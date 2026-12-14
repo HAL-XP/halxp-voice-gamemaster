@@ -1,0 +1,595 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_bivouac.jpg",
+ "sombre": true,
+ "arrivee": "près du feu",
+ "description": "Un bivouac au bord de la route, vu de haut, la nuit, à la lueur de son feu : une petite clairière dans la forêt, fermée tout autour par de gros arbres dont on voit les troncs et les racines, et par le noir des feuillages ; au sud, la route de terre passe d'ouest en est, et la clairière s'ouvre sur elle ; au milieu, un feu de camp dans son cercle de pierres, une marmite, un tronc pour s'asseoir, un tas de bois ; autour du feu, cinq couchages vides ; au nord-ouest et au nord-est, deux petites tentes de toile claire ; au sud-est, une charrette à deux roues, ses brancards à terre, des sacs sous une bâche ; à l'est, une corde tendue entre deux arbres pour attacher les bêtes, une selle, un seau et un tas de foin ; de l'herbe rase, des feuilles mortes, des fougères à la lisière.",
+ "zones": {
+  "près du feu": [
+   11,
+   9
+  ],
+  "feu de camp": [
+   12,
+   6
+  ],
+  "tente de l'ouest": [
+   6,
+   4
+  ],
+  "tente de l'est": [
+   16,
+   4
+  ],
+  "charrette": [
+   15,
+   10
+  ],
+  "piquet des chevaux": [
+   19,
+   6
+  ],
+  "route, à l'ouest": [
+   1,
+   13
+  ],
+  "route, à l'est": [
+   22,
+   13
+  ],
+  "sortie sur la route": [
+   12,
+   12
+  ],
+  "lisière du nord": [
+   10,
+   2
+  ]
+ },
+ "grille": [
+  "########################",
+  "##########.oo###########",
+  "####o...#o...o#o...#####",
+  "####o.o.........oo.#o###",
+  "#oo..ooo.......ooo..o###",
+  "#oo...oo........o...o###",
+  "###o.....o.o........o###",
+  "##o....o.o..........o.##",
+  "##o...............ooo###",
+  "##oo............ooooo###",
+  "###o............oooo####",
+  "##ooo##o..........o#####",
+  "##ooo#o..........ooooooo",
+  "........................",
+  "........................",
+  "####oooooooooooooo######"
+ ],
+ "decor": [
+  {
+   "nom": "feu de camp",
+   "cases": [
+    [
+     11,
+     6,
+     11,
+     6
+    ]
+   ],
+   "note": "dans son cercle de pierres, une marmite à côté ; il éclaire le milieu de la clairière"
+  },
+  {
+   "nom": "tronc pour s'asseoir",
+   "cases": [
+    [
+     9,
+     6,
+     9,
+     7
+    ]
+   ],
+   "note": "couché près du feu ; abri bas"
+  },
+  {
+   "nom": "tas de bois",
+   "cases": [
+    [
+     7,
+     7,
+     7,
+     7
+    ]
+   ]
+  },
+  {
+   "nom": "tentes de toile, deux : une au nord-ouest, une au nord-est",
+   "cases": [
+    [
+     6,
+     3,
+     6,
+     3
+    ],
+    [
+     5,
+     4,
+     7,
+     4
+    ],
+    [
+     6,
+     5,
+     7,
+     5
+    ],
+    [
+     16,
+     3,
+     17,
+     3
+    ],
+    [
+     15,
+     4,
+     17,
+     4
+    ],
+    [
+     16,
+     5,
+     16,
+     5
+    ]
+   ],
+   "note": "deux petites tentes : on s'y glisse (terrain difficile) ; qui est dedans est caché, et ne voit rien dehors"
+  },
+  {
+   "nom": "charrette",
+   "cases": [
+    [
+     16,
+     9,
+     17,
+     10
+    ]
+   ],
+   "note": "à deux roues, les brancards à terre, des sacs sous une bâche : on y grimpe, on s'abrite derrière"
+  },
+  {
+   "nom": "piquet des bêtes : tas de foin, selle et seau",
+   "cases": [
+    [
+     18,
+     8,
+     19,
+     9
+    ],
+    [
+     20,
+     6,
+     20,
+     7
+    ]
+   ],
+   "note": "une corde tendue entre deux arbres ; un cheval ou une mule y est à l'attache si la scène en veut : c'est un pion à poser, il n'est pas peint"
+  },
+  {
+   "nom": "racines et fougères de la lisière",
+   "cases": [
+    [
+     11,
+     1,
+     12,
+     1
+    ],
+    [
+     4,
+     2,
+     4,
+     3
+    ],
+    [
+     9,
+     2,
+     9,
+     2
+    ],
+    [
+     13,
+     2,
+     13,
+     2
+    ],
+    [
+     15,
+     2,
+     15,
+     2
+    ],
+    [
+     20,
+     3,
+     20,
+     5
+    ],
+    [
+     1,
+     4,
+     2,
+     5
+    ],
+    [
+     3,
+     6,
+     3,
+     6
+    ],
+    [
+     2,
+     7,
+     2,
+     9
+    ],
+    [
+     3,
+     9,
+     3,
+     10
+    ],
+    [
+     20,
+     8,
+     20,
+     9
+    ],
+    [
+     18,
+     10,
+     19,
+     10
+    ],
+    [
+     2,
+     11,
+     4,
+     12
+    ],
+    [
+     7,
+     11,
+     7,
+     11
+    ],
+    [
+     18,
+     11,
+     18,
+     11
+    ],
+    [
+     6,
+     12,
+     6,
+     12
+    ],
+    [
+     17,
+     12,
+     23,
+     12
+    ]
+   ],
+   "note": "terrain difficile ; on s'y cache"
+  },
+  {
+   "nom": "talus du sud de la route",
+   "cases": [
+    [
+     4,
+     15,
+     17,
+     15
+    ]
+   ],
+   "note": "des buissons bas : terrain difficile ; on s'y cache"
+  },
+  {
+   "nom": "forêt et gros troncs de la lisière",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     9,
+     1
+    ],
+    [
+     13,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     3,
+     3
+    ],
+    [
+     8,
+     2,
+     8,
+     2
+    ],
+    [
+     14,
+     2,
+     14,
+     2
+    ],
+    [
+     19,
+     2,
+     23,
+     2
+    ],
+    [
+     19,
+     3,
+     19,
+     3
+    ],
+    [
+     21,
+     3,
+     23,
+     6
+    ],
+    [
+     0,
+     4,
+     0,
+     5
+    ],
+    [
+     0,
+     6,
+     2,
+     6
+    ],
+    [
+     0,
+     7,
+     1,
+     10
+    ],
+    [
+     2,
+     10,
+     2,
+     10
+    ],
+    [
+     22,
+     7,
+     23,
+     7
+    ],
+    [
+     21,
+     8,
+     23,
+     9
+    ],
+    [
+     20,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     1,
+     12
+    ],
+    [
+     5,
+     11,
+     6,
+     11
+    ],
+    [
+     5,
+     12,
+     5,
+     12
+    ],
+    [
+     19,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     15,
+     3,
+     15
+    ],
+    [
+     18,
+     15,
+     23,
+     15
+    ]
+   ],
+   "note": "on ne passe pas, on ne voit pas au travers ; on se cache derrière les troncs"
+  },
+  {
+   "nom": "couchages, cinq",
+   "cases": [
+    [
+     9,
+     3,
+     10,
+     3
+    ],
+    [
+     13,
+     5,
+     13,
+     6
+    ],
+    [
+     10,
+     8,
+     11,
+     8
+    ],
+    [
+     5,
+     8,
+     6,
+     9
+    ],
+    [
+     7,
+     9,
+     8,
+     10
+    ]
+   ],
+   "note": "cinq couvertures autour du feu"
+  },
+  {
+   "nom": "route",
+   "cases": [
+    [
+     0,
+     13,
+     23,
+     14
+    ]
+   ],
+   "note": "de la terre, des ornières"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "feu de camp",
+   "genre": "feu",
+   "case": [
+    11,
+    6
+   ],
+   "note": "dans son cercle de pierres ; il éclaire le milieu de la clairière : éteint, il ne reste que la lune",
+   "peint": true
+  },
+  {
+   "nom": "couchage du nord",
+   "genre": "couchage",
+   "case": [
+    9,
+    3
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "couchage de l'est",
+   "genre": "couchage",
+   "case": [
+    13,
+    5
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "couchage du sud",
+   "genre": "couchage",
+   "case": [
+    10,
+    8
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "couchage de l'ouest",
+   "genre": "couchage",
+   "case": [
+    5,
+    8
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "couchage du sud-ouest",
+   "genre": "couchage",
+   "case": [
+    7,
+    9
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "charrette du bivouac",
+   "genre": "charrette",
+   "case": [
+    16,
+    9
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "à deux roues, les brancards à terre, des sacs de grain sous une bâche",
+   "peint": true
+  },
+  {
+   "nom": "tas de bois du feu",
+   "genre": "tas de bois",
+   "case": [
+    7,
+    7
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lanterne du bivouac",
+   "genre": "lanterne",
+   "case": [
+    8,
+    5
+   ],
+   "etat": "éteinte",
+   "note": "posée devant la tente de l'ouest ; allumée, elle éclaire ce coin de la clairière",
+   "echelle": 0.8,
+   "variante": ""
+  }
+ ]
+}

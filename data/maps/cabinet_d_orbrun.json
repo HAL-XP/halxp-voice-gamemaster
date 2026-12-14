@@ -1,0 +1,631 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_cabinet_d_orbrun.jpg",
+ "sombre": false,
+ "arrivee": "palier de l'escalier",
+ "description": "Le cabinet d'Orbrun, en haut de la vieille tour de Griffemont, vu de haut sans son toit : une grande salle ronde dans un mur de pierre épais, les toits d'ardoise du château loin en dessous ; un parquet à chevrons, et au milieu un cercle de runes tracé à la craie bleue ; au nord, deux grandes armoires de livres et une lunette de laiton sur son trépied ; au nord-est, le bureau d'Orbrun, couvert de carnets ouverts ; à l'ouest, deux longs établis chargés d'horloges de laiton, de rouages et de ressorts ; au sud-est, un établi d'automates à demi montés ; au sud, un grand planétaire de laiton ; à l'est, contre le mur, un automate de bronze grand comme un homme, immobile ; à l'ouest, par une seule porte, le petit palier dallé de l'escalier à vis, où veille une statue de pierre.",
+ "vide_m": 25,
+ "zones": {
+  "palier de l'escalier": [
+   5,
+   8
+  ],
+  "escalier à vis": [
+   2,
+   8
+  ],
+  "porte du cabinet": [
+   8,
+   8
+  ],
+  "cercle de runes": [
+   14,
+   8
+  ],
+  "bureau d'Orbrun": [
+   16,
+   6
+  ],
+  "bibliothèque": [
+   12,
+   3
+  ],
+  "établi aux horloges": [
+   11,
+   6
+  ],
+  "planétaire": [
+   15,
+   11
+  ],
+  "niche de l'automate": [
+   18,
+   8
+  ],
+  "établi aux automates": [
+   16,
+   10
+  ]
+ },
+ "grille": [
+  "xxxxxxxxxxxx#####xxxxxxx",
+  "xxxxxxxxxx#########xxxxx",
+  "xxxxxxxxx###########xxxx",
+  "xxxxxxxx##o..oo...###xxx",
+  "xxxxxxx##oo.....oo.###xx",
+  "#########oo......oo.##xx",
+  "##oo..###o..........###x",
+  "#ooo................###x",
+  "#ooo................###x",
+  "#ooo...##o..........###x",
+  "#########oo.......oo###x",
+  "xxxxxxx###o..oo..oo###xx",
+  "xxxxxxx###oo.oo..o####xx",
+  "xxxxxxxx####o....####xxx",
+  "xxxxxxxxx###########xxxx",
+  "xxxxxxxxxx#########xxxxx"
+ ],
+ "decor": [
+  {
+   "nom": "escalier à vis",
+   "cases": [
+    [
+     2,
+     6,
+     3,
+     6
+    ],
+    [
+     1,
+     7,
+     3,
+     9
+    ]
+   ],
+   "note": "il descend dans la tour : terrain difficile"
+  },
+  {
+   "nom": "établi aux horloges",
+   "cases": [
+    [
+     10,
+     3,
+     10,
+     5
+    ],
+    [
+     9,
+     4,
+     9,
+     6
+    ]
+   ],
+   "note": "des horloges de laiton, des rouages, des ressorts : on monte dessus"
+  },
+  {
+   "nom": "lunette de laiton",
+   "cases": [
+    [
+     13,
+     3,
+     14,
+     3
+    ]
+   ],
+   "note": "sur son trépied, pointée vers la fenêtre du nord"
+  },
+  {
+   "nom": "bureau d'Orbrun",
+   "cases": [
+    [
+     16,
+     4,
+     17,
+     4
+    ],
+    [
+     17,
+     5,
+     18,
+     5
+    ]
+   ],
+   "note": "couvert de carnets ouverts : ceux que le baron veut"
+  },
+  {
+   "nom": "établi aux automates",
+   "cases": [
+    [
+     18,
+     10,
+     19,
+     10
+    ],
+    [
+     17,
+     11,
+     18,
+     11
+    ],
+    [
+     17,
+     12,
+     17,
+     12
+    ]
+   ],
+   "note": "des automates à demi montés, des outils fins"
+  },
+  {
+   "nom": "établi aux rouages",
+   "cases": [
+    [
+     9,
+     9,
+     9,
+     10
+    ],
+    [
+     10,
+     10,
+     10,
+     12
+    ],
+    [
+     11,
+     12,
+     11,
+     12
+    ],
+    [
+     12,
+     13,
+     12,
+     13
+    ]
+   ],
+   "note": "des mécanismes, une lampe"
+  },
+  {
+   "nom": "planétaire de laiton",
+   "cases": [
+    [
+     13,
+     11,
+     14,
+     12
+    ]
+   ],
+   "note": "des planètes de laiton et de verre qui tournent seules ; lourd : renversé, il écrase ce qui est à côté"
+  },
+  {
+   "nom": "armoires de livres",
+   "cases": [
+    [
+     11,
+     1,
+     16,
+     2
+    ]
+   ],
+   "note": "deux grandes armoires contre le mur du nord, pleines jusqu'en haut"
+  },
+  {
+   "nom": "cercle de runes",
+   "cases": [
+    [
+     12,
+     6,
+     16,
+     10
+    ]
+   ],
+   "note": "tracé à la craie bleue sur le parquet : Orbrun s'y tient pour lancer ses sorts ; on l'efface d'un coup de pied"
+  },
+  {
+   "nom": "palier",
+   "cases": [
+    [
+     4,
+     6,
+     6,
+     9
+    ]
+   ],
+   "note": "des dalles ; la porte du cabinet est à l'est"
+  },
+  {
+   "nom": "mur de la tour",
+   "cases": [
+    [
+     12,
+     0,
+     16,
+     0
+    ],
+    [
+     10,
+     1,
+     18,
+     1
+    ],
+    [
+     9,
+     2,
+     19,
+     2
+    ],
+    [
+     8,
+     3,
+     9,
+     3
+    ],
+    [
+     18,
+     3,
+     20,
+     3
+    ],
+    [
+     7,
+     4,
+     8,
+     4
+    ],
+    [
+     19,
+     4,
+     21,
+     4
+    ],
+    [
+     0,
+     5,
+     8,
+     5
+    ],
+    [
+     20,
+     5,
+     21,
+     5
+    ],
+    [
+     0,
+     6,
+     1,
+     6
+    ],
+    [
+     6,
+     6,
+     8,
+     6
+    ],
+    [
+     20,
+     6,
+     22,
+     6
+    ],
+    [
+     0,
+     7,
+     0,
+     7
+    ],
+    [
+     20,
+     7,
+     22,
+     7
+    ],
+    [
+     0,
+     8,
+     0,
+     8
+    ],
+    [
+     20,
+     8,
+     22,
+     8
+    ],
+    [
+     0,
+     9,
+     0,
+     9
+    ],
+    [
+     7,
+     9,
+     8,
+     9
+    ],
+    [
+     20,
+     9,
+     22,
+     9
+    ],
+    [
+     0,
+     10,
+     8,
+     10
+    ],
+    [
+     20,
+     10,
+     22,
+     10
+    ],
+    [
+     7,
+     11,
+     9,
+     11
+    ],
+    [
+     19,
+     11,
+     21,
+     11
+    ],
+    [
+     7,
+     12,
+     9,
+     12
+    ],
+    [
+     18,
+     12,
+     21,
+     12
+    ],
+    [
+     8,
+     13,
+     11,
+     13
+    ],
+    [
+     17,
+     13,
+     20,
+     13
+    ],
+    [
+     9,
+     14,
+     19,
+     14
+    ],
+    [
+     10,
+     15,
+     18,
+     15
+    ]
+   ],
+   "note": "de la pierre épaisse de deux mètres, des fenêtres étroites"
+  },
+  {
+   "nom": "le vide autour de la tour",
+   "cases": [
+    [
+     0,
+     0,
+     11,
+     0
+    ],
+    [
+     17,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     9,
+     1
+    ],
+    [
+     19,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     8,
+     2
+    ],
+    [
+     20,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     7,
+     3
+    ],
+    [
+     21,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     6,
+     4
+    ],
+    [
+     22,
+     4,
+     23,
+     4
+    ],
+    [
+     22,
+     5,
+     23,
+     5
+    ],
+    [
+     23,
+     6,
+     23,
+     6
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     23,
+     8,
+     23,
+     8
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     23,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     6,
+     11
+    ],
+    [
+     22,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     6,
+     12
+    ],
+    [
+     22,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     7,
+     13
+    ],
+    [
+     21,
+     13,
+     23,
+     13
+    ],
+    [
+     0,
+     14,
+     8,
+     14
+    ],
+    [
+     20,
+     14,
+     23,
+     14
+    ],
+    [
+     0,
+     15,
+     9,
+     15
+    ],
+    [
+     19,
+     15,
+     23,
+     15
+    ]
+   ],
+   "note": "vingt-cinq mètres jusqu'aux toits d'ardoise du château"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte du cabinet",
+   "genre": "porte",
+   "case": [
+    7,
+    7
+   ],
+   "etat": "verrouillée",
+   "taille": [
+    1,
+    2
+   ],
+   "note": "du chêne bardé de fer, fermée de l'intérieur ; Orbrun parle à travers"
+  },
+  {
+   "nom": "gardien de pierre",
+   "genre": "statue",
+   "case": [
+    4,
+    6
+   ],
+   "note": "un guerrier de pierre grise, les mains sur le pommeau de son épée : il garde l'escalier ; s'il s'éveille, pose son pion et retire la statue",
+   "peint": true
+  },
+  {
+   "nom": "automate de bronze",
+   "genre": "statue",
+   "case": [
+    19,
+    7
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "note": "grand comme un homme, immobile contre le mur ; il obéit à Orbrun : s'il s'éveille, pose son pion et retire la statue",
+   "peint": true
+  },
+  {
+   "nom": "carnets d'Orbrun",
+   "genre": "livre",
+   "case": [
+    17,
+    4
+   ],
+   "etat": "ouvert",
+   "note": "sur le bureau : ce que le baron prépare pour le jour où la Reine mourra, de la main même de son mage"
+  }
+ ]
+}

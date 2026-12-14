@@ -1,0 +1,303 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_cercle_des_commeres.jpg",
+ "sombre": true,
+ "arrivee": "sentier du sud",
+ "description": "Le cercle des Commères, vu de haut, la nuit, à la lueur d'un feu vert : une clairière morte au plus noir de la Vieille-Chasse, fermée tout autour par des arbres morts et des ronces noires ; un seul sentier arrive au sud ; une terre battue grise, semée de feuilles mortes, d'os et de champignons pâles ; six pierres levées couvertes de mousse, en cercle ; au milieu, un gros chaudron de fer noir plein de flammes vertes ; au nord, au milieu, une cage tressée de ronces vivantes, grande comme une hutte ; au sud-est du chaudron, un siège fait de bois de cerf et d'os ; au nord-ouest du chaudron, un tas de fagots ; à l'est, une tourbière noire aux roseaux morts.",
+ "zones": {
+  "sentier du sud": [
+   11,
+   15
+  ],
+  "cage du Cerf": [
+   11,
+   4
+  ],
+  "chaudron": [
+   11,
+   10
+  ],
+  "pierre de l'ouest": [
+   5,
+   8
+  ],
+  "pierre de l'est": [
+   20,
+   7
+  ],
+  "tourbière de l'est": [
+   18,
+   9
+  ],
+  "ronciers du nord-ouest": [
+   4,
+   3
+  ],
+  "bord du sud": [
+   11,
+   13
+  ]
+ },
+ "grille": [
+  "########################",
+  "###########..###########",
+  "#######ooo#..#ooo#######",
+  "####o.....#..#.....o####",
+  "###o..o..........o..o###",
+  "###o.................o##",
+  "##o.....o............o##",
+  "##o........oo......o.o##",
+  "##o.o......oo........o##",
+  "##o..............ooo.o##",
+  "##oo.............ooo.o##",
+  "###o................o###",
+  "####o..o........o..o####",
+  "#####o.............o####",
+  "#####oooooo..oooooo#####",
+  "###########..###########"
+ ],
+ "decor": [
+  {
+   "nom": "arbres morts et ronces noires",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     9,
+     1
+    ],
+    [
+     14,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     6,
+     15
+    ],
+    [
+     17,
+     2,
+     23,
+     15
+    ]
+   ],
+   "note": "on ne passe pas ; les ronces écorchent"
+  },
+  {
+   "nom": "broussailles du bord",
+   "cases": [
+    [
+     7,
+     2,
+     9,
+     2
+    ],
+    [
+     14,
+     2,
+     16,
+     2
+    ],
+    [
+     5,
+     14,
+     10,
+     14
+    ],
+    [
+     13,
+     14,
+     18,
+     14
+    ]
+   ],
+   "note": "terrain difficile ; on s'y cache"
+  },
+  {
+   "nom": "cage de ronces vivantes",
+   "cases": [
+    [
+     10,
+     0,
+     13,
+     3
+    ]
+   ],
+   "note": "grande comme une hutte ; ses murs de ronces repoussent ; sa grille est au sud"
+  },
+  {
+   "nom": "tourbière noire",
+   "cases": [
+    [
+     17,
+     9,
+     19,
+     10
+    ]
+   ],
+   "note": "terrain difficile ; une eau noire, des roseaux morts"
+  },
+  {
+   "nom": "feuilles mortes, os et champignons",
+   "cases": [
+    [
+     5,
+     5,
+     18,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "sentier du sud",
+   "cases": [
+    [
+     11,
+     13,
+     12,
+     15
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "cage de ronces du Cerf",
+   "genre": "grille",
+   "case": [
+    11,
+    3
+   ],
+   "etat": "verrouillée",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "la grille de ronces vivantes de la cage ; elle s'ouvre si deux Commères tombent, ou se tranche"
+  },
+  {
+   "nom": "chaudron des Commères",
+   "genre": "brasier",
+   "case": [
+    11,
+    7
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "feu vert ; qui y tombe : trois dés six de dégâts de feu",
+   "peint": true
+  },
+  {
+   "nom": "pierre levée du nord-ouest",
+   "genre": "pierre levée",
+   "case": [
+    6,
+    4
+   ],
+   "peint": true
+  },
+  {
+   "nom": "pierre levée du nord-est",
+   "genre": "pierre levée",
+   "case": [
+    17,
+    4
+   ],
+   "peint": true
+  },
+  {
+   "nom": "pierre levée de l'ouest",
+   "genre": "pierre levée",
+   "case": [
+    4,
+    8
+   ],
+   "peint": true
+  },
+  {
+   "nom": "pierre levée de l'est",
+   "genre": "pierre levée",
+   "case": [
+    19,
+    7
+   ],
+   "peint": true
+  },
+  {
+   "nom": "pierre levée du sud-ouest",
+   "genre": "pierre levée",
+   "case": [
+    7,
+    12
+   ],
+   "peint": true
+  },
+  {
+   "nom": "pierre levée du sud-est",
+   "genre": "pierre levée",
+   "case": [
+    16,
+    12
+   ],
+   "peint": true
+  },
+  {
+   "nom": "siège de Mère Nielle",
+   "genre": "trône",
+   "case": [
+    14,
+    10
+   ],
+   "note": "fait de bois de cerf et d'os",
+   "peint": true
+  },
+  {
+   "nom": "filet des veneurs",
+   "genre": "filet piégé",
+   "case": [
+    8,
+    13
+   ],
+   "note": "indices : des feuilles trop bien rangées, une corde qui monte dans un arbre"
+  },
+  {
+   "nom": "fosse aux loups",
+   "genre": "fosse à pieux",
+   "case": [
+    14,
+    13
+   ],
+   "note": "couverte de branches ; indices : des feuilles trop bien rangées"
+  },
+  {
+   "nom": "fagots du bûcher",
+   "genre": "tas de bois",
+   "case": [
+    8,
+    6
+   ],
+   "peint": true
+  },
+  {
+   "nom": "sac aux os",
+   "genre": "sac",
+   "case": [
+    15,
+    6
+   ]
+  }
+ ]
+}

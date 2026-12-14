@@ -1,0 +1,389 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_marche_aux_volailles.jpg",
+ "sombre": false,
+ "arrivee": "rue de la ville",
+ "description": "Le marché aux volailles d'Aigueport, vu de haut, par un matin clair : une petite place pavée, de la paille et des plumes partout, fermée à l'ouest, au nord et au sud par les murs des maisons, avec trois rues, une à l'ouest, une au nord, une au sud ; à l'est, le bord du quai, la Sauvelle, et une barge plate amarrée, une planche jetée dessus ; au milieu, une fontaine ronde ; sept étals aux toiles rayées, rouges, bleues et jaunes, des paniers d'œufs, des piles de cages d'osier, beaucoup éventrées et vides, des tonneaux près du quai ; et deux statues de pierre grise, grandeur nature, très détaillées : un débardeur à genoux près de la fontaine, une femme assise à l'est.",
+ "zones": {
+  "rue de la ville": [
+   1,
+   5
+  ],
+  "fontaine": [
+   11,
+   7
+  ],
+  "étals du nord": [
+   7,
+   4
+  ],
+  "étals du sud": [
+   9,
+   12
+  ],
+  "cages de l'ouest": [
+   3,
+   8
+  ],
+  "bord du quai": [
+   19,
+   7
+  ],
+  "barge": [
+   21,
+   8
+  ],
+  "rue du nord": [
+   8,
+   1
+  ],
+  "rue du sud": [
+   9,
+   14
+  ],
+  "statue du débardeur": [
+   9,
+   10
+  ],
+  "statue de la marchande": [
+   17,
+   7
+  ]
+ },
+ "grille": [
+  "########..##########~~~~",
+  "########..##########~~~~",
+  "##................##~~~~",
+  "##.ooo..ooo.oooo.oo.~~~~",
+  "##....o..o....oo..o.~~~~",
+  "....................~..~",
+  "....o....o....oo....~..~",
+  "##ooo...ooo...oo....~..~",
+  "##o.oo..ooo...oo.......~",
+  "##o.oo........oo....~..~",
+  "##................o.~..~",
+  "##.oooo.....ooooooo.~..~",
+  "##....o........oo.o.~~~~",
+  "##...ooo....oo.o..##~~~~",
+  "########..##########~~~~",
+  "########..##########~~~~"
+ ],
+ "decor": [
+  {
+   "nom": "murs des maisons",
+   "cases": [
+    [
+     0,
+     0,
+     7,
+     1
+    ],
+    [
+     10,
+     0,
+     19,
+     1
+    ],
+    [
+     0,
+     2,
+     1,
+     4
+    ],
+    [
+     18,
+     2,
+     19,
+     2
+    ],
+    [
+     0,
+     7,
+     1,
+     13
+    ],
+    [
+     18,
+     13,
+     19,
+     13
+    ],
+    [
+     0,
+     14,
+     7,
+     15
+    ],
+    [
+     10,
+     14,
+     19,
+     15
+    ]
+   ],
+   "note": "de la pierre grise ; portes et volets fermés depuis ce matin"
+  },
+  {
+   "nom": "étals aux toiles rayées",
+   "cases": [
+    [
+     3,
+     3,
+     5,
+     3
+    ],
+    [
+     8,
+     3,
+     10,
+     3
+    ],
+    [
+     12,
+     3,
+     14,
+     3
+    ],
+    [
+     4,
+     6,
+     4,
+     9
+    ],
+    [
+     14,
+     6,
+     15,
+     9
+    ],
+    [
+     3,
+     11,
+     5,
+     11
+    ],
+    [
+     12,
+     11,
+     14,
+     11
+    ]
+   ],
+   "note": "une table sous une toile : on monte dessus, on se cache derrière ; la toile brûle"
+  },
+  {
+   "nom": "paniers d'œufs",
+   "cases": [
+    [
+     6,
+     4,
+     6,
+     4
+    ],
+    [
+     9,
+     4,
+     9,
+     4
+    ],
+    [
+     14,
+     4,
+     14,
+     4
+    ],
+    [
+     5,
+     8,
+     5,
+     9
+    ],
+    [
+     6,
+     11,
+     6,
+     12
+    ]
+   ],
+   "note": "des œufs par douzaines ; certains ne sont pas de poule"
+  },
+  {
+   "nom": "cages d'osier",
+   "cases": [
+    [
+     15,
+     3,
+     15,
+     4
+    ],
+    [
+     2,
+     7,
+     3,
+     7
+    ],
+    [
+     2,
+     8,
+     2,
+     9
+    ],
+    [
+     5,
+     13,
+     7,
+     13
+    ],
+    [
+     12,
+     13,
+     13,
+     13
+    ],
+    [
+     15,
+     11,
+     15,
+     13
+    ],
+    [
+     16,
+     11,
+     17,
+     11
+    ],
+    [
+     16,
+     12,
+     16,
+     12
+    ]
+   ],
+   "note": "vides, plusieurs éventrées de l'intérieur : terrain difficile ; on en renverse une sur une bête pour la coincer"
+  },
+  {
+   "nom": "tonneaux du quai",
+   "cases": [
+    [
+     17,
+     3,
+     18,
+     3
+    ],
+    [
+     18,
+     4,
+     18,
+     4
+    ],
+    [
+     18,
+     10,
+     18,
+     12
+    ]
+   ],
+   "note": "abri"
+  },
+  {
+   "nom": "fontaine",
+   "cases": [
+    [
+     9,
+     6,
+     9,
+     6
+    ],
+    [
+     8,
+     7,
+     10,
+     8
+    ]
+   ],
+   "note": "un bassin rond d'eau claire, un rebord large : on y monte ; l'eau arrive aux genoux"
+  },
+  {
+   "nom": "planche de la barge",
+   "cases": [
+    [
+     20,
+     8,
+     20,
+     8
+    ]
+   ],
+   "note": "une personne à la fois"
+  },
+  {
+   "nom": "barge aux volailles",
+   "cases": [
+    [
+     21,
+     5,
+     22,
+     11
+    ]
+   ],
+   "note": "plate, vide ; on y passe par la planche"
+  },
+  {
+   "nom": "la Sauvelle",
+   "cases": [
+    [
+     20,
+     0,
+     23,
+     15
+    ]
+   ],
+   "note": "trois mètres de fond au pied du quai"
+  },
+  {
+   "nom": "pavés du marché",
+   "cases": [
+    [
+     2,
+     2,
+     19,
+     13
+    ]
+   ],
+   "note": "de la paille et des plumes partout"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "statue du débardeur",
+   "genre": "statue",
+   "case": [
+    8,
+    10
+   ],
+   "note": "un débardeur changé en pierre, à genoux, les mains levées : la pierre le quitte au bout d'un jour entier ; brisé, il meurt",
+   "peint": true
+  },
+  {
+   "nom": "statue de la marchande d'oies",
+   "genre": "statue",
+   "case": [
+    16,
+    7
+   ],
+   "note": "une marchande changée en pierre, assise par terre, son panier contre elle : la pierre la quitte au bout d'un jour entier",
+   "peint": true
+  },
+  {
+   "nom": "caisse des œufs du sud",
+   "genre": "caisse",
+   "case": [
+    11,
+    12
+   ],
+   "etat": "ouverte",
+   "note": "marquée « faisans du sud » : de la paille, des coquilles vertes brisées, et trois œufs entiers, dont un qui bouge",
+   "variante": ""
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+ "accroche": "La veille du Jubilé de la reine, le Grand Sceau du royaume a disparu de son coffret, et on accuse un page de douze ans.",
+ "resume": "Hautemure, le château royal du Val-Royal, se pare de guirlandes pour les cinquante ans de règne de la Reine Grise. Demain à midi, elle doit sceller devant tout le peuple la charte qui nomme son petit-fils héritier. Mais le Sceau n'est plus dans son coffret, la serrure n'a pas été forcée, et le Sénéchal cherche des gens discrets pour le retrouver avant midi.",
+ "duree": "Une soirée d'environ deux heures",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  1,
+  2
+ ],
+ "ambiance": [
+  "Enquête",
+  "Château en fête",
+  "Humour",
+  "Pour les enfants"
+ ],
+ "image": "aventure_unique-sceau-de-hautemure.jpg"
+}

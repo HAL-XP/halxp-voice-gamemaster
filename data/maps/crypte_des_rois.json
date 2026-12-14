@@ -1,0 +1,386 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_crypte_des_rois.jpg",
+ "sombre": true,
+ "arrivee": "bas de l'escalier",
+ "description": "La Crypte des Rois, sous l'Abbaye des Gisants, vue de haut, dans le noir, à la lueur de quelques cierges : au nord-ouest, l'escalier usé qui descend de l'abbaye, et à son pied la Porte des Rois ; une longue allée voûtée aux grandes dalles grises traverse toute l'image d'ouest en est ; contre ses murs, cinq tombeaux de pierre, quatre avec un roi ou une reine couché sur le couvercle, couronne en tête, épée sur la poitrine, le cinquième, au sud-est, neuf et ouvert, sans couvercle ; au nord, deux petites chapelles, chacune avec la statue d'une figure couronnée ; au sud-ouest, l'ossuaire, des tas de crânes et d'os ; au sud-est, la chapelle des Gisants, deux paillasses grises ; tout à l'est, l'autel de pierre noire couvert de cire, et devant lui un grand cercle tracé à la craie, plein de signes ; derrière l'autel, dans le mur de l'est, la porte sculptée d'Aubry ; des toiles d'araignée, des niches, des crânes au pied des tombeaux.",
+ "zones": {
+  "bas de l'escalier": [
+   2,
+   4
+  ],
+  "devant la Porte des Rois": [
+   2,
+   6
+  ],
+  "allée des rois": [
+   9,
+   8
+  ],
+  "chapelle du Chasseur": [
+   10,
+   3
+  ],
+  "chapelle de la Reine": [
+   18,
+   3
+  ],
+  "ossuaire": [
+   4,
+   13
+  ],
+  "chapelle des Gisants": [
+   16,
+   13
+  ],
+  "autel des Gisants": [
+   19,
+   8
+  ],
+  "devant la porte d'Aubry": [
+   21,
+   8
+  ]
+ },
+ "grille": [
+  "########################",
+  "#ooo#####...#####...####",
+  "#ooo#####...#####...####",
+  "#ooo#####...#####...####",
+  "#...######.#######.#####",
+  "##..######.#######.#####",
+  "##....oo.....oo.....o..#",
+  "##..................o.##",
+  "##..................o...",
+  "##..................o.##",
+  "##....oo.....oo..ooo...#",
+  "###..###########.#######",
+  "##oo..oo######o...o#####",
+  "##oo..oo######o...o#####",
+  "##oooooo######o...o#####",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "escalier de l'abbaye",
+   "cases": [
+    [
+     1,
+     1,
+     3,
+     3
+    ]
+   ],
+   "note": "usé ; il remonte sous la tour de l'abbaye"
+  },
+  {
+   "nom": "cercle de craie",
+   "cases": [
+    [
+     17,
+     7,
+     19,
+     9
+    ]
+   ],
+   "note": "grand comme six pas, plein de signes ; on le rompt d'une action depuis une case de son bord"
+  },
+  {
+   "nom": "vasque de pierre",
+   "cases": [
+    [
+     20,
+     6,
+     20,
+     6
+    ]
+   ]
+  },
+  {
+   "nom": "niche aux os du mur de l'ouest",
+   "cases": [
+    [
+     1,
+     7,
+     1,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "tas de crânes et d'os de l'ossuaire",
+   "cases": [
+    [
+     2,
+     12,
+     3,
+     14
+    ],
+    [
+     6,
+     12,
+     7,
+     14
+    ],
+    [
+     4,
+     14,
+     5,
+     14
+    ]
+   ],
+   "note": "terrain difficile"
+  },
+  {
+   "nom": "paillasses des Gisants",
+   "cases": [
+    [
+     14,
+     12,
+     14,
+     14
+    ],
+    [
+     18,
+     12,
+     18,
+     14
+    ]
+   ],
+   "note": "deux couches de fourrure grise"
+  },
+  {
+   "nom": "passages des chapelles",
+   "cases": [
+    [
+     10,
+     4,
+     10,
+     5
+    ],
+    [
+     18,
+     4,
+     18,
+     5
+    ]
+   ],
+   "note": "étroits : un seul de front"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "Porte des Rois",
+   "genre": "porte",
+   "case": [
+    2,
+    5
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "deux battants de bronze gravés d'un cerf au-dessus d'une rivière ; ouverte avec le Grand Sceau"
+  },
+  {
+   "nom": "tombeau de Gautier Ier",
+   "genre": "tombeau",
+   "case": [
+    6,
+    6
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "tombeau de la reine Bertrade",
+   "genre": "tombeau",
+   "case": [
+    13,
+    6
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "tombeau d'Aubry II",
+   "genre": "tombeau",
+   "case": [
+    6,
+    10
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "tombeau de Gautier IV",
+   "genre": "tombeau",
+   "case": [
+    13,
+    10
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "le père de la Reine Grise",
+   "peint": true
+  },
+  {
+   "nom": "tombeau préparé",
+   "genre": "tombeau",
+   "case": [
+    17,
+    10
+   ],
+   "taille": [
+    3,
+    1
+   ],
+   "note": "neuf, ouvert, vide : prêt pour la reine Ermengarde",
+   "peint": true
+  },
+  {
+   "nom": "brasero de l'ouest",
+   "genre": "brasier",
+   "case": [
+    4,
+    8
+   ],
+   "etat": "éteint",
+   "note": "il s'allume d'une flamme grise quand les gardiens s'éveillent"
+  },
+  {
+   "nom": "brasero de l'est",
+   "genre": "brasier",
+   "case": [
+    16,
+    8
+   ],
+   "etat": "éteint",
+   "note": "il s'allume d'une flamme grise quand les gardiens s'éveillent"
+  },
+  {
+   "nom": "autel des Gisants",
+   "genre": "autel",
+   "case": [
+    20,
+    7
+   ],
+   "taille": [
+    1,
+    3
+   ],
+   "note": "une pierre noire couverte de cire",
+   "peint": true
+  },
+  {
+   "nom": "porte d'Aubry",
+   "genre": "porte",
+   "case": [
+    22,
+    8
+   ],
+   "etat": "fermée",
+   "note": "la porte sculptée du tombeau d'Aubry ; elle ne s'ouvre qu'une fois le rite brisé"
+  },
+  {
+   "nom": "dalle creuse",
+   "genre": "fosse cachée",
+   "case": [
+    11,
+    8
+   ],
+   "note": "trois mètres de chute dans un caveau effondré ; indices : elle sonne creux, les traces de pas la contournent"
+  },
+  {
+   "nom": "voûte fendue",
+   "genre": "plafond piégé",
+   "case": [
+    14,
+    7
+   ],
+   "note": "indices : une longue fente dans la voûte, des cailloux sur les dalles, un trait de craie sur le mur"
+  },
+  {
+   "nom": "statue d'Aubry le Chasseur",
+   "genre": "statue",
+   "case": [
+    10,
+    1
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "statue de la reine Ermessinde",
+   "genre": "statue",
+   "case": [
+    18,
+    1
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "coffre des offrandes",
+   "genre": "coffre",
+   "case": [
+    5,
+    12
+   ],
+   "variante": "b"
+  },
+  {
+   "nom": "paillasses des Gisants",
+   "genre": "paillasse",
+   "case": [
+    14,
+    12
+   ],
+   "taille": [
+    1,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "coffre des Gisants",
+   "genre": "coffre",
+   "case": [
+    15,
+    14
+   ],
+   "etat": "verrouillé",
+   "note": "outils de voleur difficulté 15, ou la clé au cou de Dom Ancelin",
+   "variante": "c"
+  },
+  {
+   "nom": "torche du vestibule",
+   "genre": "torche",
+   "case": [
+    1,
+    6
+   ],
+   "note": "au mur, au pied de l'escalier",
+   "peint": true
+  }
+ ]
+}

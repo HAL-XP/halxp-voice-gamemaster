@@ -3,10 +3,14 @@ Run it after any of the map builders, which rewrite those files whole. Kinds and
 
 A thing marked "peint" is already painted on the map as it first stands: the players can touch it, and its own picture only shows once it has changed
 (the painted trapdoor opens, the painted brazier is knocked over). The others are pictures laid on the map.
-Usage: python tools/build_map_objects.py
+Usage: python tools/build_map_objects.py place ...
+Name the places: only those are written, and without a name nothing is. "--all" rewrites every map from this list, which since
+tools/painted_things.py (3 Dec 2026) is no longer the whole truth: painted things were then added in the maps themselves and a full run
+takes them away.
 """
 import json
 import math
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -775,41 +779,317 @@ OBJECTS = {
         thing("fosse aux os", "fosse à pieux", (4, 8), note="indices : os posés trop bien, en dalle ; un os tinte creux"),
         thing("stalactites de cristal rouge", "plafond piégé", (7, 10), note="indices : poussière rouge en cercle, fil d'os tendu à hauteur de cheville"),
     ],
+    # ---- Le Val-Royal (DND-nxg) : tools/build_val_royal_maps.py ----
+    "basse_cour_de_hautemure": [
+        thing("herse de la porte", "grille", (11, 14), etat="ouverte", taille=(2, 1), note="levée les jours de fête ; le guet la baisse d'une action, au treuil du corps de garde"),
+        thing("grande porte du donjon", "porte", (11, 1), taille=(2, 1), note="les deux vantaux de chêne du donjon ; gardée, elle ne s'ouvre qu'au laissez-passer"),
+        thing("porte de la chapelle", "porte", (3, 5)),
+        thing("porte des cuisines", "porte", (20, 5)),
+        thing("autel de la chapelle", "autel", (3, 1), taille=(2, 1), peint=True),
+        thing("trappe de la cave", "trappe", (22, 3), note="mène aux caves du château (carte cachot_du_guet dans Le Sceau de Hautemure)"),
+        thing("puits de la cour", "puits", (9, 7), taille=(2, 2), peint=True),
+        thing("charrette de foin", "charrette", (7, 4), taille=(2, 2), peint=True),
+        thing("râtelier de la lice", "râtelier", (17, 12), taille=(2, 1), peint=True, note="des épées d'exercice, émoussées"),
+        thing("étal du marché", "étal", (7, 12), taille=(2, 2), peint=True, note="toile rayée rouge et blanc"),
+        thing("second étal", "étal", (13, 11), taille=(2, 2), peint=True, note="toile rayée bleu et blanc"),
+        thing("tonneaux des cuisines", "tonneau", (21, 4), taille=(2, 1), peint=True),
+        thing("table des cuisines", "table", (19, 3), taille=(2, 1), peint=True),
+    ],
+    "antre_de_la_ronce": [
+        thing("chaudron de Mère Épine", "brasier", (11, 8), taille=(2, 2), peint=True, note="feu vert ; qui y tombe : deux dés six de dégâts de feu"),
+        thing("cage du prince", "grille", (4, 9), etat="verrouillée", note="la grille de ronces de la cage du nord ; le prince dort dedans"),
+        thing("cage du limier", "grille", (4, 12), etat="verrouillée", note="la grille de ronces de la cage du sud ; le limier est dedans"),
+        thing("porte de la hutte", "porte", (17, 7)),
+        thing("lit de mousse", "couchage", (15, 3), taille=(2, 3), peint=True),
+        thing("étagère aux bocaux", "étagères", (18, 3), taille=(2, 1), peint=True, note="des yeux, des dents, des cheveux tressés, un bocal de plumes de corbeau"),
+        thing("coffre de la hutte", "coffre", (19, 6), variante="b"),
+        thing("fosse sous les feuilles", "fosse cachée", (11, 11), note="piège près de l'entrée, sur le chemin du chaudron ; indices : feuilles trop bien étalées, branches croisées dessous"),
+        thing("mare noire", "bassin", (17, 11), taille=(5, 3), peint=True, note="Mère Épine y regarde au loin"),
+    ],
+    "donjon_de_corbelle": [
+        thing("porte du donjon", "porte", (17, 8), note="coincée ; Force difficulté 15, ou elle s'ouvre quand l'image d'Anseau la pousse"),
+        thing("porte de la chapelle", "porte", (11, 1), note="la petite porte voûtée du nord (lieu chapelle_froide)"),
+        thing("trappe de la crypte", "trappe", (20, 3), note="l'escalier de la crypte (lieu crypte_de_corbelle)"),
+        thing("puits de Corbelle", "puits", (7, 8), taille=(2, 2), peint=True),
+        thing("coffre du capitaine", "coffre", (16, 3), etat="verrouillé", variante="c", note="ferré, au couvercle bombé ; outils de voleur difficulté 15, Force difficulté 17, ou la clé d'Anseau"),
+        thing("plancher pourri", "fosse cachée", (17, 5), note="trois mètres de chute dans la cave du donjon ; indices : planches noires qui plient, trous dans le plancher"),
+        thing("râtelier rouillé", "râtelier", (5, 4), peint=True, note="sous les poutres tombées des casernes : des lances rouillées"),
+        thing("lits pourris", "couchage", (2, 2), taille=(2, 2), peint=True),
+    ],
+    "crypte_de_corbelle": [
+        thing("tombeau de Dame Ysaline", "tombeau", (10, 12), taille=(4, 2), peint=True, note="en pierre blanche, sur l'estrade"),
+        thing("gisant de Messire Hugon", "tombeau", (7, 7), taille=(2, 1), peint=True),
+        thing("gisant de Messire Thibaut", "tombeau", (14, 7), taille=(2, 1), peint=True),
+        thing("gisant de la Dame Aliénor", "tombeau", (7, 9), taille=(2, 1), peint=True),
+        thing("gisant du vieux comte", "tombeau", (14, 9), taille=(2, 1), peint=True),
+        thing("porte secrète du caveau", "porte secrète", (19, 8), trouver={"comp": "Investigation", "dd": 15}, note="dans le mur de l'est ; on la pousse"),
+        thing("coffret du caveau", "coffre", (21, 7), etat="verrouillé", variante="b", note="la clé de Père Clément l'ouvre ; outils de voleur difficulté 18, Force difficulté 18"),
+        thing("brasero de gauche", "brasier", (9, 12), etat="éteint", note="un vieux brasero de fer ; il s'allume d'une flamme grise quand on arrive devant l'estrade"),
+        thing("brasero de droite", "brasier", (14, 12), etat="éteint", note="un vieux brasero de fer ; il s'allume d'une flamme grise quand on arrive devant l'estrade"),
+        thing("dalle qui cède", "plafond piégé", (11, 6), note="au bas de l'escalier, juste après les deux colonnes : des pierres tombent de la voûte ; indices : poussière fraîche, une dalle qui bouge"),
+        thing("porte de l'ossuaire", "porte", (4, 8), note="une porte basse dans le mur de l'ouest"),
+    ],
+    "fort_gue": [
+        thing("herse du pont", "grille", (10, 4), etat="ouverte", taille=(4, 1), note="on la ferme d'une action au treuil de la herse"),
+        thing("treuil de la herse", "treuil", (9, 2), peint=True, note="une action pour fermer ou rouvrir la herse du pont ; brisé, la herse reste où elle est"),
+        thing("porte de la barbacane", "porte", (11, 11), taille=(2, 1), note="chêne ferré, entre ses deux piles ; elle cède au troisième coup de bélier"),
+        thing("cloche d'alarme", "cloche", (15, 1), peint=True, note="rameute les gardes du chemin de ronde vers un point de la cour"),
+        thing("tonneaux de poix", "tonneau de poix", (5, 2), taille=(2, 1), peint=True),
+        thing("chaudron d'huile", "brasier", (14, 3), note="sur le chemin de ronde, au-dessus de la porte du pont : se verse une seule fois par l'assommoir"),
+        thing("râtelier des arbalètes", "râtelier", (15, 0), peint=True, note="des arbalètes lourdes pour qui en veut"),
+        thing("barques amarrées", "barque", (2, 6), taille=(2, 2), peint=True, note="deux barques à la poterne d'eau"),
+        thing("bélier de la Horde", "charrette", (11, 13), taille=(2, 2), peint=True, note="un tronc ferré sous un toit de peaux mouillées ; 60 points de vie, classe d'armure 15"),
+        thing("échelle d'assaut de l'ouest", "echelle", (6, 11), note="dressée contre la tour ouest de la barbacane"),
+        thing("échelle d'assaut de l'est", "echelle", (17, 11), note="dressée contre la tour est de la barbacane"),
+    ],
+    "mines_de_gris_fer": [
+        thing("statue du gardien", "statue", (18, 2), taille=(2, 2), peint=True, note="le gardien de pierre des nains, assis ; il se lève quand on touche aux veines de fer"),
+        thing("treuil du puits", "treuil", (4, 3), taille=(2, 1), peint=True),
+        thing("puits d'extraction", "puits", (6, 2), taille=(1, 2), peint=True, note="trente mètres jusqu'aux galeries d'en bas"),
+        thing("wagonnet renversé", "charrette", (8, 12), peint=True),
+        thing("second wagonnet", "charrette", (10, 13), peint=True),
+        thing("enclume des nains", "enclume", (16, 3), peint=True, note="le mot du maître y est gravé en nain"),
+        thing("forge froide", "four", (14, 1), taille=(2, 2), peint=True),
+        thing("porte runique", "porte", (20, 6), etat="verrouillée", note="une porte de pierre ; le mot du maître, gravé en nain sur l'enclume, l'ouvre"),
+        thing("étais fragiles", "plafond piégé", (12, 12), note="indices : un étai fendu, de la poussière qui tombe du plafond"),
+        thing("tonneau des nains", "tonneau", (21, 4), taille=(2, 1), peint=True, note="dans le caveau"),
+        thing("lanterne de la salle du puits", "lanterne", (3, 4), peint=True),
+        thing("lanterne du pont", "lanterne", (13, 6), peint=True),
+        thing("lanterne de la grande salle", "lanterne", (19, 7), peint=True),
+        thing("lanterne de la galerie", "lanterne", (10, 12), peint=True),
+    ],
+    # ---- La Couronne d'Aubry (DND-vb7) : tools/build_couronne_maps.py ----
+    "grande_salle_de_hautemure": [
+        thing("grandes portes", "porte", (9, 14), etat="ouverte", taille=(2, 1), note="les deux vantaux de la grande salle"),
+        thing("haute table", "table", (6, 2), taille=(7, 1), peint=True, note="sur l'estrade, sous sa nappe blanche"),
+        thing("trône de la reine", "trône", (9, 1), peint=True, note="en chêne sculpté, contre le mur du nord"),
+        thing("fauteuil du prince", "chaise", (11, 1), peint=True),
+        thing("fauteuil du baron", "chaise", (7, 1), peint=True),
+        thing("longue table de l'ouest", "table", (6, 5), taille=(1, 7), peint=True),
+        thing("banc de l'ouest", "banc", (5, 5), taille=(1, 7), peint=True),
+        thing("banc du milieu, à l'ouest", "banc", (7, 5), taille=(1, 7), peint=True),
+        thing("longue table de l'est", "table", (12, 5), taille=(1, 7), peint=True),
+        thing("banc de l'est", "banc", (13, 5), taille=(1, 7), peint=True),
+        thing("banc du milieu, à l'est", "banc", (11, 5), taille=(1, 7), peint=True),
+        thing("feu de la grande cheminée", "feu", (3, 7), taille=(1, 2), peint=True, note="dans la grande cheminée du mur de l'ouest"),
+        thing("dressoir de l'échanson", "table", (17, 6), taille=(1, 4), peint=True, note="le hanap du Cerf, les coupes"),
+        thing("porte de la passe", "porte", (19, 4), note="la petite porte vers la passe des cuisines"),
+        thing("tonneaux de vin", "tonneau", (20, 1), taille=(3, 2), peint=True, note="deux gros tonneaux couchés sur leur chantier"),
+        thing("étagères aux cruches", "étagères", (22, 5), taille=(1, 3), peint=True),
+        thing("lanterne murale de l'estrade", "lanterne murale", (2, 2), peint=True, note="une torche au mur, à l'ouest de l'estrade"),
+        thing("lanterne murale des portes", "lanterne murale", (13, 13), peint=True, note="une lanterne posée au pied du mur, à l'est des grandes portes"),
+    ],
+    "peage_des_bornes": [
+        thing("barrière du péage", "grille", (13, 7), etat="fermée", taille=(1, 3), note="une lourde barrière de bois peinte en rouge et blanc, entre ses deux bornes ; elle barre toute la route"),
+        thing("porte de la tour", "porte", (16, 5)),
+        thing("porte de la remise", "porte", (6, 10), etat="verrouillée", note="outils de voleur difficulté 13, Force difficulté 15 ; la clé est à la ceinture du sergent"),
+        thing("borne royale de l'ouest", "pierre levée", (3, 5), peint=True, note="sculptée d'un cerf et d'une rivière : la limite du Val"),
+        thing("borne royale de l'est", "pierre levée", (21, 5), peint=True, note="sculptée d'un cerf et d'une rivière"),
+        thing("coffre du péage", "coffre", (14, 2), etat="verrouillé", variante="c"),
+        thing("table du péager", "table", (15, 2), peint=True),
+        thing("registre du péage", "livre", (16, 2), echelle=.8, note="sur la table du péager"),
+        thing("lit de camp du sergent", "couchage", (18, 2), taille=(1, 3), peint=True),
+        thing("feu des soldats", "feu", (19, 11), peint=True, note="la nuit, il éclaire la barrière et le camp"),
+        thing("râtelier des soldats", "râtelier", (18, 13), taille=(3, 1), peint=True, note="des lances"),
+        thing("charrette de l'herboriste", "charrette", (9, 11), taille=(2, 2), peint=True, note="bâchée, pleine d'herbes séchées"),
+        thing("paillasse de la remise", "paillasse", (4, 11), taille=(1, 2), peint=True),
+        thing("tonneaux du péage", "tonneau", (12, 3), taille=(1, 2), peint=True),
+    ],
+    "salle_de_griffemont": [
+        thing("grande porte", "porte", (6, 14), etat="ouverte", taille=(2, 1)),
+        thing("haute table du baron", "table", (4, 2), taille=(5, 1), peint=True),
+        thing("siège du baron", "trône", (6, 1), peint=True, note="sculpté, contre le mur du nord"),
+        thing("table du festin de l'ouest", "table", (3, 4), taille=(1, 8), peint=True),
+        thing("table du festin de l'est", "table", (9, 4), taille=(1, 8), peint=True),
+        thing("griffon de pierre", "statue", (6, 6), taille=(2, 3), peint=True, note="ailes ouvertes, sur son socle"),
+        thing("tapis d'ours", "tapis", (6, 11), taille=(2, 3), peint=True),
+        thing("feu de la cheminée", "feu", (1, 7), taille=(1, 2), peint=True, note="dans la cheminée du mur de l'ouest"),
+        thing("porte du couloir", "porte", (13, 7), taille=(1, 2)),
+        thing("porte du cabinet", "porte", (16, 3), etat="verrouillée", note="outils de voleur difficulté 15, Force difficulté 18"),
+        thing("porte de l'armurerie", "porte", (16, 11)),
+        thing("bureau du baron", "bureau", (19, 2), taille=(3, 1), peint=True, note="couvert de cartes et de lettres"),
+        thing("fauteuil du baron", "chaise", (20, 3), peint=True),
+        thing("étagères des registres", "étagères", (17, 1), taille=(2, 2), peint=True),
+        thing("table aux cartes", "table", (19, 6), taille=(3, 1), peint=True),
+        thing("coffre du baron", "coffre", (17, 6), etat="verrouillé", variante="c", note="cerclé de fer ; outils de voleur difficulté 16 ; la clé est au cou du baron"),
+        thing("aiguille du coffre du baron", "aiguille empoisonnée", (17, 6), note="indices : une tache sombre au bord de la serrure, une odeur d'amande"),
+        thing("porte secrète du cabinet", "porte secrète", (22, 3), trouver={"comp": "Investigation", "dd": 15}, note="dans le mur de l'est ; derrière, un escalier dérobé descend dans la cour"),
+        thing("râtelier de l'armurerie", "râtelier", (18, 8), taille=(4, 2), peint=True),
+        thing("lit de Lothaire", "lit", (21, 11), taille=(2, 3), peint=True),
+        thing("coffre de Lothaire", "coffre", (22, 9), etat="verrouillé", variante="b", note="outils de voleur difficulté 15"),
+        thing("porte de la cour", "porte", (14, 14), note="la petite porte du couloir, vers la cour"),
+        thing("lanterne du couloir", "lanterne murale", (14, 4), peint=True, note="une torche au mur ; le garde somnole dessous"),
+    ],
+    "cour_de_griffemont": [
+        thing("grande porte du donjon", "porte", (11, 3), taille=(2, 1)),
+        thing("herse de la porte", "grille", (11, 13), etat="ouverte", taille=(2, 1), note="levée ; deux gardes la baissent d'une action ; la relever : Athlétisme difficulté 18"),
+        thing("treuil du pont-levis", "treuil", (10, 12), peint=True, note="deux rounds de manivelle relèvent le pont ; classe d'armure 15, 20 points de vie"),
+        thing("grille du chenil", "grille", (19, 8), etat="verrouillée", note="outils de voleur difficulté 12, Force difficulté 15 ; les chiens du baron sont derrière"),
+        thing("puits de la cour", "puits", (11, 8), taille=(2, 2), peint=True),
+        thing("charrette de foin", "charrette", (8, 5), taille=(2, 1), peint=True),
+        thing("poterne", "porte", (21, 4), etat="verrouillée", note="dans le mur de l'est, sous une torche ; outils de voleur difficulté 15, ou la clé du capitaine ; à pied seulement"),
+        thing("râtelier des gardes", "râtelier", (14, 4), taille=(2, 1), peint=True),
+        thing("feu des gardes", "feu", (17, 11), peint=True),
+        thing("feu du perron", "feu", (14, 6), dx=.5, peint=True),
+        thing("paillasse du palefrenier", "paillasse", (2, 7), peint=True),
+        thing("tas de bois", "tas de bois", (20, 5), peint=True),
+    ],
+    "crypte_des_rois": [
+        thing("Porte des Rois", "porte", (2, 5), etat="ouverte", taille=(2, 1), note="deux battants de bronze gravés d'un cerf au-dessus d'une rivière ; ouverte avec le Grand Sceau"),
+        thing("tombeau de Gautier Ier", "tombeau", (6, 6), taille=(2, 1), peint=True),
+        thing("tombeau de la reine Bertrade", "tombeau", (13, 6), taille=(2, 1), peint=True),
+        thing("tombeau d'Aubry II", "tombeau", (6, 10), taille=(2, 1), peint=True),
+        thing("tombeau de Gautier IV", "tombeau", (13, 10), taille=(2, 1), peint=True, note="le père de la Reine Grise"),
+        thing("tombeau préparé", "tombeau", (17, 10), taille=(3, 1), peint=True, note="neuf, ouvert, vide : prêt pour la reine Ermengarde"),
+        thing("brasero de l'ouest", "brasier", (4, 8), etat="éteint", note="il s'allume d'une flamme grise quand les gardiens s'éveillent"),
+        thing("brasero de l'est", "brasier", (16, 8), etat="éteint", note="il s'allume d'une flamme grise quand les gardiens s'éveillent"),
+        thing("autel des Gisants", "autel", (20, 7), taille=(1, 3), peint=True, note="une pierre noire couverte de cire"),
+        thing("porte d'Aubry", "porte", (22, 8), etat="fermée", note="la porte sculptée du tombeau d'Aubry ; elle ne s'ouvre qu'une fois le rite brisé"),
+        thing("dalle creuse", "fosse cachée", (11, 8), note="trois mètres de chute dans un caveau effondré ; indices : elle sonne creux, les traces de pas la contournent"),
+        thing("voûte fendue", "plafond piégé", (14, 7), note="indices : une longue fente dans la voûte, des cailloux sur les dalles, un trait de craie sur le mur"),
+        thing("statue d'Aubry le Chasseur", "statue", (10, 1), taille=(1, 2), peint=True),
+        thing("statue de la reine Ermessinde", "statue", (18, 1), taille=(1, 2), peint=True),
+        thing("coffre des offrandes", "coffre", (5, 12), variante="b"),
+        thing("paillasses des Gisants", "paillasse", (14, 12), taille=(1, 3), peint=True),
+        thing("coffre des Gisants", "coffre", (15, 14), etat="verrouillé", variante="c", note="outils de voleur difficulté 15, ou la clé au cou de Dom Ancelin"),
+        thing("torche du vestibule", "torche", (1, 6), peint=True, note="au mur, au pied de l'escalier"),
+    ],
+    "tombeau_d_aubry": [
+        thing("tombeau d'Aubry le Premier", "tombeau", (11, 7), taille=(2, 3), peint=True, note="un roi barbu couché, un cor de chasse dans les mains"),
+        thing("le Gardien d'Aubry", "statue", (11, 11), taille=(2, 2), peint=True, note="le chevalier de pierre, un genou à terre ; c'est le golem de pierre"),
+        thing("lampe de Gris-Fer", "lanterne", (11, 6), peint=True, note="allumée au feu d'Ardéon, il y a quatre cents ans"),
+        thing("coussin de la couronne", "sac", (12, 6), peint=True, note="un coussin de velours, vide"),
+        thing("brasero du nord", "brasier", (12, 1), etat="éteint", note="froid ; l'épreuve du courage l'allume"),
+        thing("brasero du sud", "brasier", (12, 14)),
+        thing("porte secrète du boyau", "porte secrète", (21, 8), note="au fond de la niche de l'est ; l'épreuve de la vérité la montre"),
+        thing("dalle du parjure", "statue de feu", (5, 7), taille=(2, 2), source=(11, 11), manuel=True, note="le Gardien souffle le feu sur qui s'y tient et ment, ou sur qui vole"),
+    ],
+    "village_avale": [
+        thing("porte de l'église", "porte", (11, 4), etat="verrouillée", taille=(2, 1), note="barricadée de l'intérieur"),
+        thing("cloche de l'église", "cloche", (11, 1), taille=(2, 1), peint=True),
+        thing("corde de la cloche", "corde de cloche", (12, 2), peint=True, note="à moitié prise dans le lierre : on tire à deux"),
+        thing("banc de l'église", "banc", (9, 2), taille=(1, 2), peint=True),
+        thing("second banc de l'église", "banc", (14, 2), taille=(1, 2), peint=True),
+        thing("puits du village", "puits", (11, 8), taille=(2, 2), peint=True),
+        thing("charrette renversée", "charrette", (7, 9), taille=(2, 2), peint=True),
+        thing("tas de bois du charron", "tas de bois", (16, 9), peint=True),
+        thing("porte de la maison de l'ouest", "porte", (5, 6)),
+        thing("porte de la maison de l'est", "porte", (18, 6)),
+        thing("porte de la maison du sud-ouest", "porte", (5, 12)),
+        thing("porte de la maison du sud-est", "porte", (18, 12)),
+        thing("cave éventrée", "fosse cachée", (14, 10), note="une cave dont le plancher a cédé sous les racines ; indice : un chat miaule sous la terre"),
+        thing("ronces sous les feuilles", "fosse cachée", (8, 12), note="indice : des ronces qui poussent en rond, comme autour d'un vide"),
+        thing("huche à pain", "coffre", (3, 6), variante="b"),
+        thing("lit de la maison du sud-ouest", "lit", (2, 12), taille=(2, 2), peint=True),
+        thing("lanterne tombée", "lanterne", (9, 7), peint=True),
+        thing("lanterne du chemin", "lanterne", (15, 12), peint=True),
+    ],
+    "cercle_des_commeres": [
+        thing("cage de ronces du Cerf", "grille", (11, 3), etat="verrouillée", taille=(2, 1), note="la grille de ronces vivantes de la cage ; elle s'ouvre si deux Commères tombent, ou se tranche"),
+        thing("chaudron des Commères", "brasier", (11, 7), taille=(2, 2), peint=True, note="feu vert ; qui y tombe : trois dés six de dégâts de feu"),
+        thing("pierre levée du nord-ouest", "pierre levée", (6, 4), peint=True),
+        thing("pierre levée du nord-est", "pierre levée", (17, 4), peint=True),
+        thing("pierre levée de l'ouest", "pierre levée", (4, 8), peint=True),
+        thing("pierre levée de l'est", "pierre levée", (19, 7), peint=True),
+        thing("pierre levée du sud-ouest", "pierre levée", (7, 12), peint=True),
+        thing("pierre levée du sud-est", "pierre levée", (16, 12), peint=True),
+        thing("siège de Mère Nielle", "trône", (14, 10), peint=True, note="fait de bois de cerf et d'os"),
+        thing("filet des veneurs", "filet piégé", (8, 13), note="indices : des feuilles trop bien rangées, une corde qui monte dans un arbre"),
+        thing("fosse aux loups", "fosse à pieux", (14, 13), note="couverte de branches ; indices : des feuilles trop bien rangées"),
+        thing("fagots du bûcher", "tas de bois", (8, 6), peint=True),
+        thing("sac aux os", "sac", (15, 6)),
+    ],
+    # ---- Sur la route (monde ouvert) : the six road encounter maps; tools/build_road_maps.py takes these and writes each map whole ----
+    "route_falaise": [
+        thing("oratoire des marins", "autel", (7, 3), taille=(2, 2), peint=True, note="une petite statue usée par le sel, des bouts de chandelle, des coquillages en offrande"),
+        thing("tronc de l'oratoire", "coffre", (9, 4), etat="verrouillé", echelle=.8, variante="b",
+              note="un petit tronc de bois ferré, au pied de l'oratoire : une quinzaine de pièces de cuivre et trois d'argent, laissées pour les marins perdus"),
+        thing("corde des dénicheurs", "corde", (12, 13), note="nouée à un piton au bout du promontoire, elle descend la falaise jusqu'aux nids et à une corniche : vingt-cinq mètres"),
+    ],
+    "route_col": [
+        thing("cairn du col", "pierre levée", (8, 5), peint=True, note="un tas de pierres plates, une perche, des chiffons délavés : chaque voyageur y pose sa pierre"),
+        thing("boîte du cairn", "coffre", (8, 5), cache=True, trouver={"comp": "Investigation", "dd": 12}, echelle=.7, variante="",
+              note="une boîte de fer glissée sous les pierres pour le voyageur en détresse : un briquet à amadou, deux torches, une couverture, une ration"),
+    ],
+    "route_foret": [
+        thing("cache sous la souche", "sac", (10, 4), cache=True, trouver={"comp": "Perception", "dd": 13},
+              note="un sac de braconnier glissé sous les racines de l'arbre couché : des collets, une corde de quinze mètres, un briquet à amadou"),
+    ],
+    "route_campagne": [
+        thing("porte du moulin", "porte", (16, 5)),
+        thing("sacs de farine", "sac", (17, 2), taille=(1, 2), peint=True, note="de la farine, rien d'autre"),
+        thing("borne de la route", "pierre levée", (7, 6), peint=True, note="une vieille borne de la route du Roi, un cerf gravé dessus, à demi effacé"),
+    ],
+    "route_cendres": [
+        thing("chariot du verrier", "charrette", (10, 6), taille=(3, 2), peint=True, note="couché sur le flanc, une roue brisée, sa bâche brûlée ; de la verrerie de Fondebrune, presque toute en miettes"),
+        thing("caisse éventrée", "caisse", (9, 7), etat="ouverte", peint=True, note="de la paille et des flacons de verre, la moitié brisés"),
+        thing("caisse clouée", "caisse", (8, 7), peint=True, note="de la paille et des vitres de couleur, intactes : lourdes et fragiles"),
+        thing("cassette du verrier", "coffre", (13, 6), etat="verrouillé", variante="c",
+              note="tombée du siège du chariot : ses lettres de voiture pour Fondebrune et la recette de sa tournée, à lui s'il vit encore"),
+    ],
+    "bivouac": [
+        thing("feu de camp", "feu", (11, 6), peint=True, note="dans son cercle de pierres ; il éclaire le milieu de la clairière : éteint, il ne reste que la lune"),
+        thing("couchage du nord", "couchage", (9, 3), taille=(2, 1), peint=True),
+        thing("couchage de l'est", "couchage", (13, 5), taille=(1, 2), peint=True),
+        thing("couchage du sud", "couchage", (10, 8), taille=(2, 1), peint=True),
+        thing("couchage de l'ouest", "couchage", (5, 8), taille=(2, 2), peint=True),
+        thing("couchage du sud-ouest", "couchage", (7, 9), taille=(2, 2), peint=True),
+        thing("charrette du bivouac", "charrette", (16, 9), taille=(2, 2), peint=True, note="à deux roues, les brancards à terre, des sacs de grain sous une bâche"),
+        thing("tas de bois du feu", "tas de bois", (7, 7), peint=True),
+        thing("lanterne du bivouac", "lanterne", (8, 5), etat="éteinte", echelle=.8, variante="", note="posée devant la tente de l'ouest ; allumée, elle éclaire ce coin de la clairière"),
+    ],
 }
 
-for place, things in OBJECTS.items():
-    path = ROOT / "data" / "maps" / f"{place}.json"
-    m = json.loads(path.read_text(encoding="utf-8"))
-    names = [t["nom"] for t in things]
-    assert len(set(names)) == len(names), (place, "two things with one name")
-    for t in things:
-        kind = KINDS[t["genre"]]
-        assert t.get("etat", kind["defaut"]) in kind["etats"], (place, t["nom"], t.get("etat"))
-        w, h = t.get("taille") or kind["taille"]
-        x, y = t["case"]
-        assert 0 <= x and x + w <= m["cols"] and 0 <= y and y + h <= m["rows"], (place, t["nom"], "off the map")
-        if kind["etats"][t.get("etat", kind["defaut"])].get("bloque") is None and not t.get("peint"):
-            assert any(m["grille"][y + j][x + i] in ".o~" for i in range(w) for j in range(h)), (place, t["nom"], "laid inside a wall")
-    m["objets"] = things
-    path.write_text(json.dumps(m, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    print(f"{place}: {len(things)} things")
-for path in (ROOT / "data" / "maps").glob("*.json"):          # a place with nothing listed here has no things (a maze carries its own)
-    if path.stem not in OBJECTS:
+# ---- the sixteen contract maps of the open world carry their things in their own builder (tools/build_contract_maps.py), which writes each map whole ----
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build_contract_maps  # noqa: E402
+
+OBJECTS.update(build_contract_maps.THINGS)
+
+
+if __name__ == "__main__":          # imported (tools/build_road_maps.py takes OBJECTS from here): nothing is written
+    ONLY = set(sys.argv[1:])
+    if not ONLY:          # a run without a name once rewrote every map and took away the things painted in the maps themselves (tools/painted_things.py)
+        sys.exit(__doc__ + "\nName the places to write (\"--all\" rewrites every map from this list, and takes away what tools/painted_things.py added).")
+    if ONLY == {"--all"}:
+        ONLY = set()
+    assert ONLY <= set(OBJECTS), ("no things listed for", sorted(ONLY - set(OBJECTS)))
+    for place, things in OBJECTS.items():
+        if ONLY and place not in ONLY:
+            continue
+        path = ROOT / "data" / "maps" / f"{place}.json"
         m = json.loads(path.read_text(encoding="utf-8"))
-        if not m.get("labyrinthe") and m.pop("objets", None) is not None:
-            path.write_text(json.dumps(m, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        names = [t["nom"] for t in things]
+        assert len(set(names)) == len(names), (place, "two things with one name")
+        for t in things:
+            kind = KINDS[t["genre"]]
+            assert t.get("etat", kind["defaut"]) in kind["etats"], (place, t["nom"], t.get("etat"))
+            w, h = t.get("taille") or kind["taille"]
+            x, y = t["case"]
+            assert 0 <= x and x + w <= m["cols"] and 0 <= y and y + h <= m["rows"], (place, t["nom"], "off the map")
+            if kind["etats"][t.get("etat", kind["defaut"])].get("bloque") is None and not t.get("peint"):
+                assert any(m["grille"][y + j][x + i] in ".o~" for i in range(w) for j in range(h)), (place, t["nom"], "laid inside a wall")
+        m["objets"] = things
+        path.write_text(json.dumps(m, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"{place}: {len(things)} things")
+    for path in (ROOT / "data" / "maps").glob("*.json"):          # a place with nothing listed here has no things (a maze carries its own)
+        if path.stem not in OBJECTS and not ONLY:
+            m = json.loads(path.read_text(encoding="utf-8"))
+            if not m.get("labyrinthe") and m.pop("objets", None) is not None:
+                path.write_text(json.dumps(m, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
-# ---- the rules of the board itself: every thing listed is accepted where it was put (a door in a line of wall, nothing inside rock or on the way in) ----
-import sys
-sys.path.insert(0, str(ROOT))
-from server.tactical import Board  # noqa: E402
+    # ---- the rules of the board itself: every thing listed is accepted where it was put (a door in a line of wall, nothing inside rock or on the way in) ----
+    sys.path.insert(0, str(ROOT))
+    from server.tactical import Board  # noqa: E402
 
-board = Board(ROOT / "data", ROOT / "web" / "art")
-board.reset([{"id": "a", "nom": "Essai", "niveau": 1}])
-for path in sorted((ROOT / "data" / "maps").glob("*.json")):
-    m = json.loads(path.read_text(encoding="utf-8"))
-    board._enter(path.stem)
-    refused = sorted({o["nom"] for o in m.get("objets", [])} - {o["nom"] for o in board.objects.values()})
-    assert not refused, (path.stem, "refused by the rules of the board", refused)
-    if m.get("sombre") and not any(board._state(o).get("lumiere") for o in board.objects.values()):
-        print(f"  note: {path.stem} is dark and has no light laid in it (the party's own torches light it)")
+    board = Board(ROOT / "data", ROOT / "web" / "art")
+    board.reset([{"id": "a", "nom": "Essai", "niveau": 1}])
+    for path in sorted((ROOT / "data" / "maps").glob("*.json")):
+        if ONLY and path.stem not in ONLY:
+            continue
+        m = json.loads(path.read_text(encoding="utf-8"))
+        board._enter(path.stem)
+        refused = sorted({o["nom"] for o in m.get("objets", [])} - {o["nom"] for o in board.objects.values()})
+        assert not refused, (path.stem, "refused by the rules of the board", refused)
+        if m.get("sombre") and not any(board._state(o).get("lumiere") for o in board.objects.values()):
+            print(f"  note: {path.stem} is dark and has no light laid in it (the party's own torches light it)")

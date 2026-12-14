@@ -1,0 +1,450 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_festin_d_aglae.jpg",
+ "sombre": true,
+ "arrivee": "sentier du sud",
+ "description": "Le festin d'Aglaé, vu de haut, la nuit, à la lueur des chandelles et d'un feu : au fond des bois, l'enclos en ruine d'un vieux jardin, des murets de pierre moussue tout autour, le bois noir et ses lanternes de papier derrière ; un seul sentier arrive au sud ; le sol couvert de feuilles mortes rouges et brunes ; au nord, au milieu, un grand érable aux feuilles rouge sang et, à son pied, un trône tressé de branches, de bois de cerf et d'os ; devant le trône, trois longues tables en U ouvert vers le sud, des nappes tachées, des chandelles, des rôtis, des tourtes, des fruits, des bancs ; au milieu du U, un gros chaudron de fer noir sur son feu ; à l'ouest et à l'est des tables, cinq tas de feuilles longs comme un dormeur ; au nord-ouest, de la terre brûlée, deux pieux de fer et leurs chaînes, des traces de sabots ; au sud-est, un potager de terre noire, des citrouilles et un épouvantail tordu.",
+ "zones": {
+  "sentier du sud": [
+   12,
+   14
+  ],
+  "devant le trône": [
+   13,
+   5
+  ],
+  "table du haut": [
+   11,
+   7
+  ],
+  "chaudron": [
+   13,
+   10
+  ],
+  "table de l'ouest": [
+   7,
+   9
+  ],
+  "table de l'est": [
+   16,
+   9
+  ],
+  "tas de feuilles de l'ouest": [
+   6,
+   8
+  ],
+  "tas de feuilles de l'est": [
+   17,
+   8
+  ],
+  "terre brûlée": [
+   5,
+   4
+  ],
+  "potager": [
+   17,
+   12
+  ],
+  "érable rouge": [
+   10,
+   3
+  ]
+ },
+ "grille": [
+  "oooooooooooooooooooooooo",
+  "oooooooooooooooooooooooo",
+  "oooooooo...##...oooooooo",
+  "oooo................oooo",
+  "oooo.......oo.......oooo",
+  "oooooo.....oo........ooo",
+  "ooo.....oooooooo..oooooo",
+  "oooo....o......o.....ooo",
+  "ooo.....o......o.....ooo",
+  "oooooo..o..oo..o..oooooo",
+  "ooo.....o..oo..o....oooo",
+  "ooo.ooo.o......o..oooooo",
+  "ooo.....o......o..oooooo",
+  "ooooooooooo...oooooooooo",
+  "ooooooooooo...oooooooooo",
+  "ooooooooooo...oooooooooo"
+ ],
+ "decor": [
+  {
+   "nom": "tronc de l'érable rouge",
+   "cases": [
+    [
+     11,
+     2,
+     12,
+     2
+    ]
+   ],
+   "note": "son feuillage rouge sang couvre tout le nord de l'enclos : dessous, on est dans l'ombre"
+  },
+  {
+   "nom": "trône d'Aglaé",
+   "cases": [
+    [
+     11,
+     4,
+     12,
+     5
+    ]
+   ],
+   "note": "des branches, des bois de cerf et des os tressés"
+  },
+  {
+   "nom": "tables du festin",
+   "cases": [
+    [
+     8,
+     6,
+     15,
+     6
+    ],
+    [
+     8,
+     7,
+     8,
+     12
+    ],
+    [
+     15,
+     7,
+     15,
+     12
+    ]
+   ],
+   "note": "trois longues tables en U, des nappes tachées, des chandelles, des rôtis, des tourtes : qui mange s'endort ; on monte dessus, on les renverse"
+  },
+  {
+   "nom": "chaudron d'Aglaé",
+   "cases": [
+    [
+     11,
+     9,
+     12,
+     10
+    ]
+   ],
+   "note": "un gros chaudron de fer noir sur un feu"
+  },
+  {
+   "nom": "tas de feuilles",
+   "cases": [
+    [
+     3,
+     5,
+     5,
+     5
+    ],
+    [
+     3,
+     9,
+     5,
+     9
+    ],
+    [
+     4,
+     11,
+     6,
+     11
+    ],
+    [
+     18,
+     6,
+     20,
+     6
+    ],
+    [
+     18,
+     9,
+     20,
+     9
+    ]
+   ],
+   "note": "longs comme un dormeur : sous chacun, un invité qui dort en souriant ; terrain difficile"
+  },
+  {
+   "nom": "tonneau de vin",
+   "cases": [
+    [
+     3,
+     7,
+     3,
+     7
+    ]
+   ]
+  },
+  {
+   "nom": "épouvantail du potager",
+   "cases": [
+    [
+     20,
+     10,
+     20,
+     11
+    ]
+   ],
+   "note": "tordu, une tête de citrouille sous un chapeau ; il a l'air de regarder"
+  },
+  {
+   "nom": "potager aux citrouilles",
+   "cases": [
+    [
+     18,
+     11,
+     19,
+     12
+    ],
+    [
+     20,
+     12,
+     20,
+     12
+    ]
+   ],
+   "note": "de la terre noire, des citrouilles : terrain difficile"
+  },
+  {
+   "nom": "murets en ruine de l'enclos",
+   "cases": [
+    [
+     7,
+     1,
+     16,
+     1
+    ],
+    [
+     4,
+     2,
+     7,
+     2
+    ],
+    [
+     16,
+     2,
+     19,
+     2
+    ],
+    [
+     3,
+     3,
+     3,
+     4
+    ],
+    [
+     20,
+     3,
+     20,
+     4
+    ],
+    [
+     2,
+     4,
+     2,
+     13
+    ],
+    [
+     21,
+     4,
+     21,
+     13
+    ],
+    [
+     3,
+     13,
+     10,
+     13
+    ],
+    [
+     14,
+     13,
+     20,
+     13
+    ]
+   ],
+   "note": "de vieilles pierres moussues, à hauteur de hanche : on les enjambe ; abri"
+  },
+  {
+   "nom": "bois noir",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     6,
+     1
+    ],
+    [
+     17,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     3,
+     2
+    ],
+    [
+     20,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     2,
+     3
+    ],
+    [
+     21,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     1,
+     13
+    ],
+    [
+     22,
+     4,
+     23,
+     13
+    ],
+    [
+     0,
+     14,
+     10,
+     15
+    ],
+    [
+     14,
+     14,
+     23,
+     15
+    ]
+   ],
+   "note": "des arbres nus et tordus, des ronces, des lanternes de papier aux branches : terrain difficile"
+  },
+  {
+   "nom": "terre brûlée aux pieux",
+   "cases": [
+    [
+     4,
+     3,
+     7,
+     4
+    ]
+   ],
+   "note": "de la terre noire, deux pieux de fer et leurs chaînes, des traces de sabots brûlées : là attendent les montures d'Aglaé"
+  },
+  {
+   "nom": "sentier du sud",
+   "cases": [
+    [
+     11,
+     13,
+     13,
+     15
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "trône d'Aglaé",
+   "genre": "trône",
+   "case": [
+    11,
+    4
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "qui s'y assoit sans y être invité fait une sauvegarde de Sagesse difficulté 14, ou s'endort",
+   "peint": true
+  },
+  {
+   "nom": "feu du chaudron",
+   "genre": "feu",
+   "case": [
+    11,
+    9
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "sous le chaudron d'Aglaé ; éteint, la moitié de l'enclos est dans le noir",
+   "peint": true
+  },
+  {
+   "nom": "chandelles de la table du haut",
+   "genre": "torche",
+   "case": [
+    10,
+    6
+   ],
+   "peint": true
+  },
+  {
+   "nom": "chandelles du milieu",
+   "genre": "torche",
+   "case": [
+    13,
+    6
+   ],
+   "peint": true
+  },
+  {
+   "nom": "chandelles de la table de l'ouest",
+   "genre": "torche",
+   "case": [
+    8,
+    9
+   ],
+   "peint": true
+  },
+  {
+   "nom": "chandelles de la table de l'est",
+   "genre": "torche",
+   "case": [
+    15,
+    9
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lanterne de papier de l'ouest",
+   "genre": "lanterne",
+   "case": [
+    1,
+    7
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lanterne de papier de l'est",
+   "genre": "lanterne",
+   "case": [
+    22,
+    7
+   ],
+   "peint": true
+  }
+ ]
+}

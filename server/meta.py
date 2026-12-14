@@ -3,7 +3,7 @@ of the Breakers' sea in the west, two old powers that stir with what the party d
 
 The content is data/meta_terres.json: for each power, what feeds it and what calms it, and four stages (asleep 0, stirring 3, signs 6,
 waking 9, out of 10), each with its rumours, road encounters, contract twists and changed places for the GM to weave in. How awake each
-power is belongs to the table (all its campaigns share one world): <table data>/monde_meta.json, with the omens the party has seen.
+power is belongs to the world instance the table plays in (server/worlds.py; Les Terres is shared by every table): its monde_meta.json, with the omens seen.
 
 The GM moves it with an [EVEIL] line: {"feu": 1, "raison": "why"}, {"mer": -1, ...}, and {"presage": "what the party saw"} to write an
 omen in the party's list (the world map's side shows it). The players never see the numbers."""
@@ -54,8 +54,7 @@ class Meta:
     # ---- the GM's moves -------------------------------------------------------------------------------------------
     def apply(self, patch: dict, day=None) -> list[str]:
         """One [EVEIL] line. Returns notes for the GM: a stage crossed, or what could not be done."""
-        if not self.s:
-            self.load()
+        self.load()          # read again: other tables of the same world may have moved it (server/worlds.py)
         notes, top = [], self.c.get("max", 10)
         for power, info in self.c["puissances"].items():
             if power not in patch:

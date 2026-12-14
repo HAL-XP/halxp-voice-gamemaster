@@ -1,0 +1,495 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_grand_essart.jpg",
+ "sombre": false,
+ "arrivee": "route de l'ouest",
+ "description": "Grand-Essart, vu de haut, par un beau jour d'automne : le village des bûcherons, une grande clairière de terre battue, de copeaux et de sciure, fermée tout autour par la forêt rousse ; trois cabanes de rondins, sans toit sur l'image, un lit, une table et un âtre dans chacune : celle de Maître Gildas au nord, une à l'ouest, une à l'est ; devant la cabane de Gildas, la pile de bois fendu où sont clouées les feuilles des contrats ; au milieu, la scie de long, un grand tronc sur ses tréteaux, et une charrette chargée de bûches ; au sud-ouest, deux meules de charbon, des dômes de terre qui fument, et des sacs de charbon ; trois piles de grumes, au nord-est, à l'est et au sud ; la route arrive à l'ouest ; à l'est, un sentier part dans la Vieille-Chasse, à côté du haut poteau sculpté du Pacte, noué de rubans rouges.",
+ "zones": {
+  "route de l'ouest": [
+   1,
+   10
+  ],
+  "pile aux contrats": [
+   12,
+   6
+  ],
+  "cabane de Gildas": [
+   12,
+   3
+  ],
+  "milieu du village": [
+   11,
+   8
+  ],
+  "scie de long": [
+   14,
+   10
+  ],
+  "meules de charbon": [
+   6,
+   13
+  ],
+  "cabane de l'ouest": [
+   4,
+   8
+  ],
+  "cabane de l'est": [
+   20,
+   11
+  ],
+  "grumes": [
+   15,
+   7
+  ],
+  "sentier de la Vieille-Chasse": [
+   22,
+   6
+  ],
+  "poteau du Pacte": [
+   20,
+   5
+  ]
+ },
+ "grille": [
+  "oooooooooooooooooooooooo",
+  "oooo.....######......ooo",
+  "ooo......#o..o#.oooo.ooo",
+  "ooo......#o...#.......oo",
+  "ooo...o..###.##.....oooo",
+  "oo.......ooo....ooo...oo",
+  "oo#####..ooo....ooo.....",
+  "oo#o..................oo",
+  "oo#o.o#...............oo",
+  "oo#####.....ooooo.######",
+  "........oo........#o.oo#",
+  "......................o#",
+  "oooooo.........ooo######",
+  "oooooo.ooo.....ooo.....o",
+  "ooo....ooo...........ooo",
+  "oooooooooooooooooooooooo"
+ ],
+ "decor": [
+  {
+   "nom": "murs des cabanes",
+   "cases": [
+    [
+     9,
+     1,
+     14,
+     1
+    ],
+    [
+     9,
+     2,
+     9,
+     3
+    ],
+    [
+     14,
+     2,
+     14,
+     3
+    ],
+    [
+     9,
+     4,
+     11,
+     4
+    ],
+    [
+     13,
+     4,
+     14,
+     4
+    ],
+    [
+     2,
+     6,
+     6,
+     6
+    ],
+    [
+     2,
+     7,
+     2,
+     8
+    ],
+    [
+     6,
+     8,
+     6,
+     8
+    ],
+    [
+     2,
+     9,
+     6,
+     9
+    ],
+    [
+     18,
+     9,
+     23,
+     9
+    ],
+    [
+     18,
+     10,
+     18,
+     10
+    ],
+    [
+     23,
+     10,
+     23,
+     11
+    ],
+    [
+     18,
+     12,
+     23,
+     12
+    ]
+   ],
+   "note": "des rondins ; sans toit sur l'image"
+  },
+  {
+   "nom": "meubles des cabanes",
+   "cases": [
+    [
+     10,
+     2,
+     10,
+     3
+    ],
+    [
+     13,
+     2,
+     13,
+     2
+    ],
+    [
+     3,
+     7,
+     3,
+     8
+    ],
+    [
+     5,
+     8,
+     5,
+     8
+    ],
+    [
+     19,
+     10,
+     19,
+     10
+    ],
+    [
+     21,
+     10,
+     22,
+     10
+    ],
+    [
+     22,
+     11,
+     22,
+     11
+    ]
+   ],
+   "note": "un lit, une table, un âtre de pierre"
+  },
+  {
+   "nom": "pile aux contrats",
+   "cases": [
+    [
+     9,
+     5,
+     11,
+     6
+    ]
+   ],
+   "note": "du bois fendu, bien rangé ; des feuilles clouées dessus : les contrats de Maître Gildas ; on y grimpe"
+  },
+  {
+   "nom": "piles de grumes",
+   "cases": [
+    [
+     16,
+     2,
+     19,
+     2
+    ],
+    [
+     16,
+     5,
+     18,
+     6
+    ],
+    [
+     15,
+     12,
+     17,
+     13
+    ]
+   ],
+   "note": "de longs troncs empilés : on y grimpe ; abri ; les coins ôtés, ils roulent"
+  },
+  {
+   "nom": "scie de long",
+   "cases": [
+    [
+     12,
+     9,
+     16,
+     9
+    ]
+   ],
+   "note": "un grand tronc sur ses tréteaux et la scie à deux hommes : on monte dessus, on passe dessous à quatre pattes"
+  },
+  {
+   "nom": "charrette de bûches",
+   "cases": [
+    [
+     8,
+     10,
+     9,
+     10
+    ]
+   ]
+  },
+  {
+   "nom": "meules de charbon",
+   "cases": [
+    [
+     4,
+     12,
+     5,
+     13
+    ],
+    [
+     7,
+     13,
+     8,
+     14
+    ]
+   ],
+   "note": "des dômes de terre et de mottes qui fument : brûlants ; crevés, ils crachent des braises"
+  },
+  {
+   "nom": "sacs de charbon",
+   "cases": [
+    [
+     3,
+     12,
+     3,
+     13
+    ],
+    [
+     9,
+     13,
+     9,
+     14
+    ]
+   ]
+  },
+  {
+   "nom": "souche",
+   "cases": [
+    [
+     6,
+     4,
+     6,
+     4
+    ]
+   ]
+  },
+  {
+   "nom": "poteau du Pacte",
+   "cases": [
+    [
+     20,
+     4,
+     20,
+     4
+    ]
+   ],
+   "note": "un haut poteau sculpté, noué de rubans rouges : au-delà, c'est la Vieille-Chasse, et le Pacte du Chêne"
+  },
+  {
+   "nom": "lisière de la forêt",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     3,
+     1
+    ],
+    [
+     21,
+     1,
+     23,
+     2
+    ],
+    [
+     0,
+     2,
+     2,
+     4
+    ],
+    [
+     22,
+     3,
+     23,
+     3
+    ],
+    [
+     21,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     1,
+     9
+    ],
+    [
+     22,
+     5,
+     23,
+     5
+    ],
+    [
+     22,
+     7,
+     23,
+     8
+    ],
+    [
+     0,
+     12,
+     2,
+     14
+    ],
+    [
+     23,
+     13,
+     23,
+     13
+    ],
+    [
+     21,
+     14,
+     23,
+     14
+    ],
+    [
+     0,
+     15,
+     23,
+     15
+    ]
+   ],
+   "note": "de grands chênes et des hêtres roux : terrain difficile ; on s'y cache"
+  },
+  {
+   "nom": "route de l'ouest",
+   "cases": [
+    [
+     0,
+     10,
+     7,
+     11
+    ]
+   ],
+   "note": "des ornières de chariots"
+  },
+  {
+   "nom": "sentier de la Vieille-Chasse",
+   "cases": [
+    [
+     19,
+     6,
+     23,
+     6
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de la cabane de Gildas",
+   "genre": "porte",
+   "case": [
+    12,
+    4
+   ]
+  },
+  {
+   "nom": "porte de la cabane de l'ouest",
+   "genre": "porte",
+   "case": [
+    6,
+    7
+   ]
+  },
+  {
+   "nom": "porte de la cabane de l'est",
+   "genre": "porte",
+   "case": [
+    18,
+    11
+   ]
+  },
+  {
+   "nom": "pile aux contrats",
+   "genre": "tas de bois",
+   "case": [
+    9,
+    5
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "note": "Maître Gildas y cloue ses contrats : on décroche la feuille pour le prendre",
+   "peint": true
+  },
+  {
+   "nom": "charrette de bûches",
+   "genre": "charrette",
+   "case": [
+    8,
+    10
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "chargée ; ses brancards à terre",
+   "peint": true
+  },
+  {
+   "nom": "coffre de Maître Gildas",
+   "genre": "coffre",
+   "case": [
+    11,
+    2
+   ],
+   "etat": "verrouillé",
+   "note": "la caisse des bûcherons : l'or des contrats, et le vieux parchemin du Pacte du Chêne",
+   "variante": ""
+  }
+ ]
+}

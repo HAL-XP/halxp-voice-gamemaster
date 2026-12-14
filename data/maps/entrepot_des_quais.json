@@ -1,0 +1,365 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_entrepot_des_quais.jpg",
+ "sombre": true,
+ "arrivee": "quai",
+ "description": "L'entrepôt des quais, à Port-Lumineux, vu de haut sans son toit, la nuit, à la lueur de quelques lanternes à huile : au sud, l'eau noire du port et le quai de pierre, deux bittes d'amarrage ; la grande porte de l'entrepôt s'ouvre au milieu du mur du sud ; dedans, une grande salle au vieux plancher, trois hautes piles de caisses de toutes tailles et deux allées entre elles, de la paille partout, des trous de rats au pied des murs ; à l'est, de gros ballots de drap serrés dans de la toile, et d'autres caisses ; près du mur du sud, des tonneaux et, au milieu, le palan de bois, sa chaîne et son crochet ; au nord-est, le bureau du contremaître, sa table, ses registres, son poêle de fonte, sa porte à l'ouest.",
+ "zones": {
+  "quai": [
+   10,
+   13
+  ],
+  "porte du quai": [
+   10,
+   12
+  ],
+  "allée du milieu": [
+   10,
+   6
+  ],
+  "allée de l'ouest": [
+   5,
+   5
+  ],
+  "allée de l'est": [
+   15,
+   5
+  ],
+  "palan": [
+   12,
+   10
+  ],
+  "bureau du contremaître": [
+   19,
+   3
+  ],
+  "ballots de drap": [
+   18,
+   8
+  ],
+  "fond de l'entrepôt": [
+   10,
+   2
+  ],
+  "tonneaux": [
+   6,
+   11
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "##ooo..ooo..ooo..#o.ooo#",
+  "##ooo..ooo..ooo..#o....#",
+  "##ooo..ooo..ooo......oo#",
+  "##ooo..ooo..ooo..#######",
+  "##ooo..ooo..ooo.......##",
+  "##ooo..ooo..ooo.oooooo##",
+  "##....................##",
+  "##...........oo.......##",
+  "##oo.ooo.....oooo.oooo##",
+  "##oo..............oooo##",
+  "########....############",
+  ".....o...........o......",
+  "~~~~~~~~~~~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~"
+ ],
+ "decor": [
+  {
+   "nom": "murs de l'entrepôt",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     1,
+     12
+    ],
+    [
+     2,
+     12,
+     7,
+     12
+    ],
+    [
+     12,
+     12,
+     23,
+     12
+    ],
+    [
+     17,
+     2,
+     17,
+     3
+    ],
+    [
+     17,
+     5,
+     23,
+     5
+    ],
+    [
+     23,
+     2,
+     23,
+     4
+    ],
+    [
+     22,
+     6,
+     23,
+     11
+    ]
+   ],
+   "note": "de la pierre ; sans toit sur l'image ; des trous de rats au pied"
+  },
+  {
+   "nom": "piles de caisses",
+   "cases": [
+    [
+     2,
+     2,
+     4,
+     7
+    ],
+    [
+     7,
+     2,
+     9,
+     7
+    ],
+    [
+     12,
+     2,
+     14,
+     7
+    ],
+    [
+     2,
+     10,
+     3,
+     11
+    ],
+    [
+     18,
+     10,
+     21,
+     11
+    ]
+   ],
+   "note": "hautes de deux mètres : on y grimpe, elles cachent tout ; l'une d'elles n'est peut-être pas une caisse"
+  },
+  {
+   "nom": "ballots de drap",
+   "cases": [
+    [
+     16,
+     7,
+     21,
+     7
+    ]
+   ],
+   "note": "du drap serré dans de la toile : on monte dessus, on s'y enfonce"
+  },
+  {
+   "nom": "tonneaux",
+   "cases": [
+    [
+     5,
+     10,
+     7,
+     10
+    ],
+    [
+     15,
+     10,
+     16,
+     10
+    ]
+   ],
+   "note": "de l'huile de lampe : ça brûle"
+  },
+  {
+   "nom": "palan",
+   "cases": [
+    [
+     13,
+     9,
+     14,
+     10
+    ]
+   ],
+   "note": "un treuil de bois, une chaîne, un crochet : il lève une caisse, et la lâche"
+  },
+  {
+   "nom": "meubles du bureau",
+   "cases": [
+    [
+     18,
+     2,
+     18,
+     3
+    ],
+    [
+     20,
+     2,
+     22,
+     2
+    ],
+    [
+     21,
+     4,
+     22,
+     4
+    ]
+   ],
+   "note": "une table, des registres, un poêle de fonte"
+  },
+  {
+   "nom": "bittes d'amarrage",
+   "cases": [
+    [
+     5,
+     13,
+     5,
+     13
+    ],
+    [
+     17,
+     13,
+     17,
+     13
+    ]
+   ]
+  },
+  {
+   "nom": "quai",
+   "cases": [
+    [
+     0,
+     13,
+     23,
+     13
+    ]
+   ],
+   "note": "de grosses pierres mouillées"
+  },
+  {
+   "nom": "eau du port",
+   "cases": [
+    [
+     0,
+     14,
+     23,
+     15
+    ]
+   ],
+   "note": "noire et froide, quatre mètres de fond"
+  },
+  {
+   "nom": "allées",
+   "cases": [
+    [
+     5,
+     2,
+     6,
+     9
+    ],
+    [
+     10,
+     2,
+     11,
+     9
+    ],
+    [
+     15,
+     2,
+     16,
+     6
+    ]
+   ],
+   "note": "de la paille par terre"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "grande porte du quai",
+   "genre": "porte",
+   "case": [
+    8,
+    12
+   ],
+   "etat": "ouverte",
+   "taille": [
+    4,
+    1
+   ],
+   "note": "deux vantaux et une rampe de planches ; fermée, on entend tout de même gratter dedans"
+  },
+  {
+   "nom": "porte du bureau",
+   "genre": "porte",
+   "case": [
+    17,
+    4
+   ]
+  },
+  {
+   "nom": "lanterne de l'allée de l'ouest",
+   "genre": "lanterne",
+   "case": [
+    5,
+    8
+   ],
+   "note": "pendue à une poutre",
+   "peint": true
+  },
+  {
+   "nom": "lanterne de l'allée du milieu",
+   "genre": "lanterne",
+   "case": [
+    10,
+    8
+   ],
+   "note": "pendue à une poutre",
+   "peint": true
+  },
+  {
+   "nom": "lanterne des ballots",
+   "genre": "lanterne",
+   "case": [
+    19,
+    6
+   ],
+   "note": "pendue à une poutre",
+   "peint": true
+  },
+  {
+   "nom": "registre du contremaître",
+   "genre": "livre",
+   "case": [
+    19,
+    2
+   ],
+   "note": "les arrivages du mois : une caisse de draps que personne n'a commandée, entrée il y a neuf jours"
+  },
+  {
+   "nom": "coffre du contremaître",
+   "genre": "coffre",
+   "case": [
+    22,
+    3
+   ],
+   "etat": "verrouillé",
+   "note": "la paie des débardeurs : une soixantaine de pièces d'argent",
+   "variante": "b"
+  }
+ ]
+}

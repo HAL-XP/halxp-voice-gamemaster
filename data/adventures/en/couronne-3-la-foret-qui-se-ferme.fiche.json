@@ -1,0 +1,21 @@
+{
+ "accroche": "The queen sleeps, the forest is closing, and someone is knitting at its edge.",
+ "resume": "Third chapter of \"The Crown of Aubry.\" To wake the Grey Queen, you need a leaf of the King Oak, given with a willing heart. But Oldchase is closing its paths: the hounds refuse to go in, a charcoal burners' farm was swallowed in a single night, and at the heart of the woods the old oak is losing its leaves. A tall lady veiled in black, seen knitting at the forest's edge, knows why.",
+ "duree": "One or two sessions of an hour and a half",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  5,
+  6
+ ],
+ "ambiance": [
+  "Enchanted forest",
+  "Witch",
+  "Rescue",
+  "Campaign"
+ ],
+ "image": "aventure_couronne-3-la-foret-qui-se-ferme.jpg",
+ "cadrage": "50% 50%"
+}

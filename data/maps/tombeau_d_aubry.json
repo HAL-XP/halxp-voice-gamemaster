@@ -1,0 +1,254 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_tombeau_d_aubry.jpg",
+ "sombre": true,
+ "arrivee": "entrée",
+ "description": "Le tombeau d'Aubry le Premier, vu de haut, sous sa coupole, à la lueur d'or d'une seule vieille lampe : une salle ronde dans le roc, dont on voit les assises de pierre tout autour ; le sol de pierre pâle est gravé d'une grande feuille de chêne et de ses nervures ; au milieu, sur une marche ronde, le long tombeau de pierre, un roi barbu couché sur le couvercle, un cor de chasse dans les mains ; à sa tête, au nord, un coussin de velours rouge sombre, vide, et une petite lampe de bronze à la flamme orange ; au pied du tombeau, au sud, un grand chevalier de pierre, un genou à terre ; au nord-est, de grosses racines de chêne crèvent la voûte et rampent sur le sol ; trois niches dans le mur rond, au nord, à l'est et au sud ; à l'ouest, l'arche de l'entrée, et juste après elle une dalle gravée d'une bouche ouverte, noircie en rond.",
+ "zones": {
+  "entrée": [
+   3,
+   8
+  ],
+  "devant le tombeau": [
+   10,
+   10
+  ],
+  "tête du tombeau": [
+   11,
+   5
+  ],
+  "racines du Chêne": [
+   17,
+   4
+  ],
+  "niche du nord": [
+   11,
+   1
+  ],
+  "niche de l'est": [
+   20,
+   8
+  ],
+  "niche du sud": [
+   11,
+   14
+  ]
+ },
+ "grille": [
+  "########################",
+  "###########..###########",
+  "##########.....#########",
+  "#######........oo#######",
+  "######.........ooo######",
+  "#####..........oooo#####",
+  "#####...........ooo.####",
+  "###........oo....o...###",
+  "###........oo..........#",
+  "###........oo.......####",
+  "#####...............####",
+  "######.............#####",
+  "#######..........#######",
+  "#########......#########",
+  "###########..###########",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "marche ronde du tombeau",
+   "cases": [
+    [
+     9,
+     6,
+     14,
+     10
+    ]
+   ],
+   "note": "une marche plus haut que le sol"
+  },
+  {
+   "nom": "racines du Chêne-Roi",
+   "cases": [
+    [
+     15,
+     3,
+     18,
+     6
+    ],
+    [
+     17,
+     7,
+     17,
+     7
+    ]
+   ],
+   "note": "terrain difficile ; elles viennent de très loin sous la terre"
+  },
+  {
+   "nom": "arche de l'entrée",
+   "cases": [
+    [
+     3,
+     7,
+     4,
+     9
+    ]
+   ],
+   "note": "elle vient de la Crypte des Rois"
+  },
+  {
+   "nom": "dalle gravée d'une bouche ouverte",
+   "cases": [
+    [
+     5,
+     7,
+     6,
+     8
+    ]
+   ],
+   "note": "noircie en rond ; des mots usés autour : « Sur moi, dis vrai. »"
+  },
+  {
+   "nom": "niche du nord",
+   "cases": [
+    [
+     11,
+     1,
+     12,
+     1
+    ]
+   ],
+   "note": "la niche du courage"
+  },
+  {
+   "nom": "niche de l'est",
+   "cases": [
+    [
+     20,
+     7,
+     20,
+     8
+    ]
+   ],
+   "note": "la niche de la vérité"
+  },
+  {
+   "nom": "niche du sud",
+   "cases": [
+    [
+     11,
+     14,
+     12,
+     14
+    ]
+   ],
+   "note": "la niche de la pitié"
+  },
+  {
+   "nom": "sol gravé d'une feuille de chêne",
+   "cases": [
+    [
+     7,
+     3,
+     16,
+     12
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "tombeau d'Aubry le Premier",
+   "genre": "tombeau",
+   "case": [
+    11,
+    7
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "note": "un roi barbu couché, un cor de chasse dans les mains",
+   "peint": true
+  },
+  {
+   "nom": "le Gardien d'Aubry",
+   "genre": "statue",
+   "case": [
+    11,
+    11
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "le chevalier de pierre, un genou à terre ; c'est le golem de pierre",
+   "peint": true
+  },
+  {
+   "nom": "lampe de Gris-Fer",
+   "genre": "lanterne",
+   "case": [
+    11,
+    6
+   ],
+   "note": "allumée au feu d'Ardéon, il y a quatre cents ans",
+   "peint": true
+  },
+  {
+   "nom": "coussin de la couronne",
+   "genre": "sac",
+   "case": [
+    12,
+    6
+   ],
+   "note": "un coussin de velours, vide",
+   "peint": true
+  },
+  {
+   "nom": "brasero du nord",
+   "genre": "brasier",
+   "case": [
+    12,
+    1
+   ],
+   "etat": "éteint",
+   "note": "froid ; l'épreuve du courage l'allume"
+  },
+  {
+   "nom": "brasero du sud",
+   "genre": "brasier",
+   "case": [
+    12,
+    14
+   ]
+  },
+  {
+   "nom": "porte secrète du boyau",
+   "genre": "porte secrète",
+   "case": [
+    21,
+    8
+   ],
+   "note": "au fond de la niche de l'est ; l'épreuve de la vérité la montre"
+  },
+  {
+   "nom": "dalle du parjure",
+   "genre": "statue de feu",
+   "case": [
+    5,
+    7
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "le Gardien souffle le feu sur qui s'y tient et ment, ou sur qui vole",
+   "source": [
+    11,
+    11
+   ],
+   "manuel": true
+  }
+ ]
+}

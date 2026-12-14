@@ -1,0 +1,20 @@
+{
+ "accroche": "Une horde sort des Terres Sèches. Un petit château, un pont de pierre, une nuit et une aube à tenir.",
+ "resume": "Fort-Gué garde le seul pont de pierre de la basse Sauvelle, avec vingt-quatre soldats et une castellane qui ne recule pas. La Horde des Cendres campe de l'autre côté : des hobgobelins, des ogres, un géant et une vouivre. L'armée de la reine est à deux jours, les renforts du baron sont en retard, et les héros portent une lettre de la reine qui leur donne le droit de parler en son nom.",
+ "duree": "Une soirée de deux heures et demie à trois heures",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  7,
+  8
+ ],
+ "ambiance": [
+  "Siège",
+  "Missions de nuit",
+  "Choix moral",
+  "Combat final épique"
+ ],
+ "image": "aventure_unique-siege-de-fort-gue.jpg"
+}

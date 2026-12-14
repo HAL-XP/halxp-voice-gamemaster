@@ -1,0 +1,543 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_chateau_de_rochebise.jpg",
+ "sombre": false,
+ "arrivee": "cour du château",
+ "description": "Le château de Rochebise, vu de haut, sous la neige, par un jour gris d'hiver : un petit château de montagne ; au sud, hors les murs, la pente enneigée, la route tassée qui monte à la porte, de gros rochers à demi enfouis ; en travers de l'image, la courtine du sud, son chemin de ronde et ses créneaux, et au milieu le passage de la grande porte ; derrière, la cour pavée sous la neige sale, pleine des affaires du village réfugié : trois charrettes chargées, des ballots, des couvertures, un feu de camp, et dans les deux angles du sud les escaliers de pierre du chemin de ronde ; au nord-ouest, la grande salle de Sire Bertrand, son plancher, sa longue table, son âtre allumé ; au nord-est, le rez-de-chaussée du donjon carré, ses dalles, son escalier à vis, ses râteliers d'armes ; entre les deux, un recoin de la cour, le puits et le tas de bûches.",
+ "zones": {
+  "cour du château": [
+   12,
+   8
+  ],
+  "passage de la porte": [
+   11,
+   10
+  ],
+  "devant la porte": [
+   12,
+   13
+  ],
+  "chemin de ronde ouest": [
+   5,
+   10
+  ],
+  "chemin de ronde est": [
+   18,
+   10
+  ],
+  "escalier de l'ouest": [
+   3,
+   9
+  ],
+  "escalier de l'est": [
+   20,
+   9
+  ],
+  "grande salle": [
+   2,
+   3
+  ],
+  "donjon": [
+   18,
+   3
+  ],
+  "puits": [
+   9,
+   3
+  ],
+  "pente enneigée": [
+   6,
+   13
+  ]
+ },
+ "grille": [
+  "########################",
+  "#......#....ooo#.o...oo#",
+  "#o.ooo.#..o...o#....ooo#",
+  "#o.ooo.#.......#.....o.#",
+  "#o.....#.......#......o#",
+  "###.####ooo...o#####.###",
+  "#o#...oo..o..o.oo....#o#",
+  "#o#oo...o........oo..#o#",
+  "#o#.................o#o#",
+  "#oooo.o.oo....oooo.oooo#",
+  "#ooooooooo#..#ooooooooo#",
+  "#ooooooooo#..#ooooooooo#",
+  "................o.......",
+  "...oo.............oo....",
+  ".......o..........oo....",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "piles de la grande porte",
+   "cases": [
+    [
+     10,
+     10,
+     10,
+     11
+    ],
+    [
+     13,
+     10,
+     13,
+     11
+    ]
+   ],
+   "note": "la porte des nains tient entre elles"
+  },
+  {
+   "nom": "courtines et murs du château",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     11
+    ],
+    [
+     23,
+     1,
+     23,
+     11
+    ],
+    [
+     7,
+     1,
+     7,
+     4
+    ],
+    [
+     15,
+     1,
+     15,
+     4
+    ],
+    [
+     0,
+     5,
+     2,
+     5
+    ],
+    [
+     4,
+     5,
+     7,
+     5
+    ],
+    [
+     15,
+     5,
+     19,
+     5
+    ],
+    [
+     21,
+     5,
+     22,
+     5
+    ],
+    [
+     2,
+     6,
+     2,
+     8
+    ],
+    [
+     21,
+     6,
+     21,
+     8
+    ]
+   ],
+   "note": "de la pierre grise de Rochebise, épaisse d'un mètre et demi"
+  },
+  {
+   "nom": "escaliers du chemin de ronde",
+   "cases": [
+    [
+     2,
+     9,
+     4,
+     9
+    ],
+    [
+     19,
+     9,
+     21,
+     9
+    ]
+   ],
+   "note": "terrain difficile ; on monte par là sur la courtine"
+  },
+  {
+   "nom": "chemin de ronde",
+   "cases": [
+    [
+     1,
+     6,
+     1,
+     9
+    ],
+    [
+     22,
+     6,
+     22,
+     9
+    ],
+    [
+     1,
+     10,
+     9,
+     10
+    ],
+    [
+     14,
+     10,
+     22,
+     10
+    ]
+   ],
+   "note": "à trois mètres au-dessus de la cour, on y monte par les escaliers des angles : terrain surélevé, abri à moitié derrière les créneaux"
+  },
+  {
+   "nom": "créneaux de la courtine",
+   "cases": [
+    [
+     1,
+     11,
+     9,
+     11
+    ],
+    [
+     14,
+     11,
+     22,
+     11
+    ]
+   ],
+   "note": "on voit et on tire par-dessus ; six mètres de chute côté pente ; un géant les atteint en levant le bras"
+  },
+  {
+   "nom": "âtre et bûches de la grande salle",
+   "cases": [
+    [
+     1,
+     2,
+     1,
+     4
+    ]
+   ],
+   "note": "un grand feu"
+  },
+  {
+   "nom": "table de la grande salle",
+   "cases": [
+    [
+     3,
+     2,
+     5,
+     3
+    ]
+   ],
+   "note": "longue, entre deux bancs : on monte dessus"
+  },
+  {
+   "nom": "puits de la cour",
+   "cases": [
+    [
+     10,
+     2,
+     10,
+     2
+    ]
+   ],
+   "note": "sa margelle ronde"
+  },
+  {
+   "nom": "tonneau et tas de bûches",
+   "cases": [
+    [
+     12,
+     1,
+     14,
+     1
+    ],
+    [
+     14,
+     2,
+     14,
+     2
+    ]
+   ],
+   "note": "abri"
+  },
+  {
+   "nom": "escalier à vis du donjon",
+   "cases": [
+    [
+     21,
+     1,
+     22,
+     1
+    ],
+    [
+     20,
+     2,
+     22,
+     2
+    ],
+    [
+     21,
+     3,
+     21,
+     3
+    ]
+   ],
+   "note": "il monte aux étages : terrain difficile"
+  },
+  {
+   "nom": "râteliers d'armes",
+   "cases": [
+    [
+     17,
+     1,
+     17,
+     1
+    ],
+    [
+     22,
+     4,
+     22,
+     4
+    ]
+   ],
+   "note": "des lances, des arbalètes, des carreaux"
+  },
+  {
+   "nom": "charrettes des réfugiés",
+   "cases": [
+    [
+     9,
+     5,
+     10,
+     5
+    ],
+    [
+     10,
+     6,
+     10,
+     6
+    ],
+    [
+     3,
+     7,
+     4,
+     7
+    ],
+    [
+     17,
+     7,
+     18,
+     7
+    ]
+   ],
+   "note": "chargées de sacs et de couvertures : abri ; à plusieurs, on en pousse une en travers de la porte"
+  },
+  {
+   "nom": "ballots et couvertures des réfugiés",
+   "cases": [
+    [
+     8,
+     5,
+     8,
+     5
+    ],
+    [
+     14,
+     5,
+     14,
+     5
+    ],
+    [
+     6,
+     6,
+     7,
+     6
+    ],
+    [
+     13,
+     6,
+     13,
+     6
+    ],
+    [
+     15,
+     6,
+     16,
+     6
+    ],
+    [
+     6,
+     9,
+     6,
+     9
+    ],
+    [
+     8,
+     9,
+     9,
+     9
+    ],
+    [
+     14,
+     9,
+     17,
+     9
+    ],
+    [
+     20,
+     8,
+     20,
+     8
+    ]
+   ],
+   "note": "terrain difficile ; les gens du village s'y serrent"
+  },
+  {
+   "nom": "feu de camp de la cour",
+   "cases": [
+    [
+     8,
+     7,
+     8,
+     7
+    ]
+   ]
+  },
+  {
+   "nom": "rochers de la pente",
+   "cases": [
+    [
+     16,
+     12,
+     16,
+     12
+    ],
+    [
+     3,
+     13,
+     4,
+     13
+    ],
+    [
+     18,
+     13,
+     19,
+     14
+    ],
+    [
+     7,
+     14,
+     7,
+     14
+    ]
+   ],
+   "note": "à demi enfouis dans la neige : abri ; un géant en arrache un pour le lancer"
+  },
+  {
+   "nom": "route du château",
+   "cases": [
+    [
+     10,
+     12,
+     13,
+     15
+    ]
+   ],
+   "note": "de la neige tassée"
+  },
+  {
+   "nom": "pente enneigée",
+   "cases": [
+    [
+     0,
+     12,
+     23,
+     15
+    ]
+   ],
+   "note": "de la neige profonde"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "grande porte des nains",
+   "genre": "grille",
+   "case": [
+    11,
+    11
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "forgée par les nains de Gris-Fer, du fer noir aux runes d'argent : les géants la veulent entière, ils ne la briseront pas ; fermée, elle tient"
+  },
+  {
+   "nom": "porte de la grande salle",
+   "genre": "porte",
+   "case": [
+    3,
+    5
+   ]
+  },
+  {
+   "nom": "porte du donjon",
+   "genre": "porte",
+   "case": [
+    20,
+    5
+   ],
+   "note": "bardée de fer ; derrière, les femmes et les enfants du village"
+  },
+  {
+   "nom": "puits de la cour",
+   "genre": "puits",
+   "case": [
+    10,
+    2
+   ],
+   "note": "quinze mètres ; l'eau n'y gèle pas",
+   "peint": true
+  },
+  {
+   "nom": "feu de camp de la cour",
+   "genre": "feu",
+   "case": [
+    8,
+    7
+   ],
+   "note": "le feu des réfugiés, une marmite dessus",
+   "peint": true
+  },
+  {
+   "nom": "râtelier du donjon",
+   "genre": "râtelier",
+   "case": [
+    17,
+    1
+   ],
+   "note": "six arbalètes lourdes et leurs carreaux, quatre lances",
+   "peint": true
+  }
+ ]
+}

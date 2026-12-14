@@ -1,0 +1,519 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_route_cendres.jpg",
+ "sombre": false,
+ "arrivee": "piste de l'ouest",
+ "description": "La piste des cendres, vue de haut, sous un ciel de cendre, dans un jour rouge et gris : une piste de cendre pâle et tassée traverse toute l'image d'ouest en est, balisée de poteaux calcinés, noirs et penchés ; une fissure rougeoyante de lave, aux lèvres de roche brûlée, coupe toute l'image du nord au sud en passant par la piste, large au nord, étroite au sud où on l'enjambe ; sur la piste, juste à l'ouest de la fissure, le chariot d'un marchand de verre couché sur le flanc, une roue brisée, sa bâche brûlée, des caisses éventrées, et des tessons de verre bleu, vert et ambre répandus sur la cendre ; de gros blocs de basalte noir et des rochers plus petits des deux côtés de la piste, des tas de roche noire aux quatre coins ; des fumerolles, des taches de soufre jaune.",
+ "vide_m": 6,
+ "zones": {
+  "piste de l'ouest": [
+   1,
+   7
+  ],
+  "piste de l'est": [
+   22,
+   7
+  ],
+  "devant le chariot": [
+   8,
+   6
+  ],
+  "entre le chariot et la fissure": [
+   13,
+   7
+  ],
+  "est de la fissure": [
+   16,
+   7
+  ],
+  "passage du sud": [
+   12,
+   14
+  ],
+  "blocs du nord": [
+   10,
+   3
+  ],
+  "bloc du sud-ouest": [
+   5,
+   10
+  ]
+ },
+ "grille": [
+  "###o............xx..o###",
+  "#ooo...........ox...oo##",
+  "#ooo..o.##.....ox....oo#",
+  "oo......##.....ox......o",
+  "....o..........xx.......",
+  "...............x...oo...",
+  "..........ooo..x........",
+  "........ooooo.xx........",
+  ".........oooo.x.........",
+  "...........oo.x.........",
+  ".o.##........xx......o..",
+  "...##...o...xx..........",
+  "............x.....##....",
+  "#oo...##.o..o.....##.o##",
+  "##oooo##...oo......oo###",
+  "###oo......o.......oo###"
+ ],
+ "decor": [
+  {
+   "nom": "chariot du verrier",
+   "cases": [
+    [
+     10,
+     6,
+     12,
+     7
+    ]
+   ],
+   "note": "couché sur le flanc, une roue brisée, sa bâche brûlée : on y grimpe, on s'abrite derrière"
+  },
+  {
+   "nom": "caisses de verrerie",
+   "cases": [
+    [
+     8,
+     7,
+     9,
+     7
+    ],
+    [
+     9,
+     8,
+     9,
+     8
+    ]
+   ],
+   "note": "éventrées, de la paille et du verre ; abri bas"
+  },
+  {
+   "nom": "tessons de verre, une seule nappe au sud du chariot",
+   "cases": [
+    [
+     10,
+     8,
+     12,
+     8
+    ],
+    [
+     11,
+     9,
+     12,
+     9
+    ]
+   ],
+   "note": "du verre bleu, vert et ambre sur la cendre : terrain difficile ; qui y tombe se coupe"
+  },
+  {
+   "nom": "passage étroit de la fissure, un seul, au sud",
+   "cases": [
+    [
+     12,
+     13,
+     12,
+     14
+    ],
+    [
+     11,
+     14,
+     11,
+     15
+    ]
+   ],
+   "note": "là, elle n'a plus qu'un pas de large et la lave est loin : on l'enjambe (terrain difficile)"
+  },
+  {
+   "nom": "lèvres de roche brûlée",
+   "cases": [
+    [
+     15,
+     1,
+     15,
+     3
+    ]
+   ],
+   "note": "terrain difficile ; la chaleur de la fissure y cuit le visage"
+  },
+  {
+   "nom": "rochers noirs",
+   "cases": [
+    [
+     3,
+     0,
+     3,
+     0
+    ],
+    [
+     1,
+     1,
+     3,
+     2
+    ],
+    [
+     0,
+     3,
+     1,
+     3
+    ],
+    [
+     6,
+     2,
+     6,
+     2
+    ],
+    [
+     4,
+     4,
+     4,
+     4
+    ],
+    [
+     20,
+     0,
+     20,
+     1
+    ],
+    [
+     21,
+     1,
+     21,
+     2
+    ],
+    [
+     22,
+     2,
+     22,
+     2
+    ],
+    [
+     23,
+     3,
+     23,
+     3
+    ],
+    [
+     19,
+     5,
+     20,
+     5
+    ],
+    [
+     1,
+     10,
+     1,
+     10
+    ],
+    [
+     21,
+     10,
+     21,
+     10
+    ],
+    [
+     8,
+     11,
+     8,
+     11
+    ],
+    [
+     1,
+     13,
+     2,
+     13
+    ],
+    [
+     2,
+     14,
+     5,
+     14
+    ],
+    [
+     3,
+     15,
+     4,
+     15
+    ],
+    [
+     9,
+     13,
+     9,
+     13
+    ],
+    [
+     21,
+     13,
+     21,
+     13
+    ],
+    [
+     19,
+     14,
+     20,
+     15
+    ]
+   ],
+   "note": "on y grimpe : terrain difficile ; abri"
+  },
+  {
+   "nom": "blocs de basalte",
+   "cases": [
+    [
+     0,
+     0,
+     2,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     2
+    ],
+    [
+     21,
+     0,
+     23,
+     0
+    ],
+    [
+     22,
+     1,
+     23,
+     1
+    ],
+    [
+     23,
+     2,
+     23,
+     2
+    ],
+    [
+     8,
+     2,
+     9,
+     3
+    ],
+    [
+     3,
+     10,
+     4,
+     11
+    ],
+    [
+     18,
+     12,
+     19,
+     13
+    ],
+    [
+     6,
+     13,
+     7,
+     14
+    ],
+    [
+     0,
+     13,
+     0,
+     13
+    ],
+    [
+     0,
+     14,
+     1,
+     14
+    ],
+    [
+     0,
+     15,
+     2,
+     15
+    ],
+    [
+     22,
+     13,
+     23,
+     13
+    ],
+    [
+     21,
+     14,
+     23,
+     15
+    ]
+   ],
+   "note": "hauts de deux mètres : on ne voit pas au travers, on se cache derrière"
+  },
+  {
+   "nom": "fissure de lave, une seule, du nord au sud",
+   "cases": [
+    [
+     16,
+     0,
+     17,
+     0
+    ],
+    [
+     16,
+     1,
+     16,
+     4
+    ],
+    [
+     15,
+     4,
+     15,
+     7
+    ],
+    [
+     14,
+     7,
+     14,
+     10
+    ],
+    [
+     13,
+     10,
+     13,
+     11
+    ],
+    [
+     12,
+     11,
+     12,
+     12
+    ]
+   ],
+   "note": "large d'un à deux pas, la lave rougeoie six mètres plus bas : on la saute ; qui y tombe se rattrape à une corniche brûlante ou brûle, au MJ de doser selon le niveau"
+  },
+  {
+   "nom": "poteaux calcinés",
+   "cases": [
+    [
+     2,
+     5,
+     2,
+     5
+    ],
+    [
+     7,
+     5,
+     7,
+     5
+    ],
+    [
+     12,
+     5,
+     12,
+     5
+    ],
+    [
+     17,
+     5,
+     17,
+     5
+    ],
+    [
+     22,
+     5,
+     22,
+     5
+    ],
+    [
+     0,
+     9,
+     0,
+     9
+    ],
+    [
+     5,
+     9,
+     5,
+     9
+    ],
+    [
+     10,
+     9,
+     10,
+     9
+    ],
+    [
+     18,
+     9,
+     18,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ]
+   ],
+   "note": "les balises de la piste, noires, penchées ou couchées"
+  },
+  {
+   "nom": "piste de cendre",
+   "cases": [
+    [
+     0,
+     6,
+     23,
+     8
+    ]
+   ],
+   "note": "de la cendre pâle et tassée"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "chariot du verrier",
+   "genre": "charrette",
+   "case": [
+    10,
+    6
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "note": "couché sur le flanc, une roue brisée, sa bâche brûlée ; de la verrerie de Fondebrune, presque toute en miettes",
+   "peint": true
+  },
+  {
+   "nom": "caisse éventrée",
+   "genre": "caisse",
+   "case": [
+    9,
+    7
+   ],
+   "etat": "ouverte",
+   "note": "de la paille et des flacons de verre, la moitié brisés",
+   "peint": true
+  },
+  {
+   "nom": "caisse clouée",
+   "genre": "caisse",
+   "case": [
+    8,
+    7
+   ],
+   "note": "de la paille et des vitres de couleur, intactes : lourdes et fragiles",
+   "peint": true
+  },
+  {
+   "nom": "cassette du verrier",
+   "genre": "coffre",
+   "case": [
+    13,
+    6
+   ],
+   "etat": "verrouillé",
+   "note": "tombée du siège du chariot : ses lettres de voiture pour Fondebrune et la recette de sa tournée, à lui s'il vit encore",
+   "variante": "c"
+  }
+ ]
+}

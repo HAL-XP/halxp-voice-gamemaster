@@ -1,0 +1,547 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_place_de_rochebise.jpg",
+ "sombre": false,
+ "arrivee": "route de la vallée",
+ "description": "La place de Rochebise, vue de haut, sous la neige, par un jour gris d'hiver : de la neige profonde partout, des chemins de neige sale et tassée, l'un monte du sud, traverse la place et repart au nord-est vers le château ; au nord, au milieu, la petite église de pierre grise, sans toit sur l'image, son autel aux cierges, ses six bancs, sa porte au sud ; trois maisons de carriers, de pierre grise, un plancher, un âtre allumé, un lit et une table dans chacune : une au nord-ouest, une à l'est, une au sud-ouest ; au milieu de la place, la croix de pierre sur ses trois marches rondes ; à l'ouest de la croix, trois gros blocs de pierre fraîchement taillés, et à l'est un lourd traîneau de bois ; au sud-ouest, le puits ; au sud-est, la bergerie, un enclos de perches, de la paille dedans ; au nord-est, le dernier sapin et, à son pied, une grosse congère.",
+ "zones": {
+  "route de la vallée": [
+   12,
+   14
+  ],
+  "croix de la place": [
+   12,
+   9
+  ],
+  "parvis de l'église": [
+   11,
+   6
+  ],
+  "église": [
+   11,
+   3
+  ],
+  "blocs de pierre": [
+   6,
+   8
+  ],
+  "puits": [
+   8,
+   12
+  ],
+  "bergerie": [
+   20,
+   14
+  ],
+  "sapin et congère": [
+   18,
+   2
+  ],
+  "chemin du château": [
+   17,
+   1
+  ],
+  "maison du nord-ouest": [
+   3,
+   2
+  ],
+  "maison de l'est": [
+   20,
+   8
+  ],
+  "maison du sud-ouest": [
+   3,
+   12
+  ]
+ },
+ "grille": [
+  "######..########.....ooo",
+  "#o.oo#..#..oo..#.....o#o",
+  "#o...#..#oo..oo#.....ooo",
+  "#oo..#..#oo..oo#...oo.oo",
+  "###.##..#oo..oo#..oooo..",
+  "........###..###........",
+  "..................######",
+  "......ooo..o..oo..#..oo#",
+  ".......o...o..........o#",
+  "..................#oo.o#",
+  "######............######",
+  "#o.oo#.o................",
+  "#o.....o................",
+  "#oo..#...........ooooooo",
+  "######...........o.....o",
+  ".................o.....o"
+ ],
+ "decor": [
+  {
+   "nom": "murs de l'église",
+   "cases": [
+    [
+     8,
+     0,
+     15,
+     0
+    ],
+    [
+     8,
+     1,
+     8,
+     5
+    ],
+    [
+     15,
+     1,
+     15,
+     5
+    ],
+    [
+     9,
+     5,
+     10,
+     5
+    ],
+    [
+     13,
+     5,
+     14,
+     5
+    ]
+   ],
+   "note": "de la pierre grise, épaisse ; sans toit sur l'image"
+  },
+  {
+   "nom": "murs des maisons",
+   "cases": [
+    [
+     0,
+     0,
+     5,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     4
+    ],
+    [
+     5,
+     1,
+     5,
+     4
+    ],
+    [
+     1,
+     4,
+     2,
+     4
+    ],
+    [
+     4,
+     4,
+     4,
+     4
+    ],
+    [
+     18,
+     6,
+     23,
+     6
+    ],
+    [
+     18,
+     7,
+     18,
+     7
+    ],
+    [
+     18,
+     9,
+     18,
+     9
+    ],
+    [
+     23,
+     7,
+     23,
+     9
+    ],
+    [
+     18,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     10,
+     5,
+     10
+    ],
+    [
+     0,
+     11,
+     0,
+     14
+    ],
+    [
+     5,
+     11,
+     5,
+     11
+    ],
+    [
+     5,
+     13,
+     5,
+     13
+    ],
+    [
+     1,
+     14,
+     5,
+     14
+    ]
+   ],
+   "note": "de la pierre grise ; sans toit sur l'image"
+  },
+  {
+   "nom": "autel de l'église",
+   "cases": [
+    [
+     11,
+     1,
+     12,
+     1
+    ]
+   ],
+   "note": "une table de pierre, des cierges allumés"
+  },
+  {
+   "nom": "bancs de l'église",
+   "cases": [
+    [
+     9,
+     2,
+     10,
+     4
+    ],
+    [
+     13,
+     2,
+     14,
+     4
+    ]
+   ],
+   "note": "on les enjambe ; on se couche derrière"
+  },
+  {
+   "nom": "meubles des maisons",
+   "cases": [
+    [
+     1,
+     1,
+     1,
+     2
+    ],
+    [
+     3,
+     1,
+     4,
+     1
+    ],
+    [
+     1,
+     3,
+     2,
+     3
+    ],
+    [
+     21,
+     7,
+     22,
+     7
+    ],
+    [
+     22,
+     8,
+     22,
+     9
+    ],
+    [
+     19,
+     9,
+     20,
+     9
+    ],
+    [
+     1,
+     11,
+     1,
+     12
+    ],
+    [
+     3,
+     11,
+     4,
+     11
+    ],
+    [
+     1,
+     13,
+     2,
+     13
+    ]
+   ],
+   "note": "un âtre allumé, un lit, une table, un coffre"
+  },
+  {
+   "nom": "croix de la place",
+   "cases": [
+    [
+     11,
+     7,
+     11,
+     8
+    ]
+   ],
+   "note": "une haute croix de pierre sur trois marches rondes : c'est de là que Dame Béatrix crie les contrats ; on monte sur les marches"
+  },
+  {
+   "nom": "blocs de pierre taillée",
+   "cases": [
+    [
+     6,
+     7,
+     8,
+     7
+    ],
+    [
+     7,
+     8,
+     7,
+     8
+    ]
+   ],
+   "note": "des cubes de pierre grise hauts d'un mètre : on y grimpe ; abri"
+  },
+  {
+   "nom": "traîneau des carriers",
+   "cases": [
+    [
+     14,
+     7,
+     15,
+     7
+    ]
+   ],
+   "note": "lourd, en bois ferré ; on s'abrite derrière"
+  },
+  {
+   "nom": "puits",
+   "cases": [
+    [
+     7,
+     11,
+     7,
+     12
+    ]
+   ],
+   "note": "sa margelle ronde, de la glace au fond"
+  },
+  {
+   "nom": "tronc du sapin",
+   "cases": [
+    [
+     22,
+     1,
+     22,
+     1
+    ]
+   ]
+  },
+  {
+   "nom": "branches basses du sapin",
+   "cases": [
+    [
+     21,
+     0,
+     23,
+     0
+    ],
+    [
+     21,
+     1,
+     21,
+     1
+    ],
+    [
+     23,
+     1,
+     23,
+     1
+    ],
+    [
+     21,
+     2,
+     23,
+     2
+    ],
+    [
+     22,
+     3,
+     23,
+     3
+    ]
+   ],
+   "note": "elles tombent jusqu'à la neige : terrain difficile ; on s'y cache"
+  },
+  {
+   "nom": "congère du sapin",
+   "cases": [
+    [
+     19,
+     3,
+     20,
+     3
+    ],
+    [
+     18,
+     4,
+     21,
+     4
+    ]
+   ],
+   "note": "de la neige jusqu'à la taille : terrain difficile ; quelque chose peut y être pris"
+  },
+  {
+   "nom": "barrière de la bergerie",
+   "cases": [
+    [
+     17,
+     13,
+     23,
+     13
+    ],
+    [
+     17,
+     14,
+     17,
+     15
+    ],
+    [
+     23,
+     14,
+     23,
+     15
+    ]
+   ],
+   "note": "des perches à hauteur de hanche : on l'enjambe ; ouverte au sud"
+  },
+  {
+   "nom": "paille de la bergerie",
+   "cases": [
+    [
+     18,
+     14,
+     22,
+     15
+    ]
+   ],
+   "note": "les agneaux y dorment"
+  },
+  {
+   "nom": "chemin de la vallée",
+   "cases": [
+    [
+     10,
+     9,
+     13,
+     15
+    ]
+   ],
+   "note": "de la neige tassée"
+  },
+  {
+   "nom": "chemin du château",
+   "cases": [
+    [
+     16,
+     0,
+     18,
+     6
+    ]
+   ],
+   "note": "il monte vers le petit château de Sire Bertrand"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de l'église",
+   "genre": "porte",
+   "case": [
+    11,
+    5
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "grande ouverte après la messe ; fermée, sa barre tient contre un loup"
+  },
+  {
+   "nom": "porte de la maison du nord-ouest",
+   "genre": "porte",
+   "case": [
+    3,
+    4
+   ]
+  },
+  {
+   "nom": "porte de la maison de l'est",
+   "genre": "porte",
+   "case": [
+    18,
+    8
+   ]
+  },
+  {
+   "nom": "porte de la maison du sud-ouest",
+   "genre": "porte",
+   "case": [
+    5,
+    12
+   ]
+  },
+  {
+   "nom": "autel",
+   "genre": "autel",
+   "case": [
+    11,
+    1
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "des cierges, un vieux missel",
+   "peint": true
+  },
+  {
+   "nom": "puits de la place",
+   "genre": "puits",
+   "case": [
+    7,
+    11
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "note": "dix mètres, de la glace au fond ; un seau et sa corde",
+   "peint": true
+  }
+ ]
+}

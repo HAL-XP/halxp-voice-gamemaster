@@ -1,0 +1,474 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_village_avale.jpg",
+ "sombre": true,
+ "arrivee": "route du village",
+ "description": "Pré-sur-Sauvelle, vu de haut, la nuit, sous la lune, avalé en une nuit par la forêt : au nord, au milieu, la petite église de pierre, sans toit sur l'image, ses quatre bancs, sa cloche de bronze, sa porte au sud ; quatre maisons de pierre et de bois, deux à l'ouest, deux à l'est, chacune sa porte vers la place ; dans celle du nord-est, un chêne énorme a poussé au milieu, ses racines partout ; celle du sud-est est pleine de ronces ; dans celle du sud-ouest, un lit ; au milieu de la place, le puits rond, entouré de vieux pavés ; des fougères, du lierre et des ronces partout ; des fourrés de ronces au nord-ouest et le long du sud ; les arbres du verger qui se pressent à l'est ; une charrette renversée à l'ouest du puits, un tas de planches à l'est ; un chemin de terre arrive au sud, au milieu ; deux lanternes tombées brûlent encore par terre.",
+ "zones": {
+  "route du village": [
+   11,
+   15
+  ],
+  "puits": [
+   10,
+   9
+  ],
+  "parvis de l'église": [
+   11,
+   5
+  ],
+  "nef": [
+   11,
+   3
+  ],
+  "maison de l'ouest": [
+   3,
+   7
+  ],
+  "maison de l'est": [
+   19,
+   7
+  ],
+  "maison du sud-ouest": [
+   4,
+   12
+  ],
+  "maison du sud-est": [
+   19,
+   12
+  ],
+  "verger de l'est": [
+   22,
+   10
+  ],
+  "lisière du nord-ouest": [
+   1,
+   0
+  ]
+ },
+ "grille": [
+  "oooooooo########.ooooooo",
+  "ooooooo.#......#.ooooooo",
+  "ooooooo.#oo..oo#.ooooooo",
+  "ooooooo.#oo..oo#.ooooooo",
+  "o#####..###..###..######",
+  "o#...#....o..oo...#.o#o#",
+  "o#o................oo#o#",
+  "o#...#............#.oo.#",
+  "o#####.....oo.....#####o",
+  "oo....ooo..ooo..o.....oo",
+  "oo....ooo........oo...oo",
+  "o#####o..........o#####o",
+  "o#oo.............o.ooo#o",
+  "o#oo.#.oooo..ooooo#ooo#o",
+  "o#####ooooo..ooooo#####o",
+  "ooooooooooo..ooooooooooo"
+ ],
+ "decor": [
+  {
+   "nom": "fourrés de ronces",
+   "cases": [
+    [
+     0,
+     0,
+     6,
+     3
+    ],
+    [
+     0,
+     4,
+     0,
+     14
+    ],
+    [
+     0,
+     15,
+     10,
+     15
+    ],
+    [
+     13,
+     15,
+     23,
+     15
+    ],
+    [
+     6,
+     14,
+     10,
+     14
+    ],
+    [
+     13,
+     14,
+     17,
+     14
+    ],
+    [
+     7,
+     13,
+     10,
+     13
+    ],
+    [
+     13,
+     13,
+     17,
+     13
+    ],
+    [
+     0,
+     9,
+     1,
+     10
+    ]
+   ],
+   "note": "terrain difficile qui écorche ; on s'y cache"
+  },
+  {
+   "nom": "arbres du verger",
+   "cases": [
+    [
+     17,
+     0,
+     23,
+     3
+    ],
+    [
+     22,
+     9,
+     23,
+     14
+    ]
+   ],
+   "note": "serrés, chargés de fruits ; ils avancent"
+  },
+  {
+   "nom": "église : quatre bancs, la cloche au-dessus du chœur",
+   "cases": [
+    [
+     9,
+     1,
+     14,
+     3
+    ]
+   ],
+   "note": "la corde de la cloche pend au milieu, à moitié prise dans le lierre"
+  },
+  {
+   "nom": "chêne poussé dans la maison",
+   "cases": [
+    [
+     19,
+     5,
+     22,
+     7
+    ]
+   ],
+   "note": "son tronc au milieu, ses racines sur tout le plancher : terrain difficile"
+  },
+  {
+   "nom": "maison aux ronces",
+   "cases": [
+    [
+     19,
+     12,
+     21,
+     13
+    ]
+   ],
+   "note": "pleine de ronces jusqu'aux fenêtres : terrain difficile qui écorche"
+  },
+  {
+   "nom": "margelle du puits",
+   "cases": [
+    [
+     11,
+     8,
+     12,
+     9
+    ]
+   ],
+   "note": "on y grimpe ; elle ne cache rien"
+  },
+  {
+   "nom": "charrette renversée",
+   "cases": [
+    [
+     7,
+     9,
+     8,
+     10
+    ]
+   ],
+   "note": "abri"
+  },
+  {
+   "nom": "tas de planches du charron",
+   "cases": [
+    [
+     16,
+     9,
+     16,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "fougères de la place",
+   "cases": [
+    [
+     6,
+     9,
+     6,
+     11
+    ],
+    [
+     10,
+     5,
+     10,
+     5
+    ],
+    [
+     13,
+     5,
+     13,
+     5
+    ],
+    [
+     13,
+     9,
+     13,
+     9
+    ],
+    [
+     17,
+     10,
+     18,
+     10
+    ],
+    [
+     17,
+     11,
+     17,
+     12
+    ]
+   ],
+   "note": "on s'y cache à plat ventre"
+  },
+  {
+   "nom": "banc du parvis",
+   "cases": [
+    [
+     14,
+     5,
+     14,
+     5
+    ]
+   ]
+  },
+  {
+   "nom": "chemin de terre",
+   "cases": [
+    [
+     11,
+     12,
+     12,
+     15
+    ]
+   ],
+   "note": "il vient de la route de Hautemure"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de l'église",
+   "genre": "porte",
+   "case": [
+    11,
+    4
+   ],
+   "etat": "verrouillée",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "barricadée de l'intérieur"
+  },
+  {
+   "nom": "cloche de l'église",
+   "genre": "cloche",
+   "case": [
+    11,
+    1
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "corde de la cloche",
+   "genre": "corde de cloche",
+   "case": [
+    12,
+    2
+   ],
+   "note": "à moitié prise dans le lierre : on tire à deux",
+   "peint": true
+  },
+  {
+   "nom": "banc de l'église",
+   "genre": "banc",
+   "case": [
+    9,
+    2
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "second banc de l'église",
+   "genre": "banc",
+   "case": [
+    14,
+    2
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "puits du village",
+   "genre": "puits",
+   "case": [
+    11,
+    8
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "charrette renversée",
+   "genre": "charrette",
+   "case": [
+    7,
+    9
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "tas de bois du charron",
+   "genre": "tas de bois",
+   "case": [
+    16,
+    9
+   ],
+   "peint": true
+  },
+  {
+   "nom": "porte de la maison de l'ouest",
+   "genre": "porte",
+   "case": [
+    5,
+    6
+   ]
+  },
+  {
+   "nom": "porte de la maison de l'est",
+   "genre": "porte",
+   "case": [
+    18,
+    6
+   ]
+  },
+  {
+   "nom": "porte de la maison du sud-ouest",
+   "genre": "porte",
+   "case": [
+    5,
+    12
+   ]
+  },
+  {
+   "nom": "porte de la maison du sud-est",
+   "genre": "porte",
+   "case": [
+    18,
+    12
+   ]
+  },
+  {
+   "nom": "cave éventrée",
+   "genre": "fosse cachée",
+   "case": [
+    14,
+    10
+   ],
+   "note": "une cave dont le plancher a cédé sous les racines ; indice : un chat miaule sous la terre"
+  },
+  {
+   "nom": "ronces sous les feuilles",
+   "genre": "fosse cachée",
+   "case": [
+    8,
+    12
+   ],
+   "note": "indice : des ronces qui poussent en rond, comme autour d'un vide"
+  },
+  {
+   "nom": "huche à pain",
+   "genre": "coffre",
+   "case": [
+    3,
+    6
+   ],
+   "variante": "b"
+  },
+  {
+   "nom": "lit de la maison du sud-ouest",
+   "genre": "lit",
+   "case": [
+    2,
+    12
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lanterne tombée",
+   "genre": "lanterne",
+   "case": [
+    9,
+    7
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lanterne du chemin",
+   "genre": "lanterne",
+   "case": [
+    15,
+    12
+   ],
+   "peint": true
+  }
+ ]
+}

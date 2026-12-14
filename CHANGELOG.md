@@ -2,6 +2,61 @@
 
 Newest first. Each entry is also a release on GitHub (Releases, on the right of the repository page).
 
+## 0.12.0 — 14 December 2026
+
+### The open world, and how it plays
+
+**What it is.** Next to the one-shots and the campaigns, the adventure list now opens on « Les Terres : entre deux aventures »: no
+plot laid out, the world itself. The group starts in a town (Brumesel if nothing else is known), reads the contract board, listens to
+the rumours, and goes where it wants. A **contract** is a short evening, an hour to an hour and a half: a quarter of an hour in town,
+ten minutes of road, forty minutes on the spot, ten for the reward. Journeys are played on the world map, a day at a time (the token
+moves along the road); a long road may bring a road encounter, on a battle map of that country. Contracts are doors, not corridors:
+a rumour may lead to a one-shot or a campaign chapter, and the group chooses whether to go.
+
+**A character's life between tables.** The open world is meant for playing apart from your main campaign, on your own or with whoever is
+around, and coming back stronger:
+1. **Make the character** in your workshop, without joining a table (accounts on).
+2. **Play the open world on your own table**: take contracts that fit your level. There is no experience to count: the game master
+   grants a level after a real milestone (a lair cleared, a contract that mattered), at most once a session, and each player picks
+   their own hit points, features and spells on screen.
+3. **Everything you did stays on the sheet**: the adventures played and each contract done, with where, at which table and when.
+4. **Bring the character to the campaign table** (« Amener un de mes persos », or from the lobby). It is the same sheet on both tables,
+   and it **keeps its level**. When it stands more than two levels above the table's best, the screen says by how much. The game
+   master sizes fights with each character at its own level, and reads on the sheet what the character lived elsewhere.
+5. **The world remembers for everyone**: a village your group freed on its own table is free at the campaign table too. The game master
+   there knows it from the world's chronicle, and the locals talk about who did it.
+
+**One world or several.** Every table of a server plays in the same Les Terres by default, so what one group makes true is true for
+all. A table can be made for **another instance of the world** instead (a new world starts fresh: nothing in its chronicle, the old
+powers asleep), and its master can move it in Settings → Game master → World, where the world's latest facts are listed too. A group's
+own journey (where it stands on the map, which maps of the land it owns) always stays with its campaign.
+
+### The open world, in detail
+- **Les Terres, a world to roam between adventures**: one world map painted in one hand (a great bay in the north-west, the misty
+  lighthouse coast, snowy passes, a dry east and the fire lands, and a classic kingdom in the north), 30 places and 37 roads, travel by
+  days on the map, maps of the land found or bought in play. 67 **contracts** on the boards of 11 towns and villages, for levels 1 to
+  15, each on a battle map, with road encounters for each country; two old powers stir beneath it all, and the game master lets
+  their signs show as the party acts.
+- **One world shared by every table** of a server: what a group makes true (a village freed, a contract done and by whom) goes in the
+  world's chronicle, which every game master of that world reads; each group keeps its own place on the map. A new table can start in
+  **another instance of the world**, fresh; its master can switch in Settings → Game master → World, and sees the latest facts there.
+- **Characters that travel**: a contract done is written on the sheet of each one who played it; a character brought to a table keeps
+  its level, and the screen says when it is more than two levels above the others.
+
+### Le Val-Royal, a classic kingdom
+- A royal castle town on its river, a great hunting forest, keeps, an abbey above the kings' crypt, dwarven mines and a baron's castle.
+- **Four one-shots in a ladder**, levels 1-2, 3-4, 5-6 and 7-8: a stolen seal at the castle, the hunt of the White Stag, the watchers of a
+  ruined keep, the siege of a bridge fort.
+- **« La Couronne d'Aubry »**, a campaign in eight chapters for levels 3 to 10: court intrigue, a forest that closes its paths, an abbey's
+  archives, the crypt of the kings, and a crown that must be given, never taken.
+
+### The table
+- **36 new battle maps** in the realistic aerial style: the Val-Royal's places, six road maps (cliff, snowy pass, forest, countryside
+  with its mill, the ash road, a night camp) and sixteen for contracts that had borrowed a look-alike.
+- **37 monsters stand as painted 3D figurines** (hags, giants, trolls, owlbears, werewolves, golems, dragons, griffons, a unicorn...),
+  each with its own token picture.
+- Speech to text (ElevenLabs Scribe) no longer loses a sentence when a name it listens for is too long.
+
 ## 0.11.0 — 13 December 2026
 
 ### Characters

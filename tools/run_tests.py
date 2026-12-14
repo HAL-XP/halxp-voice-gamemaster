@@ -64,6 +64,14 @@ FAST = {
     "bench/nobody_seated_test.py": [],
     "bench/creation_data_test.py": [],
     "bench/creation_srd_test.py": [],
+    "bench/scribe_terms_test.py": [],
+    "bench/contracts_log_test.py": [],
+    "bench/val_royal_test.py": [],
+    "bench/couronne_test.py": [],
+    "bench/open_world_contracts_test.py": [],
+    "bench/road_maps_test.py": [],
+    "bench/contract_maps_test.py": [],
+    "bench/worlds_test.py": [],
     "bench/roll_twice_test.py": [],
     "bench/instant_area_test.py": [],
     "bench/reply_length_test.py": [],
@@ -192,6 +200,9 @@ BROWSER = [
     B("tools/test_leap_e2e.py", script="tools/test_leap_script.txt", chars=E2E),
     B("tools/test_climb_e2e.py", script="tools/test_climb_script.txt", chars=E2E),
     B("tools/test_doors_e2e.py", script="tools/test_doors_script.txt", chars=E2E),
+    B("tools/test_val_royal_e2e.py", script="tools/test_val_royal_script.txt", chars=E2E),
+    B("tools/test_couronne_e2e.py", script="tools/test_couronne_script.txt", chars=E2E),
+    B("tools/test_road_maps_e2e.py", script="tools/test_road_maps_script.txt", chars=E2E),
     B("tools/test_bastion_e2e.py", script="tools/test_bastion_script.txt", chars=("bench/characters/test-ysolde.json",)),
     B("tools/test_unpaint_e2e.py", script="tools/test_unpaint_script.txt", chars=E2E),
     B("bench/laptop_layout_test.py", script="tools/test_laptop_script.txt", chars=E2E),
@@ -210,6 +221,7 @@ BROWSER.append(B("bench/invites_test.py", env=GOOGLE))
 BROWSER.append(B("bench/shared_chars_test.py", env=GOOGLE))          # characters shared by account across tables
 BROWSER.append(B("bench/atelier_test.py", env=GOOGLE))
 BROWSER.append(B("bench/gather_test.py", env=GOOGLE))          # « Ready? » on every screen before the narrator starts          # a character made before any table, in one's workshop
+BROWSER.append(B("bench/open_world_flow_test.py", env=GOOGLE, script="bench/open_world_flow_script.txt"))          # workshop, own table in the open world, a level, then the family table (Alex, 14 Dec 2026)
 BROWSER.append(B("bench/lobby_rules_test.py", env={**GOOGLE, "DND_PF2": "1"}))          # the lobby: rules first, tables and characters of those rules
 BROWSER.append(B("bench/lights_relay_test.py", env={"DND_LIGHTS": "relay", "DND_LIGHTS_FILE": "runtime/test/lights_relay.json",
                                                     "DND_LIGHTS_RELAY_TOKEN": "test-relay-token-4dec"}))          # the lamps through the relay at home, a fake bulb          # one table with accounts; the test answers as Google on 8455 itself
@@ -280,7 +292,7 @@ EXCLUDED = {
 }
 
 # Fast tests that need the family's own data (books, purchased sounds): skipped when it is missing (the public copy).
-PRIVATE_DATA = {"bench/creation_data_test.py": ["web/creation.json", "web/origins.json"], "bench/bastion_test.py": ["data/bastion.json"], "bench/meta_test.py": ["data/meta_terres.json", "data/monde/terres.json"]}          # bastions are the Dungeon Master's Guide's
+PRIVATE_DATA = {"bench/creation_data_test.py": ["web/creation.json", "web/origins.json"], "bench/contracts_log_test.py": ["data/monde/terres.json", "data/adventures/monde-ouvert.md"], "bench/worlds_test.py": ["data/meta_terres.json", "data/monde/terres.json"], "bench/bastion_test.py": ["data/bastion.json"], "bench/meta_test.py": ["data/meta_terres.json", "data/monde/terres.json"], "bench/val_royal_test.py": ["data/monde/terres.json"], "bench/couronne_test.py": ["data/monde/terres.json"], "bench/open_world_contracts_test.py": ["data/monde/terres.json", "data/adventures/monde-ouvert.md"]}          # bastions are the Dungeon Master's Guide's
 
 
 def needs_private(test):

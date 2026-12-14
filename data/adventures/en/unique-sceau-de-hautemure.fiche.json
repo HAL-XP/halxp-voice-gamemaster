@@ -1,0 +1,20 @@
+{
+ "accroche": "On the eve of the queen's Jubilee, the kingdom's Great Seal has vanished from its casket, and a twelve-year-old page is accused.",
+ "resume": "Highwall, the royal castle of the Royal Vale, is hung with garlands for the Grey Queen's fifty years on the throne. Tomorrow at noon, before all her people, she must seal the charter that names her grandson heir. But the Seal is no longer in its casket, the lock was not forced, and the Seneschal is looking for discreet people to find it before noon.",
+ "duree": "One evening of about two hours",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  1,
+  2
+ ],
+ "ambiance": [
+  "Investigation",
+  "Castle festival",
+  "Humour",
+  "For children"
+ ],
+ "image": "aventure_unique-sceau-de-hautemure.jpg"
+}

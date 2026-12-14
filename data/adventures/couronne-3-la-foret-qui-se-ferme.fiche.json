@@ -1,0 +1,21 @@
+{
+ "accroche": "La reine dort, la forêt se ferme, et quelqu'un tricote à la lisière.",
+ "resume": "Troisième chapitre de « La Couronne d'Aubry ». Pour réveiller la Reine Grise, il faut une feuille du Chêne-Roi, donnée de bon cœur. Mais la Vieille-Chasse ferme ses chemins : les chiens refusent d'entrer, une ferme de charbonniers a été avalée en une nuit, et au cœur des arbres le vieux chêne perd ses feuilles. Une grande dame voilée de noir, qu'on a vue tricoter à la lisière, sait pourquoi.",
+ "duree": "Une à deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  5,
+  6
+ ],
+ "ambiance": [
+  "Forêt enchantée",
+  "Sorcière",
+  "Sauvetage",
+  "Campagne"
+ ],
+ "image": "aventure_couronne-3-la-foret-qui-se-ferme.jpg",
+ "cadrage": "50% 50%"
+}

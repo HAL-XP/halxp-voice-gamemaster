@@ -220,7 +220,9 @@ class World:
                   '- `[MONDE] {"jour": 1}` : une journée de marche est faite (le pion avance sur la route). Écris-la avant de raconter cette journée.',
                   '- `[MONDE] {"arrive": true}` : le groupe arrive ; enchaîne avec `[CARTE] {"lieu": ...}` pour le lieu.',
                   '- `[MONDE] {"carte": "Nom de la carte"}` : le groupe obtient cette carte ; ce qu\'elle montre apparaît. `[MONDE] {"revele": {"lieux": ["Nom"]}}` : on leur indique un lieu sans carte.',
-                  '- `[MONDE] {"montre": true}` ou `false` : affiche ou range la carte du monde sur tous les écrans.', "",
+                  '- `[MONDE] {"montre": true}` ou `false` : affiche ou range la carte du monde sur tous les écrans.',
+                  '- `[MONDE] {"contrat_fait": "Nom du contrat"}` : un contrat est mené à bien (ou une quête de ville close) ; la table l\'écrit sur la fiche de chaque personnage présent, '
+                  'que le MJ de toute autre table lira (clé `contrats_faits` des fiches). Une fois par contrat, avec son nom tel qu\'il est écrit.', "",
                   "Un voyage se joue par journées, pas case par case. Pour chaque journée : une ou deux phrases de route (le temps, le paysage, l'humeur), "
                   "puis ce qui arrive ce jour-là s'il arrive quelque chose (rencontre, découverte, bivouac), puis demande ce que fait le groupe. "
                   "Quand il faut jouer une scène sur le terrain, passe sur une carte de lieu avec `[CARTE]` et range la carte du monde ; reviens-y ensuite. "

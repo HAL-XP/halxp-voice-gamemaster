@@ -1,0 +1,20 @@
+{
+ "accroche": "Every year, on the Night of the Ravens, lights come on in the empty keep of Corbelle. This year, the mist is coming down to the village.",
+ "resume": "Above Sauvelle Meadow, a blackened keep has stood empty for eighty years. This year its mist creeps down to the mills, the ravens kill the sheep, and a mill boy walked off into the night without waking. The miller and a young archivist of the queen are looking for people brave enough to spend the night up there, and to understand what the keep still has to say.",
+ "duree": "One evening of two and a quarter to two and a half hours",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  5,
+  6
+ ],
+ "ambiance": [
+  "Haunted night",
+  "Ruined keep",
+  "Old betrayal",
+  "A final you can talk through"
+ ],
+ "image": "aventure_unique-veilleurs-de-corbelle.jpg"
+}

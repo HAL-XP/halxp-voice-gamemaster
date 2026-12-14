@@ -1,0 +1,20 @@
+{
+ "accroche": "The prince rode off alone after the White Stag. At dusk, his horse came home without him.",
+ "resume": "It was the young prince's first royal hunt, in the great forest of Oldchase. Now he is lost, the huntsmen are scattered by wolves grown far too bold, and axes ring where no one should be cutting. The Grand Huntress needs people with courage, tonight, before the queen hears of it.",
+ "duree": "One evening of about two and a quarter hours",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  3,
+  4
+ ],
+ "ambiance": [
+  "Enchanted forest",
+  "Tracking",
+  "Rescue",
+  "Fairy tale"
+ ],
+ "image": "aventure_unique-chasse-du-cerf-blanc.jpg"
+}

@@ -1,0 +1,20 @@
+{
+ "accroche": "Le prince est parti seul derrière le Cerf Blanc. Au crépuscule, son cheval est rentré sans lui.",
+ "resume": "C'était la première chasse royale du jeune prince, dans la grande forêt de la Vieille-Chasse. Le voilà perdu, les veneurs sont dispersés par des loups trop hardis, et des haches résonnent là où personne ne devrait couper. La Grande Veneuse a besoin de gens de courage, cette nuit même, avant que la reine l'apprenne.",
+ "duree": "Une soirée d'environ deux heures et quart",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  3,
+  4
+ ],
+ "ambiance": [
+  "Forêt enchantée",
+  "Traque",
+  "Sauvetage",
+  "Conte de fées"
+ ],
+ "image": "aventure_unique-chasse-du-cerf-blanc.jpg"
+}

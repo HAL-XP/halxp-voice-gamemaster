@@ -1,0 +1,375 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_bles_de_la_sauvelle.jpg",
+ "sombre": false,
+ "arrivee": "chemin des champs",
+ "description": "Les blés de Pré-sur-Sauvelle, vus de haut, par un après-midi chaud de fin d'été : des champs de chaume doré, à peine moissonnés ; un chemin de terre monte du sud jusqu'à l'aire de battage, un grand rond de dalles grises au milieu de l'image, des gerbes et un fléau dessus ; un sillon de terre retournée et d'épis couchés traverse tout en ligne droite, du nord-ouest jusqu'au trou de la vache, un cratère de terre meuble à l'est ; au nord-est, une petite grange de pierre sans toit, du foin dedans, sa porte au sud ; des murets de pierre sèche, un au sud-ouest avec un passage, un à l'est qui ferme le pré ; au sud-est du pré, un chaos de rochers gris ; au sud-ouest, deux meules de foin ; à l'ouest, un grand chêne et un épouvantail.",
+ "zones": {
+  "chemin des champs": [
+   11,
+   14
+  ],
+  "aire de battage": [
+   12,
+   7
+  ],
+  "grange": [
+   20,
+   3
+  ],
+  "porte de la grange": [
+   19,
+   6
+  ],
+  "sillon de la bête": [
+   8,
+   3
+  ],
+  "trou de la vache": [
+   20,
+   11
+  ],
+  "pré": [
+   20,
+   8
+  ],
+  "chêne": [
+   3,
+   6
+  ],
+  "épouvantail": [
+   8,
+   7
+  ],
+  "meules de foin": [
+   4,
+   13
+  ],
+  "rochers du pré": [
+   20,
+   13
+  ]
+ },
+ "grille": [
+  "...oo...................",
+  "....ooo..........#######",
+  "......oo.........#.....#",
+  ".......oo........#.....#",
+  "...#....oo.......#o...o#",
+  ".........oo......##.####",
+  "........o....o...o......",
+  ".................o......",
+  "..........o....o.o......",
+  "...............ooo......",
+  "................oooooo..",
+  "oooo.ooooo.......ooooo..",
+  "..........o......o.oooo.",
+  "..oo.o....o......o...ooo",
+  ".....oo...o......o...ooo",
+  "..........o......o...ooo"
+ ],
+ "decor": [
+  {
+   "nom": "grange de pierre",
+   "cases": [
+    [
+     17,
+     1,
+     23,
+     1
+    ],
+    [
+     17,
+     2,
+     17,
+     5
+    ],
+    [
+     23,
+     2,
+     23,
+     5
+    ],
+    [
+     18,
+     5,
+     22,
+     5
+    ]
+   ],
+   "note": "des murs hauts de trois mètres, sans toit sur l'image ; une seule porte, au sud"
+  },
+  {
+   "nom": "foin de la grange",
+   "cases": [
+    [
+     18,
+     4,
+     18,
+     4
+    ],
+    [
+     22,
+     4,
+     22,
+     4
+    ]
+   ],
+   "note": "on s'y cache"
+  },
+  {
+   "nom": "chêne",
+   "cases": [
+    [
+     3,
+     4,
+     3,
+     4
+    ]
+   ],
+   "note": "un gros tronc ; ses branches couvrent trois cases autour : qui se tient dessous est à l'ombre"
+  },
+  {
+   "nom": "sillon de la bête",
+   "cases": [
+    [
+     3,
+     0,
+     4,
+     0
+    ],
+    [
+     4,
+     1,
+     6,
+     1
+    ],
+    [
+     6,
+     2,
+     7,
+     2
+    ],
+    [
+     7,
+     3,
+     8,
+     3
+    ],
+    [
+     8,
+     4,
+     9,
+     4
+    ],
+    [
+     9,
+     5,
+     10,
+     5
+    ],
+    [
+     15,
+     8,
+     15,
+     8
+    ],
+    [
+     15,
+     9,
+     17,
+     9
+    ],
+    [
+     16,
+     10,
+     18,
+     10
+    ]
+   ],
+   "note": "de la terre retournée et des épis couchés, en ligne droite : terrain difficile ; elle est passée dessous"
+  },
+  {
+   "nom": "trou de la vache",
+   "cases": [
+    [
+     19,
+     10,
+     21,
+     12
+    ],
+    [
+     18,
+     11,
+     18,
+     11
+    ]
+   ],
+   "note": "un cratère de terre meuble, profond d'un mètre : terrain difficile ; la bête y replonge en un instant"
+  },
+  {
+   "nom": "murets de pierre sèche",
+   "cases": [
+    [
+     0,
+     11,
+     3,
+     11
+    ],
+    [
+     5,
+     11,
+     9,
+     11
+    ],
+    [
+     10,
+     12,
+     10,
+     15
+    ],
+    [
+     17,
+     6,
+     17,
+     8
+    ],
+    [
+     17,
+     11,
+     17,
+     15
+    ]
+   ],
+   "note": "hauts d'un mètre : on les enjambe ; abri à moitié"
+  },
+  {
+   "nom": "gerbes de l'aire",
+   "cases": [
+    [
+     13,
+     6,
+     13,
+     6
+    ],
+    [
+     10,
+     8,
+     10,
+     8
+    ]
+   ]
+  },
+  {
+   "nom": "épouvantail",
+   "cases": [
+    [
+     8,
+     6,
+     8,
+     6
+    ]
+   ],
+   "note": "sur sa perche, un vieux chapeau : de loin, on dirait un homme"
+  },
+  {
+   "nom": "meules de foin",
+   "cases": [
+    [
+     2,
+     13,
+     3,
+     13
+    ],
+    [
+     5,
+     13,
+     5,
+     14
+    ],
+    [
+     6,
+     14,
+     6,
+     14
+    ]
+   ],
+   "note": "on y grimpe, on s'y cache ; ça brûle"
+  },
+  {
+   "nom": "rochers du pré",
+   "cases": [
+    [
+     22,
+     12,
+     22,
+     12
+    ],
+    [
+     21,
+     13,
+     23,
+     15
+    ]
+   ],
+   "note": "un chaos de gros blocs gris : on y grimpe ; sur la roche, la bête ne creuse pas"
+  },
+  {
+   "nom": "aire de battage",
+   "cases": [
+    [
+     10,
+     5,
+     14,
+     9
+    ]
+   ],
+   "note": "de grosses dalles plates : la bête ne peut pas creuser dessous ; qui s'y tient ne craint que son bond"
+  },
+  {
+   "nom": "chemin des champs",
+   "cases": [
+    [
+     11,
+     10,
+     12,
+     15
+    ]
+   ]
+  },
+  {
+   "nom": "pré",
+   "cases": [
+    [
+     18,
+     6,
+     23,
+     15
+    ]
+   ],
+   "note": "de l'herbe verte, plus tendre que le chaume"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de la grange",
+   "genre": "porte",
+   "case": [
+    19,
+    5
+   ],
+   "note": "de vieilles planches ; dedans, on est à l'abri des regards, pas de ce qui vient d'en dessous : le sol est de terre"
+  },
+  {
+   "nom": "coffre à grain",
+   "genre": "coffre",
+   "case": [
+    21,
+    2
+   ],
+   "note": "dans la grange : du grain, des sacs vides, et le gros tambour de fête du meunier, qu'on entend de loin",
+   "variante": "b"
+  }
+ ]
+}

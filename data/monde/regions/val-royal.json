@@ -1,0 +1,412 @@
+{
+ "monde": "terres",
+ "id": "val-royal",
+ "nom": "Le Val-Royal",
+ "boite": [
+  0.17,
+  0.005,
+  0.88,
+  0.51
+ ],
+ "peinture": "a green temperate kingdom in a long valley running from top to bottom, beyond the last dry ochre ridges, which give way to grassland along its left edge: at the top, snowy foothills with a small mountain village under a little castle, the dark entrance of an old mine and a ruined abbey on a crag; a clear river springs from the foothills and winds down the whole valley through patchwork fields, hedges and orchards; on a hill beside the river, a white royal castle with tall towers and blue roofs inside its walled town; on the left, on a black rock, a blackened ruined keep; in the middle, a vast dark old oak forest, with a hunting lodge at its right edge, one giant oak in a clearing at its heart and a small woodcutters' village in a clearing on its right; lower down, a riverside village with watermills, a small stone castle guarding a stone bridge over the river, a baron's castle on wooded hills to the right, grassy barrow mounds on a heath to the left; at the bottom the river widens into an estuary with a small walled harbour town and its jetties, and the calm grey sea beyond",
+ "aventures": [
+  "unique-sceau-de-hautemure",
+  "unique-chasse-du-cerf-blanc",
+  "unique-veilleurs-de-corbelle",
+  "unique-siege-de-fort-gue"
+ ],
+ "lieux": {
+  "pas-des-bornes": {
+   "nom": "Le Pas des Bornes",
+   "genre": "lieu",
+   "u": 0.3028,
+   "v": 0.901,
+   "note": "les bornes royales et le péage, à l'entrée du Val, au sortir des Terres Sèches"
+  },
+  "rochebise": {
+   "nom": "Rochebise",
+   "genre": "village",
+   "u": 0.493,
+   "v": 0.099,
+   "note": "le village des bergers et des carriers sous les Crêtes d'Hiver, au pied du petit château de Sire Bertrand"
+  },
+  "mines-de-gris-fer": {
+   "nom": "Les Mines de Gris-Fer",
+   "genre": "danger",
+   "u": 0.8451,
+   "v": 0.099,
+   "note": "des mines naines abandonnées dans les Crêtes d'Hiver ; on y entend frapper la nuit"
+  },
+  "abbaye-des-gisants": {
+   "nom": "L'Abbaye des Gisants",
+   "genre": "abbaye",
+   "u": 0.3521,
+   "v": 0.2475,
+   "note": "une abbaye en ruine sur son rocher, au-dessus de la Crypte des Rois où dort Aubry le Premier"
+  },
+  "hautemure": {
+   "nom": "Hautemure",
+   "genre": "ville",
+   "u": 0.6549,
+   "v": 0.2376,
+   "note": "la ville du château royal, sur sa butte au bord de la Sauvelle ; la Reine Grise y tient sa cour"
+  },
+  "corbelle": {
+   "nom": "Le Donjon de Corbelle",
+   "genre": "ruine",
+   "u": 0.4507,
+   "v": 0.7525,
+   "note": "un donjon noirci sur son rocher, vide depuis la Nuit des Corbeaux"
+  },
+  "vieille-chasse": {
+   "nom": "La Forêt de Vieille-Chasse",
+   "genre": "foret",
+   "u": 0.9296,
+   "v": 0.3069,
+   "note": "la grande forêt royale, où chassent les rois du Val depuis quatre cents ans"
+  },
+  "pavillon-du-cerf": {
+   "nom": "Le Pavillon du Cerf Blanc",
+   "genre": "lieu",
+   "u": 0.7817,
+   "v": 0.3861,
+   "note": "le pavillon de chasse royal, maison de l'Ordre du Cerf"
+  },
+  "chene-roi": {
+   "nom": "Le Chêne-Roi",
+   "genre": "lieu",
+   "u": 0.9014,
+   "v": 0.5149,
+   "note": "un chêne immense au cœur de la forêt, là où le premier roi fit son pacte"
+  },
+  "grand-essart": {
+   "nom": "Grand-Essart",
+   "genre": "village",
+   "u": 0.7676,
+   "v": 0.5941,
+   "note": "le village des bûcherons et des charbonniers, dans sa clairière"
+  },
+  "pre-sauvelle": {
+   "nom": "Pré-sur-Sauvelle",
+   "genre": "village",
+   "u": 0.5423,
+   "v": 0.3762,
+   "note": "le village des meuniers, ses moulins sur la rivière et ses vergers"
+  },
+  "fort-gue": {
+   "nom": "Fort-Gué",
+   "genre": "lieu",
+   "u": 0.4296,
+   "v": 0.4851,
+   "note": "le petit château qui garde le seul pont de pierre de la basse Sauvelle"
+  },
+  "griffemont": {
+   "nom": "Griffemont",
+   "genre": "lieu",
+   "u": 0.6479,
+   "v": 0.7228,
+   "note": "le château du baron Hugues, sur ses collines boisées"
+  },
+  "tertres": {
+   "nom": "Les Tertres de la Lande",
+   "genre": "ruine",
+   "u": 0.0704,
+   "v": 0.2178,
+   "note": "des tombes de rois plus anciens que le Val, sous la lande"
+  },
+  "aigueport": {
+   "nom": "Aigueport",
+   "genre": "port",
+   "u": 0.3028,
+   "v": 0.5842,
+   "note": "le port marchand de l'estuaire, au bout de la Sauvelle"
+  }
+ },
+ "routes": [
+  {
+   "id": "brumesel-aigueport",
+   "de": "brumesel",
+   "a": "aigueport",
+   "jours": 3,
+   "genre": "route",
+   "trace": [
+    [
+     -0.0282,
+     0.8812
+    ],
+    [
+     0.0704,
+     0.802
+    ],
+    [
+     0.1831,
+     0.7723
+    ],
+    [
+     0.2535,
+     0.6832
+    ]
+   ]
+  },
+  {
+   "id": "hautcorn-pas-des-bornes",
+   "de": "hautcorn",
+   "a": "pas-des-bornes",
+   "jours": 2,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "claviere-griffemont",
+   "de": "claviere",
+   "a": "griffemont",
+   "jours": 3,
+   "genre": "route",
+   "trace": [
+    [
+     0.8028,
+     0.8713
+    ]
+   ]
+  },
+  {
+   "id": "pas-des-bornes-hautemure",
+   "de": "pas-des-bornes",
+   "a": "hautemure",
+   "jours": 1,
+   "genre": "route",
+   "note": "la route du Roi",
+   "trace": [
+    [
+     0.3803,
+     0.7426
+    ],
+    [
+     0.493,
+     0.5842
+    ],
+    [
+     0.5845,
+     0.4059
+    ]
+   ]
+  },
+  {
+   "id": "pas-des-bornes-corbelle",
+   "de": "pas-des-bornes",
+   "a": "corbelle",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "hautemure-rochebise",
+   "de": "hautemure",
+   "a": "rochebise",
+   "jours": 1,
+   "genre": "route",
+   "trace": []
+  },
+  {
+   "id": "rochebise-mines-de-gris-fer",
+   "de": "rochebise",
+   "a": "mines-de-gris-fer",
+   "jours": 1,
+   "genre": "sentier",
+   "note": "le chemin des carriers, dans la neige",
+   "trace": []
+  },
+  {
+   "id": "hautemure-abbaye-des-gisants",
+   "de": "hautemure",
+   "a": "abbaye-des-gisants",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "hautemure-pavillon-du-cerf",
+   "de": "hautemure",
+   "a": "pavillon-du-cerf",
+   "jours": 1,
+   "genre": "route",
+   "note": "l'allée des Veneurs",
+   "trace": []
+  },
+  {
+   "id": "pavillon-du-cerf-vieille-chasse",
+   "de": "pavillon-du-cerf",
+   "a": "vieille-chasse",
+   "jours": 1,
+   "genre": "sentier",
+   "note": "sous les grands chênes",
+   "trace": []
+  },
+  {
+   "id": "vieille-chasse-chene-roi",
+   "de": "vieille-chasse",
+   "a": "chene-roi",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "chene-roi-grand-essart",
+   "de": "chene-roi",
+   "a": "grand-essart",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "pavillon-du-cerf-grand-essart",
+   "de": "pavillon-du-cerf",
+   "a": "grand-essart",
+   "jours": 1,
+   "genre": "sentier",
+   "note": "le chemin des charbonniers",
+   "trace": []
+  },
+  {
+   "id": "hautemure-pre-sauvelle",
+   "de": "hautemure",
+   "a": "pre-sauvelle",
+   "jours": 1,
+   "genre": "route",
+   "note": "le long de la Sauvelle",
+   "trace": []
+  },
+  {
+   "id": "corbelle-pre-sauvelle",
+   "de": "corbelle",
+   "a": "pre-sauvelle",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "pre-sauvelle-fort-gue",
+   "de": "pre-sauvelle",
+   "a": "fort-gue",
+   "jours": 1,
+   "genre": "route",
+   "note": "le chemin de halage",
+   "trace": []
+  },
+  {
+   "id": "fort-gue-griffemont",
+   "de": "fort-gue",
+   "a": "griffemont",
+   "jours": 1,
+   "genre": "route",
+   "trace": []
+  },
+  {
+   "id": "grand-essart-griffemont",
+   "de": "grand-essart",
+   "a": "griffemont",
+   "jours": 1,
+   "genre": "sentier",
+   "trace": []
+  },
+  {
+   "id": "fort-gue-aigueport",
+   "de": "fort-gue",
+   "a": "aigueport",
+   "jours": 1,
+   "genre": "route",
+   "note": "le chemin de halage jusqu'à l'estuaire",
+   "trace": []
+  },
+  {
+   "id": "aigueport-tertres",
+   "de": "aigueport",
+   "a": "tertres",
+   "jours": 1,
+   "genre": "sentier",
+   "note": "la route des Tertres, dans la lande",
+   "trace": [
+    [
+     0.2394,
+     0.4752
+    ],
+    [
+     0.1408,
+     0.3861
+    ]
+   ]
+  }
+ ],
+ "carte": {
+  "nom": "Carte du Val-Royal",
+  "aspect": "une carte de veneur sur parchemin fin, la forêt peinte en vert sombre, les châteaux en rouge, le sceau du cerf et de la rivière dans un coin"
+ },
+ "royaume": {
+  "note": "Pour le MJ et pour écrire d'autres aventures et des campagnes dans le Val-Royal (phase A, DND-nxg). Les aventures uniques ne font qu'effleurer tout ceci : elles restent jouables seules.",
+  "riviere": "la Sauvelle, qui naît tiède des Crêtes d'Hiver au nord et finit dans la mer à Aigueport",
+  "souverains": "la reine Ermengarde, la Reine Grise, soixante-douze ans, cinquante ans de règne ; son héritier, son petit-fils le prince Aymeric, quinze ans ; le Sénéchal Gautier de Merle tient le château et affiche les contrats",
+  "factions": [
+   "les Bannières, les grandes maisons : Rochebise (au nord, vieille et loyale), Griffemont (le baron Hugues, neveu de la reine, ambitieux ; son signe, le griffon), les seigneurs marchands d'Aigueport",
+   "l'Ordre du Cerf, veneurs et gardes de la Vieille-Chasse, mené par la Grande Veneuse Dame Mahaut de Ferrière",
+   "la Compagnie Taille-Haut, bûcherons venus de l'est de Clavière, qui cherchent du bois à couper",
+   "les Gisants, une confrérie secrète qui croit que les vieux rois reviendront"
+  ],
+  "menace": "La succession : une reine très vieille, un héritier de quinze ans, et un baron qui voudrait la régence, ou plus. Sous elle, plus ancienne : la couronne d'Aubry le Premier, enterrée avec lui dans la Crypte des Rois, sous l'Abbaye des Gisants : un cercle d'or forgé par les nains de Gris-Fer au feu d'Ardéon et une couronne de chêne vivant du Chêne-Roi qui ne fane pas. Elle scelle le Pacte du Chêne entre la couronne et la vieille forêt. Le vrai testament d'Aubry le dit : « la couronne se donne, elle ne se prend pas ». Reçue de bon gré sous le Chêne-Roi, elle renouvelle le pacte ; portée par un usurpateur, elle le rompt, et la Vieille-Chasse se retourne contre le royaume : villages avalés par les ronces, le Cerf Blanc chassé, fées et bêtes lâchées. Le baron Hugues de Griffemont croit une fausse copie (« qui la porte commande à la forêt ») ; les Gisants, un culte des vieux rois caché dans l'abbaye, croient qu'Aubry se relèvera quand on ôtera la couronne de sa tête. Les vieux de la rivière l'appellent « la Couronne d'Étiage » : un vieux dicton faux, une erreur de copiste.",
+  "pacte": "le Pacte du Chêne : les rois chassent la Vieille-Chasse mais n'en coupent jamais les vieux chênes, et ne font jamais de mal au Cerf Blanc",
+  "dormants": "Ardéon : les sources chaudes des Crêtes, les mines qui tiédissent, la horde chassée des Terres Sèches par la chaleur ; son feu a forgé jadis le cercle d'or de la couronne d'Aubry dans la forge naine de Gris-Fer, et la lampe de Gris-Fer brûle encore de ce feu dans le tombeau d'Aubry. La Vieille-Chasse est cousine de la Forêt qui Marche des Terres, née comme elle des cendres du Forgeron : elle ne dort que d'un œil, et le Pacte du Chêne la tient tranquille.",
+  "places_libres": [
+   "mines-de-gris-fer",
+   "abbaye-des-gisants",
+   "tertres",
+   "aigueport",
+   "rochebise",
+   "griffemont",
+   "grand-essart"
+  ],
+  "uniques_a_venir": [
+   "Le Tournoi des Bannières (niveaux 2 à 4) : à Hautemure, un tournoi où un chevalier masqué gagne toutes les joutes, et personne ne sait qui est sous le heaume",
+   "Les Tertres qui chantent (niveaux 4 à 6) : sous la lande d'Aigueport, les tombes des rois d'avant le Val s'ouvrent une nuit de grande marée",
+   "Le Gardien de Gris-Fer (niveaux 8 à 10) : au fond des mines naines, la forge des nains se rallume seule et le gardien de pierre se lève",
+   "Les Noces de Griffemont (niveaux 10 à 12) : le baron marie sa fille, toute la cour est là, et le château ferme ses portes"
+  ],
+  "campagnes_a_venir": [
+   {
+    "titre": "La Couronne d'Aubry",
+    "niveaux": [
+     3,
+     10
+    ],
+    "dossier": "data/adventures",
+    "menace": "le baron Hugues de Griffemont, son demi-frère Lothaire (l'homme au gant gris) et la confrérie des Gisants veulent la couronne d'Aubry ; la sorcière Mère Nielle a vendu le poison qui endort la reine contre le cœur du Cerf Blanc. Posée par la force sur la tête du baron, la couronne rompt le Pacte du Chêne, et la Vieille-Chasse se lève contre le Val ; il faut la reprendre et la donner, sous le Chêne-Roi",
+    "chapitres": [
+     "Les Bannières de Hautemure : au tournoi du Cerf, l'ours-hibou du baron est lâché, puis au banquet la Reine Grise tombe dans le sommeil gris ; les héros deviennent la garde jurée du prince",
+     "Le Péage du Pas des Bornes : les hommes du griffon ferment la route de Clavière ; une herboriste enfermée, une charrette des Gisants à minuit, et le nom du poison",
+     "La Forêt qui se ferme : la Vieille-Chasse ferme ses chemins ; Grand-Essart à moitié avalé, le Chêne-Roi malade, et Mère Nielle, la Dame en noir, dans l'antre de sa sœur",
+     "Les Archives de l'Abbaye : dans l'abbaye des Gisants, le vrai testament d'Aubry, les fausses copies, et Dom Ancelin, le Premier Gisant",
+     "La Chasse de Griffemont : la chasse de réconciliation du baron, ses loups-garous, son cabinet la nuit ; la reine meurt, et il faut fuir le château avec le prince",
+     "La Crypte des Rois : la couronne est déjà partie ; arrêter le rite qui relèverait Aubry mort, et passer les épreuves de son tombeau",
+     "La Forêt se lève : le baron porte la couronne, le pacte est rompu ; Pré-sur-Sauvelle avalé, le Cerf Blanc chassé, le sabbat des trois sorcières",
+     "La Couronne d'Aubry : le sacre du baron dans Hautemure assiégée par la forêt, puis la couronne donnée sous le Chêne-Roi, ou rendue, ou brisée"
+    ]
+   },
+   {
+    "titre": "La Nuit de Morvaux",
+    "niveaux": [
+     8,
+     14
+    ],
+    "menace": "le comte Morvaux, un vampire endormi depuis trois siècles dans son château des collines du nord, se réveille ; ses loups tiennent la Vieille-Chasse et ses serviteurs boivent les villages un à un. Seule la Lame de l'Aube, forgée au feu d'Ardéon par les nains de Gris-Fer et cachée dans la crypte de l'abbaye, peut l'achever",
+    "chapitres": [
+     "Les Villages qui dorment : à Rochebise et à Grand-Essart, les gens marchent la nuit sans se réveiller, et les bêtes sont saignées",
+     "La Meute de la Vieille-Chasse : des loups-garous chassent dans la forêt royale ; le Pavillon du Cerf Blanc est assiégé",
+     "La Crypte de l'Abbaye : sous l'abbaye, les gardiens de pierre et les épreuves qui protègent la Lame de l'Aube",
+     "Le Bal masqué de Hautemure : un serviteur du comte s'est glissé à la cour ; démasquer qui, avant minuit",
+     "L'Argent de Gris-Fer : rouvrir les mines naines pour armer les villages, réveiller le gardien de la forge",
+     "Hautemure dans la nuit : le siège du château par les loups et les serviteurs du comte",
+     "Le Château de Morvaux : l'assaut dans les collines du nord, et le face-à-face dans la crypte du comte, à l'aube"
+    ]
+   }
+  ]
+ },
+ "peinte": "14 Dec 2026: painted with the whole world from scratch (Alex chose proposal P2, la Grande Baie); its places and roads are in data/monde/terres.json"
+}

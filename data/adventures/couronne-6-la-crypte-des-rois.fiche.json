@@ -1,0 +1,21 @@
+{
+ "accroche": "Une abbaye muette, une porte de bronze grande ouverte, et à minuit un chant qui monte de sous la terre.",
+ "resume": "Sixième chapitre de « La Couronne d'Aubry ». Le Val est en deuil, le Grand Sceau a disparu, et l'Abbaye des Gisants ne chante plus. Sous sa tour, la Porte des Rois est ouverte. Dans l'allée des rois couchés, les vieux gardiens s'éveillent ; au bout, devant une porte sculptée, des cierges brûlent autour de signes tracés à la craie. Et derrière cette porte dort le premier roi du Val, qui a encore quelque chose à donner.",
+ "duree": "Une à deux séances d'une heure et demie",
+ "joueurs": [
+  3,
+  5
+ ],
+ "niveaux": [
+  8,
+  9
+ ],
+ "ambiance": [
+  "Crypte",
+  "Tombeaux",
+  "Épreuves",
+  "Campagne"
+ ],
+ "image": "aventure_couronne-6-la-crypte-des-rois.jpg",
+ "cadrage": "50% 50%"
+}

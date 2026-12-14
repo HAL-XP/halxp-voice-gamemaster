@@ -1,0 +1,300 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_antre_de_la_ronce.jpg",
+ "sombre": true,
+ "arrivee": "sentier du sud",
+ "description": "L'antre de Mère Épine, vu de haut, la nuit, à la lueur d'un feu vert : un creux au fond de la vieille forêt, fermé tout autour par des murs de ronces noires aux longues épines ; un seul sentier arrive au sud, entre deux pieux ; au milieu, sur une dalle, un gros chaudron de fer noir dans des flammes vertes ; au nord-est, une hutte tordue d'écorce et d'os, sa porte au sud, dedans un lit de mousse et une étagère de bocaux ; à l'ouest, deux cages tressées de ronces vivantes, leur grille à l'est ; au nord-ouest, deux arbres morts aux branches chargées de rubans, de bois de cerf et d'os ; au sud-est, une mare noire bordée de roseaux ; des feuilles mortes et des champignons pâles partout.",
+ "zones": {
+  "sentier du sud": [
+   11,
+   15
+  ],
+  "chaudron": [
+   10,
+   9
+  ],
+  "hutte de Mère Épine": [
+   17,
+   5
+  ],
+  "cages de ronces": [
+   5,
+   10
+  ],
+  "cage du prince": [
+   3,
+   9
+  ],
+  "cage du limier": [
+   3,
+   12
+  ],
+  "arbres aux offrandes": [
+   7,
+   4
+  ],
+  "bord de la mare noire": [
+   16,
+   11
+  ],
+  "ronciers de l'est": [
+   21,
+   8
+  ]
+ },
+ "grille": [
+  "oooooooooooooooooooooooo",
+  "oooooooooooooooooooooooo",
+  "oo............#######.oo",
+  "oo............#ooooo#.oo",
+  "oo..#.....#o..#oo...#.oo",
+  "oo..o.........#oo...#.oo",
+  "oo............#.....#.oo",
+  "oo............###.###.oo",
+  "oo###oo....oo.........oo",
+  "oo#........oo.........oo",
+  "oo###............ooooooo",
+  "oo###oo..........~~~~~oo",
+  "oo#.............o~~~~~oo",
+  "oo###...........o~~~~~oo",
+  "ooooooooooo..ooooooooooo",
+  "ooooooooooo..ooooooooooo"
+ ],
+ "decor": [
+  {
+   "nom": "murs de ronces noires",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     1,
+     15
+    ],
+    [
+     22,
+     2,
+     23,
+     15
+    ],
+    [
+     2,
+     14,
+     10,
+     15
+    ],
+    [
+     13,
+     14,
+     21,
+     15
+    ]
+   ],
+   "note": "terrain difficile qui écorche : un dé quatre de dégâts perforants par case traversée ; on s'y cache"
+  },
+  {
+   "nom": "arbres morts aux offrandes",
+   "cases": [
+    [
+     4,
+     4,
+     4,
+     5
+    ],
+    [
+     10,
+     4,
+     11,
+     4
+    ]
+   ],
+   "note": "rubans, bois de cerf, os pendus aux branches ; ils peuvent s'éveiller"
+  },
+  {
+   "nom": "dalle du chaudron",
+   "cases": [
+    [
+     10,
+     8,
+     13,
+     10
+    ]
+   ],
+   "note": "le feu vert éclaire tout le creux"
+  },
+  {
+   "nom": "hutte d'écorce et d'os",
+   "cases": [
+    [
+     14,
+     2,
+     20,
+     7
+    ]
+   ],
+   "note": "murs d'écorce, sans toit sur l'image ; une seule porte, au sud"
+  },
+  {
+   "nom": "cages de ronces vivantes",
+   "cases": [
+    [
+     2,
+     8,
+     4,
+     10
+    ],
+    [
+     2,
+     11,
+     4,
+     13
+    ]
+   ],
+   "note": "une place dedans ; les ronces se referment sur qui force (voir l'aventure)"
+  },
+  {
+   "nom": "roseaux de la mare",
+   "cases": [
+    [
+     17,
+     10,
+     21,
+     10
+    ],
+    [
+     16,
+     12,
+     16,
+     13
+    ]
+   ],
+   "note": "terrain difficile ; abri"
+  },
+  {
+   "nom": "pieux du sentier",
+   "cases": [
+    [
+     10,
+     14,
+     10,
+     14
+    ],
+    [
+     13,
+     14,
+     13,
+     14
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "chaudron de Mère Épine",
+   "genre": "brasier",
+   "case": [
+    11,
+    8
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "feu vert ; qui y tombe : deux dés six de dégâts de feu",
+   "peint": true
+  },
+  {
+   "nom": "cage du prince",
+   "genre": "grille",
+   "case": [
+    4,
+    9
+   ],
+   "etat": "verrouillée",
+   "note": "la grille de ronces de la cage du nord ; le prince dort dedans"
+  },
+  {
+   "nom": "cage du limier",
+   "genre": "grille",
+   "case": [
+    4,
+    12
+   ],
+   "etat": "verrouillée",
+   "note": "la grille de ronces de la cage du sud ; le limier est dedans"
+  },
+  {
+   "nom": "porte de la hutte",
+   "genre": "porte",
+   "case": [
+    17,
+    7
+   ]
+  },
+  {
+   "nom": "lit de mousse",
+   "genre": "couchage",
+   "case": [
+    15,
+    3
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "étagère aux bocaux",
+   "genre": "étagères",
+   "case": [
+    18,
+    3
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "des yeux, des dents, des cheveux tressés, un bocal de plumes de corbeau",
+   "peint": true
+  },
+  {
+   "nom": "coffre de la hutte",
+   "genre": "coffre",
+   "case": [
+    19,
+    6
+   ],
+   "variante": "b"
+  },
+  {
+   "nom": "fosse sous les feuilles",
+   "genre": "fosse cachée",
+   "case": [
+    11,
+    11
+   ],
+   "note": "piège près de l'entrée, sur le chemin du chaudron ; indices : feuilles trop bien étalées, branches croisées dessous"
+  },
+  {
+   "nom": "mare noire",
+   "genre": "bassin",
+   "case": [
+    17,
+    11
+   ],
+   "taille": [
+    5,
+    3
+   ],
+   "note": "Mère Épine y regarde au loin",
+   "peint": true
+  }
+ ]
+}

@@ -1,0 +1,394 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_route_falaise.jpg",
+ "sombre": false,
+ "arrivee": "route de l'ouest",
+ "description": "La route de la falaise, vue de haut, un après-midi gris de grand vent : une route de terre et de gravier, creusée d'ornières, traverse toute l'image d'ouest en est sur le haut de la falaise ; au sud, la mer, loin en bas, et son écume sur des rochers noirs ; le long du bord, une vieille barrière de bois, rompue à l'ouest, ses lisses pendues au-dessus du vide ; au sud, au milieu, un promontoire d'herbe rase qui avance dans la mer, un petit pin dessus ; au nord de la route, à l'ouest du milieu, un oratoire de pierres grises au toit d'ardoise, sa niche tournée vers la route, une petite statue usée, des bouts de chandelle et des coquillages ; à l'est de l'oratoire, la ruine d'une cabane de pierre, sans toit, des murs à hauteur de taille ; quatre pins courbés par le vent, des blocs gris, de la bruyère et des ajoncs jaunes.",
+ "vide_m": 25,
+ "zones": {
+  "route de l'ouest": [
+   1,
+   7
+  ],
+  "route de l'est": [
+   22,
+   7
+  ],
+  "milieu de la route": [
+   11,
+   7
+  ],
+  "devant l'oratoire": [
+   8,
+   5
+  ],
+  "cabane en ruine": [
+   13,
+   5
+  ],
+  "barrière rompue": [
+   3,
+   9
+  ],
+  "promontoire": [
+   10,
+   12
+  ],
+  "lande du nord": [
+   14,
+   1
+  ]
+ },
+ "grille": [
+  ".o.....oo........ooooo..",
+  "o..........#....#..oooo.",
+  "...#......o.............",
+  ".......##...oo..........",
+  "oo.o.o.##...oo.....#....",
+  "o.......................",
+  "........................",
+  "........................",
+  "........................",
+  "o..............oo.oo..oo",
+  "ooo.xxoooooooooooooooooo",
+  "..xxxxx....#...xxxxxxxxx",
+  "xxxxxxxxxx...xxxxxxxxxxx",
+  "xxxxxxxxxxx..xxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx",
+  "xxxxxxxxxxxxxxxxxxxxxxxx"
+ ],
+ "decor": [
+  {
+   "nom": "barrière de bois du bord de la falaise",
+   "cases": [
+    [
+     0,
+     10,
+     2,
+     10
+    ],
+    [
+     6,
+     10,
+     23,
+     10
+    ]
+   ],
+   "note": "on l'enjambe : terrain difficile ; elle ne cache rien ; à l'ouest, ses lisses rompues pendent sur le vide"
+  },
+  {
+   "nom": "ruine d'une cabane de pierre",
+   "cases": [
+    [
+     12,
+     3,
+     13,
+     4
+    ]
+   ],
+   "note": "sans toit, des murs à hauteur de taille : on les enjambe, on s'y abrite du vent et des flèches"
+  },
+  {
+   "nom": "blocs gris dans la bruyère",
+   "cases": [
+    [
+     1,
+     0,
+     1,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     8,
+     0,
+     8,
+     0
+    ],
+    [
+     18,
+     0,
+     19,
+     0
+    ],
+    [
+     19,
+     1,
+     20,
+     1
+    ],
+    [
+     5,
+     4,
+     5,
+     4
+    ]
+   ],
+   "note": "on y grimpe ; abri"
+  },
+  {
+   "nom": "ajoncs et bruyère",
+   "cases": [
+    [
+     7,
+     0,
+     7,
+     0
+    ],
+    [
+     17,
+     0,
+     17,
+     0
+    ],
+    [
+     20,
+     0,
+     21,
+     0
+    ],
+    [
+     21,
+     1,
+     22,
+     1
+    ],
+    [
+     0,
+     4,
+     1,
+     4
+    ],
+    [
+     3,
+     4,
+     3,
+     4
+    ],
+    [
+     0,
+     5,
+     0,
+     5
+    ],
+    [
+     0,
+     9,
+     0,
+     9
+    ],
+    [
+     15,
+     9,
+     16,
+     9
+    ],
+    [
+     18,
+     9,
+     19,
+     9
+    ],
+    [
+     22,
+     9,
+     23,
+     9
+    ]
+   ],
+   "note": "terrain difficile qui pique ; on s'y cache"
+  },
+  {
+   "nom": "pins courbés par le vent",
+   "cases": [
+    [
+     3,
+     2,
+     3,
+     2
+    ],
+    [
+     11,
+     1,
+     11,
+     1
+    ],
+    [
+     10,
+     2,
+     10,
+     2
+    ],
+    [
+     16,
+     1,
+     16,
+     1
+    ],
+    [
+     19,
+     4,
+     19,
+     4
+    ],
+    [
+     11,
+     11,
+     11,
+     11
+    ]
+   ],
+   "note": "petits et touffus : on se cache derrière"
+  },
+  {
+   "nom": "oratoire des marins",
+   "cases": [
+    [
+     7,
+     3,
+     8,
+     4
+    ]
+   ],
+   "note": "de pierres grises, un toit d'ardoise ; sa niche regarde la route"
+  },
+  {
+   "nom": "bord rompu de la falaise",
+   "cases": [
+    [
+     3,
+     10,
+     5,
+     10
+    ]
+   ],
+   "note": "là où la barrière a cédé : le vide est à un pas"
+  },
+  {
+   "nom": "promontoire, un seul",
+   "cases": [
+    [
+     7,
+     11,
+     14,
+     11
+    ],
+    [
+     10,
+     12,
+     12,
+     12
+    ],
+    [
+     11,
+     13,
+     12,
+     13
+    ]
+   ],
+   "note": "de l'herbe rase, le vide de trois côtés ; on n'y va qu'en enjambant la barrière"
+  },
+  {
+   "nom": "falaise et mer",
+   "cases": [
+    [
+     2,
+     11,
+     6,
+     11
+    ],
+    [
+     15,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     9,
+     12
+    ],
+    [
+     13,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     10,
+     13
+    ],
+    [
+     13,
+     13,
+     23,
+     13
+    ],
+    [
+     0,
+     14,
+     23,
+     15
+    ]
+   ],
+   "note": "vingt-cinq mètres de chute sur les rochers et l'écume"
+  },
+  {
+   "nom": "route de la falaise",
+   "cases": [
+    [
+     0,
+     6,
+     23,
+     8
+    ]
+   ],
+   "note": "de la terre et du gravier, des ornières"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "oratoire des marins",
+   "genre": "autel",
+   "case": [
+    7,
+    3
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "une petite statue usée par le sel, des bouts de chandelle, des coquillages en offrande",
+   "peint": true
+  },
+  {
+   "nom": "tronc de l'oratoire",
+   "genre": "coffre",
+   "case": [
+    9,
+    4
+   ],
+   "etat": "verrouillé",
+   "note": "un petit tronc de bois ferré, au pied de l'oratoire : une quinzaine de pièces de cuivre et trois d'argent, laissées pour les marins perdus",
+   "echelle": 0.8,
+   "variante": "b"
+  },
+  {
+   "nom": "corde des dénicheurs",
+   "genre": "corde",
+   "case": [
+    12,
+    13
+   ],
+   "note": "nouée à un piton au bout du promontoire, elle descend la falaise jusqu'aux nids et à une corniche : vingt-cinq mètres"
+  }
+ ]
+}
