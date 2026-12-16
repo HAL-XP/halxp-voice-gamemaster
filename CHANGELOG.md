@@ -5,7 +5,7 @@ Newest first. Each entry is also a release on GitHub (Releases, on the right of 
 ## 0.14.0 — 16 December 2026
 
 ### The code keeps the book outside fights too
-Three more boxes in Settings → « Arbitrage du code », ticked by default:
+Three more boxes in Settings → « Code referee », ticked by default:
 - **Rests**: short and long rests applied by the code (Hit Dice spent and healed, the features that come back, spell slots,
   Exhaustion). A long rest gives back all Hit Dice, as in the 2024 rules.
 - **Checks with a DC**: the DC stays on the server, the code tells the game master success or failure; he may still overrule.
@@ -51,10 +51,10 @@ text, under CC-BY-4.0, with a French translation that follows it sentence for se
 
 Until now the game master (the language model) kept the fight in its head: hit points, conditions, whose turn it is, whether an
 attack hits. It mostly got it right, but not always, and a wrong number told aloud is hard to take back. Now **the table's code holds
-the fight** and the game master tells it. Each part is a box in Settings → « Arbitrage du code », ticked by default; unticked, the
+the fight** and the game master tells it. Each part is a box in Settings → « Code referee », ticked by default; unticked, the
 game master does it as before.
 - **The state of the fight**: hit points, temporary hit points, conditions, spell slots, concentration, the order and whose turn it
-  is are written by the code only. The game master says what happens (« 8 damage to Golgoth », « + Prone ») and the code applies it,
+  is are written by the code only. The game master says what happens (« 8 damage to Brannoc », « + Prone ») and the code applies it,
   or refuses with a note. At 0 hit points: unconscious and prone, death saves, massive damage, all by the rules.
 - **Hits**: an attack roll is compared with the target's Armor Class by the code (natural 20 and 1, critical hits on a paralysed or
   unconscious target in reach), and the damage dice open by themselves on a hit, with resistances and immunities. The game master may
@@ -80,10 +80,10 @@ game master does it as before.
 - A place with no map no longer blanks the board: it stays on the last one, and the game master plays it in words.
 
 ### Open world
-- **Set out by touching a town on the world map** (« Partir vers… »): the quickest way by known roads, and the world map shows the
+- **Set out by touching a town on the world map** (« Set out for… »): the quickest way by known roads, and the world map shows the
   journey day by day.
-- **Split up and join again**: each character has its own place and day in the world. « Partir de mon côté » opens your own table in
-  one tap; « Rejoindre » brings you back to your friends, adding the road days if you were far away. One sheet per character, the
+- **Split up and join again**: each character has its own place and day in the world. « Go my own way » opens your own table in
+  one tap; « Bring » (under « In this world ») brings you back to your friends, adding the road days if you were far away. One sheet per character, the
   same on every table.
 - **La Couronne d'Aubry** gets exotic creatures in all eight chapters: griffon riders, harpies, giant spiders, gargoyles and a
   wyvern, all from the SRD and with their figurines.
@@ -102,7 +102,7 @@ game master does it as before.
 
 ### The open world, and how it plays
 
-**What it is.** Next to the one-shots and the campaigns, the adventure list now opens on « Les Terres : entre deux aventures »: no
+**What it is.** Next to the one-shots and the campaigns, the adventure list now opens on « The Lands: Between Adventures »: no
 plot laid out, the world itself. The group starts in a town (Brumesel if nothing else is known), reads the contract board, listens to
 the rumours, and goes where it wants. A **contract** is a short evening, an hour to an hour and a half: a quarter of an hour in town,
 ten minutes of road, forty minutes on the spot, ten for the reward. Journeys are played on the world map, a day at a time (the token
@@ -116,7 +116,7 @@ around, and coming back stronger:
    grants a level after a real milestone (a lair cleared, a contract that mattered), at most once a session, and each player picks
    their own hit points, features and spells on screen.
 3. **Everything you did stays on the sheet**: the adventures played and each contract done, with where, at which table and when.
-4. **Bring the character to the campaign table** (« Amener un de mes persos », or from the lobby). It is the same sheet on both tables,
+4. **Bring the character to the campaign table** (« Bring one of my characters », or from the lobby). It is the same sheet on both tables,
    and it **keeps its level**. When it stands more than two levels above the table's best, the screen says by how much. The game
    master sizes fights with each character at its own level, and reads on the sheet what the character lived elsewhere.
 5. **The world remembers for everyone**: a village your group freed on its own table is free at the campaign table too. The game master
@@ -143,7 +143,7 @@ own journey (where it stands on the map, which maps of the land it owns) always 
 - A royal castle town on its river, a great hunting forest, keeps, an abbey above the kings' crypt, dwarven mines and a baron's castle.
 - **Four one-shots in a ladder**, levels 1-2, 3-4, 5-6 and 7-8: a stolen seal at the castle, the hunt of the White Stag, the watchers of a
   ruined keep, the siege of a bridge fort.
-- **« La Couronne d'Aubry »**, a campaign in eight chapters for levels 3 to 10: court intrigue, a forest that closes its paths, an abbey's
+- **« The Crown of Aubry »**, a campaign in eight chapters for levels 3 to 10: court intrigue, a forest that closes its paths, an abbey's
   archives, the crypt of the kings, and a crown that must be given, never taken.
 
 ### The table
@@ -239,7 +239,7 @@ own journey (where it stands on the map, which maps of the land it owns) always 
 
 ### Accounts (`DND_ACCOUNTS=on`)
 - **The rules first** on the lobby, then the tables and your characters of those rules; a table plays the rules it was made with.
-- **A character belongs to its player**, not to a table: brought to another of your tables (« Amener un de mes persos », or from the
+- **A character belongs to its player**, not to a table: brought to another of your tables (« Bring one of my characters », or from the
   lobby in one click), it is the same sheet on both, and what it lives on one is on the other. A warning first when it is in a
   campaign going on. The table's master says whose a character is, or keeps it for a Google address until that person signs in.
 
