@@ -88,7 +88,8 @@
      5
     ]
    ],
-   "note": "sans toit sur l'image ; deux guetteurs en haut ; sa porte donne sur la route"
+   "note": "sans toit sur l'image ; deux guetteurs en haut ; sa porte donne sur la route",
+   "sans_interieur": "ici"
   },
   {
    "nom": "bornes de la barrière, rouge et blanc",
@@ -201,7 +202,8 @@
      13
     ]
    ],
-   "note": "sans toit sur l'image ; une seule porte, au nord"
+   "note": "sans toit sur l'image ; une seule porte, au nord",
+   "sans_interieur": "ici"
   },
   {
    "nom": "rochers du bord de la route",

@@ -41,11 +41,11 @@ Les fils pour la suite : le **vrai testament** (il servira aux chapitres 6, 7 et
 
 ## Lieux (identifiants pour `lieu`)
 
-`abbaye_cloitre`, `chapelle_froide`
+`abbaye_des_gisants`, `chapelle_basse_des_gisants`
 
-L'`abbaye_cloitre` est ici **l'Abbaye des Gisants**, sur son rocher au-dessus de la Vieille-Chasse : un cloître carré, des galeries, la tour du clocher sans cloche, l'abbatiale au nord. N'en dis pas le nom de la carte. La grille de la crypte, sous la tour, ferme l'escalier qui descend à la chapelle basse, puis plus bas à la Porte des Rois ; sa clé pend à la ceinture de Dom Ancelin. Le comptoir du cellérier est ici **la cellule du prieur** : une dalle de pierre pour lit, un coffret. Le banc du chapitre est un banc-coffre. Au début de la scène 1, écris `[CARTE] {"objets": [{"nom": "registres du cellérier", "retire": true}, {"nom": "coffret du cellérier", "retire": true}, {"nom": "coffret du prieur", "genre": "coffre", "case": [20, 3], "etat": "verrouillé"}]}`.
+L'`abbaye_des_gisants` est sur son rocher au-dessus de la Vieille-Chasse : le cloître carré et son puits, les galeries, la tour sans cloche, l'abbatiale au nord, la bibliothèque et le scriptorium à l'ouest, la salle du chapitre et la cellule du prieur à l'est, le réfectoire et la salle des hôtes au sud. La grille de la crypte, dans la tour, ferme l'escalier qui descend à la chapelle basse, puis plus bas à la Porte des Rois ; sa clé pend à la ceinture de Dom Ancelin. Dans **la cellule du prieur**, une dalle de pierre pour lit, et dessous, caché, le coffret du prieur. Le banc du chapitre est un banc-coffre.
 
-La `chapelle_froide` est ici **la chapelle basse de l'abbaye**, creusée dans le flanc du rocher : jadis une chapelle du Forgeron, bien avant l'abbaye ; la statue a perdu sa tête il y a longtemps, le vitrail brisé donne sur le vide et sur la forêt, la petite lampe de l'autel en enclume est éteinte depuis que les Gisants y prient le sommeil. Derrière la statue, un escalier descend vers la Porte des Rois, une porte de bronze dont la serrure a la forme d'un cerf sur une rivière (elle n'est pas sur cette carte, et elle ne s'ouvre pas dans ce chapitre). La trappe près de l'autel mène aux boyaux du rocher. N'en dis pas le nom de la carte. Au début de la scène 4, écris `[CARTE] {"objets": [{"nom": "couchage de Pipette", "retire": true}, {"nom": "couchage des petits", "retire": true}, {"nom": "couchage du fond", "retire": true}, {"nom": "table de Cendrin", "retire": true}, {"nom": "lampe de l'autel", "etat": "éteint"}, {"nom": "cloche d'en bas", "genre": "cloche", "case": [16, 6]}]}`.
+La `chapelle_basse_des_gisants` est creusée dans le flanc du rocher : jadis une chapelle du Forgeron, bien avant l'abbaye ; la statue a perdu sa tête il y a longtemps, le vitrail brisé donne sur le vide et sur la forêt, la petite lampe de l'autel en enclume est éteinte depuis que les Gisants y prient le sommeil ; la cloche d'en bas pend à sa poutre, au nord-est. Derrière la statue, un escalier descend vers la Porte des Rois, une porte de bronze dont la serrure a la forme d'un cerf sur une rivière (elle ne s'ouvre pas dans ce chapitre : le groupe n'y descend pas). La trappe cachée près de l'autel mène aux boyaux du rocher.
 
 ## La carte du monde
 
@@ -55,7 +55,7 @@ De Hautemure à l'abbaye, par le sentier des pèlerins, une journée : `[MONDE] 
 
 ## Scène 1 — L'abbaye sur son rocher (20 minutes)
 
-Lieu `abbaye_cloitre`, ambiance `monastere`, musique `chant_des_moines`.
+Lieu `abbaye_des_gisants`, ambiance `monastere`, musique `chant_des_moines`.
 
 Au crépuscule, l'abbaye se dresse sur son rocher gris, au-dessus des arbres rouges. Une tour sans cloche. À la porterie, frère Onésime ouvre avant qu'on ait frappé, les bras grands ouverts : « Des visiteurs ! De la part de la reine ! Comme c'est bon, comme c'est bon. » Dom Ancelin vient lui-même, lentement, et écoute la demande de la reine les mains croisées sur la poitrine. « Le testament du roi Aubry ? Bien sûr. Demain, à la lumière. Ce soir, vous mangez, vous dormez. »
 
@@ -74,11 +74,13 @@ On loge le groupe dans la salle des hôtes. Frère Onésime souhaite bonne nuit 
 
 ## Scène 2 — La nuit du scriptorium (30 minutes, discrétion ou combat)
 
-Lieu `abbaye_cloitre`, ambiance `monastere`, musique `cambriolage` puis `combat`.
+Lieu `abbaye_des_gisants`, ambiance `monastere`, musique `cambriolage` puis `combat`.
 
 Perrine ne veut pas attendre « demain, à la lumière » : on lui montrera la même copie. Elle veut fouiller la bibliothèque et le scriptorium cette nuit. Minuit approche. Les galeries sont noires ; le puits du cloître luit entre ses deux cierges.
 
 **Les rondes.** La confrérie veille : trois **fanatiques** (fiche « Cultist Fanatic »), frère Onésime en tête, et trois **cultistes** (fiche « Cultist »), masqués de plomb, une lanterne sourde à la main, font le tour des galeries ; trois **armures animées** (fiche « Animated Armor ») se tiennent debout dans les galeries nord, ouest et est. Les armures ne voient pas : elles sentent tout ce qui bouge à douze cases d'elles, même invisible. Combat Faible s'il éclate.
+
+**Les veilleurs du toit.** Sur la tour sans cloche (zone « tour sans cloche ») et au faîte de l'abbatiale, deux **gargouilles** (fiche « Gargoyle », type de pion « gargouille ») sont accroupies parmi les gouttières de pierre. Les frères les appellent « les veilleurs » et leur laissent du sel sur les marches ; les vieux convers jurent qu'elles changent de place les nuits sans lune, et c'est vrai. Elles ne bougent pas tant que personne ne monte dans la tour et que l'alarme n'est pas donnée ; dans le noir, on les prend pour de la pierre sculptée (Perception difficulté 14 : des éclats de pierre neufs sous une griffe qui a bougé). Tactique : à l'alarme, elles plongent sur la lanterne la plus proche dans le jardin du cloître (zone « jardin du cloître »), griffent deux fois, et remontent hors de portée sans provoquer d'attaque d'opportunité ; elles visent d'abord qui porte la lumière. Le poison ne leur fait rien. Ensanglantées, elles retournent sur la tour et se figent. Ce sont des esprits de la pierre du rocher, plus vieux que l'abbaye : elles gardent les toits, pas la confrérie, et ne descendent jamais dans la chapelle basse.
 
 **La fouille**, en trois trouvailles. Chaque trouvaille demande un test (Perrine aide : avantage), et chaque test raté fait du bruit : la ronde approche, et après deux échecs, elle arrive. Perrine éternue une fois, au pire moment, quoi qu'on fasse.
 1. **L'empreinte du catalogue**, dans le rayonnage de la bibliothèque : la page du testament a été coupée, mais la plume a marqué la page d'en dessous. Frotter du charbon dessus (Investigation difficulté 13) fait apparaître : « Testament du roi Aubry, de la main de frère Sigebert. L'original ne quitte pas sa garde. Copies faites : trois. »
@@ -91,7 +93,7 @@ Perrine ne veut pas attendre « demain, à la lumière » : on lui montrera la m
 
 ## Scène 3 — Le copiste (20 minutes, rencontre)
 
-Lieu `abbaye_cloitre`, ambiance `silence`, musique `songe`.
+Lieu `abbaye_des_gisants`, ambiance `silence`, musique `songe`.
 
 Devant le grand livre, quand on prononce le nom de Sigebert ou qu'on touche la reliure, les chandelles du scriptorium se couchent toutes du même côté. Un vieux moine transparent est assis au pupitre, une plume derrière l'oreille, et compte à mi-voix : « Ligne neuf... ligne dix... » Il lève la tête. « Encore des copistes ? Je n'en peux plus des copistes. Ils changent un mot, et puis deux, et puis tout. Ma main me fait mal depuis quatre cents ans. »
 
@@ -117,9 +119,9 @@ Quand la dernière ligne est lue, Sigebert sourit, regarde sa main, la remue : �
 
 ## Scène 4 — La chapelle basse (35 minutes, combat final)
 
-Lieu `chapelle_froide`, ambiance `chapelle_froide`, musique `chant_des_moines` puis `boss`.
+Lieu `chapelle_basse_des_gisants`, ambiance `chapelle_froide`, musique `chant_des_moines` puis `boss`.
 
-Au moment où Sigebert s'efface, sous les pieds du groupe, très loin dans le rocher, une cloche sonne un coup, grave, qui fait vibrer les dalles. La **cloche d'en bas**. Lambert, en chemise de nuit sur le seuil de la salle des hôtes, souffle : « Elle a sonné. » Sous la tour, la grille de la crypte est ouverte (tant que le groupe est encore dans le cloître, lieu `abbaye_cloitre`, écris `[CARTE] {"objets": [{"nom": "grille de la crypte", "etat": "ouverte"}]}`), et un chant bas monte de l'escalier. C'est une invitation. Quand le groupe descend, le lieu devient `chapelle_froide`.
+Au moment où Sigebert s'efface, sous les pieds du groupe, très loin dans le rocher, une cloche sonne un coup, grave, qui fait vibrer les dalles. La **cloche d'en bas**. Lambert, en chemise de nuit sur le seuil de la salle des hôtes, souffle : « Elle a sonné. » Sous la tour, la grille de la crypte est ouverte (tant que le groupe est encore dans le cloître, lieu `abbaye_des_gisants`, écris `[CARTE] {"objets": [{"nom": "grille de la crypte", "etat": "ouverte"}]}`), et un chant bas monte de l'escalier. C'est une invitation. Quand le groupe descend, le lieu devient `chapelle_basse_des_gisants`.
 
 En bas, la chapelle basse : une salle de pierre grise creusée dans le rocher, le vitrail brisé ouvert sur la nuit et sur la forêt, la statue du forgeron sans tête, l'autel en forme d'enclume où la petite lampe est éteinte. Frère Aubin, masqué, tient encore la corde de la cloche. Les Gisants sont en rang, masques de plomb, mains croisées. Devant l'autel, Dom Ancelin tient son propre masque à la main. Il le met lentement. « Vous avez trouvé le vieux Sigebert. Il a toujours eu peur. Les rois dorment, mes enfants. Ils reviendront. Donnez-moi ce parchemin, et rentrez dire à la reine que le roi Aubry prendra soin de son royaume. »
 
@@ -132,11 +134,11 @@ En bas, la chapelle basse : une salle de pierre grise creusée dans le rocher, l
 
 Les Gisants qui se rendent sont des gens perdus, pas des monstres : ils pleurent, prient, répètent que le roi devait revenir. Frère Aubin, s'il est pris, dit que le prieur reçoit des lettres « d'un seigneur au griffon », et que « la dame » vient parfois la nuit, voilée, « pour prier en bas ». Il ne connaît pas son nom.
 
-**La cellule du prieur.** Après le combat, quand le groupe est remonté dans le cloître (lieu `abbaye_cloitre`), la porte de la cellule s'ouvre avec la clé tombée de la ceinture d'Ancelin (`[CARTE] {"objets": [{"nom": "porte du comptoir", "etat": "ouverte"}, {"nom": "coffret du prieur", "etat": "ouvert"}]}`). Sous la dalle de pierre, dans le coffret, des lettres sans signature, scellées d'un **griffon** de cire verte : « Quand la Grise mourra, la porte s'ouvrira ; mes cavaliers attendront au pied du rocher. » Et une note de la main d'Ancelin, un pense-bête de vieil homme : « Le Sceau. Sans lui, rien. La dame aux perles grises le prendra. »
+**La cellule du prieur.** Après le combat, quand le groupe est remonté dans le cloître (lieu `abbaye_des_gisants`), la porte de la cellule s'ouvre avec la clé tombée de la ceinture d'Ancelin (`[CARTE] {"objets": [{"nom": "porte de la cellule du prieur", "etat": "ouverte"}, {"nom": "coffret du prieur", "cache": false, "etat": "ouvert"}]}`). Sous la dalle de pierre, dans le coffret, des lettres sans signature, scellées d'un **griffon** de cire verte : « Quand la Grise mourra, la porte s'ouvrira ; mes cavaliers attendront au pied du rocher. » Et une note de la main d'Ancelin, un pense-bête de vieil homme : « Le Sceau. Sans lui, rien. La dame aux perles grises le prendra. »
 
 ## Fin du chapitre (15 minutes)
 
-Lieu `abbaye_cloitre`, musique `triste` puis `victoire`.
+Lieu `abbaye_des_gisants`, musique `triste` puis `victoire`.
 
 À l'aube, l'abbaye est silencieuse. Les Gisants pris sont enfermés dans le réfectoire ; les autres ont fui avec leur prieur. Frère Josse fait du gruau pour tout le monde en criant « Hein ? Ils sont partis ? Tant mieux, ils ne mangeaient rien ! ». Lambert fait tourner sa toupie dans le cloître. Sous le rayonnage de la bibliothèque, là où Sigebert l'a dit, une dalle se soulève : le **coffre du trésor** des vrais frères. `[CARTE] {"objets": [{"nom": "coffre du trésor", "cache": false, "etat": "ouvert"}]}`.
 
@@ -150,12 +152,12 @@ Accroche pour la suite : dans trois jours, le cortège du prince part pour Griff
 
 ## Échelle de difficulté
 
-Règle-toi sur le niveau le plus haut des fiches et sur le nombre de personnages présents. Repères pour quatre personnages : niveau 6, combat Faible 2 400 PX, Modéré 4 000, Élevé 5 600 ; niveau 7, Faible 3 000, Modéré 5 200, Élevé 6 800. Un cultiste vaut 25, une armure animée 200, un fanatique 450, frère Sigebert 1 100 (s'il se fâche), Dom Ancelin 2 300. Comme écrit, la ronde de nuit fait 2 025 PX (Faible) et la chapelle basse 3 700 (Modéré).
+Règle-toi sur le niveau le plus haut des fiches et sur le nombre de personnages présents. Repères pour quatre personnages : niveau 6, combat Faible 2 400 PX, Modéré 4 000, Élevé 5 600 ; niveau 7, Faible 3 000, Modéré 5 200, Élevé 6 800. Un cultiste vaut 25, une armure animée 200, un fanatique 450, une gargouille 450, frère Sigebert 1 100 (s'il se fâche), Dom Ancelin 2 300. Comme écrit, la ronde de nuit fait 2 925 PX avec les deux gargouilles (Faible) et la chapelle basse 3 700 (Modéré).
 
 - **Niveau 6** : comme écrit.
-- **Niveau 7** : à la ronde, un fanatique et une armure de plus (2 675). À la chapelle, deux fanatiques et une armure de plus (4 800) ; Ancelin garde une seconde boule de feu, mais toujours pas sur ses frères.
-- **Trois personnages** : à la ronde, deux fanatiques, deux cultistes, deux armures (1 350). À la chapelle, Ancelin, un fanatique, quatre cultistes et une armure (3 050) ; la lampe se rallume sans test.
-- **Deux personnages** : à la ronde, un fanatique, deux cultistes, une armure ; une seule trouvaille ratée n'attire personne. À la chapelle, Ancelin, quatre cultistes et une armure ; il fuit dès la moitié de ses points de vie, sans boule de feu.
+- **Niveau 7** : à la ronde, un fanatique, une armure et une gargouille de plus (4 025). À la chapelle, deux fanatiques et une armure de plus (4 800) ; Ancelin garde une seconde boule de feu, mais toujours pas sur ses frères.
+- **Trois personnages** : à la ronde, deux fanatiques, deux cultistes, deux armures et une seule gargouille (1 800). À la chapelle, Ancelin, un fanatique, quatre cultistes et une armure (3 050) ; la lampe se rallume sans test.
+- **Deux personnages** : à la ronde, un fanatique, deux cultistes, une armure, et les gargouilles restent sur la tour ; une seule trouvaille ratée n'attire personne. À la chapelle, Ancelin, quatre cultistes et une armure ; il fuit dès la moitié de ses points de vie, sans boule de feu.
 - **Cinq personnages** : un fanatique et une armure de plus à la ronde comme à la chapelle.
 - Si le combat tourne mal par malchance : Lambert, descendu en douce, frappe la cloche d'en bas de toutes ses forces ; frère Josse, qui n'a rien entendu, entre avec une louche et un chandelier en criant « Hein ? » et les Gisants n'osent pas toucher un vieux convers ; ou Perrine, sans attendre, lit le testament à voix haute.
 

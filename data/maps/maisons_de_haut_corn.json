@@ -1,0 +1,757 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_maisons_de_haut_corn.jpg",
+ "sombre": true,
+ "arrivee": "devant les maisons",
+ "description": "Les maisons de Haut-Corn, vues de haut, toits ôtés, la nuit : trois maisons de pierre côte à côte, de la neige et des rochers autour, et devant, au sud, une bande de neige battue. À l'ouest, la maison de Mamm Goz, la plus vieille bergère du pays : un sol de terre battue, l'âtre et son feu dans le mur de l'ouest, le lit clos à la couverture rouge dans l'angle du nord-est, une petite table et deux tabourets, le rouet et les paniers de laine brute. Au milieu, la maison commune, la plus grande : un plancher, l'âtre au nord, la longue table du conseil et ses deux bancs ; c'est là que loge le Chantre, Maître Hoël : son lit étroit à la couverture violette et sa malle dans l'angle du sud-est, son pupitre de musique, et l'étagère des recueils de chants des trois chœurs le long du mur de l'ouest. À l'est, la cabane du sonneur, la plus petite : le long berceau de bois vide où reposait le grand cor (on l'a monté au col pour la fête), un brasero, une couchette, une corde. Chaque maison a sa porte au sud, sur la neige.",
+ "zones": {
+  "devant les maisons": [
+   12,
+   14
+  ],
+  "seuil de Mamm Goz": [
+   3,
+   13
+  ],
+  "chez Mamm Goz": [
+   4,
+   8
+  ],
+  "âtre de Mamm Goz": [
+   3,
+   6
+  ],
+  "seuil de la maison commune": [
+   12,
+   13
+  ],
+  "maison commune": [
+   12,
+   8
+  ],
+  "coin du Chantre": [
+   14,
+   9
+  ],
+  "seuil de la cabane": [
+   20,
+   13
+  ],
+  "cabane du sonneur": [
+   20,
+   9
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "#.o..oo##..###...#######",
+  "#....oo##...oo...#######",
+  "#......##.oooooo.#######",
+  "##o...o##.oooooo.##oooo#",
+  "##o...o##.oooooo.##....#",
+  "##o..oo##o.......##.o..#",
+  "#......##o.....oo##...o#",
+  "#ooo.oo##oo....oo##...o#",
+  "#ooo.oo##o....o..##o..o#",
+  "#ooo..o##........##....#",
+  "###..#######..######..##",
+  "........................",
+  "........................",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "âtre de Mamm Goz",
+   "cases": [
+    [
+     1,
+     5,
+     2,
+     7
+    ]
+   ],
+   "note": "un feu de tourbe et de mélèze ; une marmite de lait chaud"
+  },
+  {
+   "nom": "pot à sel",
+   "cases": [
+    [
+     2,
+     2,
+     2,
+     2
+    ]
+   ]
+  },
+  {
+   "nom": "lit clos de Mamm Goz",
+   "cases": [
+    [
+     5,
+     2,
+     6,
+     3
+    ]
+   ],
+   "note": "une boîte de bois fermée de volets, une couverture rouge"
+  },
+  {
+   "nom": "table et tabourets de Mamm Goz",
+   "cases": [
+    [
+     6,
+     5,
+     6,
+     7
+    ],
+    [
+     5,
+     7,
+     5,
+     7
+    ]
+   ]
+  },
+  {
+   "nom": "paniers de laine brute",
+   "cases": [
+    [
+     1,
+     9,
+     3,
+     11
+    ]
+   ],
+   "note": "on se cache derrière ; la laine amortit une chute"
+  },
+  {
+   "nom": "rouet et laine filée",
+   "cases": [
+    [
+     5,
+     9,
+     6,
+     10
+    ],
+    [
+     6,
+     11,
+     6,
+     11
+    ]
+   ],
+   "note": "Mamm Goz y file en fredonnant l'air sans paroles"
+  },
+  {
+   "nom": "âtre de la maison commune",
+   "cases": [
+    [
+     11,
+     2,
+     13,
+     2
+    ],
+    [
+     12,
+     3,
+     13,
+     3
+    ]
+   ],
+   "note": "un bon feu ; on s'y réunit les soirs de conseil"
+  },
+  {
+   "nom": "table du conseil et ses bancs",
+   "cases": [
+    [
+     10,
+     4,
+     15,
+     6
+    ]
+   ],
+   "note": "on monte dessus"
+  },
+  {
+   "nom": "étagère des recueils de chants",
+   "cases": [
+    [
+     9,
+     7,
+     9,
+     10
+    ]
+   ],
+   "note": "les cantiques des trois chœurs, copiés de la main du Chantre, chacun sur son air"
+  },
+  {
+   "nom": "pupitre de musique",
+   "cases": [
+    [
+     10,
+     9,
+     10,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "lit du Chantre",
+   "cases": [
+    [
+     15,
+     8,
+     16,
+     9
+    ]
+   ],
+   "note": "une couverture violette, bien tirée"
+  },
+  {
+   "nom": "malle du Chantre",
+   "cases": [
+    [
+     14,
+     10,
+     14,
+     10
+    ]
+   ]
+  },
+  {
+   "nom": "berceau du grand cor, vide",
+   "cases": [
+    [
+     19,
+     5,
+     22,
+     5
+    ]
+   ],
+   "note": "un long berceau de bois : le cor des bergers n'y est plus, on l'a monté au col « pour la fête »"
+  },
+  {
+   "nom": "brasero du sonneur",
+   "cases": [
+    [
+     20,
+     7,
+     20,
+     7
+    ]
+   ]
+  },
+  {
+   "nom": "couchette du sonneur",
+   "cases": [
+    [
+     22,
+     8,
+     22,
+     10
+    ]
+   ]
+  },
+  {
+   "nom": "rouleau de corde",
+   "cases": [
+    [
+     19,
+     10,
+     19,
+     10
+    ]
+   ]
+  },
+  {
+   "nom": "murs de pierre, neige et rochers",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     7,
+     2,
+     8,
+     2
+    ],
+    [
+     11,
+     2,
+     13,
+     2
+    ],
+    [
+     17,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     7,
+     3,
+     8,
+     3
+    ],
+    [
+     17,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     0,
+     4
+    ],
+    [
+     7,
+     4,
+     8,
+     4
+    ],
+    [
+     17,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     1,
+     5
+    ],
+    [
+     7,
+     5,
+     8,
+     5
+    ],
+    [
+     17,
+     5,
+     18,
+     5
+    ],
+    [
+     23,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     1,
+     6
+    ],
+    [
+     7,
+     6,
+     8,
+     6
+    ],
+    [
+     17,
+     6,
+     18,
+     6
+    ],
+    [
+     23,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     1,
+     7
+    ],
+    [
+     7,
+     7,
+     8,
+     7
+    ],
+    [
+     17,
+     7,
+     18,
+     7
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     0,
+     8
+    ],
+    [
+     7,
+     8,
+     8,
+     8
+    ],
+    [
+     17,
+     8,
+     18,
+     8
+    ],
+    [
+     23,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     0,
+     9
+    ],
+    [
+     7,
+     9,
+     8,
+     9
+    ],
+    [
+     17,
+     9,
+     18,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     0,
+     10
+    ],
+    [
+     7,
+     10,
+     8,
+     10
+    ],
+    [
+     17,
+     10,
+     18,
+     10
+    ],
+    [
+     23,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     0,
+     11
+    ],
+    [
+     7,
+     11,
+     8,
+     11
+    ],
+    [
+     17,
+     11,
+     18,
+     11
+    ],
+    [
+     23,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     2,
+     12
+    ],
+    [
+     5,
+     12,
+     11,
+     12
+    ],
+    [
+     14,
+     12,
+     19,
+     12
+    ],
+    [
+     22,
+     12,
+     23,
+     12
+    ]
+   ],
+   "note": "de la pierre grise sous la neige ; autour et entre les maisons, des rochers enneigés où l'on ne passe pas"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "feu de Mamm Goz",
+   "genre": "feu",
+   "case": [
+    2,
+    6
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lit clos de Mamm Goz",
+   "genre": "lit",
+   "case": [
+    5,
+    2
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "sous le matelas de paille, rien : la corde à nœuds, Mamm Goz la porte à sa ceinture",
+   "peint": true
+  },
+  {
+   "nom": "table de Mamm Goz",
+   "genre": "table",
+   "case": [
+    6,
+    5
+   ],
+   "taille": [
+    1,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "paniers de laine",
+   "genre": "caisse",
+   "case": [
+    1,
+    9
+   ],
+   "taille": [
+    3,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "feu de la maison commune",
+   "genre": "feu",
+   "case": [
+    12,
+    3
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table du conseil",
+   "genre": "table",
+   "case": [
+    10,
+    4
+   ],
+   "taille": [
+    6,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "recueils de chants",
+   "genre": "étagères",
+   "case": [
+    9,
+    7
+   ],
+   "taille": [
+    1,
+    4
+   ],
+   "note": "chaque chœur a son cantique, sur son air ; qui pose deux recueils côte à côte voit que les vers riment d'un cantique à l'autre (Investigation difficulté 13)",
+   "peint": true
+  },
+  {
+   "nom": "lit du Chantre",
+   "genre": "lit",
+   "case": [
+    15,
+    8
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "malle du Chantre",
+   "genre": "coffre",
+   "case": [
+    14,
+    10
+   ],
+   "etat": "verrouillé",
+   "note": "des habits de voyage, un diapason d'argent, une bourse de vingt pièces d'or : le mécène paie bien ; ses papiers, Hoël les garde dans son étui",
+   "peint": true
+  },
+  {
+   "nom": "brasero du sonneur",
+   "genre": "brasier",
+   "case": [
+    20,
+    7
+   ],
+   "peint": true
+  },
+  {
+   "nom": "couchette du sonneur",
+   "genre": "couchage",
+   "case": [
+    22,
+    8
+   ]
+  },
+  {
+   "nom": "rouleau de corde",
+   "genre": "corde",
+   "case": [
+    19,
+    10
+   ],
+   "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte de Mamm Goz",
+   "en": "Mamm Goz's door",
+   "cases": [
+    [
+     3,
+     12
+    ],
+    [
+     4,
+     12
+    ]
+   ],
+   "vers": "haut_corn",
+   "sens": "sortir",
+   "moyen": "porte",
+   "arrivee": [
+    5,
+    9
+   ],
+   "arrivee_sol": [
+    9,
+    4
+   ]
+  },
+  {
+   "nom": "porte de la maison commune",
+   "en": "the common house door",
+   "cases": [
+    [
+     12,
+     12
+    ],
+    [
+     13,
+     12
+    ]
+   ],
+   "vers": "haut_corn",
+   "sens": "sortir",
+   "moyen": "porte",
+   "arrivee": [
+    9,
+    5
+   ],
+   "arrivee_sol": [
+    15,
+    1
+   ]
+  },
+  {
+   "nom": "porte de la cabane du sonneur",
+   "en": "the horn-blower's door",
+   "cases": [
+    [
+     20,
+     12
+    ],
+    [
+     21,
+     12
+    ]
+   ],
+   "vers": "haut_corn",
+   "sens": "sortir",
+   "moyen": "porte",
+   "arrivee": [
+    7,
+    5
+   ],
+   "arrivee_sol": [
+    14,
+    1
+   ]
+  }
+ ]
+}

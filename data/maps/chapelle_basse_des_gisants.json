@@ -1,0 +1,639 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_chapelle_basse_des_gisants.jpg",
+ "sombre": true,
+ "arrivee": "bas de l'escalier de l'abbaye",
+ "description": "La chapelle basse des Gisants, creusée dans le flanc du rocher sous l'abbaye, vue de haut sans sa voûte, la nuit, à la lueur de quelques chandelles : une grande salle aux murs de roc brut et au sol de vieilles dalles usées ; au nord, la grande statue du Forgeron, barbu, sans tête, les deux mains ouvertes, et à sa droite, derrière elle, un escalier étroit qui descend dans le noir vers la Porte des Rois ; au milieu, l'autel en forme d'enclume, la petite lampe de cuivre dessus ; dans le mur de l'ouest, un grand vitrail brisé ouvert sur le vide, et loin en dessous, les cimes noires de la forêt d'automne ; au nord-est, la cloche d'en bas, une vieille cloche de bronze pendue bas à une lourde poutre, sa corde qui pend ; contre le mur de l'est, un foyer creusé dans le roc, gravé de marteaux, une flamme bleue dedans ; quatre vieilles armures debout contre les murs ; au sud-est, le bas de l'escalier qui descend de l'abbaye.",
+ "zones": {
+  "bas de l'escalier de l'abbaye": [
+   14,
+   11
+  ],
+  "escalier de l'abbaye": [
+   16,
+   13
+  ],
+  "devant l'autel": [
+   12,
+   9
+  ],
+  "pied de la statue": [
+   10,
+   5
+  ],
+  "escalier de la Porte des Rois": [
+   13,
+   2
+  ],
+  "sous la cloche": [
+   18,
+   5
+  ],
+  "foyer gravé": [
+   18,
+   8
+  ],
+  "sous le vitrail brisé": [
+   5,
+   7
+  ],
+  "nef": [
+   9,
+   10
+  ]
+ },
+ "grille": [
+  "xxxx#########oo#########",
+  "xx###########oo#########",
+  "xx######..###oo#########",
+  "xx####....###oo.########",
+  "xx####....###oo.oo.#####",
+  "xx###......oo...oo.#####",
+  "xx###..............ooo##",
+  "xxxoo......ooo.....ooo##",
+  "xxxoo......ooo.....ooo##",
+  "xx###..............ooo##",
+  "xx###..............#####",
+  "xx####............######",
+  "xxxxxx#........ooo######",
+  "xxxxxx#########ooo######",
+  "xxxxxxx########ooo######",
+  "xxxxxxx########ooo######"
+ ],
+ "decor": [
+  {
+   "nom": "statue du Forgeron",
+   "cases": [
+    [
+     10,
+     1,
+     12,
+     4
+    ],
+    [
+     11,
+     5,
+     12,
+     5
+    ]
+   ],
+   "note": "sans tête depuis des siècles, les mains ouvertes ; on se cache derrière"
+  },
+  {
+   "nom": "escalier de la Porte des Rois",
+   "cases": [
+    [
+     13,
+     0,
+     14,
+     4
+    ]
+   ],
+   "note": "étroit, derrière la statue ; il descend à la Porte des Rois et à la crypte"
+  },
+  {
+   "nom": "autel en forme d'enclume",
+   "cases": [
+    [
+     11,
+     7,
+     13,
+     8
+    ]
+   ],
+   "note": "la petite lampe de cuivre, éteinte depuis que les Gisants y prient le sommeil"
+  },
+  {
+   "nom": "cloche d'en bas",
+   "cases": [
+    [
+     16,
+     4,
+     17,
+     5
+    ]
+   ],
+   "note": "de bronze, pendue à hauteur d'homme : qui la frappe fait trembler le rocher"
+  },
+  {
+   "nom": "foyer gravé",
+   "cases": [
+    [
+     19,
+     6,
+     21,
+     9
+    ]
+   ],
+   "note": "creusé dans le roc, gravé de marteaux, une flamme bleue : un Gisant qui saisit le parchemin y court pour le brûler"
+  },
+  {
+   "nom": "vitrail brisé",
+   "cases": [
+    [
+     3,
+     7,
+     4,
+     8
+    ]
+   ],
+   "note": "des éclats de couleur ; on passe le rebord en grimpant (Athlétisme difficulté 10) ; derrière, le vide"
+  },
+  {
+   "nom": "le vide derrière le vitrail",
+   "cases": [
+    [
+     2,
+     7,
+     2,
+     8
+    ]
+   ],
+   "note": "trente mètres de roc à pic jusqu'aux arbres"
+  },
+  {
+   "nom": "escalier de l'abbaye",
+   "cases": [
+    [
+     15,
+     12,
+     17,
+     15
+    ]
+   ],
+   "note": "il remonte sous la tour de l'abbaye, jusqu'à la grille de la crypte ; terrain difficile"
+  },
+  {
+   "nom": "roc de la chapelle",
+   "cases": [
+    [
+     4,
+     0,
+     12,
+     0
+    ],
+    [
+     15,
+     0,
+     23,
+     0
+    ],
+    [
+     2,
+     1,
+     12,
+     1
+    ],
+    [
+     15,
+     1,
+     23,
+     1
+    ],
+    [
+     2,
+     2,
+     7,
+     2
+    ],
+    [
+     10,
+     2,
+     12,
+     2
+    ],
+    [
+     15,
+     2,
+     23,
+     2
+    ],
+    [
+     2,
+     3,
+     5,
+     3
+    ],
+    [
+     10,
+     3,
+     12,
+     3
+    ],
+    [
+     16,
+     3,
+     23,
+     3
+    ],
+    [
+     2,
+     4,
+     5,
+     4
+    ],
+    [
+     10,
+     4,
+     12,
+     4
+    ],
+    [
+     19,
+     4,
+     23,
+     4
+    ],
+    [
+     2,
+     5,
+     4,
+     5
+    ],
+    [
+     19,
+     5,
+     23,
+     5
+    ],
+    [
+     2,
+     6,
+     4,
+     6
+    ],
+    [
+     22,
+     6,
+     23,
+     6
+    ],
+    [
+     22,
+     7,
+     23,
+     7
+    ],
+    [
+     22,
+     8,
+     23,
+     8
+    ],
+    [
+     2,
+     9,
+     4,
+     9
+    ],
+    [
+     22,
+     9,
+     23,
+     9
+    ],
+    [
+     2,
+     10,
+     4,
+     10
+    ],
+    [
+     19,
+     10,
+     23,
+     10
+    ],
+    [
+     2,
+     11,
+     5,
+     11
+    ],
+    [
+     18,
+     11,
+     23,
+     11
+    ],
+    [
+     6,
+     12,
+     6,
+     12
+    ],
+    [
+     18,
+     12,
+     23,
+     12
+    ],
+    [
+     6,
+     13,
+     14,
+     13
+    ],
+    [
+     18,
+     13,
+     23,
+     13
+    ],
+    [
+     7,
+     14,
+     14,
+     14
+    ],
+    [
+     18,
+     14,
+     23,
+     14
+    ],
+    [
+     7,
+     15,
+     14,
+     15
+    ],
+    [
+     18,
+     15,
+     23,
+     15
+    ]
+   ],
+   "note": "le roc brut du rocher de l'abbaye"
+  },
+  {
+   "nom": "la forêt loin en dessous",
+   "cases": [
+    [
+     0,
+     0,
+     3,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     0,
+     2,
+     1,
+     2
+    ],
+    [
+     0,
+     3,
+     1,
+     3
+    ],
+    [
+     0,
+     4,
+     1,
+     4
+    ],
+    [
+     0,
+     5,
+     1,
+     5
+    ],
+    [
+     0,
+     6,
+     1,
+     6
+    ],
+    [
+     0,
+     7,
+     2,
+     7
+    ],
+    [
+     0,
+     8,
+     2,
+     8
+    ],
+    [
+     0,
+     9,
+     1,
+     9
+    ],
+    [
+     0,
+     10,
+     1,
+     10
+    ],
+    [
+     0,
+     11,
+     1,
+     11
+    ],
+    [
+     0,
+     12,
+     5,
+     12
+    ],
+    [
+     0,
+     13,
+     5,
+     13
+    ],
+    [
+     0,
+     14,
+     6,
+     14
+    ],
+    [
+     0,
+     15,
+     6,
+     15
+    ]
+   ],
+   "note": "le flanc du rocher et les cimes de la forêt, trente mètres plus bas"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "lampe de l'autel",
+   "genre": "lanterne",
+   "case": [
+    12,
+    7
+   ],
+   "etat": "éteinte",
+   "note": "la lampe du Forgeron : rallumée (une action, un feu à soi, Religion difficulté 12), les armures du Rocher s'agenouillent et ne se battent plus tant qu'elle brûle",
+   "peint": true
+  },
+  {
+   "nom": "flamme bleue du foyer",
+   "genre": "brasier",
+   "case": [
+    20,
+    8
+   ],
+   "peint": true
+  },
+  {
+   "nom": "cierges des Gisants",
+   "genre": "lanterne",
+   "case": [
+    9,
+    6
+   ],
+   "note": "posés par terre devant l'autel"
+  },
+  {
+   "nom": "cloche d'en bas",
+   "genre": "cloche",
+   "case": [
+    16,
+    4
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "un coup (une action) : chaque Gisant masqué, Sagesse difficulté 12 ou Neutralisé jusqu'à la fin de son prochain tour ; une seule fois",
+   "peint": true
+  },
+  {
+   "nom": "corde de la cloche",
+   "genre": "corde de cloche",
+   "case": [
+    17,
+    6
+   ],
+   "peint": true
+  },
+  {
+   "nom": "statue du Forgeron",
+   "genre": "statue",
+   "case": [
+    11,
+    5
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "trappe de la crypte",
+   "genre": "trappe",
+   "case": [
+    14,
+    8
+   ],
+   "note": "près de l'autel, sous une dalle : elle mène aux boyaux du rocher, qui se divisent dix fois",
+   "cache": true
+  },
+  {
+   "nom": "armure du nord-ouest",
+   "genre": "statue",
+   "case": [
+    6,
+    4
+   ],
+   "note": "une armure du Rocher : si elle se détache du mur, pose son pion et retire la statue",
+   "peint": true
+  },
+  {
+   "nom": "armure de l'ouest",
+   "genre": "statue",
+   "case": [
+    6,
+    10
+   ],
+   "note": "une armure du Rocher",
+   "peint": true
+  },
+  {
+   "nom": "armure de l'est",
+   "genre": "statue",
+   "case": [
+    17,
+    10
+   ],
+   "note": "une armure du Rocher",
+   "peint": true
+  },
+  {
+   "nom": "armure du sud",
+   "genre": "statue",
+   "case": [
+    12,
+    12
+   ],
+   "note": "une armure du Rocher",
+   "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "escalier de l'abbaye",
+   "en": "the stair up to the abbey",
+   "cases": [
+    [
+     15,
+     15
+    ],
+    [
+     16,
+     15
+    ],
+    [
+     17,
+     15
+    ]
+   ],
+   "vers": "abbaye_des_gisants",
+   "sens": "haut",
+   "moyen": "escalier",
+   "arrivee": [
+    18,
+    2
+   ]
+  },
+  {
+   "nom": "escalier de la Porte des Rois",
+   "en": "the stair down to the Kings' Door",
+   "cases": [
+    [
+     13,
+     0
+    ],
+    [
+     14,
+     0
+    ]
+   ],
+   "vers": "crypte_des_rois",
+   "sens": "bas",
+   "moyen": "escalier",
+   "arrivee": [
+    2,
+    4
+   ]
+  }
+ ]
+}

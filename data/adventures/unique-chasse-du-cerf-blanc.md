@@ -29,9 +29,9 @@ Qui a payé les bûcherons ? Un homme en gants gris, qui n'a pas dit son nom, et
 
 ## Lieux (identifiants pour `lieu`)
 
-`taverne`, `gue_du_bois`, `camp_des_bucherons`, `creux_des_araignees`, `chene_qui_dort`, `antre_de_la_ronce`
+`pavillon_du_cerf_blanc`, `gue_du_bois`, `camp_des_bucherons`, `creux_des_araignees`, `chene_qui_dort`, `antre_de_la_ronce`
 
-La `taverne` est ici **la grande salle du Pavillon du Cerf Blanc**, le rendez-vous de chasse royal à la lisière est de la forêt : des bois de cerf au-dessus de la cheminée, des cors pendus aux poutres, des chiens couchés devant le feu. N'en dis pas le nom de la carte. Le fauteuil de la patronne est celui de Dame Mahaut, son coffre est celui de l'Ordre. Au début de la scène 1, écris `[CARTE] {"objets": [{"nom": "caisse de harengs", "retire": true}, {"nom": "table des pêcheurs", "retire": true}, {"nom": "tabouret des pêcheurs", "retire": true}, {"nom": "tonnelet de rhum", "retire": true}]}` : on est loin de la mer.
+Le `pavillon_du_cerf_blanc` est le rendez-vous de chasse royal à la lisière est de la forêt : dans la grande salle, les bois blancs d'un cerf au-dessus de la cheminée, des cors pendus aux murs, la longue table, le fauteuil aux coussins rouges de Dame Mahaut et le coffre vert de l'Ordre ; à l'ouest le chenil et l'écurie, où tremble Pommeau ; à l'est la chambre de la Grande Veneuse, où est dépliée la carte de la forêt, et le dortoir des veneurs.
 
 Le `gue_du_bois` est ici le **gué des Hêtres**, sur la petite rivière de la Brune, à deux heures du Pavillon. La caisse tombée du bât est celle des vivres de la chasse, lâchée par un cheval de bât quand les loups ont chargé : au début de la scène 2, écris `[CARTE] {"objets": [{"nom": "caisse de cierges", "retire": true}]}`. Le bout d'étoffe noué à la croix est un signe des veneurs : « par ici ».
 
@@ -45,7 +45,7 @@ L'`antre_de_la_ronce` est le repaire de Mère Épine, tel qu'il est.
 
 ## Scène 1 — Le Pavillon du Cerf Blanc (15 minutes)
 
-Lieu `taverne`, ambiance `taverne`, musique `mystere`.
+Lieu `pavillon_du_cerf_blanc`, ambiance `taverne`, musique `mystere`.
 
 Sur la carte du monde, avant tout : `[MONDE] {"lieu": "Le Pavillon du Cerf Blanc"}`, et la **Carte du Val-Royal** si le groupe ne l'a pas déjà (une carte de veneur sur parchemin fin, dépliée par Dame Mahaut sur la longue table) : `[MONDE] {"carte": "Carte du Val-Royal"}`.
 

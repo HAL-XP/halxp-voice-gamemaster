@@ -1,0 +1,740 @@
+{
+ "note": "What each class and subclass feature does to the numbers, for the screens (web/levels.js) and the audit (tools/audit_capacites.py). Keyed by the feature names of class_levels.json and subclass_levels.json. Rules read in the System Reference Document 5.2.1 (Wizards of the Coast LLC, CC-BY-4.0) for 'srd' entries; the table's own 2024 books for the others (private use). Keys: ca (unarmored Armor Class: 10 + the abilities listed; bouclier = a Shield keeps it), vitesse (metres more; sauf: lourde = not in Heavy armor, armure_bouclier = no armor nor Shield; ressource = the metres read in the class table), sauvegardes (proficiency in these saving throws, or 'toutes'), sauvegardes_bonus (an ability modifier added to every save, minimum min), competences_demi (half the proficiency bonus to skills without proficiency), bonus_competences (an ability modifier added to some skills, when the sheet holds the line si), plancher_competence (a d20 of 9 or less counts as this on a proficient skill), avantage (initiative, sauvegarde:XXX, competence:Name), initiative_bonus (an ability modifier added to initiative), critique (lowest d20 that is a Critical Hit), carac (ability scores raised at that level, up to max), arts_martiaux (Monk weapons and Unarmed Strike with the Martial Arts die), ressource (a count written with the class resources: valeur, par_niveau, carac+min, or valeurs by level), degats (extra damage dice on a weapon hit: des, or des_par_niveau, or des_ressource; quand: arme, corps_a_corps, finesse_distance; une_fois = once per turn; auto = always added; si = only when the sheet holds that line; rage = only while raging; temeraire = only with Reckless Attack this turn), incantation (a subclass that casts: ability, list, cantrips, prepared spells and slots by level), listes_sorts (spell lists the level-up offers besides the class's own). choix: what the level-up asks at that level: expertise (nombre skills the character is proficient in become Expertise; liste limits them), competence (nombre new skill proficiencies, from liste or any), competence_expertise (proficiency and Expertise at once), option (nombre options of an options_classe group; nombre_ressource: as many as the class resource grows), botte (Weapon Mastery: as many weapons as the resource 'bottes d'arme' grows), un_parmi (one of the named options), sort (one spell of that level from the class list), texte (the player's own words).",
+ "classes": {
+  "Barbare": {
+   "effets": [
+    {
+     "capacite": "Rage",
+     "source": "SRD 5.2.1 l. 3565",
+     "applique": "écran : bonus de dégâts de rage sur les attaques de Force (rollDamage) ; usages dans les ressources"
+    },
+    {
+     "capacite": "Défense sans armure",
+     "ca": {
+      "carac": [
+       "DEX",
+       "CON"
+      ],
+      "bouclier": true
+     },
+     "source": "SRD 5.2.1 l. 3735"
+    },
+    {
+     "capacite": "Sens du danger",
+     "avantage": [
+      "sauvegarde:DEX"
+     ],
+     "source": "SRD 5.2.1 l. 3751"
+    },
+    {
+     "capacite": "Attaque téméraire",
+     "source": "SRD 5.2.1 l. 3756",
+     "applique": "écran : avantage aux attaques de Force du tour, dit au MJ (turn_words)"
+    },
+    {
+     "capacite": "Attaque supplémentaire",
+     "attaques": 2,
+     "source": "SRD 5.2.1 l. 3789"
+    },
+    {
+     "capacite": "Déplacement rapide",
+     "vitesse": {
+      "m": 3,
+      "sauf": "lourde"
+     },
+     "source": "SRD 5.2.1 l. 3792"
+    },
+    {
+     "capacite": "Instinct sauvage",
+     "avantage": [
+      "initiative"
+     ],
+     "source": "SRD 5.2.1 l. 3795"
+    },
+    {
+     "capacite": "Frappe brutale",
+     "degats": {
+      "des_par_niveau": {
+       "9": "1d10",
+       "17": "2d10"
+      },
+      "quand": "corps_a_corps",
+      "une_fois": true,
+      "temeraire": true,
+      "option": true
+     },
+     "source": "SRD 5.2.1 l. 3801"
+    },
+    {
+     "capacite": "Champion primitif",
+     "carac": {
+      "FOR": 4,
+      "CON": 4,
+      "max": 25
+     },
+     "source": "SRD 5.2.1 l. 3867"
+    }
+   ],
+   "choix": [
+    {
+     "niveau": 3,
+     "capacite": "Savoir primitif",
+     "type": "competence",
+     "nombre": 1,
+     "liste": [
+      "Dressage",
+      "Athlétisme",
+      "Intimidation",
+      "Nature",
+      "Perception",
+      "Survie"
+     ],
+     "source": "SRD 5.2.1 l. 3772"
+    }
+   ]
+  },
+  "Barde": {
+   "effets": [
+    {
+     "capacite": "Inspiration bardique",
+     "ressource": {
+      "nom": "inspirations bardiques",
+      "carac": "CHA",
+      "min": 1
+     },
+     "source": "SRD 5.2.1 l. 3958, 4299"
+    },
+    {
+     "capacite": "Touche-à-tout",
+     "competences_demi": true,
+     "source": "SRD 5.2.1 l. 4363"
+    },
+    {
+     "capacite": "Secrets magiques",
+     "listes_sorts": [
+      "Clerc",
+      "Druide",
+      "Magicien"
+     ],
+     "source": "SRD 5.2.1 l. 4400"
+    }
+   ],
+   "choix": [
+    {
+     "niveau": 2,
+     "capacite": "Expertise",
+     "type": "expertise",
+     "nombre": 2,
+     "source": "SRD 5.2.1 l. 4356"
+    },
+    {
+     "niveau": 9,
+     "capacite": "Expertise",
+     "type": "expertise",
+     "nombre": 2,
+     "source": "SRD 5.2.1 l. 4356 (deux de plus au niveau 9)"
+    }
+   ]
+  },
+  "Clerc": {
+   "effets": [
+    {
+     "capacite": "Ordre divin",
+     "bonus_competences": {
+      "si": "ordre divin : thaumaturge",
+      "competences": [
+       "Arcanes",
+       "Religion"
+      ],
+      "carac": "SAG",
+      "min": 1
+     },
+     "source": "SRD 5.2.1 l. 5331"
+    },
+    {
+     "capacite": "Frappes bénies",
+     "degats": {
+      "des_par_niveau": {
+       "7": "1d8",
+       "14": "2d8"
+      },
+      "quand": "arme",
+      "une_fois": true,
+      "si": "frappes benies : frappe divine",
+      "type": "nécrotique ou radiant"
+     },
+     "source": "SRD 5.2.1 l. 5405, 5424"
+    }
+   ],
+   "choix": [
+    {
+     "niveau": 7,
+     "capacite": "Frappes bénies",
+     "type": "un_parmi",
+     "options": [
+      [
+       "Frappe divine",
+       "une fois par tour, une attaque d'arme qui touche inflige 1d8 nécrotique ou radiant de plus (2d8 au niveau 14)"
+      ],
+      [
+       "Incantation puissante",
+       "ajoute le modificateur de Sagesse aux dégâts des sorts mineurs de clerc"
+      ]
+     ],
+     "source": "SRD 5.2.1 l. 5405"
+    }
+   ]
+  },
+  "Druide": {
+   "effets": [
+    {
+     "capacite": "Ordre primitif",
+     "bonus_competences": {
+      "si": "ordre primitif : mage",
+      "competences": [
+       "Arcanes",
+       "Nature"
+      ],
+      "carac": "SAG",
+      "min": 1
+     },
+     "source": "SRD 5.2.1 l. 6322"
+    },
+    {
+     "capacite": "Furie élémentaire",
+     "degats": {
+      "des_par_niveau": {
+       "7": "1d8",
+       "15": "2d8"
+      },
+      "quand": "arme",
+      "une_fois": true,
+      "si": "furie elementaire : frappe primitive",
+      "type": "froid, feu, foudre ou tonnerre"
+     },
+     "source": "SRD 5.2.1 l. 6449"
+    }
+   ],
+   "choix": [
+    {
+     "niveau": 7,
+     "capacite": "Furie élémentaire",
+     "type": "un_parmi",
+     "options": [
+      [
+       "Frappe primitive",
+       "une fois par tour, une attaque d'arme ou de forme sauvage qui touche inflige 1d8 froid, feu, foudre ou tonnerre de plus (2d8 au niveau 15)"
+      ],
+      [
+       "Incantation puissante",
+       "ajoute le modificateur de Sagesse aux dégâts des sorts mineurs de druide"
+      ]
+     ],
+     "source": "SRD 5.2.1 l. 6449"
+    }
+   ]
+  },
+  "Guerrier": {
+   "effets": [
+    {
+     "capacite": "Style de combat",
+     "source": "SRD 5.2.1 l. 7088",
+     "applique": "montée de niveau (stylesDue) ; écran et serveur (styles.py)"
+    },
+    {
+     "capacite": "Fougue (une utilisation)",
+     "source": "SRD 5.2.1 l. 7230",
+     "applique": "serveur : ses attaques à nouveau (turn_words)"
+    },
+    {
+     "capacite": "Attaque supplémentaire",
+     "attaques": 2,
+     "source": "SRD 5.2.1 l. 7258"
+    },
+    {
+     "capacite": "Deux attaques supplémentaires",
+     "attaques": 3,
+     "source": "SRD 5.2.1 l. 7277"
+    },
+    {
+     "capacite": "Trois attaques supplémentaires",
+     "attaques": 4,
+     "source": "SRD 5.2.1 l. 7290"
+    }
+   ],
+   "choix": []
+  },
+  "Moine": {
+   "effets": [
+    {
+     "capacite": "Arts martiaux",
+     "arts_martiaux": true,
+     "attaques_bonus": 1,
+     "source": "SRD 5.2.1 l. 7384"
+    },
+    {
+     "capacite": "Défense sans armure",
+     "ca": {
+      "carac": [
+       "DEX",
+       "SAG"
+      ],
+      "bouclier": false
+     },
+     "source": "SRD 5.2.1 l. 7408"
+    },
+    {
+     "capacite": "Crédo du moine",
+     "attaques_bonus": 2,
+     "source": "SRD 5.2.1 l. 7412, 7429 (Déluge de coups : deux frappes)"
+    },
+    {
+     "capacite": "Déplacement sans armure",
+     "vitesse": {
+      "ressource": "déplacement sans armure",
+      "sauf": "armure_bouclier"
+     },
+     "source": "SRD 5.2.1 l. 7576"
+    },
+    {
+     "capacite": "Attaque supplémentaire",
+     "attaques": 2,
+     "source": "SRD 5.2.1 l. 7620"
+    },
+    {
+     "capacite": "Concentration accrue",
+     "attaques_bonus": 3,
+     "source": "SRD 5.2.1 l. 7649"
+    },
+    {
+     "capacite": "Survivant discipliné",
+     "sauvegardes": "toutes",
+     "source": "SRD 5.2.1 l. 7680"
+    },
+    {
+     "capacite": "Corps et esprit",
+     "carac": {
+      "DEX": 4,
+      "SAG": 4,
+      "max": 25
+     },
+     "source": "SRD 5.2.1 l. 7700"
+    }
+   ],
+   "choix": []
+  },
+  "Paladin": {
+   "effets": [
+    {
+     "capacite": "Imposition des mains",
+     "ressource": {
+      "nom": "imposition des mains",
+      "par_niveau": 5
+     },
+     "source": "SRD 5.2.1 l. 7797"
+    },
+    {
+     "capacite": "Bottes d'arme",
+     "ressource": {
+      "nom": "bottes d'arme",
+      "valeur": 2
+     },
+     "source": "SRD 5.2.1 l. 8082"
+    },
+    {
+     "capacite": "Attaque supplémentaire",
+     "attaques": 2,
+     "source": "SRD 5.2.1 l. 8149"
+    },
+    {
+     "capacite": "Aura de protection",
+     "sauvegardes_bonus": {
+      "carac": "CHA",
+      "min": 1
+     },
+     "source": "SRD 5.2.1 l. 8158"
+    },
+    {
+     "capacite": "Frappes radiantes",
+     "degats": {
+      "des": "1d8",
+      "quand": "corps_a_corps",
+      "auto": true,
+      "type": "radiant"
+     },
+     "source": "SRD 5.2.1 l. 8185"
+    }
+   ],
+   "choix": []
+  },
+  "Rôdeur": {
+   "effets": [
+    {
+     "capacite": "Bottes d'arme",
+     "ressource": {
+      "nom": "bottes d'arme",
+      "valeur": 2
+     },
+     "source": "SRD 5.2.1 l. 8531"
+    },
+    {
+     "capacite": "Attaque supplémentaire",
+     "attaques": 2,
+     "source": "SRD 5.2.1 l. 8793"
+    }
+   ],
+   "choix": [
+    {
+     "niveau": 2,
+     "capacite": "Explorateur habile",
+     "type": "expertise",
+     "nombre": 1,
+     "source": "SRD 5.2.1 l. 8760"
+    },
+    {
+     "niveau": 9,
+     "capacite": "Expertise",
+     "type": "expertise",
+     "nombre": 2,
+     "source": "SRD 5.2.1 l. 8800"
+    }
+   ]
+  },
+  "Roublard": {
+   "effets": [
+    {
+     "capacite": "Attaque sournoise",
+     "degats": {
+      "des_ressource": "attaque sournoise",
+      "quand": "finesse_distance",
+      "une_fois": true
+     },
+     "source": "SRD 5.2.1 l. 9121"
+    },
+    {
+     "capacite": "Bottes d'arme",
+     "ressource": {
+      "nom": "bottes d'arme",
+      "valeur": 2
+     },
+     "source": "SRD 5.2.1 l. 9145"
+    },
+    {
+     "capacite": "Talent fiable",
+     "plancher_competence": 10,
+     "source": "SRD 5.2.1 l. 9307"
+    },
+    {
+     "capacite": "Esprit fuyant",
+     "sauvegardes": [
+      "SAG",
+      "CHA"
+     ],
+     "source": "SRD 5.2.1 l. 9332"
+    }
+   ],
+   "choix": [
+    {
+     "niveau": 6,
+     "capacite": "Expertise",
+     "type": "expertise",
+     "nombre": 2,
+     "source": "SRD 5.2.1 l. Expertise du niveau 1, deux de plus au niveau 6 (table l. 9071-9098)"
+    }
+   ]
+  },
+  "Ensorceleur": {
+   "effets": [],
+   "choix": [
+    {
+     "niveau": 2,
+     "capacite": "Métamagie",
+     "type": "option",
+     "groupe": "Métamagie",
+     "nombre": 2,
+     "source": "SRD 5.2.1 l. 9886"
+    },
+    {
+     "niveau": 10,
+     "capacite": "Métamagie",
+     "type": "option",
+     "groupe": "Métamagie",
+     "nombre": 2,
+     "source": "SRD 5.2.1 l. 9886 (deux de plus au niveau 10)"
+    },
+    {
+     "niveau": 17,
+     "capacite": "Métamagie",
+     "type": "option",
+     "groupe": "Métamagie",
+     "nombre": 2,
+     "source": "SRD 5.2.1 l. 9886 (deux de plus au niveau 17)"
+    }
+   ]
+  },
+  "Occultiste": {
+   "effets": [],
+   "choix": [
+    {
+     "capacite": "Manifestations occultes",
+     "type": "option",
+     "groupe": "Manifestation occulte",
+     "nombre_ressource": "manifestations occultes",
+     "source": "SRD 5.2.1 l. 10599"
+    },
+    {
+     "niveau": 11,
+     "capacite": "Arcanum mystique (sort de niveau 6)",
+     "type": "sort",
+     "niveau_sort": 6,
+     "source": "SRD 5.2.1 l. 10888"
+    },
+    {
+     "niveau": 13,
+     "capacite": "Arcanum mystique (sort de niveau 7)",
+     "type": "sort",
+     "niveau_sort": 7,
+     "source": "SRD 5.2.1 l. 10888"
+    },
+    {
+     "niveau": 15,
+     "capacite": "Arcanum mystique (sort de niveau 8)",
+     "type": "sort",
+     "niveau_sort": 8,
+     "source": "SRD 5.2.1 l. 10888"
+    },
+    {
+     "niveau": 17,
+     "capacite": "Arcanum mystique (sort de niveau 9)",
+     "type": "sort",
+     "niveau_sort": 9,
+     "source": "SRD 5.2.1 l. 10888"
+    }
+   ]
+  },
+  "Magicien": {
+   "effets": [],
+   "choix": [
+    {
+     "niveau": 2,
+     "capacite": "Érudit",
+     "type": "expertise",
+     "nombre": 1,
+     "liste": [
+      "Arcanes",
+      "Histoire",
+      "Investigation",
+      "Médecine",
+      "Nature",
+      "Religion"
+     ],
+     "source": "SRD 5.2.1 l. 11938"
+    },
+    {
+     "niveau": 18,
+     "capacite": "Maîtrise des sorts",
+     "type": "texte",
+     "aide": "un sort de niveau 1 et un sort de niveau 2 du grimoire, lancés à volonté à leur niveau le plus bas",
+     "source": "SRD 5.2.1 l. 11965"
+    },
+    {
+     "niveau": 20,
+     "capacite": "Sorts de prédilection",
+     "type": "texte",
+     "aide": "deux sorts de niveau 3 du grimoire, toujours préparés, chacun lancé une fois au niveau 3 sans emplacement par repos court",
+     "source": "SRD 5.2.1 l. 11980"
+    }
+   ]
+  }
+ },
+ "sous_classes": {
+  "Champion": {
+   "effets": [
+    {
+     "capacite": "Critique amélioré",
+     "critique": 19,
+     "source": "SRD 5.2.1 l. 7306"
+    },
+    {
+     "capacite": "Athlète remarquable",
+     "avantage": [
+      "initiative",
+      "competence:Athlétisme"
+     ],
+     "source": "SRD 5.2.1 l. 7310"
+    },
+    {
+     "capacite": "Style de combat supplémentaire",
+     "source": "SRD 5.2.1 l. 7316",
+     "applique": "montée de niveau (stylesDue)"
+    },
+    {
+     "capacite": "Critique supérieur",
+     "critique": 18,
+     "source": "SRD 5.2.1 l. 7322"
+    }
+   ],
+   "choix": []
+  },
+  "Voie du Berserker": {
+   "effets": [
+    {
+     "capacite": "Frénésie",
+     "degats": {
+      "des_rage": true,
+      "quand": "arme",
+      "une_fois": true,
+      "rage": true,
+      "temeraire": true
+     },
+     "source": "SRD 5.2.1 l. 3878"
+    }
+   ],
+   "choix": []
+  },
+  "Collège du Savoir": {
+   "effets": [],
+   "choix": [
+    {
+     "niveau": 3,
+     "capacite": "Maîtrises supplémentaires",
+     "type": "competence",
+     "nombre": 3,
+     "source": "SRD 5.2.1 l. 4885"
+    },
+    {
+     "niveau": 6,
+     "capacite": "Découvertes magiques",
+     "type": "texte",
+     "aide": "deux sorts des listes de clerc, de druide ou de magicien, toujours préparés",
+     "source": "SRD 5.2.1 l. 4898"
+    }
+   ]
+  },
+  "Domaine de la Vie": {
+   "effets": [],
+   "choix": []
+  },
+  "Cercle de la Terre": {
+   "effets": [],
+   "choix": []
+  },
+  "Crédo de la Paume": {
+   "effets": [],
+   "choix": []
+  },
+  "Serment de Dévotion": {
+   "effets": [],
+   "choix": []
+  },
+  "Chasseur": {
+   "effets": [
+    {
+     "capacite": "Proie du chasseur",
+     "degats": {
+      "des": "1d8",
+      "quand": "arme",
+      "une_fois": true,
+      "si": "proie du chasseur : tueur de colosses",
+      "option": true
+     },
+     "source": "SRD 5.2.1 l. 9033"
+    }
+   ],
+   "choix": [
+    {
+     "niveau": 3,
+     "capacite": "Proie du chasseur",
+     "type": "un_parmi",
+     "options": [
+      [
+       "Tueur de colosses",
+       "une fois par tour, 1d8 de plus contre une cible qui a déjà perdu des points de vie"
+      ],
+      [
+       "Briseur de hordes",
+       "une fois par tour, une attaque de plus avec la même arme contre une autre créature à 1,5 m de la cible"
+      ]
+     ],
+     "aide": "changeable à chaque repos",
+     "source": "SRD 5.2.1 l. 9033"
+    },
+    {
+     "niveau": 7,
+     "capacite": "Tactiques défensives",
+     "type": "un_parmi",
+     "options": [
+      [
+       "Échapper à la horde",
+       "les attaques d'opportunité contre lui ont un désavantage"
+      ],
+      [
+       "Défense multiattaque",
+       "une créature qui le touche a un désavantage à ses autres attaques contre lui ce tour"
+      ]
+     ],
+     "aide": "changeable à chaque repos",
+     "source": "SRD 5.2.1 l. 9050"
+    }
+   ]
+  },
+  "Voleur": {
+   "effets": [],
+   "choix": []
+  },
+  "Sorcellerie draconique": {
+   "effets": [
+    {
+     "capacite": "Résistance draconique",
+     "ca": {
+      "carac": [
+       "DEX",
+       "CHA"
+      ],
+      "bouclier": true
+     },
+     "source": "SRD 5.2.1 l. 10504",
+     "applique": "points de vie : hpExtra (+1 par niveau)"
+    }
+   ],
+   "choix": [
+    {
+     "niveau": 6,
+     "capacite": "Affinité élémentaire",
+     "type": "un_parmi",
+     "options": [
+      [
+       "Acide",
+       ""
+      ],
+      [
+       "Froid",
+       ""
+      ],
+      [
+       "Feu",
+       ""
+      ],
+      [
+       "Foudre",
+       ""
+      ],
+      [
+       "Poison",
+       ""
+      ]
+     ],
+     "source": "SRD 5.2.1 l. 10534"
+    }
+   ]
+  },
+  "Protecteur Fiélon": {
+   "effets": [],
+   "choix": []
+  },
+  "Évocateur": {
+   "effets": [],
+   "choix": []
+  }
+ }
+}

@@ -1,0 +1,567 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_maison_du_poids.jpg",
+ "sombre": true,
+ "arrivee": "porche sous l'auvent",
+ "description": "La maison du poids de Sel-Gris, vue de haut, la nuit, toit ôté, à la lueur des lanternes : tout est de vieilles planches goudronnées et de grosses poutres. La salle de la pesée : au milieu, la grande balance de la foire, un fléau de chêne sur un poteau massif, un grand plateau de bronze pendu à chaque bout par des chaînes ; au nord, l'étagère des poids de bronze, du plus gros au plus petit, et l'armoire aux mesures ; au sud-ouest, des sacs de sel blanc qui attendent la pesée et deux paniers de sel gris ; à l'est, une table et ses registres. Au nord-est, le bureau de la Peseuse, la maîtresse des poids : des étagères de registres, un pupitre, un tapis rouge, un coffre de fer dans l'angle. Au sud-est, les archives, trois longs rayonnages de vieux registres et de rouleaux. Au sud, la porte, puis le porche de planches sous l'auvent et son long banc.",
+ "zones": {
+  "porche sous l'auvent": [
+   7,
+   14
+  ],
+  "seuil de la maison du poids": [
+   7,
+   12
+  ],
+  "salle de la pesée": [
+   9,
+   9
+  ],
+  "sous la grande balance": [
+   5,
+   8
+  ],
+  "poids de bronze": [
+   5,
+   3
+  ],
+  "sacs de sel": [
+   5,
+   9
+  ],
+  "table des registres": [
+   12,
+   11
+  ],
+  "bureau de la Peseuse": [
+   19,
+   4
+  ],
+  "archives": [
+   19,
+   8
+  ]
+ },
+ "grille": [
+  "########################",
+  "#.........oooo.#ooooooo#",
+  "#.oooooooooooo.#.ooo...#",
+  "#......#...............#",
+  "#......#.............oo#",
+  "#.ooo.ooo.ooo..#.....oo#",
+  "#.ooo.ooo.ooo..#########",
+  "#.....ooo......#ooooooo#",
+  "#..............#.......#",
+  "#oooo..................#",
+  "#oooo......oooo#ooooooo#",
+  "#oooooo........#.......#",
+  "#oooooo........#ooooooo#",
+  "#######.################",
+  ".........ooooooooooo....",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "murs de poutres de la maison du poids",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     15,
+     1,
+     15,
+     1
+    ],
+    [
+     23,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     15,
+     2,
+     15,
+     2
+    ],
+    [
+     23,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     23,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     0,
+     4
+    ],
+    [
+     23,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     0,
+     5
+    ],
+    [
+     15,
+     5,
+     15,
+     5
+    ],
+    [
+     23,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     0,
+     6
+    ],
+    [
+     15,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     0,
+     7
+    ],
+    [
+     15,
+     7,
+     15,
+     7
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     0,
+     8
+    ],
+    [
+     15,
+     8,
+     15,
+     8
+    ],
+    [
+     23,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     0,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     0,
+     10
+    ],
+    [
+     15,
+     10,
+     15,
+     10
+    ],
+    [
+     23,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     0,
+     11
+    ],
+    [
+     15,
+     11,
+     15,
+     11
+    ],
+    [
+     23,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     0,
+     12
+    ],
+    [
+     15,
+     12,
+     15,
+     12
+    ],
+    [
+     23,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     6,
+     13
+    ],
+    [
+     8,
+     13,
+     23,
+     13
+    ]
+   ],
+   "note": "de grosses poutres goudronnées ; sans toit sur l'image"
+  },
+  {
+   "nom": "grande balance de la foire",
+   "cases": [
+    [
+     7,
+     3,
+     7,
+     4
+    ],
+    [
+     6,
+     5,
+     8,
+     7
+    ]
+   ],
+   "note": "le poteau et son socle : on monte sur le socle (terrain difficile) ; le fléau passe au-dessus des têtes. Au pied de la balance, les sauniers affichent leurs contrats"
+  },
+  {
+   "nom": "plateaux de bronze de la grande balance",
+   "cases": [
+    [
+     2,
+     5,
+     4,
+     6
+    ],
+    [
+     10,
+     5,
+     12,
+     6
+    ]
+   ],
+   "note": "pendus à hauteur de taille : abri à moitié ; un plateau porte un homme, et la balance penche de son côté"
+  },
+  {
+   "nom": "étagère des poids de bronze",
+   "cases": [
+    [
+     2,
+     2,
+     9,
+     2
+    ]
+   ],
+   "note": "de la livre au quintal ; un poids de dix livres se lance (un dé six contondant)"
+  },
+  {
+   "nom": "armoire aux mesures",
+   "cases": [
+    [
+     10,
+     1,
+     13,
+     2
+    ]
+   ],
+   "note": "des boisseaux, des pintes et des mesures étalons scellées"
+  },
+  {
+   "nom": "sacs de sel blanc et paniers de sel gris",
+   "cases": [
+    [
+     1,
+     9,
+     4,
+     12
+    ],
+    [
+     5,
+     11,
+     6,
+     12
+    ]
+   ],
+   "note": "abri ; terrain difficile"
+  },
+  {
+   "nom": "table des registres",
+   "cases": [
+    [
+     11,
+     10,
+     14,
+     10
+    ]
+   ]
+  },
+  {
+   "nom": "étagères aux registres du bureau",
+   "cases": [
+    [
+     16,
+     1,
+     22,
+     1
+    ]
+   ],
+   "note": "les comptes de la foire, année par année"
+  },
+  {
+   "nom": "pupitre de la Peseuse",
+   "cases": [
+    [
+     17,
+     2,
+     19,
+     2
+    ]
+   ]
+  },
+  {
+   "nom": "coffre de fer du bureau",
+   "cases": [
+    [
+     21,
+     4,
+     22,
+     5
+    ]
+   ]
+  },
+  {
+   "nom": "rayonnages des archives",
+   "cases": [
+    [
+     16,
+     7,
+     22,
+     7
+    ],
+    [
+     16,
+     10,
+     22,
+     10
+    ],
+    [
+     16,
+     12,
+     22,
+     12
+    ]
+   ],
+   "note": "trois générations de dettes et de pesées ; le papier brûle vite"
+  },
+  {
+   "nom": "banc du porche",
+   "cases": [
+    [
+     9,
+     14,
+     19,
+     14
+    ]
+   ],
+   "note": "le banc où l'on attend son tour"
+  },
+  {
+   "nom": "porche sous l'auvent",
+   "cases": [
+    [
+     0,
+     14,
+     23,
+     15
+    ]
+   ],
+   "note": "des planches mouillées ; la place de la foire au sud"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte du poids",
+   "genre": "porte",
+   "case": [
+    7,
+    13
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "porte du bureau",
+   "genre": "porte",
+   "case": [
+    15,
+    3
+   ],
+   "etat": "ouverte",
+   "taille": [
+    1,
+    2
+   ]
+  },
+  {
+   "nom": "porte des archives",
+   "genre": "porte",
+   "case": [
+    15,
+    9
+   ]
+  },
+  {
+   "nom": "lanterne de la balance",
+   "genre": "lanterne murale",
+   "case": [
+    1,
+    4
+   ]
+  },
+  {
+   "nom": "lanterne de la salle",
+   "genre": "lanterne murale",
+   "case": [
+    14,
+    7
+   ]
+  },
+  {
+   "nom": "lanterne du bureau",
+   "genre": "lanterne murale",
+   "case": [
+    22,
+    3
+   ]
+  },
+  {
+   "nom": "lanterne des archives",
+   "genre": "lanterne murale",
+   "case": [
+    22,
+    9
+   ]
+  },
+  {
+   "nom": "coffre de fer du bureau",
+   "genre": "coffre",
+   "case": [
+    21,
+    4
+   ],
+   "etat": "verrouillé",
+   "note": "la recette des pesées de la foire : cent quarante pièces d'or en sacs scellés",
+   "peint": true
+  },
+  {
+   "nom": "pupitre de la Peseuse",
+   "genre": "bureau",
+   "case": [
+    18,
+    2
+   ],
+   "note": "des reconnaissances de dettes, classées par nom ; l'encre est fraîche",
+   "peint": true
+  },
+  {
+   "nom": "grand livre des pesées",
+   "genre": "livre",
+   "case": [
+    12,
+    10
+   ],
+   "note": "chaque sac pesé, son poids, son saunier",
+   "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte du poids",
+   "en": "the weigh-house door",
+   "cases": [
+    [
+     7,
+     13
+    ]
+   ],
+   "vers": "foire_aux_sels",
+   "sens": "sortir",
+   "moyen": "porte",
+   "arrivee": [
+    12,
+    4
+   ]
+  }
+ ]
+}

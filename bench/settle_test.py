@@ -42,7 +42,31 @@ t = table(TWO)
 check("of two rolls asked, the one thrown is settled and the other stays", t.settle("Eudes Kane", {"qui": "Eudes Kane", "jet": "Dégâts, Maléfice"}) and names(t) == [("Eudes Kane", "Dégâts, Dague")], str(names(t)))
 check("then the other", t.settle("Eudes Kane", {"qui": "Eudes Kane", "jet": "Dégâts, Dague"}) and names(t) == [])
 t = table(TWO)
-check("plain words answer everything asked of the speaker", t.settle("Eudes Kane", None) and names(t) == [])
+check("plain words answer nothing: the requests stay while the player speaks (14 Dec 2026)", not t.settle("Eudes Kane", None) and len(t.state["jets"]) == 2, str(names(t)))
+t = table([{"qui": "numegonov", "jet": "Dégâts, Mousquet et Marque du chasseur", "de": "1d12+1d6", "t": 9}])
+check("a d20 thrown does not answer a request for damage", not t.settle("numegonov", {"qui": "numegonov", "jet": "Attaque, Mousquet contre Loup", "de": "d20"}) and len(t.state["jets"]) == 1)
+check("the damage dice do", t.settle("numegonov", {"qui": "numegonov", "jet": "Dégâts, Mousquet", "de": "1d12+1d6"}) and names(t) == [])
+
+# the GM asks the same roll again (the player spoke meanwhile): it replaces the one waiting, never a second request
+t = table([], turn=30)
+t.answered = {}
+t.take_ask({"qui": "numegonov", "jet": "Attaque, Mousquet", "de": "d20"})
+for n, said in ((31, "nooon, je veux faire marque du chasseur"), (32, "je tire sur le loup sanguinaire")):
+    t.turn_no = n
+    t.settle("numegonov", None)
+    t.take_ask({"qui": "numegonov", "jet": "Attaque, Mousquet", "de": "d20"})
+check("asked three times (requests 30, 31, 32): one request, the newest", [(a["jet"], a["t"]) for a in t.state["jets"]] == [("Attaque, Mousquet", 32)], str(t.state["jets"]))
+t.turn_no = 33
+t.take_ask({"qui": "numegonov", "jet": "Attaque, Mousquet", "de": "d20", "avantage": "avantage"})
+check("« Relance avec avantage »: it replaces the one waiting", [(a["jet"], a.get("avantage")) for a in t.state["jets"]] == [("Attaque, Mousquet", "avantage")], str(t.state["jets"]))
+t = table([], turn=34)
+t.answered = {}
+t.take_ask({"qui": "Golgoth", "jet": "Dégâts, Hache à deux mains et rage", "de": "1d12+2"})
+t.turn_no = 35
+t.take_ask({"qui": "Golgoth", "jet": "Dégâts, rage comprise", "de": "1d12+2"})
+check("damage asked again in other words in a later reply: still one request", names(t) == [("Golgoth", "Dégâts, rage comprise")], str(names(t)))
+t.take_ask({"qui": "Golgoth", "jet": "Dégâts, Maléfice", "de": "1d6"})
+check("two rolls asked in one reply both stay", names(t) == [("Golgoth", "Dégâts, rage comprise"), ("Golgoth", "Dégâts, Maléfice")], str(names(t)))
 
 bad = [k for k, v in results.items() if not v]
 print(f"RESULT {'PASS' if not bad else 'FAIL'} {len(results) - len(bad)}/{len(results)}")

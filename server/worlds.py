@@ -84,6 +84,50 @@ class Instances:
     def chronicle(self, wid: str) -> "Chronicle":
         return Chronicle(self.folder(wid) / "chronique.json")
 
+    def roster(self, wid: str) -> "Roster":
+        return Roster(self.folder(wid) / "persos.json")
+
+
+class Roster:
+    """Where each character of a world instance stands, on which day, what it knows of the map, and the game it plays in now (Alex,
+    15 Dec 2026, DND-e38: split up and join again in the open world). File: mondes/<id>/persos.json, {key: record}, read again
+    before each change (several tables write). The key: "<account>/<id>" for a character with an owner (server/sheets.py),
+    "<table>:<id>" for one nobody owns.
+
+    A record: {"nom", "portrait", "compte", "jour": the character's own day,
+               "cartes": {world map id: {"groupe": {"lieu"} or {"route", "de", "a", "jour", "jours"}, "connu": {"lieux", "routes", "cartes"}}},
+               "carte": the world map it was last on, "partie": {"table", "nom", "depuis"} while it plays, "table", "table_nom": its last table}"""
+
+    def __init__(self, path: Path):
+        self.path = path
+
+    def all(self) -> dict[str, dict]:
+        try:
+            got = json.loads(self.path.read_text(encoding="utf-8"))
+            return {k: v for k, v in got.items() if isinstance(v, dict)} if isinstance(got, dict) else {}
+        except (OSError, ValueError):
+            return {}
+
+    def get(self, key: str) -> dict | None:
+        return self.all().get(key)
+
+    def update(self, changes: dict[str, dict]) -> dict[str, dict]:
+        """Merge these records' fields into the file (a field set to None is removed). Returns the whole roster."""
+        every = self.all()
+        for key, fields in changes.items():
+            rec = dict(every.get(key) or {})
+            for k, v in fields.items():
+                if v is None:
+                    rec.pop(k, None)
+                else:
+                    rec[k] = v
+            every[key] = rec
+        self.path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = self.path.with_suffix(".tmp")
+        tmp.write_text(json.dumps(every, ensure_ascii=False, indent=1), encoding="utf-8")
+        tmp.replace(self.path)
+        return every
+
 
 class Chronicle:
     """The facts of a world, from every table that plays in it, the latest last. Read again before each change: several tables write."""

@@ -1,0 +1,812 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_maisons_du_quai_de_brumesel.jpg",
+ "sombre": true,
+ "arrivee": "quai devant les portes",
+ "description": "Les maisons du quai de Brumesel, vues de haut, la nuit, toits ôtés : à l'ouest, la maison de la mère Annaïg, veuve de pêcheur, qui laisse sa porte ouverte tant qu'une barque est en mer ; un vieux plancher, l'âtre de pierre et son feu de tourbe dans le mur de l'ouest, une longue table entre deux bancs, le vaisselier aux assiettes bleues, un tas de filets et de flotteurs de liège dans le coin, une lanterne posée près de la porte ; au nord, derrière un mur percé d'une porte, sa chambre : le lit clos de bois sombre, un coffre, un berceau vide, un tapis rouge. À l'est, l'entrepôt du quai, un plancher de larges planches : des tonneaux en pile, des caisses, des sacs de sel blanc, trois casiers à homards, une barque retournée sur deux tréteaux, des rouleaux de cordage, une échelle vers la soupente ; au nord-est, le réduit du garde-magasin, son pupitre, son registre et son petit poêle. Au sud, le quai pavé et mouillé ; la double porte de l'entrepôt descend au quai par trois marches.",
+ "zones": {
+  "quai devant les portes": [
+   9,
+   14
+  ],
+  "seuil de la mère Annaïg": [
+   4,
+   12
+  ],
+  "salle de la mère Annaïg": [
+   5,
+   11
+  ],
+  "âtre": [
+   2,
+   9
+  ],
+  "chambre": [
+   6,
+   3
+  ],
+  "entrepôt du quai": [
+   15,
+   9
+  ],
+  "seuil de l'entrepôt": [
+   16,
+   12
+  ],
+  "casiers à homards": [
+   16,
+   9
+  ],
+  "barque retournée": [
+   19,
+   8
+  ],
+  "bureau du garde-magasin": [
+   20,
+   3
+  ]
+ },
+ "grille": [
+  "########################",
+  "#ooooo...oo##ooooo#o..o#",
+  "#oo......oo##ooooo#.oo.#",
+  "#..........##ooo.o#o...#",
+  "#..o.....oo##oo..o#o..o#",
+  "######.######o...o##.###",
+  "#.......ooo##o..oo..ooo#",
+  "##.........##oo.oo..ooo#",
+  "#o..oooo...##oo..o..oo.#",
+  "#o.........##.......oo.#",
+  "##......ooo##oo.....oo.#",
+  "#.......ooo##oo....ooo.#",
+  "#......oooo##oo....oooo#",
+  "###..###########..######",
+  "................oo......",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "murs de pierre des deux maisons",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     11,
+     1,
+     12,
+     1
+    ],
+    [
+     18,
+     1,
+     18,
+     1
+    ],
+    [
+     23,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     11,
+     2,
+     12,
+     2
+    ],
+    [
+     18,
+     2,
+     18,
+     2
+    ],
+    [
+     23,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     11,
+     3,
+     12,
+     3
+    ],
+    [
+     18,
+     3,
+     18,
+     3
+    ],
+    [
+     23,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     0,
+     4
+    ],
+    [
+     11,
+     4,
+     12,
+     4
+    ],
+    [
+     18,
+     4,
+     18,
+     4
+    ],
+    [
+     23,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     5,
+     5
+    ],
+    [
+     7,
+     5,
+     12,
+     5
+    ],
+    [
+     18,
+     5,
+     19,
+     5
+    ],
+    [
+     21,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     0,
+     6
+    ],
+    [
+     11,
+     6,
+     12,
+     6
+    ],
+    [
+     23,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     0,
+     7
+    ],
+    [
+     11,
+     7,
+     12,
+     7
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     0,
+     8
+    ],
+    [
+     11,
+     8,
+     12,
+     8
+    ],
+    [
+     23,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     0,
+     9
+    ],
+    [
+     11,
+     9,
+     12,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     0,
+     10
+    ],
+    [
+     11,
+     10,
+     12,
+     10
+    ],
+    [
+     23,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     0,
+     11
+    ],
+    [
+     11,
+     11,
+     12,
+     11
+    ],
+    [
+     23,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     0,
+     12
+    ],
+    [
+     11,
+     12,
+     12,
+     12
+    ],
+    [
+     23,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     2,
+     13
+    ],
+    [
+     5,
+     13,
+     15,
+     13
+    ],
+    [
+     18,
+     13,
+     23,
+     13
+    ]
+   ],
+   "note": "de la pierre grise ; sans toit sur l'image"
+  },
+  {
+   "nom": "âtre de la mère Annaïg",
+   "cases": [
+    [
+     1,
+     7,
+     1,
+     10
+    ]
+   ],
+   "note": "un feu de tourbe : il éclaire la salle ; on y allume une torche"
+  },
+  {
+   "nom": "lit clos",
+   "cases": [
+    [
+     1,
+     1,
+     2,
+     2
+    ]
+   ],
+   "note": "un lit-armoire de bois sombre aux couvertures rouges : on s'y cache, portes tirées"
+  },
+  {
+   "nom": "coffre, table de chevet et bancs de la chambre",
+   "cases": [
+    [
+     3,
+     1,
+     5,
+     1
+    ],
+    [
+     10,
+     1,
+     10,
+     2
+    ],
+    [
+     3,
+     4,
+     3,
+     4
+    ],
+    [
+     9,
+     4,
+     10,
+     4
+    ]
+   ]
+  },
+  {
+   "nom": "berceau",
+   "cases": [
+    [
+     9,
+     1,
+     9,
+     2
+    ]
+   ],
+   "note": "vide depuis longtemps ; la mère Annaïg le cire encore"
+  },
+  {
+   "nom": "vaisselier aux assiettes bleues",
+   "cases": [
+    [
+     8,
+     6,
+     10,
+     6
+    ]
+   ],
+   "note": "il se renverse avec fracas"
+  },
+  {
+   "nom": "table de la salle",
+   "cases": [
+    [
+     4,
+     8,
+     7,
+     8
+    ]
+   ],
+   "note": "longue, entre deux bancs : on monte dessus, on la renverse pour s'abriter"
+  },
+  {
+   "nom": "filets et flotteurs en tas",
+   "cases": [
+    [
+     8,
+     10,
+     10,
+     12
+    ],
+    [
+     7,
+     12,
+     7,
+     12
+    ]
+   ],
+   "note": "terrain difficile ; un filet jeté entrave (Force difficulté 10 pour s'en dégager)"
+  },
+  {
+   "nom": "tonneaux de l'entrepôt",
+   "cases": [
+    [
+     13,
+     1,
+     16,
+     2
+    ],
+    [
+     17,
+     1,
+     17,
+     2
+    ],
+    [
+     13,
+     3,
+     15,
+     3
+    ],
+    [
+     13,
+     10,
+     14,
+     12
+    ]
+   ],
+   "note": "de la saumure et du cidre : abri ; on monte dessus"
+  },
+  {
+   "nom": "caisses de l'entrepôt",
+   "cases": [
+    [
+     17,
+     3,
+     17,
+     5
+    ],
+    [
+     13,
+     5,
+     13,
+     8
+    ]
+   ],
+   "note": "abri ; on monte dessus"
+  },
+  {
+   "nom": "sacs de sel",
+   "cases": [
+    [
+     13,
+     4,
+     14,
+     4
+    ],
+    [
+     14,
+     7,
+     14,
+     8
+    ]
+   ],
+   "note": "lourds : abri à moitié"
+  },
+  {
+   "nom": "casiers à homards",
+   "cases": [
+    [
+     16,
+     6,
+     17,
+     7
+    ],
+    [
+     17,
+     8,
+     17,
+     8
+    ]
+   ],
+   "note": "terrain difficile"
+  },
+  {
+   "nom": "barque retournée sur ses tréteaux",
+   "cases": [
+    [
+     20,
+     6,
+     21,
+     11
+    ]
+   ],
+   "note": "on se glisse dessous (abri total) ou on monte dessus"
+  },
+  {
+   "nom": "rouleaux de cordage et échelle couchée",
+   "cases": [
+    [
+     22,
+     6,
+     22,
+     7
+    ],
+    [
+     19,
+     11,
+     20,
+     12
+    ],
+    [
+     21,
+     12,
+     22,
+     12
+    ]
+   ],
+   "note": "terrain difficile"
+  },
+  {
+   "nom": "étagères, pupitre, banc et poêle du garde-magasin",
+   "cases": [
+    [
+     19,
+     1,
+     19,
+     1
+    ],
+    [
+     22,
+     1,
+     22,
+     1
+    ],
+    [
+     20,
+     2,
+     21,
+     2
+    ],
+    [
+     19,
+     3,
+     19,
+     4
+    ],
+    [
+     22,
+     4,
+     22,
+     4
+    ]
+   ]
+  },
+  {
+   "nom": "marches de l'entrepôt",
+   "cases": [
+    [
+     16,
+     14,
+     17,
+     14
+    ]
+   ],
+   "note": "trois marches de pierre jusqu'au quai"
+  },
+  {
+   "nom": "quai pavé",
+   "cases": [
+    [
+     0,
+     14,
+     23,
+     15
+    ]
+   ],
+   "note": "des pavés mouillés ; la mer est juste au sud"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de la mère Annaïg",
+   "genre": "porte",
+   "case": [
+    3,
+    13
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "elle reste ouverte tant qu'une barque est en mer"
+  },
+  {
+   "nom": "porte de la chambre",
+   "genre": "porte",
+   "case": [
+    6,
+    5
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "porte de l'entrepôt",
+   "genre": "porte",
+   "case": [
+    16,
+    13
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "une double porte de chêne ; le garde-magasin la ferme au cadenas la nuit"
+  },
+  {
+   "nom": "porte du réduit",
+   "genre": "porte",
+   "case": [
+    20,
+    5
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "feu de tourbe",
+   "genre": "feu",
+   "case": [
+    1,
+    8
+   ],
+   "note": "le feu de la mère Annaïg ; il ne s'éteint jamais tout à fait",
+   "peint": true
+  },
+  {
+   "nom": "lanterne de la porte",
+   "genre": "lanterne",
+   "case": [
+    5,
+    12
+   ],
+   "note": "elle la pose là pour les barques en retard"
+  },
+  {
+   "nom": "lit clos de la mère Annaïg",
+   "genre": "lit",
+   "case": [
+    1,
+    1
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "coffre de la chambre",
+   "genre": "coffre",
+   "case": [
+    4,
+    1
+   ],
+   "note": "des habits du dimanche, le couteau à ramender de son homme, une bourse de douze pièces d'argent",
+   "peint": true
+  },
+  {
+   "nom": "échelle de la soupente",
+   "genre": "echelle",
+   "case": [
+    19,
+    6
+   ],
+   "note": "elle monte à la soupente de l'entrepôt : des voiles roulées, des avirons",
+   "peint": true
+  },
+  {
+   "nom": "lanterne du garde-magasin",
+   "genre": "lanterne",
+   "case": [
+    20,
+    3
+   ],
+   "etat": "éteinte"
+  },
+  {
+   "nom": "registre du garde-magasin",
+   "genre": "livre",
+   "case": [
+    21,
+    2
+   ],
+   "note": "qui a déposé quoi, et quand ; une caisse « sans nom » arrivée il y a trois nuits",
+   "peint": true
+  },
+  {
+   "nom": "caisse sans nom",
+   "genre": "caisse",
+   "case": [
+    16,
+    4
+   ],
+   "note": "clouée, une ancre peinte sur le couvercle ; dedans, de l'eau-de-vie de contrebande sous de la paille"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte de la mère Annaïg",
+   "en": "Mother Annaïg's door",
+   "cases": [
+    [
+     3,
+     13
+    ],
+    [
+     4,
+     13
+    ]
+   ],
+   "vers": "village",
+   "sens": "sortir",
+   "moyen": "porte",
+   "arrivee": [
+    6,
+    5
+   ],
+   "arrivee_sol": [
+    5,
+    4
+   ]
+  },
+  {
+   "nom": "porte de l'entrepôt",
+   "en": "the warehouse door",
+   "cases": [
+    [
+     16,
+     13
+    ],
+    [
+     17,
+     13
+    ]
+   ],
+   "vers": "village",
+   "sens": "sortir",
+   "moyen": "porte",
+   "arrivee": [
+    13,
+    6
+   ],
+   "arrivee_sol": [
+    11,
+    8
+   ]
+  }
+ ]
+}

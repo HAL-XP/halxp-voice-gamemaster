@@ -1,0 +1,519 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_chapelle_des_noyes.jpg",
+ "sombre": true,
+ "arrivee": "ponton",
+ "description": "La Chapelle des Noyés, au bout des Mares-Grises, vue de haut sans son toit, au crépuscule, à la lueur des cierges : une petite chapelle de pierre grise, verte de mousse et blanche de sel, seule au milieu du marais, une eau brune et des touffes de roseaux tout autour ; au milieu, la nef, de vieilles dalles humides, deux rangs de bancs, et aux murs les ex-voto des noyés, de petites rames, des filets, des barques de bois sculpté, des planchettes gravées de noms ; à l'est, l'autel de pierre et ses deux cierges ; près de la porte, un bénitier rond d'eau salée ; à l'ouest, par une porte, la tour des cloches, trois longues cordes qui pendent de trois trous du plafond de bois, leurs bouts enroulés par terre ; au nord, par une porte, un petit refuge pour les voyageurs, deux paillasses ; au milieu du mur du sud, la porte de la chapelle, quelques marches, et un ponton de planches sur pilotis qui traverse le marais d'ouest en est ; une barque à fond plat amarrée au ponton.",
+ "zones": {
+  "ponton": [
+   11,
+   13
+  ],
+  "porte de la chapelle": [
+   12,
+   12
+  ],
+  "nef": [
+   12,
+   7
+  ],
+  "devant l'autel": [
+   17,
+   8
+  ],
+  "bénitier": [
+   13,
+   9
+  ],
+  "tour des cloches": [
+   3,
+   7
+  ],
+  "refuge des voyageurs": [
+   11,
+   2
+  ],
+  "barque": [
+   7,
+   14
+  ]
+ },
+ "grille": [
+  "~~~~~~~#########~~~~~~~~",
+  "~~~~~~~#.......#~~~~~~~~",
+  "~~~~~~~#.......#~~~~~~~~",
+  "~###########.##########~",
+  "~#....#..............##~",
+  "~#....#.oooo..oooooo.##~",
+  "~#......oooo..ooo.oo.##~",
+  "~#....#..ooo..ooo.oo.##~",
+  "~#....#..oo...ooo.oo.##~",
+  "~#....#.ooo...ooo.oo.##~",
+  "~#....#.ooo.o.oooooo.##~",
+  "~##########..##########~",
+  "~~~~~~~~~~....~~~~~~~~~~",
+  "~~~~~..............~~~~~",
+  "~~~~~~oooo~~~~~~~~~~~~~~",
+  "~~~~~~~~~~~~~~~~~~~~~~~~"
+ ],
+ "decor": [
+  {
+   "nom": "bancs de la nef",
+   "cases": [
+    [
+     9,
+     5,
+     11,
+     7
+    ],
+    [
+     14,
+     5,
+     16,
+     7
+    ],
+    [
+     9,
+     8,
+     10,
+     10
+    ],
+    [
+     14,
+     8,
+     16,
+     10
+    ]
+   ],
+   "note": "de vieux bancs de chêne : abri bas"
+  },
+  {
+   "nom": "barques des ex-voto",
+   "cases": [
+    [
+     8,
+     5,
+     8,
+     6
+    ],
+    [
+     8,
+     9,
+     8,
+     10
+    ],
+    [
+     17,
+     5,
+     19,
+     5
+    ],
+    [
+     17,
+     10,
+     19,
+     10
+    ]
+   ],
+   "note": "de petites barques de bois posées contre les murs, offertes pour les noyés : on les enjambe"
+  },
+  {
+   "nom": "autel de pierre",
+   "cases": [
+    [
+     18,
+     6,
+     19,
+     9
+    ]
+   ],
+   "note": "deux cierges ; derrière, sur le mur, la grande planche gravée des noyés de l'année"
+  },
+  {
+   "nom": "bénitier d'eau salée",
+   "cases": [
+    [
+     12,
+     10,
+     12,
+     10
+    ]
+   ],
+   "note": "de l'eau de mer qu'on y verse chaque marée"
+  },
+  {
+   "nom": "ponton sur pilotis",
+   "cases": [
+    [
+     5,
+     13,
+     18,
+     13
+    ],
+    [
+     10,
+     12,
+     13,
+     12
+    ]
+   ],
+   "note": "de vieilles planches qui craquent ; à chaque bout, il se perd dans les roseaux"
+  },
+  {
+   "nom": "barque à fond plat",
+   "cases": [
+    [
+     6,
+     14,
+     9,
+     14
+    ]
+   ],
+   "note": "amarrée au ponton, une perche dedans"
+  },
+  {
+   "nom": "murs de la nef et de la tour",
+   "cases": [
+    [
+     7,
+     0,
+     15,
+     0
+    ],
+    [
+     7,
+     1,
+     7,
+     1
+    ],
+    [
+     15,
+     1,
+     15,
+     1
+    ],
+    [
+     7,
+     2,
+     7,
+     2
+    ],
+    [
+     15,
+     2,
+     15,
+     2
+    ],
+    [
+     1,
+     3,
+     11,
+     3
+    ],
+    [
+     13,
+     3,
+     22,
+     3
+    ],
+    [
+     1,
+     4,
+     1,
+     4
+    ],
+    [
+     6,
+     4,
+     6,
+     4
+    ],
+    [
+     21,
+     4,
+     22,
+     4
+    ],
+    [
+     1,
+     5,
+     1,
+     5
+    ],
+    [
+     6,
+     5,
+     6,
+     5
+    ],
+    [
+     21,
+     5,
+     22,
+     5
+    ],
+    [
+     1,
+     6,
+     1,
+     6
+    ],
+    [
+     21,
+     6,
+     22,
+     6
+    ],
+    [
+     1,
+     7,
+     1,
+     7
+    ],
+    [
+     6,
+     7,
+     6,
+     7
+    ],
+    [
+     21,
+     7,
+     22,
+     7
+    ],
+    [
+     1,
+     8,
+     1,
+     8
+    ],
+    [
+     6,
+     8,
+     6,
+     8
+    ],
+    [
+     21,
+     8,
+     22,
+     8
+    ],
+    [
+     1,
+     9,
+     1,
+     9
+    ],
+    [
+     6,
+     9,
+     6,
+     9
+    ],
+    [
+     21,
+     9,
+     22,
+     9
+    ],
+    [
+     1,
+     10,
+     1,
+     10
+    ],
+    [
+     6,
+     10,
+     6,
+     10
+    ],
+    [
+     21,
+     10,
+     22,
+     10
+    ],
+    [
+     1,
+     11,
+     10,
+     11
+    ],
+    [
+     13,
+     11,
+     22,
+     11
+    ]
+   ],
+   "note": "de la pierre grise, de la mousse, des traînées de sel ; sans toit sur l'image ; les cloches pendent dans la tour, au-dessus du plafond de bois"
+  },
+  {
+   "nom": "le marais",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     11
+    ],
+    [
+     23,
+     3,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     23,
+     15
+    ]
+   ],
+   "note": "une eau brune à hauteur de genou, de la vase, des roseaux : terrain difficile, on y nage par endroits"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "corde de la grosse cloche",
+   "genre": "corde de cloche",
+   "case": [
+    4,
+    6
+   ],
+   "note": "la plus grave : on l'entend jusqu'à Sel-Gris, et sous la terre plus loin encore",
+   "peint": true
+  },
+  {
+   "nom": "corde de la cloche moyenne",
+   "genre": "corde de cloche",
+   "case": [
+    4,
+    7
+   ],
+   "peint": true
+  },
+  {
+   "nom": "corde de la petite cloche",
+   "genre": "corde de cloche",
+   "case": [
+    4,
+    9
+   ],
+   "peint": true
+  },
+  {
+   "nom": "cierges de l'autel",
+   "genre": "lanterne",
+   "case": [
+    19,
+    7
+   ],
+   "peint": true
+  },
+  {
+   "nom": "torche de la nef, ouest",
+   "genre": "torche",
+   "case": [
+    11,
+    4
+   ],
+   "peint": true
+  },
+  {
+   "nom": "torche de la nef, est",
+   "genre": "torche",
+   "case": [
+    13,
+    4
+   ],
+   "peint": true
+  },
+  {
+   "nom": "cierges de la porte",
+   "genre": "lanterne",
+   "case": [
+    11,
+    10
+   ],
+   "peint": true
+  },
+  {
+   "nom": "paillasse du refuge, ouest",
+   "genre": "paillasse",
+   "case": [
+    9,
+    1
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "paillasse du refuge, est",
+   "genre": "paillasse",
+   "case": [
+    12,
+    1
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "tronc des noyés",
+   "genre": "coffre",
+   "case": [
+    17,
+    7
+   ],
+   "note": "un tronc de bois cerclé de fer pour les messes des noyés : quelques pièces de cuivre ; le voler porte malheur, disent les sauniers"
+  },
+  {
+   "nom": "barque",
+   "genre": "barque",
+   "case": [
+    6,
+    14
+   ],
+   "taille": [
+    4,
+    1
+   ],
+   "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "ponton du marais",
+   "en": "the marsh boardwalk",
+   "cases": [
+    [
+     5,
+     13
+    ],
+    [
+     18,
+     13
+    ]
+   ],
+   "vers": "@retour",
+   "sens": "sortir",
+   "moyen": "porte"
+  }
+ ]
+}

@@ -1045,6 +1045,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build_contract_maps  # noqa: E402
 
 OBJECTS.update(build_contract_maps.THINGS)
+# ---- and so do the interiors (tools/build_interior_maps.py and its lots in tools/interieurs/, DND-anc) ----
+import build_interior_maps  # noqa: E402
+
+OBJECTS.update({p: t for p, t in build_interior_maps.THINGS.items() if (ROOT / "data" / "maps" / f"{p}.json").exists()})
 
 
 if __name__ == "__main__":          # imported (tools/build_road_maps.py takes OBJECTS from here): nothing is written

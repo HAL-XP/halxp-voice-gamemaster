@@ -28,11 +28,11 @@ Le crime est celui du **grand-père**. Le baron Hugues de Griffemont d'aujourd'h
 
 ## Lieux (identifiants pour `lieu`)
 
-`donjon_de_corbelle`, `chapelle_froide`, `crypte_de_corbelle`
+`donjon_de_corbelle`, `chapelle_de_corbelle`, `crypte_de_corbelle`
 
 Le `donjon_de_corbelle` sert pour la cour et pour le grand donjon (scènes 1 et 3) ; la trappe de la crypte, en haut à droite du grand donjon, descend à la `crypte_de_corbelle` (scène 4).
 
-La `chapelle_froide` est ici la chapelle du Forgeron de Corbelle, derrière la petite porte voûtée du nord de la cour : beaucoup de vieilles chapelles de l'est étaient au Forgeron. La statue a perdu sa tête la Nuit des Corbeaux, d'un coup de masse d'un soldat du roi. Le foyer gravé de l'est brûle d'une flamme bleue, sans chaleur : c'est le feu des morts. N'en dis pas le nom de la carte. Au début de la scène 2, écris `[CARTE] {"objets": [{"nom": "couchage de Pipette", "retire": true}, {"nom": "couchage des petits", "retire": true}, {"nom": "couchage du fond", "retire": true}, {"nom": "table de Cendrin", "retire": true}, {"nom": "lampe de l'autel", "etat": "éteint"}]}` : personne n'a dormi ici depuis quatre-vingts ans, et la flamme de l'autel est morte.
+La `chapelle_de_corbelle` est la chapelle du Forgeron de Corbelle, sans toit depuis l'incendie, derrière la petite porte voûtée de la cour : beaucoup de vieilles chapelles de l'est étaient au Forgeron. La statue a perdu sa tête la Nuit des Corbeaux, d'un coup de masse d'un soldat du roi ; la tête est encore par terre à côté d'elle. Le foyer gravé de l'est brûle d'une flamme bleue, sans chaleur : c'est le feu des morts. La lampe de l'autel est éteinte : personne n'a prié ici depuis quatre-vingts ans.
 
 ## Scène 1 — Corbelle, de la brune à minuit (40 minutes, ambiance, ruse ou combat)
 
@@ -61,7 +61,7 @@ Présage (si la table joue avec les Dormants) : au moment où la garnison se rel
 
 ## Scène 2 — La chapelle du Forgeron (25 minutes, indices, combat possible)
 
-Lieu `chapelle_froide`, ambiance `chapelle_froide`, musique `mystere`.
+Lieu `chapelle_de_corbelle`, ambiance `chapelle_froide`, musique `mystere`.
 
 Derrière la petite porte voûtée du nord (`porte_grince`), une grande salle de pierre grise, sans toit, sous la lune. Au fond, un grand vitrail brisé, et devant lui, la statue du Forgeron, sans tête, les deux mains ouvertes : la tête de pierre gît par terre à côté. Au milieu, l'autel en forme d'enclume, et dessus une petite lampe de cuivre, éteinte. À l'est, sur un foyer gravé, brûle une flamme bleue qui ne chauffe pas. Des bancs renversés, des pierres. Il fait froid, plus froid que dehors.
 

@@ -1,0 +1,383 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_coeur_de_l_orgue.jpg",
+ "sombre": false,
+ "arrivee": "passage",
+ "description": "Le cœur de l'Orgue, au col au-dessus de Haut-Corn, vu de haut, à la lumière grise du jour qui tombe du ciel ouvert : une grande salle ronde cachée au milieu des colonnes de basalte, ouverte sur le ciel, ses murs un cercle d'énormes colonnes noires à six pans, givrées, hérissées de longues stalactites de glace ; le sol, une vieille glace épaisse et de la neige tassée, labouré de griffes immenses ; au nord-est, le nid de la dragonne, un large cratère de glace bleue où dort son trésor pris dans la glace, pièces d'or et d'argent, coupes, épées, un luth, un traîneau brisé, et au milieu des éclats de coquilles d'œufs ; au sud-est, un creux de neige piétinée, le nid des petits ; à l'ouest, un étang gelé à la glace lisse ; deux piliers de glace ; des os de moutons et de cheval ; les restes d'une charrette prise dans le gel ; au sud, au milieu, un passage étroit entre les colonnes, qui descend vers la bouche du milieu.",
+ "zones": {
+  "passage": [
+   11,
+   13
+  ],
+  "centre du cœur": [
+   11,
+   7
+  ],
+  "nid de la dragonne": [
+   15,
+   4
+  ],
+  "bord du nid": [
+   13,
+   5
+  ],
+  "second nid": [
+   17,
+   10
+  ],
+  "étang gelé": [
+   6,
+   8
+  ],
+  "os des moutons": [
+   6,
+   4
+  ],
+  "charrette gelée": [
+   8,
+   12
+  ]
+ },
+ "grille": [
+  "########################",
+  "######............######",
+  "####................####",
+  "###...........oooo....##",
+  "###......#....oooo....##",
+  "###......#....oooo....##",
+  "###...........oooo....##",
+  "###.ooooo.............##",
+  "###.ooooo.............##",
+  "###.ooooo....#........##",
+  "###...................##",
+  "####..oo.............###",
+  "#####.oo...........#####",
+  "#########....###########",
+  "###########..###########",
+  "###########..###########"
+ ],
+ "decor": [
+  {
+   "nom": "nid de la dragonne",
+   "cases": [
+    [
+     14,
+     3,
+     17,
+     6
+    ]
+   ],
+   "note": "un cratère de glace bleue, le trésor pris dedans : terrain difficile ; ce que les voyageurs ont perdu dans les neiges depuis cent ans"
+  },
+  {
+   "nom": "étang gelé",
+   "cases": [
+    [
+     4,
+     7,
+     8,
+     9
+    ]
+   ],
+   "note": "glace lisse : qui y court ou y tombe glisse (Acrobaties difficulté 10 ou à terre) ; un souffle de feu la brise"
+  },
+  {
+   "nom": "piliers de glace",
+   "cases": [
+    [
+     9,
+     4,
+     9,
+     5
+    ],
+    [
+     13,
+     9,
+     13,
+     9
+    ]
+   ],
+   "note": "abri total ; une colonne tombée, gainée de glace"
+  },
+  {
+   "nom": "charrette gelée",
+   "cases": [
+    [
+     6,
+     11,
+     7,
+     12
+    ]
+   ],
+   "note": "abri"
+  },
+  {
+   "nom": "colonnes de basalte",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     5,
+     1
+    ],
+    [
+     18,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     3,
+     2
+    ],
+    [
+     20,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     2,
+     3
+    ],
+    [
+     22,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     2,
+     4
+    ],
+    [
+     9,
+     4,
+     9,
+     4
+    ],
+    [
+     22,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     2,
+     5
+    ],
+    [
+     9,
+     5,
+     9,
+     5
+    ],
+    [
+     22,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     2,
+     6
+    ],
+    [
+     22,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     2,
+     7
+    ],
+    [
+     22,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     2,
+     8
+    ],
+    [
+     22,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     2,
+     9
+    ],
+    [
+     13,
+     9,
+     13,
+     9
+    ],
+    [
+     22,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     2,
+     10
+    ],
+    [
+     22,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     3,
+     11
+    ],
+    [
+     21,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     4,
+     12
+    ],
+    [
+     19,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     8,
+     13
+    ],
+    [
+     13,
+     13,
+     23,
+     13
+    ],
+    [
+     0,
+     14,
+     10,
+     14
+    ],
+    [
+     13,
+     14,
+     23,
+     14
+    ],
+    [
+     0,
+     15,
+     10,
+     15
+    ],
+    [
+     13,
+     15,
+     23,
+     15
+    ]
+   ],
+   "note": "hautes de vingt mètres, givrées : on y grimpe (Athlétisme difficulté 15), les stalactites tombent quand la dragonne rugit"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "trésor de glace",
+   "genre": "sac",
+   "case": [
+    15,
+    4
+   ],
+   "note": "à dégager de la glace (une heure, ou du feu) : trois mille pièces en vieilles monnaies, des coupes, des épées, un luth intact",
+   "peint": true
+  },
+  {
+   "nom": "traîneau brisé",
+   "genre": "charrette",
+   "case": [
+    17,
+    4
+   ],
+   "peint": true
+  },
+  {
+   "nom": "charrette gelée",
+   "genre": "charrette",
+   "case": [
+    6,
+    11
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "passage de la bouche du milieu",
+   "en": "the passage to the middle mouth",
+   "cases": [
+    [
+     11,
+     15
+    ],
+    [
+     12,
+     15
+    ]
+   ],
+   "vers": "orgue_de_pierre",
+   "sens": "sortir",
+   "moyen": "porte",
+   "arrivee": [
+    12,
+    8
+   ]
+  }
+ ]
+}

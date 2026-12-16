@@ -524,5 +524,25 @@
    "dy": 0.4
   }
  ],
- "lampes": true
+ "lampes": true,
+ "liens": [
+  {
+   "nom": "escalier des chambres",
+   "en": "the stair up to the rooms",
+   "cases": [
+    [
+     11,
+     4
+    ]
+   ],
+   "vers": "chambres_d_auberge",
+   "arrivee": [
+    18,
+    10
+   ],
+   "sens": "haut",
+   "moyen": "escalier",
+   "dans": "l'étage du Fanal"
+  }
+ ]
 }

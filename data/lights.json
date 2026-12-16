@@ -1,6 +1,11 @@
 {
  "engine": "wiz",
  "enabled": false,
+ "rooms": {
+  "salon": {
+   "name": "Salon"
+  }
+ },
  "bulbs": [
   {
    "name": "Lampe",

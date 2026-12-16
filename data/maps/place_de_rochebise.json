@@ -108,7 +108,8 @@
      5
     ]
    ],
-   "note": "de la pierre grise, épaisse ; sans toit sur l'image"
+   "note": "de la pierre grise, épaisse ; sans toit sur l'image",
+   "sans_interieur": "ici"
   },
   {
    "nom": "murs des maisons",
@@ -204,7 +205,8 @@
      14
     ]
    ],
-   "note": "de la pierre grise ; sans toit sur l'image"
+   "note": "de la pierre grise ; sans toit sur l'image",
+   "sans_interieur": "ici"
   },
   {
    "nom": "autel de l'église",

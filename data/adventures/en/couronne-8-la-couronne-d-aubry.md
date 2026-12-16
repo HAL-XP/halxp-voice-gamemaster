@@ -53,9 +53,9 @@ Three days. The baron is anointed on the third evening. The chapter has four par
 
 ## Places (identifiers for `lieu`)
 
-`cachot_du_guet`, `basse_cour_de_hautemure`, `grande_salle_de_hautemure`, `chene_qui_dort`
+`caves_de_hautemure`, `basse_cour_de_hautemure`, `grande_salle_de_hautemure`, `chene_qui_dort`
 
-Here the `cachot_du_guet` is **the cellars of Highwall castle**, as in "The Seal of Highwall": the cells are the **store cages** closed by grilles, with their four levers on the wall of the old cellarer's post; the baron has turned them into cells. The old wing, behind the worm-eaten door, is the old rat-ridden storeroom; the oubliette is an old ice well covered with planks; the coal chute is **the old sewer mouth**, which slopes down to the bank of the Sauvelle, outside the walls. The Watch stairs climb to the kitchens and, by the kitchen stairs, to the serving room of the great hall. Do not say the map's name.
+The `caves_de_hautemure` are the ones from "The Seal of Highwall": the **store cages** closed by grilles, with the four levers on the wall of the old cellarer's post; the baron has turned them into cells. Behind the worm-eaten door, the old storeroom of the rats; the oubliette is an old ice well covered with planks; in the corner, **the old sewer mouth** goes down to the bank of the Sauvelle, outside the walls. The trapdoor stairs go up to the kitchens and the bailey; the cupbearer's stairs (in the castle they say the kitchen stairs) go up to the serving room of the great hall.
 
 The `basse_cour_de_hautemure` is the castle bailey, as it is, but at night and full of people; the two market stalls stand empty, their awnings folded down (no market tonight: they are painted on the map, do not take them away). At the start of scene 2, write `[CARTE] {"objets": [{"nom": "herse de la porte", "etat": "fermée"}]}`.
 
@@ -71,25 +71,25 @@ From the Lodge to Highwall, one day, under cover: `[MONDE] {"voyage": {"vers": "
 
 ## Scene 1 — Through the Cellars (25 minutes, infiltration)
 
-Place `cachot_du_guet`, ambiance `cachot`, music `cambriolage`, then `combat`.
+Place `caves_de_hautemure`, ambiance `cachot`, music `cambriolage`, then `combat`.
 
-The evening of the anointing. On the bank of the Sauvelle, under the curtain wall, the brambles have grown right into the old sewer mouth: one must slip between the thorns (Acrobatics or Athletics, DC 12; on a failure, one six-sided die of piercing damage and a noise). The way slopes up in the dark, then up the iron ladder, and comes out in the old wing, among the rats (zone "conduit à charbon").
+The evening of the anointing. On the bank of the Sauvelle, under the curtain wall, the brambles have grown right into the old sewer mouth: one must slip between the thorns (Acrobatics or Athletics, DC 12; on a failure, one six-sided die of piercing damage and a noise). The way slopes up in the dark, then up the iron ladder, and comes out in the old storeroom, among the rats (zone "vieille bouche d'égout").
 
-In the cellars: low vaults, the smell of wine and ham, the store cages behind their grilles. In cage I, the **Seneschal**, sitting very straight on a barrel, straightening a bar. In the big cage III and IIII, a dozen loyal **guards** (stat block "Guard"), unarmed. Under the planks of the old ice well, a small voice singing very out of tune: **Pépin**.
+In the cellars: low vaults, the smell of wine and ham, the store cages behind their grilles. In cage I, the **Seneschal**, sitting very straight on a barrel, straightening a bar. In the big cage, a dozen loyal **guards** (stat block "Guard"), unarmed. Under the planks of the old ice well, a small voice singing very out of tune: **Pépin**.
 
 **The jailers.** At the cellarer's post, in front of the levers: **Captain Aldric Heavyhand**, one of the baron's men (stat block "Guard Captain"), playing dice; two **knights** of Griffemont (stat block "Knight"), who do not like guarding a cellar while the others are at the anointing; six **guards** (stat block "Guard"), two of whom make the rounds with a lantern. This fight is well below a Low fight for four characters of level 10: it is a warm-up, and it can be avoided entirely.
 
-- **Stealth**: a group Stealth check (DC 14) to get from the old wing to the cages unseen; the patrol passes every two rounds. The rats can help: the **pipes of the sewers** from the old storeroom, if the party has had them since "The Seal of Highwall," send a hundred rats running at the post, and the guards climb onto the table screaming.
-- **The levers**: each lever opens a grille. Pulled down: `[CARTE] {"objets": [{"nom": "levier I", "etat": "baissé"}, {"nom": "grille de la cellule I", "etat": "ouverte"}]}` (and the same for III and IIII). The **post's chest** holds the prisoners' weapons and the Seneschal's key ring.
-- **Talking**: the two knights have sons in the villages the forest swallowed. A character who tells them what they saw in Sauvelle Meadow (Persuasion, DC 15; advantage with the study papers) makes them lower their swords: "We're guarding a cellar while the country burns. Go on." Captain Aldric fights, or runs to raise the alarm up the Watch stairs: if he gets through, the baron knows the party is here, and Lothaire waits at the top of the kitchen stairs (he acts first in the final fight).
+- **Stealth**: a group Stealth check (DC 14) to get from the old storeroom to the cages unseen; the patrol passes every two rounds. The rats can help: the **pipes of the sewers** from the old storeroom, if the party has had them since "The Seal of Highwall," send a hundred rats running at the post, and the guards climb onto the table screaming.
+- **The levers**: each lever opens a grille. Pulled down: `[CARTE] {"objets": [{"nom": "levier I", "etat": "baissé"}, {"nom": "grille de la cage I", "etat": "ouverte"}]}` (the same for cage II; lever IIII opens the big cage, "grille de la grande cage"). The **cellarer's chest** holds the prisoners' weapons and the Seneschal's key ring.
+- **Talking**: the two knights have sons in the villages the forest swallowed. A character who tells them what they saw in Sauvelle Meadow (Persuasion, DC 15; advantage with the study papers) makes them lower their swords: "We're guarding a cellar while the country burns. Go on." Captain Aldric fights, or runs to raise the alarm up the trapdoor stairs: if he gets through, the baron knows the party is here, and Lothaire waits at the top of the kitchen stairs (he acts first in the final fight).
 
 **What the Seneschal says**, counting on his fingers: "First: the anointing is at sunset, in the great hall. Second: Dame Clémence holds the Seal, and the Seal is needed for an anointing to be worth anything before the lords. Third: Lothaire never leaves his brother's side. Fourth: the kitchen stairs go straight up to the serving room, behind the sideboard." He takes back his keys and sighs with happiness. The freed guards will hold the cellars and the kitchens. Pépin, out of his well, throws himself at the prince if he is there ("On my word as a page, I only bit that one!") or asks to come along.
 
-## Scene 2 — The Besieged Town (15 minutes)
+## Scene 2 — The Besieged Town (20 minutes)
 
 Place `basse_cour_de_hautemure`, ambiance `ville_nuit`, music `urgence`.
 
-By the Watch stairs and the kitchens, the party comes out into the bailey. Night has fallen. Over the curtain wall, black brambles hang like curtains; behind the closed portcullis, two great trees stand planted in the road, and they were not there this morning; they can be heard creaking. The bailey is full of people from the outskirts who fled the brambles: families on the hay cart, children asleep in the stables, an old woman praying at the chapel door. The great door of the keep is open and guarded; songs and music drift down from above.
+By the trapdoor stairs and the kitchens, the party comes out into the bailey. Night has fallen. Over the curtain wall, black brambles hang like curtains; behind the closed portcullis, two great trees stand planted in the road, and they were not there this morning; they can be heard creaking. The bailey is full of people from the outskirts who fled the brambles: families on the hay cart, children asleep in the stables, an old woman praying at the chapel door. The great door of the keep is open and guarded; songs and music drift down from above.
 
 In the middle of the bailey, the **Banners**, the lords of the Vale come for the anointing, talk in low, uneasy voices: they opened the gates to the baron because he said the crown would make the forest obey; three days later, the forest is at the foot of the walls. Sir Bertrand is among them, with Héloïse (and the prince under his squire's cloak), and he laughs too loudly at a joke he has not finished.
 
@@ -100,6 +100,8 @@ In the middle of the bailey, the **Banners**, the lords of the Vale come for the
 - **Garin's silver horn**, the true testament read aloud, a repentant Dom Ancelin confessing, Sir Amaury confirming.
 
 On a success: the lords turn. Their people hold the bailey and the great door, and the captain of the guard of the great hall stays outside with them (remove him from the final fight). Sir Bertrand, Héloïse and Gonzague will enter the hall in the second round, by the great doors. On a failure: the lords wait to see who wins; Sir Bertrand enters alone with Héloïse, in the third round.
+
+**The last sky riders.** When the prince takes off his hood (or as soon as a character speaks to the lords), an eagle's cry falls from the sky: two **griffons** (stat block "Griffon", token type « griffon ») from the Griffemont eyrie dive over the curtain wall, ridden by two Griffemont **knights** (stat block "Knight", token type « chevalier »); three if the lookout of chapter 6 got away. The baron set them to guard the castle's sky. They land in the middle of the bailey (zone "milieu de la cour") and in front of the keep steps (zone "perron du donjon"), to take the prince and silence whoever is speaking. Tactics: one griffon seizes the prince (or the speaker) in its claws (Grappled, escape DC 14) and flies towards the keep at half speed; the other knight dismounts in front of the lords shouting "For the good of the Vale!". The people from the outskirts throw themselves under the carts: the crowd is difficult terrain around the stables and the well. A short fight, under Low (2,300 XP, 3,450 with a third rider): an unhorsed knight surrenders, a riderless griffon flees over the brambles. Winning it under the eyes of the Banners gives +2 to the check to turn the lords.
 
 **Ashka**, if Fordkeep was played and she holds Corbelle: as the party enters the keep, a deep horn sounds beyond the walls, and hobgoblin axes can be heard hacking at the brambles on the gate. She holds the gate against the forest, and against anyone who would flee that way. She does not fight in the hall: "It is your king. It is up to you."
 
@@ -162,11 +164,11 @@ One last image, for later: on the evening of the feast, to the north, above the 
 
 ## Difficulty scaling
 
-Go by the highest level on the sheets and the number of characters present. Benchmarks for four characters: level 10, Low fight 6,400 XP, Moderate 9,200, High 12,400; level 11, Low 7,600, Moderate 11,600, High 16,400. A guard is worth 25, an awakened tree 450, a knight 700, a captain of the guard 1,100, a shambling mound 1,800, the baron 1,800, Mother Nielle 1,800, Dom Ancelin 2,300, Lothaire 3,900, Oldbark 5,000. As written, the cellars are 2,650 XP; the anointing 8,000 (9,100 with the captain of the guard, 10,300 with Dom Ancelin); the King Oak 7,700 (9,500 with Nielle).
+Go by the highest level on the sheets and the number of characters present. Benchmarks for four characters: level 10, Low fight 6,400 XP, Moderate 9,200, High 12,400; level 11, Low 7,600, Moderate 11,600, High 16,400. A guard is worth 25, an awakened tree 450, a griffon 450, a knight 700, a captain of the guard 1,100, a shambling mound 1,800, the baron 1,800, Mother Nielle 1,800, Dom Ancelin 2,300, Lothaire 3,900, Oldbark 5,000. As written, the cellars are 2,650 XP; the sky riders 2,300 (3,450 with the third); the anointing 8,000 (9,100 with the captain of the guard, 10,300 with Dom Ancelin); the King Oak 7,700 (9,500 with Nielle).
 
 - **Level 10**: as written.
 - **Level 11** (if the table played a one-shot along the way): at the anointing, a third knight and the captain of the guard, even if the lords turned (9,800, or 12,100 with Dom Ancelin); at the King Oak, a third awakened tree and a second shambling mound (9,950).
-- **Three characters**: in the cellars, a single knight; at the anointing, a single knight, a single awakened tree, and never the captain of the guard; at the King Oak, no mound, and Oldbark steps back after a single success.
+- **Three characters**: in the cellars, a single knight; in the bailey, a single sky rider; at the anointing, a single knight, a single awakened tree, and never the captain of the guard; at the King Oak, no mound, and Oldbark steps back after a single success.
 - **Two characters**: at the anointing, Sir Amaury turns whatever he saw, Sir Bertrand and Héloïse enter in the first round, and Lothaire surrenders at the first coin toss; at the King Oak, Oldbark alone, and the Stag can give the crown as soon as it reaches the notch.
 - **Five characters**: in the cellars, two more guards; at the anointing, a third knight; at the King Oak, a third awakened tree.
 - If the fight goes badly through bad luck: at the anointing, the lords rise from the benches, sword in hand, Sir Bertrand at their head laughing at a joke he does not finish; at the King Oak, the White Stag bells, and Oldbark stops for one round to look at it, as if he remembered.

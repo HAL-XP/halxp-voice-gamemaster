@@ -116,7 +116,8 @@
      6
     ]
    ],
-   "note": "de la pierre de taille ; sans toit sur l'image"
+   "note": "de la pierre de taille ; sans toit sur l'image",
+   "sans_interieur": "ici"
   },
   {
    "nom": "murs de l'entrepôt",
@@ -152,7 +153,8 @@
      6
     ]
    ],
-   "note": "de la pierre de taille ; sans toit sur l'image"
+   "note": "de la pierre de taille ; sans toit sur l'image",
+   "sans_interieur": "ici"
   },
   {
    "nom": "tables aux draps",
@@ -513,6 +515,25 @@
    "etat": "verrouillé",
    "note": "sous un banc de la barge de l'est ; au contrat des barges sans péage, le livre de comptes de la capitaine, au sceau d'un seigneur marchand ; sinon, les papiers du batelier",
    "variante": "c"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "trappe de l'entrepôt",
+   "en": "the warehouse trapdoor",
+   "cases": [
+    [
+     19,
+     3
+    ]
+   ],
+   "vers": "repaire_des_rats",
+   "arrivee": [
+    4,
+    3
+   ],
+   "sens": "bas",
+   "moyen": "trappe"
   }
  ]
 }

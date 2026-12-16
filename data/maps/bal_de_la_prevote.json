@@ -1,0 +1,649 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_bal_de_la_prevote.jpg",
+ "sombre": false,
+ "arrivee": "vestibule",
+ "description": "La salle de bal de la Prévôté, à Port-Lumineux, vue de haut sans son toit, un soir de bal d'hiver, à la lueur dorée des candélabres d'argent : un grand parquet de chêne blond à chevrons, au milieu une grande étoile de marqueterie dans un cercle, la piste de danse ; quatre colonnes de marbre ; tout le long du mur de l'ouest, le buffet sous sa nappe blanche, pièces montées, pyramides de fruits, volailles, verres et carafes ; contre le mur du nord, l'estrade de bois des musiciens, une harpe dorée, des chaises et des pupitres, deux marches de chaque côté ; au sud, un court vestibule dallé de marbre noir et blanc, un tapis rouge qui monte des portes du quai jusqu'à la piste ; au nord-est, par une porte, la salle de l'escalier, dallée de marbre pâle, et le grand escalier de pierre qui monte au cabinet du Prévôt ; au sud-est, par une porte, le petit salon de jeu, un tapis rouge sombre, une table ronde au tapis vert couverte de cartes, quatre fauteuils de velours rouge et une petite cheminée allumée dans le mur de l'est.",
+ "zones": {
+  "vestibule": [
+   8,
+   14
+  ],
+  "portes du vestibule": [
+   8,
+   15
+  ],
+  "piste de danse": [
+   8,
+   8
+  ],
+  "estrade des musiciens": [
+   8,
+   2
+  ],
+  "buffet": [
+   3,
+   6
+  ],
+  "colonnes du nord": [
+   8,
+   4
+  ],
+  "colonnes du sud": [
+   8,
+   10
+  ],
+  "pied du grand escalier": [
+   18,
+   2
+  ],
+  "salle de l'escalier": [
+   18,
+   4
+  ],
+  "salon de jeu": [
+   19,
+   12
+  ],
+  "devant la cheminée du salon": [
+   21,
+   10
+  ]
+ },
+ "grille": [
+  "########################",
+  "#...ooooooooo...#..oooo#",
+  "#...ooooooooo...#..oooo#",
+  "#oo..ooooooo........ooo#",
+  "#oo.#.......#...#...ooo#",
+  "#oo.............#......#",
+  "#oo.............###..###",
+  "#oo.............#......#",
+  "#oo.............#.ooo..#",
+  "#oo...............ooo.o#",
+  "#oo.#.......#...#.ooo.o#",
+  "#...............#......#",
+  "#...............#......#",
+  "######.....#############",
+  "######.....#############",
+  "######.....#############"
+ ],
+ "decor": [
+  {
+   "nom": "estrade des musiciens",
+   "cases": [
+    [
+     4,
+     1,
+     12,
+     2
+    ],
+    [
+     5,
+     3,
+     11,
+     3
+    ]
+   ],
+   "note": "une marche de haut ; la harpe, les pupitres, les chaises : c'est là que joue l'assassin déguisé en musicien, et de là il voit toute la salle"
+  },
+  {
+   "nom": "buffet",
+   "cases": [
+    [
+     1,
+     3,
+     2,
+     10
+    ]
+   ],
+   "note": "sous la nappe blanche, une longue table : on se cache dessous, on monte dessus ; les carafes, les couteaux à découper, les plats d'argent"
+  },
+  {
+   "nom": "colonnes de marbre",
+   "cases": [
+    [
+     4,
+     4,
+     4,
+     4
+    ],
+    [
+     12,
+     4,
+     12,
+     4
+    ],
+    [
+     4,
+     10,
+     4,
+     10
+    ],
+    [
+     12,
+     10,
+     12,
+     10
+    ]
+   ],
+   "note": "minces : abri partiel"
+  },
+  {
+   "nom": "étoile de marqueterie",
+   "cases": [
+    [
+     6,
+     6,
+     10,
+     9
+    ]
+   ],
+   "note": "la piste de danse, glissante au pas de course"
+  },
+  {
+   "nom": "grand escalier",
+   "cases": [
+    [
+     19,
+     1,
+     22,
+     2
+    ],
+    [
+     20,
+     3,
+     22,
+     4
+    ]
+   ],
+   "note": "de pierre, une rampe sculptée ; il monte au cabinet du Prévôt : terrain difficile"
+  },
+  {
+   "nom": "table de jeu",
+   "cases": [
+    [
+     18,
+     8,
+     20,
+     10
+    ]
+   ],
+   "note": "ronde, au tapis vert, des cartes jetées dessus ; on la renverse pour s'abriter"
+  },
+  {
+   "nom": "cheminée du salon",
+   "cases": [
+    [
+     22,
+     9,
+     22,
+     10
+    ]
+   ],
+   "note": "un petit feu"
+  },
+  {
+   "nom": "murs de la Prévôté",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     16,
+     1,
+     16,
+     1
+    ],
+    [
+     23,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     16,
+     2,
+     16,
+     2
+    ],
+    [
+     23,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     23,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     0,
+     4
+    ],
+    [
+     4,
+     4,
+     4,
+     4
+    ],
+    [
+     12,
+     4,
+     12,
+     4
+    ],
+    [
+     16,
+     4,
+     16,
+     4
+    ],
+    [
+     23,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     0,
+     5
+    ],
+    [
+     16,
+     5,
+     16,
+     5
+    ],
+    [
+     23,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     0,
+     6
+    ],
+    [
+     16,
+     6,
+     18,
+     6
+    ],
+    [
+     21,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     0,
+     7
+    ],
+    [
+     16,
+     7,
+     16,
+     7
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     0,
+     8
+    ],
+    [
+     16,
+     8,
+     16,
+     8
+    ],
+    [
+     23,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     0,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     0,
+     10
+    ],
+    [
+     4,
+     10,
+     4,
+     10
+    ],
+    [
+     12,
+     10,
+     12,
+     10
+    ],
+    [
+     16,
+     10,
+     16,
+     10
+    ],
+    [
+     23,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     0,
+     11
+    ],
+    [
+     16,
+     11,
+     16,
+     11
+    ],
+    [
+     23,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     0,
+     12
+    ],
+    [
+     16,
+     12,
+     16,
+     12
+    ],
+    [
+     23,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     5,
+     13
+    ],
+    [
+     11,
+     13,
+     23,
+     13
+    ],
+    [
+     0,
+     14,
+     5,
+     14
+    ],
+    [
+     11,
+     14,
+     23,
+     14
+    ],
+    [
+     0,
+     15,
+     5,
+     15
+    ],
+    [
+     11,
+     15,
+     23,
+     15
+    ]
+   ],
+   "note": "de la pierre de taille, des boiseries ; sans toit sur l'image"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "candélabre du nord-ouest",
+   "genre": "lanterne",
+   "case": [
+    1,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "candélabre du nord-est",
+   "genre": "lanterne",
+   "case": [
+    15,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "candélabre du sud-ouest",
+   "genre": "lanterne",
+   "case": [
+    1,
+    12
+   ],
+   "peint": true
+  },
+  {
+   "nom": "candélabre du sud-est",
+   "genre": "lanterne",
+   "case": [
+    14,
+    12
+   ],
+   "peint": true
+  },
+  {
+   "nom": "candélabre de l'escalier",
+   "genre": "lanterne",
+   "case": [
+    17,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "candélabre du palier",
+   "genre": "lanterne",
+   "case": [
+    17,
+    5
+   ],
+   "peint": true
+  },
+  {
+   "nom": "feu du salon",
+   "genre": "feu",
+   "case": [
+    22,
+    9
+   ],
+   "peint": true
+  },
+  {
+   "nom": "porte de l'escalier",
+   "genre": "porte",
+   "case": [
+    16,
+    3
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "porte du salon de jeu",
+   "genre": "porte",
+   "case": [
+    16,
+    9
+   ],
+   "etat": "ouverte",
+   "note": "on la ferme pour parler sans être entendu"
+  },
+  {
+   "nom": "fauteuil du nord-ouest",
+   "genre": "chaise",
+   "case": [
+    17,
+    8
+   ],
+   "peint": true
+  },
+  {
+   "nom": "fauteuil du nord-est",
+   "genre": "chaise",
+   "case": [
+    21,
+    8
+   ],
+   "peint": true
+  },
+  {
+   "nom": "fauteuil du sud-ouest",
+   "genre": "chaise",
+   "case": [
+    17,
+    11
+   ],
+   "peint": true
+  },
+  {
+   "nom": "fauteuil du sud-est",
+   "genre": "chaise",
+   "case": [
+    21,
+    11
+   ],
+   "peint": true
+  },
+  {
+   "nom": "liste des invités",
+   "genre": "livre",
+   "case": [
+    18,
+    5
+   ],
+   "note": "sur une console au pied de l'escalier : les noms, et qui les a invités ; deux noms n'ont pas d'invitant"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "portes du vestibule",
+   "en": "the entrance hall doors",
+   "cases": [
+    [
+     6,
+     15
+    ],
+    [
+     7,
+     15
+    ],
+    [
+     8,
+     15
+    ],
+    [
+     9,
+     15
+    ],
+    [
+     10,
+     15
+    ]
+   ],
+   "vers": "quai_des_fanaux",
+   "sens": "sortir",
+   "moyen": "porte",
+   "arrivee": [
+    11,
+    5
+   ]
+  },
+  {
+   "nom": "grand escalier",
+   "en": "the grand staircase",
+   "cases": [
+    [
+     21,
+     1
+    ],
+    [
+     22,
+     1
+    ]
+   ],
+   "vers": "hotel_de_la_prevote",
+   "sens": "haut",
+   "moyen": "escalier",
+   "arrivee": [
+    3,
+    9
+   ]
+  }
+ ]
+}

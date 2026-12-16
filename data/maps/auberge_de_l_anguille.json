@@ -174,7 +174,8 @@
      12
     ]
    ],
-   "note": "de la pierre et du torchis ; sans toit sur l'image"
+   "note": "de la pierre et du torchis ; sans toit sur l'image",
+   "sans_interieur": "ici"
   },
   {
    "nom": "comptoir",
@@ -459,6 +460,26 @@
    "etat": "verrouillé",
    "note": "la recette de la semaine : une trentaine de pièces d'argent, quelques pièces d'or",
    "variante": "b"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "escalier des chambres",
+   "en": "the stair up to the rooms",
+   "cases": [
+    [
+     15,
+     7
+    ]
+   ],
+   "vers": "chambres_d_auberge",
+   "arrivee": [
+    18,
+    10
+   ],
+   "sens": "haut",
+   "moyen": "escalier",
+   "dans": "l'étage de l'Anguille"
   }
  ]
 }

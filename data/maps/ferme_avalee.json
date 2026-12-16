@@ -72,7 +72,8 @@
      6
     ]
    ],
-   "note": "les racines l'ont soulevée ; la porte est au sud"
+   "note": "les racines l'ont soulevée ; la porte est au sud",
+   "interieur": "ferme_de_gervais"
   },
   {
    "nom": "maison qui penche, toit de chaume",
@@ -84,7 +85,8 @@
      6
     ]
    ],
-   "note": "la famille Mortier est à l'étage ; elle penche un peu plus à chaque round du combat"
+   "note": "la famille Mortier est à l'étage ; elle penche un peu plus à chaque round du combat",
+   "interieur": "ferme_de_gervais"
   },
   {
    "nom": "vieux chêne poussé d'un coup entre les bâtiments",
@@ -214,6 +216,48 @@
     2
    ],
    "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte de la grange",
+   "en": "the barn door",
+   "cases": [
+    [
+     6,
+     6
+    ],
+    [
+     7,
+     6
+    ]
+   ],
+   "vers": "ferme_de_gervais",
+   "arrivee": [
+    5,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la grange de Gervais"
+  },
+  {
+   "nom": "porte de la maison",
+   "en": "the farmhouse door",
+   "cases": [
+    [
+     15,
+     6
+    ]
+   ],
+   "vers": "ferme_de_gervais",
+   "arrivee": [
+    17,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la maison de Gervais"
   }
  ]
 }

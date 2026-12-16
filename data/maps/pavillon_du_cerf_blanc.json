@@ -1,0 +1,786 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_pavillon_du_cerf_blanc.jpg",
+ "sombre": true,
+ "arrivee": "grande salle",
+ "description": "Le Pavillon du Cerf Blanc, le rendez-vous de chasse royal à la lisière est de la Vieille-Chasse, vu de haut sans son toit, une nuit de pluie, à la lueur du feu : des murs de pierre grise, de grandes dalles usées. Au sud, la cour boueuse et ses flaques, et la grande porte à deux battants. Dans la grande salle, au milieu du mur du nord, l'énorme cheminée où ronfle le feu, et au-dessus les grands bois blancs d'un cerf ; une peau d'ours devant l'âtre ; une très longue table de chêne et ses bancs au milieu, et à son bout ouest le haut fauteuil aux coussins rouges de Dame Mahaut de Ferrière ; dans l'angle du nord-est, le coffre vert de l'Ordre du Cerf ; le long du mur de l'est, le râtelier des épieux ; des cors de laiton pendus aux murs ; au nord-ouest, un abreuvoir de pierre ; au sud-ouest, du foin et une claie. À l'ouest, derrière deux portes : le chenil (des litières de paille, un seau, pas un chien : la meute est dehors) et l'écurie (deux stalles de foin ; Pommeau y tremble encore). À l'est, derrière deux portes : la chambre de la Grande Veneuse, un grand lit à couverture verte et une table où est dépliée la carte de la forêt, et le dortoir des veneurs, quatre couchettes.",
+ "zones": {
+  "grande porte": [
+   11,
+   12
+  ],
+  "cour boueuse": [
+   12,
+   14
+  ],
+  "grande salle": [
+   12,
+   10
+  ],
+  "devant la cheminée": [
+   12,
+   4
+  ],
+  "fauteuil de Dame Mahaut": [
+   5,
+   7
+  ],
+  "coffre de l'Ordre": [
+   16,
+   3
+  ],
+  "râtelier aux épieux": [
+   17,
+   5
+  ],
+  "chenil": [
+   1,
+   3
+  ],
+  "écurie": [
+   3,
+   9
+  ],
+  "chambre de la Grande Veneuse": [
+   21,
+   4
+  ],
+  "dortoir des veneurs": [
+   21,
+   9
+  ]
+ },
+ "grille": [
+  "########################",
+  "#.oo#.....####.....#ooo#",
+  "#.oo#oo...#oo#..oo.#ooo#",
+  "#...................ooo#",
+  "#.o.#.............o#...#",
+  "#.oo#.............o#oo.#",
+  "#####.ooooooooooo.o#####",
+  "##oo#.ooooooooooo.o#o.o#",
+  "##oo#..............#o.o#",
+  "##oo..................o#",
+  "##oo#oo............#..o#",
+  "##oo#oo............#o.o#",
+  "##oo#oooo......oo..#o.o#",
+  "###########..###########",
+  "........................",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "grande cheminée et ses bois de cerf",
+   "cases": [
+    [
+     10,
+     1,
+     13,
+     1
+    ],
+    [
+     10,
+     2,
+     10,
+     2
+    ],
+    [
+     13,
+     2,
+     13,
+     2
+    ],
+    [
+     11,
+     2,
+     12,
+     2
+    ]
+   ],
+   "note": "un feu de chêne qui ronfle ; au-dessus, les bois blancs d'un cerf de quarante cors"
+  },
+  {
+   "nom": "abreuvoir de pierre",
+   "cases": [
+    [
+     5,
+     2,
+     6,
+     2
+    ]
+   ],
+   "note": "de l'eau pour les chiens, et pour les veneurs qui ont trop bu"
+  },
+  {
+   "nom": "coffre vert de l'Ordre du Cerf",
+   "cases": [
+    [
+     16,
+     2,
+     17,
+     2
+    ]
+   ]
+  },
+  {
+   "nom": "fauteuil de Dame Mahaut",
+   "cases": [
+    [
+     6,
+     6,
+     6,
+     7
+    ]
+   ],
+   "note": "haut, sculpté, des coussins rouges"
+  },
+  {
+   "nom": "longue table de chêne et ses bancs",
+   "cases": [
+    [
+     7,
+     6,
+     16,
+     7
+    ]
+   ],
+   "note": "on monte dessus ; on se glisse dessous"
+  },
+  {
+   "nom": "râtelier aux épieux",
+   "cases": [
+    [
+     18,
+     4,
+     18,
+     7
+    ]
+   ],
+   "note": "six épieux à sanglier (dégâts comme une lance)"
+  },
+  {
+   "nom": "foin, claie et banc",
+   "cases": [
+    [
+     5,
+     10,
+     6,
+     12
+    ],
+    [
+     7,
+     12,
+     8,
+     12
+    ],
+    [
+     15,
+     12,
+     16,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "litières du chenil et seau",
+   "cases": [
+    [
+     2,
+     1,
+     3,
+     2
+    ],
+    [
+     2,
+     4,
+     3,
+     5
+    ]
+   ],
+   "note": "de la paille qui sent le chien mouillé"
+  },
+  {
+   "nom": "stalles de l'écurie",
+   "cases": [
+    [
+     2,
+     7,
+     3,
+     12
+    ]
+   ],
+   "note": "du foin jusqu'aux genoux (terrain difficile) ; une cloison de planches entre les deux stalles"
+  },
+  {
+   "nom": "lit de la Grande Veneuse",
+   "cases": [
+    [
+     20,
+     1,
+     22,
+     3
+    ]
+   ],
+   "note": "une couverture verte, des poils de chien partout"
+  },
+  {
+   "nom": "table à la carte",
+   "cases": [
+    [
+     20,
+     5,
+     21,
+     5
+    ]
+   ],
+   "note": "la carte de la forêt dépliée : les sentiers des veneurs, le gué des Hêtres, le Chêne-Roi"
+  },
+  {
+   "nom": "couchettes et table du dortoir",
+   "cases": [
+    [
+     20,
+     7,
+     20,
+     8
+    ],
+    [
+     22,
+     7,
+     22,
+     12
+    ],
+    [
+     20,
+     11,
+     20,
+     12
+    ]
+   ],
+   "note": "quatre couchettes ; on y dort pour le repos long"
+  },
+  {
+   "nom": "murs de pierre grise",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     4,
+     1,
+     4,
+     1
+    ],
+    [
+     10,
+     1,
+     13,
+     1
+    ],
+    [
+     19,
+     1,
+     19,
+     1
+    ],
+    [
+     23,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     4,
+     2,
+     4,
+     2
+    ],
+    [
+     10,
+     2,
+     10,
+     2
+    ],
+    [
+     13,
+     2,
+     13,
+     2
+    ],
+    [
+     19,
+     2,
+     19,
+     2
+    ],
+    [
+     23,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     23,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     0,
+     4
+    ],
+    [
+     4,
+     4,
+     4,
+     4
+    ],
+    [
+     19,
+     4,
+     19,
+     4
+    ],
+    [
+     23,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     0,
+     5
+    ],
+    [
+     4,
+     5,
+     4,
+     5
+    ],
+    [
+     19,
+     5,
+     19,
+     5
+    ],
+    [
+     23,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     4,
+     6
+    ],
+    [
+     19,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     1,
+     7
+    ],
+    [
+     4,
+     7,
+     4,
+     7
+    ],
+    [
+     19,
+     7,
+     19,
+     7
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     1,
+     8
+    ],
+    [
+     4,
+     8,
+     4,
+     8
+    ],
+    [
+     19,
+     8,
+     19,
+     8
+    ],
+    [
+     23,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     1,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     1,
+     10
+    ],
+    [
+     4,
+     10,
+     4,
+     10
+    ],
+    [
+     19,
+     10,
+     19,
+     10
+    ],
+    [
+     23,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     1,
+     11
+    ],
+    [
+     4,
+     11,
+     4,
+     11
+    ],
+    [
+     19,
+     11,
+     19,
+     11
+    ],
+    [
+     23,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     1,
+     12
+    ],
+    [
+     4,
+     12,
+     4,
+     12
+    ],
+    [
+     19,
+     12,
+     19,
+     12
+    ],
+    [
+     23,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     10,
+     13
+    ],
+    [
+     13,
+     13,
+     23,
+     13
+    ]
+   ],
+   "note": "de la pierre grise ; des cors de laiton pendus aux murs de la salle ; sans toit sur l'image"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "grande porte",
+   "genre": "porte",
+   "case": [
+    11,
+    13
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "deux battants de chêne, un cerf sculpté sur chacun"
+  },
+  {
+   "nom": "feu de la grande cheminée",
+   "genre": "feu",
+   "case": [
+    11,
+    2
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "fauteuil de Dame Mahaut",
+   "genre": "chaise",
+   "case": [
+    6,
+    6
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "longue table",
+   "genre": "table",
+   "case": [
+    7,
+    6
+   ],
+   "taille": [
+    10,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "coffre de l'Ordre",
+   "genre": "coffre",
+   "case": [
+    16,
+    2
+   ],
+   "etat": "verrouillé",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "les manteaux verts de l'Ordre, six cors de rechange, le registre des chasses royales ; Dame Mahaut a la clé",
+   "peint": true
+  },
+  {
+   "nom": "râtelier aux épieux",
+   "genre": "râtelier",
+   "case": [
+    18,
+    4
+   ],
+   "taille": [
+    1,
+    4
+   ],
+   "peint": true
+  },
+  {
+   "nom": "abreuvoir",
+   "genre": "bassin",
+   "case": [
+    5,
+    2
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "porte du chenil",
+   "genre": "porte",
+   "case": [
+    4,
+    3
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "porte de l'écurie",
+   "genre": "porte",
+   "case": [
+    4,
+    9
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "porte de la chambre",
+   "genre": "porte",
+   "case": [
+    19,
+    3
+   ]
+  },
+  {
+   "nom": "porte du dortoir",
+   "genre": "porte",
+   "case": [
+    19,
+    9
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "lit de la Grande Veneuse",
+   "genre": "lit",
+   "case": [
+    20,
+    1
+   ],
+   "taille": [
+    3,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "carte de la forêt",
+   "genre": "bureau",
+   "case": [
+    20,
+    5
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "couchette du nord-ouest",
+   "genre": "lit",
+   "case": [
+    20,
+    7
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "couchette du nord-est",
+   "genre": "lit",
+   "case": [
+    22,
+    7
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "couchette du sud-ouest",
+   "genre": "lit",
+   "case": [
+    20,
+    11
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "couchette du sud-est",
+   "genre": "lit",
+   "case": [
+    22,
+    11
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "grande porte du Pavillon",
+   "en": "the lodge's great door",
+   "cases": [
+    [
+     11,
+     13
+    ],
+    [
+     12,
+     13
+    ]
+   ],
+   "vers": "@retour",
+   "sens": "sortir",
+   "moyen": "porte"
+  }
+ ]
+}

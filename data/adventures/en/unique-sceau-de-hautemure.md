@@ -28,11 +28,11 @@ If the Seal is not on the platform tomorrow at noon, the Charter is not sealed, 
 
 ## Places (identifiers for `lieu`)
 
-`basse_cour_de_hautemure`, `hotel_de_la_prevote`, `cachot_du_guet`
+`basse_cour_de_hautemure`, `cabinet_de_la_reine`, `caves_de_hautemure`
 
-The `hotel_de_la_prevote` is here the queen's cabinet, on the first floor of the keep: the blue rug with the compass rose, the fireplace, the tall windows over the Sauvelle. Do not say the map's name. The model is of the Royal Vale, the Sauvelle a silver thread; the Provost's desk is the queen's; the Provost's chest is here **the casket of the Great Seal**, on its stand between the windows, and its needle is that of Pervenche's lock; the closet door is **the little archive door**, which opens on a spiral stair up to Tybalt's study; the petitioners' bench is where Pépin was found asleep. At the start of scene 2, write `[CARTE] {"objets": [{"nom": "registre des feux", "retire": true}, {"nom": "gardien de bouclier", "retire": true}, {"nom": "lit de camp", "retire": true}, {"nom": "coffre de la Prévôté", "etat": "ouvert"}]}`.
+The `cabinet_de_la_reine` is on the first floor of the keep: the midnight-blue rug with the silver stag, the fireplace, the tall windows over the Sauvelle, the model of the Royal Vale, the Sauvelle a silver thread. **The casket of the Great Seal** sits on its stand between the windows, and its needle is that of Pervenche's lock; **the little archive door** opens on a spiral stair up to Tybalt's study; the landing bench, before the double door, is where Pépin was found asleep. At the start of scene 2, write `[CARTE] {"objets": [{"nom": "coffret du Grand Sceau", "etat": "ouvert"}]}`.
 
-The `cachot_du_guet` is here **the castle cellars**, under the kitchens. The Watch stair is the one that comes down from the cellar trapdoor; the cells are **provision cages** closed by grilles (I the wine, II the salt and the hams, III and IIII the beer barrels), with their four levers on the wall of the old cellarer's post. The old condemned wing, behind the rotten door, is **the old storeroom**, left to the rats; the oubliette is an old ice pit covered with planks; the coal chute is **the old drain**, which slopes down to the bank of the Sauvelle, outside the walls. The old stair to the walled-up cellars is not used. Do not say the map's name.
+The `caves_de_hautemure` lie under the kitchens: the trapdoor stair comes down from the kitchens; the **provision cages** are closed by grilles (I the wine, II the salt and the hams, the big cage the beer barrels), with the four levers on the wall of the old cellarer's post. Behind the rotten door, **the old storeroom**, left to the rats; the oubliette is an old ice pit covered with planks; in the corner, **the old drain** slopes down to the bank of the Sauvelle, outside the walls.
 
 ## Scene 1 — The eve of the Jubilee (15 minutes)
 
@@ -53,7 +53,7 @@ As soon as the characters go up to the keep, move to scene 2.
 
 ## Scene 2 — The queen's cabinet (25 minutes, investigation)
 
-Place `hotel_de_la_prevote`, ambiance `chancellerie`, music `mystere`.
+Place `cabinet_de_la_reine`, ambiance `chancellerie`, music `mystere`.
 
 The queen's cabinet is large and calm, smelling of beeswax and old paper. The fire crackles in the stone fireplace; a small grey cat sleeps on the stool. Queen Ermengarde sits in the desk's armchair, her cane across her knees, a game of chess begun in front of her. She looks at the characters for a long moment, then hands out the pieces: "The knight. The rook. The bishop. Good. Sit down, the game has started and the other player is one move ahead."
 
@@ -66,7 +66,7 @@ Clues in the cabinet (let the players search, and give them to whoever thinks of
 - **Crumbs of green wax**, on the rug at the foot of the casket, and on the queen's key, in the hollows of its teeth (Perception DC 12). The queen: "Green? I have only white candles."
 - **The candle stub**, in the fireplace ashes (Investigation DC 12): a half-burnt green wax candle. The Seneschal knows (or a page says) that green candles are the cheapest in the castle: they are given to the archives.
 - **A purple ink fingerprint**, on the casket's lid, inside (Perception DC 13). The whole castle knows who writes in purple.
-- **The little archive door** (the closet door, locked): in the dust of the threshold, prints of pointed shoes with curled tips (Survival or Investigation DC 12). Only the queen, the Seneschal and Master Fauvel have its key. The pass opens it, or thieves' tools DC 13: `[CARTE] {"objets": [{"nom": "porte du réduit", "etat": "ouverte"}]}`.
+- **The little archive door** (locked): in the dust of the threshold, prints of pointed shoes with curled tips (Survival or Investigation DC 12). Only the queen, the Seneschal and Master Fauvel have its key. The pass opens it, or thieves' tools DC 13: `[CARTE] {"objets": [{"nom": "petite porte des archives", "etat": "ouverte"}]}`.
 - **The queen**, if told of green wax or purple ink, smiles: "Check? Not yet. I need proof, knight, not a colour. And I need my Seal."
 
 Omen (if the table plays with the Dormants): the moment someone speaks the Seal's name, the fire in the hearth turns blue for the space of a breath, then orange again, and the little grey cat hisses. Pervenche, from Clavière, goes pale: "Back home, the Breath does that when the old one down below turns over." `[EVEIL] {"presage": "À Hautemure, les feux du château ont flambé bleu l'espace d'un souffle."}`
@@ -89,17 +89,17 @@ If the characters warn the queen or the Seneschal, they can have two **guards** 
 
 ## Scene 4 — The cellars, at midnight (35 minutes, fight or trick)
 
-Place `cachot_du_guet`, ambiance `cave_silence`, music `tension` then `combat`.
+Place `caves_de_hautemure`, ambiance `cave_silence`, music `tension` then `combat`.
 
 One goes down through the cellar trapdoor in the kitchens: `[CARTE] {"objets": [{"nom": "levier IIII", "etat": "baissé"}]}` (the big barrel cage is open, as always), then `pas_escalier` in the dark. Below, the cellars: low vaults, the smell of wine and ham, the provision cages behind their grilles, in the north-west the old cellarer's post with its four levers. And everywhere, little red eyes shining, and squeals coming from the north-east, behind the rotten door.
 
 **The rats.** The rotten door gives to a shoulder (Strength DC 10, `porte_grince`). Behind it, the old storeroom, full of cobwebs and collapsed shelves, and in the middle, on a crate, a big wheel of cheese, nibbled all over, covered in rats. Crouton, the rat king, sits on top. They do not want anyone touching their cheese. Two **swarms of rats** (stat block "Swarm of Rats") and four **giant rats** (stat block "Giant Rat"), Crouton among them. Aim for a Low fight.
-- **Without fighting**: give them something else to eat. A ham from cage II, a loaf from the kitchen, or a cheese from Dame Huguette's kitchen, thrown far into the guardroom, draws them all (Animal Handling DC 12, or nothing at all if the idea is good). Fire makes them back off. A character who speaks with animals can bargain with Crouton: he wants "the cheese that shines", but settles for three hams.
+- **Without fighting**: give them something else to eat. A ham from cage II, a loaf from the kitchen, or a cheese from Dame Huguette's kitchen, thrown far into the great cellar, draws them all (Animal Handling DC 12, or nothing at all if the idea is good). Fire makes them back off. A character who speaks with animals can bargain with Crouton: he wants "the cheese that shines", but settles for three hams.
 - The rats flee as soon as Crouton falls or runs.
 - **The ice pit** covered with planks (object "oubliette de Gros-Louis") is in the middle of the storeroom. Clues: a square of newer planks, a draught of cold air. Whoever steps on it falls three metres (one six-sided die of bludgeoning damage) into an old dry pit, and needs help climbing out. Crouton knows the trap and gladly lures people onto it.
 - **The cheese.** It is hollowed out on one side, then closed with rind. Inside, wrapped in a purple handkerchief embroidered "T.F.", the **Great Seal**, all greasy with cheese. On a shelf, fallen behind, an old pipe of black wood, the castle's old rat-catcher's: **pipes of the sewers** (stat block "Pipes of the Sewers"). Whoever can play them can call or calm the rats.
 
-**The midnight pickup.** At midnight, scratching is heard in the old drain (zone "conduit à charbon"), then steps on the iron ladder (`coup`). The man in the grey glove climbs up first, then Wire, then Big Pierre, who gets stuck in the chute for a moment and swears. Place their tokens at the zone "conduit à charbon". The spy expects Tybalt with the cheese; if he does not see him, he searches himself. The characters have time to hide, if they thought of it (group Stealth DC 12; Advantage if they are in the cages or in the dark).
+**The midnight pickup.** At midnight, scratching is heard in the old drain (zone "vieille bouche d'égout"), then steps on the iron ladder (`coup`). The man in the grey glove climbs up first, then Wire, then Big Pierre, who gets stuck in the drain for a moment and swears. Place their tokens at the zone "vieille bouche d'égout". The spy expects Tybalt with the cheese; if he does not see him, he searches himself. The characters have time to hide, if they thought of it (group Stealth DC 12; Advantage if they are in the cages or in the dark).
 - **Fight**: **the man in the grey glove** (stat block "Spy"), **Big Pierre** (stat block "Tough") and **Wire** (stat block "Bandit"). Aim for a Moderate fight. No one dies here: the toughs surrender as soon as one of them falls, and the spy fights only to escape down the drain. He also flees as soon as he is down to half his hit points.
 - **Lock them up**: the cages have grilles, and the levers are on the post's wall. Lure the bandits into the big barrel cage (with the cheese, for instance, or a fake one), then raise lever IIII: `[CARTE] {"objets": [{"nom": "levier IIII", "etat": "levé"}]}`. Careful: lever III is broken and opens every grille at once, and Wire works that out fast.
 - **Fool the spy**: if Tybalt plays along, or a character passes for him (Deception DC 13, Advantage with a purple robe and a wig; an illusion or a disguise works too), the spy can be handed a fake cheese while the Seal stays with us. He leaves happy by the drain, and only at noon will he discover the trick (see scene 5).
@@ -139,7 +139,7 @@ Go by the highest level on the sheets and by the number of characters present. B
 
 - **Level 1**: as written.
 - **Level 2**: in the old storeroom, a third swarm of rats and two more giant rats (350, Low). At midnight, a second tough and three more bandits come up the drain (500, a light Moderate: the spy flees fast). At noon, the spy has two bandits with him.
-- **Three characters**: only one swarm of rats and three giant rats. At midnight, Big Pierre stays stuck in the chute and never comes out: only the spy and Wire (225, Moderate).
+- **Three characters**: only one swarm of rats and three giant rats. At midnight, Big Pierre stays stuck in the drain and never comes out: only the spy and Wire (225, Moderate).
 - **Two characters**: one swarm and two giant rats; at midnight, Big Pierre stays stuck and the Seneschal sends a **guard** (stat block "Guard") with the party; at noon, the spy is alone.
 - **Five characters**: one more giant rat and one more swarm; at midnight, a second tough.
 - If a fight goes badly by bad luck: the queen's little grey cat, who followed the characters, leaps into the fray and the rats scatter squealing; Dame Huguette comes down with her ladle; or Big Pierre, who loves cheese, stops to eat some and forgets to fight.

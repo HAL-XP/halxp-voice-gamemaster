@@ -344,5 +344,28 @@
    "echelle": 0.9,
    "variante": "b"
   }
+ ],
+ "liens": [
+  {
+   "nom": "escalier de la salle de bal",
+   "en": "the stair down to the ballroom",
+   "cases": [
+    [
+     2,
+     8
+    ],
+    [
+     2,
+     9
+    ]
+   ],
+   "vers": "bal_de_la_prevote",
+   "arrivee": [
+    18,
+    2
+   ],
+   "sens": "bas",
+   "moyen": "escalier"
+  }
  ]
 }

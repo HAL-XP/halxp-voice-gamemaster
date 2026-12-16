@@ -1,0 +1,944 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_caves_de_hautemure.jpg",
+ "sombre": true,
+ "arrivee": "grande cave",
+ "description": "Les caves du château de Hautemure, sous les cuisines, vues de haut, de nuit, à la lueur de deux lanternes : des voûtes basses de brique et de pierre, un dallage usé, l'odeur du vin et du jambon. Au nord, au milieu, l'escalier étroit qui monte à la trappe des cuisines arrive dans une salle où descend un large escalier de pierre ; deux arches l'ouvrent sur la grande cave, qui court d'ouest en est entre deux piliers carrés. À l'ouest de la grande cave, quelques larges marches montent vers la passe de la grande salle (l'escalier de l'échanson). Au nord-ouest, derrière une grille, le vieux poste du cellerier : une table, un tabouret, un tonneau couché, un coffre, et les quatre gros leviers de fer au mur du nord. Au sud, les cages à provisions fermées de grilles : la cage I, des casiers pleins de bouteilles ; la cage II, des sacs de sel et des jambons pendus ; la grande cage, pleine de tonneaux de bière. À l'est, derrière la porte vermoulue, la vieille réserve abandonnée aux rats : des toiles d'araignée, des étagères effondrées, des caisses brisées, une vieille meule de fromage sur une caisse, au milieu des planches pourries sur un vieux puits à glace, et dans l'angle du sud-est, la vieille bouche d'égout et son échelle de fer, qui descend en pente jusqu'à la berge de la Sauvelle, hors les murs.",
+ "zones": {
+  "grande cave": [
+   8,
+   8
+  ],
+  "pied de l'escalier de la trappe": [
+   9,
+   2
+  ],
+  "pied de l'escalier de l'échanson": [
+   4,
+   6
+  ],
+  "vieux poste du cellerier": [
+   3,
+   3
+  ],
+  "devant les leviers": [
+   2,
+   2
+  ],
+  "cage I": [
+   3,
+   12
+  ],
+  "cage II": [
+   8,
+   12
+  ],
+  "grande cage": [
+   13,
+   12
+  ],
+  "devant les cages": [
+   8,
+   9
+  ],
+  "porte vermoulue": [
+   16,
+   7
+  ],
+  "vieille réserve": [
+   20,
+   5
+  ],
+  "oubliette": [
+   20,
+   8
+  ],
+  "vieille bouche d'égout": [
+   21,
+   13
+  ]
+ },
+ "grille": [
+  "#########oo#############",
+  "#oooo.#..ooooooo.#ooooo#",
+  "#.ooo.#....ooooo.#ooo..#",
+  "#o....#....ooooo.#o...o#",
+  "###.####.####..###.oo.o#",
+  "oooo.............#oo..o#",
+  "oooo.............#oo.oo#",
+  "##...#....#..........oo#",
+  "##...............#.....#",
+  "##...............#.....#",
+  "##...##...##...###o..o.#",
+  "#oooo#o..o#oooooo#o....#",
+  "#oooo#o..o#oooooo#....o#",
+  "#oooo#o..o#oooooo#ooooo#",
+  "#oooo#....#oooooo#ooo.o#",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "escalier étroit vers la trappe des cuisines",
+   "cases": [
+    [
+     9,
+     0,
+     10,
+     1
+    ]
+   ],
+   "note": "il monte à la trappe de la cave, dans les cuisines du château"
+  },
+  {
+   "nom": "large escalier de pierre",
+   "cases": [
+    [
+     11,
+     1,
+     15,
+     3
+    ]
+   ],
+   "note": "terrain difficile"
+  },
+  {
+   "nom": "marches de l'escalier de l'échanson",
+   "cases": [
+    [
+     0,
+     5,
+     3,
+     6
+    ]
+   ],
+   "note": "elles montent à la passe de la grande salle : terrain difficile"
+  },
+  {
+   "nom": "leviers des cages",
+   "cases": [
+    [
+     1,
+     1,
+     4,
+     1
+    ]
+   ],
+   "note": "quatre gros leviers de fer marqués I, II, III et IIII : chacun lève ou baisse la grille de sa cage ; le III est cassé et lève toutes les grilles d'un coup"
+  },
+  {
+   "nom": "table, tonneau et coffre du cellerier",
+   "cases": [
+    [
+     2,
+     2,
+     4,
+     2
+    ],
+    [
+     1,
+     3,
+     1,
+     3
+    ]
+   ]
+  },
+  {
+   "nom": "casiers à bouteilles de la cage I",
+   "cases": [
+    [
+     1,
+     11,
+     4,
+     14
+    ]
+   ],
+   "note": "du vin de la Sauvelle et du Val ; on se cache entre les casiers (abri partiel)"
+  },
+  {
+   "nom": "sacs de sel et jambons de la cage II",
+   "cases": [
+    [
+     6,
+     11,
+     6,
+     13
+    ],
+    [
+     9,
+     11,
+     9,
+     13
+    ]
+   ]
+  },
+  {
+   "nom": "tonneaux de bière de la grande cage",
+   "cases": [
+    [
+     11,
+     11,
+     16,
+     14
+    ]
+   ],
+   "note": "on se glisse entre les tonneaux (terrain difficile, abri) ; on peut en faire rouler un"
+  },
+  {
+   "nom": "étagères effondrées et caisses brisées",
+   "cases": [
+    [
+     18,
+     1,
+     22,
+     1
+    ],
+    [
+     18,
+     2,
+     20,
+     2
+    ],
+    [
+     18,
+     3,
+     18,
+     3
+    ],
+    [
+     22,
+     3,
+     22,
+     5
+    ],
+    [
+     18,
+     5,
+     19,
+     6
+    ],
+    [
+     21,
+     6,
+     22,
+     7
+    ],
+    [
+     18,
+     10,
+     18,
+     11
+    ],
+    [
+     21,
+     10,
+     21,
+     10
+    ],
+    [
+     22,
+     12,
+     22,
+     12
+    ],
+    [
+     18,
+     13,
+     19,
+     14
+    ],
+    [
+     20,
+     14,
+     20,
+     14
+    ]
+   ],
+   "note": "terrain difficile ; les rats y ont leurs nids, et on y trouve de tout"
+  },
+  {
+   "nom": "vieille meule de fromage sur sa caisse",
+   "cases": [
+    [
+     19,
+     4,
+     20,
+     4
+    ]
+   ],
+   "note": "grignotée de partout, couverte de rats"
+  },
+  {
+   "nom": "vieille bouche d'égout et son échelle de fer",
+   "cases": [
+    [
+     20,
+     13,
+     22,
+     13
+    ],
+    [
+     22,
+     14,
+     22,
+     14
+    ]
+   ],
+   "note": "un trou noir dans le sol : l'échelle descend dans un boyau en pente jusqu'à la berge de la Sauvelle, hors les murs"
+  },
+  {
+   "nom": "piliers de la grande cave",
+   "cases": [
+    [
+     5,
+     7,
+     5,
+     7
+    ],
+    [
+     10,
+     7,
+     10,
+     7
+    ]
+   ],
+   "note": "on se cache derrière"
+  },
+  {
+   "nom": "murs et voûtes des caves",
+   "cases": [
+    [
+     0,
+     0,
+     8,
+     0
+    ],
+    [
+     11,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     6,
+     1,
+     6,
+     1
+    ],
+    [
+     17,
+     1,
+     17,
+     1
+    ],
+    [
+     23,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     6,
+     2,
+     6,
+     2
+    ],
+    [
+     17,
+     2,
+     17,
+     2
+    ],
+    [
+     23,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     6,
+     3,
+     6,
+     3
+    ],
+    [
+     17,
+     3,
+     17,
+     3
+    ],
+    [
+     23,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     2,
+     4
+    ],
+    [
+     4,
+     4,
+     7,
+     4
+    ],
+    [
+     9,
+     4,
+     12,
+     4
+    ],
+    [
+     15,
+     4,
+     17,
+     4
+    ],
+    [
+     23,
+     4,
+     23,
+     4
+    ],
+    [
+     17,
+     5,
+     17,
+     5
+    ],
+    [
+     23,
+     5,
+     23,
+     5
+    ],
+    [
+     17,
+     6,
+     17,
+     6
+    ],
+    [
+     23,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     1,
+     7
+    ],
+    [
+     5,
+     7,
+     5,
+     7
+    ],
+    [
+     10,
+     7,
+     10,
+     7
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     1,
+     8
+    ],
+    [
+     17,
+     8,
+     17,
+     8
+    ],
+    [
+     23,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     1,
+     9
+    ],
+    [
+     17,
+     9,
+     17,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     1,
+     10
+    ],
+    [
+     5,
+     10,
+     6,
+     10
+    ],
+    [
+     10,
+     10,
+     11,
+     10
+    ],
+    [
+     15,
+     10,
+     17,
+     10
+    ],
+    [
+     23,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     0,
+     11
+    ],
+    [
+     5,
+     11,
+     5,
+     11
+    ],
+    [
+     10,
+     11,
+     10,
+     11
+    ],
+    [
+     17,
+     11,
+     17,
+     11
+    ],
+    [
+     23,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     0,
+     12
+    ],
+    [
+     5,
+     12,
+     5,
+     12
+    ],
+    [
+     10,
+     12,
+     10,
+     12
+    ],
+    [
+     17,
+     12,
+     17,
+     12
+    ],
+    [
+     23,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     0,
+     13
+    ],
+    [
+     5,
+     13,
+     5,
+     13
+    ],
+    [
+     10,
+     13,
+     10,
+     13
+    ],
+    [
+     17,
+     13,
+     17,
+     13
+    ],
+    [
+     23,
+     13,
+     23,
+     13
+    ],
+    [
+     0,
+     14,
+     0,
+     14
+    ],
+    [
+     5,
+     14,
+     5,
+     14
+    ],
+    [
+     10,
+     14,
+     10,
+     14
+    ],
+    [
+     17,
+     14,
+     17,
+     14
+    ],
+    [
+     23,
+     14,
+     23,
+     14
+    ],
+    [
+     0,
+     15,
+     23,
+     15
+    ]
+   ],
+   "note": "de la brique et de la pierre, très épais ; les voûtes ôtées sur l'image"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "levier I",
+   "genre": "levier",
+   "case": [
+    1,
+    1
+   ],
+   "note": "la grille de la cage I : baissé, elle s'ouvre",
+   "peint": true,
+   "agit": {
+    "baissé": {
+     "grille de la cage I": "ouverte"
+    },
+    "levé": {
+     "grille de la cage I": "fermée"
+    }
+   }
+  },
+  {
+   "nom": "levier II",
+   "genre": "levier",
+   "case": [
+    2,
+    1
+   ],
+   "note": "la grille de la cage II : baissé, elle s'ouvre",
+   "peint": true,
+   "agit": {
+    "baissé": {
+     "grille de la cage II": "ouverte"
+    },
+    "levé": {
+     "grille de la cage II": "fermée"
+    }
+   }
+  },
+  {
+   "nom": "levier III",
+   "genre": "levier",
+   "case": [
+    3,
+    1
+   ],
+   "note": "cassé : baissé, il ouvre toutes les grilles d'un coup, et relevé il ne referme rien",
+   "peint": true,
+   "agit": {
+    "baissé": {
+     "grille de la cage I": "ouverte",
+     "grille de la cage II": "ouverte",
+     "grille de la grande cage": "ouverte"
+    }
+   }
+  },
+  {
+   "nom": "levier IIII",
+   "genre": "levier",
+   "case": [
+    4,
+    1
+   ],
+   "note": "la grille de la grande cage, celle des tonneaux : baissé, elle s'ouvre",
+   "peint": true,
+   "agit": {
+    "baissé": {
+     "grille de la grande cage": "ouverte"
+    },
+    "levé": {
+     "grille de la grande cage": "fermée"
+    }
+   }
+  },
+  {
+   "nom": "grille de la cage I",
+   "genre": "grille",
+   "case": [
+    2,
+    10
+   ],
+   "taille": [
+    3,
+    1
+   ]
+  },
+  {
+   "nom": "grille de la cage II",
+   "genre": "grille",
+   "case": [
+    7,
+    10
+   ],
+   "taille": [
+    3,
+    1
+   ]
+  },
+  {
+   "nom": "grille de la grande cage",
+   "genre": "grille",
+   "case": [
+    12,
+    10
+   ],
+   "taille": [
+    3,
+    1
+   ],
+   "note": "la cage III et IIII, une seule grande cage à deux leviers ; on la laisse souvent ouverte"
+  },
+  {
+   "nom": "grille du poste",
+   "genre": "grille",
+   "case": [
+    3,
+    4
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "porte vermoulue",
+   "genre": "porte",
+   "case": [
+    17,
+    7
+   ],
+   "note": "du bois pourri sur des gonds rouillés : elle s'ouvre d'un coup d'épaule (Force difficulté 10)"
+  },
+  {
+   "nom": "oubliette de Gros-Louis",
+   "genre": "fosse cachée",
+   "case": [
+    20,
+    8
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "un vieux puits à glace couvert de planches : un carré de planches plus neuves, un courant d'air froid ; qui marche dessus tombe de trois mètres (un dé six)"
+  },
+  {
+   "nom": "échelle de la bouche d'égout",
+   "genre": "echelle",
+   "case": [
+    22,
+    13
+   ],
+   "note": "elle descend dans le boyau qui mène à la berge de la Sauvelle",
+   "peint": true
+  },
+  {
+   "nom": "meule de fromage",
+   "genre": "caisse",
+   "case": [
+    19,
+    4
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "une vieille meule de l'an passé sur sa caisse, grignotée par les rats",
+   "peint": true
+  },
+  {
+   "nom": "table du cellerier",
+   "genre": "table",
+   "case": [
+    2,
+    2
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "coffre du cellerier",
+   "genre": "coffre",
+   "case": [
+    1,
+    3
+   ],
+   "note": "des clés rouillées, un registre des vins vieux de vingt ans, une chandelle",
+   "peint": true
+  },
+  {
+   "nom": "casiers à bouteilles",
+   "genre": "étagères",
+   "case": [
+    1,
+    11
+   ],
+   "taille": [
+    4,
+    4
+   ],
+   "peint": true
+  },
+  {
+   "nom": "tonneaux de bière",
+   "genre": "tonneau",
+   "case": [
+    11,
+    11
+   ],
+   "taille": [
+    6,
+    4
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lanterne de la grande cave",
+   "genre": "lanterne",
+   "case": [
+    7,
+    6
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lanterne de l'est",
+   "genre": "lanterne",
+   "case": [
+    13,
+    8
+   ],
+   "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "escalier de la trappe",
+   "en": "the trapdoor stairs",
+   "cases": [
+    [
+     9,
+     0
+    ],
+    [
+     10,
+     0
+    ]
+   ],
+   "vers": "basse_cour_de_hautemure",
+   "sens": "haut",
+   "moyen": "trappe",
+   "arrivee": [
+    21,
+    3
+   ]
+  },
+  {
+   "nom": "escalier de l'échanson",
+   "en": "the butler's stairs",
+   "cases": [
+    [
+     0,
+     5
+    ],
+    [
+     0,
+     6
+    ]
+   ],
+   "vers": "grande_salle_de_hautemure",
+   "sens": "haut",
+   "moyen": "escalier",
+   "arrivee": [
+    21,
+    11
+   ]
+  }
+ ]
+}

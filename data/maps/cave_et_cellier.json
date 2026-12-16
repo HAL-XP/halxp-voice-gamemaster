@@ -1,0 +1,558 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_cave_et_cellier.jpg",
+ "sombre": true,
+ "arrivee": "pied de l'escalier",
+ "description": "Une cave, vue de haut sans son plafond, dans le noir, à la lueur d'une lanterne pendue à la voûte : au nord-ouest, un escalier de pierre étroit qui monte le long du mur de l'ouest vers la maison ; à l'ouest, la grande cave voûtée, quatre piliers carrés, tout le long du mur du nord un râtelier de bouteilles, un tonneau dans le coin, deux tonneaux couchés contre le mur de l'ouest et, le long du mur du sud, une rangée de sept gros tonneaux sur leurs chantiers ; au milieu du mur de l'est, une porte mène au cellier : des étagères de jarres et de pots au nord et à l'est, des jambons et des chapelets d'oignons pendus, une table basse, un coffre à pommes de terre et à navets au sud-ouest, un tas de sacs au sud-est. Selon la maison, de la pierre grise moussue et des dalles (la cave d'une auberge), ou de la brique, des moellons et de la terre battue semée de paille (la cave d'une ferme).",
+ "variantes": [
+  "map_cave_et_cellier_b.jpg"
+ ],
+ "zones": {
+  "pied de l'escalier": [
+   2,
+   7
+  ],
+  "escalier": [
+   2,
+   3
+  ],
+  "cave": [
+   9,
+   7
+  ],
+  "râtelier à bouteilles": [
+   9,
+   3
+  ],
+  "rangée de tonneaux": [
+   9,
+   12
+  ],
+  "porte du cellier": [
+   15,
+   7
+  ],
+  "cellier": [
+   18,
+   8
+  ],
+  "coin des sacs": [
+   22,
+   13
+  ]
+ },
+ "grille": [
+  "########################",
+  "#ooo.oooooooooo#ooooooo#",
+  "#oooooooooooooo#ooooooo#",
+  "#oooo..........#.....oo#",
+  "#ooo...........#.ooo.oo#",
+  "#ooo...#...#...#.ooo.oo#",
+  "#..............#.....oo#",
+  "#....................oo#",
+  "#..............#.....oo#",
+  "#ooo...........#.....oo#",
+  "#ooo...#...#...#.......#",
+  "#ooo...........#oo.ooo.#",
+  "#.ooooooo.ooooo#oo.ooo.#",
+  "#.ooooooo.ooooo#oo.ooo.#",
+  "#..............#oo.ooo.#",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "escalier de la cave",
+   "cases": [
+    [
+     1,
+     1,
+     3,
+     5
+    ]
+   ],
+   "note": "il monte vers la maison : étroit, on y tient à un de front ; terrain difficile"
+  },
+  {
+   "nom": "râtelier à bouteilles",
+   "cases": [
+    [
+     5,
+     1,
+     14,
+     2
+    ]
+   ],
+   "note": "du vin, du cidre, de l'eau-de-vie : on le renverse, ça se brise ; on y grimpe mal"
+  },
+  {
+   "nom": "tonneau du coin",
+   "cases": [
+    [
+     4,
+     2,
+     4,
+     3
+    ]
+   ]
+  },
+  {
+   "nom": "piliers de la voûte",
+   "cases": [
+    [
+     7,
+     5,
+     7,
+     5
+    ],
+    [
+     11,
+     5,
+     11,
+     5
+    ],
+    [
+     7,
+     10,
+     7,
+     10
+    ],
+    [
+     11,
+     10,
+     11,
+     10
+    ]
+   ],
+   "note": "de la pierre : abri total"
+  },
+  {
+   "nom": "tonneaux couchés",
+   "cases": [
+    [
+     1,
+     9,
+     3,
+     11
+    ]
+   ],
+   "note": "deux tonneaux sur leur chantier, contre le mur de l'ouest : on s'abrite derrière"
+  },
+  {
+   "nom": "rangée de tonneaux",
+   "cases": [
+    [
+     2,
+     12,
+     8,
+     13
+    ],
+    [
+     10,
+     12,
+     14,
+     13
+    ]
+   ],
+   "note": "sept gros tonneaux sur leurs chantiers : on grimpe dessus, on s'abrite derrière ; percés, ils inondent la cave"
+  },
+  {
+   "nom": "étagères du cellier",
+   "cases": [
+    [
+     16,
+     1,
+     22,
+     2
+    ],
+    [
+     21,
+     3,
+     22,
+     9
+    ]
+   ],
+   "note": "des jarres, des pots de graisse et de confit, des cruchons ; des jambons et des oignons pendus"
+  },
+  {
+   "nom": "table basse du cellier",
+   "cases": [
+    [
+     17,
+     4,
+     19,
+     5
+    ]
+   ]
+  },
+  {
+   "nom": "coffre à légumes",
+   "cases": [
+    [
+     16,
+     11,
+     17,
+     14
+    ]
+   ],
+   "note": "des pommes de terre, des navets"
+  },
+  {
+   "nom": "tas de sacs",
+   "cases": [
+    [
+     19,
+     11,
+     21,
+     14
+    ]
+   ],
+   "note": "de la farine, des pois, du grain : terrain difficile ; abri partiel"
+  },
+  {
+   "nom": "murs de la cave",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     15,
+     1,
+     15,
+     1
+    ],
+    [
+     23,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     15,
+     2,
+     15,
+     2
+    ],
+    [
+     23,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     15,
+     3,
+     15,
+     3
+    ],
+    [
+     23,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     0,
+     4
+    ],
+    [
+     15,
+     4,
+     15,
+     4
+    ],
+    [
+     23,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     0,
+     5
+    ],
+    [
+     7,
+     5,
+     7,
+     5
+    ],
+    [
+     11,
+     5,
+     11,
+     5
+    ],
+    [
+     15,
+     5,
+     15,
+     5
+    ],
+    [
+     23,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     0,
+     6
+    ],
+    [
+     15,
+     6,
+     15,
+     6
+    ],
+    [
+     23,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     0,
+     7
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     0,
+     8
+    ],
+    [
+     15,
+     8,
+     15,
+     8
+    ],
+    [
+     23,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     0,
+     9
+    ],
+    [
+     15,
+     9,
+     15,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     0,
+     10
+    ],
+    [
+     7,
+     10,
+     7,
+     10
+    ],
+    [
+     11,
+     10,
+     11,
+     10
+    ],
+    [
+     15,
+     10,
+     15,
+     10
+    ],
+    [
+     23,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     0,
+     11
+    ],
+    [
+     15,
+     11,
+     15,
+     11
+    ],
+    [
+     23,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     0,
+     12
+    ],
+    [
+     15,
+     12,
+     15,
+     12
+    ],
+    [
+     23,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     0,
+     13
+    ],
+    [
+     15,
+     13,
+     15,
+     13
+    ],
+    [
+     23,
+     13,
+     23,
+     13
+    ],
+    [
+     0,
+     14,
+     0,
+     14
+    ],
+    [
+     15,
+     14,
+     15,
+     14
+    ],
+    [
+     23,
+     14,
+     23,
+     14
+    ],
+    [
+     0,
+     15,
+     23,
+     15
+    ]
+   ],
+   "note": "de la pierre ou de la brique, sous la voûte"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte du cellier",
+   "genre": "porte",
+   "case": [
+    15,
+    7
+   ],
+   "note": "une porte de planches dans le mur de l'est ; on entend parfois gratter derrière"
+  },
+  {
+   "nom": "lanterne de la voûte",
+   "genre": "lanterne",
+   "case": [
+    9,
+    7
+   ],
+   "note": "pendue à un crochet de la voûte ; décrochée, elle éclaire où on la porte",
+   "peint": true
+  },
+  {
+   "nom": "tonneau de vin",
+   "genre": "tonneau",
+   "case": [
+    5,
+    4
+   ],
+   "note": "un tonneau en perce, son robinet de bois"
+  },
+  {
+   "nom": "caisse de bouteilles",
+   "genre": "caisse",
+   "case": [
+    13,
+    3
+   ]
+  }
+ ],
+ "liens": [
+  {
+   "nom": "escalier de la maison",
+   "en": "the stair up to the house",
+   "cases": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "vers": "@retour",
+   "sens": "haut",
+   "moyen": "escalier"
+  }
+ ]
+}

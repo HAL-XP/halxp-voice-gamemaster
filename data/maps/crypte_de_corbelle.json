@@ -293,5 +293,28 @@
    ],
    "note": "une porte basse dans le mur de l'ouest"
   }
+ ],
+ "liens": [
+  {
+   "nom": "escalier de la crypte",
+   "en": "the crypt stair",
+   "cases": [
+    [
+     11,
+     0
+    ],
+    [
+     12,
+     0
+    ]
+   ],
+   "vers": "donjon_de_corbelle",
+   "arrivee": [
+    20,
+    4
+   ],
+   "sens": "haut",
+   "moyen": "trappe"
+  }
  ]
 }

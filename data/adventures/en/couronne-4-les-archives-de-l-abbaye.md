@@ -41,11 +41,11 @@ Threads for what follows: the **true testament** (it will serve in chapters 6, 7
 
 ## Places (identifiers for `lieu`)
 
-`abbaye_cloitre`, `chapelle_froide`
+`abbaye_des_gisants`, `chapelle_basse_des_gisants`
 
-The `abbaye_cloitre` is here **the Abbey of the Effigies**, on its rock above Oldchase: a square cloister, galleries, the bell tower without a bell, the abbey church to the north. Do not say the map's name. The crypt grille, under the tower, closes the stair that goes down to the lower chapel, then further down to the Kings' Door; its key hangs at Dom Ancelin's belt. The cellarer's office is here **the prior's cell**: a stone slab for a bed, a casket. The chapter-house bench is a chest-bench. At the start of scene 1, write `[CARTE] {"objets": [{"nom": "registres du cellérier", "retire": true}, {"nom": "coffret du cellérier", "retire": true}, {"nom": "coffret du prieur", "genre": "coffre", "case": [20, 3], "etat": "verrouillé"}]}`.
+The `abbaye_des_gisants` stands on its rock above Oldchase: the square cloister and its well, the galleries, the bell tower without a bell, the abbey church to the north, the library and the scriptorium to the west, the chapter house and the prior's cell to the east, the refectory and the guest hall to the south. The crypt grille, in the tower, closes the stair that goes down to the lower chapel, then further down to the Kings' Door; its key hangs at Dom Ancelin's belt. In **the prior's cell**, a stone slab for a bed, and under it, hidden, the prior's casket. The chapter-house bench is a chest-bench.
 
-The `chapelle_froide` is here **the abbey's lower chapel**, hollowed into the side of the rock: once a chapel of the Smith, long before the abbey; the statue lost its head long ago, the broken stained-glass window opens onto the void and the forest, and the little lamp on the anvil-shaped altar has been out ever since the Effigies began praying to sleep there. Behind the statue, a stair goes down to the Kings' Door, a bronze door whose lock is shaped like a stag over a river (it is not on this map, and it does not open in this chapter). The trapdoor by the altar leads into the passages of the rock. Do not say the map's name. At the start of scene 4, write `[CARTE] {"objets": [{"nom": "couchage de Pipette", "retire": true}, {"nom": "couchage des petits", "retire": true}, {"nom": "couchage du fond", "retire": true}, {"nom": "table de Cendrin", "retire": true}, {"nom": "lampe de l'autel", "etat": "éteint"}, {"nom": "cloche d'en bas", "genre": "cloche", "case": [16, 6]}]}`.
+The `chapelle_basse_des_gisants` is hollowed into the side of the rock: once a chapel of the Smith, long before the abbey; the statue lost its head long ago, the broken stained-glass window opens onto the void and the forest, and the little lamp on the anvil-shaped altar has been out ever since the Effigies began praying to sleep there; the bell below hangs from its beam, to the north-east. Behind the statue, a stair goes down to the Kings' Door, a bronze door whose lock is shaped like a stag over a river (it does not open in this chapter: the party does not go down there). The hidden trapdoor by the altar leads into the passages of the rock.
 
 ## The World Map
 
@@ -55,7 +55,7 @@ From Highwall to the abbey, by the pilgrims' path, one day: `[MONDE] {"voyage": 
 
 ## Scene 1 — The abbey on its rock (20 minutes)
 
-Place `abbaye_cloitre`, ambiance `monastere`, music `chant_des_moines`.
+Place `abbaye_des_gisants`, ambiance `monastere`, music `chant_des_moines`.
 
 At dusk, the abbey rises on its grey rock above the red trees. A tower with no bell. At the gatehouse, Brother Onésime opens before anyone has knocked, arms wide: "Visitors! From the queen! How good, how good." Dom Ancelin comes himself, slowly, and listens to the queen's request with his hands crossed on his chest. "King Aubry's testament? Of course. Tomorrow, in the light. Tonight, you eat, you sleep."
 
@@ -74,11 +74,13 @@ The party is lodged in the guest hall. Brother Onésime says good night three ti
 
 ## Scene 2 — The night of the scriptorium (30 minutes, stealth or fight)
 
-Place `abbaye_cloitre`, ambiance `monastere`, music `cambriolage`, then `combat`.
+Place `abbaye_des_gisants`, ambiance `monastere`, music `cambriolage`, then `combat`.
 
 Perrine does not want to wait for "tomorrow, in the light": they will show her the same copy. She wants to search the library and the scriptorium tonight. Midnight approaches. The galleries are dark; the cloister well glimmers between its two candles.
 
 **The rounds.** The brotherhood keeps watch: three **fanatics** (stat block "Cultist Fanatic"), Brother Onésime leading, and three **cultists** (stat block "Cultist"), in lead masks, a hooded lantern in hand, walk the galleries; three **animated armours** (stat block "Animated Armor") stand in the north, west and east galleries. The armours do not see: they sense everything that moves within twelve squares of them, even invisible. An Easy fight if it breaks out.
+
+**The watchers on the roof.** On the tower without a bell (zone "tour sans cloche") and on the ridge of the abbey church, two **gargoyles** (stat block "Gargoyle", token type « gargouille ») crouch among the stone gutters. The brothers call them "the watchers" and leave salt for them on the steps; the old lay brothers swear they change places on moonless nights, and it is true. They do not move as long as nobody climbs the tower and no alarm is raised; in the dark, they pass for carved stone (Perception DC 14: fresh stone chips under a claw that has moved). Tactics: at the alarm, they dive on the nearest lantern in the cloister garden (zone "jardin du cloître"), claw twice, and fly back out of reach without provoking opportunity attacks; they go first for whoever carries the light. Poison does nothing to them. Bloodied, they go back to the tower and freeze. They are spirits of the rock's stone, older than the abbey: they guard the roofs, not the brotherhood, and never go down into the lower chapel.
 
 **The search**, in three finds. Each find takes a check (Perrine helps: advantage), and each failed check makes noise: the round comes closer, and after two failures, it arrives. Perrine sneezes once, at the worst moment, whatever happens.
 1. **The catalogue's imprint**, on the library shelves: the testament's page was cut out, but the pen marked the page beneath. Rubbing charcoal on it (Investigation DC 13) brings out: "Testament of King Aubry, in the hand of Brother Sigebert. The original never leaves his keeping. Copies made: three."
@@ -91,7 +93,7 @@ Perrine does not want to wait for "tomorrow, in the light": they will show her t
 
 ## Scene 3 — The copyist (20 minutes, meeting)
 
-Place `abbaye_cloitre`, ambiance `silence`, music `songe`.
+Place `abbaye_des_gisants`, ambiance `silence`, music `songe`.
 
 In front of the great book, when someone says Sigebert's name or touches the binding, the scriptorium candles all bend the same way. A transparent old monk sits at the desk, a quill behind his ear, counting under his breath: "Line nine... line ten..." He looks up. "More copyists? I can't stand copyists anymore. They change one word, then two, then everything. My hand has hurt for four hundred years."
 
@@ -117,9 +119,9 @@ When the last line is read, Sigebert smiles, looks at his hand, moves it: "Well.
 
 ## Scene 4 — The lower chapel (35 minutes, final fight)
 
-Place `chapelle_froide`, ambiance `chapelle_froide`, music `chant_des_moines`, then `boss`.
+Place `chapelle_basse_des_gisants`, ambiance `chapelle_froide`, music `chant_des_moines`, then `boss`.
 
-The moment Sigebert fades, under the party's feet, far down in the rock, a bell rings once, deep, making the flagstones hum. The **bell below**. Lambert, in his nightshirt on the threshold of the guest hall, breathes: "It rang." Under the tower, the crypt grille stands open (while the party is still in the cloister, place `abbaye_cloitre`, write `[CARTE] {"objets": [{"nom": "grille de la crypte", "etat": "ouverte"}]}`), and a low chant rises from the stair. It is an invitation. When the party goes down, the place becomes `chapelle_froide`.
+The moment Sigebert fades, under the party's feet, far down in the rock, a bell rings once, deep, making the flagstones hum. The **bell below**. Lambert, in his nightshirt on the threshold of the guest hall, breathes: "It rang." Under the tower, the crypt grille stands open (while the party is still in the cloister, place `abbaye_des_gisants`, write `[CARTE] {"objets": [{"nom": "grille de la crypte", "etat": "ouverte"}]}`), and a low chant rises from the stair. It is an invitation. When the party goes down, the place becomes `chapelle_basse_des_gisants`.
 
 Below, the lower chapel: a grey stone hall hollowed into the rock, the broken window open onto the night and the forest, the headless smith statue, the anvil-shaped altar where the little lamp is out. Brother Aubin, masked, still holds the bell rope. The Effigies stand in a row, lead masks, hands crossed. Before the altar, Dom Ancelin holds his own mask in his hand. He puts it on slowly. "You found old Sigebert. He was always afraid. The kings are sleeping, my children. They will return. Give me that parchment, and go home and tell the queen that King Aubry will take care of his kingdom."
 
@@ -132,11 +134,11 @@ Below, the lower chapel: a grey stone hall hollowed into the rock, the broken wi
 
 The Effigies who surrender are lost people, not monsters: they weep, pray, repeat that the king was supposed to come back. Brother Aubin, if taken, says that the prior receives letters "from a lord with a griffon," and that "the lady" sometimes comes at night, veiled, "to pray down below." He does not know her name.
 
-**The prior's cell.** After the fight, once the party has climbed back to the cloister (place `abbaye_cloitre`), the cell door opens with the key fallen from Ancelin's belt (`[CARTE] {"objets": [{"nom": "porte du comptoir", "etat": "ouverte"}, {"nom": "coffret du prieur", "etat": "ouvert"}]}`). Under the stone slab, in the casket, unsigned letters sealed with a **griffon** in green wax: "When the Grey One dies, the door will open; my riders will wait at the foot of the rock." And a note in Ancelin's hand, an old man's reminder: "The Seal. Without it, nothing. The lady of the grey pearls will take it."
+**The prior's cell.** After the fight, once the party has climbed back to the cloister (place `abbaye_des_gisants`), the cell door opens with the key fallen from Ancelin's belt (`[CARTE] {"objets": [{"nom": "porte de la cellule du prieur", "etat": "ouverte"}, {"nom": "coffret du prieur", "cache": false, "etat": "ouvert"}]}`). Under the stone slab, in the casket, unsigned letters sealed with a **griffon** in green wax: "When the Grey One dies, the door will open; my riders will wait at the foot of the rock." And a note in Ancelin's hand, an old man's reminder: "The Seal. Without it, nothing. The lady of the grey pearls will take it."
 
 ## End of the Chapter (15 minutes)
 
-Place `abbaye_cloitre`, music `triste`, then `victoire`.
+Place `abbaye_des_gisants`, music `triste`, then `victoire`.
 
 At dawn, the abbey is silent. The captured Effigies are locked in the refectory; the others fled with their prior. Brother Josse makes porridge for everyone, shouting "Eh? They've gone? Good, they never ate anything!" Lambert spins his top in the cloister. Under the library shelves, where Sigebert said, a flagstone lifts: the true brothers' **treasure chest**. `[CARTE] {"objets": [{"nom": "coffre du trésor", "cache": false, "etat": "ouvert"}]}`.
 
@@ -150,12 +152,12 @@ Hook for what follows: in three days, the prince's procession leaves for Griffem
 
 ## Difficulty scaling
 
-Go by the highest level on the character sheets and the number of characters present. Benchmarks for four characters: level 6, Easy fight 2,400 XP, Medium 4,000, Hard 5,600; level 7, Easy 3,000, Medium 5,200, Hard 6,800. A cultist is worth 25, an animated armour 200, a fanatic 450, Brother Sigebert 1,100 (if he gets angry), Dom Ancelin 2,300. As written, the night round comes to 2,025 XP (Easy) and the lower chapel to 3,700 (Medium).
+Go by the highest level on the character sheets and the number of characters present. Benchmarks for four characters: level 6, Easy fight 2,400 XP, Medium 4,000, Hard 5,600; level 7, Easy 3,000, Medium 5,200, Hard 6,800. A cultist is worth 25, an animated armour 200, a fanatic 450, a gargoyle 450, Brother Sigebert 1,100 (if he gets angry), Dom Ancelin 2,300. As written, the night round comes to 2,925 XP with the two gargoyles (Easy) and the lower chapel to 3,700 (Medium).
 
 - **Level 6**: as written.
-- **Level 7**: at the round, one more fanatic and one more armour (2,675). At the chapel, two more fanatics and one more armour (4,800); Ancelin keeps a second fireball, but still not on his brothers.
-- **Three characters**: at the round, two fanatics, two cultists, two armours (1,350). At the chapel, Ancelin, one fanatic, four cultists and one armour (3,050); the lamp relights without a check.
-- **Two characters**: at the round, one fanatic, two cultists, one armour; a single failed find draws no one. At the chapel, Ancelin, four cultists and one armour; he flees at half his hit points, with no fireball.
+- **Level 7**: at the round, one more fanatic, one more armour and one more gargoyle (4,025). At the chapel, two more fanatics and one more armour (4,800); Ancelin keeps a second fireball, but still not on his brothers.
+- **Three characters**: at the round, two fanatics, two cultists, two armours and a single gargoyle (1,800). At the chapel, Ancelin, one fanatic, four cultists and one armour (3,050); the lamp relights without a check.
+- **Two characters**: at the round, one fanatic, two cultists, one armour, and the gargoyles stay on the tower; a single failed find draws no one. At the chapel, Ancelin, four cultists and one armour; he flees at half his hit points, with no fireball.
 - **Five characters**: one more fanatic and one more armour at the round and at the chapel.
 - If the fight goes badly through bad luck: Lambert, who crept down, strikes the bell below with all his strength; Brother Josse, who heard nothing, walks in with a ladle and a candlestick shouting "Eh?" and the Effigies dare not touch an old lay brother; or Perrine, without waiting, reads the testament aloud.
 

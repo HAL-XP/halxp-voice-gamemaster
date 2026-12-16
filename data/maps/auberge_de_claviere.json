@@ -1,0 +1,921 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_auberge_de_claviere.jpg",
+ "sombre": true,
+ "arrivee": "porte de l'auberge",
+ "description": "L'auberge du Passe-Partout, à Clavière, vue de haut sans son toit, la nuit, à la lueur des lampes : l'auberge de la cour des ruelles. Au sud, la cour pavée et mouillée, ses tonneaux et son banc, et la grande porte de chêne. Dedans, la salle commune, un plancher de chêne sombre, la cheminée de pierre dans le mur de l'ouest, quatre tables rondes et une longue table, et à l'est un long comptoir de chêne ; derrière lui, au mur, le tableau des clés, une centaine de grosses clés de fer et de laiton : une par chambre, et toutes les autres, que les clients de passage ont laissées en gage depuis cent ans. Au nord, trois chambres qui ouvrent sur la salle : la chambre rouge (un lit, un coffre), la chambre bleue (un lit bleu, un lit vert, un coffre), la chambre verte (deux lits verts, un coffre) ; au nord-est, la réserve, ses caisses et ses tonneaux, qui ouvre sur la cuisine. À l'est, la cuisine au sol de brique rouge, son âtre dans l'angle du sud-est, sa table, ses casseroles de cuivre. L'aubergiste est maîtresse Ysolde Taquet, qui ferme chaque chambre à double tour et ne rend la clé qu'au départ. Dans le mur de l'ouest, au nord de la cheminée, un renfoncement sombre : le couloir des chambres, et l'escalier qui monte à l'étage, cinq chambres et sept lits de plus.",
+ "zones": {
+  "porte de l'auberge": [
+   11,
+   12
+  ],
+  "cour de l'auberge": [
+   11,
+   14
+  ],
+  "salle commune": [
+   5,
+   8
+  ],
+  "cheminée": [
+   3,
+   9
+  ],
+  "derrière le comptoir": [
+   13,
+   9
+  ],
+  "tableau des clés": [
+   13,
+   11
+  ],
+  "chambre rouge": [
+   4,
+   3
+  ],
+  "chambre bleue": [
+   9,
+   3
+  ],
+  "chambre verte": [
+   15,
+   3
+  ],
+  "réserve": [
+   20,
+   4
+  ],
+  "cuisine": [
+   18,
+   10
+  ]
+ },
+ "grille": [
+  "########################",
+  "#.oooo#ooo.o#oo..o#oooo#",
+  "#.oo..#oo..o#o...o#oooo#",
+  "#.oo..#oo..o#o...o#oooo#",
+  "#.....#.....#.....#..oo#",
+  "###.#####.####.#####.###",
+  "#o.oo..oo......#.oo....#",
+  "#..oo..oo...o.o#......o#",
+  "##o.........o.o...ooo.o#",
+  "##o...ooooo.o.o#..ooo..#",
+  "##ooo..oo...o.o#o......#",
+  "#..oo..oo...o.o#o....o##",
+  "#...........o.o#o....o##",
+  "###########..###########",
+  "..oo............ooo..o..",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "cheminée de la salle",
+   "cases": [
+    [
+     1,
+     8,
+     2,
+     10
+    ]
+   ],
+   "note": "un feu de bois ; le manteau de pierre porte une serrure sculptée"
+  },
+  {
+   "nom": "tables rondes et tabourets",
+   "cases": [
+    [
+     3,
+     6,
+     4,
+     7
+    ],
+    [
+     7,
+     6,
+     8,
+     7
+    ],
+    [
+     3,
+     10,
+     4,
+     11
+    ],
+    [
+     7,
+     10,
+     8,
+     11
+    ]
+   ],
+   "note": "on monte dessus, on les renverse pour s'abriter"
+  },
+  {
+   "nom": "longue table",
+   "cases": [
+    [
+     6,
+     9,
+     10,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "tonneau de la salle",
+   "cases": [
+    [
+     1,
+     6,
+     1,
+     6
+    ]
+   ]
+  },
+  {
+   "nom": "comptoir de chêne",
+   "cases": [
+    [
+     12,
+     7,
+     12,
+     12
+    ]
+   ],
+   "note": "long ; on saute par-dessus, on s'abrite derrière"
+  },
+  {
+   "nom": "tableau des clés",
+   "cases": [
+    [
+     14,
+     7,
+     14,
+     12
+    ]
+   ],
+   "note": "une centaine de clés pendues au mur ; celle de chaque chambre a un ruban de sa couleur"
+  },
+  {
+   "nom": "lits des chambres",
+   "cases": [
+    [
+     2,
+     1,
+     3,
+     3
+    ],
+    [
+     7,
+     1,
+     8,
+     3
+    ],
+    [
+     11,
+     1,
+     11,
+     3
+    ],
+    [
+     13,
+     1,
+     13,
+     3
+    ],
+    [
+     17,
+     1,
+     17,
+     3
+    ]
+   ],
+   "note": "on y dort pour le repos long"
+  },
+  {
+   "nom": "coffres des chambres",
+   "cases": [
+    [
+     4,
+     1,
+     5,
+     1
+    ],
+    [
+     9,
+     1,
+     9,
+     1
+    ],
+    [
+     14,
+     1,
+     14,
+     1
+    ]
+   ],
+   "note": "chacun a sa serrure, et sa clé au tableau"
+  },
+  {
+   "nom": "caisses et tonneaux de la réserve",
+   "cases": [
+    [
+     19,
+     1,
+     22,
+     3
+    ],
+    [
+     21,
+     4,
+     22,
+     4
+    ]
+   ],
+   "note": "du vin de la Sauvelle, de l'huile, des chandelles"
+  },
+  {
+   "nom": "étagère aux casseroles de cuivre",
+   "cases": [
+    [
+     17,
+     6,
+     18,
+     6
+    ]
+   ]
+  },
+  {
+   "nom": "table de la cuisine",
+   "cases": [
+    [
+     18,
+     8,
+     20,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "étagères de la cuisine",
+   "cases": [
+    [
+     22,
+     7,
+     22,
+     8
+    ],
+    [
+     16,
+     10,
+     16,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "âtre de la cuisine",
+   "cases": [
+    [
+     21,
+     11,
+     22,
+     12
+    ]
+   ],
+   "note": "un feu bas sous une hotte de pierre"
+  },
+  {
+   "nom": "tonneaux et banc de la cour",
+   "cases": [
+    [
+     2,
+     14,
+     3,
+     14
+    ],
+    [
+     16,
+     14,
+     18,
+     14
+    ],
+    [
+     21,
+     14,
+     21,
+     14
+    ]
+   ],
+   "note": "abri bas"
+  },
+  {
+   "nom": "murs de pierre de Clavière",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     6,
+     1,
+     6,
+     1
+    ],
+    [
+     12,
+     1,
+     12,
+     1
+    ],
+    [
+     18,
+     1,
+     18,
+     1
+    ],
+    [
+     23,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     6,
+     2,
+     6,
+     2
+    ],
+    [
+     12,
+     2,
+     12,
+     2
+    ],
+    [
+     18,
+     2,
+     18,
+     2
+    ],
+    [
+     23,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     6,
+     3,
+     6,
+     3
+    ],
+    [
+     12,
+     3,
+     12,
+     3
+    ],
+    [
+     18,
+     3,
+     18,
+     3
+    ],
+    [
+     23,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     0,
+     4
+    ],
+    [
+     6,
+     4,
+     6,
+     4
+    ],
+    [
+     12,
+     4,
+     12,
+     4
+    ],
+    [
+     18,
+     4,
+     18,
+     4
+    ],
+    [
+     23,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     2,
+     5
+    ],
+    [
+     4,
+     5,
+     8,
+     5
+    ],
+    [
+     10,
+     5,
+     13,
+     5
+    ],
+    [
+     15,
+     5,
+     19,
+     5
+    ],
+    [
+     21,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     0,
+     6
+    ],
+    [
+     15,
+     6,
+     15,
+     6
+    ],
+    [
+     23,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     0,
+     7
+    ],
+    [
+     15,
+     7,
+     15,
+     7
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     1,
+     8
+    ],
+    [
+     23,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     1,
+     9
+    ],
+    [
+     15,
+     9,
+     15,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     1,
+     10
+    ],
+    [
+     15,
+     10,
+     15,
+     10
+    ],
+    [
+     23,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     0,
+     11
+    ],
+    [
+     15,
+     11,
+     15,
+     11
+    ],
+    [
+     22,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     0,
+     12
+    ],
+    [
+     15,
+     12,
+     15,
+     12
+    ],
+    [
+     22,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     10,
+     13
+    ],
+    [
+     13,
+     13,
+     23,
+     13
+    ]
+   ],
+   "note": "de la pierre grise de Clavière, épaisse ; sans toit sur l'image"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de l'auberge",
+   "genre": "porte",
+   "case": [
+    11,
+    13
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "une double porte de chêne : Ysolde la ferme à minuit ; après, on frappe et elle vient ouvrir en grognant"
+  },
+  {
+   "nom": "feu de la cheminée",
+   "genre": "feu",
+   "case": [
+    2,
+    9
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "feu de l'âtre",
+   "genre": "feu",
+   "case": [
+    21,
+    11
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lit de la chambre rouge",
+   "genre": "lit",
+   "case": [
+    2,
+    1
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "note": "une pièce d'argent la nuit, la clé au ruban rouge",
+   "peint": true
+  },
+  {
+   "nom": "lit bleu",
+   "genre": "lit",
+   "case": [
+    7,
+    1
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lit vert de la chambre bleue",
+   "genre": "lit",
+   "case": [
+    11,
+    1
+   ],
+   "taille": [
+    1,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "premier lit de la chambre verte",
+   "genre": "lit",
+   "case": [
+    13,
+    1
+   ],
+   "taille": [
+    1,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "second lit de la chambre verte",
+   "genre": "lit",
+   "case": [
+    17,
+    1
+   ],
+   "taille": [
+    1,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "coffre de la chambre rouge",
+   "genre": "coffre",
+   "case": [
+    4,
+    1
+   ],
+   "etat": "verrouillé",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "sa clé pend au tableau, avec un ruban rouge",
+   "peint": true
+  },
+  {
+   "nom": "coffre de la chambre bleue",
+   "genre": "coffre",
+   "case": [
+    9,
+    1
+   ],
+   "etat": "verrouillé",
+   "peint": true
+  },
+  {
+   "nom": "coffre de la chambre verte",
+   "genre": "coffre",
+   "case": [
+    14,
+    1
+   ],
+   "etat": "verrouillé",
+   "peint": true
+  },
+  {
+   "nom": "tableau des clés",
+   "genre": "étagères",
+   "case": [
+    14,
+    7
+   ],
+   "taille": [
+    1,
+    6
+   ],
+   "note": "une centaine de clés : celles des chambres, et les gages des clients qui ne sont jamais revenus ; Ysolde jure qu'une d'elles ouvre une porte de la Maison des Clés",
+   "peint": true
+  },
+  {
+   "nom": "comptoir",
+   "genre": "table",
+   "case": [
+    12,
+    7
+   ],
+   "taille": [
+    1,
+    6
+   ],
+   "peint": true
+  },
+  {
+   "nom": "longue table",
+   "genre": "table",
+   "case": [
+    6,
+    9
+   ],
+   "taille": [
+    5,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table ronde du nord-ouest",
+   "genre": "table ronde",
+   "case": [
+    3,
+    6
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table ronde du nord",
+   "genre": "table ronde",
+   "case": [
+    7,
+    6
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table ronde du sud-ouest",
+   "genre": "table ronde",
+   "case": [
+    3,
+    10
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table ronde du sud",
+   "genre": "table ronde",
+   "case": [
+    7,
+    10
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "tonneaux de la réserve",
+   "genre": "tonneau",
+   "case": [
+    21,
+    1
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table de la cuisine",
+   "genre": "table",
+   "case": [
+    18,
+    8
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "caisse de la recette",
+   "genre": "coffre",
+   "case": [
+    13,
+    8
+   ],
+   "etat": "verrouillé",
+   "note": "sous le comptoir : une soixantaine de pièces d'argent et trois pièces d'or ; une serrure de la Maison des Clés, à aiguille (Ysolde a la clé)"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte de l'auberge",
+   "en": "the inn door",
+   "cases": [
+    [
+     11,
+     13
+    ],
+    [
+     12,
+     13
+    ]
+   ],
+   "vers": "rues_de_claviere",
+   "sens": "sortir",
+   "moyen": "porte",
+   "arrivee": [
+    11,
+    9
+   ]
+  },
+  {
+   "nom": "couloir des chambres",
+   "en": "the passage to the rooms upstairs",
+   "cases": [
+    [
+     1,
+     7
+    ]
+   ],
+   "vers": "chambres_d_auberge",
+   "arrivee": [
+    18,
+    10
+   ],
+   "sens": "haut",
+   "moyen": "escalier",
+   "dans": "l'étage du Passe-Partout"
+  }
+ ]
+}

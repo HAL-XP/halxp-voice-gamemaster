@@ -134,7 +134,8 @@
      4
     ]
    ],
-   "note": "le clocheton n'a jamais eu de cloche : ici on appelle les gens avec le grand cor ; le chœur de la chapelle y répète"
+   "note": "le clocheton n'a jamais eu de cloche : ici on appelle les gens avec le grand cor ; le chœur de la chapelle y répète",
+   "interieur": "chapelle_de_haut_corn"
   },
   {
    "nom": "maison commune, toit d'ardoise",
@@ -146,7 +147,8 @@
      4
     ]
    ],
-   "note": "fermée ; c'est là que loge le Chantre"
+   "note": "fermée ; c'est là que loge le Chantre",
+   "interieur": "maisons_de_haut_corn"
   },
   {
    "nom": "cabane du sonneur de cor",
@@ -158,7 +160,8 @@
      4
     ]
    ],
-   "note": "le cor n'y est plus : on l'a monté au col pour la fête"
+   "note": "le cor n'y est plus : on l'a monté au col pour la fête",
+   "interieur": "maisons_de_haut_corn"
   },
   {
    "nom": "maison de Mamm Goz",
@@ -170,7 +173,8 @@
      9
     ]
    ],
-   "note": "la plus vieille bergère du pays ; une lanterne au-dessus de la porte"
+   "note": "la plus vieille bergère du pays ; une lanterne au-dessus de la porte",
+   "interieur": "maisons_de_haut_corn"
   },
   {
    "nom": "auberge du Corn",
@@ -182,7 +186,8 @@
      10
     ]
    ],
-   "note": "une salle basse ; les muletiers y dorment"
+   "note": "une salle basse ; les muletiers y dorment",
+   "interieur": "auberge_du_corn"
   },
   {
    "nom": "tonneau de cidre et tabouret",
@@ -624,7 +629,8 @@
      1
     ]
    ],
-   "note": "le clocheton n'a jamais eu de cloche : ici on appelle les gens avec le grand cor ; le chœur de la chapelle y répète"
+   "note": "le clocheton n'a jamais eu de cloche : ici on appelle les gens avec le grand cor ; le chœur de la chapelle y répète",
+   "interieur": "chapelle_de_haut_corn"
   },
   {
    "nom": "maison commune, toit d'ardoise",
@@ -636,7 +642,8 @@
      0
     ]
    ],
-   "note": "fermée ; c'est là que loge le Chantre"
+   "note": "fermée ; c'est là que loge le Chantre",
+   "interieur": "maisons_de_haut_corn"
   },
   {
    "nom": "cabane du sonneur de cor",
@@ -648,7 +655,8 @@
      0
     ]
    ],
-   "note": "le cor n'y est plus : on l'a monté au col pour la fête"
+   "note": "le cor n'y est plus : on l'a monté au col pour la fête",
+   "interieur": "maisons_de_haut_corn"
   },
   {
    "nom": "maison de Mamm Goz",
@@ -660,7 +668,8 @@
      3
     ]
    ],
-   "note": "la plus vieille bergère du pays ; une lanterne au-dessus de la porte"
+   "note": "la plus vieille bergère du pays ; une lanterne au-dessus de la porte",
+   "interieur": "maisons_de_haut_corn"
   },
   {
    "nom": "auberge du Corn",
@@ -672,7 +681,8 @@
      13
     ]
    ],
-   "note": "une salle basse ; les muletiers y dorment"
+   "note": "une salle basse ; les muletiers y dorment",
+   "interieur": "auberge_du_corn"
   },
   {
    "nom": "tonneau de cidre et tabouret",
@@ -731,6 +741,194 @@
      15
     ]
    ]
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte de l'auberge du Corn",
+   "en": "the Horn Inn's door",
+   "cases": [
+    [
+     17,
+     9
+    ]
+   ],
+   "vers": "auberge_du_corn",
+   "arrivee": [
+    7,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "l'auberge du Corn"
+  },
+  {
+   "nom": "porte de la chapelle",
+   "en": "the chapel door",
+   "cases": [
+    [
+     11,
+     4
+    ],
+    [
+     12,
+     4
+    ]
+   ],
+   "vers": "chapelle_de_haut_corn",
+   "arrivee": [
+    12,
+    11
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la chapelle"
+  },
+  {
+   "nom": "porte de Mamm Goz",
+   "en": "Mamm Goz's door",
+   "cases": [
+    [
+     4,
+     8
+    ]
+   ],
+   "vers": "maisons_de_haut_corn",
+   "arrivee": [
+    4,
+    11
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la maison de Mamm Goz"
+  },
+  {
+   "nom": "porte de la maison commune",
+   "en": "the common house door",
+   "cases": [
+    [
+     9,
+     4
+    ]
+   ],
+   "vers": "maisons_de_haut_corn",
+   "arrivee": [
+    12,
+    11
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la maison commune"
+  },
+  {
+   "nom": "porte de la cabane du sonneur",
+   "en": "the horn-blower's door",
+   "cases": [
+    [
+     7,
+     4
+    ]
+   ],
+   "vers": "maisons_de_haut_corn",
+   "arrivee": [
+    20,
+    11
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la cabane du sonneur"
+  }
+ ],
+ "sol_liens": [
+  {
+   "nom": "porte de l'auberge du Corn",
+   "en": "the Horn Inn's door",
+   "cases": [
+    [
+     15,
+     10
+    ]
+   ],
+   "vers": "auberge_du_corn",
+   "arrivee": [
+    7,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "l'auberge du Corn"
+  },
+  {
+   "nom": "porte de la chapelle",
+   "en": "the chapel door",
+   "cases": [
+    [
+     18,
+     1
+    ]
+   ],
+   "vers": "chapelle_de_haut_corn",
+   "arrivee": [
+    12,
+    11
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la chapelle"
+  },
+  {
+   "nom": "porte de Mamm Goz",
+   "en": "Mamm Goz's door",
+   "cases": [
+    [
+     9,
+     3
+    ]
+   ],
+   "vers": "maisons_de_haut_corn",
+   "arrivee": [
+    4,
+    11
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la maison de Mamm Goz"
+  },
+  {
+   "nom": "porte de la maison commune",
+   "en": "the common house door",
+   "cases": [
+    [
+     16,
+     0
+    ]
+   ],
+   "vers": "maisons_de_haut_corn",
+   "arrivee": [
+    12,
+    11
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la maison commune"
+  },
+  {
+   "nom": "porte de la cabane du sonneur",
+   "en": "the horn-blower's door",
+   "cases": [
+    [
+     14,
+     0
+    ]
+   ],
+   "vers": "maisons_de_haut_corn",
+   "arrivee": [
+    20,
+    11
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la cabane du sonneur"
   }
  ]
 }

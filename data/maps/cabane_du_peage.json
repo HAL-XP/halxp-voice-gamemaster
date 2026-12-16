@@ -1,0 +1,488 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_cabane_du_peage.jpg",
+ "sombre": false,
+ "arrivee": "seuil de la cabane",
+ "description": "La cabane du péage, au bout du pont de corde, vue de haut, par un jour froid, toit d'ardoise ôté : des murs épais de pierre brute, de la neige et des rochers tout autour ; à l'ouest, le sentier boueux qui vient du pont entre par la seule porte. La salle : de la terre battue et des dalles, l'âtre de pierre et son petit feu dans le mur du nord, des capes pendues aux patères et un banc, le coffre des péagers dans l'angle, une table grossière et deux tabourets, deux paillasses de paille sous des couvertures grises, la barrière rayée du péage couchée le long du mur. À l'est, derrière un mur percé d'une porte, l'appentis : la stalle de la mule pleine de paille, une cloison de planches, un gros tas de bûches fendues, des sacs d'avoine.",
+ "zones": {
+  "seuil de la cabane": [
+   4,
+   8
+  ],
+  "sentier du pont": [
+   1,
+   8
+  ],
+  "salle du péage": [
+   10,
+   9
+  ],
+  "âtre": [
+   9,
+   5
+  ],
+  "coffre des péagers": [
+   11,
+   5
+  ],
+  "appentis": [
+   16,
+   8
+  ],
+  "stalle de la mule": [
+   17,
+   5
+  ],
+  "neige derrière la cabane": [
+   10,
+   1
+  ],
+  "neige au sud": [
+   10,
+   14
+  ]
+ },
+ "grille": [
+  "oooooooooooooooooooooooo",
+  "oooooooooooooooooooooooo",
+  "oooooooooooooooooooooooo",
+  "#####################ooo",
+  "####....#o#.oo#ooooo#ooo",
+  "####.ooo......#ooooo#ooo",
+  "ooo#.........o#ooooo#ooo",
+  "...#...ooo....#ooo###ooo",
+  ".......ooo........###ooo",
+  "...#oo........#...###ooo",
+  "ooo#oo.....ooo#oo.###ooo",
+  "ooo#oo..oo.ooo#oo.###ooo",
+  "ooo##################ooo",
+  "ooooooooooooooooooooo###",
+  "ooooooooooooooooooooo###",
+  "ooooooooooooooooooooo###"
+ ],
+ "decor": [
+  {
+   "nom": "murs de pierre de la cabane",
+   "cases": [
+    [
+     3,
+     3,
+     20,
+     3
+    ],
+    [
+     3,
+     4,
+     3,
+     4
+    ],
+    [
+     14,
+     4,
+     14,
+     4
+    ],
+    [
+     20,
+     4,
+     20,
+     4
+    ],
+    [
+     3,
+     5,
+     3,
+     5
+    ],
+    [
+     14,
+     5,
+     14,
+     5
+    ],
+    [
+     20,
+     5,
+     20,
+     5
+    ],
+    [
+     3,
+     6,
+     3,
+     6
+    ],
+    [
+     14,
+     6,
+     14,
+     6
+    ],
+    [
+     20,
+     6,
+     20,
+     6
+    ],
+    [
+     3,
+     7,
+     3,
+     7
+    ],
+    [
+     14,
+     7,
+     14,
+     7
+    ],
+    [
+     20,
+     7,
+     20,
+     7
+    ],
+    [
+     20,
+     8,
+     20,
+     8
+    ],
+    [
+     3,
+     9,
+     3,
+     9
+    ],
+    [
+     14,
+     9,
+     14,
+     9
+    ],
+    [
+     20,
+     9,
+     20,
+     9
+    ],
+    [
+     3,
+     10,
+     3,
+     10
+    ],
+    [
+     14,
+     10,
+     14,
+     10
+    ],
+    [
+     20,
+     10,
+     20,
+     10
+    ],
+    [
+     3,
+     11,
+     3,
+     11
+    ],
+    [
+     14,
+     11,
+     14,
+     11
+    ],
+    [
+     20,
+     11,
+     20,
+     11
+    ],
+    [
+     3,
+     12,
+     20,
+     12
+    ]
+   ],
+   "note": "de la pierre brute ; sans toit sur l'image"
+  },
+  {
+   "nom": "âtre",
+   "cases": [
+    [
+     8,
+     4,
+     10,
+     4
+    ]
+   ],
+   "note": "un petit feu de bûches sous la hotte"
+  },
+  {
+   "nom": "patères et banc",
+   "cases": [
+    [
+     5,
+     5,
+     7,
+     5
+    ]
+   ],
+   "note": "des capes, des bonnets, une corne d'appel"
+  },
+  {
+   "nom": "coffre des péagers",
+   "cases": [
+    [
+     12,
+     4,
+     13,
+     4
+    ]
+   ]
+  },
+  {
+   "nom": "tabouret",
+   "cases": [
+    [
+     13,
+     6,
+     13,
+     6
+    ]
+   ]
+  },
+  {
+   "nom": "table de la salle",
+   "cases": [
+    [
+     7,
+     7,
+     9,
+     8
+    ]
+   ],
+   "note": "grossière : on monte dessus, on la renverse pour s'abriter"
+  },
+  {
+   "nom": "paillasses",
+   "cases": [
+    [
+     4,
+     9,
+     5,
+     11
+    ],
+    [
+     11,
+     10,
+     13,
+     11
+    ]
+   ],
+   "note": "de la paille sous des couvertures grises"
+  },
+  {
+   "nom": "banc du mur du sud",
+   "cases": [
+    [
+     8,
+     11,
+     9,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "stalle de la mule et sa cloison",
+   "cases": [
+    [
+     15,
+     4,
+     19,
+     6
+    ],
+    [
+     15,
+     7,
+     17,
+     7
+    ]
+   ],
+   "note": "de la paille épaisse : terrain difficile ; on enjambe la cloison"
+  },
+  {
+   "nom": "tas de bûches",
+   "cases": [
+    [
+     18,
+     7,
+     19,
+     11
+    ]
+   ],
+   "note": "haut comme un homme : abri total ; on y grimpe pour passer sur le toit (Athlétisme difficulté 10)"
+  },
+  {
+   "nom": "sacs d'avoine",
+   "cases": [
+    [
+     15,
+     10,
+     16,
+     11
+    ]
+   ],
+   "note": "abri à moitié"
+  },
+  {
+   "nom": "neige profonde autour de la cabane",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     2
+    ],
+    [
+     21,
+     3,
+     23,
+     12
+    ],
+    [
+     0,
+     6,
+     2,
+     6
+    ],
+    [
+     0,
+     10,
+     2,
+     12
+    ],
+    [
+     0,
+     13,
+     20,
+     15
+    ]
+   ],
+   "note": "terrain difficile ; au-delà, le bord de la gorge"
+  },
+  {
+   "nom": "rochers sous la neige",
+   "cases": [
+    [
+     0,
+     3,
+     2,
+     5
+    ],
+    [
+     21,
+     13,
+     23,
+     15
+    ]
+   ],
+   "note": "abri total"
+  },
+  {
+   "nom": "sentier du pont",
+   "cases": [
+    [
+     0,
+     7,
+     2,
+     9
+    ]
+   ],
+   "note": "de la boue et de la neige fondue ; il mène au pont de corde, à l'ouest"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de la cabane",
+   "genre": "porte",
+   "case": [
+    3,
+    8
+   ],
+   "etat": "ouverte",
+   "note": "une porte de planches épaisses, une barre pour la fermer de l'intérieur"
+  },
+  {
+   "nom": "porte de l'appentis",
+   "genre": "porte",
+   "case": [
+    14,
+    8
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "feu de l'âtre",
+   "genre": "feu",
+   "case": [
+    9,
+    4
+   ],
+   "peint": true
+  },
+  {
+   "nom": "coffre des péagers",
+   "genre": "coffre",
+   "case": [
+    12,
+    4
+   ],
+   "note": "leurs affaires : du lard, une gourde d'eau-de-vie, une corde de quinze mètres, un grappin",
+   "peint": true
+  },
+  {
+   "nom": "paillasse de l'ouest",
+   "genre": "paillasse",
+   "case": [
+    4,
+    9
+   ],
+   "peint": true
+  },
+  {
+   "nom": "paillasse de l'est",
+   "genre": "paillasse",
+   "case": [
+    11,
+    10
+   ],
+   "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte de la cabane",
+   "en": "the hut door",
+   "cases": [
+    [
+     3,
+     8
+    ]
+   ],
+   "vers": "pont_de_corde",
+   "sens": "sortir",
+   "moyen": "porte",
+   "arrivee": [
+    19,
+    9
+   ]
+  }
+ ]
+}

@@ -6,6 +6,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 os.environ["DND_TTS"] = "off"
+os.environ.setdefault("DND_CODE_MJ", "off")          # the GM writes the combat state here (the setting's fallback); the code holding it: bench/code_etat_test.py (DND-8dp)
 os.environ["DND_LIGHTS"] = "off"
 from server.app import Table  # noqa: E402
 

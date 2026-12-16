@@ -1,0 +1,727 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_chapelle_de_haut_corn.jpg",
+ "sombre": true,
+ "arrivee": "allée centrale",
+ "description": "La chapelle de Haut-Corn, vue de haut sans son toit, la nuit, à la lueur des cierges : la petite chapelle de granit du père Tudal. Au sud, la neige et le porche dallé entre ses deux bancs, la grande porte ouverte ; dedans, la nef dallée de gris, trois rangs de bancs de chaque côté de l'allée, le bénitier rond près de la porte ; au nord, le chœur d'une marche plus haut et l'autel sous sa nappe blanche, couvert de cierges. À l'ouest, derrière une porte, la sacristie : deux armoires, la boîte aux cierges, le lit étroit du père Tudal, le coffre aux ornements. À l'est, deux portes : au nord le pied du clocheton, une échelle qui monte au clocheton vide (il n'a jamais eu de cloche) et une corde enroulée ; au sud la réserve à bois, les bûches empilées, le billot. Ici répète le chœur de la chapelle.",
+ "zones": {
+  "porche de la chapelle": [
+   12,
+   14
+  ],
+  "porte de la chapelle": [
+   11,
+   12
+  ],
+  "allée centrale": [
+   11,
+   10
+  ],
+  "chœur": [
+   8,
+   3
+  ],
+  "devant l'autel": [
+   12,
+   3
+  ],
+  "bénitier": [
+   17,
+   10
+  ],
+  "sacristie": [
+   3,
+   4
+  ],
+  "pied du clocheton": [
+   20,
+   3
+  ],
+  "réserve à bois": [
+   20,
+   9
+  ],
+  "neige devant la chapelle": [
+   4,
+   14
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "#oo.##....oooo....##.o.#",
+  "#ooo##............##.o.#",
+  "#...................o..#",
+  "#oo.##............##...#",
+  "#oo.##ooooo..ooooo######",
+  "##oo##ooooo..ooooo##ooo#",
+  "##oo##............##ooo#",
+  "##oo##ooooo..ooooo.....#",
+  "##..##..........o.##.o.#",
+  "##oo##..........o.##...#",
+  "##########....##########",
+  ".........o....o.........",
+  ".........o....o.........",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "autel de pierre, nappe blanche et cierges",
+   "cases": [
+    [
+     10,
+     2,
+     13,
+     2
+    ]
+   ],
+   "note": "sur la marche du chœur ; le père Tudal y laisse un psautier ouvert"
+  },
+  {
+   "nom": "bancs de la nef",
+   "cases": [
+    [
+     6,
+     6,
+     10,
+     7
+    ],
+    [
+     13,
+     6,
+     17,
+     7
+    ],
+    [
+     6,
+     9,
+     10,
+     9
+    ],
+    [
+     13,
+     9,
+     17,
+     9
+    ]
+   ],
+   "note": "on monte dessus, on se cache derrière (abri partiel)"
+  },
+  {
+   "nom": "bénitier de pierre",
+   "cases": [
+    [
+     16,
+     10,
+     16,
+     11
+    ]
+   ],
+   "note": "une vasque ronde, l'eau gelée en surface"
+  },
+  {
+   "nom": "armoires de la sacristie",
+   "cases": [
+    [
+     1,
+     2,
+     2,
+     3
+    ],
+    [
+     1,
+     5,
+     2,
+     6
+    ]
+   ],
+   "note": "des aubes, des nappes, des cierges de rechange"
+  },
+  {
+   "nom": "boîte aux cierges",
+   "cases": [
+    [
+     3,
+     3,
+     3,
+     3
+    ]
+   ]
+  },
+  {
+   "nom": "lit du père Tudal",
+   "cases": [
+    [
+     2,
+     7,
+     3,
+     9
+    ]
+   ],
+   "note": "étroit, une couverture brune"
+  },
+  {
+   "nom": "coffre aux ornements",
+   "cases": [
+    [
+     2,
+     11,
+     3,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "échelle du clocheton",
+   "cases": [
+    [
+     21,
+     2,
+     21,
+     3
+    ],
+    [
+     20,
+     4,
+     20,
+     4
+    ]
+   ],
+   "note": "elle monte au clocheton vide ; de là-haut on voit toute la place et le chemin du col"
+  },
+  {
+   "nom": "bois de chauffage empilé",
+   "cases": [
+    [
+     20,
+     7,
+     22,
+     8
+    ]
+   ],
+   "note": "on se cache derrière"
+  },
+  {
+   "nom": "billot et sa hache",
+   "cases": [
+    [
+     21,
+     10,
+     21,
+     10
+    ]
+   ]
+  },
+  {
+   "nom": "bancs du porche",
+   "cases": [
+    [
+     9,
+     13,
+     9,
+     14
+    ],
+    [
+     14,
+     13,
+     14,
+     14
+    ]
+   ]
+  },
+  {
+   "nom": "murs de granit",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     4,
+     2,
+     5,
+     2
+    ],
+    [
+     18,
+     2,
+     19,
+     2
+    ],
+    [
+     23,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     4,
+     3,
+     5,
+     3
+    ],
+    [
+     18,
+     3,
+     19,
+     3
+    ],
+    [
+     23,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     0,
+     4
+    ],
+    [
+     23,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     0,
+     5
+    ],
+    [
+     4,
+     5,
+     5,
+     5
+    ],
+    [
+     18,
+     5,
+     19,
+     5
+    ],
+    [
+     23,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     0,
+     6
+    ],
+    [
+     4,
+     6,
+     5,
+     6
+    ],
+    [
+     18,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     1,
+     7
+    ],
+    [
+     4,
+     7,
+     5,
+     7
+    ],
+    [
+     18,
+     7,
+     19,
+     7
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     1,
+     8
+    ],
+    [
+     4,
+     8,
+     5,
+     8
+    ],
+    [
+     18,
+     8,
+     19,
+     8
+    ],
+    [
+     23,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     1,
+     9
+    ],
+    [
+     4,
+     9,
+     5,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     1,
+     10
+    ],
+    [
+     4,
+     10,
+     5,
+     10
+    ],
+    [
+     18,
+     10,
+     19,
+     10
+    ],
+    [
+     23,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     1,
+     11
+    ],
+    [
+     4,
+     11,
+     5,
+     11
+    ],
+    [
+     18,
+     11,
+     19,
+     11
+    ],
+    [
+     23,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     9,
+     12
+    ],
+    [
+     14,
+     12,
+     23,
+     12
+    ]
+   ],
+   "note": "du granit gris, épais ; sans toit sur l'image"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "grande porte de la chapelle",
+   "genre": "porte",
+   "case": [
+    10,
+    12
+   ],
+   "etat": "ouverte",
+   "taille": [
+    4,
+    1
+   ],
+   "note": "deux battants de chêne, toujours ouverts : le père Tudal dit qu'une chapelle fermée est une chapelle morte"
+  },
+  {
+   "nom": "autel",
+   "genre": "autel",
+   "case": [
+    10,
+    2
+   ],
+   "taille": [
+    3,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "cierges de l'autel",
+   "genre": "lanterne",
+   "case": [
+    13,
+    2
+   ],
+   "note": "une vingtaine de cierges : ils éclairent toute la nef",
+   "peint": true
+  },
+  {
+   "nom": "bancs de l'ouest, devant",
+   "genre": "banc",
+   "case": [
+    6,
+    6
+   ],
+   "taille": [
+    5,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "bancs de l'est, devant",
+   "genre": "banc",
+   "case": [
+    13,
+    6
+   ],
+   "taille": [
+    5,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "bancs de l'ouest, milieu",
+   "genre": "banc",
+   "case": [
+    6,
+    7
+   ],
+   "taille": [
+    5,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "bancs de l'est, milieu",
+   "genre": "banc",
+   "case": [
+    13,
+    7
+   ],
+   "taille": [
+    5,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "bancs de l'ouest, au fond",
+   "genre": "banc",
+   "case": [
+    6,
+    9
+   ],
+   "taille": [
+    5,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "bancs de l'est, au fond",
+   "genre": "banc",
+   "case": [
+    13,
+    9
+   ],
+   "taille": [
+    5,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "bénitier",
+   "genre": "bassin",
+   "case": [
+    16,
+    10
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lit du père Tudal",
+   "genre": "lit",
+   "case": [
+    2,
+    7
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "coffre aux ornements",
+   "genre": "coffre",
+   "case": [
+    2,
+    11
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "une chasuble brodée de moutons, le calice d'étain, le registre des baptêmes du village",
+   "peint": true
+  },
+  {
+   "nom": "porte de la sacristie",
+   "genre": "porte",
+   "case": [
+    4,
+    4
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "porte du clocheton",
+   "genre": "porte",
+   "case": [
+    18,
+    4
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "porte de la réserve à bois",
+   "genre": "porte",
+   "case": [
+    18,
+    9
+   ]
+  },
+  {
+   "nom": "échelle du clocheton",
+   "genre": "echelle",
+   "case": [
+    21,
+    2
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "note": "elle monte au clocheton vide",
+   "peint": true
+  },
+  {
+   "nom": "corde enroulée",
+   "genre": "corde",
+   "case": [
+    20,
+    5
+   ],
+   "note": "une bonne corde de chanvre de quinze mètres",
+   "peint": true
+  },
+  {
+   "nom": "bois de chauffage",
+   "genre": "tas de bois",
+   "case": [
+    20,
+    7
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte de la chapelle",
+   "en": "the chapel door",
+   "cases": [
+    [
+     11,
+     12
+    ],
+    [
+     12,
+     12
+    ]
+   ],
+   "vers": "haut_corn",
+   "sens": "sortir",
+   "moyen": "porte",
+   "arrivee": [
+    12,
+    5
+   ],
+   "arrivee_sol": [
+    17,
+    2
+   ]
+  }
+ ]
+}

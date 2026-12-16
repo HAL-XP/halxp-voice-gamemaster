@@ -378,5 +378,28 @@
     11
    ]
   }
+ ],
+ "liens": [
+  {
+   "nom": "porte de la rue",
+   "en": "the street door",
+   "cases": [
+    [
+     11,
+     13
+    ],
+    [
+     12,
+     13
+    ]
+   ],
+   "vers": "place_des_lanternes",
+   "arrivee": [
+    13,
+    2
+   ],
+   "sens": "sortir",
+   "moyen": "porte"
+  }
  ]
 }

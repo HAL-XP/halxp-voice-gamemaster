@@ -41,9 +41,9 @@ Les fils pour la suite : le **livre de comptes** de Nielle (« une fiole de sèv
 
 ## Lieux (identifiants pour `lieu`)
 
-`taverne`, `ferme_avalee`, `chene_qui_dort`, `antre_de_la_ronce`
+`pavillon_du_cerf_blanc`, `ferme_avalee`, `chene_qui_dort`, `antre_de_la_ronce`
 
-La `taverne` est **la grande salle du Pavillon du Cerf Blanc**, comme dans « La Chasse du Cerf Blanc » : bois de cerf sur la cheminée, cors aux poutres, chiens devant le feu. Le fauteuil de la patronne est celui de Mahaut. N'en dis pas le nom de la carte. Au début de la scène 1, écris `[CARTE] {"objets": [{"nom": "caisse de harengs", "retire": true}, {"nom": "table des pêcheurs", "retire": true}, {"nom": "tabouret des pêcheurs", "retire": true}, {"nom": "tonnelet de rhum", "retire": true}]}`.
+Le `pavillon_du_cerf_blanc` est celui de « La Chasse du Cerf Blanc » : les bois blancs sur la cheminée, les cors aux murs, la longue table, le fauteuil aux coussins rouges de Mahaut, le coffre vert de l'Ordre ; le chenil est vide, la meute est dehors.
 
 La `ferme_avalee` est **la ferme des Charbonnier**, à la lisière de Grand-Essart. Le chêne entre la grange et la maison a poussé en une nuit ; les meules de charbon fument encore au sud du chemin. La famille est à l'étage de la maison qui penche ; la porte couchée cache la cave effondrée. N'en dis pas le nom de la carte.
 
@@ -61,7 +61,7 @@ Au retour, le Cerf Blanc ramène le groupe au Chêne-Roi dans la nuit (`[MONDE] 
 
 ## Scène 1 — Le Pavillon du Cerf Blanc (15 minutes)
 
-Lieu `taverne`, ambiance `taverne`, musique `foret_theme`.
+Lieu `pavillon_du_cerf_blanc`, ambiance `taverne`, musique `foret_theme`.
 
 Le départ de Hautemure tient en trois phrases. Ortense, au chevet de la reine au front gelé : « Elle tiendra, elle est têtue. Mais pas tout l'hiver. Une feuille donnée, hein. Pas cueillie. » Le prince voulait venir ; le Sénéchal a compté les raisons de rester sur ses doigts ; Aymeric a dit « Je suis le prince, quand même », puis il a obéi, et il a confié au groupe une lettre pliée pour Feuillane, de sa main.
 
@@ -133,7 +133,9 @@ La nuit tombe en suivant les racines. Un creux fermé de ronces noires, un seul 
 
 **Mère Épine**, si elle vit, attend sous la mare noire et sort au premier coup en fredonnant. Si elle reconnaît quelqu'un de la Chasse : « Toi ! » Si elle est morte, Nielle porte son bracelet d'épines noires et dit, très doucement : « Ma petite sœur. Vous l'avez connue ? »
 
-**Le combat.** Quand on refuse ou qu'on frappe, Nielle range son tricot. Mère Nielle (fiche « Night Hag »), son **destrier de cauchemar** (fiche « Nightmare ») qui jaillit des ronces dans des étincelles, et soit **Mère Épine** (fiche « Green Hag »), soit deux **worgs** (fiche « Worg ») et trois **loups** (fiche « Wolf ») aux yeux pleins d'épines. Combat Modéré.
+**Le combat.** Quand on refuse ou qu'on frappe, Nielle range son tricot. Mère Nielle (fiche « Night Hag »), son **destrier de cauchemar** (fiche « Nightmare ») qui jaillit des ronces dans des étincelles, et soit **Mère Épine** (fiche « Green Hag »), soit deux **worgs** (fiche « Worg ») aux yeux pleins d'épines et les deux **fileuses** de Nielle, des **araignées géantes** (fiche « Giant Spider », type de pion « araignee geante ») grosses comme des veaux, qui filent sa laine de rêves dans les arbres aux offrandes (zone « arbres aux offrandes »). Combat Modéré.
+
+- **Les fileuses** (fiche « Giant Spider »). Elles restent dans les arbres aux offrandes, la tête en bas, et marchent au plafond des branches sans test. Tactique : elles lancent leur toile (recharge 5-6, Dextérité difficulté 13, sinon Entravé jusqu'à ce que la toile soit détruite : classe d'armure 10, 5 points de vie, sensible au feu) sur qui court vers le chaudron, puis descendent mordre un Entravé (la morsure empoisonne). Le feu du destrier enflamme leurs toiles : une toile qui brûle lâche son prisonnier. Quand Nielle fuit, elles remontent dans le noir et ne la suivent pas. Tuer les fileuses ne rend pas les rêves ; les pelotes de la hutte, si. Si Mère Épine est là, les fileuses n'y sont pas : elles ne supportent pas sa voix.
 
 - **Le chaudron, l'objectif.** Tant qu'il bout, chaque round, une ronce noire jaillit sous un personnage au choix de Nielle (Dextérité difficulté 13, sinon Entravé ; une action et Force difficulté 13 pour se libérer). Pour l'arrêter : le **renverser** (Athlétisme difficulté 15, une action) ou l'**éteindre** à l'eau claire (une gourde entière, un sort qui crée de l'eau ; l'eau de la mare noire, elle, le fait bouillir plus fort). `[CARTE] {"objets": [{"nom": "chaudron de Mère Épine", "etat": "éteint"}]}`. Les racines poussent un cri aigu et se ratatinent sous la terre vers le sud-est ; toutes les ronces de l'antre se fanent.
 - **Nielle** frappe de loin avec ses projectiles magiques, lance deux fois au plus son tueur fantasmagorique sur les plus forts, et griffe qui s'approche du chaudron. **Le destrier** charge ; ses sabots enflamment les feuilles mortes. **Mère Épine** se bat invisible, imite des voix (« Par ici, mes braques ! ») et cherche à emporter le faon.
@@ -172,13 +174,13 @@ Accroche pour la suite : le lendemain, la reine fait appeler **Perrine Vélin**,
 
 ## Échelle de difficulté
 
-Règle-toi sur le niveau le plus haut des fiches et sur le nombre de personnages présents. Repères pour quatre personnages : niveau 5, combat Faible 2 000 PX, Modéré 3 000, Élevé 4 400 ; niveau 6, Faible 2 400, Modéré 4 000, Élevé 5 600. Un arbuste éveillé vaut 10, un loup 50, un worg 100, une nuée d'insectes 100, un arbre éveillé 450, un ours-hibou 700, le destrier de cauchemar 700, Mère Épine 700, Mère Nielle 1 800. Comme écrit, la ferme fait 1 860 PX (Faible) ; l'antre 3 200 avec Mère Épine, 2 850 avec les worgs et les loups (Modéré).
+Règle-toi sur le niveau le plus haut des fiches et sur le nombre de personnages présents. Repères pour quatre personnages : niveau 5, combat Faible 2 000 PX, Modéré 3 000, Élevé 4 400 ; niveau 6, Faible 2 400, Modéré 4 000, Élevé 5 600. Un arbuste éveillé vaut 10, un loup 50, un worg 100, une araignée géante 200, une nuée d'insectes 100, un arbre éveillé 450, un ours-hibou 700, le destrier de cauchemar 700, Mère Épine 700, Mère Nielle 1 800. Comme écrit, la ferme fait 1 860 PX (Faible) ; l'antre 3 200 avec Mère Épine, 3 100 avec les worgs et les fileuses (Modéré).
 
 - **Niveau 5** : comme écrit.
 - **Niveau 6** : à la ferme, un troisième arbre éveillé (2 310). À l'antre, un ours-hibou aux yeux d'épines sort des ronciers de l'est au deuxième round (3 900 avec Mère Épine, 3 550 sans) ; les ronces du chaudron demandent difficulté 14.
 - **Trois personnages** : à la ferme, un seul arbre éveillé, pas de nuées ; la maison tient jusqu'au huitième round. À l'antre, Nielle, son destrier et trois loups ; Nielle fuit dès qu'elle a perdu un tiers de ses points de vie.
 - **Deux personnages** : à la ferme, l'ours-hibou et trois arbustes, les arbres attendent d'être apaisés sans frapper. À l'antre, Nielle et son destrier seuls, et le Cerf Blanc vient de lui-même au deuxième round.
-- **Cinq personnages** : un arbre éveillé de plus à la ferme ; un worg et deux loups de plus à l'antre.
+- **Cinq personnages** : un arbre éveillé de plus à la ferme ; un worg et une fileuse de plus à l'antre.
 - Si le combat tourne mal par malchance : à la ferme, Mémé Cendre chante une vieille chanson de charbonnier et les arbres s'arrêtent pour écouter ; à l'antre, trois coups longs de cor dans la nuit, et Mahaut arrive avec deux veneurs (fiche « Scout »), ou le faon s'échappe seul et son cri fait venir le Cerf.
 
 ## Quand un sort fait sauter une scène

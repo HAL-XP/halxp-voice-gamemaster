@@ -152,7 +152,8 @@
      7
     ]
    ],
-   "note": "la plus haute ; le chœur de la chapelle s'y tient"
+   "note": "la plus haute ; le chœur de la chapelle s'y tient",
+   "interieur": "coeur_de_l_orgue"
   },
   {
    "nom": "bouche de l'est, une veilleuse devant",
@@ -362,6 +363,30 @@
    ],
    "peint": true,
    "note": "peint sur la carte"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte de la bouche du milieu",
+   "en": "the door of the middle mouth",
+   "cases": [
+    [
+     11,
+     5
+    ],
+    [
+     12,
+     5
+    ]
+   ],
+   "vers": "coeur_de_l_orgue",
+   "arrivee": [
+    11,
+    13
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "le cœur de l'Orgue"
   }
  ]
 }

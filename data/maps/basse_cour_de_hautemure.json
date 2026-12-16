@@ -95,7 +95,8 @@
      5,
      4
     ]
-   ]
+   ],
+   "sans_interieur": "ici"
   },
   {
    "nom": "cuisines : deux âtres allumés, longue table, tonneaux",
@@ -107,7 +108,8 @@
      4
     ]
    ],
-   "note": "la trappe de la cave est près de la table"
+   "note": "la trappe de la cave est près de la table",
+   "sans_interieur": "ici"
   },
   {
    "nom": "écuries : quatre stalles, cloisons de planches, foin",
@@ -119,7 +121,8 @@
      13
     ]
    ],
-   "note": "les cloisons s'enjambent ; ouvertes à l'est"
+   "note": "les cloisons s'enjambent ; ouvertes à l'est",
+   "sans_interieur": "ici"
   },
   {
    "nom": "lice de sable et sa barrière basse",
@@ -359,6 +362,66 @@
     1
    ],
    "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "descente vers l'Écu Bleu",
+   "en": "the way down to the Blue Shield",
+   "cases": [
+    [
+     11,
+     15
+    ]
+   ],
+   "vers": "auberge_de_hautemure",
+   "arrivee": [
+    10,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "l'Écu Bleu, en ville"
+  },
+  {
+   "nom": "trappe des caves",
+   "en": "the cellar trapdoor",
+   "cases": [
+    [
+     22,
+     3
+    ]
+   ],
+   "vers": "caves_de_hautemure",
+   "arrivee": [
+    9,
+    2
+   ],
+   "sens": "bas",
+   "moyen": "trappe",
+   "dans": "les caves du château"
+  },
+  {
+   "nom": "grande porte du donjon",
+   "en": "the keep's great door",
+   "cases": [
+    [
+     11,
+     1
+    ],
+    [
+     12,
+     1
+    ]
+   ],
+   "vers": "grande_salle_de_hautemure",
+   "arrivee": [
+    9,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la grande salle"
   }
  ]
 }

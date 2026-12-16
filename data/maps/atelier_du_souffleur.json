@@ -1,0 +1,687 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_atelier_du_souffleur.jpg",
+ "sombre": false,
+ "arrivee": "rue du marché",
+ "description": "L'atelier du souffleur de verre, à Fondebrune, vue de haut, en plein jour, toit ôté : des murs de basalte noir, des dalles noires poudrées de cendre et de sable. L'atelier de maîtresse Ermesinde : au milieu, le grand four de fusion, un dôme de brique noirci, ses trois bouches orange ; le long du mur du nord, le four à recuire, long et bas, sa bouche allumée ; dans le mur de l'ouest, le petit four à réchauffer ; le marbre d'acier, deux établis de planches couverts de pinces et de cisailles, le râtelier des cannes de souffleur, l'auge de pierre pleine d'eau, le banc où refroidissent les carafes. Au nord-est, la réserve : du sable pâle dans des bacs, des sacs de cendre et de potasse, des caisses. Au sud-est, la boutique : un comptoir, des étagères de verre bleu, vert et ambre, des perles, des coupes ; sa porte donne au sud sur le marché du verre.",
+ "zones": {
+  "rue du marché": [
+   18,
+   14
+  ],
+  "boutique": [
+   19,
+   11
+  ],
+  "comptoir": [
+   18,
+   9
+  ],
+  "atelier": [
+   12,
+   5
+  ],
+  "devant le grand four": [
+   11,
+   4
+  ],
+  "four à recuire": [
+   5,
+   3
+  ],
+  "petit four": [
+   3,
+   9
+  ],
+  "auge": [
+   14,
+   4
+  ],
+  "établis": [
+   9,
+   11
+  ],
+  "réserve": [
+   18,
+   3
+  ]
+ },
+ "grille": [
+  "########################",
+  "#.#######..oooo.#oooooo#",
+  "#.#######....oo.#oooooo#",
+  "#............oo.#...ooo#",
+  "#oo....##............oo#",
+  "#oo...####......#oooooo#",
+  "#oo...####......########",
+  "#oo...####.oo..o#oooooo#",
+  "#o.....##.......#.....o#",
+  "###....................#",
+  "###........ooo..#oooo.o#",
+  "#...oooo........#.....o#",
+  "#oo.....oooooooo#.....o#",
+  "##################..####",
+  "........................",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "murs de basalte",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     16,
+     1,
+     16,
+     1
+    ],
+    [
+     23,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     16,
+     2,
+     16,
+     2
+    ],
+    [
+     23,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     16,
+     3,
+     16,
+     3
+    ],
+    [
+     23,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     0,
+     4
+    ],
+    [
+     23,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     0,
+     5
+    ],
+    [
+     16,
+     5,
+     16,
+     5
+    ],
+    [
+     23,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     0,
+     6
+    ],
+    [
+     16,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     0,
+     7
+    ],
+    [
+     16,
+     7,
+     16,
+     7
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     0,
+     8
+    ],
+    [
+     16,
+     8,
+     16,
+     8
+    ],
+    [
+     23,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     0,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     0,
+     10
+    ],
+    [
+     16,
+     10,
+     16,
+     10
+    ],
+    [
+     23,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     0,
+     11
+    ],
+    [
+     16,
+     11,
+     16,
+     11
+    ],
+    [
+     23,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     0,
+     12
+    ],
+    [
+     16,
+     12,
+     16,
+     12
+    ],
+    [
+     23,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     17,
+     13
+    ],
+    [
+     20,
+     13,
+     23,
+     13
+    ]
+   ],
+   "note": "du basalte noir ; sans toit sur l'image"
+  },
+  {
+   "nom": "grand four de fusion",
+   "cases": [
+    [
+     7,
+     4,
+     7,
+     4
+    ],
+    [
+     8,
+     4,
+     8,
+     4
+    ],
+    [
+     6,
+     5,
+     6,
+     5
+    ],
+    [
+     7,
+     5,
+     7,
+     5
+    ],
+    [
+     8,
+     5,
+     8,
+     5
+    ],
+    [
+     9,
+     5,
+     9,
+     5
+    ],
+    [
+     6,
+     6,
+     6,
+     6
+    ],
+    [
+     7,
+     6,
+     7,
+     6
+    ],
+    [
+     8,
+     6,
+     8,
+     6
+    ],
+    [
+     9,
+     6,
+     9,
+     6
+    ],
+    [
+     6,
+     7,
+     6,
+     7
+    ],
+    [
+     7,
+     7,
+     7,
+     7
+    ],
+    [
+     8,
+     7,
+     8,
+     7
+    ],
+    [
+     9,
+     7,
+     9,
+     7
+    ],
+    [
+     7,
+     8,
+     7,
+     8
+    ],
+    [
+     8,
+     8,
+     8,
+     8
+    ]
+   ],
+   "note": "un dôme de brique brûlant : qui le touche prend deux dés six de feu ; ses bouches crachent parfois des méphites (contrat « Les méphites du four »)"
+  },
+  {
+   "nom": "four à recuire",
+   "cases": [
+    [
+     2,
+     1,
+     8,
+     2
+    ]
+   ],
+   "note": "long et bas, tiède sur le dessus, brûlant à la bouche"
+  },
+  {
+   "nom": "petit four à réchauffer",
+   "cases": [
+    [
+     1,
+     9,
+     2,
+     10
+    ]
+   ],
+   "note": "brûlant : un dé six de feu au contact"
+  },
+  {
+   "nom": "établi de l'ouest",
+   "cases": [
+    [
+     1,
+     4,
+     2,
+     7
+    ]
+   ],
+   "note": "des cannes, des pinces ; un tabouret"
+  },
+  {
+   "nom": "seau et bois du four",
+   "cases": [
+    [
+     1,
+     8,
+     1,
+     8
+    ],
+    [
+     1,
+     12,
+     2,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "râtelier des cannes de souffleur",
+   "cases": [
+    [
+     11,
+     1,
+     12,
+     1
+    ]
+   ],
+   "note": "de longues cannes de fer creuses : une canne chauffée au rouge est une arme (un dé six de feu en plus)"
+  },
+  {
+   "nom": "auge de pierre",
+   "cases": [
+    [
+     13,
+     1,
+     14,
+     3
+    ]
+   ],
+   "note": "pleine d'eau pour tremper le verre : de quoi éteindre un feu"
+  },
+  {
+   "nom": "marbre d'acier",
+   "cases": [
+    [
+     11,
+     7,
+     12,
+     7
+    ]
+   ],
+   "note": "une table d'acier poli où l'on roule le verre chaud"
+  },
+  {
+   "nom": "établis de planches",
+   "cases": [
+    [
+     11,
+     10,
+     13,
+     10
+    ],
+    [
+     4,
+     11,
+     7,
+     11
+    ]
+   ],
+   "note": "des pinces, des cisailles, des fers : on monte dessus"
+  },
+  {
+   "nom": "planche à outils",
+   "cases": [
+    [
+     15,
+     7,
+     15,
+     7
+    ]
+   ]
+  },
+  {
+   "nom": "banc des carafes qui refroidissent",
+   "cases": [
+    [
+     8,
+     12,
+     14,
+     12
+    ],
+    [
+     15,
+     12,
+     15,
+     12
+    ]
+   ],
+   "note": "du verre fragile : qui le renverse fait un tapis d'éclats (terrain difficile, un dé quatre perforant à qui tombe dedans)"
+  },
+  {
+   "nom": "bacs de sable, sacs de cendre et caisses de la réserve",
+   "cases": [
+    [
+     17,
+     1,
+     22,
+     2
+    ],
+    [
+     20,
+     3,
+     22,
+     3
+    ],
+    [
+     21,
+     4,
+     22,
+     4
+    ],
+    [
+     17,
+     5,
+     22,
+     5
+    ]
+   ],
+   "note": "on monte sur les caisses"
+  },
+  {
+   "nom": "étagères de verre de la boutique",
+   "cases": [
+    [
+     17,
+     7,
+     22,
+     7
+    ],
+    [
+     22,
+     8,
+     22,
+     12
+    ]
+   ],
+   "note": "des carafes bleues, vertes et ambre, des perles, des coupes : tout se brise"
+  },
+  {
+   "nom": "comptoir de la boutique",
+   "cases": [
+    [
+     17,
+     10,
+     20,
+     10
+    ]
+   ],
+   "note": "on saute par-dessus"
+  },
+  {
+   "nom": "rue du marché",
+   "cases": [
+    [
+     0,
+     14,
+     23,
+     15
+    ]
+   ],
+   "note": "des dalles de basalte noir"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de la rue",
+   "genre": "porte",
+   "case": [
+    18,
+    13
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ]
+  },
+  {
+   "nom": "porte de la réserve",
+   "genre": "porte",
+   "case": [
+    16,
+    4
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "porte de la boutique",
+   "genre": "porte",
+   "case": [
+    16,
+    9
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "bouches du grand four",
+   "genre": "brasier",
+   "case": [
+    8,
+    9
+   ],
+   "note": "le feu du grand four, qui ne s'éteint jamais",
+   "peint": true
+  },
+  {
+   "nom": "caisse de perles de couleur",
+   "genre": "caisse",
+   "case": [
+    19,
+    4
+   ],
+   "note": "des perles de verre de toutes les couleurs, triées par teinte : de quoi payer un passeur"
+  },
+  {
+   "nom": "coffret de la boutique",
+   "genre": "coffre",
+   "case": [
+    19,
+    11
+   ],
+   "etat": "verrouillé",
+   "note": "la recette du jour : trente pièces d'argent, et une carafe qui garde l'eau fraîche, mise de côté"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte de la rue",
+   "en": "the street door",
+   "cases": [
+    [
+     18,
+     13
+    ],
+    [
+     19,
+     13
+    ]
+   ],
+   "vers": "marche_du_verre",
+   "sens": "sortir",
+   "moyen": "porte",
+   "arrivee": [
+    6,
+    2
+   ]
+  }
+ ]
+}

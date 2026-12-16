@@ -47,7 +47,7 @@ def _classes(data: dict, closed: set[str]) -> dict:
 def filtered(name: str, web: Path, free: bool | None = None) -> dict | None:
     """The content of web/<name>.json as a free table may see it; None when the file needs no sorting.
     `free` is the table's own setting; None means the server's (DND_CONTENT)."""
-    if not (FREE if free is None else free) or name not in ("options", "subclass_levels", "class_levels", "class_features", "feat_abilities", "spells"):
+    if not (FREE if free is None else free) or name not in ("options", "subclass_levels", "class_levels", "class_features", "class_mechanics", "feat_abilities", "spells"):
         return None
     data = json.loads((web / f"{name}.json").read_text(encoding="utf-8"))
     if name == "options":
@@ -57,6 +57,11 @@ def filtered(name: str, web: Path, free: bool | None = None) -> dict | None:
     if name in ("class_levels", "class_features"):
         whole = json.loads((web / "options.json").read_text(encoding="utf-8"))
         return _classes(data, {c["nom"] for c in whole["classes"] if c.get("livre")})
+    if name == "class_mechanics":          # what features do to the numbers (web/levels.js): the free classes, and the subclasses the SRD holds
+        whole = json.loads((web / "options.json").read_text(encoding="utf-8"))
+        subs = json.loads((web / "subclass_levels.json").read_text(encoding="utf-8"))["sous_classes"]
+        return dict(_classes(data, {c["nom"] for c in whole["classes"] if c.get("livre")}),
+                    sous_classes={k: v for k, v in data["sous_classes"].items() if k in subs and _free(subs[k])})
     if name == "feat_abilities":
         return dict(data, dons={k: v for k, v in data["dons"].items() if k in FREE_FEATS})
     return dict(data, sorts=spells(data["sorts"], True))

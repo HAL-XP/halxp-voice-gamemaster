@@ -1,0 +1,496 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_donjon_de_rochebise.jpg",
+ "sombre": false,
+ "arrivee": "palier de l'escalier",
+ "description": "Le donjon de Rochebise, vu de haut, à l'étage, par un jour gris d'hiver, toit ôté : des murs de pierre grise épais d'un mètre et demi, percés de meurtrières où la neige est entrée, un plancher de chêne. Au nord-est, l'escalier à vis qui monte du rez-de-chaussée autour de son noyau de pierre. À l'ouest, derrière un mur de refend percé d'une porte, la chambre de Sire Bertrand : le grand lit aux couvertures rouges, son coffre au pied, un coffret, un banc-coffre, la cheminée et son petit feu dans le mur de l'ouest, un tapis rouge, la table à écrire. À l'est, la salle des gardes : la table de guerre et la carte des Crêtes, des râteliers de lances et d'arbalètes au nord, à l'est et au sud, des tonneaux de carreaux, un brasero de fer plein de braises.",
+ "zones": {
+  "palier de l'escalier": [
+   18,
+   5
+  ],
+  "chambre de Sire Bertrand": [
+   6,
+   8
+  ],
+  "cheminée": [
+   4,
+   8
+  ],
+  "porte de la chambre": [
+   11,
+   8
+  ],
+  "salle des gardes": [
+   16,
+   10
+  ],
+  "table de guerre": [
+   16,
+   9
+  ],
+  "brasero": [
+   19,
+   10
+  ],
+  "râtelier du nord": [
+   15,
+   3
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "###oooo..oo#.oo..oooo###",
+  "###oooo....#.....oooo###",
+  "###oooo...o#o.....ooo###",
+  "###ooo....o#o........###",
+  "###.......o#........o###",
+  "###o...........ooo..o###",
+  "###o...........ooo..o###",
+  "###o.......#........o###",
+  "###........#.........###",
+  "###........#o........###",
+  "###....ooo.#o.ooooo..###",
+  "########################",
+  "########################",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "murs du donjon",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     2,
+     2
+    ],
+    [
+     11,
+     2,
+     11,
+     2
+    ],
+    [
+     21,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     2,
+     3
+    ],
+    [
+     11,
+     3,
+     11,
+     3
+    ],
+    [
+     21,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     2,
+     4
+    ],
+    [
+     11,
+     4,
+     11,
+     4
+    ],
+    [
+     21,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     2,
+     5
+    ],
+    [
+     11,
+     5,
+     11,
+     5
+    ],
+    [
+     21,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     2,
+     6
+    ],
+    [
+     11,
+     6,
+     11,
+     6
+    ],
+    [
+     21,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     2,
+     7
+    ],
+    [
+     21,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     2,
+     8
+    ],
+    [
+     21,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     2,
+     9
+    ],
+    [
+     11,
+     9,
+     11,
+     9
+    ],
+    [
+     21,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     2,
+     10
+    ],
+    [
+     11,
+     10,
+     11,
+     10
+    ],
+    [
+     21,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     2,
+     11
+    ],
+    [
+     11,
+     11,
+     11,
+     11
+    ],
+    [
+     21,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     2,
+     12
+    ],
+    [
+     11,
+     12,
+     11,
+     12
+    ],
+    [
+     21,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     23,
+     13
+    ],
+    [
+     0,
+     14,
+     23,
+     14
+    ],
+    [
+     0,
+     15,
+     23,
+     15
+    ]
+   ],
+   "note": "de la pierre grise de Rochebise, épaisse d'un mètre et demi ; des meurtrières : on tire par là sur la cour ou sur la pente",
+   "sans_interieur": "ici"
+  },
+  {
+   "nom": "cheminée de la chambre",
+   "cases": [
+    [
+     3,
+     7,
+     3,
+     9
+    ]
+   ],
+   "note": "un petit feu de bûches"
+  },
+  {
+   "nom": "grand lit de Sire Bertrand",
+   "cases": [
+    [
+     3,
+     2,
+     6,
+     4
+    ]
+   ],
+   "note": "on s'abrite derrière, on monte dessus"
+  },
+  {
+   "nom": "coffre au pied du lit",
+   "cases": [
+    [
+     3,
+     5,
+     5,
+     5
+    ]
+   ]
+  },
+  {
+   "nom": "coffret et banc-coffre",
+   "cases": [
+    [
+     9,
+     2,
+     10,
+     2
+    ],
+    [
+     10,
+     4,
+     10,
+     6
+    ]
+   ]
+  },
+  {
+   "nom": "table à écrire",
+   "cases": [
+    [
+     7,
+     12,
+     9,
+     12
+    ]
+   ],
+   "note": "des lettres de Fort-Gué, où sont partis ses deux fils"
+  },
+  {
+   "nom": "escalier à vis",
+   "cases": [
+    [
+     17,
+     2,
+     20,
+     3
+    ],
+    [
+     18,
+     4,
+     20,
+     4
+    ]
+   ],
+   "note": "il descend au rez-de-chaussée du donjon, et monte au toit (on le joue en paroles) : terrain difficile ; un seul de front"
+  },
+  {
+   "nom": "râteliers d'armes",
+   "cases": [
+    [
+     13,
+     2,
+     14,
+     2
+    ],
+    [
+     20,
+     6,
+     20,
+     9
+    ],
+    [
+     14,
+     12,
+     18,
+     12
+    ]
+   ],
+   "note": "des lances, des arbalètes lourdes, des carreaux : un personnage y prend une arme"
+  },
+  {
+   "nom": "tonneaux de carreaux",
+   "cases": [
+    [
+     12,
+     4,
+     12,
+     5
+    ],
+    [
+     12,
+     11,
+     12,
+     12
+    ]
+   ],
+   "note": "abri"
+  },
+  {
+   "nom": "table de guerre",
+   "cases": [
+    [
+     15,
+     7,
+     17,
+     8
+    ]
+   ],
+   "note": "la carte des Crêtes d'Hiver, des pions de bois : on monte dessus"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de la chambre",
+   "genre": "porte",
+   "case": [
+    11,
+    7
+   ],
+   "etat": "ouverte",
+   "taille": [
+    1,
+    2
+   ]
+  },
+  {
+   "nom": "feu de la cheminée",
+   "genre": "feu",
+   "case": [
+    3,
+    8
+   ],
+   "peint": true
+  },
+  {
+   "nom": "brasero de la salle des gardes",
+   "genre": "brasier",
+   "case": [
+    19,
+    11
+   ],
+   "note": "du fer plein de braises : renversé, il met le feu au plancher",
+   "peint": true
+  },
+  {
+   "nom": "coffre de Sire Bertrand",
+   "genre": "coffre",
+   "case": [
+    4,
+    5
+   ],
+   "etat": "verrouillé",
+   "note": "sa vieille cotte de mailles, cinquante pièces d'or, l'épée de son père",
+   "peint": true
+  },
+  {
+   "nom": "carte des Crêtes",
+   "genre": "livre",
+   "case": [
+    16,
+    7
+   ],
+   "etat": "ouvert",
+   "note": "les cols, les bergeries et les grottes des Crêtes d'Hiver, de la main de Dame Béatrix",
+   "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "escalier à vis",
+   "en": "the spiral stair",
+   "cases": [
+    [
+     19,
+     3
+    ]
+   ],
+   "vers": "chateau_de_rochebise",
+   "sens": "bas",
+   "moyen": "escalier",
+   "arrivee": [
+    20,
+    3
+   ]
+  }
+ ]
+}

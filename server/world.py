@@ -27,6 +27,15 @@ def _key(text) -> str:
     return " ".join(text.replace("-", " ").replace("_", " ").replace("'", " ").split())
 
 
+def _fresh(url: str) -> str:
+    """The picture's address carries its date: a phone that kept the old map in its cache asks for the new one once it is changed
+    (Alex, 14 Dec 2026, saw the map from before « La Grande Baie »: pictures are served without a cache rule, so a browser keeps them for days)."""
+    path = Path(__file__).resolve().parent.parent / "web" / url.removeprefix("/static/")
+    try:
+        return f"{url}?v={int(path.stat().st_mtime)}" if url.startswith("/static/") else url
+    except OSError:
+        return url
+
 class World:
     def __init__(self, root: Path):
         self.root = root
@@ -52,6 +61,9 @@ class World:
         if saved and saved.get("monde") == self.id:
             self.known = {k: list(saved.get("connu", {}).get(k, [])) for k in ("lieux", "routes", "cartes")}
             self.party = dict(saved.get("groupe") or {})
+            for card in self.data.get("depart", {}).get("cartes", []):          # a map added to the start later reaches the games already begun
+                if card not in self.known["cartes"]:          # (Alex, 14 Dec 2026: the Carte du Val-Royal « à tout le monde »)
+                    self.give(card)
         else:
             start = self.data.get("depart", {})
             self.party = {"lieu": start.get("lieu") or next(iter(self.data["lieux"]), None)}
@@ -77,6 +89,97 @@ class World:
 
     def road(self, a: str, b: str) -> dict | None:
         return next((r for r in self.data["routes"] if {r["de"], r["a"]} == {a, b}), None)
+
+    def path(self, goal: str) -> list[str] | None:
+        """The quickest way, in days, from where the party stands to a place, on the roads it knows: the places one after the other,
+        here first. None if the party is on the road, or no known road leads there (Alex, 14 Dec 2026: « cliquer sur la carte pour voyager »)."""
+        here = self.party.get("lieu")
+        if not here or goal not in self.data["lieux"] or goal == here:
+            return None
+        best, prev, left = {here: 0.0}, {}, {here}
+        roads = [r for r in self.data["routes"] if r["id"] in self.known["routes"]]
+        while left:
+            at = min(left, key=best.get)
+            left.discard(at)
+            if at == goal:
+                way = [goal]
+                while way[-1] != here:
+                    way.append(prev[way[-1]])
+                return way[::-1]
+            for r in roads:
+                if at in (r["de"], r["a"]):
+                    to = r["a"] if r["de"] == at else r["de"]
+                    if best[at] + r["jours"] < best.get(to, float("inf")):
+                        best[to], prev[to] = best[at] + r["jours"], at
+                        left.add(to)
+        return None
+
+    @staticmethod
+    def _ends(pos: dict) -> dict[str, float]:
+        """The places a position reaches at once, with the days it takes: itself for a place, both ends of the road for a group on its way."""
+        if pos.get("lieu"):
+            return {pos["lieu"]: 0.0}
+        if pos.get("route") and pos.get("de") and pos.get("a"):
+            done, total = float(pos.get("jour") or 0), float(pos.get("jours") or 0)
+            return {pos["de"]: done, pos["a"]: max(0.0, total - done)}
+        return {}
+
+    def days_between(self, frm: dict, to: dict | None = None, roads: list[str] | None = None) -> float | None:
+        """Days of the quickest way from one position (a character's) to another (the group's, by default), on these roads (the known
+        ones by default). 0 for the same place; None when no known road links them (Alex, 15 Dec 2026: « Route faite, jours ajoutés »)."""
+        if not self.data:
+            return None
+        to = self.party if to is None else to
+        start, goal = self._ends(frm), self._ends(to)
+        if not start or not goal:
+            return None
+        if frm.get("lieu") and frm.get("lieu") == to.get("lieu"):
+            return 0.0
+        known = set(self.known["routes"] if roads is None else roads)
+        live = [r for r in self.data["routes"] if r["id"] in known]
+        best, left = dict(start), set(start)
+        while left:
+            at = min(left, key=best.get)
+            left.discard(at)
+            for r in live:
+                if at in (r["de"], r["a"]):
+                    nxt = r["a"] if r["de"] == at else r["de"]
+                    if best[at] + r["jours"] < best.get(nxt, float("inf")):
+                        best[nxt] = best[at] + r["jours"]
+                        left.add(nxt)
+        got = [best[p] + extra for p, extra in goal.items() if p in best]
+        return round(min(got), 2) if got else None
+
+    def learn_all(self, known: dict | None) -> None:
+        """What another character knew of the map joins what the group knows (the union, at a meeting)."""
+        if not self.data or not isinstance(known, dict):
+            return
+        self._learn(known.get("lieux") or [], known.get("routes") or [])
+        for c in known.get("cartes") or []:
+            if c in self.data.get("cartes", {}) and c not in self.known["cartes"]:
+                self.known["cartes"].append(c)
+
+    def place_name(self, pos: dict | None) -> str:
+        """Where a position is, in words: the place, or « en route vers … »."""
+        if not self.data or not pos:
+            return ""
+        places = self.data["lieux"]
+        if pos.get("lieu") in places:
+            return places[pos["lieu"]]["nom"]
+        if pos.get("a") in places:
+            return f"en route vers {places[pos['a']]['nom']}"
+        return ""
+
+    def point_of(self, pos: dict | None) -> list[float] | None:
+        """A position's point on the picture (the group's own: where())."""
+        if not self.data or not pos:
+            return None
+        keep = self.party
+        try:
+            self.party = pos
+            return self.where()
+        finally:
+            self.party = keep
 
     def _card(self, ref) -> str | None:
         wanted = _key(ref)
@@ -171,10 +274,10 @@ class World:
         if not self.data:
             return None
         places, cards = self.data["lieux"], self.data.get("cartes", {})
-        return {"nom": self.data["nom"], "image": self.data["image"], "montre": self.shown,
+        return {"nom": self.data["nom"], "image": _fresh(self.data["image"]), "montre": self.shown,
                 **({"cadre": self.data["cadre"], "echelle": self.data.get("echelle", 1)} if self.data.get("cadre") else {}),
                 "lieux": [{"id": p, "nom": places[p]["nom"], "x": places[p]["x"], "y": places[p]["y"], "genre": places[p].get("genre", "lieu")} for p in self.known["lieux"]],
-                "routes": [{"id": r["id"], "genre": r.get("genre", "route"), "jours": r["jours"],
+                "routes": [{"id": r["id"], "genre": r.get("genre", "route"), "jours": r["jours"], "de": r["de"], "a": r["a"],
                             "trace": [[places[r["de"]]["x"], places[r["de"]]["y"]], *r.get("trace", []), [places[r["a"]]["x"], places[r["a"]]["y"]]]}
                            for r in self.data["routes"] if r["id"] in self.known["routes"]],
                 "cartes": [{"id": c, "nom": cards[c]["nom"], "aspect": cards[c].get("aspect", ""), "note": cards[c].get("note", ""),
@@ -219,6 +322,8 @@ class World:
                   '- `[MONDE] {"voyage": {"vers": "Nom du lieu"}}` : le groupe prend la route vers un lieu voisin (une seule route à la fois). La carte du monde s\'affiche chez tous.',
                   '- `[MONDE] {"jour": 1}` : une journée de marche est faite (le pion avance sur la route). Écris-la avant de raconter cette journée.',
                   '- `[MONDE] {"arrive": true}` : le groupe arrive ; enchaîne avec `[CARTE] {"lieu": ...}` pour le lieu.',
+                  '- `[MONDE] {"quitte": "Nom"}` : un personnage dit à voix haute qu\'il part de son côté (le joueur a aussi un bouton pour ça) ; la table le fait sortir de la partie, il garde sa place et son jour dans le monde.',
+                  '- `[MONDE] {"passe": 3}` : du temps passe sans voyage (trois jours en ville, une semaine de repos) ; le jour de chaque personnage avance d\'autant.',
                   '- `[MONDE] {"carte": "Nom de la carte"}` : le groupe obtient cette carte ; ce qu\'elle montre apparaît. `[MONDE] {"revele": {"lieux": ["Nom"]}}` : on leur indique un lieu sans carte.',
                   '- `[MONDE] {"montre": true}` ou `false` : affiche ou range la carte du monde sur tous les écrans.',
                   '- `[MONDE] {"contrat_fait": "Nom du contrat"}` : un contrat est mené à bien (ou une quête de ville close) ; la table l\'écrit sur la fiche de chaque personnage présent, '
@@ -226,6 +331,8 @@ class World:
                   "Un voyage se joue par journées, pas case par case. Pour chaque journée : une ou deux phrases de route (le temps, le paysage, l'humeur), "
                   "puis ce qui arrive ce jour-là s'il arrive quelque chose (rencontre, découverte, bivouac), puis demande ce que fait le groupe. "
                   "Quand il faut jouer une scène sur le terrain, passe sur une carte de lieu avec `[CARTE]` et range la carte du monde ; reviens-y ensuite. "
-                  "Une journée sans rien se raconte en deux phrases : ne remplis pas la route de combats.", "",
+                  "Une journée sans rien se raconte en deux phrases : ne remplis pas la route de combats. "
+                  "Au départ, la table coupe la musique et l'ambiance du lieu quitté : mets une ambiance de route qui va au pays traversé "
+                  "(vent de montagne, forêt de jour ou de nuit…), et une musique seulement si elle colle au moment ; sinon, laisse le silence.", "",
                   self.note()]
         return "\n".join(lines)

@@ -1,0 +1,752 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_temple_de_ville.jpg",
+ "sombre": false,
+ "arrivee": "entrée du temple",
+ "description": "Le temple de la ville, vu de haut sans son toit, de jour, la lumière tombe dans la nef : au milieu, la grande nef dallée de pierre claire, six grosses colonnes rondes en deux rangs, un long tapis rouge de la porte à l'autel et, au milieu, un bassin rond d'eau bénite ; au nord, sur une estrade, la statue de marbre blanc du dieu bon, les mains ouvertes, et devant elle l'autel de marbre, du pain, des fleurs et des pièces en offrande, entre deux braseros de bronze allumés ; la grande porte au milieu du mur du sud ouvre sur les larges marches du parvis ; à l'ouest, par deux portes, l'infirmerie : cinq lits étroits aux draps blancs le long du mur, une longue table d'herbes, de bandes et de fioles, une table de remèdes, un lavabo de pierre ; à l'est, au nord, la sacristie planchéiée, ses grandes armoires d'habits et d'argenterie ; au sud-est, la salle des offrandes, son long comptoir où un prêtre prend le prix des soins et des bénédictions, ses étagères ; leurs portes donnent dans la nef.",
+ "zones": {
+  "entrée du temple": [
+   12,
+   12
+  ],
+  "parvis": [
+   12,
+   14
+  ],
+  "nef": [
+   12,
+   6
+  ],
+  "devant l'autel": [
+   12,
+   4
+  ],
+  "bassin d'eau bénite": [
+   10,
+   9
+  ],
+  "infirmerie": [
+   3,
+   6
+  ],
+  "chevet des malades": [
+   3,
+   8
+  ],
+  "sacristie": [
+   20,
+   3
+  ],
+  "salle des offrandes": [
+   20,
+   8
+  ],
+  "derrière le comptoir": [
+   20,
+   11
+  ]
+ },
+ "grille": [
+  "########################",
+  "#ooo.o#....##....#ooooo#",
+  "#.....#....##....#....o#",
+  "#ooo..#...oooo...#....o#",
+  "#...o.................o#",
+  "#oooo.#.#......#.#....o#",
+  "#...o.#..........#######",
+  "#oooo.#..........#.oo.o#",
+  "#.....#.#..oo..#.#....o#",
+  "#ooo..#....oo....#ooooo#",
+  "#oo...................o#",
+  "#oo...#.#......#.#....o#",
+  "#..oo.#..........#ooooo#",
+  "###########..###########",
+  "........................",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "murs de pierre de taille",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     6,
+     1,
+     6,
+     1
+    ],
+    [
+     17,
+     1,
+     17,
+     1
+    ],
+    [
+     23,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     6,
+     2,
+     6,
+     2
+    ],
+    [
+     17,
+     2,
+     17,
+     2
+    ],
+    [
+     23,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     6,
+     3,
+     6,
+     3
+    ],
+    [
+     17,
+     3,
+     17,
+     3
+    ],
+    [
+     23,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     0,
+     4
+    ],
+    [
+     23,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     0,
+     5
+    ],
+    [
+     6,
+     5,
+     6,
+     5
+    ],
+    [
+     17,
+     5,
+     17,
+     5
+    ],
+    [
+     23,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     0,
+     6
+    ],
+    [
+     6,
+     6,
+     6,
+     6
+    ],
+    [
+     17,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     0,
+     7
+    ],
+    [
+     6,
+     7,
+     6,
+     7
+    ],
+    [
+     17,
+     7,
+     17,
+     7
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     0,
+     8
+    ],
+    [
+     6,
+     8,
+     6,
+     8
+    ],
+    [
+     17,
+     8,
+     17,
+     8
+    ],
+    [
+     23,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     0,
+     9
+    ],
+    [
+     6,
+     9,
+     6,
+     9
+    ],
+    [
+     17,
+     9,
+     17,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     0,
+     10
+    ],
+    [
+     23,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     0,
+     11
+    ],
+    [
+     6,
+     11,
+     6,
+     11
+    ],
+    [
+     17,
+     11,
+     17,
+     11
+    ],
+    [
+     23,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     0,
+     12
+    ],
+    [
+     6,
+     12,
+     6,
+     12
+    ],
+    [
+     17,
+     12,
+     17,
+     12
+    ],
+    [
+     23,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     10,
+     13
+    ],
+    [
+     13,
+     13,
+     23,
+     13
+    ]
+   ],
+   "note": "de la pierre de taille épaisse ; sans toit sur l'image"
+  },
+  {
+   "nom": "statue du dieu",
+   "cases": [
+    [
+     11,
+     1,
+     12,
+     2
+    ]
+   ],
+   "note": "un dieu de marbre blanc en robe, les mains ouvertes, sur son socle : on ne passe pas"
+  },
+  {
+   "nom": "autel de marbre",
+   "cases": [
+    [
+     10,
+     3,
+     13,
+     3
+    ]
+   ],
+   "note": "du pain, des fleurs, des pièces en offrande : on y monte (terrain difficile) ; le prendre fâche toute la ville"
+  },
+  {
+   "nom": "colonnes de la nef",
+   "cases": [
+    [
+     8,
+     5,
+     8,
+     5
+    ],
+    [
+     15,
+     5,
+     15,
+     5
+    ],
+    [
+     8,
+     8,
+     8,
+     8
+    ],
+    [
+     15,
+     8,
+     15,
+     8
+    ],
+    [
+     8,
+     11,
+     8,
+     11
+    ],
+    [
+     15,
+     11,
+     15,
+     11
+    ]
+   ],
+   "note": "de grosses colonnes rondes : abri complet derrière"
+  },
+  {
+   "nom": "bassin d'eau bénite",
+   "cases": [
+    [
+     11,
+     8,
+     12,
+     9
+    ]
+   ],
+   "note": "une vasque ronde à rebord de pierre, de l'eau claire : terrain difficile ; une fiole s'y remplit d'eau bénite"
+  },
+  {
+   "nom": "lits de l'infirmerie",
+   "cases": [
+    [
+     1,
+     1,
+     3,
+     1
+    ],
+    [
+     1,
+     3,
+     3,
+     3
+    ],
+    [
+     1,
+     5,
+     3,
+     5
+    ],
+    [
+     1,
+     7,
+     3,
+     7
+    ],
+    [
+     1,
+     9,
+     3,
+     9
+    ]
+   ],
+   "note": "cinq lits étroits aux draps blancs, pour les malades et les blessés"
+  },
+  {
+   "nom": "table aux herbes",
+   "cases": [
+    [
+     4,
+     4,
+     4,
+     7
+    ]
+   ],
+   "note": "des herbes, des bandes, des bols, des fioles : de quoi soigner (trousse de soins)"
+  },
+  {
+   "nom": "lavabo de pierre",
+   "cases": [
+    [
+     5,
+     1,
+     5,
+     1
+    ],
+    [
+     1,
+     10,
+     2,
+     11
+    ]
+   ],
+   "note": "un évier de pierre et une cuve où l'on lave les plaies"
+  },
+  {
+   "nom": "table aux remèdes",
+   "cases": [
+    [
+     3,
+     12,
+     4,
+     12
+    ]
+   ],
+   "note": "des pots d'onguent, des fioles vertes"
+  },
+  {
+   "nom": "armoires de la sacristie",
+   "cases": [
+    [
+     18,
+     1,
+     22,
+     1
+    ],
+    [
+     22,
+     2,
+     22,
+     5
+    ]
+   ],
+   "note": "des habits brodés, des chandeliers et des coupes d'argent"
+  },
+  {
+   "nom": "comptoir des offrandes",
+   "cases": [
+    [
+     18,
+     9,
+     22,
+     9
+    ]
+   ],
+   "note": "le prix des soins : on le paie ici ; on saute par-dessus (terrain difficile), on s'abrite derrière"
+  },
+  {
+   "nom": "étagères des offrandes",
+   "cases": [
+    [
+     19,
+     7,
+     20,
+     7
+    ],
+    [
+     22,
+     7,
+     22,
+     8
+    ],
+    [
+     22,
+     10,
+     22,
+     11
+    ],
+    [
+     18,
+     12,
+     22,
+     12
+    ]
+   ],
+   "note": "des cierges, des ex-voto, les registres des dons"
+  },
+  {
+   "nom": "marches du parvis",
+   "cases": [
+    [
+     0,
+     14,
+     23,
+     15
+    ]
+   ],
+   "note": "de larges marches de pierre claire"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "grande porte du temple",
+   "genre": "porte",
+   "case": [
+    11,
+    13
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "deux battants de bronze, ouverts du lever au coucher du soleil"
+  },
+  {
+   "nom": "porte nord de l'infirmerie",
+   "genre": "porte",
+   "case": [
+    6,
+    4
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "porte sud de l'infirmerie",
+   "genre": "porte",
+   "case": [
+    6,
+    10
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "porte de la sacristie",
+   "genre": "porte",
+   "case": [
+    17,
+    4
+   ],
+   "etat": "verrouillée",
+   "note": "la clé est à la ceinture du grand prêtre"
+  },
+  {
+   "nom": "porte de la salle des offrandes",
+   "genre": "porte",
+   "case": [
+    17,
+    10
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "brasero de l'ouest",
+   "genre": "brasier",
+   "case": [
+    9,
+    2
+   ],
+   "note": "du bronze, un feu d'encens",
+   "peint": true
+  },
+  {
+   "nom": "brasero de l'est",
+   "genre": "brasier",
+   "case": [
+    14,
+    2
+   ],
+   "note": "du bronze, un feu d'encens",
+   "peint": true
+  },
+  {
+   "nom": "autel",
+   "genre": "autel",
+   "case": [
+    10,
+    3
+   ],
+   "taille": [
+    4,
+    1
+   ],
+   "note": "du pain, des fleurs, des pièces : les offrandes du jour",
+   "peint": true
+  },
+  {
+   "nom": "bassin d'eau bénite",
+   "genre": "bassin",
+   "case": [
+    11,
+    8
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "une fiole s'y remplit d'eau bénite, contre une offrande de vingt-cinq pièces d'or",
+   "peint": true
+  },
+  {
+   "nom": "lit des malades du nord",
+   "genre": "lit",
+   "case": [
+    1,
+    1
+   ],
+   "taille": [
+    3,
+    1
+   ],
+   "note": "des draps blancs, propres",
+   "peint": true
+  },
+  {
+   "nom": "lit des malades du milieu",
+   "genre": "lit",
+   "case": [
+    1,
+    5
+   ],
+   "taille": [
+    3,
+    1
+   ],
+   "note": "des draps blancs, propres",
+   "peint": true
+  },
+  {
+   "nom": "lit des malades du sud",
+   "genre": "lit",
+   "case": [
+    1,
+    9
+   ],
+   "taille": [
+    3,
+    1
+   ],
+   "note": "des draps blancs, propres",
+   "peint": true
+  },
+  {
+   "nom": "coffre des offrandes",
+   "genre": "coffre",
+   "case": [
+    21,
+    11
+   ],
+   "etat": "verrouillé",
+   "note": "les dons et le prix des soins de la semaine : environ deux cents pièces d'or ; voler un temple, c'est la prison et la colère de toute la ville"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "grande porte du temple",
+   "en": "the temple's great door",
+   "cases": [
+    [
+     11,
+     13
+    ],
+    [
+     12,
+     13
+    ]
+   ],
+   "vers": "@retour",
+   "sens": "sortir",
+   "moyen": "porte"
+  }
+ ]
+}

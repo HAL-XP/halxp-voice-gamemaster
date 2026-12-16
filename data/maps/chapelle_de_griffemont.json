@@ -1,0 +1,517 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_chapelle_de_griffemont.jpg",
+ "sombre": true,
+ "arrivee": "nef",
+ "description": "La chapelle de Griffemont, chapelle du château, vue de haut, la nuit, toit ôté, à la lueur des cierges : une nef de dalles grises, deux rangées de bancs de chêne sombre, une allée au milieu et un tapis rouge jusqu'à l'autel ; devant, à gauche, le banc seigneurial sculpté des Griffemont. Au nord, l'abside : l'autel de pierre blanche sous sa nappe rouge, deux grands chandeliers, deux griffons de pierre assis aux angles ; derrière l'autel, au nord, l'escalier étroit qui descend dans la crypte. Des bannières rouge et or au griffon sur les murs, des taches de lumière colorée des vitraux sur les dalles. Au sud, la porte de la cour et le bénitier de pierre ; à l'est, la petite sacristie, son coffre aux ornements et sa grande armoire.",
+ "zones": {
+  "nef": [
+   11,
+   10
+  ],
+  "haut de l'escalier de la crypte": [
+   11,
+   2
+  ],
+  "devant l'autel": [
+   9,
+   4
+  ],
+  "banc seigneurial": [
+   6,
+   5
+  ],
+  "sacristie": [
+   20,
+   7
+  ],
+  "porte de la cour": [
+   11,
+   13
+  ],
+  "bénitier": [
+   10,
+   13
+  ]
+ },
+ "grille": [
+  "###########..###########",
+  "###########..###########",
+  "#########o....o#########",
+  "#########oooooo#########",
+  "#########.oooo.#########",
+  "#####oooo..........#ooo#",
+  "#####oooooo..oooooo..oo#",
+  "#####................oo#",
+  "#####oooooo..oooooo#.oo#",
+  "#####oooooo..oooooo#ooo#",
+  "#####..............#####",
+  "#####oooooo..oooooo#####",
+  "#####oooooo..oooooo#####",
+  "#####....o.........#####",
+  "###########..###########",
+  "###########..###########"
+ ],
+ "decor": [
+  {
+   "nom": "murs de la chapelle",
+   "cases": [
+    [
+     0,
+     0,
+     10,
+     0
+    ],
+    [
+     13,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     10,
+     1
+    ],
+    [
+     13,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     8,
+     2
+    ],
+    [
+     15,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     8,
+     3
+    ],
+    [
+     15,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     8,
+     4
+    ],
+    [
+     15,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     4,
+     5
+    ],
+    [
+     19,
+     5,
+     19,
+     5
+    ],
+    [
+     23,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     4,
+     6
+    ],
+    [
+     23,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     4,
+     7
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     4,
+     8
+    ],
+    [
+     19,
+     8,
+     19,
+     8
+    ],
+    [
+     23,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     4,
+     9
+    ],
+    [
+     19,
+     9,
+     19,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     4,
+     10
+    ],
+    [
+     19,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     4,
+     11
+    ],
+    [
+     19,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     4,
+     12
+    ],
+    [
+     19,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     4,
+     13
+    ],
+    [
+     19,
+     13,
+     23,
+     13
+    ],
+    [
+     0,
+     14,
+     10,
+     14
+    ],
+    [
+     13,
+     14,
+     23,
+     14
+    ],
+    [
+     0,
+     15,
+     10,
+     15
+    ],
+    [
+     13,
+     15,
+     23,
+     15
+    ]
+   ],
+   "note": "de la pierre grise, des bannières au griffon ; sans toit sur l'image",
+   "sans_interieur": "ici"
+  },
+  {
+   "nom": "escalier de la crypte",
+   "cases": [
+    [
+     11,
+     0,
+     12,
+     1
+    ]
+   ],
+   "note": "étroit, derrière l'autel : il descend dans la crypte des Griffemont ; un seul de front"
+  },
+  {
+   "nom": "autel",
+   "cases": [
+    [
+     10,
+     3,
+     13,
+     4
+    ]
+   ],
+   "note": "de la pierre blanche sous une nappe rouge : on monte dessus, on s'abrite derrière"
+  },
+  {
+   "nom": "griffons de pierre",
+   "cases": [
+    [
+     9,
+     2,
+     9,
+     3
+    ],
+    [
+     14,
+     2,
+     14,
+     3
+    ]
+   ],
+   "note": "assis, les ailes repliées : on monte sur leur socle"
+  },
+  {
+   "nom": "banc seigneurial des Griffemont",
+   "cases": [
+    [
+     5,
+     5,
+     8,
+     5
+    ]
+   ],
+   "note": "du chêne sculpté de griffons, à haut dossier : abri à moitié"
+  },
+  {
+   "nom": "bancs de la nef",
+   "cases": [
+    [
+     5,
+     6,
+     10,
+     6
+    ],
+    [
+     13,
+     6,
+     18,
+     6
+    ],
+    [
+     5,
+     8,
+     10,
+     9
+    ],
+    [
+     13,
+     8,
+     18,
+     9
+    ],
+    [
+     5,
+     11,
+     10,
+     12
+    ],
+    [
+     13,
+     11,
+     18,
+     12
+    ]
+   ],
+   "note": "terrain difficile ; à genoux derrière un banc, abri à moitié"
+  },
+  {
+   "nom": "bénitier",
+   "cases": [
+    [
+     9,
+     13,
+     9,
+     13
+    ]
+   ],
+   "note": "une vasque de pierre : de l'eau bénite (une fiole s'y remplit)"
+  },
+  {
+   "nom": "coffre aux ornements",
+   "cases": [
+    [
+     20,
+     5,
+     22,
+     5
+    ]
+   ]
+  },
+  {
+   "nom": "armoire de la sacristie",
+   "cases": [
+    [
+     21,
+     6,
+     22,
+     8
+    ]
+   ],
+   "note": "des chasubles, des cierges, le calice"
+  },
+  {
+   "nom": "prie-Dieu et pupitre de la sacristie",
+   "cases": [
+    [
+     20,
+     9,
+     22,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "porte de la cour",
+   "cases": [
+    [
+     11,
+     14,
+     12,
+     14
+    ]
+   ],
+   "note": "elle donne sur la cour du château ; on la passe en paroles"
+  },
+  {
+   "nom": "marches du parvis",
+   "cases": [
+    [
+     11,
+     15,
+     12,
+     15
+    ]
+   ],
+   "note": "deux marches qui descendent vers la cour du château"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de la cour",
+   "genre": "porte",
+   "case": [
+    11,
+    14
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "la grande porte de la chapelle, sur la cour du château ; le chapelain la ferme la nuit"
+  },
+  {
+   "nom": "cierges de l'autel",
+   "genre": "torche",
+   "case": [
+    10,
+    2
+   ],
+   "note": "les deux grands chandeliers",
+   "peint": true
+  },
+  {
+   "nom": "cierges de la nef",
+   "genre": "torche",
+   "case": [
+    17,
+    7
+   ],
+   "peint": true
+  },
+  {
+   "nom": "cierges du banc seigneurial",
+   "genre": "torche",
+   "case": [
+    5,
+    7
+   ],
+   "peint": true
+  },
+  {
+   "nom": "coffre aux ornements",
+   "genre": "coffre",
+   "case": [
+    20,
+    5
+   ],
+   "note": "des nappes d'autel brodées, un ostensoir d'argent (cent pièces d'or)",
+   "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "escalier de la crypte",
+   "en": "the crypt stair",
+   "cases": [
+    [
+     11,
+     0
+    ],
+    [
+     12,
+     0
+    ]
+   ],
+   "vers": "crypte_de_griffemont",
+   "sens": "bas",
+   "moyen": "escalier",
+   "arrivee": [
+    11,
+    2
+   ]
+  }
+ ]
+}

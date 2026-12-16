@@ -26,7 +26,7 @@ in English and French. Start the server with `DND_PF2=1` to offer it when a tabl
 follows a script (recorded voices); the map, the figurines, the 3D dice, the fog, the light and the trap are the real table's.
 Install it (below) to play with the real AI game master. Also in French: **[jouer la démo en français](https://hal-xp.github.io/halxp-voice-gamemaster/play/?lang=fr)**.
 
-🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: [0.12.0](https://github.com/HAL-XP/halxp-voice-gamemaster/releases/tag/v0.12.0): an open world to roam between adventures, shared by every table, with 67 contracts; a classic kingdom with four one-shots and an eight-chapter campaign; 36 new battle maps and 37 monster figurines).
+🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: [0.13.0](https://github.com/HAL-XP/halxp-voice-gamemaster/releases/tag/v0.13.0): the code referees the fights while the game master tells them; dice only when expected; 37 interiors; set out from the world map, split up and join again; about $1.5 to $2.5 per hour of play).
 
 💬 **Questions, ideas, play reports**: [Discussions](https://github.com/HAL-XP/halxp-voice-gamemaster/discussions). Bugs go in Issues.
 
@@ -48,46 +48,32 @@ with a flick of the finger.
 
 ## Adventures
 
-![The adventures included: six one-shots, The Ember Beneath and The Three Waves](docs/screenshots/adventures.jpg)
+All original, in English and French. Full descriptions in [`ADVENTURES.md`](ADVENTURES.md).
 
-- **The Lighthouse of Mistsalt** (one-shot, levels 1-3): For three nights the lighthouse has been dark, and the fog does not lift.
-- **Master Cadran's Clock** (one-shot, levels 1-2): Every night at midnight, the belfry strikes thirteen, and every clock in town stops.
-- **The Hollow Moon Market** (one-shot, levels 3-5): Six children have been asleep for a week, and nothing wakes them.
-- **The Four Bells of Clearpeak** (one-shot, levels 6-8): For nine days the bells of Clearpeak have been silent, and the storm no longer leaves the valley.
-- **The Fall of High Dawn** (one-shot, levels 10-12): The flying city celebrates its three hundredth year tonight. At one in the morning, it begins to fall.
-- **The Dream of Orogrand** (one-shot, levels 15-17): The mountain is a sleeping giant. Someone has entered its dream to steal its body.
-- **The Ember Beneath, Chapter 1: The Night of a Thousand Keys** (chapter, levels 1-2): A city of a thousand locks, a festival, and a key entrusted to you for the night.
-- **The Ember Beneath, Chapter 2: The Workshop of a Thousand Ticks** (chapter, levels 2-3): Your faces on every poster, and one night to get there before the thief.
-- **The Ember Beneath, Chapter 3: Under the Chimneys** (chapter, levels 3-4): The forges won't catch anymore, and something eats the tools at night.
-- **The Ember Beneath, Chapter 4: The Silver Key** (chapter, levels 4-5): Three days before your trial, and the evidence sleeps in the Chancellor's house.
-- **The Ember Beneath, Chapter 5: The Shifting Edge** (chapter, levels 5-6): A forest that moves on every night, and someone to find inside it.
-- **The Ember Beneath, Chapter 6: The Waterless Ford** (chapter, levels 6-7): A river the forest drank, a bridge guarded by a poet, and bells you have to know how to ring.
-- **The Ember Beneath, Chapter 7: The Autumn Court** (chapter, levels 7-8): A red maple invitation, a banquet where nothing is free, and a queen who answers with questions.
-- **The Ember Beneath, Chapter 8: The Root Labyrinth** (chapter, levels 8-9): A tree that has forgotten why it walks, and four gates of roots under the earth.
-- **The Ember Beneath, Chapter 9: The Heartwood** (chapter, levels 9-10): Smoke above the trees, and the wolf's hour drawing near.
-- **The Ember Beneath, Chapter 10: The Still Garden** (chapter, levels 10-11): The last night of walking, and a winged shadow above the bells.
-- **The Ember Beneath, Chapter 11: The Bridges of Meltbrow** (chapter, levels 11-12): A forge town clinging to a lava flow, a contest on chain bridges, and a giant rising out of the lava.
-- **The Ember Beneath, Chapter 12: The Glass Desert** (chapter, levels 12-13): A desert where the sand has turned to glass, and where reflections cannot lie.
-- **The Ember Beneath, Chapter 13: The City of the Azers** (chapter, levels 13-14): Under a volcano, a thousand hammers ringing like a heart, and an army of bronze about to go to war.
-- **The Ember Beneath, Chapter 14: The Master's Crater** (chapter, levels 14-15): At the bottom of a crater, a god's skeleton, a stone hand as big as a square, and a dragoness who is bored.
-- **The Ember Beneath, Chapter 15: Ignar's Court** (chapter, levels 15-16): A banquet of fire giants in the ribcage of a god who fell a thousand years ago, and a king wearing a crown that is too small.
-- **The Ember Beneath, Chapter 16: The Ashen Crown** (chapter, levels 16-17): A lake of lava beneath a god's stone heart, a chained child, and an iron crown that was never her size.
-- **The Three Waves, Chapter 1: Ashes of the Bay** (chapter, levels 2-3): Letters, one same seal, and a road along the cliff.
-- **The Three Waves, Chapter 2: The Abbey's Silence** (chapter, levels 3-6): An abbey where no one speaks, and a bell tower that never had a bell.
-- **The Three Waves, Chapter 3: The Salt Fair** (chapter, levels 4-7): In the middle of the square is a well whose name no one speaks.
-- **The Three Waves, Chapter 4: The Song of the Bald Mountains** (chapter, levels 5-8): Up there, everyone hums the same tune, and no one sings its words.
-- **The Three Waves, Chapter 5: The Provost's Debt** (chapter, levels 6-9): Tonight in Port Lumen, the lamplighters are putting the lamps out.
-
-*The Ember Beneath* is a campaign for levels 1 to 20: its first sixteen chapters (levels 1 to 17) are here, the rest is coming.
+| Adventure | Kind | Levels | Length | In one line |
+|---|---|---|---|---|
+| **The Lands: Between Adventures** | open world | 1-20 | 1 to 1.5 h per contract | A world map shared by every table, 67 contracts, rumours that lead to the adventures. |
+| **The Lighthouse of Mistsalt** | one-shot | 1-3 | ~1 h | The lighthouse has been dark for three nights, and the fog does not lift. |
+| **Master Cadran's Clock** | one-shot | 1-2 | ~2 h | At midnight the belfry strikes thirteen, and every clock in town stops. |
+| **The Seal of Highwall** | one-shot | 1-2 | ~2 h | The kingdom's Great Seal has vanished on the eve of the Jubilee. |
+| **The Hollow Moon Market** | one-shot | 3-5 | ~2 h | Six children have been asleep for a week, and nothing wakes them. |
+| **The Hunt of the White Stag** | one-shot | 3-4 | ~2.25 h | The prince rode after the White Stag; his horse came home alone. |
+| **The Watchers of Corbelle** | one-shot | 5-6 | ~2.5 h | Lights in an empty keep, and its mist coming down to the village. |
+| **The Four Bells of Clearpeak** | one-shot | 6-8 | ~2 h | The monastery's bells are silent, and the storm will not leave the valley. |
+| **The Siege of Fordkeep** | one-shot | 7-8 | ~3 h | A small castle, a stone bridge, a horde, one night to hold. |
+| **The Fall of High Dawn** | one-shot | 10-12 | ~3 h | A flying city's three hundredth birthday, and at one in the morning it starts to fall. |
+| **The Dream of Orogrand** | one-shot | 15-17 | ~3 h | Enter a sleeping titan's dream before someone steals its body. |
+| **The Ember Beneath** | campaign, 16 chapters | 1-17 | 1-2 sessions per chapter | From a city of a thousand locks, through a walking forest, to the fire giants' court. Goes on to level 20. |
+| **The Three Waves** | campaign, 5 chapters | 2-9 | 1-2 sessions per chapter | Letters under one seal, from a coastal village to the greatest lighthouse of the coast. |
+| **The Crown of Aubry** | campaign, 8 chapters | 3-10 | 1-2 sessions per chapter | A sleeping queen, a forest closing its paths, and a crown that must be given, never taken. |
 
 **In Pathfinder too (beta)**: *The Lighthouse of Mistsalt*, *Master Cadran's Clock*, *The Hollow Moon Market* and *The Ember
-Beneath* chapters 1 and 2, with the same stories and maps, *Monster Core* creatures and fights sized with the *GM Core* budgets.
+Beneath* chapters 1 and 2.
 
 ## What you get
 
-- Original adventures (above): six one-shots for levels 1 to 17, *The Ember Beneath* (sixteen chapters so far, levels 1 to 17, of a
-  campaign that goes to 20) and *The Three Waves* (five chapters).
-- About twenty painted battle maps with objects to use (doors, chests, levers, braziers…), a world map and travel between places.
+- Original adventures (above): an open world, ten one-shots for levels 1 to 17 and three campaigns.
+- Over a hundred painted battle maps with objects to use (doors, chests, levers, braziers…), a world map and travel between places.
 - Guided character creation on the SRD options, level-ups, inventory, spells, a painted portrait and a 3D figurine made from a few
   words.
 
@@ -125,14 +111,14 @@ premium voices are paid; the rest is free or runs locally.
 
 | Part | Service or model | Where it runs | Cost |
 |---|---|---|---|
-| Game master | Claude (Opus), through the Claude Code CLI or the Anthropic API | cloud | about **$3.5 to $6 per hour of play** at API prices (measured on 3 real family sessions; long fights cost more, the context grows). With the CLI on a Claude subscription it counts against your plan's usage instead of being billed. |
+| Game master | Claude (Sonnet or Opus), through the Claude Code CLI or the Anthropic API | cloud | about **$1.5 to $2.5 per hour of play** with Sonnet at API prices, about twice that with Opus. Maps are sent only when the party is there, and 99% of the prompt is read from the prompt cache; a GM call costs about $0.016, against $0.04 before, when 3 real family sessions cost $3.5 to $6 an hour. Long fights cost more, the context grows; past a size it is summarised. With the CLI on a Claude subscription it counts against your plan's usage instead of being billed. |
 | GM and NPC voices | ElevenLabs (Flash v2.5), a different voice per character | cloud | about 27,000 characters per hour of play, **roughly $1 per hour** depending on your ElevenLabs plan |
 | Voices, free option | Edge TTS | cloud | free |
 | Players speaking | Whisper (faster-whisper) | your PC (GPU recommended) | free |
 | Maps, portraits, props, 3D figurines | FLUX dev and TRELLIS through fal.ai | cloud | already made and included; making new ones costs about $0.03 to $0.05 per picture |
 | Music, ambience, sound effects | ACE-Step, MusicGen, Stable Audio Open, AudioLDM2, ElevenLabs sound effects | made once | included |
 
-**All in, with API keys: roughly $5 to $7 per hour of play**, almost all of it the language model.
+**All in, with API keys: roughly $2.5 to $3.5 per hour of play**, almost all of it the language model.
 
 ## Install
 

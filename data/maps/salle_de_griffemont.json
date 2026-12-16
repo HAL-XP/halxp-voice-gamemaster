@@ -490,5 +490,28 @@
    "note": "une torche au mur ; le garde somnole dessous",
    "peint": true
   }
+ ],
+ "liens": [
+  {
+   "nom": "grande porte",
+   "en": "the great door",
+   "cases": [
+    [
+     6,
+     14
+    ],
+    [
+     7,
+     14
+    ]
+   ],
+   "vers": "cour_de_griffemont",
+   "arrivee": [
+    11,
+    5
+   ],
+   "sens": "sortir",
+   "moyen": "porte"
+  }
  ]
 }

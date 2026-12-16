@@ -2,6 +2,59 @@
 
 Newest first. Each entry is also a release on GitHub (Releases, on the right of the repository page).
 
+## 0.13.0 — 16 December 2026
+
+### The code referees the fights, the game master tells them
+
+Until now the game master (the language model) kept the fight in its head: hit points, conditions, whose turn it is, whether an
+attack hits. It mostly got it right, but not always, and a wrong number told aloud is hard to take back. Now **the table's code holds
+the fight** and the game master tells it. Each part is a box in Settings → « Arbitrage du code », ticked by default; unticked, the
+game master does it as before.
+- **The state of the fight**: hit points, temporary hit points, conditions, spell slots, concentration, the order and whose turn it
+  is are written by the code only. The game master says what happens (« 8 damage to Golgoth », « + Prone ») and the code applies it,
+  or refuses with a note. At 0 hit points: unconscious and prone, death saves, massive damage, all by the rules.
+- **Hits**: an attack roll is compared with the target's Armor Class by the code (natural 20 and 1, critical hits on a paralysed or
+  unconscious target in reach), and the damage dice open by themselves on a hit, with resistances and immunities. The game master may
+  still overrule it, and that is written in the game's journal.
+- **The monsters' dice**: the code rolls the creatures' attacks from their stat blocks and shows the dice on the screens. The game
+  master may quietly soften a blow that would be too cruel; the journal keeps the real roll.
+- **An unclear sentence in a fight** (« I shoot at the other one ») becomes **two buttons** on that player's screen; the game master
+  hears only the one tapped, and never guesses.
+- **Initiative is rolled once per character and per fight**, and a player chooses their own action on their turn: the game master
+  can no longer roll for them.
+
+### Dice that come when they should
+- A roll opens on a screen only when the table expects it: no stray dice between turns, no second set for one shot.
+- **Damage dice open only on a hit.**
+- The game master can **lock a player's dice** on their screen (and unlock them).
+- « I stand up » takes Prone off. Savage Attacker works again in the next fight. During the cinematic zoom the dice stay on screen.
+- **Fighting styles** (Archery +2 and the others) are chosen at level-up and counted by the screen.
+
+### Every building has its inside
+- **37 new interiors**: every inn, shop, temple and hall the adventures and the open world send you into now has its own battle map,
+  with its doors linked both ways (walk through the inn's door, the board changes; walk back out, you are on the square again).
+  Inns have rooms upstairs: a table of six can sleep there.
+- A place with no map no longer blanks the board: it stays on the last one, and the game master plays it in words.
+
+### Open world
+- **Set out by touching a town on the world map** (« Partir vers… »): the quickest way by known roads, and the world map shows the
+  journey day by day.
+- **Split up and join again**: each character has its own place and day in the world. « Partir de mon côté » opens your own table in
+  one tap; « Rejoindre » brings you back to your friends, adding the road days if you were far away. One sheet per character, the
+  same on every table.
+- **La Couronne d'Aubry** gets exotic creatures in all eight chapters: griffon riders, harpies, giant spiders, gargoyles and a
+  wyvern, all from the SRD and with their figurines.
+- Music: a mood's pieces now play in turn, and the inn's music stops when the party sets out.
+
+### Cheaper to run
+- The maps are no longer all sent to the model at once: only the index, and the sheet of the place where the party stands. The
+  model's instructions went from about 346,000 to about 100,000 tokens.
+- 99 % of each call is read from the prompt cache, and a long game is summarised in the background.
+- A game master's call costs about $0.016 instead of $0.04: **about $1.5 to $2.5 per hour of play with Sonnet** (see the README).
+
+### Also
+- The README's adventure list is now a short table; full descriptions are in **ADVENTURES.md**.
+
 ## 0.12.0 — 14 December 2026
 
 ### The open world, and how it plays

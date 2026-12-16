@@ -1,0 +1,775 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_auberge_de_fondebrune.jpg",
+ "sombre": true,
+ "arrivee": "porte du Creuset",
+ "description": "L'auberge du Creuset, à Fondebrune, vue de haut sans son toit, le soir, à la lueur du feu et des lampes de verre : des murs de basalte noir. Au sud, la rue des fondeurs, ses dalles noires fendues de lave rouge, et la porte. Dans la grande salle, un dallage de basalte poli ; à l'ouest du milieu, le foyer rond dans son cercle de pierres, sous une grande hotte de cuivre martelé suspendue ; trois lourdes tables, chacune sa lampe de verre rouge, vert ou ambré ; à l'est, un long comptoir couvert de cuivre. À l'est, la cuisine au sol de brique, son four à pain en dôme dans l'angle, sa table, ses casseroles de cuivre. Au nord, deux chambres : trois lits dans la première, un grand lit et une petite table dans la seconde ; au nord-est, l'étuve, un bassin carré d'eau chaude qui fume, que la ville fait monter des sources de la montagne, et ses bancs de pierre. La patronne est maîtresse Berthe Cuivrière, une ancienne fondeuse aux avant-bras brûlés, qui juge les gens à leurs mains. À l'angle du nord-ouest de la grande salle, le passage sombre le long du mur de l'ouest : le couloir des chambres, et l'escalier qui monte à l'étage, cinq chambres et sept lits de plus.",
+ "zones": {
+  "porte du Creuset": [
+   7,
+   12
+  ],
+  "rue des fondeurs": [
+   8,
+   14
+  ],
+  "grande salle": [
+   11,
+   8
+  ],
+  "foyer": [
+   10,
+   9
+  ],
+  "derrière le comptoir de cuivre": [
+   15,
+   9
+  ],
+  "cuisine": [
+   19,
+   9
+  ],
+  "étuve": [
+   20,
+   4
+  ],
+  "première chambre": [
+   5,
+   3
+  ],
+  "deuxième chambre": [
+   10,
+   3
+  ]
+ },
+ "grille": [
+  "########################",
+  "#oooo.o#o.oooo#o..~~...#",
+  "#oooo.o#...oo.#o..~~..o#",
+  "#oooo.o#o..oo.#o..~~..o#",
+  "#......#o.....#.......o#",
+  "####.######.###.########",
+  "#.ooo.ooo.....o.#oooooo#",
+  "#.ooo.ooo.....o.#.oo..o#",
+  "#......ooo....o.......o#",
+  "#......ooo....o.#.....o#",
+  "#......ooo....o.#o..o###",
+  "#.ooo......oo.o.#o..o###",
+  "#.ooo......oo.o.#oooo###",
+  "#######..###############",
+  "........................",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "lits des chambres",
+   "cases": [
+    [
+     1,
+     1,
+     4,
+     3
+    ],
+    [
+     6,
+     1,
+     6,
+     3
+    ],
+    [
+     11,
+     1,
+     12,
+     3
+    ]
+   ],
+   "note": "des couvertures rouille : on y dort pour le repos long"
+  },
+  {
+   "nom": "coffre, tables de chevet et petite table",
+   "cases": [
+    [
+     8,
+     1,
+     8,
+     1
+    ],
+    [
+     10,
+     1,
+     10,
+     1
+    ],
+    [
+     13,
+     1,
+     13,
+     1
+    ],
+    [
+     8,
+     3,
+     8,
+     4
+    ]
+   ]
+  },
+  {
+   "nom": "banc de pierre de l'étuve",
+   "cases": [
+    [
+     15,
+     1,
+     15,
+     3
+    ],
+    [
+     22,
+     2,
+     22,
+     4
+    ]
+   ]
+  },
+  {
+   "nom": "bassin d'eau chaude",
+   "cases": [
+    [
+     18,
+     1,
+     19,
+     3
+    ]
+   ],
+   "note": "un mètre de fond, l'eau chaude des sources : on s'y lave, on s'y repose, on s'y noie si on y est tenu"
+  },
+  {
+   "nom": "tables et tabourets de la salle",
+   "cases": [
+    [
+     2,
+     6,
+     4,
+     7
+    ],
+    [
+     2,
+     11,
+     4,
+     12
+    ],
+    [
+     11,
+     11,
+     12,
+     12
+    ]
+   ],
+   "note": "chacune sa lampe de verre de couleur"
+  },
+  {
+   "nom": "grande hotte de cuivre",
+   "cases": [
+    [
+     6,
+     6,
+     8,
+     7
+    ]
+   ],
+   "note": "suspendue au-dessus du foyer : elle sonne comme une cloche si on la frappe"
+  },
+  {
+   "nom": "foyer rond",
+   "cases": [
+    [
+     7,
+     8,
+     9,
+     10
+    ]
+   ],
+   "note": "un feu de charbon de bois dans un cercle de pierres"
+  },
+  {
+   "nom": "comptoir couvert de cuivre",
+   "cases": [
+    [
+     14,
+     6,
+     14,
+     12
+    ]
+   ],
+   "note": "on saute par-dessus, on s'abrite derrière"
+  },
+  {
+   "nom": "étagères aux casseroles",
+   "cases": [
+    [
+     17,
+     6,
+     22,
+     6
+    ],
+    [
+     22,
+     7,
+     22,
+     9
+    ],
+    [
+     17,
+     10,
+     17,
+     12
+    ],
+    [
+     18,
+     12,
+     19,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "table de la cuisine",
+   "cases": [
+    [
+     18,
+     7,
+     19,
+     7
+    ]
+   ]
+  },
+  {
+   "nom": "four à pain en dôme",
+   "cases": [
+    [
+     20,
+     10,
+     22,
+     12
+    ]
+   ],
+   "note": "brûlant : qui y est poussé prend un dé six de dégâts de feu"
+  },
+  {
+   "nom": "murs de basalte noir",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     7,
+     1,
+     7,
+     1
+    ],
+    [
+     14,
+     1,
+     14,
+     1
+    ],
+    [
+     23,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     7,
+     2,
+     7,
+     2
+    ],
+    [
+     14,
+     2,
+     14,
+     2
+    ],
+    [
+     23,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     7,
+     3,
+     7,
+     3
+    ],
+    [
+     14,
+     3,
+     14,
+     3
+    ],
+    [
+     23,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     0,
+     4
+    ],
+    [
+     7,
+     4,
+     7,
+     4
+    ],
+    [
+     14,
+     4,
+     14,
+     4
+    ],
+    [
+     23,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     3,
+     5
+    ],
+    [
+     5,
+     5,
+     10,
+     5
+    ],
+    [
+     12,
+     5,
+     14,
+     5
+    ],
+    [
+     16,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     0,
+     6
+    ],
+    [
+     16,
+     6,
+     16,
+     6
+    ],
+    [
+     23,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     0,
+     7
+    ],
+    [
+     16,
+     7,
+     16,
+     7
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     0,
+     8
+    ],
+    [
+     23,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     0,
+     9
+    ],
+    [
+     16,
+     9,
+     16,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     0,
+     10
+    ],
+    [
+     16,
+     10,
+     16,
+     10
+    ],
+    [
+     21,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     0,
+     11
+    ],
+    [
+     16,
+     11,
+     16,
+     11
+    ],
+    [
+     21,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     0,
+     12
+    ],
+    [
+     16,
+     12,
+     16,
+     12
+    ],
+    [
+     21,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     6,
+     13
+    ],
+    [
+     9,
+     13,
+     23,
+     13
+    ]
+   ],
+   "note": "de gros blocs noirs ; sans toit sur l'image"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte du Creuset",
+   "genre": "porte",
+   "case": [
+    7,
+    13
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ]
+  },
+  {
+   "nom": "feu du foyer",
+   "genre": "feu",
+   "case": [
+    8,
+    9
+   ],
+   "peint": true
+  },
+  {
+   "nom": "feu du four",
+   "genre": "four",
+   "case": [
+    20,
+    11
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lampe de verre rouge",
+   "genre": "lanterne",
+   "case": [
+    3,
+    6
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lampe de verre vert",
+   "genre": "lanterne",
+   "case": [
+    3,
+    11
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lampe de verre ambré",
+   "genre": "lanterne",
+   "case": [
+    12,
+    11
+   ],
+   "peint": true
+  },
+  {
+   "nom": "premier lit de la première chambre",
+   "genre": "lit",
+   "case": [
+    1,
+    1
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "deuxième lit de la première chambre",
+   "genre": "lit",
+   "case": [
+    3,
+    1
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "troisième lit de la première chambre",
+   "genre": "lit",
+   "case": [
+    6,
+    1
+   ],
+   "taille": [
+    1,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "grand lit de la seconde chambre",
+   "genre": "lit",
+   "case": [
+    11,
+    1
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "note": "trois pièces d'argent la nuit, l'étuve comprise",
+   "peint": true
+  },
+  {
+   "nom": "coffre de la seconde chambre",
+   "genre": "coffre",
+   "case": [
+    8,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "bassin d'eau chaude",
+   "genre": "bassin",
+   "case": [
+    18,
+    1
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "comptoir de cuivre",
+   "genre": "table",
+   "case": [
+    14,
+    6
+   ],
+   "taille": [
+    1,
+    7
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table de l'ouest",
+   "genre": "table",
+   "case": [
+    2,
+    6
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table du sud-ouest",
+   "genre": "table",
+   "case": [
+    2,
+    11
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table du sud",
+   "genre": "table",
+   "case": [
+    11,
+    11
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table de la cuisine",
+   "genre": "table",
+   "case": [
+    18,
+    7
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "caisse de la recette",
+   "genre": "coffre",
+   "case": [
+    15,
+    10
+   ],
+   "etat": "verrouillé",
+   "note": "sous le comptoir : quatre-vingts pièces d'argent en jetons de cuivre de la ville, et une plaque de contrat gravée qu'un client n'a jamais rendue"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte du Creuset",
+   "en": "the Crucible's door",
+   "cases": [
+    [
+     7,
+     13
+    ],
+    [
+     8,
+     13
+    ]
+   ],
+   "vers": "marche_du_verre",
+   "sens": "sortir",
+   "moyen": "porte",
+   "arrivee": [
+    17,
+    3
+   ]
+  },
+  {
+   "nom": "couloir des chambres",
+   "en": "the passage to the rooms upstairs",
+   "cases": [
+    [
+     1,
+     6
+    ]
+   ],
+   "vers": "chambres_d_auberge",
+   "arrivee": [
+    18,
+    10
+   ],
+   "sens": "haut",
+   "moyen": "escalier",
+   "dans": "l'étage du Creuset"
+  }
+ ]
+}

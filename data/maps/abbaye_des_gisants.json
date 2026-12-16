@@ -1,0 +1,901 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_abbaye_des_gisants.jpg",
+ "sombre": true,
+ "arrivee": "porterie",
+ "description": "L'Abbaye des Gisants, sur son rocher au-dessus de la Vieille-Chasse, vue de haut sans ses toits, au crépuscule, quelques chandelles allumées : une abbaye à moitié en ruine ; au milieu, le cloître, une galerie de dalles usées autour d'un petit jardin d'herbe folle et de trois carrés de potager, le puits rond au centre ; au nord, l'abbatiale, une longue nef dallée, deux rangs de bancs, l'autel sur son estrade à l'est, et son angle nord-ouest effondré, un tas de pierres et de voûtes tombées ; une large porte la relie à la galerie du nord ; au nord-est, la tour carrée sans cloche, où l'on entre par une brèche du mur, et dans son sol, sous une grille de fer, le haut de l'escalier de la crypte ; l'angle nord-est de la galerie s'est effondré en éboulis ; à l'ouest, la bibliothèque, ses rayonnages et ses coffres à livres, et le scriptorium, ses pupitres et le grand livre ouvert sur son lutrin ; à l'est, la salle du chapitre et ses bancs de pierre, et la cellule nue du prieur, une dalle de pierre pour lit ; au sud, le réfectoire et sa longue table, un tonneau dans le coin, la salle des hôtes et ses six paillasses, et entre les deux, le passage voûté de la porterie, ouvert au sud ; du lierre et des herbes sur les vieux murs.",
+ "zones": {
+  "porterie": [
+   11,
+   14
+  ],
+  "voûte de la porterie": [
+   12,
+   12
+  ],
+  "galerie du sud": [
+   12,
+   10
+  ],
+  "galerie de l'ouest": [
+   6,
+   8
+  ],
+  "galerie du nord": [
+   12,
+   5
+  ],
+  "galerie de l'est": [
+   17,
+   9
+  ],
+  "jardin du cloître": [
+   13,
+   6
+  ],
+  "puits du cloître": [
+   13,
+   8
+  ],
+  "abbatiale": [
+   8,
+   2
+  ],
+  "autel de l'abbatiale": [
+   13,
+   2
+  ],
+  "tour sans cloche": [
+   18,
+   2
+  ],
+  "bibliothèque": [
+   3,
+   6
+  ],
+  "scriptorium": [
+   4,
+   10
+  ],
+  "salle du chapitre": [
+   20,
+   6
+  ],
+  "cellule du prieur": [
+   19,
+   10
+  ],
+  "réfectoire": [
+   5,
+   12
+  ],
+  "salle des hôtes": [
+   18,
+   13
+  ]
+ },
+ "grille": [
+  "########################",
+  "#oooooooooooo.oo#..ooo##",
+  "#oooo.........oo#..ooo##",
+  "#oooooooooooo.oo#..ooo##",
+  "#########..######o######",
+  "#oooo#.........ooo#oooo#",
+  "#o......oo.....ooo....o#",
+  "#oooo#..oo.oo..ooo#oooo#",
+  "######.....oo.....######",
+  "#.ooo...oo....oo....ooo#",
+  "#ooo.#............#....#",
+  "#######.###..####.######",
+  "#o........#..#.........#",
+  "#.ooooooo.#..#.........#",
+  "#........o#..#.........#",
+  "###########..###########"
+ ],
+ "decor": [
+  {
+   "nom": "angle effondré de l'abbatiale",
+   "cases": [
+    [
+     1,
+     1,
+     4,
+     3
+    ]
+   ],
+   "note": "des pierres et des nervures de voûte tombées : terrain difficile, abri"
+  },
+  {
+   "nom": "bancs de l'abbatiale",
+   "cases": [
+    [
+     5,
+     1,
+     12,
+     1
+    ],
+    [
+     5,
+     3,
+     12,
+     3
+    ]
+   ],
+   "note": "on les enjambe ; abri bas"
+  },
+  {
+   "nom": "autel de l'abbatiale",
+   "cases": [
+    [
+     14,
+     1,
+     15,
+     3
+    ]
+   ],
+   "note": "sur son estrade, une pierre nue, deux cierges"
+  },
+  {
+   "nom": "escalier de la crypte",
+   "cases": [
+    [
+     19,
+     1,
+     21,
+     3
+    ]
+   ],
+   "note": "il descend sous la tour, vers la chapelle basse, puis plus bas vers la Porte des Rois ; une grille de fer le ferme"
+  },
+  {
+   "nom": "brèche de la tour",
+   "cases": [
+    [
+     17,
+     4,
+     17,
+     4
+    ]
+   ],
+   "note": "un pan du mur tombé : on enjambe les pierres pour entrer dans la tour"
+  },
+  {
+   "nom": "éboulis de la galerie",
+   "cases": [
+    [
+     15,
+     5,
+     17,
+     7
+    ]
+   ],
+   "note": "la voûte de la galerie est tombée : terrain difficile, abri"
+  },
+  {
+   "nom": "rayonnages de la bibliothèque",
+   "cases": [
+    [
+     2,
+     5,
+     4,
+     5
+    ],
+    [
+     1,
+     5,
+     1,
+     7
+    ],
+    [
+     2,
+     7,
+     4,
+     7
+    ]
+   ],
+   "note": "les catalogues des archives, des pages coupées au couteau ; au pied du rayonnage, une dalle qui se soulève"
+  },
+  {
+   "nom": "pupitres du scriptorium",
+   "cases": [
+    [
+     2,
+     9,
+     4,
+     9
+    ],
+    [
+     1,
+     10,
+     3,
+     10
+    ]
+   ],
+   "note": "des pupitres de copiste, et le grand livre, la chronique de l'abbaye, sur son lutrin"
+  },
+  {
+   "nom": "bancs de pierre du chapitre",
+   "cases": [
+    [
+     19,
+     5,
+     22,
+     5
+    ],
+    [
+     19,
+     7,
+     22,
+     7
+    ],
+    [
+     22,
+     6,
+     22,
+     6
+    ]
+   ],
+   "note": "l'un est un banc-coffre ; au bout, un lutrin"
+  },
+  {
+   "nom": "dalle du prieur",
+   "cases": [
+    [
+     20,
+     9,
+     22,
+     9
+    ]
+   ],
+   "note": "une dalle de pierre pour lit, un coussin de pierre ; elle se soulève"
+  },
+  {
+   "nom": "carrés du potager",
+   "cases": [
+    [
+     8,
+     6,
+     9,
+     7
+    ],
+    [
+     8,
+     9,
+     9,
+     9
+    ],
+    [
+     14,
+     9,
+     15,
+     9
+    ]
+   ],
+   "note": "les choux et les poireaux de frère Josse : on s'y cache à plat ventre"
+  },
+  {
+   "nom": "puits du cloître",
+   "cases": [
+    [
+     11,
+     7,
+     12,
+     8
+    ]
+   ],
+   "note": "une margelle ronde ; les deux abbés-chevaliers sont enterrés dessous"
+  },
+  {
+   "nom": "table du réfectoire",
+   "cases": [
+    [
+     2,
+     13,
+     8,
+     13
+    ]
+   ],
+   "note": "longue, entre deux bancs"
+  },
+  {
+   "nom": "tonneaux du réfectoire",
+   "cases": [
+    [
+     1,
+     12,
+     1,
+     12
+    ],
+    [
+     9,
+     14,
+     9,
+     14
+    ]
+   ],
+   "note": "l'un est plein d'huile de lampe"
+  },
+  {
+   "nom": "murs de l'abbaye",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     16,
+     1,
+     16,
+     1
+    ],
+    [
+     22,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     16,
+     2,
+     16,
+     2
+    ],
+    [
+     22,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     16,
+     3,
+     16,
+     3
+    ],
+    [
+     22,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     8,
+     4
+    ],
+    [
+     11,
+     4,
+     16,
+     4
+    ],
+    [
+     18,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     0,
+     5
+    ],
+    [
+     5,
+     5,
+     5,
+     5
+    ],
+    [
+     18,
+     5,
+     18,
+     5
+    ],
+    [
+     23,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     0,
+     6
+    ],
+    [
+     23,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     0,
+     7
+    ],
+    [
+     5,
+     7,
+     5,
+     7
+    ],
+    [
+     18,
+     7,
+     18,
+     7
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     5,
+     8
+    ],
+    [
+     18,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     0,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     0,
+     10
+    ],
+    [
+     5,
+     10,
+     5,
+     10
+    ],
+    [
+     18,
+     10,
+     18,
+     10
+    ],
+    [
+     23,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     6,
+     11
+    ],
+    [
+     8,
+     11,
+     10,
+     11
+    ],
+    [
+     13,
+     11,
+     16,
+     11
+    ],
+    [
+     18,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     0,
+     12
+    ],
+    [
+     10,
+     12,
+     10,
+     12
+    ],
+    [
+     13,
+     12,
+     13,
+     12
+    ],
+    [
+     23,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     0,
+     13
+    ],
+    [
+     10,
+     13,
+     10,
+     13
+    ],
+    [
+     13,
+     13,
+     13,
+     13
+    ],
+    [
+     23,
+     13,
+     23,
+     13
+    ],
+    [
+     0,
+     14,
+     0,
+     14
+    ],
+    [
+     10,
+     14,
+     10,
+     14
+    ],
+    [
+     13,
+     14,
+     13,
+     14
+    ],
+    [
+     23,
+     14,
+     23,
+     14
+    ],
+    [
+     0,
+     15,
+     10,
+     15
+    ],
+    [
+     13,
+     15,
+     23,
+     15
+    ]
+   ],
+   "note": "de la vieille pierre grise, du lierre ; sans toit sur l'image ; au pied du mur de l'ouest, hors de la carte, le petit cimetière des moines"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "grille de la crypte",
+   "genre": "trappe",
+   "case": [
+    19,
+    2
+   ],
+   "etat": "verrouillée",
+   "taille": [
+    2,
+    2
+   ],
+   "note": "une grille de fer couchée sur le haut de l'escalier ; la clé pend à la ceinture de Dom Ancelin ; serrure difficulté 15 ; ses gonds sont huilés de frais, de la cire sur les marches"
+  },
+  {
+   "nom": "cierge du puits, ouest",
+   "genre": "lanterne",
+   "case": [
+    10,
+    8
+   ]
+  },
+  {
+   "nom": "cierge du puits, est",
+   "genre": "lanterne",
+   "case": [
+    13,
+    7
+   ]
+  },
+  {
+   "nom": "cierges de l'autel",
+   "genre": "lanterne",
+   "case": [
+    13,
+    3
+   ]
+  },
+  {
+   "nom": "lanterne de la porterie",
+   "genre": "lanterne",
+   "case": [
+    12,
+    14
+   ]
+  },
+  {
+   "nom": "chandelles du scriptorium",
+   "genre": "lanterne",
+   "case": [
+    4,
+    10
+   ]
+  },
+  {
+   "nom": "grand livre",
+   "genre": "livre",
+   "case": [
+    3,
+    10
+   ],
+   "etat": "ouvert",
+   "note": "la chronique de l'abbaye ; sa première règle : « le silence de la cloche d'en bas » ; le vrai testament dort dans sa reliure",
+   "peint": true
+  },
+  {
+   "nom": "porte du scriptorium",
+   "genre": "porte",
+   "case": [
+    5,
+    9
+   ],
+   "etat": "verrouillée",
+   "note": "serrure difficulté 13"
+  },
+  {
+   "nom": "porte de la cellule du prieur",
+   "genre": "porte",
+   "case": [
+    18,
+    9
+   ],
+   "etat": "verrouillée",
+   "note": "serrure difficulté 15, ou la clé à la ceinture de Dom Ancelin"
+  },
+  {
+   "nom": "coffret du prieur",
+   "genre": "coffre",
+   "case": [
+    21,
+    10
+   ],
+   "etat": "verrouillé",
+   "note": "sous la dalle : les lettres au griffon de cire verte et la note sur le Sceau",
+   "cache": true
+  },
+  {
+   "nom": "banc-coffre du chapitre",
+   "genre": "coffre",
+   "case": [
+    20,
+    7
+   ],
+   "note": "loquet caché (Investigation difficulté 13) : douze masques de plomb au visage endormi, des cordons et leurs petits gisants de plomb",
+   "peint": true
+  },
+  {
+   "nom": "coffre du trésor",
+   "genre": "coffre",
+   "case": [
+    3,
+    6
+   ],
+   "note": "sous une dalle, au pied du rayonnage : le trésor des vrais frères",
+   "cache": true
+  },
+  {
+   "nom": "tonneau d'huile",
+   "genre": "tonneau",
+   "case": [
+    1,
+    12
+   ],
+   "note": "plein d'huile de lampe (Perception difficulté 12 : ça sent l'huile) ; renversé et allumé, deux cases de feu",
+   "peint": true
+  },
+  {
+   "nom": "armure de la galerie du nord",
+   "genre": "statue",
+   "case": [
+    13,
+    5
+   ],
+   "note": "une vieille armure de chevalier du Rocher, debout ; la nuit, la confrérie la fait marcher : pose son pion et retire la statue"
+  },
+  {
+   "nom": "armure de la galerie de l'ouest",
+   "genre": "statue",
+   "case": [
+    6,
+    7
+   ],
+   "note": "même armure, même usage"
+  },
+  {
+   "nom": "armure de la galerie de l'est",
+   "genre": "statue",
+   "case": [
+    17,
+    10
+   ],
+   "note": "même armure, même usage"
+  },
+  {
+   "nom": "paillasse des hôtes 1",
+   "genre": "paillasse",
+   "case": [
+    16,
+    12
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "paillasse des hôtes 2",
+   "genre": "paillasse",
+   "case": [
+    18,
+    12
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "paillasse des hôtes 3",
+   "genre": "paillasse",
+   "case": [
+    21,
+    12
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "paillasse des hôtes 4",
+   "genre": "paillasse",
+   "case": [
+    16,
+    14
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "paillasse des hôtes 5",
+   "genre": "paillasse",
+   "case": [
+    18,
+    14
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "paillasse des hôtes 6",
+   "genre": "paillasse",
+   "case": [
+    21,
+    14
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porterie",
+   "en": "the gatehouse",
+   "cases": [
+    [
+     11,
+     15
+    ],
+    [
+     12,
+     15
+    ]
+   ],
+   "vers": "@retour",
+   "sens": "sortir",
+   "moyen": "porte"
+  },
+  {
+   "nom": "escalier de la crypte",
+   "en": "the crypt stair",
+   "cases": [
+    [
+     19,
+     2
+    ],
+    [
+     20,
+     2
+    ],
+    [
+     19,
+     3
+    ],
+    [
+     20,
+     3
+    ]
+   ],
+   "vers": "chapelle_basse_des_gisants",
+   "arrivee": [
+    14,
+    11
+   ],
+   "sens": "bas",
+   "moyen": "escalier"
+  }
+ ]
+}

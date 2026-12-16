@@ -291,5 +291,43 @@
    "peint": true,
    "note": "peint sur la carte"
   }
+ ],
+ "liens": [
+  {
+   "nom": "porte de l'échoppe",
+   "en": "the shop door",
+   "cases": [
+    [
+     10,
+     1
+    ]
+   ],
+   "vers": "echoppe",
+   "arrivee": [
+    7,
+    11
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "l'échoppe de la place"
+  },
+  {
+   "nom": "porte de la Maison des Clés",
+   "en": "the door of the House of Keys",
+   "cases": [
+    [
+     13,
+     1
+    ]
+   ],
+   "vers": "maison_des_cles",
+   "arrivee": [
+    12,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la Maison des Clés"
+  }
  ]
 }

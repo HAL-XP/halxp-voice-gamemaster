@@ -41,9 +41,9 @@ Threads for what follows: Nielle's **ledger** ("one vial of sap, for the lady of
 
 ## Places (identifiers for `lieu`)
 
-`taverne`, `ferme_avalee`, `chene_qui_dort`, `antre_de_la_ronce`
+`pavillon_du_cerf_blanc`, `ferme_avalee`, `chene_qui_dort`, `antre_de_la_ronce`
 
-The `taverne` is **the great hall of the White Stag Lodge**, as in "The Hunt of the White Stag": antlers over the fireplace, horns on the beams, hounds by the fire. The landlady's armchair is Mahaut's. Do not say the map's name. At the start of scene 1, write `[CARTE] {"objets": [{"nom": "caisse de harengs", "retire": true}, {"nom": "table des pêcheurs", "retire": true}, {"nom": "tabouret des pêcheurs", "retire": true}, {"nom": "tonnelet de rhum", "retire": true}]}`.
+The `pavillon_du_cerf_blanc` is the one from "The Hunt of the White Stag": the white antlers over the fireplace, the horns on the walls, the long table, Mahaut's red-cushioned armchair, the green chest of the Order; the kennel is empty, the pack is out.
 
 The `ferme_avalee` is **the Charbonniers' farm**, at the edge of Broadclearing. The oak between the barn and the house grew in one night; the charcoal kilns are still smoking south of the lane. The family is upstairs in the leaning house; the fallen door hides the collapsed cellar. Do not say the map's name.
 
@@ -61,7 +61,7 @@ On the way back, the White Stag leads the party to the King Oak in the night (`[
 
 ## Scene 1 — The White Stag Lodge (15 minutes)
 
-Place `taverne`, ambiance `taverne`, music `foret_theme`.
+Place `pavillon_du_cerf_blanc`, ambiance `taverne`, music `foret_theme`.
 
 Leaving Highwall takes three sentences. Ortense, at the bedside of the queen with the frozen brow: "She will hold on, she is stubborn. But not all winter. A given leaf, mind. Not a picked one." The prince wanted to come; the Seneschal counted the reasons to stay on his fingers; Aymeric said "I am the prince, after all," then obeyed, and entrusted the party with a folded letter for Feuillane, in his own hand.
 
@@ -133,7 +133,9 @@ Night falls as you follow the roots. A hollow closed in by black brambles, a sin
 
 **Mother Thorn**, if she lives, waits under the black pool and comes out at the first blow, humming. If she recognises someone from the Hunt: "You!" If she is dead, Nielle wears her bracelet of black thorns and says, very softly: "My little sister. Did you know her?"
 
-**The fight.** When the party refuses or strikes, Nielle puts away her knitting. Mother Nielle (stat block "Night Hag"), her **nightmare** (stat block "Nightmare") bursting out of the brambles in a shower of sparks, and either **Mother Thorn** (stat block "Green Hag"), or two **worgs** (stat block "Worg") and three **wolves** (stat block "Wolf") with eyes full of thorns. A Medium fight.
+**The fight.** When the party refuses or strikes, Nielle puts away her knitting. Mother Nielle (stat block "Night Hag"), her **nightmare** (stat block "Nightmare") bursting out of the brambles in a shower of sparks, and either **Mother Thorn** (stat block "Green Hag"), or two **worgs** (stat block "Worg") with eyes full of thorns and Nielle's two **spinners**, **giant spiders** (stat block "Giant Spider", token type « araignee geante ») as big as calves, who spin her wool of dreams in the offering trees (zone "arbres aux offrandes"). A Medium fight.
+
+- **The spinners** (stat block "Giant Spider"). They stay in the offering trees, head down, and walk along the underside of the branches without a check. Tactics: they throw their web (recharge 5-6, Dexterity DC 13, or Restrained until the web is destroyed: AC 10, 5 hit points, vulnerable to fire) at whoever runs for the cauldron, then come down to bite a Restrained target (the bite is poisonous). The nightmare's fire sets their webs alight: a burning web lets its prisoner go. When Nielle flees, they climb back into the dark and do not follow her. Killing the spinners does not give the dreams back; the hut's balls of yarn do. If Mother Thorn is there, the spinners are not: they cannot stand her voice.
 
 - **The cauldron, the objective.** While it boils, each round a black bramble bursts up under a character of Nielle's choice (Dexterity DC 13, or Restrained; an action and Strength DC 13 to break free). To stop it: **overturn** it (Athletics DC 15, an action) or **put it out** with clear water (a whole waterskin, a spell that creates water; the black pool's water makes it boil harder). `[CARTE] {"objets": [{"nom": "chaudron de Mère Épine", "etat": "éteint"}]}`. The roots give a shrill cry and shrivel underground toward the south-east; every bramble in the den withers.
 - **Nielle** strikes from afar with her magic missiles, casts her phantasmal killer at most twice on the strongest, and claws whoever comes near the cauldron. **The nightmare** charges; its hooves set the dead leaves alight. **Mother Thorn** fights invisible, imitates voices ("This way, my pointers!") and tries to carry off the fawn.
@@ -172,13 +174,13 @@ Hook for what follows: the next day, the queen sends for **Perrine Vélin**, the
 
 ## Difficulty scaling
 
-Go by the highest level on the character sheets and the number of characters present. Benchmarks for four characters: level 5, Easy fight 2,000 XP, Medium 3,000, Hard 4,400; level 6, Easy 2,400, Medium 4,000, Hard 5,600. An awakened shrub is worth 10, a wolf 50, a worg 100, a swarm of insects 100, an awakened tree 450, an owlbear 700, the nightmare 700, Mother Thorn 700, Mother Nielle 1,800. As written, the farm comes to 1,860 XP (Easy); the den to 3,200 with Mother Thorn, 2,850 with the worgs and wolves (Medium).
+Go by the highest level on the character sheets and the number of characters present. Benchmarks for four characters: level 5, Easy fight 2,000 XP, Medium 3,000, Hard 4,400; level 6, Easy 2,400, Medium 4,000, Hard 5,600. An awakened shrub is worth 10, a wolf 50, a worg 100, a giant spider 200, a swarm of insects 100, an awakened tree 450, an owlbear 700, the nightmare 700, Mother Thorn 700, Mother Nielle 1,800. As written, the farm comes to 1,860 XP (Easy); the den to 3,200 with Mother Thorn, 3,100 with the worgs and the spinners (Medium).
 
 - **Level 5**: as written.
 - **Level 6**: at the farm, a third awakened tree (2,310). At the den, an owlbear with thorny eyes comes out of the eastern thickets on the second round (3,900 with Mother Thorn, 3,550 without); the cauldron's brambles call for DC 14.
 - **Three characters**: at the farm, a single awakened tree, no swarms; the house holds until the eighth round. At the den, Nielle, her nightmare and three wolves; Nielle flees as soon as she has lost a third of her hit points.
 - **Two characters**: at the farm, the owlbear and three shrubs, and the trees wait to be soothed without striking. At the den, Nielle and her nightmare alone, and the White Stag comes of his own accord on the second round.
-- **Five characters**: one more awakened tree at the farm; one more worg and two more wolves at the den.
+- **Five characters**: one more awakened tree at the farm; one more worg and one more spinner at the den.
 - If the fight goes badly through bad luck: at the farm, Granny Cinder sings an old charcoal burners' song and the trees stop to listen; at the den, three long horn blasts in the night, and Mahaut arrives with two huntsmen (stat block "Scout"), or the fawn escapes on its own and its cry brings the Stag.
 
 ## When a spell skips a scene

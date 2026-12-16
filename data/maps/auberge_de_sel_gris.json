@@ -1,0 +1,820 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_auberge_de_sel_gris.jpg",
+ "sombre": true,
+ "arrivee": "porte de l'auberge",
+ "description": "Le Héron Salé, l'auberge sur pilotis de Sel-Gris, vue de haut sans son toit, la nuit, à la lueur des lanternes : des murs de rondins gris, des planchers de planches grises qui craquent. Au sud, un large ponton de planches au-dessus de l'eau noire des marais, et une passerelle étroite qui descend vers la foire. Dedans, la salle commune : au milieu un foyer carré de pierres plates, le long du nord un comptoir de vieilles barriques et de planches, des tonneaux, des anguilles et des herbes séchées pendues à une poutre, deux tables à bancs, un séchoir à poissons contre le mur de l'ouest. À l'ouest, la réserve à sel, des sacs blancs et des barriques de saumure, qui ouvre sur la salle ; derrière un madrier bas, au nord-ouest, la cuisine, son four de terre, ses poissons vidés, et une trappe ouverte dans le plancher sur l'eau noire, où l'on pêche l'anguille sans sortir. À l'est, trois chambres l'une sous l'autre, chacune son lit à couverture grise, deux lits dans la dernière. La patronne est la vieille Margot Lessel, ancienne saunière, qui sale tout, même la soupe. À l'angle du nord-est de la salle, sous la lanterne, derrière le comptoir : le couloir des chambres, et l'escalier qui monte à l'étage, cinq chambres et sept lits de plus.",
+ "zones": {
+  "porte de l'auberge": [
+   11,
+   11
+  ],
+  "ponton": [
+   12,
+   13
+  ],
+  "passerelle": [
+   11,
+   15
+  ],
+  "salle commune": [
+   10,
+   8
+  ],
+  "foyer": [
+   10,
+   5
+  ],
+  "comptoir": [
+   12,
+   4
+  ],
+  "cuisine": [
+   4,
+   3
+  ],
+  "trappe à pêche": [
+   5,
+   4
+  ],
+  "réserve à sel": [
+   4,
+   8
+  ],
+  "première chambre": [
+   19,
+   2
+  ],
+  "deuxième chambre": [
+   19,
+   6
+  ],
+  "troisième chambre": [
+   19,
+   10
+  ]
+ },
+ "grille": [
+  "########################",
+  "#ooooo#ooooooooo.#..oo.#",
+  "#ooo..#ooooooooo.#..oo.#",
+  "#.o...#.ooooooo.......o#",
+  "#.o~~.#.oo.......#######",
+  "#ooooo#o...oo....#..oo.#",
+  "#ooooo#o...oo.......oo.#",
+  "#ooo..#..........#....o#",
+  "#ooo.............#######",
+  "#.o...#.oo...oo..#..oo.#",
+  "#ooooo#.oo...oo.......o#",
+  "#ooooo#o........o#o.oo.#",
+  "###########..###########",
+  "~......................~",
+  "~~~~~~~~~~~..~~~~~~~~~~~",
+  "~~~~~~~~~~~..~~~~~~~~~~~"
+ ],
+ "decor": [
+  {
+   "nom": "four de terre et table aux poissons",
+   "cases": [
+    [
+     1,
+     1,
+     5,
+     1
+    ],
+    [
+     1,
+     2,
+     3,
+     2
+    ]
+   ],
+   "note": "un four de terre crue, son feu ; la table des poissons vidés"
+  },
+  {
+   "nom": "planche à anguilles",
+   "cases": [
+    [
+     2,
+     3,
+     2,
+     4
+    ]
+   ]
+  },
+  {
+   "nom": "trappe à pêche, ouverte sur l'eau",
+   "cases": [
+    [
+     3,
+     4,
+     4,
+     4
+    ]
+   ],
+   "note": "un trou carré dans le plancher : dessous, l'eau noire, deux mètres plus bas ; qui y tombe nage"
+  },
+  {
+   "nom": "madrier bas entre la cuisine et la réserve",
+   "cases": [
+    [
+     1,
+     5,
+     5,
+     5
+    ]
+   ],
+   "note": "un gros rondin couché, à hauteur de genou : on l'enjambe (terrain difficile)"
+  },
+  {
+   "nom": "sacs de sel et barriques de saumure",
+   "cases": [
+    [
+     1,
+     6,
+     5,
+     6
+    ],
+    [
+     1,
+     7,
+     3,
+     8
+    ],
+    [
+     2,
+     9,
+     2,
+     9
+    ],
+    [
+     1,
+     10,
+     5,
+     11
+    ]
+   ],
+   "note": "on se cache derrière ; une barrique de saumure renversée rend le plancher glissant"
+  },
+  {
+   "nom": "barriques et étagères du nord",
+   "cases": [
+    [
+     7,
+     1,
+     15,
+     2
+    ]
+   ],
+   "note": "des barriques de sel fin et de bière d'orge, des herbes, des anguilles fumées pendues"
+  },
+  {
+   "nom": "comptoir de barriques et de planches",
+   "cases": [
+    [
+     8,
+     3,
+     14,
+     3
+    ],
+    [
+     8,
+     4,
+     9,
+     4
+    ]
+   ],
+   "note": "on saute par-dessus"
+  },
+  {
+   "nom": "séchoir à poissons",
+   "cases": [
+    [
+     7,
+     5,
+     7,
+     6
+    ]
+   ]
+  },
+  {
+   "nom": "foyer carré de pierres plates",
+   "cases": [
+    [
+     11,
+     5,
+     12,
+     6
+    ]
+   ],
+   "note": "un feu de tourbe au milieu de la salle"
+  },
+  {
+   "nom": "tables à bancs",
+   "cases": [
+    [
+     8,
+     9,
+     9,
+     10
+    ],
+    [
+     13,
+     9,
+     14,
+     10
+    ]
+   ],
+   "note": "on monte dessus"
+  },
+  {
+   "nom": "pot et tonnelet",
+   "cases": [
+    [
+     7,
+     11,
+     7,
+     11
+    ],
+    [
+     16,
+     11,
+     16,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "lits des chambres",
+   "cases": [
+    [
+     20,
+     1,
+     21,
+     2
+    ],
+    [
+     20,
+     5,
+     21,
+     6
+    ],
+    [
+     20,
+     9,
+     21,
+     9
+    ],
+    [
+     20,
+     11,
+     21,
+     11
+    ]
+   ],
+   "note": "des couvertures grises de laine : on y dort pour le repos long"
+  },
+  {
+   "nom": "tables de chevet et caisse",
+   "cases": [
+    [
+     22,
+     3,
+     22,
+     3
+    ],
+    [
+     22,
+     7,
+     22,
+     7
+    ],
+    [
+     22,
+     10,
+     22,
+     10
+    ],
+    [
+     18,
+     11,
+     18,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "eau noire des marais",
+   "cases": [
+    [
+     0,
+     13,
+     0,
+     15
+    ],
+    [
+     23,
+     13,
+     23,
+     15
+    ],
+    [
+     1,
+     14,
+     10,
+     15
+    ],
+    [
+     13,
+     14,
+     22,
+     15
+    ]
+   ],
+   "note": "deux mètres de fond, de la vase : on y nage ; remonter sur le ponton demande Athlétisme difficulté 10"
+  },
+  {
+   "nom": "murs de rondins",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     6,
+     1,
+     6,
+     1
+    ],
+    [
+     17,
+     1,
+     17,
+     1
+    ],
+    [
+     23,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     6,
+     2,
+     6,
+     2
+    ],
+    [
+     17,
+     2,
+     17,
+     2
+    ],
+    [
+     23,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     6,
+     3,
+     6,
+     3
+    ],
+    [
+     23,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     0,
+     4
+    ],
+    [
+     6,
+     4,
+     6,
+     4
+    ],
+    [
+     17,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     0,
+     5
+    ],
+    [
+     6,
+     5,
+     6,
+     5
+    ],
+    [
+     17,
+     5,
+     17,
+     5
+    ],
+    [
+     23,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     0,
+     6
+    ],
+    [
+     6,
+     6,
+     6,
+     6
+    ],
+    [
+     23,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     0,
+     7
+    ],
+    [
+     6,
+     7,
+     6,
+     7
+    ],
+    [
+     17,
+     7,
+     17,
+     7
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     0,
+     8
+    ],
+    [
+     17,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     0,
+     9
+    ],
+    [
+     6,
+     9,
+     6,
+     9
+    ],
+    [
+     17,
+     9,
+     17,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     0,
+     10
+    ],
+    [
+     6,
+     10,
+     6,
+     10
+    ],
+    [
+     23,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     0,
+     11
+    ],
+    [
+     6,
+     11,
+     6,
+     11
+    ],
+    [
+     17,
+     11,
+     17,
+     11
+    ],
+    [
+     23,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     10,
+     12
+    ],
+    [
+     13,
+     12,
+     23,
+     12
+    ]
+   ],
+   "note": "des rondins gris, épais ; sans toit sur l'image"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de l'auberge",
+   "genre": "porte",
+   "case": [
+    11,
+    12
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ]
+  },
+  {
+   "nom": "feu du foyer",
+   "genre": "feu",
+   "case": [
+    11,
+    5
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "feu du four de terre",
+   "genre": "feu",
+   "case": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "trappe à pêche",
+   "genre": "trappe",
+   "case": [
+    3,
+    4
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "on y pêche l'anguille ; un homme mince s'y glisse, et nage jusqu'aux pilotis"
+  },
+  {
+   "nom": "lanterne du comptoir",
+   "genre": "lanterne",
+   "case": [
+    16,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lit de la première chambre",
+   "genre": "lit",
+   "case": [
+    20,
+    1
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "note": "une pièce d'argent la nuit ; les draps sentent le sel",
+   "peint": true
+  },
+  {
+   "nom": "lit de la deuxième chambre",
+   "genre": "lit",
+   "case": [
+    20,
+    5
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "premier lit de la troisième chambre",
+   "genre": "lit",
+   "case": [
+    20,
+    9
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "second lit de la troisième chambre",
+   "genre": "lit",
+   "case": [
+    20,
+    11
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "comptoir de barriques",
+   "genre": "table",
+   "case": [
+    8,
+    3
+   ],
+   "taille": [
+    7,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table à bancs de l'ouest",
+   "genre": "table",
+   "case": [
+    8,
+    9
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table à bancs de l'est",
+   "genre": "table",
+   "case": [
+    13,
+    9
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "sacs de sel",
+   "genre": "sac",
+   "case": [
+    1,
+    7
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "note": "du sel gris des marais, cinquante livres le sac",
+   "peint": true
+  },
+  {
+   "nom": "barriques de saumure",
+   "genre": "tonneau",
+   "case": [
+    1,
+    10
+   ],
+   "taille": [
+    5,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "caisse de la recette",
+   "genre": "coffre",
+   "case": [
+    14,
+    4
+   ],
+   "etat": "verrouillé",
+   "note": "sous le comptoir : une soixantaine de pièces d'argent, et des bons de sel des sauniers"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte de l'auberge",
+   "en": "the inn door",
+   "cases": [
+    [
+     11,
+     12
+    ],
+    [
+     12,
+     12
+    ]
+   ],
+   "vers": "foire_aux_sels",
+   "sens": "sortir",
+   "moyen": "porte",
+   "arrivee": [
+    2,
+    9
+   ]
+  },
+  {
+   "nom": "couloir des chambres",
+   "en": "the passage to the rooms upstairs",
+   "cases": [
+    [
+     16,
+     2
+    ]
+   ],
+   "vers": "chambres_d_auberge",
+   "arrivee": [
+    18,
+    10
+   ],
+   "sens": "haut",
+   "moyen": "escalier",
+   "dans": "l'étage du Héron Salé"
+  }
+ ]
+}

@@ -1,0 +1,880 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_auberge_de_port_lumineux.jpg",
+ "sombre": true,
+ "arrivee": "porte de l'auberge",
+ "description": "L'Ancre et la Lampe, l'auberge du port de Port-Lumineux, vue de haut sans son toit, la nuit, à la lueur de vingt lampes à huile de laiton : de grosses dalles grises, des murs de granit. Au sud, les dalles mouillées du quai et deux portes : celle de la salle à l'ouest, celle du couloir à l'est. Dans la grande salle, la cheminée dans le mur de l'ouest, cinq tables rondes, chacune sa lampe, un comptoir de bois de navire goudronné le long de l'est, et contre le mur du nord une vieille ancre rouillée couchée entre des filets et des flotteurs de verre vert : l'ancre du premier navire de la patronne. Au nord-est, la cuisine, son âtre, ses poissons sur la table, sa marmite. À l'est, un couloir de planches et trois chambres l'une sous l'autre, chacune son lit à couverture bleue et son coffre de marin, deux lits dans la dernière. La patronne est dame Armelle, veuve d'un capitaine, qui connaît tous les bateaux du port et tous ceux qui ne paient pas la taxe de l'huile. Au bout nord du couloir, au pied de la porte de la cuisine : le couloir des chambres, et l'escalier qui monte à l'étage, cinq chambres et sept lits de plus.",
+ "zones": {
+  "porte de l'auberge": [
+   4,
+   12
+  ],
+  "quai": [
+   6,
+   14
+  ],
+  "salle commune": [
+   6,
+   9
+  ],
+  "cheminée": [
+   3,
+   7
+  ],
+  "derrière le comptoir": [
+   13,
+   3
+  ],
+  "ancre": [
+   5,
+   3
+  ],
+  "cuisine": [
+   17,
+   3
+  ],
+  "couloir des chambres": [
+   15,
+   8
+  ],
+  "première chambre": [
+   19,
+   6
+  ],
+  "deuxième chambre": [
+   19,
+   9
+  ],
+  "troisième chambre": [
+   19,
+   11
+  ],
+  "porte du couloir, sur le quai": [
+   15,
+   12
+  ]
+ },
+ "grille": [
+  "########################",
+  "#...oooo.oooo.#ooo.o#o##",
+  "#...oooo...oo...ooo...o#",
+  "#..........oo.#.......o#",
+  "#..oo..oo..oo.#..#######",
+  "##.oo..oo..oo.#.#ooo.oo#",
+  "##o..oo....oo.#.......o#",
+  "##o..oo....ooo#.########",
+  "##..............#o...oo#",
+  "#..oo..oo.....#.......o#",
+  "#..oo..oo....o#.########",
+  "#oo.......oo.o#......oo#",
+  "#oo....oo.oo.o#.#.oo.oo#",
+  "####..#########.########",
+  "........................",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "ancre rouillée, filets et flotteurs",
+   "cases": [
+    [
+     4,
+     1,
+     7,
+     2
+    ],
+    [
+     9,
+     1,
+     10,
+     1
+    ]
+   ],
+   "note": "l'ancre est trop lourde pour quatre hommes ; elle fait un abri bas"
+  },
+  {
+   "nom": "cheminée de la salle",
+   "cases": [
+    [
+     1,
+     5,
+     1,
+     8
+    ],
+    [
+     2,
+     6,
+     2,
+     7
+    ]
+   ],
+   "note": "un feu de bois flotté qui brûle bleu par moments"
+  },
+  {
+   "nom": "comptoir de bois de navire",
+   "cases": [
+    [
+     11,
+     1,
+     12,
+     7
+    ],
+    [
+     13,
+     7,
+     13,
+     7
+    ]
+   ],
+   "note": "goudronné, épais ; on saute par-dessus, on s'abrite derrière"
+  },
+  {
+   "nom": "tables rondes et leurs lampes",
+   "cases": [
+    [
+     3,
+     4,
+     4,
+     5
+    ],
+    [
+     7,
+     4,
+     8,
+     5
+    ],
+    [
+     5,
+     6,
+     6,
+     7
+    ],
+    [
+     3,
+     9,
+     4,
+     10
+    ],
+    [
+     7,
+     9,
+     8,
+     10
+    ],
+    [
+     10,
+     11,
+     11,
+     12
+    ]
+   ],
+   "note": "on monte dessus, on les renverse pour s'abriter"
+  },
+  {
+   "nom": "bancs de la salle",
+   "cases": [
+    [
+     7,
+     12,
+     8,
+     12
+    ],
+    [
+     13,
+     10,
+     13,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "tonneau et flotteurs",
+   "cases": [
+    [
+     1,
+     11,
+     2,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "table aux poissons et étal de la cuisine",
+   "cases": [
+    [
+     15,
+     1,
+     17,
+     1
+    ],
+    [
+     16,
+     2,
+     18,
+     2
+    ]
+   ],
+   "note": "les sardines, les maquereaux et un congre du jour"
+  },
+  {
+   "nom": "marmite et âtre de la cuisine",
+   "cases": [
+    [
+     19,
+     1,
+     19,
+     1
+    ],
+    [
+     20,
+     1,
+     22,
+     1
+    ],
+    [
+     22,
+     2,
+     22,
+     3
+    ]
+   ],
+   "note": "une soupe de poisson qui sent jusqu'au quai"
+  },
+  {
+   "nom": "coffres de marin",
+   "cases": [
+    [
+     17,
+     5,
+     19,
+     5
+    ],
+    [
+     17,
+     8,
+     17,
+     8
+    ],
+    [
+     18,
+     12,
+     19,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "lits des chambres",
+   "cases": [
+    [
+     21,
+     5,
+     22,
+     5
+    ],
+    [
+     21,
+     8,
+     22,
+     8
+    ],
+    [
+     21,
+     11,
+     22,
+     12
+    ]
+   ],
+   "note": "des couvertures bleues : on y dort pour le repos long"
+  },
+  {
+   "nom": "tables de chevet",
+   "cases": [
+    [
+     22,
+     6,
+     22,
+     6
+    ],
+    [
+     22,
+     9,
+     22,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "murs de granit",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     14,
+     1,
+     14,
+     1
+    ],
+    [
+     20,
+     1,
+     20,
+     1
+    ],
+    [
+     22,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     23,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     14,
+     3,
+     14,
+     3
+    ],
+    [
+     23,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     0,
+     4
+    ],
+    [
+     14,
+     4,
+     14,
+     4
+    ],
+    [
+     17,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     1,
+     5
+    ],
+    [
+     14,
+     5,
+     14,
+     5
+    ],
+    [
+     16,
+     5,
+     16,
+     5
+    ],
+    [
+     23,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     1,
+     6
+    ],
+    [
+     14,
+     6,
+     14,
+     6
+    ],
+    [
+     23,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     1,
+     7
+    ],
+    [
+     14,
+     7,
+     14,
+     7
+    ],
+    [
+     16,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     1,
+     8
+    ],
+    [
+     16,
+     8,
+     16,
+     8
+    ],
+    [
+     23,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     0,
+     9
+    ],
+    [
+     14,
+     9,
+     14,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     0,
+     10
+    ],
+    [
+     14,
+     10,
+     14,
+     10
+    ],
+    [
+     16,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     0,
+     11
+    ],
+    [
+     14,
+     11,
+     14,
+     11
+    ],
+    [
+     23,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     0,
+     12
+    ],
+    [
+     14,
+     12,
+     14,
+     12
+    ],
+    [
+     16,
+     12,
+     16,
+     12
+    ],
+    [
+     23,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     3,
+     13
+    ],
+    [
+     6,
+     13,
+     14,
+     13
+    ],
+    [
+     16,
+     13,
+     23,
+     13
+    ]
+   ],
+   "note": "du granit gris et des cloisons de pierre ; sans toit sur l'image"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de l'auberge",
+   "genre": "porte",
+   "case": [
+    4,
+    13
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "ouverte jusqu'au dernier client"
+  },
+  {
+   "nom": "porte du couloir",
+   "genre": "porte",
+   "case": [
+    15,
+    13
+   ],
+   "note": "donne sur le quai ; Armelle la barre la nuit"
+  },
+  {
+   "nom": "feu de la cheminée",
+   "genre": "feu",
+   "case": [
+    2,
+    6
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "feu de l'âtre",
+   "genre": "feu",
+   "case": [
+    21,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lampe du comptoir",
+   "genre": "lanterne",
+   "case": [
+    13,
+    1
+   ],
+   "note": "une lampe de laiton ; toutes les tables ont la leur",
+   "peint": true
+  },
+  {
+   "nom": "lit de la première chambre",
+   "genre": "lit",
+   "case": [
+    21,
+    5
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "deux pièces d'argent la nuit, la vue sur le Fanal-Roi",
+   "peint": true
+  },
+  {
+   "nom": "lit de la deuxième chambre",
+   "genre": "lit",
+   "case": [
+    21,
+    8
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "premier lit de la troisième chambre",
+   "genre": "lit",
+   "case": [
+    21,
+    11
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "second lit de la troisième chambre",
+   "genre": "lit",
+   "case": [
+    21,
+    12
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "coffre de marin de la première chambre",
+   "genre": "coffre",
+   "case": [
+    18,
+    5
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "coffre de marin de la deuxième chambre",
+   "genre": "coffre",
+   "case": [
+    17,
+    8
+   ],
+   "peint": true
+  },
+  {
+   "nom": "coffre de marin de la troisième chambre",
+   "genre": "coffre",
+   "case": [
+    18,
+    12
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "comptoir",
+   "genre": "table",
+   "case": [
+    11,
+    1
+   ],
+   "taille": [
+    2,
+    7
+   ],
+   "peint": true
+  },
+  {
+   "nom": "ancre rouillée",
+   "genre": "rocher",
+   "case": [
+    4,
+    1
+   ],
+   "taille": [
+    4,
+    2
+   ],
+   "note": "l'ancre du « Cormoran », le navire du défunt capitaine ; Armelle y accroche ses clés",
+   "peint": true
+  },
+  {
+   "nom": "table ronde du nord-ouest",
+   "genre": "table ronde",
+   "case": [
+    3,
+    4
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table ronde du nord",
+   "genre": "table ronde",
+   "case": [
+    7,
+    4
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table ronde du milieu",
+   "genre": "table ronde",
+   "case": [
+    5,
+    6
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table ronde du sud-ouest",
+   "genre": "table ronde",
+   "case": [
+    3,
+    9
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table ronde du sud",
+   "genre": "table ronde",
+   "case": [
+    7,
+    9
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table ronde de la porte",
+   "genre": "table ronde",
+   "case": [
+    10,
+    11
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "tonneau de la salle",
+   "genre": "tonneau",
+   "case": [
+    1,
+    11
+   ],
+   "taille": [
+    1,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "caisse de la recette",
+   "genre": "coffre",
+   "case": [
+    13,
+    2
+   ],
+   "etat": "verrouillé",
+   "note": "sous le comptoir : quatre-vingts pièces d'argent, et un carnet où Armelle note qui décharge de l'huile après minuit"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte de l'auberge",
+   "en": "the inn door",
+   "cases": [
+    [
+     4,
+     13
+    ],
+    [
+     5,
+     13
+    ]
+   ],
+   "vers": "quai_des_fanaux",
+   "sens": "sortir",
+   "moyen": "porte",
+   "arrivee": [
+    19,
+    5
+   ]
+  },
+  {
+   "nom": "couloir des chambres",
+   "en": "the passage to the rooms upstairs",
+   "cases": [
+    [
+     15,
+     5
+    ]
+   ],
+   "vers": "chambres_d_auberge",
+   "arrivee": [
+    18,
+    10
+   ],
+   "sens": "haut",
+   "moyen": "escalier",
+   "dans": "l'étage de l'Ancre et la Lampe"
+  }
+ ]
+}

@@ -1,0 +1,628 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_chambres_d_auberge.jpg",
+ "sombre": false,
+ "arrivee": "palier de l'escalier",
+ "description": "L'étage d'une auberge, vu de haut sans son toit, le soir, à la lueur des chandelles : au milieu, d'ouest en est, un long couloir et son tapis rouge, une lanterne pendue au mur à chaque bout ; au nord du couloir, trois chambres, chacune sa porte sur le couloir : à l'ouest la grande chambre, un grand lit, un coffre, un tapis ; au milieu la chambre aux deux lits, une petite table entre eux ; à l'est la chambre du coin, un lit, une table de toilette, sa cuvette et son broc ; au sud du couloir, deux chambres : à l'ouest deux lits étroits, au milieu un grand lit et un petit bureau ; au sud-est, la cage d'escalier, ouverte sur le couloir, l'escalier de bois qui descend le long de son mur est vers la salle du bas. Selon la maison, des murs blanchis entre des poutres de chêne et des courtepointes, ou du granit gris, un plancher goudronné et de grosses couvertures de laine.",
+ "variantes": [
+  "map_chambres_d_auberge_b.jpg"
+ ],
+ "zones": {
+  "palier de l'escalier": [
+   18,
+   10
+  ],
+  "escalier": [
+   21,
+   11
+  ],
+  "couloir": [
+   11,
+   7
+  ],
+  "bout ouest du couloir": [
+   2,
+   8
+  ],
+  "bout est du couloir": [
+   21,
+   8
+  ],
+  "grande chambre": [
+   5,
+   3
+  ],
+  "chambre aux deux lits": [
+   12,
+   3
+  ],
+  "chambre du coin": [
+   19,
+   3
+  ],
+  "chambre des deux lits du bas": [
+   4,
+   12
+  ],
+  "chambre au bureau": [
+   11,
+   12
+  ],
+  "bas de la cage d'escalier": [
+   20,
+   14
+  ]
+ },
+ "grille": [
+  "########################",
+  "#ooo....#oo...oo#....oo#",
+  "#ooo....#oo...oo#....oo#",
+  "#ooo....#oo...oo#....oo#",
+  "#.......#.......#......#",
+  "#.......#.......#......#",
+  "####.#######.#######.###",
+  "#......................#",
+  "#......................#",
+  "####.#######.#####...###",
+  "#.......#.......#..oooo#",
+  "#.......#.......#..oooo#",
+  "#oo...oo#.....oo#..oooo#",
+  "#oo...oo#.....oo#......#",
+  "#oo...oo#.....oo#......#",
+  "########################"
+ ],
+ "decor": [
+  {
+   "nom": "grand lit de la grande chambre",
+   "cases": [
+    [
+     1,
+     1,
+     3,
+     3
+    ]
+   ],
+   "note": "on dort, on se cache dessous, on saute par-dessus"
+  },
+  {
+   "nom": "lits de la chambre aux deux lits",
+   "cases": [
+    [
+     9,
+     1,
+     10,
+     3
+    ],
+    [
+     14,
+     1,
+     15,
+     3
+    ]
+   ],
+   "note": "deux lits étroits"
+  },
+  {
+   "nom": "lit de la chambre du coin",
+   "cases": [
+    [
+     21,
+     1,
+     22,
+     3
+    ]
+   ]
+  },
+  {
+   "nom": "lits de la chambre du bas",
+   "cases": [
+    [
+     1,
+     12,
+     2,
+     14
+    ],
+    [
+     6,
+     12,
+     7,
+     14
+    ]
+   ],
+   "note": "deux lits étroits"
+  },
+  {
+   "nom": "grand lit de la chambre au bureau",
+   "cases": [
+    [
+     14,
+     12,
+     15,
+     14
+    ]
+   ]
+  },
+  {
+   "nom": "escalier",
+   "cases": [
+    [
+     19,
+     10,
+     22,
+     12
+    ]
+   ],
+   "note": "l'escalier de bois descend vers la salle commune : terrain difficile ; on y tient à un de front"
+  },
+  {
+   "nom": "murs de l'étage",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     8,
+     1,
+     8,
+     1
+    ],
+    [
+     16,
+     1,
+     16,
+     1
+    ],
+    [
+     23,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     8,
+     2,
+     8,
+     2
+    ],
+    [
+     16,
+     2,
+     16,
+     2
+    ],
+    [
+     23,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     8,
+     3,
+     8,
+     3
+    ],
+    [
+     16,
+     3,
+     16,
+     3
+    ],
+    [
+     23,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     0,
+     4
+    ],
+    [
+     8,
+     4,
+     8,
+     4
+    ],
+    [
+     16,
+     4,
+     16,
+     4
+    ],
+    [
+     23,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     0,
+     5
+    ],
+    [
+     8,
+     5,
+     8,
+     5
+    ],
+    [
+     16,
+     5,
+     16,
+     5
+    ],
+    [
+     23,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     3,
+     6
+    ],
+    [
+     5,
+     6,
+     11,
+     6
+    ],
+    [
+     13,
+     6,
+     19,
+     6
+    ],
+    [
+     21,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     0,
+     7
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     0,
+     8
+    ],
+    [
+     23,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     3,
+     9
+    ],
+    [
+     5,
+     9,
+     11,
+     9
+    ],
+    [
+     13,
+     9,
+     17,
+     9
+    ],
+    [
+     21,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     0,
+     10
+    ],
+    [
+     8,
+     10,
+     8,
+     10
+    ],
+    [
+     16,
+     10,
+     16,
+     10
+    ],
+    [
+     23,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     0,
+     11
+    ],
+    [
+     8,
+     11,
+     8,
+     11
+    ],
+    [
+     16,
+     11,
+     16,
+     11
+    ],
+    [
+     23,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     0,
+     12
+    ],
+    [
+     8,
+     12,
+     8,
+     12
+    ],
+    [
+     16,
+     12,
+     16,
+     12
+    ],
+    [
+     23,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     0,
+     13
+    ],
+    [
+     8,
+     13,
+     8,
+     13
+    ],
+    [
+     16,
+     13,
+     16,
+     13
+    ],
+    [
+     23,
+     13,
+     23,
+     13
+    ],
+    [
+     0,
+     14,
+     0,
+     14
+    ],
+    [
+     8,
+     14,
+     8,
+     14
+    ],
+    [
+     16,
+     14,
+     16,
+     14
+    ],
+    [
+     23,
+     14,
+     23,
+     14
+    ],
+    [
+     0,
+     15,
+     23,
+     15
+    ]
+   ],
+   "note": "des cloisons épaisses ; sans toit sur l'image"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "grand lit de la grande chambre",
+   "genre": "lit",
+   "case": [
+    1,
+    1
+   ],
+   "taille": [
+    3,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lit de la fenêtre",
+   "genre": "lit",
+   "case": [
+    9,
+    1
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lit de la porte",
+   "genre": "lit",
+   "case": [
+    14,
+    1
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lit de la chambre du coin",
+   "genre": "lit",
+   "case": [
+    21,
+    1
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lit de l'ouest",
+   "genre": "lit",
+   "case": [
+    1,
+    12
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lit de l'est",
+   "genre": "lit",
+   "case": [
+    6,
+    12
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "grand lit de la chambre au bureau",
+   "genre": "lit",
+   "case": [
+    14,
+    12
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "coffre de la grande chambre",
+   "genre": "coffre",
+   "case": [
+    6,
+    1
+   ],
+   "note": "au pied du mur : les affaires du voyageur qui dort là"
+  },
+  {
+   "nom": "lanterne du couloir ouest",
+   "genre": "lanterne murale",
+   "case": [
+    1,
+    8
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lanterne du couloir est",
+   "genre": "lanterne murale",
+   "case": [
+    22,
+    8
+   ],
+   "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "escalier de la salle",
+   "en": "the stair down to the common room",
+   "cases": [
+    [
+     20,
+     11
+    ],
+    [
+     21,
+     11
+    ]
+   ],
+   "vers": "@retour",
+   "sens": "bas",
+   "moyen": "escalier"
+  }
+ ]
+}

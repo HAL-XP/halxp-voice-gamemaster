@@ -72,7 +72,8 @@
      3
     ]
    ],
-   "note": "usé ; il remonte sous la tour de l'abbaye"
+   "note": "usé ; il remonte sous la tour de l'abbaye",
+   "interieur": "chapelle_basse_des_gisants"
   },
   {
    "nom": "cercle de craie",
@@ -381,6 +382,25 @@
    ],
    "note": "au mur, au pied de l'escalier",
    "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "escalier de la chapelle basse",
+   "en": "the stair up to the lower chapel",
+   "cases": [
+    [
+     2,
+     1
+    ]
+   ],
+   "vers": "chapelle_basse_des_gisants",
+   "arrivee": [
+    13,
+    5
+   ],
+   "sens": "haut",
+   "moyen": "escalier"
   }
  ]
 }

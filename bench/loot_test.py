@@ -37,7 +37,7 @@ with tempfile.TemporaryDirectory() as tmp:
     full = t.system_prompt("essai-la-cave-du-fanal")
     check("the budget is part of the GM's instructions", "# BUTIN" in full and "environ 500 pièces d'or" in full and "3 objets magiques au plus" in full)
     check("every container of the maps the GM reads is either described or marked as scenery",
-          "Décor : rien d'utile dedans" in t.board.prompt_section() and "coffre de la patronne » (coffre, fermé) en [" in t.board.prompt_section().replace("verrouillé", "fermé"))
+          "Décor : rien d'utile dedans" in (sheets := "\n".join(t.board.place_sheet(p) for p in t.board._all_maps())) and "coffre de la patronne » (coffre, fermé) en [" in sheets.replace("verrouillé", "fermé"))
 
     t.notes_due = []
     t.keep_purses({"Roland": {"po": 10, "pa": 0, "pc": 0}})

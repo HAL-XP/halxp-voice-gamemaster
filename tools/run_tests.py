@@ -54,6 +54,7 @@ FAST = {
     "bench/pf2_traps_test.py": [],
     "bench/stt_scribe_test.py": [],
     "bench/lamp_table_test.py": [],
+    "bench/light_rooms_test.py": [],          # lights by room: old file shape, routing, two tables on one room, the relay by room, --add-bulb, --discover (DND-ds4)
     "bench/pf2_rules_test.py": [],
     "bench/balance_test.py": [],
     "bench/chapters_test.py": [],
@@ -66,12 +67,20 @@ FAST = {
     "bench/creation_srd_test.py": [],
     "bench/scribe_terms_test.py": [],
     "bench/contracts_log_test.py": [],
+    "bench/levels_test.py": [],          # every class × subclass 1 to 20 through web/levels.js and Table.attacks_allowed, both rules modes (DND-gxd)
+    "bench/fighting_style_test.py": [],          # Fighting Styles: Archery's +2 kept in a ranged weapon's bonus, never twice; styles said aloud kept (DND-pu6)
+    "bench/stand_up_test.py": [],          # « je me relève » takes « À terre » off, whatever the GM writes (Alex, 14 Dec 2026)
+    "bench/stt_keep_test.py": [],          # the last voice recordings kept a while when DND_STT_KEEP_HOURS is set (Alex, 14 Dec 2026)
     "bench/val_royal_test.py": [],
     "bench/couronne_test.py": [],
     "bench/open_world_contracts_test.py": [],
     "bench/road_maps_test.py": [],
     "bench/contract_maps_test.py": [],
+    "bench/interior_maps_test.py": [],
+    "bench/map_on_demand_test.py": [],
     "bench/worlds_test.py": [],
+    "bench/one_sheet_test.py": [],          # one sheet per character, shared by its tables; tools/one_sheet.py gathers the old copies (DND-e38)
+    "bench/split_join_test.py": [],          # each character's place, day and map in its world instance; split up, join again (DND-e38)
     "bench/roll_twice_test.py": [],
     "bench/instant_area_test.py": [],
     "bench/reply_length_test.py": [],
@@ -88,6 +97,12 @@ FAST = {
     "bench/route_test.py": [],
     "bench/rules_test.py": [],
     "bench/settle_test.py": [],
+    "bench/dice_gate_test.py": [],          # who may roll what, now: a roll the table does not expect is refused before the GM; damage after [TOUCHE] (DND-efo, DND-pbq)
+    "bench/dice_replay_test.py": [],
+    "bench/code_touche_test.py": [],          # the code decides the hits (AC, natural 20 and 1), takes the damage off; [TOUCHE] overrides (DND-8dp slice « touche »)
+    "bench/code_monstres_test.py": [],          # the code rolls the monsters' attacks ahead, [ATTAQUE] plays them, « adoucir » hidden and logged (DND-8dp slice « monstres »)
+    "bench/code_confirmer_test.py": [],          # an unclear sentence in a fight: two buttons, the GM hears the one tapped, no roll meanwhile (DND-8dp slice « confirmer »)
+    "bench/code_etat_test.py": [],          # the code holds hit points, conditions, slots and turns; the GM's [ETAT] is an intent (DND-8dp slice « etat »)          # tonight's 21:33-21:37 dice through Table.play: one shot, one attack counted; damage only after the GM's [TOUCHE] (DND-efo, DND-pbq)
     "bench/shove_test.py": [],
     "bench/map_variants_test.py": [],
     "bench/sheet_lock_test.py": [],
@@ -115,6 +130,9 @@ BROWSER = [
     B("bench/armor_test.py"),
     B("bench/artificer_test.py"),
     B("bench/asks_test.py"),
+    B("bench/ask_queue_test.py"),          # the GM asking a roll again replaces its waiting dice, never a second set (14 Dec 2026)
+    B("bench/dice_gate_screen_test.py"),          # dice open only when the table expects the roll, « Je tente… », the master's lock, the others' throws (DND-efo)
+    B("bench/code_mj_screen_test.py", script="bench/code_mj_script.txt", chars=E2E),          # the code holds the combat state on the screens; Settings « Arbitrage du code » (DND-8dp)
     B("bench/audio_test.py", timeout=900),          # plays every cue for 2.5 s,
     B("bench/backup_test.py"),
     B("bench/bag_test.py"),
@@ -123,8 +141,8 @@ BROWSER = [
     B("bench/conds_test.py"),
     B("bench/confirm_test.py"),
     B("bench/corpse_test.py"),
-    B("bench/dice3d_test.py"),
-    B("bench/dice_same_test.py"),
+    B("bench/dice3d_test.py", env={"DND_DICE_GATE": "off"}),          # the dice themselves, thrown from the tray: the dice gate off (DND-efo)
+    B("bench/dice_same_test.py", env={"DND_DICE_GATE": "off"}),          # the dice themselves on two screens: the dice gate off (DND-efo)
     B("bench/dice_view_test.py"),
     B("bench/eco_menu_test.py"),
     B("bench/edit_lock_test.py", env={"DND_EDIT": "regles", "DND_TABLE_CODE": "code-du-test"}),
@@ -179,6 +197,7 @@ BROWSER = [
     B("bench/moving_area_aim_test.py"),
     B("bench/reach_thing_test.py"),
     B("bench/floor_grid_test.py", env={"DND_FLOOR": "1"}),
+    B("bench/dark_floor_light_test.py"),          # a dark place on a calibrated floor: each torch lights the ground round its bearer, no black line at the grid's edge (DND-wj9, Haut-Corn, Alex 14 Dec 2026)
     B("bench/calage_test.py"),
     B("bench/temp_hp_test.py"),
     B("bench/things_test.py", script="bench/things_script.txt"),
@@ -186,11 +205,16 @@ BROWSER = [
     B("bench/vfx_test.py"),
     B("bench/voice_pause_test.py"),
     B("bench/world_test.py"),
+    B("bench/world_travel_test.py"),          # set out by touching the world map; the old place's sounds stop on the road (Alex, 14 Dec 2026)
+    B("bench/levelup_classes_test.py"),          # every class × subclass from 1 to 20 through the page's level-up, the sheets checked against the rules (DND-gxd)
+    B("bench/levelup_classes_test.py", env={"DND_CONTENT": "srd"}),          # the same on a free table: only the SRD's classes and subclasses (DND-gxd)
+    B("bench/fighting_style_screen_test.py"),          # the level-up asks the Fighting Style; Archery shown and rolled, Dueling and Great Weapon Fighting on damage (DND-pu6)
+    B("bench/savage_new_fight_test.py"),          # Savage Attacker again in round 1 of a new fight (Alex, 14 Dec 2026)
     B("bench/subclass_played_test.py"),
     B("bench/rules_first_test.py"),
     B("bench/pf2_screens_test.py", env={"DND_PF2": "1"}),
     B("bench/worn_test.py"),
-    B("tools/test_traps_e2e.py", script="tools/test_traps_script.txt", chars=E2E),
+    B("tools/test_traps_e2e.py", script="tools/test_traps_script.txt", chars=E2E, env={"DND_DICE_GATE": "off"}),          # a search thrown unasked (its script has no [JET] for it): the dice gate off (DND-efo)
     B("tools/test_join_leave_e2e.py", script="tools/test_join_script.txt", chars=E2E),
     B("tools/test_board_look_e2e.py", script="tools/test_board_look_script.txt", group="look", chars=E2E),
     B("tools/test_living_light_e2e.py", script="tools/test_board_look_script.txt", group="look", chars=E2E),
@@ -200,6 +224,7 @@ BROWSER = [
     B("tools/test_leap_e2e.py", script="tools/test_leap_script.txt", chars=E2E),
     B("tools/test_climb_e2e.py", script="tools/test_climb_script.txt", chars=E2E),
     B("tools/test_doors_e2e.py", script="tools/test_doors_script.txt", chars=E2E),
+    B("tools/test_interiors_e2e.py", script="tools/test_interiors_script.txt", chars=E2E),
     B("tools/test_val_royal_e2e.py", script="tools/test_val_royal_script.txt", chars=E2E),
     B("tools/test_couronne_e2e.py", script="tools/test_couronne_script.txt", chars=E2E),
     B("tools/test_road_maps_e2e.py", script="tools/test_road_maps_script.txt", chars=E2E),
@@ -222,6 +247,7 @@ BROWSER.append(B("bench/shared_chars_test.py", env=GOOGLE))          # character
 BROWSER.append(B("bench/atelier_test.py", env=GOOGLE))
 BROWSER.append(B("bench/gather_test.py", env=GOOGLE))          # « Ready? » on every screen before the narrator starts          # a character made before any table, in one's workshop
 BROWSER.append(B("bench/open_world_flow_test.py", env=GOOGLE, script="bench/open_world_flow_script.txt"))          # workshop, own table in the open world, a level, then the family table (Alex, 14 Dec 2026)
+BROWSER.append(B("bench/split_join_e2e_test.py", env=GOOGLE, script="runtime/test/split_join_script.txt"))          # split up, travel apart, join again: « Partir de mon côté », « Le reprendre », the road's days, « Se séparer » (DND-e38; the test writes the GM's replies)
 BROWSER.append(B("bench/lobby_rules_test.py", env={**GOOGLE, "DND_PF2": "1"}))          # the lobby: rules first, tables and characters of those rules
 BROWSER.append(B("bench/lights_relay_test.py", env={"DND_LIGHTS": "relay", "DND_LIGHTS_FILE": "runtime/test/lights_relay.json",
                                                     "DND_LIGHTS_RELAY_TOKEN": "test-relay-token-4dec"}))          # the lamps through the relay at home, a fake bulb          # one table with accounts; the test answers as Google on 8455 itself
@@ -268,6 +294,9 @@ EXCLUDED = {
     "bench/brain_combat_bench.py": "benchmark of the model brain",
     "bench/brain_full_bench.py": "benchmark of the model brain",
     "bench/cost_bench.py": "measures the cost of real model turns",
+    "bench/prompt_size_bench.py": "counts the GM prompt with the API token counter (network, key)",
+    "bench/cache_live_bench.py": "plays a short scripted session on the paid API to measure the cache (costs money)",
+    "bench/compaction_live_bench.py": "compacts a synthetic long game on the paid API (costs money)",
     "bench/engine_api_probe.py": "pay-per-use API turns: costs money",
     # voices, GPU, speech recognition
     "bench/kyutai_bench.py": "TTS benchmark on the GPU",
@@ -292,7 +321,7 @@ EXCLUDED = {
 }
 
 # Fast tests that need the family's own data (books, purchased sounds): skipped when it is missing (the public copy).
-PRIVATE_DATA = {"bench/creation_data_test.py": ["web/creation.json", "web/origins.json"], "bench/contracts_log_test.py": ["data/monde/terres.json", "data/adventures/monde-ouvert.md"], "bench/worlds_test.py": ["data/meta_terres.json", "data/monde/terres.json"], "bench/bastion_test.py": ["data/bastion.json"], "bench/meta_test.py": ["data/meta_terres.json", "data/monde/terres.json"], "bench/val_royal_test.py": ["data/monde/terres.json"], "bench/couronne_test.py": ["data/monde/terres.json"], "bench/open_world_contracts_test.py": ["data/monde/terres.json", "data/adventures/monde-ouvert.md"]}          # bastions are the Dungeon Master's Guide's
+PRIVATE_DATA = {"bench/creation_data_test.py": ["web/creation.json", "web/origins.json"], "bench/contracts_log_test.py": ["data/monde/terres.json", "data/adventures/monde-ouvert.md"], "bench/worlds_test.py": ["data/meta_terres.json", "data/monde/terres.json"], "bench/bastion_test.py": ["data/bastion.json"], "bench/meta_test.py": ["data/meta_terres.json", "data/monde/terres.json"], "bench/val_royal_test.py": ["data/monde/terres.json"], "bench/couronne_test.py": ["data/monde/terres.json"], "bench/fighting_style_test.py": ["web/creation.json"], "bench/split_join_test.py": ["data/bastion.json"], "bench/open_world_contracts_test.py": ["data/monde/terres.json", "data/adventures/monde-ouvert.md"]}          # bastions are the Dungeon Master's Guide's
 
 
 def needs_private(test):
@@ -377,6 +406,9 @@ def start_table(port, env_extra=None, script=None, log=None):
     accounts_dir = (ROOT / env["DND_TABLES_DIR"]).resolve()
     if env.get("DND_ACCOUNTS") == "on" and (ROOT / "runtime" / "test").resolve() in accounts_dir.parents:
         shutil.rmtree(accounts_dir, ignore_errors=True)          # accounts and their tables start empty: a run's Alice must not find the last run's tables
+    if (ROOT / "runtime" / "test").resolve() in accounts_dir.parents or accounts_dir == (ROOT / "runtime" / "test" / "tables").resolve():
+        for kept in accounts_dir.glob("mondes/*/persos.json"):          # each character's place and day in a world (DND-e38): one test's
+            kept.unlink(missing_ok=True)          # journeys must not move the next test's days (bastion e2e found day 22, then 37)
     env["DND_TTS"] = "off"          # never a voice nor the room's lamp in a test run
     env["DND_LIGHTS"] = "relay" if (env_extra or {}).get("DND_LIGHTS") == "relay" else "off"          # a relay reaches only the test's fake bulb
     if script:

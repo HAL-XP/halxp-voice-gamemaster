@@ -68,7 +68,8 @@
      5
     ]
    ],
-   "note": "deux montants et un linteau, fermés par une dalle : Athlétisme difficulté 17 pour la faire bouger ; des couronnes fanées devant"
+   "note": "deux montants et un linteau, fermés par une dalle : Athlétisme difficulté 17 pour la faire bouger ; des couronnes fanées devant",
+   "interieur": "tertre_des_rois"
   },
   {
    "nom": "porte de pierre du tertre du nord-est",
@@ -395,6 +396,26 @@
     "comp": "Perception",
     "dd": 13
    }
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte de pierre du grand tertre",
+   "en": "the great barrow's stone door",
+   "cases": [
+    [
+     5,
+     5
+    ]
+   ],
+   "vers": "tertre_des_rois",
+   "arrivee": [
+    11,
+    14
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "le grand tertre"
   }
  ]
 }

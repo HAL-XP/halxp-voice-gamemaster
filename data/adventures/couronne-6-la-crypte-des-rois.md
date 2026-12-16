@@ -43,9 +43,9 @@ Le chapitre en quatre temps :
 
 ## Lieux (identifiants pour `lieu`)
 
-`abbaye_cloitre`, `crypte_des_rois`, `tombeau_d_aubry`
+`abbaye_des_gisants`, `crypte_des_rois`, `tombeau_d_aubry`
 
-L'`abbaye_cloitre` est l'Abbaye des Gisants, sur son rocher, la même qu'au chapitre 4. Le cimetière des moines est hors de la carte, au pied du mur de l'ouest. Au début de la scène 1, écris `[CARTE] {"objets": [{"nom": "grille de la crypte", "etat": "ouverte"}]}` : la grille est grande ouverte sur l'escalier. Si le groupe a vidé le coffre du trésor au chapitre 4, ajoute `[CARTE] {"objets": [{"nom": "coffre du trésor", "retire": true}]}`.
+L'`abbaye_des_gisants` est la même qu'au chapitre 4 ; l'escalier de la crypte passe par la chapelle basse (`chapelle_basse_des_gisants`, vide et silencieuse ce soir) avant de descendre à la Porte des Rois. Le cimetière des moines est hors de la carte, au pied du mur de l'ouest. Au début de la scène 1, écris `[CARTE] {"objets": [{"nom": "grille de la crypte", "etat": "ouverte"}]}` : la grille est grande ouverte sur l'escalier. Si le groupe a vidé le coffre du trésor au chapitre 4, ajoute `[CARTE] {"objets": [{"nom": "coffre du trésor", "retire": true}]}`.
 
 La `crypte_des_rois` sert pour l'allée des rois (scène 2) et pour le rite (scène 3). L'escalier, en haut à gauche, remonte sous la tour de l'abbaye. Au début de la scène 3, pose les cierges du rite de part et d'autre de l'autel : `[CARTE] {"objets": [{"nom": "cierges du nord", "genre": "lanterne", "case": [19, 6], "etat": "allumé"}, {"nom": "cierges du sud", "genre": "lanterne", "case": [20, 10], "etat": "allumé"}]}`.
 
@@ -59,14 +59,15 @@ De Hautemure à l'abbaye, une journée à cheval, sans s'arrêter : `[MONDE] {"v
 
 ## Scène 1 — L'abbaye tenue (25 minutes, combat)
 
-Lieu `abbaye_cloitre`, ambiance `silence`, musique `tension` puis `combat`.
+Lieu `abbaye_des_gisants`, ambiance `silence`, musique `tension` puis `combat`.
 
 Le crépuscule sur le rocher. La porterie est ouverte, la lanterne éteinte. Pas un chant, pas un pas. Au pied du mur de l'ouest, le petit cimetière des moines : la terre des tombes est retournée de l'intérieur, comme si quelqu'un avait creusé pour sortir. Dans le cloître, des chandelles brûlent encore dans le scriptorium, et la **grille de la crypte**, sous la tour, est grande ouverte. Une odeur de cire chaude et de terre froide.
 
 **Qui garde la porte.** Dom Ancelin a laissé une arrière-garde pour que personne ne descende avant minuit :
 - deux **Gisants** en masque de plomb (fiche « Cultist Fanatic »), qui attendent sous le porche de l'abbatiale, devant la grille ;
 - les morts du cimetière, levés par le rite qui commence : quatre **goules** (fiche « Ghoul ») et deux **blêmes** (fiche « Ghast »), les moines les plus anciens, maigres et gris, qui sortent des galeries en reniflant ;
-- deux **nécrophages** (fiche « Wight »), les deux vieux abbés-chevaliers enterrés en armure sous le cloître, qui montent du puits du cloître au deuxième round en grinçant.
+- deux **nécrophages** (fiche « Wight »), les deux vieux abbés-chevaliers enterrés en armure sous le cloître, qui montent du puits du cloître au deuxième round en grinçant ;
+- le guetteur des **cavaliers du griffon**, laissé par la troupe qui a emporté la couronne : un **éclaireur** de Griffemont (fiche « Scout », type de pion « eclaireur ») et son **griffon** (fiche « Griffon », type de pion « griffon »), posés en haut de la tour sans cloche (zone « tour sans cloche »). Tactique : il ne se bat pas pour la grille ; au premier bruit de combat, il tire une flèche, puis s'envole à la fin de son deuxième tour pour porter la nouvelle à Griffemont. Pour l'arrêter : le faire tomber de selle avant (une attaque à distance, un sort, un filet), ou abattre le griffon, qui retombe dans le jardin du cloître (zone « jardin du cloître ») et se bat alors comme une bête acculée (deux coups de serres, il saisit une cible et la traîne). Pris, l'éclaireur dit ce qu'il a vu : un coffret sur la selle de la dame aux perles grises, et dix cavaliers vers Griffemont. Note dans le journal s'il s'est enfui : au chapitre 8, le baron fera garder le ciel de Hautemure par trois griffons au lieu de deux.
 
 Combat Faible pour quatre personnages de niveau 8. Les morts arrivent de partout, les Gisants tiennent la grille. Quelques choses à savoir :
 - La **lumière du jour** gêne les nécrophages : le soleil vient de se coucher, mais un sort de Lumière du jour leur donne le désavantage (c'est la lumière du soleil). Ils le savent et restent hors de son cercle s'ils peuvent.
@@ -155,7 +156,7 @@ Aubry s'efface quand le groupe s'en va. Le Gardien se rassied sur un genou, l'é
 
 ## Fin du chapitre (10 minutes)
 
-Lieu `abbaye_cloitre`, musique `triste` puis `songe`.
+Lieu `abbaye_des_gisants`, musique `triste` puis `songe`.
 
 L'aube sur le rocher. On remonte les prisonniers ; Lambert a perdu sa toupie et la retrouve dans la poche de frère Josse. Perrine note tout dans un carnet trempé : « le vingt, à l'aube : la couronne, partie ; le roi, resté couché. Noté. » Le groupe passe la journée à l'abbaye : on soigne, on referme les tombes du cimetière, on rend le gisant de plomb du tombeau préparé à qui voudra le jeter dans le puits.
 
@@ -171,11 +172,11 @@ Accroche pour la suite : la forêt se lève. Au matin, le premier village de la 
 
 ## Échelle de difficulté
 
-Règle-toi sur le niveau le plus haut des fiches et sur le nombre de personnages présents. Repères pour quatre personnages : niveau 8, combat Faible 4 000 PX, Modéré 6 800, Élevé 8 400 ; niveau 9, Faible 5 200, Modéré 8 000, Élevé 10 400. Un zombi vaut 50 PX, une ombre 100, un spectre 200, une goule 200, un Gisant 450, un blême 450, un nécrophage 700, une momie 700, le Connétable 1 800, Dom Ancelin 2 300, le Gardien d'Aubry 5 900. Comme écrit, l'abbaye fait 4 000 PX, l'allée des rois 4 000 (400 si l'on a parlé au Connétable) et le rite 6 750.
+Règle-toi sur le niveau le plus haut des fiches et sur le nombre de personnages présents. Repères pour quatre personnages : niveau 8, combat Faible 4 000 PX, Modéré 6 800, Élevé 8 400 ; niveau 9, Faible 5 200, Modéré 8 000, Élevé 10 400. Un zombi vaut 50 PX, une ombre 100, un éclaireur 100, un griffon 450, un spectre 200, une goule 200, un Gisant 450, un blême 450, un nécrophage 700, une momie 700, le Connétable 1 800, Dom Ancelin 2 300, le Gardien d'Aubry 5 900. Comme écrit, l'abbaye fait 4 550 PX avec le guetteur, l'allée des rois 4 000 (400 si l'on a parlé au Connétable) et le rite 6 750.
 
 - **Niveau 8** : comme écrit.
-- **Niveau 9** : à l'abbaye, un nécrophage et un blême de plus (5 150 PX) ; dans l'allée, deux nécrophages de plus (5 400) ; au rite, une troisième momie et deux Gisants de plus (8 350), et le compteur commence à 1.
-- **Trois personnages** : à l'abbaye, un nécrophage, trois goules, deux blêmes et un Gisant (2 650) ; dans l'allée, quatre ombres, un spectre, un nécrophage et le Connétable (3 100) ; au rite, Dom Ancelin, une momie, un nécrophage, deux Gisants et quatre zombis (4 800).
+- **Niveau 9** : à l'abbaye, un nécrophage et un blême de plus (5 700 PX) ; dans l'allée, deux nécrophages de plus (5 400) ; au rite, une troisième momie et deux Gisants de plus (8 350), et le compteur commence à 1.
+- **Trois personnages** : à l'abbaye, un nécrophage, trois goules, deux blêmes et un Gisant (2 650), et le guetteur s'envole sans se battre ; dans l'allée, quatre ombres, un spectre, un nécrophage et le Connétable (3 100) ; au rite, Dom Ancelin, une momie, un nécrophage, deux Gisants et quatre zombis (4 800).
 - **Deux personnages** : comme pour trois, sans le nécrophage de l'abbaye ni celui de l'allée ; au rite, Perrine a déjà rongé ses liens et coupe ceux des autres dès le premier round.
 - **Cinq personnages** : un nécrophage de plus à l'abbaye ; deux spectres de plus dans l'allée ; une momie de plus au rite.
 - Si un combat tourne mal par malchance : à l'abbaye, la cloche que l'abbaye n'a jamais eue sonne une fois, quelque part, et les morts du cimetière s'arrêtent pour écouter ; dans l'allée, le Connétable lève la main de lui-même et demande « Qui l'a prise ? » ; au rite, frère Josse, qui n'entend rien au chant, se met à chanter très faux un cantique à tue-tête, et le rite perd un round.

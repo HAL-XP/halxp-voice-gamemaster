@@ -1,0 +1,631 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_repaire_des_rats.jpg",
+ "sombre": true,
+ "arrivee": "pied de l'escalier",
+ "description": "Le repaire des Rats, à Aigueport, sous l'entrepôt du quai, vu de haut sans ses voûtes, la nuit, à la lueur de bouts de chandelle et d'un feu vert d'alchimiste : de vieilles caves de brique de contrebandiers ; au nord-ouest, la réserve au pied de l'escalier de bois qui monte à la trappe, des caisses empilées et deux tonneaux volés ; en dessous, la salle des nids, quatre grands nids de paille, de chiffons et de draps déchirés ; au milieu, la plus grande salle, l'officine de Maître Sorbier : une longue table d'alambics, de fioles vertes et de livres ouverts, un chaudron noir qui bouillonne d'un liquide vert, deux tables le long des murs et une bibliothèque basse ; au nord-est, derrière une grille rouillée, la chambre forte, des piles de vaisselle d'argent, des chandeliers, des rouleaux de drap fin et un tas de pièces d'or et d'argent ; au sud-est, la salle commune, une table de planches, des tabourets renversés, des tonneaux ; au sud, d'un bout à l'autre, un vieil égout voûté, une eau noire et verdâtre entre deux quais de brique, une passerelle de planches au milieu, et à chaque bout la bouche noire d'un boyau qui file sous les autres entrepôts.",
+ "zones": {
+  "pied de l'escalier": [
+   4,
+   3
+  ],
+  "réserve": [
+   5,
+   4
+  ],
+  "nids des Rats": [
+   4,
+   7
+  ],
+  "laboratoire de Sorbier": [
+   12,
+   4
+  ],
+  "derrière le chaudron": [
+   13,
+   7
+  ],
+  "devant la grille": [
+   14,
+   3
+  ],
+  "chambre forte": [
+   20,
+   1
+  ],
+  "salle commune": [
+   17,
+   7
+  ],
+  "quai du canal": [
+   12,
+   11
+  ],
+  "passerelle": [
+   11,
+   12
+  ],
+  "rive du sud": [
+   12,
+   14
+  ],
+  "boyau de l'ouest": [
+   0,
+   12
+  ],
+  "boyau de l'est": [
+   23,
+   13
+  ]
+ },
+ "grille": [
+  "########################",
+  "#ooooooo#.oooo.#ooo....#",
+  "#ooooooo#.oooo.#oooooo.#",
+  "#ooo.ooo#.oooo..oooooo.#",
+  "#ooo....#o....o#oo.ooo.#",
+  "####.####o.oo.o#########",
+  "#.oo..oo#o.oo.o#.....oo#",
+  "#.oo..oo..........ooo..#",
+  "#.oooooo#ooo...#..ooo..#",
+  "#.oooooo#ooo...#oo...oo#",
+  "####.#######..##########",
+  "#......................#",
+  "~~~~~~~~~~~oo~~~~~~~~~~~",
+  "~~~~~~~~~~~oo~~~~~~~~~~~",
+  "#......................#",
+  "#......................#"
+ ],
+ "decor": [
+  {
+   "nom": "escalier de la trappe",
+   "cases": [
+    [
+     1,
+     1,
+     4,
+     2
+    ]
+   ],
+   "note": "de bois, raide ; il monte à la trappe de l'entrepôt ; terrain difficile"
+  },
+  {
+   "nom": "caisses et tonneaux volés",
+   "cases": [
+    [
+     5,
+     1,
+     7,
+     2
+    ],
+    [
+     1,
+     3,
+     3,
+     4
+    ],
+    [
+     5,
+     3,
+     7,
+     3
+    ]
+   ],
+   "note": "le butin des entrepôts, marqué au fer des guildes : abri"
+  },
+  {
+   "nom": "nids de paille",
+   "cases": [
+    [
+     2,
+     6,
+     3,
+     7
+    ],
+    [
+     6,
+     6,
+     7,
+     7
+    ],
+    [
+     2,
+     8,
+     4,
+     9
+    ],
+    [
+     5,
+     8,
+     7,
+     9
+    ]
+   ],
+   "note": "de la paille, des chiffons, des draps volés : les hommes-rats y dorment en rats ; terrain difficile"
+  },
+  {
+   "nom": "table aux alambics",
+   "cases": [
+    [
+     10,
+     1,
+     13,
+     3
+    ]
+   ],
+   "note": "des fioles vertes, des cornues, des livres ouverts : renversée, elle répand des liquides qui fument"
+  },
+  {
+   "nom": "tables de l'officine",
+   "cases": [
+    [
+     9,
+     4,
+     9,
+     6
+    ],
+    [
+     14,
+     4,
+     14,
+     6
+    ]
+   ],
+   "note": "des notes, des pots, des chandelles"
+  },
+  {
+   "nom": "chaudron de Sorbier",
+   "cases": [
+    [
+     11,
+     5,
+     12,
+     6
+    ]
+   ],
+   "note": "un liquide vert qui bouillonne : le remède promis aux Rats ; il ne guérit rien (Arcanes difficulté 14)"
+  },
+  {
+   "nom": "bibliothèque basse",
+   "cases": [
+    [
+     9,
+     8,
+     11,
+     9
+    ]
+   ],
+   "note": "des traités sur les lycanthropes, annotés de la main de Sorbier"
+  },
+  {
+   "nom": "trésor de la chambre forte",
+   "cases": [
+    [
+     16,
+     1,
+     18,
+     3
+    ],
+    [
+     19,
+     2,
+     21,
+     4
+    ],
+    [
+     16,
+     4,
+     17,
+     4
+    ]
+   ],
+   "note": "vaisselle d'argent, chandeliers, drap fin, pièces : ce que les guildes ont perdu ; terrain difficile"
+  },
+  {
+   "nom": "table et tonneaux de la salle commune",
+   "cases": [
+    [
+     18,
+     7,
+     20,
+     8
+    ],
+    [
+     21,
+     6,
+     22,
+     6
+    ],
+    [
+     16,
+     9,
+     17,
+     9
+    ],
+    [
+     21,
+     9,
+     22,
+     9
+    ]
+   ],
+   "note": "abri"
+  },
+  {
+   "nom": "passerelle de planches",
+   "cases": [
+    [
+     11,
+     12,
+     12,
+     13
+    ]
+   ],
+   "note": "une personne à la fois ; elle plie"
+  },
+  {
+   "nom": "égout",
+   "cases": [
+    [
+     0,
+     12,
+     23,
+     13
+    ]
+   ],
+   "note": "une eau noire, à hauteur de taille, froide ; on y nage, les hommes-rats y voient sans lumière ; à chaque bout, un boyau file sous les autres entrepôts"
+  },
+  {
+   "nom": "murs de brique",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     8,
+     1,
+     8,
+     1
+    ],
+    [
+     15,
+     1,
+     15,
+     1
+    ],
+    [
+     23,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     8,
+     2,
+     8,
+     2
+    ],
+    [
+     15,
+     2,
+     15,
+     2
+    ],
+    [
+     23,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     8,
+     3,
+     8,
+     3
+    ],
+    [
+     23,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     0,
+     4
+    ],
+    [
+     8,
+     4,
+     8,
+     4
+    ],
+    [
+     15,
+     4,
+     15,
+     4
+    ],
+    [
+     23,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     3,
+     5
+    ],
+    [
+     5,
+     5,
+     8,
+     5
+    ],
+    [
+     15,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     0,
+     6
+    ],
+    [
+     8,
+     6,
+     8,
+     6
+    ],
+    [
+     15,
+     6,
+     15,
+     6
+    ],
+    [
+     23,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     0,
+     7
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     0,
+     8
+    ],
+    [
+     8,
+     8,
+     8,
+     8
+    ],
+    [
+     15,
+     8,
+     15,
+     8
+    ],
+    [
+     23,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     0,
+     9
+    ],
+    [
+     8,
+     9,
+     8,
+     9
+    ],
+    [
+     15,
+     9,
+     15,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     3,
+     10
+    ],
+    [
+     5,
+     10,
+     11,
+     10
+    ],
+    [
+     14,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     0,
+     11
+    ],
+    [
+     23,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     14,
+     0,
+     14
+    ],
+    [
+     23,
+     14,
+     23,
+     14
+    ],
+    [
+     0,
+     15,
+     0,
+     15
+    ],
+    [
+     23,
+     15,
+     23,
+     15
+    ]
+   ],
+   "note": "de la vieille brique voûtée, des niches"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "grille de la chambre forte",
+   "genre": "grille",
+   "case": [
+    15,
+    3
+   ],
+   "etat": "verrouillée",
+   "note": "rouillée mais solide ; serrure difficulté 15, la clé au cou de Sorbier"
+  },
+  {
+   "nom": "chandelles des alambics",
+   "genre": "lanterne",
+   "case": [
+    13,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "feu du chaudron",
+   "genre": "brasier",
+   "case": [
+    11,
+    5
+   ],
+   "note": "un feu vert sous le chaudron",
+   "peint": true
+  },
+  {
+   "nom": "chandelle du canal, ouest",
+   "genre": "lanterne",
+   "case": [
+    9,
+    11
+   ],
+   "peint": true
+  },
+  {
+   "nom": "chandelle du canal, est",
+   "genre": "lanterne",
+   "case": [
+    14,
+    11
+   ],
+   "peint": true
+  },
+  {
+   "nom": "grimoire de Sorbier",
+   "genre": "livre",
+   "case": [
+    12,
+    2
+   ],
+   "etat": "ouvert",
+   "note": "ses notes : il n'a jamais su lever la malédiction, il étudie les Rats pour un client de Clavière",
+   "peint": true
+  },
+  {
+   "nom": "cassette de Sorbier",
+   "genre": "coffre",
+   "case": [
+    13,
+    8
+   ],
+   "etat": "verrouillé",
+   "note": "serrure difficulté 15 : sa bourse, deux potions, une lettre d'un acheteur de Clavière"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "escalier de la trappe",
+   "en": "the stair up to the trapdoor",
+   "cases": [
+    [
+     1,
+     1
+    ],
+    [
+     2,
+     1
+    ]
+   ],
+   "vers": "quai_aux_barges",
+   "sens": "haut",
+   "moyen": "trappe",
+   "arrivee": [
+    18,
+    4
+   ]
+  }
+ ]
+}

@@ -63,6 +63,8 @@ web/art/bastions/
 data/monde_meta.json
 data/depenses.json
 data/choix_mj.json
+data/lumieres.json
+data/code_mj.json
 
 # the players' own data
 data/characters/

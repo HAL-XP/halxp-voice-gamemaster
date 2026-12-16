@@ -60,7 +60,8 @@
      5
     ]
    ],
-   "note": "seule porte ouverte du quai"
+   "note": "seule porte ouverte du quai",
+   "interieur": "maisons_du_quai_de_brumesel"
   },
   {
    "nom": "maisons aux fenêtres éclairées, volets clos, toits d'ardoise",
@@ -72,7 +73,8 @@
      3
     ]
    ],
-   "note": "portes fermées ; une porte rouge tout au nord-est"
+   "note": "portes fermées ; une porte rouge tout au nord-est",
+   "interieur": "maison_villageoise"
   },
   {
    "nom": "entrepôt à double porte de bois et petit perron de trois marches",
@@ -84,7 +86,8 @@
      5
     ]
    ],
-   "note": "fermé"
+   "note": "fermé",
+   "interieur": "maisons_du_quai_de_brumesel"
   },
   {
    "nom": "barque tirée au sec, rames posées à côté",
@@ -580,7 +583,8 @@
      3
     ]
    ],
-   "note": "seule porte ouverte du quai"
+   "note": "seule porte ouverte du quai",
+   "interieur": "maisons_du_quai_de_brumesel"
   },
   {
    "nom": "maisons aux fenêtres éclairées, volets clos, toits d'ardoise",
@@ -598,7 +602,8 @@
      3
     ]
    ],
-   "note": "portes fermées ; une porte rouge tout au nord-est"
+   "note": "portes fermées ; une porte rouge tout au nord-est",
+   "interieur": "maison_villageoise"
   },
   {
    "nom": "entrepôt à double porte de bois et petit perron de trois marches",
@@ -610,7 +615,8 @@
      11
     ]
    ],
-   "note": "fermé"
+   "note": "fermé",
+   "interieur": "maisons_du_quai_de_brumesel"
   },
   {
    "nom": "barque tirée au sec, rames posées à côté",
@@ -773,5 +779,153 @@
    0.3125,
    0.32227
   ]
+ ],
+ "liens": [
+  {
+   "nom": "porte de la mère Annaïg",
+   "en": "Mother Annaïg's door",
+   "cases": [
+    [
+     6,
+     4
+    ]
+   ],
+   "vers": "maisons_du_quai_de_brumesel",
+   "arrivee": [
+    4,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la maison de la mère Annaïg"
+  },
+  {
+   "nom": "porte de l'entrepôt",
+   "en": "the warehouse door",
+   "cases": [
+    [
+     13,
+     4
+    ]
+   ],
+   "vers": "maisons_du_quai_de_brumesel",
+   "arrivee": [
+    16,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "l'entrepôt du quai"
+  },
+  {
+   "nom": "porte de l'appentis",
+   "en": "the lean-to door",
+   "cases": [
+    [
+     4,
+     7
+    ]
+   ],
+   "vers": "maison_villageoise",
+   "arrivee": [
+    9,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la maison du village"
+  },
+  {
+   "nom": "porte rouge",
+   "en": "the red door",
+   "cases": [
+    [
+     20,
+     4
+    ]
+   ],
+   "vers": "maison_villageoise",
+   "arrivee": [
+    9,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la maison du village"
+  }
+ ],
+ "sol_liens": [
+  {
+   "nom": "porte de la mère Annaïg",
+   "en": "Mother Annaïg's door",
+   "cases": [
+    [
+     6,
+     3
+    ]
+   ],
+   "vers": "maisons_du_quai_de_brumesel",
+   "arrivee": [
+    4,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la maison de la mère Annaïg"
+  },
+  {
+   "nom": "porte de l'entrepôt",
+   "en": "the warehouse door",
+   "cases": [
+    [
+     12,
+     8
+    ]
+   ],
+   "vers": "maisons_du_quai_de_brumesel",
+   "arrivee": [
+    16,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "l'entrepôt du quai"
+  },
+  {
+   "nom": "porte de l'appentis",
+   "en": "the lean-to door",
+   "cases": [
+    [
+     1,
+     5
+    ]
+   ],
+   "vers": "maison_villageoise",
+   "arrivee": [
+    9,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la maison du village"
+  },
+  {
+   "nom": "porte rouge",
+   "en": "the red door",
+   "cases": [
+    [
+     19,
+     13
+    ]
+   ],
+   "vers": "maison_villageoise",
+   "arrivee": [
+    9,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la maison du village"
+  }
  ]
 }

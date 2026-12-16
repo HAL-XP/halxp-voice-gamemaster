@@ -698,5 +698,10 @@
   "file": "squelette_peint.glb",
   "h": 1.8,
   "turn": 0.0
+ },
+ "pj_perso_fd1e452f.jpg": {
+  "file": "perso_fd1e452f_2076_peint.glb",
+  "h": 1.8,
+  "turn": 0.0
  }
 }

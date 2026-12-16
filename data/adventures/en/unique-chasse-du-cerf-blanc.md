@@ -29,9 +29,9 @@ Who paid the woodcutters? A man in grey gloves, who gave no name, and whose cont
 
 ## Places (identifiers for `lieu`)
 
-`taverne`, `gue_du_bois`, `camp_des_bucherons`, `creux_des_araignees`, `chene_qui_dort`, `antre_de_la_ronce`
+`pavillon_du_cerf_blanc`, `gue_du_bois`, `camp_des_bucherons`, `creux_des_araignees`, `chene_qui_dort`, `antre_de_la_ronce`
 
-Here the `taverne` is **the great hall of the White Stag Lodge**, the royal hunting lodge at the eastern edge of the forest: antlers above the fireplace, horns hanging from the beams, dogs lying in front of the fire. Do not say the map's name. The landlady's armchair is Dame Mahaut's, her chest is the Order's. At the start of scene 1, write `[CARTE] {"objets": [{"nom": "caisse de harengs", "retire": true}, {"nom": "table des pêcheurs", "retire": true}, {"nom": "tabouret des pêcheurs", "retire": true}, {"nom": "tonnelet de rhum", "retire": true}]}`: the sea is far away.
+The `pavillon_du_cerf_blanc` is the royal hunting lodge at the eastern edge of the forest: in the great hall, the white antlers of a stag above the fireplace, brass horns hanging on the walls, the long table, Dame Mahaut's red-cushioned armchair and the green chest of the Order; to the west the kennel and the stable, where Pommeau is trembling; to the east the Grand Huntress's bedchamber, where the map of the forest lies unfolded, and the huntsmen's dormitory.
 
 Here the `gue_du_bois` is **Beech Ford**, on the little river Brune, two hours from the Lodge. The crate fallen from the pack is the hunt's provisions, dropped by a packhorse when the wolves charged: at the start of scene 2, write `[CARTE] {"objets": [{"nom": "caisse de cierges", "retire": true}]}`. The scrap of cloth tied to the cross is a huntsmen's sign: "this way".
 
@@ -45,7 +45,7 @@ The `antre_de_la_ronce` is Mother Thorn's den, just as it is.
 
 ## Scene 1 — The White Stag Lodge (15 minutes)
 
-Place `taverne`, ambiance `taverne`, music `mystere`.
+Place `pavillon_du_cerf_blanc`, ambiance `taverne`, music `mystere`.
 
 On the world map, before anything else: `[MONDE] {"lieu": "Le Pavillon du Cerf Blanc"}`, and the **Map of the Royal Vale** if the party does not already have it (a huntsman's map on fine parchment, unfolded by Dame Mahaut on the long table): `[MONDE] {"carte": "Carte du Val-Royal"}`.
 

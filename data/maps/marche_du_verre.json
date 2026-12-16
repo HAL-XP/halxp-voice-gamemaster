@@ -358,5 +358,43 @@
    ],
    "peint": true
   }
+ ],
+ "liens": [
+  {
+   "nom": "porte du Creuset",
+   "en": "the Crucible's door",
+   "cases": [
+    [
+     17,
+     2
+    ]
+   ],
+   "vers": "auberge_de_fondebrune",
+   "arrivee": [
+    7,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "l'auberge du Creuset"
+  },
+  {
+   "nom": "porte de l'atelier du souffleur",
+   "en": "the glassblower's door",
+   "cases": [
+    [
+     6,
+     1
+    ]
+   ],
+   "vers": "atelier_du_souffleur",
+   "arrivee": [
+    18,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "l'atelier du souffleur de verre"
+  }
  ]
 }

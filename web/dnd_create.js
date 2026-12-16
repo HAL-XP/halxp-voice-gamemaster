@@ -44,6 +44,7 @@ const dndCreate = (() => {
     const pick = { step: 0, espece: null, especeChoix: {}, classe: null, choix: {}, historique: null, methode: "achat",
       scores: Object.fromEntries(ABIL.map(k => [k, 8])), serie: Object.fromEntries(ABIL.map(k => [k, null])), bonus: { mode: "2-1", plus2: null, plus1: null },
       competences: [], equipClasse: null, equipHisto: "A", mineurs: [], sorts: [], donChoix: {}, nom: "",
+      voulu: { style: "", competences: [], autres: [] },          // what the player said in his own words (DND-pu6): placed where it belongs, never lost
       perso: { custom: true, nom: "", resume: "", caracteristiques: [], don: "", competences: [], outil: "", equipement: "50 po", texte: "" } };
     // one's own background, by the SRD's « Creating a Background » (Alex, 13 Dec 2026): three abilities, an Origin feat, two skills, a tool, 50 gp
     const originFeats = () => ((options.dons || []).find(g => /origine/.test(fold(g.groupe)))?.noms || [])
@@ -68,6 +69,16 @@ const dndCreate = (() => {
     const speciesChoices = () => (sp().choix || []).filter(c => !isSkillChoice(c) && c.id !== "don_origine");
     const speciesOptions = c => Array.isArray(c.options) ? c.options.map(o => Array.isArray(o) ? o[0] : o) : c.options === "outils" ? tools() : [];
     const originFeat = () => String(pick.historique?.don || "");
+    const styleList = () => ((options.dons || []).find(g => fold(g.groupe) === "style de combat")?.noms || []).filter(featOk);          // the table's Fighting Styles (a free table: the SRD's)
+    const styleLevel = () => Number(Object.entries(classLevels[pick.classe?.nom] || {}).find(([, r]) => (r.capacites || []).some(x => /^style de combat/.test(fold(x))))?.[0]) || 0;
+    function placeWishes() {          // the style and the skills said in words, put into the steps' own choices when the class allows them
+      const v = pick.voulu, c = levelChoices().find(x => x.id === "style_de_combat");
+      if (v.style && c && !(pick.choix.style_de_combat || []).length && optionsOf(c).includes(v.style)) pick.choix.style_de_combat = [v.style];
+    }
+    function wishSkills() {
+      const have = given(), list = classSkillList();
+      pick.competences = pick.voulu.competences.filter(x => list.includes(x) && !have.includes(x)).slice(0, classSkillCount());
+    }
     const skilledFeats = () => [originFeat(), pick.especeChoix.don_origine].filter(f => /^doue/.test(fold(f || ""))).length;          // « Doué »: three skills
     const given = () => [...new Set([...bgSkills(), ...(sp().competences_fixes || []).map(toSkill).filter(Boolean)])];
     const classSkillCount = () => cls().competences?.nombre || 0;
@@ -89,6 +100,7 @@ const dndCreate = (() => {
       if (s === 2 && !pick.historique) pick.historique = advisedBackgrounds()[0] || backgrounds[0];
       if (s === 3) autoAbilities();
       if (s === 4) autoSkills();
+      if (s === 5) placeWishes();
       if (s === 5) for (const c of levelChoices()) if (!(pick.choix[c.id] || []).length) {
         const opts = optionsOf(c), first = (c.conseil || []).filter(o => opts.includes(o));
         pick.choix[c.id] = [...first, ...opts.filter(o => !first.includes(o))].slice(0, c.nombre || 1);
@@ -107,7 +119,7 @@ const dndCreate = (() => {
       pick.bonus = { mode: "2-1", plus2: best[0] || bg[0], plus1: best[1] || bg.find(k => k !== (best[0] || bg[0])) };
     }
     function autoSkills() {
-      const have = given(), want = (quick.classes[pick.classe?.nom]?.competences || []).map(toSkill).filter(Boolean);
+      const have = given(), want = [...pick.voulu.competences, ...(quick.classes[pick.classe?.nom]?.competences || []).map(toSkill).filter(Boolean)];
       const pool = [...want, ...classSkillList()].filter((s, i, a) => a.indexOf(s) === i && !have.includes(s) && classSkillList().includes(s));
       pick.competences = pool.slice(0, classSkillCount());
       const extra = skillNeed() - classSkillCount(), rest = [...speciesSkillOptions(), ...SKILLS].filter(s => !have.includes(s) && !pick.competences.includes(s));
@@ -188,6 +200,7 @@ const dndCreate = (() => {
           el("p", { className: "muted small", textContent: t("create.skills_count", { have: mine.length, need }) })];
       }
       if (s === 5) {
+        placeWishes();
         const out = [guide(s)];
         for (const c of levelChoices()) {
           const opts = optionsOf(c), chosen = pick.choix[c.id] || [];
@@ -247,12 +260,14 @@ const dndCreate = (() => {
         if (!b.texte.trim()) return say.focus();
         ask.disabled = true; note.textContent = t("create.own_thinking");
         const r = await fetch("/api/historique-perso", { method: "POST", headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ texte: b.texte, classe: pick.classe?.nom || "", listes: { dons: originFeats(), outils: tools() } }) }).catch(() => null);
+          body: JSON.stringify({ texte: b.texte, classe: pick.classe?.nom || "", listes: { dons: originFeats(), outils: tools(), styles: styleList() } }) }).catch(() => null);
         const got = r && r.ok ? await r.json() : null;
         if (!got) { ask.disabled = false; note.textContent = t("create.own_failed"); return; }
         Object.assign(b, { nom: got.nom || b.nom, resume: got.resume || b.resume, caracteristiques: (got.caracteristiques || []).map(k => ABIL_NAME[k]).filter(Boolean),
           don: got.don || b.don, competences: got.competences?.length ? got.competences : b.competences, outil: got.outil || b.outil });
+        pick.voulu = { style: got.style_de_combat || "", competences: got.competences_classe || [], autres: got.autres || [] };          // every other choice he said (DND-pu6)
         pick.bonus = { mode: "2-1", plus2: null, plus1: null };
+        placeWishes();
         draw();
       };
       const name = el("input", { value: b.nom, maxLength: 40, placeholder: t("create.own_name") }); name.oninput = () => { b.nom = name.value; foot(); };
@@ -261,7 +276,9 @@ const dndCreate = (() => {
         el("div", { className: "pf2-skills-pick" }, ...list.map(x => chip(show(x), arr.includes(x), () => { const i = arr.indexOf(x); if (i >= 0) arr.splice(i, 1); else if (n === 1) arr.splice(0, arr.length, x); else arr.push(x); pick.bonus = { mode: "2-1", plus2: null, plus1: null }; pick.competences = []; draw(); }, n > 1 && arr.length >= n)))];
       const one = (label, list, key) => [el("p", { className: "small" }, el("b", { textContent: label })),
         el("div", { className: "pf2-skills-pick" }, ...list.map(x => chip(x, b[key] === x, () => { b[key] = x; pick.competences = []; draw(); })))];
+      const v = pick.voulu, kept = [v.style, ...v.competences, ...v.autres].filter(Boolean);
       out.push(el("div", { className: "create-own" }, el("p", { className: "small", textContent: t("create.own_help") }), say, el("div", { className: "row" }, ask, note), name, sum,
+        ...(kept.length ? [el("p", { className: "small own-wishes", textContent: t("create.own_wish_kept", { list: kept.join(", ") }) })] : []),
         ...pickN(t("create.own_abilities"), Object.values(ABIL_NAME), b.caracteristiques, 3),
         ...one(t("create.own_feat"), originFeats(), "don"),
         ...pickN(t("create.own_skills"), SKILLS, b.competences, 2),
@@ -320,6 +337,8 @@ const dndCreate = (() => {
       lines.push(...traits.map(([n, e]) => `${n} (${rn(pick.espece.nom)}) : ${e}`));
       for (const [id, v] of Object.entries(pick.especeChoix)) if (id !== "don_origine" && v) lines.push(`${(sp().choix || []).find(c => c.id === id)?.nom || id} : ${v}`);
       for (const c of levelChoices()) if (c.id !== "style_de_combat" && c.id !== "expertise" && (pick.choix[c.id] || []).length) lines.push(`${c.nom} : ${pick.choix[c.id].join(", ")}`);
+      const later = pick.voulu.style && !(pick.choix.style_de_combat || []).includes(pick.voulu.style) && styleLevel() > 1 && styleList().includes(pick.voulu.style);
+      if (later) lines.push(`Style de combat (choix dit pour le niveau ${styleLevel()}) : ${pick.voulu.style}`);          // sheet data, in French as the rest; the level-up offers it first
       if (spellbook() && pick.sorts.length) lines.push(t("create.sheet_prepared", { list: pick.sorts.join(", ") }));
       if (pick.historique.custom) lines.push(t("create.sheet_own_background", { bg: pick.historique.nom, text: pick.historique.resume || "", abilities: pick.historique.caracteristiques.join(", "), feat: pick.historique.don, skills: pick.historique.competences.join(", ") }));
       lines.push(t("create.sheet_background", { bg: pick.historique.nom, how: pick.bonus.mode === "1-1-1" ? bgAbil().map(a => `+1 ${ABIL_NAME[a]}`).join(", ") : `+2 ${ABIL_NAME[pick.bonus.plus2]}, +1 ${ABIL_NAME[pick.bonus.plus1]}`, tool: pick.historique.outil || "" }));
@@ -344,6 +363,8 @@ const dndCreate = (() => {
       calc(); applyCalc();
       fm.elements.po.value = gold;
       fm.elements.train_de_vie.value = t("page.index.modeste_1_po_par_jour");
+      const said = [...pick.voulu.competences.filter(x => !skills.has(x)), ...pick.voulu.autres];          // said aloud and not placed by a step: kept in the notes
+      if (said.length) fm.elements.notes.value = [fm.elements.notes.value, t("create.sheet_wishes", { list: said.join(" ; ") })].filter(Boolean).join(NLc);
     }
 
     const d = document.getElementById("dnd-create") || document.body.appendChild(el("dialog", { id: "dnd-create", className: "pf2-create" }));
@@ -353,7 +374,7 @@ const dndCreate = (() => {
       const back = el("button", { type: "button", textContent: t("pf2.back"), disabled: s === 0 }); back.onclick = () => { pick.step -= 1; draw(); };
       const next = el("button", { type: "button", className: "primary", textContent: last ? t("pf2.create_character") : t("pf2.next"), disabled: !ok[s] });
       next.onclick = () => {
-        if (!last) { pick.step += 1; if (pick.step === 3 && pick.methode === "achat" && ABIL.every(a => pick.scores[a] === 8)) autoAbilities(); return draw(); }
+        if (!last) { pick.step += 1; if (pick.step === 3 && pick.methode === "achat" && ABIL.every(a => pick.scores[a] === 8)) autoAbilities(); if (pick.step === 4 && !pick.competences.length && pick.voulu.competences.length) wishSkills(); return draw(); }
         build();
         d.close();
         $("#sheet-form").requestSubmit();          // saved at once, as the quick character was: the newcomer can sit down and play

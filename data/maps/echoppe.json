@@ -1,0 +1,475 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_echoppe.jpg",
+ "sombre": false,
+ "arrivee": "entrée",
+ "description": "Une échoppe, vue de haut sans son toit, l'après-midi : au sud, la rue et la porte de la boutique ; dedans, la boutique, un long comptoir de bois qui la traverse d'ouest en est au tiers de sa hauteur, ouvert à son bout est pour passer derrière ; derrière le comptoir, de hautes étagères pleines tout le long du mur du nord et, dans le coin, un petit bureau, son registre et son tabouret ; devant, côté clients, des étagères le long du mur de l'ouest et du mur de l'est, une table de marchandises au milieu, des tonneaux, des sacs et des paniers près de la porte, un tapis sur le seuil ; à l'est, derrière le comptoir, une porte dans le mur mène à la réserve : des étagères au nord et à l'est, des sacs, un établi dans le coin sud-ouest et une grosse pile de caisses au sud-est. Selon la ville, une boutique de granit et de dalles grises, pleine de cordages, de lanternes et de goudron (un shipchandler de la côte), une boutique de brique rouge et de tomettes, pleine de cadenas, de clés et de petites horloges (Clavière), ou une boutique à colombages blanchis et à plancher blond, pleine de draps de couleur, de poteries et de pots de miel (le Val).",
+ "variantes": [
+  "map_echoppe_b.jpg",
+  "map_echoppe_c.jpg"
+ ],
+ "zones": {
+  "entrée": [
+   7,
+   10
+  ],
+  "rue": [
+   11,
+   14
+  ],
+  "devant le comptoir": [
+   9,
+   6
+  ],
+  "derrière le comptoir": [
+   8,
+   4
+  ],
+  "bout du comptoir": [
+   14,
+   5
+  ],
+  "table des marchandises": [
+   7,
+   9
+  ],
+  "porte de la réserve": [
+   16,
+   4
+  ],
+  "réserve": [
+   19,
+   4
+  ],
+  "fond de la réserve": [
+   19,
+   10
+  ]
+ },
+ "grille": [
+  "########################",
+  "#...ooooooooooo.#ooooo.#",
+  "#..oooooooooooo.#ooooo.#",
+  "#..o............#....oo#",
+  "#....................oo#",
+  "#oooooooooooo...#....oo#",
+  "#..............o#....oo#",
+  "#oo............o#...ooo#",
+  "#oo..oooo......o#...ooo#",
+  "#oo............o#oo.ooo#",
+  "#.ooo.....oooo.o#oo.ooo#",
+  "#.ooo.....oooo.o#...ooo#",
+  "#######..###############",
+  "........................",
+  "........................",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "comptoir",
+   "cases": [
+    [
+     1,
+     5,
+     12,
+     5
+    ]
+   ],
+   "note": "du bois épais : on saute par-dessus, on s'abrite derrière (abri partiel) ; ouvert à son bout est"
+  },
+  {
+   "nom": "étagères du mur du nord",
+   "cases": [
+    [
+     4,
+     1,
+     14,
+     2
+    ]
+   ],
+   "note": "hautes, pleines de marchandises : on y grimpe (Athlétisme difficulté 10), on les renverse"
+  },
+  {
+   "nom": "bureau du marchand",
+   "cases": [
+    [
+     3,
+     2,
+     3,
+     3
+    ]
+   ],
+   "note": "son registre, son encrier, le tabouret devant"
+  },
+  {
+   "nom": "étagères des clients",
+   "cases": [
+    [
+     1,
+     7,
+     2,
+     9
+    ],
+    [
+     15,
+     6,
+     15,
+     11
+    ]
+   ],
+   "note": "le long des murs de l'ouest et de l'est"
+  },
+  {
+   "nom": "table des marchandises",
+   "cases": [
+    [
+     5,
+     8,
+     8,
+     8
+    ]
+   ],
+   "note": "ce qui est à vendre aujourd'hui ; on la renverse pour s'abriter"
+  },
+  {
+   "nom": "tonneaux, sacs et paniers",
+   "cases": [
+    [
+     2,
+     10,
+     4,
+     11
+    ],
+    [
+     10,
+     10,
+     13,
+     11
+    ]
+   ],
+   "note": "près de la porte : terrain difficile ; abri partiel"
+  },
+  {
+   "nom": "étagères de la réserve",
+   "cases": [
+    [
+     17,
+     1,
+     21,
+     2
+    ],
+    [
+     21,
+     3,
+     22,
+     6
+    ]
+   ],
+   "note": "les réserves de la boutique"
+  },
+  {
+   "nom": "pile de caisses",
+   "cases": [
+    [
+     20,
+     7,
+     22,
+     11
+    ]
+   ],
+   "note": "des caisses de marchandises, jusqu'à hauteur d'homme : on y grimpe ; abri"
+  },
+  {
+   "nom": "établi de la réserve",
+   "cases": [
+    [
+     17,
+     9,
+     18,
+     10
+    ]
+   ],
+   "note": "des outils, de la ficelle, des étiquettes"
+  },
+  {
+   "nom": "rue",
+   "cases": [
+    [
+     0,
+     13,
+     23,
+     15
+    ]
+   ],
+   "note": "pavée ou de terre battue selon la ville"
+  },
+  {
+   "nom": "murs et cloisons",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     16,
+     1,
+     16,
+     1
+    ],
+    [
+     23,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     16,
+     2,
+     16,
+     2
+    ],
+    [
+     23,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     16,
+     3,
+     16,
+     3
+    ],
+    [
+     23,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     0,
+     4
+    ],
+    [
+     23,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     0,
+     5
+    ],
+    [
+     16,
+     5,
+     16,
+     5
+    ],
+    [
+     23,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     0,
+     6
+    ],
+    [
+     16,
+     6,
+     16,
+     6
+    ],
+    [
+     23,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     0,
+     7
+    ],
+    [
+     16,
+     7,
+     16,
+     7
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     0,
+     8
+    ],
+    [
+     16,
+     8,
+     16,
+     8
+    ],
+    [
+     23,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     0,
+     9
+    ],
+    [
+     16,
+     9,
+     16,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     0,
+     10
+    ],
+    [
+     16,
+     10,
+     16,
+     10
+    ],
+    [
+     23,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     0,
+     11
+    ],
+    [
+     16,
+     11,
+     16,
+     11
+    ],
+    [
+     23,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     6,
+     12
+    ],
+    [
+     9,
+     12,
+     23,
+     12
+    ]
+   ],
+   "note": "de la pierre, de la brique ou des colombages selon la ville ; sans toit sur l'image"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de la réserve",
+   "genre": "porte",
+   "case": [
+    16,
+    4
+   ],
+   "note": "une porte basse dans le mur, derrière le comptoir ; le marchand la ferme à clé la nuit"
+  },
+  {
+   "nom": "registre du marchand",
+   "genre": "livre",
+   "case": [
+    3,
+    3
+   ],
+   "note": "ce qui s'est vendu, à qui, et ce que chacun doit encore",
+   "peint": true
+  },
+  {
+   "nom": "cassette du marchand",
+   "genre": "coffre",
+   "case": [
+    12,
+    4
+   ],
+   "etat": "verrouillé",
+   "note": "sous le comptoir : la recette du jour",
+   "variante": "b"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte de la boutique",
+   "en": "the shop door",
+   "cases": [
+    [
+     7,
+     12
+    ],
+    [
+     8,
+     12
+    ]
+   ],
+   "vers": "@retour",
+   "sens": "sortir",
+   "moyen": "porte"
+  }
+ ]
+}

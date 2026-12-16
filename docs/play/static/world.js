@@ -22,12 +22,33 @@
     return { x: x0, y: y0, w, h };
   };
   const days = n => `${String(n).replace(".", ",")} jour${n > 1 ? "s" : ""}`;
+  /* The quickest way, in days, on the roads the party knows (the server finds the same one when the party sets out). */
+  const way = (d, from, to) => {
+    const best = { [from]: 0 }, prev = {}, left = new Set([from]);
+    while (left.size) {
+      const at = [...left].reduce((a, b) => (best[a] <= best[b] ? a : b));
+      left.delete(at);
+      if (at === to) { const out = [to]; while (out[0] !== from) out.unshift(prev[out[0]]); return { places: out, days: best[to] }; }
+      for (const r of d.routes) {
+        if (r.de !== at && r.a !== at) continue;
+        const next = r.de === at ? r.a : r.de;
+        if (best[at] + r.jours < (best[next] ?? Infinity)) { best[next] = best[at] + r.jours; prev[next] = at; left.add(next); }
+      }
+    }
+    return null;
+  };
 
   const world = {
     data: null, ratio: 0.66, shown: false, card: null, picked: null,
     box: () => document.getElementById("world"),
     isOpen() { return !this.box().hidden; },
-    open() { if (!this.data) return; this.box().hidden = false; document.body.classList.add("world-open"); this.draw(); },
+    open() {
+      if (!this.data) return;
+      this.box().hidden = false; document.body.classList.add("world-open");
+      const bar = document.getElementById("topbar")?.getBoundingClientRect();          // on a narrow screen the top buttons stand over the map's title and its close button
+      this.box().style.paddingTop = bar && innerWidth <= 820 && bar.bottom > 0 ? `${Math.ceil(bar.bottom) + 4}px` : "";
+      this.draw();
+    },
     close() { this.box().hidden = true; document.body.classList.remove("world-open"); },
 
     /* called with every state of the table */
@@ -35,13 +56,16 @@
       const had = this.data;
       this.data = next || null;
       document.getElementById("open-world").hidden = !this.data;
-      if (!this.data) { this.shown = false; this.card = this.picked = null; return this.close(); }
+      if (!this.data) { this.shown = false; this.card = this.picked = null; this.lobby(); return this.close(); }
       if (this.data.montre !== this.shown) { this.shown = this.data.montre; this.shown ? this.open() : this.close(); }          // the GM unrolls the map on every screen, or puts it away
+      const road = this.data.groupe?.route, wasRoad = had?.groupe?.route;
+      if (road && this.data.montre !== false && (road !== wasRoad || this.data.groupe.jour !== had?.groupe?.jour) && had) this.open();          // on the road the world map is what the table sees: at the start and at each day's march (Alex, 14 Dec 2026)
       if (this.card && !this.data.cartes.some(c => c.id === this.card)) this.card = null;
       if (this.isOpen()) this.draw(had);
     },
 
     draw(had) {
+      if (!this.data) return;          // a picture that finished loading after the world was put away (game over, another table): nothing to draw
       const d = this.data, W = 1000 * (d.echelle || 1), H = Math.round(W * this.ratio), v = view(d, this.ratio), frame = document.getElementById("world-frame"), art = document.getElementById("world-art");
       document.getElementById("world-name").textContent = d.nom;
       document.getElementById("world-where").textContent = d.groupe?.route ? t("world.group_traveling", {location: d.groupe.nom, days: days(d.groupe.jours - d.groupe.jour)})
@@ -99,6 +123,16 @@
         if (was && (was[0] !== point[0] || was[1] !== point[1])) requestAnimationFrame(() => requestAnimationFrame(() => { [party.style.left, party.style.top] = pos(point).map(n => n + "%"); }));      // a day's march is seen
       }
 
+      for (const o of d.autres || []) {          // the other characters of this world, greyed at their place (DND-e38)
+        if (!o.point) continue;
+        const pin = html("div", "world-other" + (o.en_partie ? " playing" : ""));
+        const said = t("world.other_pin", { name: o.nom, place: o.lieu || "?", day: o.jour }) + (o.en_partie ? ", " + t("world.char_playing", { table: o.en_partie }) : "");
+        pin.title = said; pin.setAttribute("aria-label", said);
+        pin.append(html("i"), html("span", "", o.nom));
+        [pin.style.left, pin.style.top] = pos(o.point).map(n => n + "%");
+        pins.append(pin);
+      }
+
       const side = document.getElementById("world-side");
       side.replaceChildren();
       const picked = d.lieux.find(p => p.id === this.picked);
@@ -110,6 +144,22 @@
           return to ? `${to.nom} : ${days(r.jours)}${r.genre === "mer" ? " par la mer" : r.genre === "sentier" ? " par le sentier" : ""}` : null; }).filter(Boolean);
         if (ends.length) { const ul = html("ul"); for (const e of ends) ul.append(html("li", "", e)); card.append(html("p", "", "D'ici :"), ul); }
         else card.append(html("p", "muted", t("world.no_known_roads")));
+        const here = d.groupe?.lieu;
+        if (here && here !== picked.id) {          // touch a place, then set out: no need to say it aloud (Alex, 14 Dec 2026)
+          const plan = way(d, here, picked.id);
+          if (plan) {
+            const via = plan.places.slice(1, -1).map(id => d.lieux.find(p => p.id === id)?.nom).filter(Boolean);
+            const go = html("button", "world-go", t("world.travel_go", { place: picked.nom }));
+            go.type = "button"; go.id = "world-go";
+            card.append(html("p", "world-plan", t("world.travel_plan", { days: days(plan.days) }) + (via.length ? " " + t("world.travel_via", { places: via.join(", ") }) : "")), go);
+            go.onclick = () => {
+              go.disabled = true;
+              const by = typeof who === "string" ? who : "Table";
+              if (typeof send === "function") send({ type: "voyage", vers: picked.id, who: by, text: t("world.travel_said", { place: picked.nom }) });
+              this.picked = null;
+            };
+          } else card.append(html("p", "muted", t("world.travel_none")));
+        }
         side.append(card);
       }
       side.append(html("h3", "", t("world.group_maps")));
@@ -132,6 +182,152 @@
         box.append(ul);
         side.append(box);
       }
+      this.partySide(side);
+    },
+
+    /* ---- split up, join again (Alex, 15 Dec 2026, DND-e38) ---- */
+    api(path, body) {
+      return fetch(path, body === undefined ? {} : { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    },
+    mine() { return typeof device !== "undefined" && device.mine ? device.mine() : []; },
+    master() { const me = typeof accountsUI !== "undefined" ? accountsUI.me : null; return !me?.comptes || ["maitre", "super_admin"].includes(me.role); },
+    partySide(side) {
+      const fight = typeof state !== "undefined" && state.combat;
+      const mine = this.mine();
+      if (mine.length || this.master()) {
+        const box = html("section", "world-split");
+        box.id = "world-split";
+        box.append(html("h3", "", t("world.mine_here")));
+        for (const c of mine) {
+          const b = html("button", "world-part", t("world.part_ways") + " : " + c.nom);
+          b.type = "button"; b.dataset.id = c.id; b.disabled = !!fight;
+          b.title = fight ? t("world.not_in_fight") : t("world.part_ways_note");
+          b.onclick = () => this.partWays(c, b);
+          box.append(b);
+        }
+        if (mine.length) box.append(html("p", "muted small", fight ? t("world.not_in_fight") : t("world.part_ways_note")));
+        if (this.master()) {
+          const s = html("button", "world-splitup quiet", t("world.split_up"));
+          s.type = "button"; s.id = "world-splitup";
+          s.onclick = async () => {
+            if (!confirm(t("world.split_up_confirm"))) return;
+            s.disabled = true;
+            const r = await this.api("/api/monde/separer", {});
+            if (!r.ok) { s.disabled = false; this.notice({ type: "erreur", text: (await r.json().catch(() => ({}))).detail?.text || t("world.failed") }); }
+          };
+          box.append(s);
+        }
+        side.append(box);
+      }
+      const roster = html("section", "world-roster");
+      roster.id = "world-roster-side";
+      side.append(roster);
+      this.roster(roster);
+    },
+    async partWays(c, b) {
+      if (b) b.disabled = true;
+      const r = await this.api("/api/monde/partir", { id: c.id });
+      const body = await r.json().catch(() => ({}));
+      if (!r.ok) { if (b) b.disabled = false; return this.notice({ type: "erreur", text: body.detail?.text || body.detail || t("world.failed") }); }
+      this.untick([c.nom]);
+      this.notice({ type: "parti", nom: c.nom, table: body.url ? body : null });
+    },
+    untick(names) {
+      if (typeof device === "undefined") return;
+      device.seat = device.seat.filter(id => !names.includes((characters.find(c => c.id === id) || {}).nom));
+      device.save();
+      for (const f of ["renderWho", "renderSeat", "renderState"]) if (typeof window[f] === "function") window[f]();
+    },
+    /* « Dans ce monde »: every character of this world instance, where it stands, its day, the table it plays at (Alex: « Tous ceux du monde ») */
+    async roster(box) {
+      if (!box) return;
+      let got;
+      try { const r = await fetch("/api/monde/persos"); if (!r.ok) { box.hidden = true; return; } got = await r.json(); } catch { box.hidden = true; return; }
+      box.hidden = false;
+      box.replaceChildren(html("h3", "", t("world.in_this_world")));
+      const list = got.persos.filter(c => !c.en_jeu_ici);
+      if (!list.length) { box.append(html("p", "muted small", t("world.nobody_else"))); return; }
+      const ul = html("ul", "world-chars");
+      for (const c of list) {
+        const li = html("li", "world-char" + (c.a_moi ? " mine" : ""));
+        const img = html("img"); img.src = "./static/art/" + (c.portrait || "tok_inconnu.jpg"); img.alt = "";
+        const where = [c.lieu ? t("world.char_where", { place: c.lieu, day: c.jour }) : "", c.en_partie ? t("world.char_playing", { table: c.en_partie }) : "", c.ici ? t("world.char_here") : ""].filter(Boolean).join(" ; ");
+        li.append(img, html("b", "", c.nom), html("small", "", where));
+        if (c.a_moi && !c.ici) {
+          const go = html("button", "world-bring", t("world.bring"));
+          go.type = "button"; go.dataset.id = c.id;
+          go.onclick = async () => {
+            go.disabled = true;
+            const r = await this.api("/api/characters/amener", { id: c.id });
+            const body = await r.json().catch(() => ({}));
+            this.notice(r.ok ? { type: "info", text: t("world.brought", { name: c.nom }) } : { type: "erreur", text: body.detail || t("world.failed") });
+            if (r.ok && typeof loadCharacters === "function") loadCharacters();
+            this.roster(box);
+          };
+          li.append(go);
+        }
+        ul.append(li);
+      }
+      box.append(ul);
+    },
+    lobby() {          // the start panel's list, between games
+      const box = document.getElementById("world-roster");
+      const now = Date.now();
+      if (!box || now - (this.lobbyAt || 0) < 4000) return;
+      this.lobbyAt = now;
+      this.roster(box);
+    },
+    /* what the server says of one's characters: playing elsewhere (« Le reprendre »), gone their own way, the group split up */
+    notice(m) {
+      let dlg = document.getElementById("world-notice");
+      if (!dlg) {
+        dlg = html("div", "world-notice"); dlg.id = "world-notice"; dlg.setAttribute("role", "alertdialog");
+        document.body.append(dlg);
+      }
+      dlg.replaceChildren();
+      const line = (text) => dlg.append(html("p", "", text));
+      const openMine = (name, id) => {
+        const b = html("button", "primary world-open-mine", t("world.open_my_table"));
+        b.type = "button";
+        b.onclick = async () => {
+          b.disabled = true;
+          const c = (typeof characters !== "undefined" ? characters : []).find(x => x.nom === name || x.id === id);
+          const r = await this.api("/api/monde/partir", { id: c?.id || id });
+          const body = await r.json().catch(() => ({}));
+          if (r.ok && body.url) location.href = body.url; else { b.disabled = false; line(body.detail?.text || body.detail || t("world.failed")); }
+        };
+        dlg.append(b);
+      };
+      if (m.type === "verrou") {
+        this.untick(m.persos.map(p => p.nom));
+        for (const p of m.persos) {
+          line(t("world.held", { name: p.nom, table: p.table }));
+          if (!p.a_moi) continue;
+          const b = html("button", "primary world-take-back", t("world.take_back"));
+          b.type = "button"; b.dataset.id = p.id;
+          b.onclick = async () => {
+            b.disabled = true;
+            const r = await this.api("/api/monde/reprendre", { id: p.id });
+            if (!r.ok) { b.disabled = false; return line(t("world.failed")); }
+            if (typeof device !== "undefined" && !device.seat.includes(p.id)) { device.seat.push(p.id); device.watch = false; device.save(); }
+            for (const f of ["renderWho", "renderSeat", "renderState"]) if (typeof window[f] === "function") window[f]();
+            if (typeof hello === "function") hello([p.nom]);
+            line(t("world.taken_back", { name: p.nom }));
+          };
+          dlg.append(b);
+        }
+      } else if (m.type === "parti") {
+        this.untick([m.nom]);
+        line(t("world.parted", { name: m.nom }));
+        if (m.table?.url) { const a = html("a", "primary world-open-mine", t("world.open_my_table")); a.href = m.table.url; dlg.append(a); }
+        else openMine(m.nom);
+      } else if (m.type === "separes") {
+        line(t("world.split_done"));
+        for (const c of this.mine().filter(c => (m.noms || []).includes(c.nom))) { line(c.nom); openMine(c.nom, c.id); }
+      } else line(m.text || "");
+      const close = html("button", "quiet", t("world.close"));
+      close.type = "button"; close.onclick = () => dlg.remove();
+      dlg.append(close);
     },
   };
   window.world = world;

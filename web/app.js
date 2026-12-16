@@ -330,14 +330,15 @@ const audio = {
     if (old) fade(old, 0, 1500, () => old.pause());
     bed.id = id; bed.el = null;
     if (id !== "silence" && id in cues[dir]) {
-      const start = (base, failed) => {
+      const start = (base, failed, ended) => {          // ended: the mood has other pieces, the next one follows this one instead of looping it
         if (bed.id !== id || bed.el) return;          // another cue came while the list was read
         const target = () => this.vol[kind === "music" ? "music" : "amb"] * (kind === "music" && this.speaking ? 0.45 : 1);
         const gone = () => { if (bed.el !== a) return; bed.el = null; if (failed) failed(); };      // this piece will not play here: the next one of the mood
         const own = /\.(mp3|ogg|m4a|wav)$/.test(base);          // a file the table sent keeps its own ending
         const a = base.startsWith("yt:") ? youTubeBed(base, gone) : new Audio(own ? base : base + ".ogg");   // ogg loops without a gap; mp3 is the fallback
         if (!base.startsWith("yt:")) a.onerror = () => { if (!own && !a.src.endsWith(".mp3")) { a.src = base + ".mp3"; a.play().then(() => fade(a, target(), 1500)).catch(() => {}); } else gone(); };
-        a.loop = true; a.volume = 0;
+        a.loop = !ended; a.volume = 0;
+        if (ended) a.onended = () => { if (bed.el !== a) return; bed.el = null; ended(); };          // a long scene hears the mood's pieces in turn (Alex, 14 Dec 2026: « toujours la même musique »)
         a.play().then(() => fade(a, target(), 1500)).catch(() => {});
         bed.el = a; bed.src = base;
         showPlaying();
@@ -346,7 +347,7 @@ const audio = {
         const list = all[id] || [];           // the pieces the table kept for this mood (or ambience), taken in turn: every screen takes the same one in the same minute and a half
         if (!list.length) return start(`/audio/${dir}/${id}`);
         const first = Math.floor(Date.now() / 90000) % list.length;
-        const from = k => { if (k < list.length) start(list[(first + k) % list.length], () => from(k + 1)); };
+        const from = (k, tries = 0) => { if (tries < list.length) start(list[(first + k) % list.length], () => from(k + 1, tries + 1), list.length > 1 ? () => from(k + 1) : null); };
         from(0);
       });
     }
@@ -877,14 +878,20 @@ const board = {
   light(now) {               // night and fog cover the map; each torch cuts a warm hole in it, and every flame breathes
     const shown = $("#light"), c = state.carte;
     let cv = shown;
-    if (c && floor.on) {          // on a calibrated floor: drawn in squares on a flat canvas of the same size, then bent onto the floor
+    /* A dark place on a calibrated floor (DND-wj9, Alex 14 Dec 2026, Haut-Corn: « ligne noire, ma lanterne ne fait pas effet »): the night,
+       the pools of light and the memory of what was lit are drawn straight on the board, each pool round on the ground under its flame and
+       foreshortened with the floor; they reach past the grid onto the painted slopes and houses. Drawn in squares and bent, they stopped
+       dead at the grid's edge, a straight black line, and a flame held up by someone on the first row fell off the grid. */
+    const direct = !!(c && floor.on && c.sombre);
+    if (c && floor.on) {          // on a calibrated floor: drawn in squares on a flat canvas of the same size, then bent onto the floor (a dark place: only the spell areas)
       this.flatCv ||= document.createElement("canvas");
       if (this.flatCv.width !== shown.width || this.flatCv.height !== shown.height) Object.assign(this.flatCv, { width: shown.width, height: shown.height });
-      cv = this.flatCv;
+      if (!direct) cv = this.flatCv;
       const sg = shown.getContext("2d");
       sg.setTransform(1, 0, 0, 1, 0, 0); sg.globalCompositeOperation = "source-over"; sg.clearRect(0, 0, shown.width, shown.height);
     }
     const g = cv.getContext("2d");
+    g.setTransform(1, 0, 0, 1, 0, 0);
     g.globalCompositeOperation = "source-over";
     g.clearRect(0, 0, cv.width, cv.height);
     if (!c) { this.flashes = []; return; }
@@ -904,9 +911,21 @@ const board = {
     this.flashes = this.flashes.filter(f => now < f.t0 + f.ms);
     const flashes = this.flashes.map(f => ({ ...f, k: now < f.t0 ? 0 : 1 - (now - f.t0) / f.ms })).filter(f => f.k > 0);
     if (this.flashes.length) more = true;
+    const pool = (ctx, t, r0, r, stops) => {          // a round pool on the ground round (t.cx, t.cy), the square under the flame, in squares, laid on the floor (direct)
+      const W = ctx.canvas.width, H = ctx.canvas.height, gx = (t.cx ?? t.x) + .5, gy = (t.cy ?? t.y) + .5;
+      const [ox, oy] = floor.toBoard(gx, gy), [ax, ay] = floor.toBoard(gx - .5, gy), [bx, by] = floor.toBoard(gx + .5, gy), [px, py] = floor.toBoard(gx, gy - .5), [qx, qy] = floor.toBoard(gx, gy + .5);
+      ctx.save();
+      ctx.setTransform((bx - ax) * W, (by - ay) * H, (qx - px) * W, (qy - py) * H, ox * W, oy * H);          // one square of the floor there is one unit
+      const gr = ctx.createRadialGradient(0, 0, r0, 0, 0, r);
+      stops(gr);
+      ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(0, 0, r, 0, 7); ctx.fill();
+      ctx.restore();
+    };
     const warm = (t, alpha, reach) => {          // the warm pool of light round a flame
-      const x = (t.x + .5) * cell, y = (t.y + .5) * cell, r = reach * cell, gr = g.createRadialGradient(x, y, 0, x, y, r), w = Math.round(176 + 40 * (t.k - 1) * 10);
-      gr.addColorStop(0, `rgba(255, ${Math.max(140, Math.min(215, w))}, 80, ${alpha})`); gr.addColorStop(.45, `rgba(242, 160, 60, ${alpha * .45})`); gr.addColorStop(1, "rgba(242, 150, 50, 0)");
+      const w = Math.round(176 + 40 * (t.k - 1) * 10), stops = gr => { gr.addColorStop(0, `rgba(255, ${Math.max(140, Math.min(215, w))}, 80, ${alpha})`); gr.addColorStop(.45, `rgba(242, 160, 60, ${alpha * .45})`); gr.addColorStop(1, "rgba(242, 150, 50, 0)"); };
+      if (direct) return pool(g, t, 0, reach, stops);
+      const x = (t.x + .5) * cell, y = (t.y + .5) * cell, r = reach * cell, gr = g.createRadialGradient(x, y, 0, x, y, r);
+      stops(gr);
       g.fillStyle = gr; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill();
     };
     if (!c.sombre) {          // by day a fire still glows warm round itself, under the fog
@@ -957,12 +976,20 @@ const board = {
           ctx.save();
           ctx.filter = "blur(7px)";
           ctx.fillStyle = `rgba(0,0,0,${strength})`;
-          for (const [x, y] of sight(t)) ctx.fillRect(x * cell - 1, y * cell - 1, cell + 2, cell + 2);
+          if (direct) {          // each square a quadrilateral of the floor
+            const W = ctx.canvas.width, H = ctx.canvas.height, at = (x, y) => { const [u, v] = floor.toBoard(x, y); return [u * W, v * H]; };
+            ctx.beginPath();
+            for (const [x, y] of sight(t)) [at(x - .03, y - .03), at(x + 1.03, y - .03), at(x + 1.03, y + 1.03), at(x - .03, y + 1.03)].forEach(([u, v], i) => i ? ctx.lineTo(u, v) : ctx.moveTo(u, v));
+            ctx.fill();
+          } else for (const [x, y] of sight(t)) ctx.fillRect(x * cell - 1, y * cell - 1, cell + 2, cell + 2);
           ctx.restore();
           return;
         }
-        const x = (t.x + .5) * cell, y = (t.y + .5) * cell, r = (t.lamp + 2.5) * cell * (ctx === g ? t.k : 1), gr = ctx.createRadialGradient(x, y, cell * .4, x, y, r);
-        gr.addColorStop(0, `rgba(0,0,0,${strength})`); gr.addColorStop(.55, `rgba(0,0,0,${strength * .85})`); gr.addColorStop(1, "rgba(0,0,0,0)");
+        const reach = (t.lamp + 2.5) * (ctx === g ? t.k : 1);
+        const stops = gr => { gr.addColorStop(0, `rgba(0,0,0,${strength})`); gr.addColorStop(.55, `rgba(0,0,0,${strength * .85})`); gr.addColorStop(1, "rgba(0,0,0,0)"); };
+        if (direct) return pool(ctx, t, .4, reach, stops);
+        const x = (t.x + .5) * cell, y = (t.y + .5) * cell, r = reach * cell, gr = ctx.createRadialGradient(x, y, cell * .4, x, y, r);
+        stops(gr);
         ctx.fillStyle = gr; ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill();
       };
       // what has never been lit stays black; what was lit earlier stays dimly visible; what is lit now is clear
@@ -977,7 +1004,7 @@ const board = {
       g.fillRect(0, 0, cv.width, cv.height);
       g.globalCompositeOperation = "destination-out";
       g.globalAlpha = .34;
-      g.drawImage(memory, 0, 0);
+      g.drawImage(memory, 0, 0, cv.width, cv.height);
       g.globalAlpha = 1;
       for (const t of lamps) hole(g, t, 1);
       for (const f of flashes) if (!c.labyrinthe) hole(g, { x: f.x, y: f.y, lamp: f.size, k: .6 + .4 * f.k }, .9 * f.k);          // a burst of fire lights the dark round it for a moment
@@ -986,7 +1013,12 @@ const board = {
       if (lamps.length && !calm && !c.labyrinthe) more = true;
     }
     for (const f of flashes) warm({ ...f, k: 1 }, .42 * f.k, f.size * (.7 + .3 * (1 - f.k)));
-    this.effect(g, cell);
+    if (direct) {          // the spell areas, drawn in squares, bent onto the floor over the night
+      const fg = this.flatCv.getContext("2d");
+      fg.setTransform(1, 0, 0, 1, 0, 0); fg.globalCompositeOperation = "source-over"; fg.clearRect(0, 0, cv.width, cv.height);
+      this.effect(fg, cell);
+      if ((c.effets || []).length || c.effet?.cells?.length || this.aiming?.cells?.length) floor.warpCanvas(g, this.flatCv);
+    } else this.effect(g, cell);
     if (more) this.frame();
   },
   bend(shown, flat, c) {          // the light drawn in squares, laid on the floor; off the grid (roofs, the sea) the night or the fog as at the grid's edge
@@ -1527,6 +1559,7 @@ function renderState() {
   $("#end-top").textContent = state.campagne ? t("start.end_session") : t("start.end_game");
   $("#end-game").textContent = state.campagne ? t("start.end_session_log") : t("start.end_game");
   renderTray(); renderAsk();
+  if (!$("#settings").hidden) diceLocks.show();          // the GM's lock shows in the master's switches too
   $("#scene-title").textContent = started ? (state.scene || t("start.game_begins")) : "";
   document.title = started && state.scene ? L10N.t("page.tab_in_game", {scene: state.scene}) : L10N.t("page.index.la_table");          // the browser tab names the adventure being played
   const moment = started && MOMENTS[state.moment] ? state.moment : "";          // the time of day, as the GM last said the characters know it; nothing when they cannot tell
@@ -1655,25 +1688,119 @@ const tempHp = {
 };
 const onTarget = word => target ? word + target : "";
 let edge = "";                  // "avantage" or "desavantage" for the next d20, chosen in the dice tray
+/* Who may roll what, now (DND-efo, docs/etude_des.html; Alex, 14 Dec 2026: « Oui, les choix recommandés »): the server's rule
+   (Table.roll_gate) read on this screen, so that what the table would refuse is greyed with its reason before anything is thrown.
+   Open: a roll asked of that character (by the GM or the table's rules); on its own turn in a fight, its attacks (the server's tally,
+   state.coups) and one damage roll after each; a Hit Die between fights; a superiority die in a fight. The server stays the judge. */
+const rollSort = (label, dice) => {
+  const f = fold(label || ""), d20 = (dice || []).length > 0 && dice.every(x => x.d === 20);
+  if (/man(oe|œ)uvre|maneuver|superiorit/.test(f)) return "maneuver";
+  if (/\bde de vie\b|hit di(e|ce)/.test(f)) return "hitdie";
+  if (!d20) return /degat|damage/.test(f) ? "damage" : "dice";
+  if (/contre la mort|death sav/.test(f)) return "death";
+  if (f.includes("initiative")) return "initiative";
+  if (/^(je lance|i cast) /.test(f)) return "spell";
+  if (/attaqu|attack/.test(f) && !/sauvegarde|saving|\bsave\b/.test(f)) return "attack";
+  return "check";
+};
+const diceLocked = name => { const held = (state.des_bloques || []).map(n => fold(n)); return held.includes("*") || held.includes(fold(name || "")); };
+function turnTally(name) {          // the turn's attacks made and allowed, damage rolls open: the server's count, else a fresh turn
+  const c = state.coups, f = state.combat;
+  if (c && f && fold(c.qui || "") === fold(name || "") && String(c.tour || "").split("|")[0] === String(f.round || 1)) return c;
+  return { attaques: 0, max: economy.swings(name), degats: 0 };
+}
+const critOf = name => { const c = turnTally(name); return c.degats > 0 && "critique" in c ? (c.critique || 0) > 0 : !!crits[name]; };          // the GM's [TOUCHE] says it once he has judged the blow (DND-pbq), else the screen's own natural 20
+const serverHits = name => { const c = state.coups, f = state.combat; return c && f && fold(c.qui || "") === fold(name || "") && String(c.tour || "").split("|")[0] === String(f.round || 1) ? Math.min(c.attaques || 0, economy.swings(name)) : 0; };
+function diceWhy(name, label, dice) {          // "" when the table expects this roll of that character now, else why not, in a few words
+  if (!state.started || DEMO || state.des_libres) return "";          // des_libres: an older test table (DND_DICE_GATE=off)
+  const kind = (dice || []).length && dice.every(x => x.d === 20) ? "d20" : "dice", sort = rollSort(label, dice);
+  if (liveAsks.some(a => fold(a.qui || "") === fold(name || "") && askOpen(a) && askKind(a.de) === kind)) return "";
+  if (diceLocked(name)) return t("dice.closed_locked");
+  if (state.combat?.tour) {
+    if (sort === "maneuver") return "";
+    if (fold(shownTurn() || "") !== fold(name || "")) return t("dice.closed_not_turn", { name });
+    if ((characters.find(x => x.nom === name) || {}).systeme === "pf2" && ["attack", "spell", "damage", "check"].includes(sort)) return "";          // Pathfinder: the GM keeps the count
+    const c = turnTally(name);
+    if (sort === "spell") return "";
+    if (sort === "attack") return c.attaques >= c.max ? t("dice.closed_attacks_done", { n: c.max }) : "";
+    if (sort === "damage") return c.degats > 0 ? "" : (c.attente || []).length ? t("dice.closed_wait_gm") : t("dice.closed_no_damage");          // opened by the GM's [TOUCHE] (DND-pbq)
+  } else if (sort === "hitdie") return "";
+  return t("dice.closed_not_asked");
+}
+const wishOf = label => String(label || "").replace(/^(Test|Jet|Sauvegarde)\b/, w => w.toLowerCase());
+function tryWish(c, label) {          // « Je tente… »: the wish goes to the GM as words, the GM asks for the roll if it wants one
+  if (!c) return;
+  who = c.nom; renderWho();
+  if (label) return say(L10N.proto("dice.try_check", { what: wishOf(label) }));
+  const what = prompt(t("dice.try_prompt", { name: c.nom }), "");
+  if (what && what.trim()) say(L10N.proto("dice.try_said", { what: what.trim().replace(/[.!]+$/, "") }));
+}
+function gateButton(b, c, label, dice, wish) {          // a roll button: greyed with its reason when the table does not expect that roll; a test then says « Je tente… » to the GM
+  const shut = c ? diceWhy(c.nom, label, dice) : "", why = !wish && shut === t("dice.closed_not_asked") ? t("dice.closed_not_asked_plain") : shut;
+  if (!why) return b;
+  b.classList.add("closed");
+  b.setAttribute("aria-disabled", "true");
+  b.title = why;
+  b.onclick = ev => { ev?.stopPropagation?.(); if (wish) tryWish(c, label); else addLine("error", t("dice.refused"), why, 0, Date.now()); };
+  return b;
+}
 function throwDice(name, label, dice, finish) {     // dice: [{d}]. Thrown by hand over the map when the dice in relief are there (dice3d.js), drawn otherwise;
   audio.unlock();                                  // finish(values) then says what was rolled: shown here, on the other screens, and told to the GM
   const by = device.mine().find(c => c.nom === name)?.nom || who, drawn = () => dice.map(x => d(x.d));
-  const tell = (values, tumble) => { const { roll, text } = finish(values); rollCard(roll, true, tumble); audio.hush(); send({ type: "say", text, who: by, roll }); settleAsks(by, roll.jet); };
-  if (window.dice3d?.able() && dice.length && state.carte) return void dice3d.ask(dice, by, t("dice.who_rolls", {name, label})).then(v => tell(v, false), () => tell(drawn(), true));
+  const why = diceWhy(by, label, dice);          // not expected now: nothing is thrown, the screen says why (the server would refuse it anyway)
+  if (why) return void addLine("error", t("dice.refused"), why === t("dice.closed_not_asked") ? t("dice.closed_not_asked_plain") : why, 0, Date.now());
+  let hand = null;
+  const tell = (values, tumble) => {
+    for (const [k, w] of askOut) if (w.hand === hand) askOut.delete(k);          // those dice answered: no longer waiting on the map
+    const { roll, text } = finish(values); rollCard(roll, true, tumble); audio.hush(); send({ type: "say", text, who: by, roll }); settleAsks(by, roll);
+  };
+  if (window.dice3d?.able() && dice.length && state.carte) {
+    hand = dice3d.ask(dice, by, t("dice.who_rolls", {name, label}));
+    askHand?.(hand);          // dice for a roll the GM asked: kept with that request, taken back if it goes or changes
+    return void hand.then(v => tell(v, false), e => { if (!e?.cancelled) tell(drawn(), true); });
+  }
   tell(drawn(), true);
 }
+/* What a character's features add to its own d20 by themselves (DND-gxd, web/levels.js): Advantage on initiative (Feral Instinct,
+   Remarkable Athlete, Assassinate), on Dexterity saves (Danger Sense), on Athletics (Remarkable Athlete); Advantage and Disadvantage
+   cancel out. "kind" of a roll from its label: initiative, sauvegarde:XXX, competence:Name. */
+function rollKind(label) {
+  const f = fold(L10N.canon(label || ""));
+  if (/^initiative/.test(f)) return "initiative";
+  const ab = ABILITIES.find(([, n]) => f.includes(fold(n)));
+  if (/sauvegarde|saving throw|\bsave\b/.test(f)) return ab ? "sauvegarde:" + ab[0] : "";
+  const skill = SKILLS.find(s => f.includes(fold(s)));
+  return skill ? "competence:" + skill : "";
+}
+function featureTwin(c, label, twin) {
+  const kind = c && window.Levels ? rollKind(label) : "";
+  if (!kind || !Levels.edge(c, kind) || (kind === "sauvegarde:DEX" && ((state.etats || {})[c.nom] || []).some(x => /neutralise|incapacit|paralys|etourdi|inconscient|petrifie/.test(fold(x))))) return twin;
+  return twin === "desavantage" ? "" : "avantage";
+}
 function rollFor(c, label, bonus, sides = 20) {
-  const name = c ? c.nom : "La table", twin = sides === 20 ? edge : "";
-  if (twin) { edge = ""; renderTray(); }
+  const name = c ? c.nom : "La table", chosen = sides === 20 ? edge : "", twin = sides === 20 ? featureTwin(c, label, chosen) : "";
+  if (chosen) { edge = ""; renderTray(); }
+  const skill = c && sides === 20 && window.Levels ? (rollKind(label).match(/^competence:(.+)$/) || [])[1] : null, floor = skill ? Levels.skillFloor(c, skill) : 0;          // Reliable Talent
+  const critAt = c && window.Levels ? Levels.critMin(c) : 20;          // Improved Critical: 19, Superior Critical: 18
   const jet = label + (twin ? (twin === "avantage" ? L10N.proto("dice.advantage_comma") : L10N.proto("dice.disadvantage_comma")) : "");
   throwDice(name, jet, twin ? [{ d: 20 }, { d: 20 }] : [{ d: sides }], v => {
-    const r = !twin ? v[0] : twin === "avantage" ? Math.max(v[0], v[1]) : Math.min(v[0], v[1]);
-    const how = twin ? L10N.proto("proto.twin", {edge: L10N.proto(twin === "avantage" ? "proto.adv" : "proto.dis"), a: v[0], b: v[1]}) : "";
+    const d20 = !twin ? v[0] : twin === "avantage" ? Math.max(v[0], v[1]) : Math.min(v[0], v[1]), r = floor && d20 < floor ? floor : d20;
+    const how = (twin ? L10N.proto("proto.twin", {edge: L10N.proto(twin === "avantage" ? "proto.adv" : "proto.dis"), a: v[0], b: v[1]}) : "") + (r !== d20 ? L10N.proto("proto.reliable", {roll: d20, floor}) : "");
     const total = r + bonus, hit = sides === 20 && isAttack(label);
-    if (hit) { if (r === 20) crits[name] = true; else delete crits[name]; }      // a critical hit doubles the damage dice thrown next
-    const nat = !hit ? "" : r === 20 ? L10N.proto("dice.crit_hit") : r === 1 ? L10N.proto("dice.crit_fumble") : "";
+    if (hit) { if (r >= critAt) crits[name] = true; else delete crits[name]; }      // a critical hit doubles the damage dice thrown next
+    const nat = !hit ? "" : r >= critAt ? L10N.proto("dice.crit_hit") : r === 1 ? L10N.proto("dice.crit_fumble") : "";
     return { roll: { qui: name, jet, de: "d" + sides, resultat: r, bonus, total }, text: L10N.proto("proto.roll_result", {label, how, sides, r, extra: bonus ? L10N.proto("proto.roll_extra", {bonus: signed(bonus), total}) : "", nat}) };
   });
+}
+/* A save and a skill check of a character, with what its features add (DND-gxd, web/levels.js): the Aura of Protection on every save,
+   half the proficiency bonus without the skill (Jack of All Trades), an ability added to some skills (Thaumaturge, Magician). */
+function saveOf(c, k) {
+  const m = c.modificateurs || {}, pb = c.maitrise || 2;
+  return (m[k] || 0) + ((c.sauvegardes || []).includes(k) ? pb : 0) + (window.Levels ? Levels.saveBonus(c) : 0);
+}
+function skillOf(c, skill) {
+  const m = c.modificateurs || {}, pb = c.maitrise || 2;
+  return window.Levels ? Levels.skillBonus(c, skill, SKILL_AB[skill]) : (m[SKILL_AB[skill]] || 0) + pb * ((c.competences || {})[skill] || 0);
 }
 /* The GM asked for a roll: find the bonus on the sheet from the name of the roll, so the player only taps. */
 function askBonus(c, jet) {
@@ -1682,9 +1809,9 @@ function askBonus(c, jet) {
   const named = x => f.includes(fold(x)) || f.includes(fold(L10N.pn(x)));          // the GM asks in the table's language
   const ab = ABILITIES.find(([k, label]) => named(label));
   if (f.includes("initiative")) return c.initiative || 0;
-  if (/sauvegarde|saving throw|\bsave\b/.test(f)) return ab ? (m[ab[0]] || 0) + ((c.sauvegardes || []).includes(ab[0]) ? pb : 0) : null;
+  if (/sauvegarde|saving throw|\bsave\b/.test(f)) return ab ? saveOf(c, ab[0]) : null;
   const skill = SKILLS.find(named);
-  if (skill) return (m[SKILL_AB[skill]] || 0) + pb * ((c.competences || {})[skill] || 0);
+  if (skill) return skillOf(c, skill);
   const attack = (c.attaques || []).find(a => a.nom && named(a.nom));
   if (attack) return parseInt(String(attack.bonus).replace("+", ""), 10) || 0;
   if (/\bsort|\bspell/.test(f)) return c.sort_attaque || 0;
@@ -1695,64 +1822,91 @@ function answerAsk(c, ask) {
   if (de === "d20" || de === "1d20") {
     const bonus = askBonus(c, jet);
     edge = fold(ask.avantage || "").startsWith("des") ? "desavantage" : ask.avantage ? "avantage" : "";
+    if (!ask.avantage && /attaque|attack/.test(fold(jet))) edge = ownEdge(c, (c.attaques || []).find(a => a.nom && (fold(jet).includes(fold(a.nom)) || fold(jet).includes(fold(L10N.pn(a.nom))))));
     return rollFor(c, jet + (/attaque|attack/.test(fold(jet)) ? onTarget(L10N.proto("proto.against")) : ""), bonus ?? 0);
   }
   const attack = (c.attaques || []).find(a => a.nom && (fold(jet).includes(fold(a.nom)) || fold(jet).includes(fold(L10N.pn(a.nom)))));
   const own = attack && /degat|damage/.test(fold(jet)) ? attack : null,          // "Dégâts, Épée longue" or, at an English table, "Damage, Longsword"
     count = t => [...String(t || "").matchAll(/(\d*)\s*d\s*(\d+)/gi)].reduce((n, m) => n + (+m[1] || 1), 0);
-  if (own && count(de) > count(own.degats) * (crits[c.nom] ? 2 : 1)) {          // the GM asks for more than the weapon (its dice plus a superiority die, a smite, a sneak attack): his dice are thrown, as he wrote them, with the weapon's kind of damage
+  if (own && count(de) > count(own.degats) * (critOf(c.nom) ? 2 : 1)) {          // the GM asks for more than the weapon (its dice plus a superiority die, a smite, a sneak attack): his dice are thrown, as he wrote them, with the weapon's kind of damage
     const kind = String(own.degats || "").replace(/[\d\s+\-d]+/i, "").trim();
+    // the weapon's flat bonus stays unless he wrote one himself (« 1d12+1d6 » for Hunter's Mark kept the musket's +3: 14 Dec 2026)
+    const flat = /[+-]\s*\d+(?!\s*d)/i.test(de.replace(/\d*d\d+/gi, "")) ? "" : (String(own.degats || "").replace(/\d+\s*d\s*\d+/gi, "").match(/[+-]\s*\d+/) || [""])[0].replace(/\s/g, "");
     delete crits[c.nom];          // the dice he asks for already count a critical hit
-    return rollDamage(c, { ...own, degats: de + (kind ? " " + kind : "") }, false);
+    return rollDamage(c, { ...own, sansCrit: true, degats: de + flat + (kind ? " " + kind : ""), sansRage: !flat || /rage/.test(fold(jet)), sansStyle: !flat, sansRiders: true, lancer: thrownSaid(jet, own.nom) }, false);          // his own number, or « rage comprise »: the rage bonus is his
   }
-  rollDamage(c, own || { nom: jet, degats: de }, !attack);
+  rollDamage(c, own ? { ...own, sansRage: /rage/.test(fold(jet)), lancer: thrownSaid(jet, own.nom) } : { nom: jet, degats: de }, !attack);
 }
 function askLabel(c, ask) {
   const de = String(ask.de || "d20"), bonus = /^1?d20$/i.test(de.trim()) ? askBonus(c, ask.jet || "") : null;
   const how = ask.avantage ? (fold(ask.avantage).startsWith("des") ? t("dice.with_disadvantage") : t("dice.with_advantage")) : "";
   return t("dice.ask_button", {roll: ask.jet || t("dice.roll_word"), die: de, bonus: bonus ? " " + signed(bonus) : "", how});
 }
-const askDone = new Set();          // rolls the GM asked for whose dice are already out on the map
+/* Requests and their dice. One request of a character for one kind of roll (a d20, or other dice) is one set of dice on the map: the
+   GM asking it again (« Relance avec avantage », the player spoke meanwhile) replaces it, it never adds a second set behind it to pop up
+   by itself after the throw (Alex, 14 Dec 2026: three musket shots, two damage throws). The server keeps the same rule (Table.take_ask). */
 const askKey = a => [a.qui, a.jet, a.de, a.avantage || "", a.t ?? ""].join("|");
+const askSpec = a => [fold(a.qui || ""), a.jet, a.de, a.avantage || ""].join("|");          // what the dice are, whatever the turn it was asked in
+const askKind = de => /^(1|2)?d20$/.test(String(de || "d20").toLowerCase().replace(/\s/g, "")) ? "d20" : "dice";
+const askOut = new Map();           // askKey -> {ask, hand}: the dice of a request out on the map (or in line), waiting for the hand
+let askHand = null;                 // set while a request's dice are being put out: throwDice hands it the dice3d promise
 /* The pictures of the table are shown when the voice gets to them, so the one on screen may be a few seconds old: a roll it asks for
-   counts only if the newest list received still asks for it. A request already answered never comes back with an older picture. */
+   counts only if the newest list received still asks for it (the same request, or the GM asking it again the same way). A request
+   already answered never comes back with an older picture. */
 let liveAsks = [];
 const askSettled = new Set();       // answered on this screen: stays out until the server's list has dropped it (the server may be busy with the GM for a while)
-const askOpen = a => !askSettled.has(askKey(a)) && liveAsks.some(l => askKey(l) === askKey(a))
-  && !(state.combat?.tour && fold(a.jet || "").includes("initiative"));          // the fight has begun: nobody is asked for initiative any more
+const liveOf = a => liveAsks.find(l => askKey(l) === askKey(a)) || liveAsks.find(l => askSpec(l) === askSpec(a) && (l.t ?? 0) > (a.t ?? 0));
+const askOpen = a => { const l = liveOf(a); return !!l && !askSettled.has(askKey(l)) && !askSettled.has(askKey(a))
+  && !(state.combat?.tour && fold(a.jet || "").includes("initiative")); };          // the fight has begun: nobody is asked for initiative any more
 const openAsks = () => (state.jets || []).filter(askOpen);
 const askedOf = c => c && liveAsks.find(a => fold(a.qui) === fold(c.nom) && askOpen(a));          // what the GM wants from this character, even before the voice says it
-function settleAsks(name, jet) {          // dice thrown for a character: they answer the request they name, else the oldest one asked of it
-  const mine = liveAsks.filter(a => fold(a.qui) === fold(name) && askOpen(a));
-  const hit = mine.find(a => a.jet && fold(jet || "").includes(fold(a.jet))) || mine[0];
+function settleAsks(name, roll) {          // dice thrown for a character: they answer the request they name, else the oldest one of that kind of dice
+  const jet = roll?.jet || "", kind = roll?.de ? askKind(roll.de) : null;
+  const mine = liveAsks.filter(a => fold(a.qui) === fold(name) && askOpen(a)), fits = mine.filter(a => !kind || askKind(a.de) === kind);
+  const hit = fits.find(a => a.jet && fold(jet).includes(fold(a.jet))) || fits[0];          // a d20 never answers a request for damage, nor the reverse
   // the same roll asked twice (the GM said it again while the dice were out: Alex's initiative, 3 Dec 2026) is answered by one throw
   if (hit) for (const a of mine) if (a === hit || fold(a.jet || "") === fold(hit.jet || "")) askSettled.add(askKey(a));
   renderAsk();
+}
+function putOut(c, ask) {          // the dice of a request out on the map, kept with it
+  let hand = null;
+  askHand = h => { hand = h; };
+  try { answerAsk(c, ask); } finally { askHand = null; }
+  if (hand) askOut.set(askKey(ask), { ask, hand });
 }
 /* A die of the tray pressed while the GM waits for a roll of that character: the roll asked for leaves, with its right dice. */
 function trayDie(c, n) {
   const ask = askedOf(c);
   if (!ask) return rollFor(c, "Jet de d" + n, 0, n);
-  if (askDone.has(askKey(ask)) && window.dice3d?.busy) return;          // its dice are already on the map, waiting for the hand
-  askDone.add(askKey(ask));
-  answerAsk(c, ask);
+  if ([...askOut.values()].some(w => askSpec(w.ask) === askSpec(ask))) return;          // its dice are already on the map, waiting for the hand
+  putOut(c, ask);
 }
 function renderAsk() {
   const box = $("#ask"), asks = openAsks();
-  for (const k of [...askDone]) if (!asks.some(a => askKey(a) === k)) askDone.delete(k);
   const sheetOf = a => device.mine().find(c => fold(c.nom) === fold(a.qui));
+  // dice out for a request that is no longer the open one: the same roll asked again keeps them, anything else takes them back
+  for (const [k, w] of [...askOut]) {
+    if (asks.some(a => askKey(a) === k)) continue;
+    const again = asks.find(a => !askOut.has(askKey(a)) && askSpec(a) === askSpec(w.ask));
+    askOut.delete(k);
+    if (again) askOut.set(askKey(again), { ask: again, hand: w.hand });
+    else w.hand.cancel?.();          // answered elsewhere, too old, or asked again otherwise (now with advantage): the waiting dice leave, nothing is sent
+  }
   const others = asks.filter(a => !sheetOf(a)).map(a => a.qui);
-  box.hidden = !state.started || PROJECTOR || !asks.length;
+  const shut = device.mine().filter(c => diceLocked(c.nom) && !asks.some(a => fold(a.qui) === fold(c.nom)));          // locked by the table master or the GM: said, with why
+  box.hidden = !state.started || PROJECTOR || (!asks.length && !shut.length);
   if (box.hidden) return;
-  const parts = [];
+  const parts = shut.map(c => el("small", { className: "warn dice-locked", textContent: t("dice.locked_banner", { name: c.nom }) }));
   for (const mine of asks.filter(sheetOf)) {
     const c = sheetOf(mine), key = askKey(mine);
-    const twin = [...askDone].some(k => k !== key && k.startsWith([mine.qui, mine.jet, mine.de].join("|") + "|"));          // the same roll already out on the map
-    if (twin) askDone.add(key);
-    if (askDone.has(key)) { parts.push(el("small", { className: "muted", textContent: t("dice.on_map", {name: c.nom, jet: mine.jet || t("dice.roll_word_lower")}) })); continue; }
+    if (askOut.has(key)) { parts.push(el("small", { className: "muted", textContent: t("dice.on_map", {name: c.nom, jet: mine.jet || t("dice.roll_word_lower")}) })); continue; }
     if (state.started && !PROJECTOR && state.carte && window.dice3d?.able()) {          // with dice in relief nothing to press: they come out by themselves, ready to be thrown
-      askDone.add(key);
-      setTimeout(() => { who = c.nom; renderWho(); renderSheet(); answerAsk(c, mine); renderAsk(); }, 0);
+      askOut.set(key, { ask: mine, hand: { cancel: () => false } });          // held until the dice are out, a moment later
+      setTimeout(() => {
+        askOut.delete(key);
+        if (!openAsks().some(a => askKey(a) === key)) return renderAsk();          // gone meanwhile
+        who = c.nom; renderWho(); renderSheet(); putOut(c, mine); renderAsk();
+      }, 0);
       continue;
     }
     const b = el("button", { type: "button", className: "primary big", textContent: askLabel(c, mine) });
@@ -1762,10 +1916,34 @@ function renderAsk() {
   if (others.length) parts.push(el("small", { className: "muted", textContent: t("dice.waiting_for", {who: others.join(", ")}) }));
   box.replaceChildren(...parts);
 }
+/* Extra damage dice of features on a weapon hit (DND-gxd, web/levels.js): Sneak Attack, Radiant Strikes, Divine Strike, Colossus Slayer,
+   Brutal Strike, Frenzy... The ones always there (Radiant Strikes) are thrown with the weapon; the others are chips beside the damage
+   button, chosen before the throw, once per turn when the rules say so. Chips chosen: riderOn[name] = Set of feature names. */
+const riderOn = {}, riderUsed = {};
+const turnKey = () => state.combat ? `${state.combat.round}|${state.combat.tour}` : "";
+function ridersFor(c, weapon) {
+  if (!window.Levels || !weapon) return [];
+  const k = catalogWeapon(weapon.nom), unarmed = fold(weapon.nom) === fold(UNARMED.nom), ranged = !!k && fold(k.cat || "").includes("distance");
+  const w = { unarmed, ranged, melee: unarmed || (!!k && !ranged) || (!k && !/arc|arbalete|fronde|flechette|sarbacane|pistolet|mousquet/.test(fold(weapon.nom))), finesse: !!k && /finesse/.test(fold(k.proprietes || "")) };
+  return Levels.riders(c, w, { raging: raging(c), reckless: reckless(c.nom) });
+}
+const riderSpent = (c, r) => r.une_fois && turnKey() && riderUsed[c.nom]?.[r.nom] === turnKey();
+const diceIn = text => [...String(text || "").matchAll(/(\d+)\s*d\s*(\d+)/gi)];
+const flatIn = text => [...String(text || "").replace(/\d+\s*d\s*\d+/gi, "").matchAll(/([+-])\s*(\d+)/g)].reduce((n, m) => n + (m[1] === "-" ? -1 : 1) * +m[2], 0);
+function riderChips(c, a) {
+  return ridersFor(c, a).filter(r => !r.auto).map(r => {
+    const on = !!riderOn[c.nom]?.has(r.nom), spent = riderSpent(c, r);
+    const b = el("button", { type: "button", className: "rider" + (on ? " on" : ""), ariaPressed: String(on), disabled: spent,
+      title: spent ? t("fight.rider_spent", {feature: rn(r.nom)}) : t("fight.rider_title", {feature: rn(r.nom), dice: r.des}), textContent: `+${r.des} ${rn(r.nom)}` });
+    b.dataset.rider = r.nom;
+    b.onclick = () => { const s = riderOn[c.nom] || (riderOn[c.nom] = new Set()); on ? s.delete(r.nom) : s.add(r.nom); renderSheet(); };
+    return b;
+  });
+}
 function rollDamage(c, attack, plain) {            // "1d8+3 tranchant", "2d6 + 1d4 feu": every die thrown, the flat bonus added
   const text = String(attack.degats || ""), dice = [...text.matchAll(/(\d+)\s*d\s*(\d+)/gi)];
   if (!dice.length) return;
-  const crit = !!crits[c.nom], twice = crit ? 2 : 1;
+  const crit = !attack.sansCrit && critOf(c.nom), twice = crit ? 2 : 1;          // sansCrit: the GM's own dice already count it
   delete crits[c.nom];
   const thrown = dice.flatMap(m => Array.from({ length: Math.min(40, +m[1] * twice) }, () => ({ d: +m[2] })));
   const flat = [...text.replace(/\d+\s*d\s*\d+/gi, "").matchAll(/([+-])\s*(\d+)/g)].reduce((n, m) => n + (m[1] === "-" ? -1 : 1) * +m[2], 0);
@@ -1776,17 +1954,30 @@ function rollDamage(c, attack, plain) {            // "1d8+3 tranchant", "2d6 + 
   const k = weapon ? Math.min(thrown.length, [...String(weapon.degats || "").matchAll(/(\d*)\s*d\s*(\d+)/gi)].reduce((n, m) => n + (+m[1] || 1), 0) * twice) : 0;
   const savage = k > 0 && hasFeature(c, "sauvagerie martiale") && (!turn || savaged[c.nom] !== turn);
   const again = savage ? thrown.slice(0, k).map(d => ({ d: d.d })) : [];
-  throwDice(c.nom, jet, [...thrown, ...again], rolls => {
-    let used = rolls.slice(0, thrown.length), note = "";
+  // Rage (SRD 5.2.1, Barbarian): an attack using Strength, while raging, deals the rage bonus more (« Rage » on its token: the table puts it there when it is said)
+  const rage = weapon && !attack.sansRage && raging(c) && strengthWeapon(c, weapon.nom) ? rageBonus(c) : 0;
+  const style = weapon ? styleDamage(c, weapon, attack) : { plus: 0, floor: false, notes: [] }, styled = attack.sansStyle ? 0 : style.plus;          // Fighting Style (DND-pu6)
+  const extra = weapon && !attack.sansRiders ? ridersFor(c, weapon).filter(r => !riderSpent(c, r) && (r.auto || riderOn[c.nom]?.has(r.nom))) : [];          // DND-gxd
+  const extraDice = extra.flatMap(r => diceIn(r.des).flatMap(m => Array.from({ length: Math.min(40, +m[1] * twice) }, () => ({ d: +m[2] })))), extraFlat = extra.reduce((n, r) => n + flatIn(r.des), 0);
+  if (extra.length) { delete riderOn[c.nom]; for (const r of extra) if (r.une_fois && turnKey()) (riderUsed[c.nom] || (riderUsed[c.nom] = {}))[r.nom] = turnKey(); }
+  throwDice(c.nom, jet, [...thrown, ...again, ...extraDice], rolls => {
+    const lows = style.floor ? rolls.filter(v => v <= 2) : [];
+    if (lows.length) rolls = rolls.map(v => v <= 2 ? 3 : v);          // Great Weapon Fighting: a 1 or a 2 counts as 3
+    let used = rolls.slice(0, thrown.length), note = lows.length ? L10N.proto("proto.gwf_note", {dice: lows.join(", ")}) : "";
+    const riderRolls = rolls.slice(thrown.length + again.length);
     if (savage) {
-      const first = rolls.slice(0, k), second = rolls.slice(thrown.length), total = r => r.reduce((a, b) => a + b, 0), best = total(second) > total(first) ? second : first;
+      const first = rolls.slice(0, k), second = rolls.slice(thrown.length, thrown.length + again.length), total = r => r.reduce((a, b) => a + b, 0), best = total(second) > total(first) ? second : first;
       used = [...best, ...used.slice(k)];
       note = L10N.proto("proto.savage", {a: first.join(L10N.proto("proto.and")), b: second.join(L10N.proto("proto.and")), kept: L10N.proto(best === first ? "proto.first" : "proto.second")});
       if (turn) savaged[c.nom] = turn;
     }
-    const sum = used.reduce((a, b) => a + b, 0);
-    return { roll: { qui: c.nom, jet, de: dice.map(m => m[1] * twice + "d" + m[2]).join("+"), resultat: sum, bonus: flat, total: sum + flat },
-      text: L10N.proto("proto.damage_result", {head: plain ? L10N.pn(attack.nom) : L10N.proto("proto.damage_of", {weapon: L10N.pn(attack.nom), target: on}), crit: crit ? L10N.proto("proto.crit_doubled") : "", dice: used.join(L10N.proto("proto.and")), note, flat: flat ? `, ${signed(flat)}` : "", total: sum + flat, kind: kind ? " " + L10N.pn(kind) : ""}) };
+    used = [...used, ...riderRolls];
+    const sum = used.reduce((a, b) => a + b, 0), plus = flat + rage + styled + extraFlat;
+    for (const r of extra) note += L10N.proto("proto.rider_note", {feature: L10N.pn(r.nom), dice: r.des});
+    if (rage) note += L10N.proto("proto.rage_note", {bonus: signed(rage)});
+    if (styled) for (const [name, n] of style.notes) note += L10N.proto("proto.style_note", {style: L10N.pn(name), bonus: signed(n)});
+    return { roll: { qui: c.nom, jet, de: [...dice, ...extra.flatMap(r => diceIn(r.des))].map(m => m[1] * twice + "d" + m[2]).join("+"), resultat: sum, bonus: plus, total: sum + plus },
+      text: L10N.proto("proto.damage_result", {head: plain ? L10N.pn(attack.nom) : L10N.proto("proto.damage_of", {weapon: L10N.pn(attack.nom), target: on}), crit: crit ? L10N.proto("proto.crit_doubled") : "", dice: used.join(L10N.proto("proto.and")), note, flat: plus ? `, ${signed(plus)}` : "", total: sum + plus, kind: kind ? " " + L10N.pn(kind) : ""}) };
   });
 }
 /* A spell of level 1 or more needs a free slot of its level or higher (the counts the GM keeps in "emplacements", the sheet's when he
@@ -1805,6 +1996,69 @@ const aimBlock = (c, spell) => outOfTurn(c, economy.cost({ kind: "spell", detail
 const noSlot = spell => t("spells.no_slot", {level: spell.niveau, spell: spell.nom});
 const savaged = {};          // the turn in which each character last used Savage Attacker (once per turn)
 const hasFeature = (c, name) => (c.capacites_liste || []).some(f => fold(f.nom) === fold(name)) || fold(c.capacites || "").includes(fold(name));
+/* Fighting Style feats (DND-pu6, Alex 14 Dec 2026: numegonov's Archery was not counted). Read in SRD 5.2.1 « Fighting Style Feats » and the
+   Player's Handbook 2024 p. 208-209. On the sheet as the creation writes them (addFeat): « Archerie (style de combat) » in the features,
+   a card of capacites_liste; the same reading as server/styles.py, which also keeps Archery's +2 in a ranged weapon's stored bonus. */
+const STYLE_NAMES = ["Archerie", "Combat à deux armes", "Combat à mains nues", "Combat aux armes à deux mains", "Combat aux armes de lancer",
+  "Combat en aveugle", "Défense", "Duel", "Interception", "Protection"];
+const STYLE_LATER = "choix dit pour le niveau";          // « Style de combat (choix dit pour le niveau 2) : Archerie »: wanted, not his yet
+function styleOfLine(line) {
+  let k = fold(line).trim();
+  const m = /^style de combat\s*:\s*(.+)$/.exec(k);
+  if (m) k = m[1].trim();
+  return STYLE_NAMES.find(n => { const s = fold(n); return k === s || k.startsWith(s + " (") || k.startsWith(s + " :"); }) || null;
+}
+function stylesOf(c) {
+  const out = new Set();
+  for (const l of String(c?.capacites || "").split(NL)) if (!fold(l).includes(STYLE_LATER)) { const n = styleOfLine(l); if (n) out.add(n); }
+  for (const x of c?.capacites_liste || []) { const n = STYLE_NAMES.find(s => fold(s) === fold(x?.nom).trim()); if (n) out.add(n); }
+  return [...out];
+}
+const hasStyle = (c, name) => stylesOf(c).includes(name);
+const formStyles = () => stylesOf({ capacites: $("#sheet-form").elements.capacites.value });
+const catalogWeapon = name => { const key = fold(String(name || "").replace(/\s*[+-]\d+\s*$/, "")); return (catalog || []).find(x => x.genre === "arme" && [x.nom, x.en].some(n => n && fold(n) === key)) || null; };
+/* What a style adds to a weapon's damage roll, only where the sheet says enough to be sure:
+   Dueling +2 with a melee weapon in one hand and no other weapon (the hands of « Ce que je porte », else the sheet's only melee weapon);
+   Thrown Weapon Fighting +2 when a Thrown weapon makes a ranged attack (a ranged weapon such as darts, or a throw the roll's name says);
+   Great Weapon Fighting: a 1 or a 2 on a damage die counts as 3, with a Two-Handed weapon, or a Versatile one rolled with its two-hand die. */
+function styleDamage(c, weapon, attack) {
+  const out = { plus: 0, floor: false, notes: [] }, styles = stylesOf(c), k = styles.length && weapon ? catalogWeapon(weapon.nom) : null;
+  if (!k) return out;
+  const props = fold(k.proprietes || ""), ranged = fold(k.cat || "").includes("distance"), versa = (/polyvalente \((\d+d\d+)\)/.exec(props) || [])[1];
+  const die = (String(attack.degats || weapon.degats || "").match(/\d*\s*d\s*\d+/i) || [""])[0].replace(/\s/g, "").toLowerCase().replace(/^d/, "1d");
+  const bothHands = /a deux mains/.test(props) || (!!versa && die === versa);
+  if (!ranged && !bothHands && styles.includes("Duel")) {
+    const held = wornIn(c, "main"), other = wornIn(c, "main2");
+    const alone = held || other ? !!held && catalogWeapon(held.nom) === k && !(other && gearOf(other).genre === "arme")
+      : (c.attaques || []).filter(a => { const w = catalogWeapon(a.nom); return w && !fold(w.cat || "").includes("distance"); }).length === 1;
+    if (alone) { out.plus += 2; out.notes.push(["Duel", 2]); }
+  }
+  if (/lancer/.test(props) && styles.includes("Combat aux armes de lancer") && (ranged || attack.lancer)) { out.plus += 2; out.notes.push(["Combat aux armes de lancer", 2]); }
+  if (!ranged && bothHands && styles.includes("Combat aux armes à deux mains")) out.floor = true;
+  return out;
+}
+const thrownSaid = (jet, name) => /\blance(e|s|es)?\b|\blancer\b|thrown|\bthrow/.test(fold(jet).replace(fold(name || ""), "").replace(fold(L10N.pn(name || "")), ""));
+/* Reckless Attack and Rage (SRD 5.2.1, Barbarian), kept by the table from the player's words (Table.turn_words): Advantage on attack rolls
+   using Strength this turn; the rage bonus on the damage of an attack using Strength (Alex, 14 Dec 2026: both fixed by the GM by hand). */
+function strengthWeapon(c, name) {
+  const key = fold(String(name || "").replace(/\s*[+-]\d+\s*$/, "")), m = c?.modificateurs || {};
+  const w = (catalog || []).find(x => x.genre === "arme" && [x.nom, x.en].some(n => n && fold(n) === key));
+  if (!w) return !/arc|arbalete|fronde|flechette|sarbacane|pistolet|mousquet|\bbow|crossbow|sling|dart|musket|pistol/.test(key);
+  return w.carac === "FOR" || (w.carac === "finesse" && (m.FOR || 0) >= (m.DEX || 0));
+}
+const reckless = name => { const k = (state.temeraire || {})[name]; return !!(k && state.combat && String(k).split("|")[0] === String(state.combat.round || 1) && fold(shownTurn() || "") === fold(name)); };
+const raging = c => ((state.etats || {})[c.nom] || []).some(x => /^(en )?rage$/.test(fold(x)));
+function rageBonus(c) {          // the sheet's « dégâts de rage », else the Barbarian table by level: +2, +3 from level 9, +4 from level 16
+  const said = Object.entries(c.ressources || {}).find(([k]) => /degats de rage|rage damage/.test(fold(k)))?.[1] ?? (/degats de rage\s*:\s*\+?(\d)/.exec(fold(c.capacites || "")) || [])[1];
+  const n = parseInt(String(said ?? "").replace("+", ""), 10), lv = Number(c.niveau) || 1;
+  return n > 0 ? n : lv >= 16 ? 4 : lv >= 9 ? 3 : 2;
+}
+function ownEdge(c, weapon) {          // a roll the GM asks without saying Advantage: the attacker's own conditions and Reckless Attack still count (the bar's rule, DND-97h)
+  const conds = ((state.etats || {})[c.nom] || []).map(fold), has = (...k) => conds.some(x => k.some(y => x.startsWith(y)));
+  const up = (has("invisible") ? 1 : 0) + (weapon && reckless(c.nom) && strengthWeapon(c, weapon.nom) ? 1 : 0);
+  const down = has("aveugl", "blind", "empoison", "poison", "entrav", "restrain", "a terre", "prone", "effray", "frighten") ? 1 : 0;
+  return up && down ? "" : up ? "avantage" : down ? "desavantage" : "";
+}
 const DIE_SHAPES = { 4: "20,5 37,34 3,34", 6: "7,7 33,7 33,33 7,33", 8: "20,3 36,20 20,37 4,20", 10: "20,3 36,17 20,37 4,17", 12: "20,3 37,15 30,36 10,36 3,15",
   20: "20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5", 100: "20,3 35,11.5 35,28.5 20,37 5,28.5 5,11.5" };
 function dieButton(n) {              // each die drawn with its own outline, the way the real ones look from above
@@ -1824,8 +2078,9 @@ const economy = {
     return /trois attaques supplementaires/.test(t) ? 4 : /deux attaques supplementaires/.test(t) ? 3 : /attaque supplementaire/.test(t) ? 2 : 1;
   },
   raw(name, what) {         // the action under way, without counting one kept in reserve
-    const u = this.used[name] || {};
-    if (!u[what]) return "free";
+    const u = this.used[name] || {}, told = what === "action" ? serverHits(name) : 0;          // attacks the table counted (one the GM asked too: DND-efo)
+    if (!u[what] && !told) return "free";
+    if (what === "action" && !u.action) return told >= this.swings(name) ? "spent" : "part";
     return what === "action" && u.hits && u.hits < this.swings(name) ? "part" : "spent";
   },
   state(name, what) {       // "free", "part" (the Attack action is under way, attacks are left) or "spent"
@@ -1853,7 +2108,7 @@ const economy = {
   SHAPES: { action: '<circle cx="12" cy="12" r="8.5"/>', bonus: '<polygon points="12,3 21.5,20 2.5,20"/>', reaction: '<path d="M19 12a7 7 0 1 1-2.3-5.2" fill="none"/><polygon points="15.2,2.8 21,6.6 14.6,9.4" class="tip"/>' },
   NAMES: { action: t("economy.action"), bonus: t("economy.bonus"), reaction: t("economy.reaction") },
   pill(name, what) {
-    const st = this.state(name, what), free = st !== "spent", n = what === "action" ? this.swings(name) : 1, hits = (this.used[name] || {}).hits || 0;
+    const st = this.state(name, what), free = st !== "spent", n = what === "action" ? this.swings(name) : 1, hits = Math.max((this.used[name] || {}).hits || 0, what === "action" ? serverHits(name) : 0);
     const b = el("button", { type: "button", className: `eco ${what}${st === "free" ? "" : " " + st}`,
       title: t("economy.pill_title_fix", {name: this.NAMES[what], state: st === "free" ? t("economy.available") : st === "part" ? t("economy.attack_progress", {hits, n}) : t("economy.already_used")}) });
     const [left, all] = what === "action" ? this.left(name) : [0, 1], many = all > 1 ? ` · ${left}/${all}` : "";          // two actions this turn: how many are left is written
@@ -2105,7 +2360,23 @@ function shoveRefused(m) {           // the table would not do it (too big, out 
   addLine("error", t("misc.problem"), why, 0, Date.now());
   renderTray();
 }
+/* An unclear sentence in a fight (DND-8dp slice « confirmer »; Alex, 15 Dec 2026: « confirmation à 2 boutons »): the GM wrote the two
+   readings, this player's screen shows them as two buttons, and the GM hears only the one tapped (the server takes the question away
+   with his next message, a button or other words). Nothing for the other screens. */
+function renderConfirm() {
+  const box = $("#confirm-dock");
+  if (!box) return;
+  const q = state.started && !PROJECTOR ? state.confirmer : null, mine = q && device.mine().find(x => fold(x.nom) === fold(q.qui || ""));
+  box.hidden = !mine;
+  if (!mine) { box.replaceChildren(); return; }
+  const pick = text => () => { who = mine.nom; renderWho(); box.hidden = true; audio.hush && audio.hush(); send({ type: "say", text, who: mine.nom }); };
+  const go = (text, cls) => { const b = el("button", { type: "button", className: cls, textContent: text }); b.onclick = pick(text); return b; };
+  box.replaceChildren(el("div", { className: "confirm" },
+    el("div", { className: "confirm-what" }, el("b", { textContent: t("confirm.which", { name: mine.nom }) }), el("small", { className: "muted", textContent: t("confirm.why") })),
+    el("span", { className: "confirm-row" }, go(q.a, "confirm-go"), go(q.b, "confirm-go"))));
+}
 function renderTray() {
+  renderConfirm();
   const tray = $("#tray"), side = $("#turn-box"), c = device.mine().find(x => x.nom === who);
   tray.hidden = side.hidden = !state.started || PROJECTOR;
   if (tray.hidden) return;
@@ -2113,11 +2384,13 @@ function renderTray() {
   const mode = el("button", { type: "button", className: "edge" + (edge ? " on" : ""), title: t("dice.edge_tooltip"),
     textContent: edge === "avantage" ? t("dice.advantage") : edge === "desavantage" ? t("dice.disadvantage") : t("dice.normal_roll") });
   mode.onclick = () => { edge = cycle[edge]; renderTray(); };
+  const wish = el("button", { type: "button", className: "try-wish", textContent: t("dice.try_button"), title: t("dice.try_title") });
+  wish.onclick = () => tryWish(c);
   tray.replaceChildren(...[20, 12, 10, 8, 6, 4, 100].map(n => {
     const b = dieButton(n);
     b.onclick = () => trayDie(c, n);
-    return b;
-  }), mode);
+    return c && !askedOf(c) ? gateButton(b, c, "Jet de d" + n, [{ d: n }]) : b;          // a die nobody asked for: greyed, with why (DND-efo)
+  }), mode, ...(c ? [wish] : []));
   // right side of the bar: what matters in a fight, the target and the end of the turn
   const parts = [], turn = shownTurn(), mineNow = turn && device.mine().find(x => fold(x.nom) === fold(turn));
   const waiting = state.combat && !turn && turnDone();          // a player has ended his turn and the GM has not passed the turn on yet
@@ -2148,9 +2421,16 @@ function renderTray() {
     no.onclick = drop;
     const known = spell && (c.sorts_connus || []).find(x => fold(x.nom) === fold(ready.action.name));
     const aimed = ready.action.kind === "attack" || !!known?.attaque;          // a weapon or a spell attack needs somebody to hit
+    // the table's rule for dice (DND-efo): an attack it does not expect now is not thrown; outside one's turn it is said to the GM instead
+    const gate = ready.action.kind === "attack" ? diceWhy(c.nom, L10N.proto("fight.attack_with", {weapon: L10N.pn(ready.action.name)}), [{ d: 20 }])
+      : known?.attaque ? diceWhy(c.nom, L10N.proto("proto.i_cast", {spell: L10N.pn(known.nom), target: ""}), [{ d: 20 }]) : "";
+    if (strike && gate && !diceLocked(c.nom)) {          // an opportunity attack: the reaction is told to the GM, who asks for the roll
+      go.replaceChildren(el("b", { textContent: t("dice.try_button") + " " + t("fight.oppy_attack") }));
+      go.onclick = () => { const aim = target; drop(); who = c.nom; renderWho(); say(L10N.proto("fight.oppy_wish", {target: aim || "", weapon: L10N.pn(ready.action.name)})); };
+    }
     const gone = outOfTurn(c, cost) ? notYours(c) : aimed && !target ? t("fight.choose_target_first") : known && !slotFree(c, known) ? noSlot(known)
       : state.combat && !economy.has(c.nom, cost, ready.action) ? t("economy.spent_no_action", {action: economy.NAMES[cost]})
-      : aimed && v && v.cls === "no" ? v.text : "";          // out of reach or out of sight: it does not leave (DND-97h)
+      : aimed && v && v.cls === "no" ? v.text : strike && gate && !diceLocked(c.nom) ? "" : gate;          // out of reach or out of sight: it does not leave (DND-97h)
     go.disabled = !!gone;          // what is spent is spent: the attack or the spell does not leave
     dock.replaceChildren(el("div", { className: "confirm" },
       el("div", { className: "confirm-what" }, el("b", { textContent: rn(ready.action.name) + (target ? t("fight.on_target", {target}) : "") }),
@@ -2254,6 +2534,7 @@ const scout = {
     if (has(sheet.nom, "entrav", "restrain")) down.push(t("edge.you_restrained"));
     if (has(sheet.nom, "a terre", "prone")) down.push(t("edge.you_prone"));
     if (has(sheet.nom, "effray", "frighten")) down.push(t("edge.you_frightened"));
+    if (action.kind === "attack" && reckless(sheet.nom) && strengthWeapon(sheet, action.name)) up.push(t("edge.reckless"));          // « J'utilise Attaque téméraire » said this turn
     if (has(aim.nom, "aveugl", "blind", "entrav", "restrain", "paralys", "etourdi", "stun", "inconscient", "unconscious", "petrifi")) up.push(t("edge.target_helpless"));
     if (has(aim.nom, "invisible")) down.push(t("edge.target_invisible"));
     if (has(aim.nom, "a terre", "prone")) (d <= 1.5 ? up : down).push(t(d <= 1.5 ? "edge.target_prone_near" : "edge.target_prone_far"));
@@ -2494,6 +2775,7 @@ function applyState(next) {
   next = ownMap(next);
   const before = state, was = before.combat;
   state = next;
+  if (!next.combat) for (const k of Object.keys(savaged)) delete savaged[k];          // a fight over: its turns are forgotten (round 1 of the next fight is a new turn; Alex, 14 Dec 2026)
   // the GM sometimes sends only the new turn: the order of the fight stays on screen until the fight ends
   if (state.combat && !(state.combat.initiative || []).length && was?.initiative?.length) state.combat = { ...was, ...state.combat, initiative: was.initiative };
   const turn = state.combat?.tour;             // a shared screen follows the fight: the sheet and the dice switch to the character whose turn it is
@@ -2931,20 +3213,22 @@ function renderSheet() {
         ...(c.train_de_vie ? [el("small", { textContent: rn(c.train_de_vie.split(" (")[0]).toLowerCase() })] : []));
     })(),
     ...(hp.pv <= 0 && state.started ? [el("div", { className: "dying" }, el("b", { textContent: t("sheet.at_zero_hp") }),
-      (() => { const b = el("button", { type: "button", className: "primary", textContent: t("sheet.death_save") }); b.onclick = () => rollFor(c, L10N.proto("proto.death_save"), 0); return b; })())] : []),
+      (() => { const b = el("button", { type: "button", className: "primary", textContent: t("sheet.death_save") }); b.onclick = () => rollFor(c, L10N.proto("proto.death_save"), 0); return gateButton(b, c, L10N.proto("proto.death_save"), [{ d: 20 }]); })())] : []),
     ...(state.started && !state.combat && hp.pv > 0 ? [(() => {          // between fights: a rest is asked for here, and each hit die is thrown with the Constitution
       const die = (options.classes.find(x => fold(x.nom) === fold(c.classe || "")) || {}).de_vie || 8, btn = (text, title, fn) => { const b = el("button", { type: "button", textContent: text, title }); b.onclick = fn; return b; };
       return el("div", { className: "rest-row" },
         btn(t("sheet.short_rest"), t("sheet.short_rest_desc"), () => say(L10N.proto("sheet.short_rest_msg"))),
-        btn(t("sheet.hit_die", {die}), t("sheet.hit_die_desc", {die, bonus: signed(m.CON || 0)}), () => rollFor(c, L10N.proto("sheet.hit_die_roll", {die}), m.CON || 0, die)),
+        gateButton(btn(t("sheet.hit_die", {die}), t("sheet.hit_die_desc", {die, bonus: signed(m.CON || 0)}), () => rollFor(c, L10N.proto("sheet.hit_die_roll", {die}), m.CON || 0, die)), c, L10N.proto("sheet.hit_die_roll", {die}), [{ d: die }]),
         btn(t("sheet.long_rest"), t("sheet.long_rest_desc"), () => say(L10N.proto("sheet.long_rest_msg"))));
     })()] : []),
     el("div", { className: "abils" }, ...ABILITIES.map(([k, label]) => {
       const b = el("button", { type: "button", title: t("sheet.ability_test", {ability: rn(label)}) }, el("small", { textContent: rn(k) }), el("b", { textContent: signed(m[k] || 0) }));
       b.onclick = () => rollFor(c, `Test de ${label}`, m[k] || 0);
-      return b;
+      return gateButton(b, c, `Test de ${label}`, [{ d: 20 }], true);          // not asked: it tells the GM « Je voudrais tenter un test de Force »
     })),
-    act(t("sheet.initiative"), "", signed(c.initiative || 0), () => rollFor(c, "Initiative", c.initiative || 0), "speed"),
+    gateButton(act(t("sheet.initiative"), "", signed(c.initiative || 0), () => rollFor(c, "Initiative", c.initiative || 0), "speed"), c, "Initiative", [{ d: 20 }]),
+    ...(state.started && !PROJECTOR ? [(() => { const b = el("button", { type: "button", className: "try-wish", textContent: t("dice.try_button"), title: t("dice.try_title") });
+      b.onclick = () => tryWish(c); return b; })()] : []),
     el("nav", { className: "sheet-panes", ariaLabel: t("sheet.panes_aria") }, ...panes.map(([id, label, ic]) => {
       const count = id === "sac" ? (c.inventaire || []).length : id === "combat" ? (c.sorts_connus || []).length + (c.attaques || []).length : 0;
       const b = el("button", { type: "button", className: pane === id ? "on" : "" }, icon(ic), el("span", { textContent: label }), ...(count ? [el("small", { textContent: count })] : []),
@@ -2962,9 +3246,14 @@ function renderSheet() {
         /arc|arbalete|fronde|flechette|sarbacane|pistolet|mousquet/.test(fold(a.nom)) ? "bow" : "sword"), { kind: "attack", name: a.nom });
       if (!a.degats) return row;
       const short = (String(a.degats).match(/^[\dd+\-\s]+/i) || [a.degats])[0].replace(/\s+/g, "") || a.degats;      // the dice only; the damage type is in the tooltip
-      const dmg = el("button", { type: "button", className: "dmg", title: t("fight.roll_damage", {damages: rn(a.degats)}) }, icon("burst"), short);
+      const waitGM = diceWhy(c.nom, L10N.proto("proto.damage_jet", {weapon: L10N.pn(a.nom)}), [{ d: 6 }]) === t("dice.closed_wait_gm");          // the blow is thrown, the GM has not said « touché » yet (DND-pbq)
+      const dmg = el("button", { type: "button", className: "dmg" + (waitGM ? " wait-gm" : ""), title: t("fight.roll_damage", {damages: rn(a.degats)}) }, icon("burst"), waitGM ? t("dice.wait_gm_short") : short);
       dmg.onclick = () => rollDamage(c, a);
-      return el("div", { className: "attack-row" }, row, dmg);
+      const shut = diceWhy(c.nom, L10N.proto("fight.attack_with", {weapon: L10N.pn(a.nom)}), [{ d: 20 }]);          // greyed, with why; chosen anyway, the bar says it again
+      if (shut) { row.classList.add("closed"); row.title = shut === t("dice.closed_not_asked") ? t("dice.closed_not_asked_plain") : shut; }
+      const chips = PROJECTOR ? [] : riderChips(c, a);          // Sneak Attack, Divine Strike...: chosen before the damage (DND-gxd)
+      return el("div", { className: "attack-row" + (chips.length ? " with-riders" : "") }, row, gateButton(dmg, c, L10N.proto("proto.damage_jet", {weapon: L10N.pn(a.nom)}), [{ d: 6 }]),
+        ...(chips.length ? [el("div", { className: "riders" }, ...chips)] : []));
     }),
     ...(() => {          // spells the class still gives and the sheet does not list: said here, chosen from here
       const owed = spellsOwed(c);
@@ -2992,15 +3281,15 @@ function renderSheet() {
     el("section", { className: "pane", hidden: pane !== "tests" }, ...[
     ...(Object.keys(c.competences || {}).length ? [head("dice", t("sheet.skills")), el("div", { className: "skills-grid" },
       ...Object.entries(c.competences).map(([name, lvl]) => {
-        const b = (m[SKILL_AB[name]] || 0) + pb * lvl;
-        return act(rn(name), "", signed(b), () => rollFor(c, L10N.proto("sheet.skill_test", {skill: L10N.pn(name)}), b), "none");
+        const b = skillOf(c, name);
+        return gateButton(act(rn(name), "", signed(b), () => rollFor(c, L10N.proto("sheet.skill_test", {skill: L10N.pn(name)}), b), "none"), c, L10N.proto("sheet.skill_test", {skill: L10N.pn(name)}), [{ d: 20 }], true);
       }))] : []),
       head("shield", t("sheet.saving_throws")),
       el("div", { className: "abils" }, ...ABILITIES.map(([k, label]) => {
-        const v = (m[k] || 0) + ((c.sauvegardes || []).includes(k) ? pb : 0);
+        const v = saveOf(c, k);
         const b = el("button", { type: "button", title: t("sheet.save_throw", {ability: rn(label)}) }, el("small", { textContent: t("sheet.save_short", {ability: rn(k)}) }), el("b", { textContent: signed(v) }));
         b.onclick = () => rollFor(c, L10N.proto("sheet.save_throw", {ability: L10N.pn(label)}), v);
-        return b;
+        return gateButton(b, c, L10N.proto("sheet.save_throw", {ability: L10N.pn(label)}), [{ d: 20 }]);
       }))]),
     el("section", { className: "pane", hidden: pane !== "capacites" }, ...[
       ...(c.sorts ? [el("p", { className: "pre muted", textContent: c.sorts })] : []),
@@ -3028,7 +3317,7 @@ function connect() {
     if (DEMO && m.type === "state") return;          // a demonstration page keeps its own picture
     if (m.type === "throw") { window.dice3d?.replay(m); return; }
     if (m.type === "beat") { audio.beat(m.seq, m.on); return; }
-    if (m.type === "lamp") { $("#lamp-on").checked = !!m.on; if ("available" in m) $("#lamp-row").hidden = !m.available; return; }          // a relay at home connects or leaves (docs/plan_cloud.html)
+    if (m.type === "lamp") { $("#lamp-on").checked = !!m.on; if ("available" in m) $("#lamp-row").hidden = !m.available; if (!$("#settings").hidden) lightsRoom.load(); return; }          // a relay at home connects or leaves (docs/plan_cloud.html)
     if (m.type === "player" && turnView.asked && m.who === turnView.asked) { turnView.asked = null; renderTray(); }          // dice thrown by hand on another screen
     if (m.type === "state") {
       liveAsks = m.state.jets || [];          // the newest list of rolls asked for, known at once
@@ -3061,6 +3350,7 @@ function connect() {
     }
     else if (m.type === "characters") { if ($("#view-sheets").hidden) loadCharacters(); }      // a sheet was saved on another screen
     else if (m.type === "gather") gather.show(m);
+    else if (["verrou", "parti", "separes"].includes(m.type)) window.world?.notice(m);          // one game at a time, gone one's own way, the group split up (DND-e38)
     else if (m.type === "seat" && m.given) {          // a campaign going on: the table ticked this player's own characters
       device.seat = characters.filter(c => m.given.includes(c.nom)).map(c => c.id); device.watch = false;
       device.save(); renderWho(); renderSeat(); adventureCards();
@@ -3280,6 +3570,7 @@ const MIC_QUIET = 0.06;                    // under this peak the microphone cau
 async function micHeard(blob) {            // the words of a recording, or "" when nothing was understood
   const form = new FormData();
   form.append("audio", blob, "voix.webm");
+  form.append("who", who || "");          // whose voice: kept with the recording when the table keeps them a while (DND_STT_KEEP_HOURS)
   const r = await fetch("/api/stt", { method: "POST", body: form });
   return (await r.json()).text || "";
 }
@@ -3684,11 +3975,18 @@ function formWear(item, slot) {
   armorHint(true);
 }
 function weaponAttack(i) {
-  const a = i.carac === "DEX" ? abilityMod("DEX") : i.carac === "finesse" ? Math.max(abilityMod("FOR"), abilityMod("DEX")) : abilityMod("FOR");
-  const f = $("#sheet-form"), fit = trained({ classe: fieldFr(f, "classe") || "", capacites: f.elements.capacites?.value || "" }, i);
+  const f = $("#sheet-form"), fit = i === UNARMED ? true : trained({ classe: fieldFr(f, "classe") || "", capacites: f.elements.capacites?.value || "" }, i);
   const prof = fit === false ? 0 : Number(f.elements.maitrise.value) || 2;      // no proficiency bonus with a weapon one is not trained for
-  return { nom: i.nom, bonus: signed(a + prof), degats: `${i.degats || ""}${a ? signed(a) : ""} ${i.type || ""}`.trim() };
+  const archery = fold(i.cat || "").includes("distance") && formStyles().includes("Archerie");          // Archery: +2 to attack rolls with Ranged weapons (DND-pu6)
+  if (window.Levels) {          // Martial Arts (Monk): Dexterity and the Martial Arts die with Monk weapons, out of armour and shield (DND-gxd)
+    const g = formGear(), w = Levels.weaponLine(formChar(), i, { prof, archerie: archery, armure: !!(g.armure || g.bouclier) });
+    return { nom: i.nom, bonus: signed(w.bonus), degats: w.degats };
+  }
+  const a = i.carac === "DEX" ? abilityMod("DEX") : i.carac === "finesse" ? Math.max(abilityMod("FOR"), abilityMod("DEX")) : abilityMod("FOR");
+  return { nom: i.nom, bonus: signed(a + prof + (archery ? 2 : 0)), degats: `${i.degats || ""}${a ? signed(a) : ""} ${i.type || ""}`.trim() };
 }
+/* The Unarmed Strike (SRD 5.2.1): 1 + Strength bludgeoning, the Martial Arts die for a Monk. A Monk's sheet carries its line. */
+const UNARMED = { nom: "Frappe à mains nues", en: "Unarmed Strike", cat: "Arme courante de corps à corps", genre: "arme", degats: "1", type: "contondant", proprietes: "", carac: "FOR" };
 function addItem(i) {
   const rows = $$("#items .item"), same = rows.find(r => fold(r.item.nom) === fold(i.nom));
   if (same) { const q = $("input", same); q.value = Number(q.value || 1) + 1; }
@@ -3729,10 +4027,12 @@ function armorHint(touched) {            // touched: the player has just put arm
   if (armor) {
     ca = Number(G(armor).ca) + (G(armor).dex === "oui" ? dex : G(armor).dex === "max2" ? Math.min(dex, 2) : 0);
     parts.push(rn(armor.nom).toLowerCase());
-    if (/(^|\n)\s*defense\b/.test(feats)) { ca += 1; parts.push(t("sheet.defense_style")); }      // +1 while wearing armour
-  } else if (cls === "barbare" && feats.includes("defense sans armure")) { ca = 10 + dex + abilityMod("CON"); parts.push(t("sheet.unarmored_defense_hint")); }
-  else if (cls === "moine" && feats.includes("defense sans armure") && !shield) { ca = 10 + dex + abilityMod("SAG"); parts.push(t("sheet.unarmored_defense_hint")); }
-  else ca = 10 + dex;
+    if (formStyles().includes("Défense")) { ca += 1; parts.push(t("sheet.defense_style")); }      // +1 while wearing armour (not « Défense sans armure »)
+  } else {
+    const me = window.Levels && formChar(), bare = me && Levels.unarmoredAC(me.classe, me.sous_classe, me.niveau, me.modificateurs, !!shield);
+    if (bare && feats.includes(fold(bare.capacite))) { ca = bare.ca; parts.push(t("sheet.unarmored_defense_hint")); }          // the feature written on the sheet, as before
+    else ca = 10 + dex;
+  }
   if (shield && !(said && catalog.length && trained({ classe: fieldFr(f, "classe"), capacites: f.elements.capacites.value }, shield) === false)) { ca += Number(G(shield).ca ?? 2); parts.push(rn(shield.nom).toLowerCase()); }
   for (const n of ["Anneau de protection", "Cape de protection"]) if (owns(n)) { ca += 1; parts.push(rn(n).toLowerCase()); }
   if (!armor && !shield && owns("Bracelets de défense")) { ca += 2; parts.push(t("sheet.bracers_hint")); }
@@ -3753,6 +4053,9 @@ async function loadOptions() {
   subclassLevels = (await (await fetch("/static/subclass_levels.json")).json()).sous_classes;
   try { featAbilities = (await (await fetch("/static/feat_abilities.json")).json()).dons; } catch { featAbilities = {}; }
   try { classFeatures = (await (await fetch("/static/class_features.json")).json()).classes; } catch { classFeatures = {}; }
+  let mechanics = { classes: {}, sous_classes: {} };          // what features do to the numbers (DND-gxd): web/levels.js reads it
+  try { const r = await fetch("/static/class_mechanics.json"); if (r.ok) mechanics = await r.json(); } catch { /* an older server: no effects */ }
+  window.Levels?.setData({ mechanics, classLevels, subclassLevels });
   try { bastionRules = await (await fetch("/api/bastion")).json(); } catch { bastionRules = {}; }
   for (const [id, list] of [["classes", options.classes], ["especes", options.especes], ["historiques", options.historiques]])
     $("#" + id).replaceChildren(...list.map(o => el("option", { value: rn(o.nom) })));
@@ -3978,8 +4281,9 @@ function computed() {
   const species = (options.especes || []).find(s => fold(s.nom) === fold(fieldFr(f, "espece").trim()));
   const perception = Number($('#skills button[data-skill="Perception"]')?.dataset.level || 0);
   const hasLine = k => caps.split(NL).some(l => l.trim().startsWith(k));
-  const out = { initiative: abilityMod("DEX") + (hasLine("vigilant") ? prof : 0), perception_passive: 10 + abilityMod("SAG") + prof * perception };
-  if (species) out.vitesse = species.vitesse;
+  const me = window.Levels ? formChar() : null;
+  const out = { initiative: abilityMod("DEX") + (hasLine("vigilant") ? prof : 0) + (me ? Levels.initiativeBonus(me) : 0), perception_passive: 10 + abilityMod("SAG") + prof * perception };
+  if (species) out.vitesse = species.vitesse + (me && cls ? Levels.speedBonus(cls.nom, me.sous_classe, level, formGear(), me.ressources) : 0);          // Fast Movement, Unarmored Movement...
   if (cls) {                  // full hit die at level 1, the average afterwards, as the 2024 rules give by default
     const extra = hpExtra();
     out.pv_max = Math.max(level, cls.de_vie + con + (level - 1) * (cls.de_vie / 2 + 1 + con) + extra * level);
@@ -3989,7 +4293,7 @@ function computed() {
 }
 function weaponRows() {      // attack lines that carry the name of a weapon of the list: their bonus and damage follow the abilities
   return $$("#attacks .attack").map(row => {
-    const [name, bonus, dmg] = $$("input", row), item = catalog.find(i => i.genre === "arme" && fold(i.nom) === fold(name.value.trim()));
+    const [name, bonus, dmg] = $$("input", row), item = fold(name.value.trim()) === fold(UNARMED.nom) ? UNARMED : catalog.find(i => i.genre === "arme" && fold(i.nom) === fold(name.value.trim()));
     return item ? { row, bonus, dmg, want: weaponAttack(item) } : null;
   }).filter(Boolean);
 }
@@ -4070,8 +4374,8 @@ function classFacts() {
   const f = $("#sheet-form"), cls = options.classes.find(c => fold(c.nom) === fold(fieldFr(f, "classe").trim()));
   if (!cls) return null;
   const prof = 2 + Math.floor((Math.min(20, Math.max(1, Number(f.elements.niveau.value) || 1)) - 1) / 4);
-  const ability = cls.incantation || (spellFeats().length ? f.elements.sort_carac.value : "");      // a feat's spells use the ability the player picked
-  const dd = ability ? 8 + prof + abilityMod(ability) : null;
+  let ability = cls.incantation || (spellFeats().length ? f.elements.sort_carac.value : "");      // a feat's spells use the ability the player picked
+  let dd = ability ? 8 + prof + abilityMod(ability) : null;
   const level = Math.min(20, Math.max(1, Number(f.elements.niveau.value) || 1)), rows = classLevels[cls.nom];
   let lines = [], slots = null;
   if (rows) {                                // every feature gained so far; an upgraded one ("deux utilisations") replaces its earlier form
@@ -4080,12 +4384,38 @@ function classFacts() {
       const i = feats.findIndex(y => base(y) === base(x));
       if (i >= 0) feats[i] = x; else feats.push(x);
     }
-    lines = [`${cls.nom} niveau ${level} : ${feats.join(", ")}`, ...(rows[level].ressources ? [`Ressources de ${cls.nom} : ${rows[level].ressources}`] : [])];
+    // the resources of the class table, then those the rules count elsewhere (Lay on Hands, Bardic Inspiration uses, superiority dice...: web/levels.js)
+    const res = Object.entries(resMap(rows[level].ressources)), subName = fieldFr(f, "sous_classe").trim();
+    for (const [k, v] of window.Levels ? Levels.extraResources(cls.nom, subName, level, Object.fromEntries(ABILITIES.map(([k]) => [k, abilityMod(k)]))) : [])
+      if (!res.some(([x]) => x === k)) res.push([k, v]);
+    lines = [`${cls.nom} niveau ${level} : ${feats.join(", ")}`, ...(res.length ? [`Ressources de ${cls.nom} : ${res.map(([k, v]) => `${k} : ${v}`).join(", ")}`] : [])];
     if (Object.keys(rows[20].emplacements).length) slots = rows[level].emplacements;
   }
   const sub = Object.entries(subclassLevels).find(([n, d]) => fold(n) === fold(fieldFr(f, "sous_classe").trim()) && d.classe === cls.nom);
+  const casts = window.Levels && Levels.casting(cls.nom, fieldFr(f, "sous_classe").trim(), level);          // Eldritch Knight, Arcane Trickster: slots and DC of their own
+  if (casts && !cls.incantation) {
+    slots = casts.emplacements;
+    ability = casts.carac; dd = 8 + prof + abilityMod(ability);
+  }
   if (sub) for (let l = 1; l <= level; l++) for (const [n, effect] of sub[1].niveaux[l] || []) lines.push(n + subclassTag(...sub) + effect);
-  return { cls, prof, dd, ability, lines, slots, count: lines.length ? lines[0].split(" : ")[1].split(", ").length : 0 };
+  const saves = window.Levels ? Levels.saves(cls.nom, fieldFr(f, "sous_classe").trim(), level, cls.sauvegardes) : cls.sauvegardes;          // Disciplined Survivor, Slippery Mind...
+  return { cls, prof, dd, ability, lines, slots, saves, count: lines.length ? lines[0].split(" : ")[1].split(", ").length : 0 };
+}
+/* The sheet being edited, as web/levels.js reads a character (DND-gxd). */
+function formChar() {
+  const f = $("#sheet-form"), car = {}, mods = {}, comp = {};
+  for (const [k] of ABILITIES) { car[k] = Number(f.elements["car_" + k].value) || 10; mods[k] = mod(car[k]); }
+  for (const b of $$("#skills button")) if (Number(b.dataset.level)) comp[b.dataset.skill] = Number(b.dataset.level);
+  const res = resMap((sheetLines().find(l => / : /.test(l) && /^Ressources de /.test(l)) || "").replace(/^Ressources de [^:]+ : /, ""));
+  return { classe: fieldFr(f, "classe").trim(), sous_classe: fieldFr(f, "sous_classe").trim(), niveau: Number(f.elements.niveau.value) || 1, capacites: f.elements.capacites.value,
+    caracteristiques: car, modificateurs: mods, competences: comp, maitrise: Number(f.elements.maitrise.value) || 2, ressources: res };
+}
+/* What is worn on the edited sheet: the armour's kind ("", legere, intermediaire, lourde) and a shield (the same reading as armorHint). */
+function formGear() {
+  const items = $$("#items .item").map(r => r.item), said = items.some(i => i.porte), G = i => catalog.length ? gearOf(i) : i;
+  const armor = items.find(i => i.genre === "armure" && G(i).ca && (!said || i.porte === "armure")), shield = items.find(i => i.genre === "bouclier" && (!said || i.porte === "bouclier"));
+  const cat = armor ? fold(gearOf(armor).cat || armor.detail || "") : "";
+  return { armure: !armor ? "" : cat.includes("lourde") ? "lourde" : cat.includes("intermediaire") ? "intermediaire" : "legere", bouclier: !!shield, armor, shield };
 }
 // a line written by the class proposal (class features, resources, subclass features): replaced as a block, never the player's own text
 const managedLine = l => options.classes.some(c => l.startsWith(c.nom + " niveau ") || l.startsWith(`Ressources de ${c.nom} : `))
@@ -4105,8 +4435,8 @@ function classHint() {
   if (!facts) { hint.hidden = true; return; }
   const { cls, prof, dd, ability, lines, slots, count } = facts, name = k => ABILITIES.find(a => a[0] === k)[1], have = sheetLines();
   const same = lines.every(l => have.includes(l)) && !have.some(l => managedLine(l) && !lines.includes(l)) && (!slots || [1, 2, 3, 4, 5, 6, 7, 8, 9].every(n => Number(f.elements["slot_" + n].value || 0) === (slots[n] || 0)))
-    && ABILITIES.every(([k]) => f.elements["save_" + k].checked === cls.sauvegardes.includes(k)) && Number(f.elements.maitrise.value) === prof
-    && (!cls.incantation || f.elements.sort_carac.value === cls.incantation) && (!dd || (Number(f.elements.sort_dd.value) === dd && Number(f.elements.sort_attaque.value) === dd - 8));
+    && ABILITIES.every(([k]) => f.elements["save_" + k].checked === facts.saves.includes(k)) && Number(f.elements.maitrise.value) === prof
+    && (!ability || !(cls.incantation || facts.slots) || f.elements.sort_carac.value === ability) && (!dd || (Number(f.elements.sort_dd.value) === dd && Number(f.elements.sort_attaque.value) === dd - 8));
   hint.hidden = same;
   $("span", hint).textContent = t("sheet.class_hint_head", {cls: rn(cls.nom), level: f.elements.niveau.value || 1, prof: signed(prof), saves: cls.sauvegardes.map(x => rn(name(x))).join(t("misc.and_join"))}) +
     (dd ? t("sheet.class_hint_spells", {ability: rn(name(ability)), dc: dd, attack: signed(dd - 8)}) : "") + t("sheet.class_hint_hit_die", {die: cls.de_vie}) +
@@ -4115,14 +4445,16 @@ function classHint() {
 function applyClass() {
   const f = $("#sheet-form"), facts = classFacts();
   if (!facts) return;
-  for (const [k] of ABILITIES) f.elements["save_" + k].checked = facts.cls.sauvegardes.includes(k);
+  for (const [k] of ABILITIES) f.elements["save_" + k].checked = facts.saves.includes(k);
   f.elements.maitrise.value = facts.prof;
-  if (facts.cls.incantation) f.elements.sort_carac.value = facts.cls.incantation;
+  if (facts.cls.incantation || (facts.slots && facts.ability)) f.elements.sort_carac.value = facts.ability;
   if (facts.dd) { f.elements.sort_dd.value = facts.dd; f.elements.sort_attaque.value = facts.dd - 8; }
   if (facts.lines.length) {                  // the class lines are replaced as a block; everything the player wrote stays
     const mine = sheetLines().filter(l => !managedLine(l));
     f.elements.capacites.value = [...facts.lines, ...mine].join(NL);
   }
+  if (window.Levels?.martialDie(formChar()) && !$$("#attacks .attack").some(r => fold($("input", r).value) === fold(UNARMED.nom)))
+    $("#attacks").append(attackRow(weaponAttack(UNARMED)));          // Martial Arts: the Monk's Unarmed Strike, its die and Dexterity (DND-gxd)
   if (facts.slots) for (let n = 1; n <= 9; n++) f.elements["slot_" + n].value = facts.slots[n] || 0;
   armorHint();
   classHint(); searchSpells();
@@ -4135,6 +4467,7 @@ function applyClass() {
 const profAt = l => 2 + Math.floor((l - 1) / 4);
 const resMap = s => Object.fromEntries(String(s || "").split(", ").map(x => x.split(" : ")).filter(x => x.length === 2));
 const CHOICES = { "Sous-classe": t("levelup.choice_subclass_desc"),
+  "Style de combat": t("levelup.choice_style_desc"),
   "Amélioration de caractéristique": t("levelup.choice_asi_desc"),
   "Faveur épique": t("levelup.choice_boon_desc") };
 function pathLevels(className) {
@@ -4215,6 +4548,19 @@ function openPath(c, pick, climb) {
   if (!d.open) d.showModal();
   ($("#way-levels .now") || $("#way-levels li"))?.scrollIntoView({ block: "center" });
 }
+/* Fighting Styles a character should have at a level (DND-pu6): one for each « Style de combat » of its class up to that level (Fighter 1,
+   Paladin 2, Ranger 2), and of its subclass (the Champion's « Style de combat supplémentaire » at 7). The styles this table allows are
+   its list of Fighting Style feats (a free table's list holds the SRD's four only), as the creation offers them. */
+function stylesDue(className, subName, level) {
+  let n = 0;
+  for (let l = 1; l <= level; l++) n += (classLevels[className]?.[l]?.capacites || []).filter(x => /^style de combat/.test(fold(x))).length;
+  const lane = Object.entries(subclassLevels).find(([s, d]) => fold(s) === fold(subName || "") && d.classe === className)?.[1];
+  for (let l = 1; l <= level; l++) n += (lane?.niveaux[l] || []).filter(([x]) => /^style de combat/.test(fold(x))).length;
+  return n;
+}
+const allowedStyles = () => ((options.dons || []).find(g => fold(g.groupe) === "style de combat")?.noms || []).filter(n => STYLE_NAMES.includes(n));
+const styleWanted = c => String(c.capacites || "").split(NL).map(l => [l, new RegExp(`^style de combat \\(${STYLE_LATER}[^)]*\\)\\s*:\\s*(.+)$`).exec(fold(l).trim())]).filter(([, m]) => m)
+  .map(([l, m]) => ({ line: l, name: STYLE_NAMES.find(n => fold(n) === m[1].trim()) })).filter(x => x.name);
 /* ---- Level up, by milestones: the GM grants a level to the party, each player takes it on their own screen ----
    Hit points (the average or a roll), what the level brings by itself, then the choices: subclass, ability scores or a feat, new spells.
    The sheet is rewritten through the same form as a hand edit, so every number that follows from the level follows. */
@@ -4239,14 +4585,16 @@ function openLevelUp(c) {
   const con = c.modificateurs?.CON ?? Math.floor(((c.caracteristiques?.CON ?? 10) - 10) / 2);
   const fork = row.feats.some(f => f.name === "Sous-classe") && !(c.sous_classe || "").trim();
   const res = resMap(classLevels[cls.nom][to].ressources), was = resMap(classLevels[cls.nom][from].ressources);
-  const top = Math.max(0, ...Object.keys(classLevels[cls.nom][to].emplacements || {}).map(Number));
-  const known = (c.sorts_connus || []).map(s => fold(s.nom));
-  const book = grimoire.filter(s => (s.classes || []).some(k => fold(k) === fold(cls.nom)) && !known.includes(fold(s.nom)));
-  const more = k => Math.max(0, (Number(res[k]) || 0) - (Number(was[k]) || 0));
-  lv = { c, cls, from, to, row, con, fork, hp: null, sub: fork ? "" : (c.sous_classe || "").trim(),
+  lv = { c, cls, from, to, row, con, fork, hp: null, sub: fork ? "" : (c.sous_classe || "").trim(), picks: {},
     asi: row.feats.some(f => f.name === "Amélioration de caractéristique") ? { mode: "two", a: "", b: "", feat: "", plus: "" } : null,
     boon: row.feats.some(f => f.name === "Faveur épique") ? "" : null,
-    spells: { top, list: book, picked: [], cantrips: more("sorts mineurs"), slots: top ? Math.max(more("sorts préparés"), fold(cls.nom) === "magicien" ? 2 : 0) : 0 } };
+    styles: (() => {          // a Fighting Style owed: this level's, or an earlier one the sheet never got (a Fighter made without it)
+      const need = Math.max(0, stylesDue(cls.nom, (c.sous_classe || "").trim(), to) - stylesOf(c).length);
+      const wish = styleWanted(c).map(x => x.name).filter(n => allowedStyles().includes(n) && !stylesOf(c).includes(n));
+      return need ? { need, picked: wish.slice(0, need) } : null;
+    })(),
+    spells: null };
+  lv.spells = spellPlan(lv);
   $("#levelup-title").textContent = t("levelup.level_up", {name: rn(c.nom), level: to});
   $("#levelup-sub").textContent = [rn(cls.nom), lv.sub ? rn(lv.sub) : null].filter(Boolean).join(", ");
   $("#levelup-ok").hidden = false;
@@ -4254,6 +4602,70 @@ function openLevelUp(c) {
   renderLevelUp();
   if (!d.open) d.showModal();
   $("#levelup-body").scrollTop = 0;
+}
+/* The spells a level brings to choose: the class's own (more prepared spells and cantrips, a Wizard's two), a subclass that casts
+   (Eldritch Knight, Arcane Trickster: Wizard spells, from its own table) and the lists Magical Secrets opens (web/levels.js). */
+function spellPlan(lv, keep = []) {
+  const { c, cls, from, to } = lv, sub = lv.sub || "", res = resMap(classLevels[cls.nom][to].ressources), was = resMap(classLevels[cls.nom][from].ressources);
+  const more = k => Math.max(0, (Number(res[k]) || 0) - (Number(was[k]) || 0));
+  const casts = window.Levels && Levels.casting(cls.nom, sub, to), before = casts && Levels.casting(cls.nom, sub, from);
+  const lists = [casts && !cls.incantation ? casts.liste : cls.nom, ...(window.Levels ? Levels.spellLists(cls.nom, sub, to) : [])].map(fold);
+  const top = Math.max(0, ...Object.keys((casts && !cls.incantation ? casts.emplacements : classLevels[cls.nom][to].emplacements) || {}).map(Number));
+  const known = (c.sorts_connus || []).map(s => fold(s.nom));
+  const book = grimoire.filter(s => (s.classes || []).some(k => lists.includes(fold(k))) && !known.includes(fold(s.nom)));
+  const slots = casts && !cls.incantation ? Math.max(0, casts.prepares - (before?.prepares || 0)) : top ? Math.max(more("sorts préparés"), fold(cls.nom) === "magicien" ? 2 : 0) : 0;
+  const cantrips = casts && !cls.incantation ? Math.max(0, casts.sorts_mineurs - (before?.sorts_mineurs || 0)) : more("sorts mineurs");
+  return { top, list: book, picked: keep.filter(s => book.includes(s)), cantrips, slots };
+}
+/* The choices a level brings besides the subclass, ability scores, the Epic Boon and Fighting Styles (DND-gxd, web/class_mechanics.json):
+   Expertise, new skills, Metamagic, Eldritch Invocations, Weapon Mastery, a Mystic Arcanum, one option of a feature (Blessed Strikes...),
+   the player's own words (Spell Mastery). Each step keeps what was picked in lv.picks[id]. */
+const SHEET_SKILLS = () => Object.fromEntries($$("#skills button").map(b => [b.dataset.skill, Number(b.dataset.level) || 0]));
+function levelChoices(lv) {
+  if (!window.Levels) return [];
+  return Levels.choices(lv.c, lv.cls.nom, lv.sub, lv.from, lv.to);
+}
+function choiceOptions(lv, ch) {          // [value, label, detail] the step offers
+  const c = lv.c, comp = c.competences || {}, lines = String(c.capacites || "").split(NL).map(l => fold(l));
+  const inList = s => !ch.liste || ch.liste.includes(s);
+  if (ch.type === "expertise") return SKILLS.filter(s => (comp[s] || 0) === 1 && inList(s)).map(s => [s, rn(s), ""]);
+  if (ch.type === "competence") return SKILLS.filter(s => !(comp[s] || 0) && inList(s)).map(s => [s, rn(s), ""]);
+  if (ch.type === "competence_expertise") return SKILLS.filter(s => (comp[s] || 0) < 2 && inList(s)).map(s => [s, rn(s), ""]);
+  if (ch.type === "option") {
+    const g = (options.options_classe || []).find(x => x.groupe === ch.groupe || x.groupe.startsWith(ch.groupe));
+    return (g?.options || []).filter(([n, e]) => !lines.some(l => l.startsWith(fold(n)) || l.includes(": " + fold(n)) || l.includes(", " + fold(n)))
+      && !(Number((/^niveau (\d+)/.exec(fold(e)) || [])[1]) > lv.to)).map(([n, e]) => [n, rn(n), rn(e)]);
+  }
+  if (ch.type === "botte") {
+    const had = (lines.find(l => l.startsWith("bottes d'arme :")) || "").split(":").slice(1).join(":").split(",").map(x => x.trim());
+    const mine = (c.attaques || []).map(a => fold(a.nom));
+    return catalog.filter(i => i.genre === "arme" && i.botte && !had.includes(fold(i.nom)) && (fold(lv.cls.nom) !== "barbare" || !fold(i.cat).includes("distance")))
+      .sort((a, b) => (mine.includes(fold(b.nom)) ? 1 : 0) - (mine.includes(fold(a.nom)) ? 1 : 0) || a.nom.localeCompare(b.nom, "fr"))
+      .map(i => [i.nom, rn(i.nom), rn(i.botte)]);
+  }
+  if (ch.type === "un_parmi") return ch.options.map(([n, e]) => [n, rn(n), rn(e)]);
+  if (ch.type === "sort") return grimoire.filter(s => Number(s.niveau) === ch.niveau_sort && (s.classes || []).some(k => fold(k) === fold(lv.cls.nom))
+    && !(c.sorts_connus || []).some(x => fold(x.nom) === fold(s.nom))).map(s => [s.nom, rn(s.nom), spellEffect(s) || ""]);
+  return [];
+}
+function choiceStep(lv, ch, step) {
+  const picked = lv.picks[ch.id] || (lv.picks[ch.id] = ch.type === "texte" ? [""] : []);
+  const title = t("levelup.choice_of", {what: rn(ch.capacite)[0].toLowerCase() + rn(ch.capacite).slice(1)});
+  if (ch.type === "texte") {
+    const box = el("input", { value: picked[0], placeholder: ch.aide ? rn(ch.aide) : "", ariaLabel: rn(ch.capacite) });
+    box.oninput = () => { picked[0] = box.value; };
+    return step(title, ...(ch.aide ? [el("p", { className: "muted small", textContent: rn(ch.aide) })] : []), box);
+  }
+  const all = choiceOptions(lv, ch);
+  return step(title, el("p", { className: "muted small", textContent: tn("levelup.class_choice_note", ch.nombre) + (ch.aide ? " " + rn(ch.aide) + "." : "") }),
+    el("div", { className: "lanes pickable class-picks", style: "--lanes:2" }, ...(all.length ? all.map(([v, label, detail]) => {
+      const on = picked.includes(v), full = !on && picked.length >= ch.nombre;
+      const b = el("button", { type: "button", className: "lane class-pick" + (on ? " mine" : ""), ariaPressed: String(on), disabled: full },
+        el("h4", { textContent: label }), ...(detail ? [el("p", { className: "small", textContent: detail })] : []));
+      b.dataset.choice = ch.id; b.dataset.value = v;
+      b.onclick = () => { lv.picks[ch.id] = on ? picked.filter(x => x !== v) : ch.nombre === 1 ? [v] : [...picked, v]; renderLevelUp(); };
+      return b;
+    }) : [el("p", { className: "muted", textContent: t("levelup.class_choice_none") })])));
 }
 function renderLevelUp() {
   const { c, cls, to, row, con } = lv, avg = cls.de_vie / 2 + 1, body = $("#levelup-body"), keep = body.scrollTop;
@@ -4286,9 +4698,23 @@ function renderLevelUp() {
         el("h4", { textContent: rn(s.nom) }),
         ...(data ? (data.niveaux[to] || []).map(([n, effect]) => el("p", {}, el("strong", { textContent: rn(n) }), el("span", { textContent: rn(effect) })))
           : [el("p", { className: "muted", textContent: t("levelup.book_detail") })]));
-      b.onclick = () => { lv.sub = s.nom; $("#levelup-sub").textContent = [rn(cls.nom), rn(lv.sub)].join(", "); renderLevelUp(); };
+      b.onclick = () => { lv.sub = s.nom; lv.spells = spellPlan(lv, lv.spells.picked); $("#levelup-sub").textContent = [rn(cls.nom), rn(lv.sub)].join(", "); renderLevelUp(); };
       return b;
     }))));
+  if (lv.styles) {
+    const st = lv.styles, have = stylesOf(c);
+    steps.push(step(t("levelup.style_choice_title"),
+      el("p", { className: "muted small", textContent: tn("levelup.style_choice_note", st.need) }),
+      el("div", { className: "lanes pickable style-picks", style: "--lanes:2" }, ...allowedStyles().filter(n => !have.includes(n)).map(n => {
+        const on = st.picked.includes(n), full = !on && st.picked.length >= st.need;
+        const b = el("button", { type: "button", className: "lane style-pick" + (on ? " mine" : ""), ariaPressed: String(on), disabled: full },
+          el("h4", { textContent: rn(n) }), el("p", { className: "small", textContent: t("style_desc." + fold(n).replace(/[^a-z]+/g, "_")) }));
+        b.onclick = () => { st.picked = on ? st.picked.filter(x => x !== n) : st.need === 1 ? [n] : [...st.picked, n]; renderLevelUp(); };
+        return b;
+      }))));
+  }
+  lv.choices = levelChoices(lv);
+  for (const ch of lv.choices) steps.push(choiceStep(lv, ch, step));
   if (lv.asi) {
     const scores = c.caracteristiques || {}, a = lv.asi;
     const pickScore = (key, need, label = t("page.index.caracteristique"), none = t("levelup.choose"), only = null) => {
@@ -4359,6 +4785,11 @@ async function applyLevelUp() {
   if (a && ((a.mode === "two" && !a.a) || (a.mode === "split" && (!a.a || !a.b || a.a === a.b)) || (a.mode === "feat" && (!a.feat.trim() || (generalFeat(a.feat) && !a.plus)))))
     return wait(a.mode === "feat" && a.feat.trim() ? t("levelup.choose_ability_boosted_by_feat") : a.mode === "split" ? t("levelup.choose_two_abilities") : a.mode === "feat" ? t("levelup.write_feat") : t("levelup.choose_ability_to_boost"), t("levelup.ability_or_feat"));
   if (lv.boon !== null && !lv.boon.trim()) return wait(t("levelup.write_boon"), t("levelup.boon_choice_title"));
+  if (lv.styles && lv.styles.picked.length < lv.styles.need) return wait(t("levelup.choose_style"), t("levelup.style_choice_title"));
+  for (const ch of lv.choices || []) {
+    const got = (lv.picks[ch.id] || []).filter(x => String(x).trim()), can = ch.type === "texte" ? 1 : Math.min(ch.nombre, choiceOptions(lv, ch).length + got.length);
+    if (got.length < can) return wait(t("levelup.choose_class_choice", {what: rn(ch.capacite)}), t("levelup.choice_of", {what: rn(ch.capacite)[0].toLowerCase() + rn(ch.capacite).slice(1)}));
+  }
   status.textContent = "";
   $("#levelup-ok").disabled = true;
   const keepView = { form: $("#sheet-form").hidden, empty: $("#sheet-empty").hidden, cur: current };
@@ -4369,9 +4800,32 @@ async function applyLevelUp() {
   if (a?.mode === "two") f.elements["car_" + a.a].value = Number(f.elements["car_" + a.a].value) + 2;
   if (a?.mode === "feat" && a.plus) f.elements["car_" + a.plus].value = Number(f.elements["car_" + a.plus].value) + 1;
   if (a?.mode === "split") for (const k of [a.a, a.b]) f.elements["car_" + k].value = Number(f.elements["car_" + k].value) + 1;
+  const cap = window.Levels && Levels.capstone(cls.nom, lv.sub, to);          // Primal Champion, Body and Mind: +4 to two scores, up to 25
+  if (cap) for (const [k, n] of Object.entries(cap)) if (k !== "max") f.elements["car_" + k].value = Math.min(cap.max || 30, Number(f.elements["car_" + k].value) + n);
   updateMods();
   applyClass();
-  for (const name of [a?.mode === "feat" ? a.feat.trim() : "", lv.boon ? lv.boon.trim() : ""].filter(Boolean)) { $("#feat-pick").value = name; addFeat(); }
+  if (lv.styles) {          // written as the creation writes it: « Archerie (style de combat) »; the wish said at creation is then done
+    const said = styleWanted(c).map(x => x.line.trim());
+    if (said.length) f.elements.capacites.value = sheetLines().filter(l => !said.includes(l)).join(NL);
+  }
+  for (const name of [a?.mode === "feat" ? a.feat.trim() : "", lv.boon ? lv.boon.trim() : "", ...(lv.styles?.picked || [])].filter(Boolean)) { $("#feat-pick").value = name; addFeat(); }
+  for (const ch of lv.choices || []) {          // DND-gxd: Expertise, skills, options, Weapon Mastery, one option of a feature, a Mystic Arcanum, the player's words
+    const got = (lv.picks[ch.id] || []).map(x => String(x).trim()).filter(Boolean);
+    if (!got.length) continue;
+    const skill = s => $(`#skills button[data-skill="${s}"]`);
+    if (ch.type === "expertise" || ch.type === "competence_expertise") for (const s of got) { const b = skill(s); if (b) b.dataset.level = 2; }
+    else if (ch.type === "competence") for (const s of got) { const b = skill(s); if (b && !Number(b.dataset.level)) b.dataset.level = 1; }
+    else if (ch.type === "option") for (const n of got) { $("#feat-pick").value = n; addFeat(); }
+    else if (ch.type === "sort") { const s = grimoire.find(x => x.nom === got[0]); if (s) addSpell(s); }
+    else {          // a line of the sheet: « Bottes d'arme : a, b », « Frappes bénies : Frappe divine — effect », « Maîtrise des sorts : … »
+      const head = ch.type === "botte" ? "Bottes d'arme" : ch.capacite, lines = sheetLines(), at = lines.findIndex(l => fold(l).startsWith(fold(head) + " :"));
+      const was = ch.type === "botte" && at >= 0 ? lines[at].slice(lines[at].indexOf(":") + 1).split(",").map(x => x.trim()).filter(Boolean) : [];
+      const effect = ch.type === "un_parmi" ? (ch.options.find(([n]) => n === got[0]) || [])[1] : "";
+      const line = `${head} : ${[...was, ...got].join(", ")}${effect ? " — " + effect : ""}`;
+      if (at >= 0) lines[at] = line; else lines.push(line);
+      f.elements.capacites.value = lines.join(NL);
+    }
+  }
   for (const s of lv.spells.picked) addSpell(s);
   calc();
   const conNow = abilityMod("CON"), die = lv.hp ?? cls.de_vie / 2 + 1;
@@ -4688,10 +5142,11 @@ function wornAC(c) {            // the armour class that what is worn gives (sam
   if (armor) {
     const g = gearOf(armor);
     ca = Number(g.ca) + (g.dex === "oui" ? dex : g.dex === "max2" ? Math.min(dex, 2) : 0);
-    if (/(^|\n)\s*defense\b/.test(feats)) ca += 1;
-  } else if (cls === "barbare" && feats.includes("defense sans armure")) ca = 10 + dex + (m.CON || 0);
-  else if (cls === "moine" && feats.includes("defense sans armure") && !shield) ca = 10 + dex + (m.SAG || 0);
-  else ca = 10 + dex;
+    if (hasStyle(c, "Défense")) ca += 1;
+  } else {          // Unarmored Defense, Draconic Resilience...: the feature written on the sheet
+    const bare = window.Levels && Levels.unarmoredAC(c.classe, c.sous_classe, c.niveau, m, !!shield);
+    ca = bare && fold(`${c.capacites || ""} ${(c.capacites_liste || []).map(x => x.nom).join(" ")}`).includes(fold(bare.capacite)) ? bare.ca : 10 + dex;
+  }
   if (shield && trained(c, shield) !== false) ca += Number(gearOf(shield).ca ?? 2);
   for (const n of ["Anneau de protection", "Cape de protection"]) if (owns(n)) ca += 1;
   if (!armor && !shield && owns("Bracelets de défense")) ca += 2;
@@ -5197,6 +5652,95 @@ const gmModel = {
   },
 };
 
+/* Réglages, « Lumières » (DND-ds4, Alex 16 Dec 2026: "quand je joue dans le bureau, je voudrais les lampes du bureau"): the room
+   whose lamps this table drives, from the rooms the relay at home (or this PC) has; none by default except the family table. Two
+   tables on one room: the game going on keeps it. An older server (404): the field stays hidden, as before. */
+const lightsRoom = {
+  async load() {
+    const got = await fetch("/api/lumieres").then(r => r.ok ? r.json() : null).catch(() => null);
+    $("#lights-room-row").hidden = !(got && got.rooms && got.rooms.length);
+    if (!got || $("#lights-room-row").hidden) { $("#lights-room-note").hidden = true; return; }
+    this.show(got);
+  },
+  show(g) {
+    const box = $("#lights-room");
+    box.replaceChildren(el("option", { value: "", textContent: t("lights.none") }),
+      ...g.rooms.map(r => el("option", { value: r.id, textContent: r.name })));
+    box.value = g.rooms.some(r => r.id === g.room) ? g.room : "";
+    box.disabled = !g.may_change;
+    const note = $("#lights-room-note");
+    note.textContent = [!g.may_change ? t("lights.master_only") : "",
+      g.held_by ? t("lights.held", { table: g.held_by }) : g.room ? t("lights.shared_rule") : "",
+      g.room && g.relay === false ? t("lights.no_relay") : ""].filter(Boolean).join(" ");
+    note.hidden = !note.textContent;
+    $("#lamp-row").hidden = !g.available;
+    $("#lamp-on").checked = g.active !== false;
+  },
+  async pick(id) {
+    const got = await fetch("/api/lumieres", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ room: id }) })
+      .then(r => r.ok ? r.json() : null).catch(() => null);
+    if (got) this.show(got); else this.load();
+  },
+};
+
+/* Réglages, the players' dice (DND-efo): the table master locks one player's dice, or everybody's (a calm scene, a child who taps).
+   Kept in the table's state (state.des_bloques, which the GM may also write): a locked screen greys its dice and says why, the server
+   refuses its rolls, except one the GM asks for. With accounts only the table's master may change it. */
+const diceLocks = {
+  info: null,
+  async load() {
+    const got = await fetch("/api/des-bloques").then(r => r.ok ? r.json() : null).catch(() => null);
+    if (got) { this.info = got; this.show(); }
+  },
+  show() {
+    const box = $("#dice-locks");
+    if (!box || !this.info) return;
+    const held = state.des_bloques || this.info.bloques || [], all = held.includes("*"), may = !!this.info.may_change;
+    const names = (this.info.noms || []).length ? this.info.noms : characters.map(c => c.nom);
+    const row = (label, on, fn, off) => {
+      const box = el("input", { type: "checkbox", checked: on, disabled: !may || off });
+      box.onchange = () => fn(box.checked);
+      return el("label", { className: "check" }, box, " ", el("span", { textContent: label }));
+    };
+    box.replaceChildren(row(t("settings.dice_lock_all"), all, on => this.set(on ? ["*"] : [])),
+      ...names.map(n => row(t("settings.dice_lock_one", { name: n }), all || held.some(h => fold(h) === fold(n)),
+        on => this.set(on ? [...held.filter(h => h !== "*"), n] : held.filter(h => fold(h) !== fold(n))), all)),
+      el("p", { className: "small muted", textContent: may ? t("settings.dice_locks_note") : t("settings.dice_locks_master_only") }));
+  },
+  async set(list) {
+    const got = await fetch("/api/des-bloques", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ bloques: list }) })
+      .then(r => r.ok ? r.json() : null).catch(() => null);
+    if (got) this.info = got;
+    this.show();
+  },
+};
+
+/* Réglages, « Arbitrage du code » (DND-8dp, docs/etude_code_vs_mj.html; Alex, 15-16 Dec 2026: « le code tient l'état, le MJ dicte »):
+   each slice the code holds, ticked by default; unticked, the GM does it as before. Read when a game starts. Only the table's master
+   changes it with accounts. An older server (404): the section stays hidden, as before. */
+const codeMj = {
+  async load() {
+    const got = await fetch("/api/code-mj").then(r => r.ok ? r.json() : null).catch(() => null);
+    $("#code-mj-head").hidden = $("#code-mj").hidden = !(got && (got.tranches || []).length);
+    if (got) this.show(got);
+  },
+  show(g) {
+    const box = $("#code-mj"), may = !!g.may_change;
+    if (!box || $("#code-mj").hidden) return;
+    box.replaceChildren(...g.tranches.map(k => {
+      const off = !!g.besoin?.[k] && !g.choix[g.besoin[k]];
+      const input = el("input", { type: "checkbox", checked: !!g.choix[k], disabled: !may || off, name: "code-" + k });
+      input.onchange = () => this.set({ [k]: input.checked });
+      return el("label", { className: "check" }, input, " ", el("span", { textContent: t("settings.code_mj_" + k) + (off ? " " + t("settings.code_mj_needs") : "") }));
+    }), el("p", { className: "small muted", textContent: may ? t("settings.code_mj_note") : t("settings.code_mj_master_only") }));
+  },
+  async set(change) {
+    const got = await fetch("/api/code-mj", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(change) })
+      .then(r => r.ok ? r.json() : null).catch(() => null);
+    if (got) this.show(got); else this.load();
+  },
+};
+
 /* Réglages, the world instance the table plays in (Alex, 14 Dec 2026): Les Terres, shared by every table (what one group makes true,
    the others' GMs know), or another instance, made fresh. Only the table's master changes it; it plays from the next game. */
 const worldPick = {
@@ -5307,8 +5851,9 @@ async function init() {
   connect();
 
   $("#open-history").onclick = () => openOnly("history");
-  $("#open-settings").onclick = () => { openOnly("settings"); if (!$("#settings").hidden) { spend.load(); gmModel.load(); worldPick.load(); } };
+  $("#open-settings").onclick = () => { openOnly("settings"); if (!$("#settings").hidden) { spend.load(); gmModel.load(); worldPick.load(); diceLocks.load(); lightsRoom.load(); codeMj.load(); } };
   $("#gm-model").onchange = e => gmModel.pick(e.target.value);
+  $("#lights-room").onchange = e => lightsRoom.pick(e.target.value);
   $("#world-pick").onchange = e => worldPick.pick(e.target.value);
   $("#open-sheets").onclick = $("#start-sheets").onclick = () => { $("#view-sheets").hidden = false; };
   for (const b of $$("[data-close]")) b.onclick = () => { $("#" + b.dataset.close).hidden = true; };

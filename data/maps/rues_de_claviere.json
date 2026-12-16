@@ -80,7 +80,8 @@
      8
     ]
    ],
-   "note": "la porte est fermée la nuit ; on frappe, l'aubergiste grogne"
+   "note": "la porte est fermée la nuit ; on frappe, l'aubergiste grogne",
+   "interieur": "auberge_de_claviere"
   },
   {
    "nom": "banc contre le mur de l'auberge",
@@ -250,7 +251,8 @@
      15
     ]
    ],
-   "note": "les toits de Clavière, dans l'ombre"
+   "note": "les toits de Clavière, dans l'ombre",
+   "interieur": "maison_villageoise"
   }
  ],
  "objets": [
@@ -344,6 +346,64 @@
     "dd": 10
    },
    "hauteur": 9
+  },
+  {
+   "nom": "porte du Passe-Partout",
+   "en": "the Master Key's door",
+   "cases": [
+    [
+     11,
+     8
+    ],
+    [
+     12,
+     8
+    ]
+   ],
+   "vers": "auberge_de_claviere",
+   "arrivee": [
+    11,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "l'auberge du Passe-Partout"
+  },
+  {
+   "nom": "porte de la ruelle de l'ouest",
+   "en": "the west lane door",
+   "cases": [
+    [
+     6,
+     2
+    ]
+   ],
+   "vers": "maison_villageoise",
+   "arrivee": [
+    9,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "une maison de la ruelle"
+  },
+  {
+   "nom": "porte de la petite ruelle",
+   "en": "the little lane door",
+   "cases": [
+    [
+     15,
+     13
+    ]
+   ],
+   "vers": "maison_villageoise",
+   "arrivee": [
+    9,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "une maison de la ruelle"
   }
  ]
 }

@@ -124,7 +124,8 @@
      4
     ]
    ],
-   "note": "là où la Peseuse tient ses registres ; sa cave donne sur les vieilles galeries de sel"
+   "note": "là où la Peseuse tient ses registres ; sa cave donne sur les vieilles galeries de sel",
+   "interieur": "maison_du_poids"
   },
   {
    "nom": "deux lanternes posées de part et d'autre du puits",
@@ -307,7 +308,8 @@
      15
     ]
    ],
-   "note": "fermées pour la nuit"
+   "note": "fermées pour la nuit",
+   "interieur": "auberge_de_sel_gris"
   }
  ],
  "objets": [
@@ -418,6 +420,44 @@
    ],
    "peint": true,
    "note": "peint sur la carte"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte du Héron Salé",
+   "en": "the Salted Heron's door",
+   "cases": [
+    [
+     1,
+     9
+    ]
+   ],
+   "vers": "auberge_de_sel_gris",
+   "arrivee": [
+    11,
+    11
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "le Héron Salé"
+  },
+  {
+   "nom": "porte de la maison du poids",
+   "en": "the weigh-house door",
+   "cases": [
+    [
+     11,
+     3
+    ]
+   ],
+   "vers": "maison_du_poids",
+   "arrivee": [
+    7,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la maison du poids"
   }
  ]
 }

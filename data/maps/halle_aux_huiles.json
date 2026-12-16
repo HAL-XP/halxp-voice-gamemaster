@@ -1,0 +1,592 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_halle_aux_huiles.jpg",
+ "sombre": true,
+ "arrivee": "devant la porte de la Halle",
+ "description": "La Halle aux Huiles, à Port-Lumineux, vue de haut, la nuit, toit ôté, à la lueur de petites lampes à huile : la grande halle, de grandes dalles claires tachées d'huile, quatre piliers carrés ; le long du mur de l'ouest et du mur de l'est, des jarres d'huile de terre rouge plus hautes qu'un homme ; deux rangées de tonneaux au nord ; au milieu, la table des mesures, ses brocs et ses entonnoirs de laiton ; près de la porte, le long comptoir où les allumeurs du Prévôt remplissent leurs bidons, son registre ouvert, et le râtelier de leurs longues perches. Au nord-est, le bureau de la maîtresse de la Halle, dame Ondine Cassel : un pupitre couvert de papiers, des étagères, un tapis rouge, le coffre-fort de fer dans l'angle. Au sud-est, la réserve des mèches et des lanternes de laiton. Au sud, la grande porte, où le Prévôt fait clouer ses contrats côté quai, et les dalles mouillées du quai des Fanaux.",
+ "zones": {
+  "devant la porte de la Halle": [
+   8,
+   14
+  ],
+  "seuil de la Halle": [
+   7,
+   12
+  ],
+  "grande halle": [
+   10,
+   8
+  ],
+  "comptoir des allumeurs": [
+   11,
+   12
+  ],
+  "table des mesures": [
+   9,
+   7
+  ],
+  "jarres de l'ouest": [
+   2,
+   6
+  ],
+  "jarres de l'est": [
+   14,
+   6
+  ],
+  "tonneaux du fond": [
+   9,
+   3
+  ],
+  "bureau de la maîtresse de la Halle": [
+   20,
+   4
+  ],
+  "réserve des mèches": [
+   19,
+   9
+  ]
+ },
+ "grille": [
+  "########################",
+  "##..ooooooooo..#.#oo..o#",
+  "##..ooooo......#.#.....#",
+  "##.............#.#.ooo.#",
+  "##...##.....#..........#",
+  "##.............#.#...oo#",
+  "##......ooo....#.#######",
+  "##.............#.#ooooo#",
+  "##.............#.#....o#",
+  "##...##.....#.........o#",
+  "##..............##....o#",
+  "#.oooo...oooooo.##o..oo#",
+  "#.oooo..........##ooooo#",
+  "#######..###############",
+  "........................",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "murs de la Halle",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     17,
+     1,
+     17,
+     1
+    ],
+    [
+     23,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     17,
+     2,
+     17,
+     2
+    ],
+    [
+     23,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     17,
+     3,
+     17,
+     3
+    ],
+    [
+     23,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     0,
+     4
+    ],
+    [
+     23,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     0,
+     5
+    ],
+    [
+     17,
+     5,
+     17,
+     5
+    ],
+    [
+     23,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     0,
+     6
+    ],
+    [
+     17,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     0,
+     7
+    ],
+    [
+     17,
+     7,
+     17,
+     7
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     0,
+     8
+    ],
+    [
+     17,
+     8,
+     17,
+     8
+    ],
+    [
+     23,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     0,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     0,
+     10
+    ],
+    [
+     16,
+     10,
+     17,
+     10
+    ],
+    [
+     23,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     0,
+     11
+    ],
+    [
+     16,
+     11,
+     17,
+     11
+    ],
+    [
+     23,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     0,
+     12
+    ],
+    [
+     16,
+     12,
+     17,
+     12
+    ],
+    [
+     23,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     6,
+     13
+    ],
+    [
+     9,
+     13,
+     23,
+     13
+    ]
+   ],
+   "note": "de la pierre grise ; sans toit sur l'image",
+   "sans_interieur": "ici"
+  },
+  {
+   "nom": "jarres d'huile",
+   "cases": [
+    [
+     1,
+     1,
+     1,
+     10
+    ],
+    [
+     15,
+     1,
+     15,
+     3
+    ],
+    [
+     15,
+     5,
+     15,
+     8
+    ]
+   ],
+   "note": "plus hautes qu'un homme, pleines d'huile à lanterne : une jarre brisée (classe d'armure 11, 10 points de vie) répand une flaque glissante sur trois cases autour (Dextérité difficulté 10 ou À terre) ; l'huile répandue prend feu à la première flamme (deux dés six de feu par tour)"
+  },
+  {
+   "nom": "piliers de pierre",
+   "cases": [
+    [
+     5,
+     4,
+     6,
+     4
+    ],
+    [
+     12,
+     4,
+     12,
+     4
+    ],
+    [
+     5,
+     9,
+     6,
+     9
+    ],
+    [
+     12,
+     9,
+     12,
+     9
+    ]
+   ],
+   "note": "carrés et massifs : abri total"
+  },
+  {
+   "nom": "tonneaux d'huile",
+   "cases": [
+    [
+     4,
+     1,
+     12,
+     1
+    ],
+    [
+     4,
+     2,
+     8,
+     2
+    ]
+   ],
+   "note": "abri ; on monte dessus ; un tonneau percé fait une flaque comme une jarre"
+  },
+  {
+   "nom": "table des mesures",
+   "cases": [
+    [
+     8,
+     6,
+     10,
+     6
+    ]
+   ],
+   "note": "des brocs, des entonnoirs et des pintes de laiton"
+  },
+  {
+   "nom": "comptoir des allumeurs",
+   "cases": [
+    [
+     9,
+     11,
+     14,
+     11
+    ]
+   ],
+   "note": "on saute par-dessus ; on s'abrite derrière"
+  },
+  {
+   "nom": "râtelier des perches d'allumeur",
+   "cases": [
+    [
+     2,
+     11,
+     5,
+     12
+    ]
+   ],
+   "note": "de longues perches à crochet : une perche est une arme improvisée à allonge"
+  },
+  {
+   "nom": "étagère, panier et pupitre du bureau",
+   "cases": [
+    [
+     18,
+     1,
+     19,
+     1
+    ],
+    [
+     22,
+     1,
+     22,
+     1
+    ],
+    [
+     19,
+     3,
+     21,
+     3
+    ]
+   ]
+  },
+  {
+   "nom": "coffre-fort de la Halle",
+   "cases": [
+    [
+     21,
+     5,
+     22,
+     5
+    ]
+   ],
+   "note": "du fer noir, scellé au sol"
+  },
+  {
+   "nom": "étagères des lanternes et des mèches",
+   "cases": [
+    [
+     18,
+     7,
+     21,
+     7
+    ],
+    [
+     22,
+     7,
+     22,
+     10
+    ],
+    [
+     18,
+     12,
+     22,
+     12
+    ]
+   ],
+   "note": "des lanternes de laiton, des bobines de mèche"
+  },
+  {
+   "nom": "caisses de la réserve",
+   "cases": [
+    [
+     18,
+     11,
+     18,
+     11
+    ],
+    [
+     21,
+     11,
+     22,
+     11
+    ]
+   ],
+   "note": "on monte dessus"
+  },
+  {
+   "nom": "quai des Fanaux",
+   "cases": [
+    [
+     0,
+     14,
+     23,
+     15
+    ]
+   ],
+   "note": "des dalles mouillées ; la mer au sud"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de la Halle",
+   "genre": "porte",
+   "case": [
+    7,
+    13
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "côté quai, les contrats du Prévôt des Lumières y sont cloués"
+  },
+  {
+   "nom": "porte du bureau",
+   "genre": "porte",
+   "case": [
+    17,
+    4
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "porte de la réserve",
+   "genre": "porte",
+   "case": [
+    17,
+    9
+   ]
+  },
+  {
+   "nom": "lampe du comptoir",
+   "genre": "lanterne",
+   "case": [
+    11,
+    12
+   ],
+   "note": "une lampe à huile de laiton"
+  },
+  {
+   "nom": "lampe de la table des mesures",
+   "genre": "lanterne",
+   "case": [
+    8,
+    7
+   ]
+  },
+  {
+   "nom": "chandelle du bureau",
+   "genre": "lanterne",
+   "case": [
+    21,
+    2
+   ]
+  },
+  {
+   "nom": "coffre-fort de la Halle",
+   "genre": "coffre",
+   "case": [
+    21,
+    5
+   ],
+   "etat": "verrouillé",
+   "note": "la caisse de la Halle : deux cents pièces d'or, et les reçus des contrats payés ; dame Ondine en a la clé",
+   "peint": true
+  },
+  {
+   "nom": "registre des huiles",
+   "genre": "livre",
+   "case": [
+    12,
+    11
+   ],
+   "note": "chaque bidon rempli, chaque allumeur, chaque rue ; trois rues des Bas-Quais n'ont plus pris d'huile depuis une semaine",
+   "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte de la Halle",
+   "en": "the Hall door",
+   "cases": [
+    [
+     7,
+     13
+    ],
+    [
+     8,
+     13
+    ]
+   ],
+   "vers": "quai_des_fanaux",
+   "sens": "sortir",
+   "moyen": "porte",
+   "arrivee": [
+    3,
+    5
+   ]
+  }
+ ]
+}

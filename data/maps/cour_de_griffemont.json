@@ -80,7 +80,8 @@
      3
     ]
    ],
-   "note": "un mur de pierre haut de vingt mètres ; on n'y entre que par la grande porte"
+   "note": "un mur de pierre haut de vingt mètres ; on n'y entre que par la grande porte",
+   "interieur": "salle_de_griffemont"
   },
   {
    "nom": "perron du donjon, marches de pierre claire",
@@ -104,7 +105,8 @@
      10
     ]
    ],
-   "note": "des cloisons de planches qu'on enjambe, de la paille ; ouvertes à l'est ; les chevaux y sont"
+   "note": "des cloisons de planches qu'on enjambe, de la paille ; ouvertes à l'est ; les chevaux y sont",
+   "sans_interieur": "ici"
   },
   {
    "nom": "chenil de pierre",
@@ -405,6 +407,30 @@
     5
    ],
    "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "grande porte du donjon",
+   "en": "the keep's great door",
+   "cases": [
+    [
+     11,
+     2
+    ],
+    [
+     12,
+     2
+    ]
+   ],
+   "vers": "salle_de_griffemont",
+   "arrivee": [
+    6,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la grande salle du baron"
   }
  ]
 }

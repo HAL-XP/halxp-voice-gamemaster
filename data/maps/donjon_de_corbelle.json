@@ -132,7 +132,8 @@
      7
     ]
    ],
-   "note": "sans toit ; les planches craquent"
+   "note": "sans toit ; les planches craquent",
+   "sans_interieur": "ici"
   },
   {
    "nom": "pierres tombées dans le donjon",
@@ -300,6 +301,43 @@
     2
    ],
    "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "petite porte voûtée de la chapelle",
+   "en": "the chapel's small arched door",
+   "cases": [
+    [
+     11,
+     1
+    ]
+   ],
+   "vers": "chapelle_de_corbelle",
+   "arrivee": [
+    11,
+    13
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la chapelle du Forgeron"
+  },
+  {
+   "nom": "trappe de la crypte",
+   "en": "the crypt trapdoor",
+   "cases": [
+    [
+     20,
+     3
+    ]
+   ],
+   "vers": "crypte_de_corbelle",
+   "arrivee": [
+    11,
+    3
+   ],
+   "sens": "bas",
+   "moyen": "trappe"
   }
  ]
 }

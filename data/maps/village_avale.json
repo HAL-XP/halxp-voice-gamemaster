@@ -154,7 +154,8 @@
      3
     ]
    ],
-   "note": "la corde de la cloche pend au milieu, à moitié prise dans le lierre"
+   "note": "la corde de la cloche pend au milieu, à moitié prise dans le lierre",
+   "sans_interieur": "ici"
   },
   {
    "nom": "chêne poussé dans la maison",
@@ -178,7 +179,8 @@
      13
     ]
    ],
-   "note": "pleine de ronces jusqu'aux fenêtres : terrain difficile qui écorche"
+   "note": "pleine de ronces jusqu'aux fenêtres : terrain difficile qui écorche",
+   "sans_interieur": "ici"
   },
   {
    "nom": "margelle du puits",

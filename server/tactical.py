@@ -72,6 +72,10 @@ class Board:
         # the other places where characters stand at the same time (one climbed down to the street, the others stayed on the roofs):
         # place -> {place, map, tokens, objects, effect}. The place of self.map is the one the GM plays; see climb()
         self.levels: dict[str, dict] = {}
+        # generic interiors (a village house, a shop) are entered from many places: their way out ("vers": "@retour") leads back to where
+        # the party came in from. place -> {"vers": outdoor place, "arrivee": the square of the door used there, or None}
+        self.came: dict[str, dict] = {}
+        self.last_image: dict[str, str] = {}          # per place painted several ways: the picture shown last time, not shown twice in a row
 
     # ---- setup -------------------------------------------------------------------------------------------------
     @property
@@ -95,6 +99,7 @@ class Board:
         self.objects, self.kept = {}, {}
         self.memory, self._sight, self.walks, self.leaps = {}, (None, None), {}, set()
         self.levels = {}
+        self.came, self.last_image = {}, {}
         self.dead = {}          # key -> name of each creature that died in this campaign (kept across sessions by the table)
 
     # ---- things that change: chests, doors, trapdoors, levers, fires, furniture ------------------------------------
@@ -293,10 +298,15 @@ class Board:
         for other, lv in self.levels.items():          # the whole party goes there: the places where some of them stood are left too
             self.kept[other] = lv["objects"]
         self.levels = {}
+        came_from = self.place if self.map else None
         self.map = self._load(place)
         if self.map and self.map.get("variantes"):          # the same place painted several ways: one picture per visit, the grid is the same
             shown = [self.map["image"]] + [v for v in self.map["variantes"] if (self.art_dir / v).exists()]
-            self.map = {**self.map, "image": random.choice(shown)}
+            fresh = [v for v in shown if v != self.last_image.get(place)] or shown          # never the same picture twice in a row
+            self.map = {**self.map, "image": random.choice(fresh)}
+            self.last_image[place] = self.map["image"]
+        if self.map and came_from and came_from != place and any(k.get("vers") == "@retour" for k in self.map.get("liens") or []):
+            self.came[place] = {"vers": came_from, "arrivee": None}          # the GM took the party in: the way out leads back there
         self.place = place
         self.tokens = {}
         self.alerts = []
@@ -495,6 +505,8 @@ class Board:
         if place and (place != self.place or not self.map):
             if self._level_of(place):          # where some of the party already stands: the GM turns to it, nobody moves
                 self._focus(place)
+            elif self.map and not self._load(place):          # a place with no map (« l'auberge du Corn »): the board and its tokens stay
+                self.alerts.append(f"carte : pas de carte « {place} » ; le groupe reste sur `{self.place}`, joue la scène en paroles ou prends une carte de la liste")
             else:
                 self._enter(place)
         if not self.map:
@@ -967,9 +979,20 @@ class Board:
                     cells.append((int(c[0]), int(c[1])))
                 elif isinstance(c, list) and len(c) == 4:
                     cells += [(x, y) for y in range(int(c[1]), int(c[3]) + 1) for x in range(int(c[0]), int(c[2]) + 1)]
+            if link.get("vers") == "@retour":          # a generic interior: back to the place the party came in from, else no way out shown
+                back = self.came.get(self.place)
+                if not back:
+                    continue
+                link = {**link, "vers": back["vers"], "arrivee": back.get("arrivee") or self._arrival_of(back["vers"])}
+                link.pop("arrivee_sol", None)
             if cells and link.get("vers"):
                 out.append({**link, "i": i, "cells": cells})
         return out
+
+    def _arrival_of(self, place: str) -> list[int] | None:
+        m = self._load(place) or {}
+        cell = (m.get("zones") or {}).get(m.get("arrivee") or "")
+        return list(cell) if cell else None
 
     @staticmethod
     def _link_cell(tok: dict, link: dict, cell=None) -> tuple[int, int] | None:
@@ -1023,6 +1046,8 @@ class Board:
                 self.alerts.append(f"{tok['nom']} rate la montée par « {link['nom']} » ({how}) : retombe de {metres / 2:g} m et reste en bas, en [{tok['x']},{tok['y']}]")
                 return {"ok": True, "passed": False, "moved": False, "place": place, "fall": metres / 2}
             land = (self.floor and "sol" in (self._load(dest) or {}) and _cell_of(link.get("arrivee_sol"))) or _cell_of(link.get("arrivee")) or list(at)
+            if any(k.get("vers") == "@retour" for k in (self._load(dest) or {}).get("liens") or []):
+                self.came[dest] = {"vers": place, "arrivee": list(at)}          # out of the generic interior (or up from its cellar): back at this door
             del self.tokens[_key(name)]
             self.walks.pop(_key(name), None)
         fall = metres if link.get("moyen") == "saut" or not passed else 0
@@ -1303,11 +1328,71 @@ class Board:
             with self._at(place):
                 there = [f"{t['nom']} [{t['x']},{t['y']}] {self._zone_name(t)}{self._stands(t)}" + ("" if self._seen(t) else " [caché des joueurs]") for t in self.tokens.values()]
             parts.append(f"sur l'autre lieu `{place}`, où sont aussi des personnages : " + ", ".join(there))
+        exits = self.exits_line()
+        if exits:
+            parts.append(exits)
         told, self.alerts = list(dict.fromkeys(self.alerts)), []
         text = (f"(carte `{self.place}` : " if self.levels else "(carte : ") + " ; ".join(parts) + ")" if parts else "(carte : aucun pion)"
         return text + "".join(f"\n(déplacement : {a})" for a in told)
 
-    def prompt_section(self) -> str:
+    # ---- what the GM reads of the maps (DND-d3p) -------------------------------------------------------------------
+    # The system prompt holds only an index (a line per place) and stays the same for the whole game, so it stays cached.
+    # The whole sheet of a place (zones, scenery square by square, ways out, things, the places it leads to) reaches the
+    # GM with the table's message, once, when the party gets there (Table.map_sheets, like the creatures' stat blocks).
+    def _all_maps(self) -> dict[str, dict]:
+        """Every map of the house, by place, read once per board (the files do not change during a game)."""
+        if getattr(self, "_maps", None) is None:
+            self._maps = {path.stem: m for path in sorted(self.maps_dir.glob("*.json")) if (m := self._read(path))}
+        return self._maps
+
+    def _inside_of(self) -> set[str]:
+        """The places some other map opens a door into: interiors."""
+        if getattr(self, "_insides", None) is None:
+            self._insides = {str(x) for m in self._all_maps().values()
+                             for x in [d.get("interieur") for d in m.get("decor") or []] + [k.get("vers") for k in m.get("liens") or [] if k.get("sens") == "entrer"] if x}
+        return self._insides
+
+    @staticmethod
+    def one_line(m: dict) -> str:
+        """A place in a few words: the head of its description, without the painter's « seen from above »."""
+        text = str(m.get("description") or "").strip().strip('"').strip()
+        head = re.split(r"\s*:\s|(?<=[.!?])\s", text, maxsplit=1)[0].rstrip(".")
+        head = re.sub(r",?\s*(?:vue?s?|vues?) de (?:haut|dessus)(?: [^,]*?(?:toits? ôtés?|sans (?:son |leur )?toit))?", "", head)
+        return head if len(head) <= 120 else head[:117].rsplit(" ", 1)[0] + "…"
+
+    def short_name(self, place: str) -> str:
+        """What a place is called out loud: the head of its description (« L'auberge du Corn »), else its id."""
+        m = self._load(place) if place else None
+        return (self.one_line(m).split(",")[0].strip() or place) if m else place
+
+    def kind_of(self, place: str, m: dict) -> str:
+        links = m.get("liens") or []
+        if any(k.get("vers") == "@retour" for k in links):
+            return "intérieur commun, s'ouvre depuis plusieurs lieux"
+        if place in self._inside_of() or any(k.get("sens") == "sortir" for k in links):
+            return "intérieur"
+        return "dehors"
+
+    def interiors_of(self, m: dict) -> list[str]:
+        return list(dict.fromkeys([str(d["interieur"]) for d in m.get("decor") or [] if d.get("interieur")]
+                                  + [str(k["vers"]) for k in m.get("liens") or [] if k.get("sens") == "entrer" and k.get("vers") and k["vers"] != "@retour"]))
+
+    def index_line(self, place: str, m: dict) -> str:
+        inside = self.interiors_of(m)
+        return (f"- `{place}` ({self.kind_of(place, m)}) : {self.one_line(m)}"
+                + (" ; intérieurs : " + ", ".join(f"`{x}`" for x in inside) if inside else ""))
+
+    def exits_line(self) -> str:
+        """The ways out of the place played, in one short line for every message: where each door, stair or ladder is and where it leads."""
+        out = []
+        for link in self.links():
+            x, y = link["cells"][0]
+            out.append(f"{link.get('nom') or 'passage'} [{x},{y}] → {self.short_name(str(link['vers']))} (`{link['vers']}`)")
+        return "sorties : " + " ; ".join(out) if out else ""
+
+    def prompt_section(self, named: str = "") -> str:
+        """The maps part of the GM's system prompt: the kinds of tokens and things, how place sheets come, and an index of the places.
+        named: the adventure's text (and the campaign's); the places it names, and their interiors, come first in the index."""
         cat = self.catalog()
         lines = ["# CARTES DES LIEUX", "",
                  "Types de pions disponibles pour `type` : " + ", ".join(sorted(k for k, v in cat.get("types", {}).items() if not v.startswith("livre/"))) + ".",
@@ -1317,23 +1402,65 @@ class Board:
                       + " ; ".join(f"{k} : {', '.join([v['defaut']] + [e for e in v['etats'] if e != v['defaut']])}" for k, v in self.kinds().items() if not v.get("piege")) + ".", ""]
             if any(v.get("piege") for v in self.kinds().values()):
                 lines += traps.prompt_lines()
-        for path in sorted(self.maps_dir.glob("*.json")):
-            m = self._read(path)
-            zones = "; ".join(f"{n} [{c[0]},{c[1]}]" for n, c in m.get("zones", {}).items())
-            lines.append(f"- Lieu `{path.stem}` ({m['cols']} colonnes sur {m['rows']} lignes, colonne 0 à gauche, ligne 0 en haut). "
-                         f"{m.get('description', '')} Zones : {zones}. Entrée des joueurs : {m.get('arrivee')}.")
-            for item in m.get("decor", []):       # what the players see painted: the story is told with these things, where they are
-                where = ", ".join(f"[{a},{b}]" if (a, b) == (c, d) else f"[{a},{b}] à [{c},{d}]" for a, b, c, d in item["cases"])
-                cells = sum((c - a + 1) * (d - b + 1) for a, b, c, d in item["cases"])
-                count = ("un seul élément" if len(item["cases"]) == 1 else f"{len(item['cases'])} endroits distincts") + (f", {cells} cases en tout" if cells > 1 else ", une case")
-                lines.append(f"  - {item['nom']} ({count}) : {where}" + (f". {item['note']}" if item.get("note") else ""))
-            for link in m.get("liens", []):       # where one goes down or up to another map: the players' screens offer it, the table moves them
-                test = link.get("test") if isinstance(link.get("test"), dict) else None
-                lines.append(f"  - passage vers `{link.get('vers')}` : {link.get('nom')} ({'entrer' if link.get('sens') == 'entrer' else 'sortir' if link.get('sens') == 'sortir' else 'monter' if link.get('sens') == 'haut' else 'descendre'}"
-                             + (f", {test.get('comp')} DD {test.get('dd')}, raté : chute" if test else "") + (", chute" if link.get("moyen") == "saut" else "")
-                             + (f" de {link.get('hauteur')} m" if test or link.get("moyen") == "saut" else "") + ") depuis "
-                             + ", ".join(f"[{c[0]},{c[1]}]" if len(c) == 2 else f"[{c[0]},{c[1]}] à [{c[2]},{c[3]}]" for c in link.get("cases", [])))
-            for o in m.get("objets", []):         # the things of the place that change during the game
-                lines.append(f"  - objet « {o['nom']} » ({o['genre']}, {o.get('etat') or self.kinds().get(o['genre'], {}).get('defaut', '')}" + (", caché des joueurs" if o.get("cache") else "")
-                             + f") en [{o['case'][0]},{o['case'][1]}]" + treasure.thing_note(o["genre"], o.get("note") or ""))
+        lines += ["**La fiche d'un lieu.** Ci-dessous, seulement l'index des lieux qui ont une carte. La fiche complète du lieu où est le groupe "
+                  "(sa taille, ses zones, son décor case par case, ses passages, ses objets, et les lieux reliés avec leurs zones) "
+                  "t'arrive dans le message de la table, une fois, quand le groupe y entre : « (fiche du lieu `…`, pour toi seul : …) ». "
+                  "Elle fait foi tant que le groupe y reste ; les positions et l'état des objets sont redonnés à chaque message par la ligne `(carte : …)`. "
+                  "Pour changer de lieu, écris comme d'habitude `[CARTE] {\"lieu\": \"<nom exact de l'index>\"}` : la table charge la carte, pose les personnages "
+                  "à l'entrée et t'envoie sa fiche avec le message suivant. Dans un lieu dont tu n'as pas encore la fiche, pose les PNJ avec `pres_de` "
+                  "ou une zone donnée dans la liste des lieux reliés, et replace-les si besoin quand la fiche arrive. Un nom absent de l'index n'a pas de carte.", ""]
+        maps = self._all_maps()
+        ids = set(re.findall(r"`([a-z0-9_]+)`", named or ""))
+        first = [p for p in maps if p in ids]
+        first += [x for p in list(first) for x in self.interiors_of(maps[p]) if x in maps and x not in first]
+        first = list(dict.fromkeys(first))
+        if first:
+            lines += ["## Les lieux de cette partie", *[self.index_line(p, maps[p]) for p in first], ""]
+        rest = [p for p in maps if p not in first]
+        if rest:
+            lines += ["## " + ("Les autres lieux, à prendre si la scène le demande" if first else "Les lieux"), *[self.index_line(p, maps[p]) for p in rest]]
+        return "\n".join(lines)
+
+    def _sheet_lines(self, place: str, m: dict) -> list[str]:
+        zones = "; ".join(f"{n} [{c[0]},{c[1]}]" for n, c in m.get("zones", {}).items())
+        lines = [f"- Lieu `{place}` ({m['cols']} colonnes sur {m['rows']} lignes, colonne 0 à gauche, ligne 0 en haut). "
+                 f"{m.get('description', '')} Zones : {zones}. Entrée des joueurs : {m.get('arrivee')}."]
+        for item in m.get("decor", []):       # what the players see painted: the story is told with these things, where they are
+            where = ", ".join(f"[{a},{b}]" if (a, b) == (c, d) else f"[{a},{b}] à [{c},{d}]" for a, b, c, d in item["cases"])
+            cells = sum((c - a + 1) * (d - b + 1) for a, b, c, d in item["cases"])
+            count = ("un seul élément" if len(item["cases"]) == 1 else f"{len(item['cases'])} endroits distincts") + (f", {cells} cases en tout" if cells > 1 else ", une case")
+            lines.append(f"  - {item['nom']} ({count}) : {where}" + (f". {item['note']}" if item.get("note") else "")
+                         + (f" (intérieur : `{item['interieur']}`, par sa porte)" if item.get("interieur") else " (sans intérieur : reste dehors, joue-le en paroles)" if item.get("sans_interieur") == "aucun" else ""))
+        for link in m.get("liens", []):       # where one goes down or up to another map: the players' screens offer it, the table moves them
+            test = link.get("test") if isinstance(link.get("test"), dict) else None
+            back = self.came.get(place) if link.get("vers") == "@retour" else None
+            target = (f"`{back['vers']}` ({self.short_name(back['vers'])}, le lieu d’où le groupe est entré)" if back else "le lieu d’où le groupe est entré") if link.get("vers") == "@retour" \
+                else f"`{link.get('vers')}` ({self.short_name(str(link.get('vers')))})"
+            lines.append(f"  - passage vers {target} : {link.get('nom')} ({'entrer' if link.get('sens') == 'entrer' else 'sortir' if link.get('sens') == 'sortir' else 'monter' if link.get('sens') == 'haut' else 'descendre'}"
+                         + (f", {test.get('comp')} DD {test.get('dd')}, raté : chute" if test else "") + (", chute" if link.get("moyen") == "saut" else "")
+                         + (f" de {link.get('hauteur')} m" if test or link.get("moyen") == "saut" else "") + ") depuis "
+                         + ", ".join(f"[{c[0]},{c[1]}]" if len(c) == 2 else f"[{c[0]},{c[1]}] à [{c[2]},{c[3]}]" for c in link.get("cases", [])))
+        for o in m.get("objets", []):         # the things of the place that change during the game
+            lines.append(f"  - objet « {o['nom']} » ({o['genre']}, {o.get('etat') or self.kinds().get(o['genre'], {}).get('defaut', '')}" + (", caché des joueurs" if o.get("cache") else "")
+                         + f") en [{o['case'][0]},{o['case'][1]}]" + treasure.thing_note(o["genre"], o.get("note") or ""))
+        return lines
+
+    def place_sheet(self, place: str) -> str:
+        """The whole sheet of one place, for the GM's message: what prompt_section used to hold for every map, and the places it leads to."""
+        m = self._load(place)
+        if not m:
+            return ""
+        lines = self._sheet_lines(place, m)
+        targets = [str(d["interieur"]) for d in m.get("decor") or [] if d.get("interieur")]
+        for k in m.get("liens") or []:
+            to = (self.came.get(place) or {}).get("vers") if k.get("vers") == "@retour" else k.get("vers")
+            if to:
+                targets.append(str(to))
+        near = []
+        for to in dict.fromkeys(t for t in targets if t != place):
+            other = self._load(to)
+            if other:
+                near.append(f"  - `{to}` ({self.kind_of(to, other)}) : {self.one_line(other)}. Zones : " + ", ".join(other.get("zones") or {}) + ".")
+        if near:
+            lines += ["  Lieux reliés (leur fiche viendra quand le groupe y entrera) :", *near]
         return "\n".join(lines)

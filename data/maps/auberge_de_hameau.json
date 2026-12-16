@@ -1,0 +1,613 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_auberge_de_hameau.jpg",
+ "sombre": false,
+ "arrivee": "entrée",
+ "description": "Une auberge de hameau, vue de haut sans son toit, l'après-midi : au sud, devant la porte, le chemin ; dedans, à l'ouest, la salle commune, un plancher, une cheminée de pierre allumée au milieu du mur de l'ouest, un comptoir en équerre au nord devant l'étagère aux tonnelets et aux chopes, trois tables rondes et leurs tabourets, une grande table entre deux bancs au milieu ; à l'est, trois petites pièces l'une au-dessus de l'autre, chacune sa porte sur la salle : au nord la cuisine, son âtre, sa table de travail et un tonneau ; au milieu une chambre à deux ou trois lits et un coffre ; au sud une petite chambre, un lit et une paillasse. Selon le pays, du granit gris, des filets, des flotteurs et du poisson séché, les pavés mouillés devant la porte (la côte) ; de la pierre, du mélèze, des peaux et des fourrures, de la neige jusque sur le seuil (la montagne) ; ou des colombages blanchis, du houblon pendu aux poutres, des nappes à carreaux et une route de terre (le Val). À l'angle du sud-est de la salle, près de la porte de la petite chambre : le couloir des chambres, et l'escalier qui monte à l'étage, cinq chambres et sept lits de plus.",
+ "variantes": [
+  "map_auberge_de_hameau_b.jpg",
+  "map_auberge_de_hameau_c.jpg"
+ ],
+ "zones": {
+  "entrée": [
+   7,
+   11
+  ],
+  "devant l'auberge": [
+   11,
+   14
+  ],
+  "salle commune": [
+   11,
+   8
+  ],
+  "coin de la cheminée": [
+   4,
+   6
+  ],
+  "comptoir": [
+   11,
+   5
+  ],
+  "derrière le comptoir": [
+   11,
+   3
+  ],
+  "grande table": [
+   7,
+   9
+  ],
+  "cuisine": [
+   18,
+   3
+  ],
+  "chambre aux deux lits": [
+   19,
+   7
+  ],
+  "petite chambre": [
+   19,
+   11
+  ]
+ },
+ "grille": [
+  "########################",
+  "########################",
+  "##.oo....oooooo#....ooo#",
+  "##.oo....o.............#",
+  "##.......ooooo.#.....o.#",
+  "####...........#########",
+  "##o#...........#oo...oo#",
+  "##o#..ooo.......oo...oo#",
+  "####..ooo......#.....oo#",
+  "##.............#########",
+  "##.o...........#.....oo#",
+  "##.o............oo...oo#",
+  "##.............#oo...oo#",
+  "######..################",
+  "........................",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "cheminée",
+   "cases": [
+    [
+     2,
+     5,
+     3,
+     5
+    ],
+    [
+     3,
+     6,
+     3,
+     7
+    ],
+    [
+     2,
+     8,
+     3,
+     8
+    ]
+   ],
+   "note": "un gros manteau de pierre"
+  },
+  {
+   "nom": "feu de la cheminée",
+   "cases": [
+    [
+     2,
+     6,
+     2,
+     7
+    ]
+   ],
+   "note": "dedans, on brûle (1d10 de feu) ; il éclaire et chauffe la salle"
+  },
+  {
+   "nom": "comptoir",
+   "cases": [
+    [
+     9,
+     2,
+     9,
+     4
+    ],
+    [
+     10,
+     4,
+     13,
+     4
+    ]
+   ],
+   "note": "en équerre : on saute par-dessus, on s'abrite derrière (abri partiel)"
+  },
+  {
+   "nom": "étagère aux tonnelets",
+   "cases": [
+    [
+     10,
+     2,
+     14,
+     2
+    ]
+   ],
+   "note": "des tonnelets de bière et de cidre, des chopes"
+  },
+  {
+   "nom": "tables rondes",
+   "cases": [
+    [
+     3,
+     2,
+     4,
+     3
+    ],
+    [
+     3,
+     10,
+     3,
+     11
+    ]
+   ],
+   "note": "on monte dessus, on les renverse pour s'abriter"
+  },
+  {
+   "nom": "grande table",
+   "cases": [
+    [
+     6,
+     7,
+     8,
+     8
+    ]
+   ],
+   "note": "entre deux bancs"
+  },
+  {
+   "nom": "âtre et buffet de la cuisine",
+   "cases": [
+    [
+     20,
+     2,
+     22,
+     2
+    ]
+   ],
+   "note": "le feu sous la marmite, les casseroles"
+  },
+  {
+   "nom": "tonneau de la cuisine",
+   "cases": [
+    [
+     21,
+     4,
+     21,
+     4
+    ]
+   ]
+  },
+  {
+   "nom": "lits de la chambre aux deux lits",
+   "cases": [
+    [
+     16,
+     6,
+     17,
+     7
+    ],
+    [
+     21,
+     6,
+     22,
+     8
+    ]
+   ],
+   "note": "étroits, de bois ; on dort, on se cache dessous"
+  },
+  {
+   "nom": "paillasse",
+   "cases": [
+    [
+     16,
+     11,
+     17,
+     12
+    ]
+   ],
+   "note": "de la paille fraîche dans un sac de toile"
+  },
+  {
+   "nom": "lit de la petite chambre",
+   "cases": [
+    [
+     21,
+     10,
+     22,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "chemin devant l'auberge",
+   "cases": [
+    [
+     0,
+     14,
+     23,
+     15
+    ]
+   ],
+   "note": "des pavés mouillés, de la neige ou de la terre battue selon le pays"
+  },
+  {
+   "nom": "murs et cloisons",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     1,
+     2
+    ],
+    [
+     15,
+     2,
+     15,
+     2
+    ],
+    [
+     23,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     1,
+     3
+    ],
+    [
+     23,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     1,
+     4
+    ],
+    [
+     15,
+     4,
+     15,
+     4
+    ],
+    [
+     23,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     3,
+     5
+    ],
+    [
+     15,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     1,
+     6
+    ],
+    [
+     3,
+     6,
+     3,
+     6
+    ],
+    [
+     15,
+     6,
+     15,
+     6
+    ],
+    [
+     23,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     1,
+     7
+    ],
+    [
+     3,
+     7,
+     3,
+     7
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     3,
+     8
+    ],
+    [
+     15,
+     8,
+     15,
+     8
+    ],
+    [
+     23,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     1,
+     9
+    ],
+    [
+     15,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     1,
+     10
+    ],
+    [
+     15,
+     10,
+     15,
+     10
+    ],
+    [
+     23,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     1,
+     11
+    ],
+    [
+     23,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     1,
+     12
+    ],
+    [
+     15,
+     12,
+     15,
+     12
+    ],
+    [
+     23,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     5,
+     13
+    ],
+    [
+     8,
+     13,
+     23,
+     13
+    ]
+   ],
+   "note": "de la pierre ou des colombages selon le pays ; sans toit sur l'image"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "feu de la cheminée",
+   "genre": "feu",
+   "case": [
+    2,
+    6
+   ],
+   "note": "le feu de la salle",
+   "peint": true
+  },
+  {
+   "nom": "feu de l'âtre",
+   "genre": "feu",
+   "case": [
+    20,
+    2
+   ],
+   "note": "des braises sous la marmite",
+   "peint": true
+  },
+  {
+   "nom": "porte de la cuisine",
+   "genre": "porte",
+   "case": [
+    15,
+    3
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "porte de la chambre aux deux lits",
+   "genre": "porte",
+   "case": [
+    15,
+    7
+   ]
+  },
+  {
+   "nom": "porte de la petite chambre",
+   "genre": "porte",
+   "case": [
+    15,
+    11
+   ]
+  },
+  {
+   "nom": "lit de l'ouest",
+   "genre": "lit",
+   "case": [
+    16,
+    6
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lit de l'est",
+   "genre": "lit",
+   "case": [
+    21,
+    6
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lit de la petite chambre",
+   "genre": "lit",
+   "case": [
+    21,
+    10
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "paillasse",
+   "genre": "paillasse",
+   "case": [
+    16,
+    11
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "coffre de la chambre",
+   "genre": "coffre",
+   "case": [
+    19,
+    6
+   ],
+   "note": "pour les affaires des voyageurs ; la clé est à l'aubergiste",
+   "peint": true
+  },
+  {
+   "nom": "coffre de l'aubergiste",
+   "genre": "coffre",
+   "case": [
+    12,
+    3
+   ],
+   "etat": "verrouillé",
+   "note": "sous le comptoir : la recette, quelques pièces d'argent",
+   "variante": "b"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte de l'auberge",
+   "en": "the inn door",
+   "cases": [
+    [
+     6,
+     13
+    ],
+    [
+     7,
+     13
+    ]
+   ],
+   "vers": "@retour",
+   "sens": "sortir",
+   "moyen": "porte"
+  },
+  {
+   "nom": "couloir des chambres",
+   "en": "the passage to the rooms upstairs",
+   "cases": [
+    [
+     14,
+     12
+    ]
+   ],
+   "vers": "chambres_d_auberge",
+   "arrivee": [
+    18,
+    10
+   ],
+   "sens": "haut",
+   "moyen": "escalier",
+   "dans": "l'étage de l'auberge"
+  }
+ ]
+}

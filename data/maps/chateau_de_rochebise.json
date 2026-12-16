@@ -302,7 +302,8 @@
      3
     ]
    ],
-   "note": "il monte aux étages : terrain difficile"
+   "note": "il monte aux étages : terrain difficile",
+   "interieur": "donjon_de_rochebise"
   },
   {
    "nom": "râteliers d'armes",
@@ -538,6 +539,26 @@
    ],
    "note": "six arbalètes lourdes et leurs carreaux, quatre lances",
    "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "escalier à vis du donjon",
+   "en": "the keep's spiral stair",
+   "cases": [
+    [
+     21,
+     2
+    ]
+   ],
+   "vers": "donjon_de_rochebise",
+   "arrivee": [
+    18,
+    5
+   ],
+   "sens": "haut",
+   "moyen": "escalier",
+   "dans": "l'étage du donjon"
   }
  ]
 }

@@ -146,7 +146,7 @@ def on_state(state: dict, before: dict, turn_no: int, war_casters: set[str] = fr
                 d["echecs"] = 3
             deaths[name] = d
             lines.append(_death_line(name, d, "touché à zéro point de vie : un échec" if d["echecs"] < 3 or not top or hurt < top else "touché à zéro point de vie par autant de dégâts que son maximum"))
-        elif was[0] > 0 and now[0] <= 0:
+        elif was[0] > 0 and now[0] <= 0 and not (deaths.get(name) or {}).get("mort"):          # (killed outright by Massive Damage: dead stays dead)
             deaths[name] = {"succes": 0, "echecs": 0}
         spell = concentrating(state, name)
         if spell is None:

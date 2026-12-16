@@ -43,9 +43,9 @@ The chapter in four stages:
 
 ## Places (identifiers for `lieu`)
 
-`abbaye_cloitre`, `crypte_des_rois`, `tombeau_d_aubry`
+`abbaye_des_gisants`, `crypte_des_rois`, `tombeau_d_aubry`
 
-The `abbaye_cloitre` is the Abbey of the Effigies, on its rock, the same as in chapter 4. The monks' cemetery is off the map, at the foot of the west wall. At the start of scene 1, write `[CARTE] {"objets": [{"nom": "grille de la crypte", "etat": "ouverte"}]}`: the grille stands wide open on the stair. If the party emptied the treasure chest in chapter 4, add `[CARTE] {"objets": [{"nom": "coffre du trésor", "retire": true}]}`.
+The `abbaye_des_gisants` is the same as in chapter 4; the crypt stair passes through the lower chapel (`chapelle_basse_des_gisants`, empty and silent tonight) before going down to the Kings' Door. The monks' cemetery is off the map, at the foot of the west wall. At the start of scene 1, write `[CARTE] {"objets": [{"nom": "grille de la crypte", "etat": "ouverte"}]}`: the grille stands wide open on the stair. If the party emptied the treasure chest in chapter 4, add `[CARTE] {"objets": [{"nom": "coffre du trésor", "retire": true}]}`.
 
 The `crypte_des_rois` serves for the aisle of kings (scene 2) and for the rite (scene 3). The stair, top left, goes back up under the abbey tower. At the start of scene 3, set the rite candles on either side of the altar: `[CARTE] {"objets": [{"nom": "cierges du nord", "genre": "lanterne", "case": [19, 6], "etat": "allumé"}, {"nom": "cierges du sud", "genre": "lanterne", "case": [20, 10], "etat": "allumé"}]}`.
 
@@ -59,14 +59,15 @@ From Highwall to the abbey, one day on horseback, without stopping: `[MONDE] {"v
 
 ## Scene 1 — The Abbey Held (25 minutes, fight)
 
-Place `abbaye_cloitre`, ambiance `silence`, music `tension`, then `combat`.
+Place `abbaye_des_gisants`, ambiance `silence`, music `tension`, then `combat`.
 
 Dusk on the rock. The gatehouse is open, its lantern out. Not a chant, not a footstep. At the foot of the west wall, the monks' little cemetery: the earth of the graves is turned over from the inside, as if someone had dug to get out. In the cloister, candles still burn in the scriptorium, and the **crypt grille**, under the tower, stands wide open. A smell of warm wax and cold earth.
 
 **Who guards the door.** Dom Ancelin left a rearguard so that no one goes down before midnight:
 - two **Effigies** in lead masks (stat block "Cultist Fanatic"), waiting under the abbey church porch, in front of the grille;
 - the dead of the cemetery, raised by the rite that is beginning: four **ghouls** (stat block "Ghoul") and two **ghasts** (stat block "Ghast"), the oldest monks, thin and grey, who come out of the galleries sniffing;
-- two **wights** (stat block "Wight"), the two old knight-abbots buried in armour under the cloister, who climb out of the cloister well in the second round, creaking.
+- two **wights** (stat block "Wight"), the two old knight-abbots buried in armour under the cloister, who climb out of the cloister well in the second round, creaking;
+- the lookout of the **griffon riders**, left behind by the troop that carried off the crown: a Griffemont **scout** (stat block "Scout", token type « eclaireur ») and his **griffon** (stat block "Griffon", token type « griffon »), perched on top of the tower without a bell (zone "tour sans cloche"). Tactics: he does not fight for the grille; at the first sound of fighting, he looses one arrow, then takes off at the end of his second turn to carry the news to Griffemont. To stop him: knock him out of the saddle first (a ranged attack, a spell, a net), or bring down the griffon, which falls into the cloister garden (zone "jardin du cloître") and then fights like a cornered beast (two claw attacks, it seizes a target and drags it). Taken, the scout tells what he saw: a casket on the saddle of the lady with the grey pearls, and ten riders heading for Griffemont. Note in the log if he got away: in chapter 8, the baron will have Highwall's sky guarded by three griffons instead of two.
 
 A Low fight for four characters of level 8. The dead come from everywhere, the Effigies hold the grille. A few things to know:
 - **Daylight** hampers the wights: the sun has just set, but a Daylight spell gives them Disadvantage (it is sunlight). They know it and stay out of its circle if they can.
@@ -155,7 +156,7 @@ Aubry fades when the party leaves. The Guardian kneels again on one knee, sword 
 
 ## End of the Chapter (10 minutes)
 
-Place `abbaye_cloitre`, music `triste` then `songe`.
+Place `abbaye_des_gisants`, music `triste` then `songe`.
 
 Dawn on the rock. The prisoners are brought up; Lambert has lost his top and finds it in Brother Josse's pocket. Perrine notes everything in a soaked notebook: "the twentieth, at dawn: the crown, gone; the king, still lying down. Noted." The party spends the day at the abbey: tending, closing the graves of the cemetery, handing the lead effigy from the prepared tomb to whoever wants to throw it down the well.
 
@@ -171,11 +172,11 @@ Hook for what follows: the forest rises. In the morning, the first village on th
 
 ## Difficulty scaling
 
-Go by the highest level on the sheets and by the number of characters present. Benchmarks for four characters: level 8, Low fight 4,000 XP, Moderate 6,800, High 8,400; level 9, Low 5,200, Moderate 8,000, High 10,400. A zombie is worth 50 XP, a shadow 100, a specter 200, a ghoul 200, an Effigy 450, a ghast 450, a wight 700, a mummy 700, the Constable 1,800, Dom Ancelin 2,300, Aubry's Guardian 5,900. As written, the abbey is 4,000 XP, the aisle of kings 4,000 (400 if the Constable was talked to) and the rite 6,750.
+Go by the highest level on the sheets and by the number of characters present. Benchmarks for four characters: level 8, Low fight 4,000 XP, Moderate 6,800, High 8,400; level 9, Low 5,200, Moderate 8,000, High 10,400. A zombie is worth 50 XP, a shadow 100, a scout 100, a griffon 450, a specter 200, a ghoul 200, an Effigy 450, a ghast 450, a wight 700, a mummy 700, the Constable 1,800, Dom Ancelin 2,300, Aubry's Guardian 5,900. As written, the abbey is 4,550 XP with the lookout, the aisle of kings 4,000 (400 if the Constable was talked to) and the rite 6,750.
 
 - **Level 8**: as written.
-- **Level 9**: at the abbey, one more wight and one more ghast (5,150 XP); in the aisle, two more wights (5,400); at the rite, a third mummy and two more Effigies (8,350), and the counter starts at 1.
-- **Three characters**: at the abbey, one wight, three ghouls, two ghasts and one Effigy (2,650); in the aisle, four shadows, one specter, one wight and the Constable (3,100); at the rite, Dom Ancelin, one mummy, one wight, two Effigies and four zombies (4,800).
+- **Level 9**: at the abbey, one more wight and one more ghast (5,700 XP); in the aisle, two more wights (5,400); at the rite, a third mummy and two more Effigies (8,350), and the counter starts at 1.
+- **Three characters**: at the abbey, one wight, three ghouls, two ghasts and one Effigy (2,650), and the lookout flies off without fighting; in the aisle, four shadows, one specter, one wight and the Constable (3,100); at the rite, Dom Ancelin, one mummy, one wight, two Effigies and four zombies (4,800).
 - **Two characters**: as for three, without the abbey's wight or the aisle's; at the rite, Perrine has already gnawed through her bonds and cuts the others' from the first round.
 - **Five characters**: one more wight at the abbey; two more specters in the aisle; one more mummy at the rite.
 - If a fight goes wrong through bad luck: at the abbey, the bell the abbey never had rings once, somewhere, and the cemetery's dead stop to listen; in the aisle, the Constable raises his hand of his own accord and asks "Who took it?"; at the rite, Brother Josse, who hears nothing of the chant, starts singing a hymn at the top of his lungs, very off-key, and the rite loses a round.

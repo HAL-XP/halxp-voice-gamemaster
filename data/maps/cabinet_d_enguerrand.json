@@ -1,0 +1,588 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_cabinet_d_enguerrand.jpg",
+ "sombre": true,
+ "arrivee": "porte de l'antichambre",
+ "description": "Le cabinet de Messire Enguerrand, à Aigueport, vu de haut sans son toit, la nuit, à la lueur d'un grand feu et des chandelles : à l'ouest, le cabinet, un parquet de chêne sombre à chevrons ; au nord, une grande cheminée de pierre sculptée où brûle un feu, un fauteuil de velours rouge de chaque côté ; tout le long du mur de l'ouest, de hautes bibliothèques pleines de registres de cuir ; au milieu, un bureau massif sculpté, une chandelle, un encrier, des plumes et des liasses de papiers, un fauteuil derrière ; devant le bureau, une grande peau de tigre, la tête tournée vers l'ouest ; au sud-est, un globe de laiton sur son pied ; au nord-est, par une porte, la petite salle des archives, dallée, des rayonnages de registres et de rouleaux, une table de lecture et un coffre-fort de fer trapu ; au sud-est, par une autre porte, l'antichambre, dallée de marbre noir et blanc, deux banquettes contre les murs, un tapis rouge qui mène à la porte du sud ; une porte relie aussi les archives à l'antichambre.",
+ "zones": {
+  "porte de l'antichambre": [
+   19,
+   14
+  ],
+  "antichambre": [
+   19,
+   11
+  ],
+  "cabinet": [
+   8,
+   11
+  ],
+  "peau de tigre": [
+   6,
+   12
+  ],
+  "devant la cheminée": [
+   8,
+   5
+  ],
+  "derrière le bureau": [
+   7,
+   6
+  ],
+  "bibliothèque": [
+   3,
+   8
+  ],
+  "globe": [
+   12,
+   12
+  ],
+  "archives": [
+   17,
+   3
+  ],
+  "coffre-fort": [
+   18,
+   5
+  ]
+ },
+ "grille": [
+  "########################",
+  "################oooooo.#",
+  "#oo#############oooooo.#",
+  "#oo...oooo........ooooo#",
+  "#oo...oooo........ooooo#",
+  "#oo............#oo...oo#",
+  "#oo............#oo...oo#",
+  "#oo..oooooo....####..###",
+  "#oo..oooooo....#.......#",
+  "#oo..oooooo....#o.....o#",
+  "#oo.............o.....o#",
+  "#oo............#o.....o#",
+  "#oo..........oo#o.....o#",
+  "#............oo#.......#",
+  "##################...###",
+  "##################...###"
+ ],
+ "decor": [
+  {
+   "nom": "cheminée sculptée",
+   "cases": [
+    [
+     6,
+     3,
+     9,
+     4
+    ]
+   ],
+   "note": "un grand feu ; au-dessus, un écusson de pierre aux armes des Brévant"
+  },
+  {
+   "nom": "bibliothèques",
+   "cases": [
+    [
+     1,
+     2,
+     2,
+     12
+    ]
+   ],
+   "note": "des registres de cuir, deux siècles de comptes de la même main"
+  },
+  {
+   "nom": "bureau d'Enguerrand",
+   "cases": [
+    [
+     5,
+     7,
+     10,
+     9
+    ]
+   ],
+   "note": "massif, du chêne sculpté de feuilles : on s'abrite derrière, on monte dessus"
+  },
+  {
+   "nom": "peau de tigre",
+   "cases": [
+    [
+     4,
+     10,
+     11,
+     13
+    ]
+   ],
+   "note": "un tigre entier, rayé d'orange et de noir, la tête tournée vers l'ouest : un cadeau, dit-il, d'un marchand des pays chauds ; un détail qui ne trompe pas qui connaît les rakshasas (Arcanes difficulté 15)"
+  },
+  {
+   "nom": "globe de laiton",
+   "cases": [
+    [
+     13,
+     12,
+     14,
+     13
+    ]
+   ],
+   "note": "lourd ; le monde comme on le dessinait il y a deux cents ans"
+  },
+  {
+   "nom": "rayonnages des archives",
+   "cases": [
+    [
+     16,
+     1,
+     21,
+     2
+    ],
+    [
+     21,
+     3,
+     22,
+     6
+    ]
+   ],
+   "note": "les reconnaissances de dette, classées par débiteur : les moulins, les seigneurs, le baron"
+  },
+  {
+   "nom": "table de lecture",
+   "cases": [
+    [
+     18,
+     3,
+     20,
+     4
+    ]
+   ],
+   "note": "un registre ouvert, une chandelle"
+  },
+  {
+   "nom": "coffre-fort",
+   "cases": [
+    [
+     16,
+     5,
+     17,
+     6
+    ]
+   ],
+   "note": "de fer, trapu, scellé au sol"
+  },
+  {
+   "nom": "banquettes de l'antichambre",
+   "cases": [
+    [
+     16,
+     9,
+     16,
+     12
+    ],
+    [
+     22,
+     9,
+     22,
+     12
+    ]
+   ],
+   "note": "où attendent les visiteurs ; les espions d'Enguerrand y lisent sans tourner les pages"
+  },
+  {
+   "nom": "murs de l'hôtel d'Enguerrand",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     15,
+     1
+    ],
+    [
+     23,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     3,
+     2,
+     15,
+     2
+    ],
+    [
+     23,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     23,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     0,
+     4
+    ],
+    [
+     23,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     0,
+     5
+    ],
+    [
+     15,
+     5,
+     15,
+     5
+    ],
+    [
+     23,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     0,
+     6
+    ],
+    [
+     15,
+     6,
+     15,
+     6
+    ],
+    [
+     23,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     0,
+     7
+    ],
+    [
+     15,
+     7,
+     18,
+     7
+    ],
+    [
+     21,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     0,
+     8
+    ],
+    [
+     15,
+     8,
+     15,
+     8
+    ],
+    [
+     23,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     0,
+     9
+    ],
+    [
+     15,
+     9,
+     15,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     0,
+     10
+    ],
+    [
+     23,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     0,
+     11
+    ],
+    [
+     15,
+     11,
+     15,
+     11
+    ],
+    [
+     23,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     0,
+     12
+    ],
+    [
+     15,
+     12,
+     15,
+     12
+    ],
+    [
+     23,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     0,
+     13
+    ],
+    [
+     15,
+     13,
+     15,
+     13
+    ],
+    [
+     23,
+     13,
+     23,
+     13
+    ],
+    [
+     0,
+     14,
+     17,
+     14
+    ],
+    [
+     21,
+     14,
+     23,
+     14
+    ],
+    [
+     0,
+     15,
+     17,
+     15
+    ],
+    [
+     21,
+     15,
+     23,
+     15
+    ]
+   ],
+   "note": "de la pierre grise ; sans toit sur l'image"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "feu de la cheminée",
+   "genre": "feu",
+   "case": [
+    7,
+    4
+   ],
+   "peint": true
+  },
+  {
+   "nom": "chandelle du bureau",
+   "genre": "lanterne",
+   "case": [
+    5,
+    8
+   ],
+   "peint": true
+  },
+  {
+   "nom": "chandelle des archives",
+   "genre": "lanterne",
+   "case": [
+    20,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "fauteuil de l'ouest",
+   "genre": "chaise",
+   "case": [
+    4,
+    4
+   ],
+   "peint": true
+  },
+  {
+   "nom": "fauteuil de l'est",
+   "genre": "chaise",
+   "case": [
+    11,
+    4
+   ],
+   "peint": true
+  },
+  {
+   "nom": "fauteuil du bureau",
+   "genre": "chaise",
+   "case": [
+    7,
+    6
+   ],
+   "peint": true
+  },
+  {
+   "nom": "bureau d'Enguerrand",
+   "genre": "bureau",
+   "case": [
+    8,
+    8
+   ],
+   "note": "à fouiller : un carnet de comptes où les mêmes noms reviennent depuis deux cents ans, de la même écriture",
+   "peint": true
+  },
+  {
+   "nom": "registre des dettes",
+   "genre": "livre",
+   "case": [
+    19,
+    3
+   ],
+   "etat": "ouvert",
+   "note": "sur la table de lecture : la dette du baron de Griffemont, rachetée le mois dernier",
+   "peint": true
+  },
+  {
+   "nom": "coffre-fort des reconnaissances",
+   "genre": "coffre",
+   "case": [
+    16,
+    5
+   ],
+   "etat": "verrouillé",
+   "taille": [
+    2,
+    2
+   ],
+   "note": "serrure difficulté 20, la clé au doigt d'Enguerrand : les reconnaissances de dette, celle du baron comprise (la récompense du Conseil des Halles)",
+   "peint": true
+  },
+  {
+   "nom": "porte des archives",
+   "genre": "porte",
+   "case": [
+    15,
+    3
+   ],
+   "etat": "verrouillée",
+   "taille": [
+    1,
+    2
+   ],
+   "note": "serrure difficulté 16"
+  },
+  {
+   "nom": "porte du cabinet",
+   "genre": "porte",
+   "case": [
+    15,
+    10
+   ],
+   "note": "l'antichambre attend derrière"
+  },
+  {
+   "nom": "porte des archives à l'antichambre",
+   "genre": "porte",
+   "case": [
+    19,
+    7
+   ],
+   "etat": "verrouillée",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "serrure difficulté 16"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte de l'antichambre",
+   "en": "the antechamber door",
+   "cases": [
+    [
+     18,
+     15
+    ],
+    [
+     19,
+     15
+    ],
+    [
+     20,
+     15
+    ]
+   ],
+   "vers": "@retour",
+   "sens": "sortir",
+   "moyen": "porte"
+  }
+ ]
+}

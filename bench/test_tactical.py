@@ -33,8 +33,8 @@ print(note)
 assert note.startswith("(carte : ") and "Brannoc [16,7]" in note and "Noyé un à" in note and " m" in note
 b.apply({"lieu": "taverne"})
 assert set(b.tokens) == {"brannoc", "lysa", "odo"} and b.public()["sombre"] is False and b.tokens["lysa"]["lamp"] == 0
-b.apply({"lieu": "nulle part"})
-assert b.public() is None and b.note() == "(carte : aucun pion)" or not b.active
+b.apply({"lieu": "nulle part"})          # a place with no map: the board and its tokens stay, the GM is told (DND-anc)
+assert b.place == "taverne" and b.public()["lieu"] == "taverne" and set(b.tokens) == {"brannoc", "lysa", "odo"} and "pas de carte « nulle part »" in b.note()
 sec = b.prompt_section()
-assert "Lieu `grotte`" in sec and "zombie" in sec
+assert "`grotte`" in sec and "zombie" in sec and "Lieu `grotte`" not in sec and "Lieu `grotte`" in b.place_sheet("grotte")
 print("PASS")

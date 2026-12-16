@@ -80,7 +80,8 @@
      4
     ]
    ],
-   "note": "la grille est verrouillée de l'intérieur ; derrière, la cour et l'escalier du cabinet"
+   "note": "la grille est verrouillée de l'intérieur ; derrière, la cour et l'escalier du cabinet",
+   "interieur": "bal_de_la_prevote"
   },
   {
    "nom": "façades de pierre, toits d'ardoise, portes closes",
@@ -350,6 +351,62 @@
    ],
    "peint": true,
    "note": "peint sur la carte"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte de l'Ancre et la Lampe",
+   "en": "the Anchor and Lamp's door",
+   "cases": [
+    [
+     19,
+     4
+    ]
+   ],
+   "vers": "auberge_de_port_lumineux",
+   "arrivee": [
+    4,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "l'Ancre et la Lampe"
+  },
+  {
+   "nom": "porche de la Prévôté",
+   "en": "the Provost's Hall porch",
+   "cases": [
+    [
+     11,
+     3
+    ]
+   ],
+   "vers": "bal_de_la_prevote",
+   "arrivee": [
+    8,
+    14
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la salle de bal de la Prévôté"
+  },
+  {
+   "nom": "porte de la Halle aux Huiles",
+   "en": "the Oil Hall door",
+   "cases": [
+    [
+     2,
+     4
+    ]
+   ],
+   "vers": "halle_aux_huiles",
+   "arrivee": [
+    7,
+    12
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la Halle aux Huiles"
   }
  ]
 }

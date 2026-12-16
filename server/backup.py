@@ -14,14 +14,15 @@ ROOT = Path(__file__).resolve().parent.parent
 KEEP = 60
 
 
-def sources(char_dir: Path) -> list[Path]:
-    """The folders a table owns: its sheets, and its campaigns next to them."""
-    return [p for p in (char_dir, char_dir.parent / "campaigns") if p.is_dir()]
+def sources(char_dir: Path, shared: Path | None = None) -> list[Path]:
+    """The folders a table owns: its sheets, and its campaigns next to them; and the shared sheets its stubs stand for (DND-e38: one sheet
+    per character, server/sheets.py), when given."""
+    return [p for p in (char_dir, char_dir.parent / "campaigns", shared) if p and p.is_dir()]
 
 
-def snapshot(char_dir: Path, why: str = "manuel") -> list[Path]:
+def snapshot(char_dir: Path, why: str = "manuel", shared: Path | None = None) -> list[Path]:
     """Copy the table's sheets and campaigns. Returns the folders written (empty when there was nothing to copy)."""
-    found = sources(char_dir)
+    found = sources(char_dir, shared)
     if not found or not any(any(src.rglob("*.json")) for src in found):
         return []
     stamp = dt.datetime.now().strftime("%Y%m%d-%H%M%S") + "-" + "".join(c for c in why if c.isalnum())[:20]

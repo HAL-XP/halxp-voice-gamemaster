@@ -21,6 +21,23 @@ if [ "${FORCE:-0}" != "1" ]; then
     exit 3
   fi
 fi
+# Figurines the players made online are listed only in the server's index: they join this one before it is sent
+# (14 Dec 2026: a push replaced the server's index and Numegonov, made online the day before, lost his figurine)
+"${SSH[@]}" "$SERVER" 'cat /opt/dnd/web/art/fig/index.json 2>/dev/null' > runtime/fig_index_server.json 2>/dev/null || true
+python - <<'EOF'
+import json, pathlib
+here, there = pathlib.Path("web/art/fig/index.json"), pathlib.Path("runtime/fig_index_server.json")
+try:
+    theirs = json.loads(there.read_text(encoding="utf-8"))
+except (OSError, ValueError):
+    theirs = {}
+ours = json.loads(here.read_text(encoding="utf-8"))
+new = {k: v for k, v in theirs.items() if k not in ours or (k.startswith("pj_") and v != ours[k])}          # a player's figurine: the online choice wins; their .glb stay there, the tar only adds files
+if new:
+    ours.update(new)
+    here.write_text(json.dumps(ours, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("figurines du serveur gardées :", ", ".join(sorted(new)))
+EOF
 echo "envoi vers $SERVER..."
 tar -czf - --exclude=./.git --exclude=./runtime --exclude=./.venv --exclude='*/__pycache__' --exclude=./audio_cache \
     --exclude=./.claude --exclude=./.beads --exclude=./.dolt --exclude=./data/essai "${KEEP[@]}" \

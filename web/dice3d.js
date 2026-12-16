@@ -380,7 +380,7 @@ const dice3d = {
     const b = document.querySelector("#board");
     let r = b.getBoundingClientRect();
     const cv = this.canvas.style, hint = this.hint.style;
-    if (document.body.classList.contains("zoomed")) {          // a phone zoomed on the map: the board goes past the screen; the dice stay on the part one sees (Alex, 3 Dec 2026)
+    if (document.body.classList.contains("zoomed") || document.body.classList.contains("cam-zoom")) {          // a phone zoomed on the map, or the cinematic zoom (web/camera.js): the board goes past the screen; the dice stay on the part one sees (Alex, 3 and 14 Dec 2026: « les dés sortent de l'écran »)
       const s = document.querySelector("#stage").getBoundingClientRect(), k = Math.min(s.width / b.clientWidth, s.height / b.clientHeight);
       const w = b.clientWidth * k, h = b.clientHeight * k;
       r = { left: s.left + (s.width - w) / 2, top: s.top + (s.height - h) / 2, width: w, height: h };
@@ -493,20 +493,30 @@ const dice3d = {
   /* Several rolls asked one after the other (two characters of one screen roll initiative): each gets its own throw, in turn,
      and each waits for its player's hand. Resolves with what each die asked for shows. */
   line: Promise.resolve(),
+  /* The promise has cancel(): a set still in line, or still waiting for the hand, leaves without a word (rejected with an error whose
+     .cancelled is true); once thrown it can no longer be taken back (cancel() then returns false). A request the GM asked again, or
+     one the server dropped, must not leave a second set to pop up by itself after the first throw (14 Dec 2026, three musket shots). */
   ask(dice, who, label) {
-    if (!this.able() || !dice?.length) return Promise.reject(new Error("no dice"));
+    if (!this.able() || !dice?.length) return Object.assign(Promise.reject(new Error("no dice")), { cancel: () => false });
     const idle = () => new Promise(done => { const t = setInterval(() => { if (!this.busy) { clearInterval(t); done(); } }, 80); });      // somebody else's dice may be rolling here
-    const run = this.line.then(idle).then(() => this.offer(dice, who, label));
+    const hold = { cancelled: false, thrown: false, abort: null };
+    const run = this.line.then(idle).then(() => hold.cancelled ? Promise.reject(Object.assign(new Error("cancelled"), { cancelled: true })) : this.offer(dice, who, label, hold));
     this.line = run.catch(() => {});
+    run.cancel = () => {
+      if (hold.thrown || hold.cancelled) return false;
+      hold.cancelled = true;
+      hold.abort?.();
+      return true;
+    };
     return run;
   },
   /* The dice wait in the middle of the map until the player throws them. Resolves once they have flown to the pile of results. */
-  offer(dice, who, label) {
+  offer(dice, who, label, hold = {}) {
     const solids = this.solids(dice || []);
     if (!this.can() || !solids.length) return Promise.reject(new Error("no dice"));
     this.busy = true;
     window.diceOffer?.(who);          // the table marks whose dice these are
-    return new Promise(done => {
+    return new Promise((done, fail) => {
       this.stage(solids);
       const cv = this.canvas, rect = () => cv.getBoundingClientRect();
       const at = ev => { const b = rect(); return [(ev.clientX - b.left) / b.width, (ev.clientY - b.top) / b.width]; };
@@ -516,7 +526,7 @@ const dice3d = {
       const place = () => this.set.forEach(die => { die.pos = [Math.max(R, Math.min(1 - R, centre[0] + die.home[0])), Math.max(R, Math.min(H - R, centre[1] + die.home[1]))]; });
       const go = (from, vel) => {
         if (gone) return;
-        gone = true;
+        gone = true; hold.thrown = true;
         cv.onpointerdown = cv.onpointermove = cv.onpointerup = cv.onpointercancel = null;
         cv.classList.remove("grab"); this.hint.hidden = true;
         window.diceThrown?.(who);
@@ -529,6 +539,14 @@ const dice3d = {
       const lazy = () => {          // a plain tap: the hand is drawn, never twice the same throw
         const a = Math.random() * Math.PI * 2, sp = 1.2 + Math.random() * 2.3, k = (Math.random() - 0.5) * 0.14, l = (Math.random() - 0.5) * 0.14;
         go([Math.max(R, Math.min(1 - R, centre[0] + k)), Math.max(R, Math.min(H - R, centre[1] + l))], [Math.cos(a) * sp, Math.sin(a) * sp]);
+      };
+      hold.abort = () => {          // taken back before the hand threw them: the dice leave the map, nothing is sent
+        if (gone) return;
+        gone = true;
+        cv.onpointerdown = cv.onpointermove = cv.onpointerup = cv.onpointercancel = null;
+        this.clear();
+        window.diceThrown?.(who);
+        fail(Object.assign(new Error("cancelled"), { cancelled: true }));
       };
       cv.onpointerdown = ev => { held = at(ev); trail = [[performance.now(), ...held]]; cv.setPointerCapture(ev.pointerId); centre = held; place(); };
       cv.onpointermove = ev => { if (!held) return; const p = at(ev); trail.push([performance.now(), ...p]); if (trail.length > 12) trail.shift(); centre = p; place(); };
@@ -557,7 +575,7 @@ const dice3d = {
     const tell = more => { if (typeof send === "function") send({ type: "seen", who: m.who, sent: m.dice.map(x => x.v), ...more }); };      // what this screen showed, kept in the table's log
     if (!this.able()) { if (!late) rattle.play(m.dice); return tell({ skipped: "no dice in relief on this screen" }); }
     if (this.busy) {
-      if (this.canvas.classList.contains("grab")) { rattle.play(m.dice); return tell({ skipped: "this screen's own dice are waiting for the hand" }); }
+      if (this.canvas.classList.contains("grab")) return this.after(m);          // this screen's own dice wait for the hand: that throw is replayed right after them (DND-efo)
       if (late) { rattle.play(m.dice); return tell({ skipped: "other dice still rolling" }); }
       const t0 = Date.now(), wait = setInterval(() => {          // dice are rolling here: this throw is shown right after them, if they are quick
         if (this.busy && Date.now() - t0 < 5000) return;
@@ -580,6 +598,25 @@ const dice3d = {
       die.land = face;
     });
     this.roll(from, m.vel, m.seed).then(() => tell({ faces: (this.rest || []).map(r => r.v) }));
+  },
+  /* Somebody else's throws that came while this screen's own dice waited for the hand: kept in order, each replayed as soon as the
+     table here is free (after the own throw has rolled), instead of being skipped (14 Dec 2026: twice that evening, 12 times on 3 Dec). */
+  later: [],
+  after(m) {
+    this.later.push({ m, at: Date.now() });
+    if (this.laterTimer) return;
+    this.laterTimer = setInterval(() => {
+      if (this.busy) return;
+      const next = this.later.shift();
+      if (!this.later.length) { clearInterval(this.laterTimer); this.laterTimer = null; }
+      if (!next) return;
+      if (Date.now() - next.at > 120000) {          // waited too long (the dice here were never thrown): only the sound and the log
+        rattle.play(next.m.dice);
+        if (typeof send === "function") send({ type: "seen", who: next.m.who, sent: next.m.dice.map(x => x.v), skipped: "waited too long behind this screen's own dice" });
+        return;
+      }
+      this.replay(next.m);
+    }, 120);
   },
   seen(who) { return Date.now() - (this.last[who] || 0) < 6000; },          // this screen has just watched that player's dice roll
 

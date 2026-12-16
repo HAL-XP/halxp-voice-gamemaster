@@ -238,7 +238,8 @@
      14
     ]
    ],
-   "note": "il descend aux cuisines et aux caves"
+   "note": "il descend aux cuisines et aux caves",
+   "interieur": "caves_de_hautemure"
   }
  ],
  "objets": [
@@ -459,6 +460,65 @@
    ],
    "note": "une lanterne posée au pied du mur, à l'est des grandes portes",
    "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "escalier des caves",
+   "en": "the cellar stairs",
+   "cases": [
+    [
+     21,
+     13
+    ]
+   ],
+   "vers": "caves_de_hautemure",
+   "arrivee": [
+    4,
+    6
+   ],
+   "sens": "bas",
+   "moyen": "escalier",
+   "dans": "les caves du château"
+  },
+  {
+   "nom": "petite porte de l'estrade",
+   "en": "the small door behind the dais",
+   "cases": [
+    [
+     14,
+     0
+    ]
+   ],
+   "vers": "cabinet_de_la_reine",
+   "arrivee": [
+    7,
+    14
+   ],
+   "sens": "haut",
+   "moyen": "escalier",
+   "dans": "l'escalier du donjon, jusqu'au cabinet de la reine"
+  },
+  {
+   "nom": "grandes portes",
+   "en": "the great doors",
+   "cases": [
+    [
+     9,
+     14
+    ],
+    [
+     10,
+     14
+    ]
+   ],
+   "vers": "basse_cour_de_hautemure",
+   "arrivee": [
+    11,
+    3
+   ],
+   "sens": "sortir",
+   "moyen": "porte"
   }
  ]
 }

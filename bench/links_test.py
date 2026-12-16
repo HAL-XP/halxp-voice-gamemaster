@@ -5,6 +5,7 @@ both maps at once: the GM plays the place where most of it stands, the screens g
 character on the other map walks there and is moved there by the GM, never made twice. No server, no model.
 Usage: python bench/links_test.py"""
 import random
+import re
 import sys
 from pathlib import Path
 
@@ -61,7 +62,8 @@ pub = b.public()
 other = pub.get("ailleurs") or []
 check("the screens get the street too", len(other) == 1 and other[0]["lieu"] == "rues_de_claviere" and [p["nom"] for p in other[0]["pions"]] == ["Aria"],
       str([(o["lieu"], [p["nom"] for p in o["pions"]]) for o in other]))
-check("the street's own links go up", [k["sens"] for k in other[0]["liens"]] == ["haut", "haut"], str(other[0]["liens"]))
+check("the street's own links go up (its house doors go in, DND-anc)", [k["sens"] for k in other[0]["liens"] if k["vers"] == "toits_de_claviere"] == ["haut", "haut"]
+      and all(k["sens"] == "entrer" for k in other[0]["liens"] if k["vers"] != "toits_de_claviere"), str(other[0]["liens"]))
 check("Aria is no longer on the rooftops", "aria" not in b.tokens and "Aria" not in [p["nom"] for p in pub["pions"]])
 note = b.note()
 check("the GM is told of the ladder and of the other map", "descend par « échelle de la cour »" in note and "`rues_de_claviere`" in note and "Aria [1,15]" in note
@@ -125,8 +127,9 @@ b.apply({"lieu": "toits de claviere"})
 check("the GM turns to the waiting map, nobody moves", b.place == "toits_de_claviere" and {n: at(b, n) for n in before} == before, str({n: at(b, n) for n in before}))
 b.apply({"lieu": "taverne"})
 check("a new place: the whole party goes, nothing waits", b.place == "taverne" and not b.levels and {"aria", "bram", "cyd"} <= set(b.tokens), str(list(b.tokens)))
-check("the GM's list of places names the links", "passage vers `rues_de_claviere` : gouttière de l'auberge (descendre, Athlétisme DD 10, raté : chute de 9 m) depuis [16,9]"
-      in b.prompt_section() and "passage vers `toits_de_claviere` : échelle de la cour (monter) depuis [1,15]" in b.prompt_section())
+sheets = "\n".join(b.place_sheet(p) for p in b._all_maps())          # the places' sheets, sent to the GM when the party gets there (DND-d3p)
+check("the GM's sheet of a place names the links", re.search(r"passage vers `rues_de_claviere` \([^)]*\) : gouttière de l'auberge \(descendre, Athlétisme DD 10, raté : chute de 9 m\) depuis \[16,9\]", sheets)
+      and re.search(r"passage vers `toits_de_claviere` \([^)]*\) : échelle de la cour \(monter\) depuis \[1,15\]", sheets))
 
 # every link of every map leads somewhere real, from squares on the map, to a square one can stand on
 for path in sorted((ROOT / "data" / "maps").glob("*.json")):

@@ -1,0 +1,510 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_maison_villageoise.jpg",
+ "sombre": false,
+ "arrivee": "seuil de la maison",
+ "description": "La maison du village, vue de haut sans son toit, de jour : deux pièces entre des murs épais (du granit sur la côte, des rondins dans la montagne, des colombages dans le Val) ; à l'ouest, la salle, l'âtre et son petit feu dans le mur de l'ouest, la grande table entre ses deux bancs, le vaisselier contre le mur du nord, un tonneau d'eau près de la porte ; la porte de la maison au sud donne sur la ruelle, la porte de derrière au nord donne sur la cour ; par une porte dans le mur du milieu, la chambre, à l'est : le lit clos de bois sombre contre le mur du nord, une paillasse dans l'angle du sud-est, un rouet ; au nord, la cour fermée d'un muret (ou d'une palissade), le potager à l'ouest, le bois fendu empilé, le billot et sa hache ; une bande d'herbe court des deux côtés de la maison jusqu'à la ruelle.",
+ "variantes": [
+  "map_maison_villageoise_b.jpg",
+  "map_maison_villageoise_c.jpg"
+ ],
+ "zones": {
+  "seuil de la maison": [
+   9,
+   12
+  ],
+  "salle": [
+   7,
+   11
+  ],
+  "coin de l'âtre": [
+   6,
+   9
+  ],
+  "bout de la table": [
+   11,
+   9
+  ],
+  "chambre": [
+   16,
+   9
+  ],
+  "pied du lit clos": [
+   17,
+   8
+  ],
+  "porte de derrière": [
+   9,
+   6
+  ],
+  "cour": [
+   11,
+   3
+  ],
+  "potager": [
+   5,
+   4
+  ],
+  "tas de bois": [
+   16,
+   3
+  ],
+  "ruelle": [
+   9,
+   15
+  ],
+  "côté de la maison": [
+   21,
+   8
+  ]
+ },
+ "grille": [
+  "oooooooooooooooooooooooo",
+  "o.ooooooo.....oooo.....o",
+  "o.ooooooo.....oooo.....o",
+  "o.ooooooo..........o...o",
+  "o......................o",
+  "o...#####.##########...o",
+  "o...#.ooo...o#..ooo#...o",
+  "o...#........#..ooo#...o",
+  "o...#o.......#.....#...o",
+  "o...#o..ooo........#...o",
+  "o...#o..ooo..#...oo#...o",
+  "o...#........#...oo#...o",
+  "o...#.......o#oo.oo#...o",
+  "ooo.#####.##########.ooo",
+  "ooo..................ooo",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "murs épais",
+   "cases": [
+    [
+     4,
+     5,
+     8,
+     5
+    ],
+    [
+     10,
+     5,
+     19,
+     5
+    ],
+    [
+     4,
+     6,
+     4,
+     6
+    ],
+    [
+     13,
+     6,
+     13,
+     6
+    ],
+    [
+     19,
+     6,
+     19,
+     6
+    ],
+    [
+     4,
+     7,
+     4,
+     7
+    ],
+    [
+     13,
+     7,
+     13,
+     7
+    ],
+    [
+     19,
+     7,
+     19,
+     7
+    ],
+    [
+     4,
+     8,
+     4,
+     8
+    ],
+    [
+     13,
+     8,
+     13,
+     8
+    ],
+    [
+     19,
+     8,
+     19,
+     8
+    ],
+    [
+     4,
+     9,
+     4,
+     9
+    ],
+    [
+     19,
+     9,
+     19,
+     9
+    ],
+    [
+     4,
+     10,
+     4,
+     10
+    ],
+    [
+     13,
+     10,
+     13,
+     10
+    ],
+    [
+     19,
+     10,
+     19,
+     10
+    ],
+    [
+     4,
+     11,
+     4,
+     11
+    ],
+    [
+     13,
+     11,
+     13,
+     11
+    ],
+    [
+     19,
+     11,
+     19,
+     11
+    ],
+    [
+     4,
+     12,
+     4,
+     12
+    ],
+    [
+     13,
+     12,
+     13,
+     12
+    ],
+    [
+     19,
+     12,
+     19,
+     12
+    ],
+    [
+     4,
+     13,
+     8,
+     13
+    ],
+    [
+     10,
+     13,
+     19,
+     13
+    ]
+   ],
+   "note": "de la pierre, des rondins ou des colombages selon le pays ; sans toit sur l'image"
+  },
+  {
+   "nom": "âtre",
+   "cases": [
+    [
+     5,
+     8,
+     5,
+     10
+    ]
+   ],
+   "note": "un petit feu sur les pierres du foyer : y entrer, c'est 1d10 dégâts de feu"
+  },
+  {
+   "nom": "vaisselier",
+   "cases": [
+    [
+     6,
+     6,
+     8,
+     6
+    ]
+   ],
+   "note": "des écuelles, des pichets, du pain sous un linge"
+  },
+  {
+   "nom": "grande table et ses bancs",
+   "cases": [
+    [
+     8,
+     9,
+     10,
+     10
+    ]
+   ],
+   "note": "on monte dessus (terrain difficile), on la renverse pour s'abriter"
+  },
+  {
+   "nom": "tonneau et chaise",
+   "cases": [
+    [
+     12,
+     6,
+     12,
+     6
+    ],
+    [
+     12,
+     12,
+     12,
+     12
+    ]
+   ],
+   "note": "l'eau du puits, une chaise ou des casiers"
+  },
+  {
+   "nom": "lit clos",
+   "cases": [
+    [
+     16,
+     6,
+     18,
+     7
+    ]
+   ],
+   "note": "une armoire-lit de bois à panneaux coulissants : on s'y enferme, on s'y cache"
+  },
+  {
+   "nom": "paillasse",
+   "cases": [
+    [
+     17,
+     10,
+     18,
+     12
+    ]
+   ],
+   "note": "de la paille sous une toile, pour les enfants"
+  },
+  {
+   "nom": "rouet",
+   "cases": [
+    [
+     14,
+     12,
+     15,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "potager",
+   "cases": [
+    [
+     2,
+     1,
+     8,
+     3
+    ]
+   ],
+   "note": "des choux, des poireaux, de la terre meuble : terrain difficile"
+  },
+  {
+   "nom": "bois fendu",
+   "cases": [
+    [
+     14,
+     1,
+     17,
+     2
+    ]
+   ],
+   "note": "une pile haute comme un homme : on s'abrite derrière"
+  },
+  {
+   "nom": "billot",
+   "cases": [
+    [
+     19,
+     3,
+     19,
+     3
+    ]
+   ],
+   "note": "une hache plantée dedans"
+  },
+  {
+   "nom": "muret de la cour",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     14
+    ],
+    [
+     23,
+     1,
+     23,
+     14
+    ],
+    [
+     1,
+     13,
+     2,
+     14
+    ],
+    [
+     21,
+     13,
+     22,
+     14
+    ]
+   ],
+   "note": "des pierres sèches ou une palissade à hauteur de hanche : on l'enjambe (terrain difficile)"
+  },
+  {
+   "nom": "ruelle",
+   "cases": [
+    [
+     0,
+     15,
+     23,
+     15
+    ]
+   ]
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de la maison",
+   "genre": "porte",
+   "case": [
+    9,
+    13
+   ],
+   "etat": "ouverte",
+   "note": "une porte de planches, un loquet de bois ; on la barre la nuit"
+  },
+  {
+   "nom": "porte de derrière",
+   "genre": "porte",
+   "case": [
+    9,
+    5
+   ],
+   "note": "elle donne sur la cour"
+  },
+  {
+   "nom": "porte de la chambre",
+   "genre": "porte",
+   "case": [
+    13,
+    9
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "feu de l'âtre",
+   "genre": "feu",
+   "case": [
+    5,
+    9
+   ],
+   "note": "un petit feu, une marmite de soupe",
+   "peint": true
+  },
+  {
+   "nom": "lit clos",
+   "genre": "lit",
+   "case": [
+    16,
+    6
+   ],
+   "taille": [
+    3,
+    2
+   ],
+   "note": "sous la paillasse, une bourse cachée : sept pièces d'argent",
+   "peint": true
+  },
+  {
+   "nom": "paillasse",
+   "genre": "paillasse",
+   "case": [
+    17,
+    10
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "note": "de la paille fraîche sous une toile",
+   "peint": true
+  },
+  {
+   "nom": "tonneau d'eau",
+   "genre": "tonneau",
+   "case": [
+    12,
+    12
+   ],
+   "note": "l'eau du puits, une louche",
+   "peint": true
+  },
+  {
+   "nom": "coffre de la famille",
+   "genre": "coffre",
+   "case": [
+    15,
+    9
+   ],
+   "note": "le linge du dimanche, un couteau, une poignée de pièces de cuivre"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte de la maison",
+   "en": "the house door",
+   "cases": [
+    [
+     8,
+     13
+    ],
+    [
+     9,
+     13
+    ]
+   ],
+   "vers": "@retour",
+   "sens": "sortir",
+   "moyen": "porte"
+  }
+ ]
+}

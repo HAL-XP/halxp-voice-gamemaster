@@ -1,0 +1,583 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_cabinet_de_la_reine.jpg",
+ "sombre": false,
+ "arrivee": "double porte",
+ "description": "Le cabinet de la reine, au premier étage du donjon de Hautemure, vu de haut sans son toit, en fin d'après-midi, à la lumière des fenêtres et du feu : des murs épais de pierre claire, un parquet de chêne ciré en point de Hongrie. Au nord, la cheminée de pierre et son petit feu, un tabouret à côté ; au milieu, un grand tapis bleu nuit, un cerf d'argent tissé en son centre ; au nord-est, le grand bureau de la reine, ses papiers, son échiquier où une partie est commencée, le fauteuil bleu derrière, une chaise devant ; dans le mur de l'est, deux hautes fenêtres aux appuis profonds sur la Sauvelle, et entre elles, contre le mur, le coffret d'or du Grand Sceau sur son pied de pierre ; au sud-ouest, la maquette du Val-Royal sur sa grande table, la Sauvelle en fil d'argent, et un lutrin où sont ouvertes les chroniques ; au sud-est, une bibliothèque basse ; contre le mur de l'ouest, un lit de camp replié. Au nord-ouest, la petite porte des archives, au bout d'un passage étroit dans l'épaisseur du mur, donne sur l'escalier en colimaçon qui monte aux archives de maître Fauvel. Au sud, la double porte s'ouvre sur le palier : un long banc contre le mur, et à l'ouest l'escalier du donjon, qui descend à la grande salle.",
+ "zones": {
+  "double porte": [
+   10,
+   12
+  ],
+  "palier": [
+   9,
+   14
+  ],
+  "haut de l'escalier du donjon": [
+   7,
+   15
+  ],
+  "devant la cheminée": [
+   11,
+   4
+  ],
+  "tapis au cerf": [
+   12,
+   8
+  ],
+  "bureau de la reine": [
+   18,
+   4
+  ],
+  "coffret du Grand Sceau": [
+   20,
+   7
+  ],
+  "fenêtres de l'est": [
+   21,
+   10
+  ],
+  "maquette du Val-Royal": [
+   6,
+   10
+  ],
+  "lit de camp": [
+   6,
+   6
+  ],
+  "petite porte des archives": [
+   6,
+   3
+  ]
+ },
+ "grille": [
+  "########################",
+  "#oooo###################",
+  "#oooo##...oooo....o...##",
+  "#oooo.....ooo....ooo..##",
+  "#oooo##...............##",
+  "#######...........o...##",
+  "##oooo................##",
+  "##oooo...............o##",
+  "##....................##",
+  "##oooo................##",
+  "##oooo................##",
+  "##ooooo...............##",
+  "##............oooooooo##",
+  "##########..############",
+  "ooooooo.......oooo......",
+  "ooooooo................."
+ ],
+ "decor": [
+  {
+   "nom": "escalier en colimaçon des archives",
+   "cases": [
+    [
+     1,
+     1,
+     4,
+     4
+    ]
+   ],
+   "note": "il monte au cabinet des archives de maître Fauvel, en haut de la tour : on le joue en paroles"
+  },
+  {
+   "nom": "cheminée de pierre",
+   "cases": [
+    [
+     10,
+     2,
+     12,
+     3
+    ]
+   ],
+   "note": "le feu, les cendres ; on y trouve ce qu'on y a jeté"
+  },
+  {
+   "nom": "tabouret de la cheminée",
+   "cases": [
+    [
+     13,
+     2,
+     13,
+     2
+    ]
+   ],
+   "note": "le petit chat gris de la reine y dort"
+  },
+  {
+   "nom": "bureau de la reine et ses sièges",
+   "cases": [
+    [
+     17,
+     3,
+     19,
+     3
+    ],
+    [
+     18,
+     2,
+     18,
+     2
+    ],
+    [
+     18,
+     5,
+     18,
+     5
+    ]
+   ],
+   "note": "des papiers, une partie d'échecs commencée, une dague à manche d'ivoire"
+  },
+  {
+   "nom": "coffret du Grand Sceau sur son pied",
+   "cases": [
+    [
+     21,
+     7,
+     21,
+     7
+    ]
+   ],
+   "note": "un coffret d'or ciselé ; sa serrure est de la Maison des Clés"
+  },
+  {
+   "nom": "lit de camp replié",
+   "cases": [
+    [
+     2,
+     6,
+     5,
+     7
+    ]
+   ],
+   "note": "on le déplie près du feu quand la reine est malade"
+  },
+  {
+   "nom": "maquette du Val-Royal",
+   "cases": [
+    [
+     2,
+     9,
+     5,
+     11
+    ]
+   ],
+   "note": "les collines, les forêts, les châteaux, la Sauvelle en fil d'argent : on peut y montrer un chemin"
+  },
+  {
+   "nom": "lutrin aux chroniques",
+   "cases": [
+    [
+     6,
+     11,
+     6,
+     11
+    ]
+   ]
+  },
+  {
+   "nom": "bibliothèque basse",
+   "cases": [
+    [
+     14,
+     12,
+     21,
+     12
+    ]
+   ],
+   "note": "des chroniques, des chartes, des livres d'heures"
+  },
+  {
+   "nom": "escalier du donjon",
+   "cases": [
+    [
+     0,
+     14,
+     6,
+     15
+    ]
+   ],
+   "note": "il descend à la grande salle : terrain difficile"
+  },
+  {
+   "nom": "banc du palier",
+   "cases": [
+    [
+     14,
+     14,
+     17,
+     14
+    ]
+   ],
+   "note": "le banc devant le cabinet, où dort le page de garde"
+  },
+  {
+   "nom": "murs de pierre claire",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     0,
+     1
+    ],
+    [
+     5,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     0,
+     2
+    ],
+    [
+     5,
+     2,
+     6,
+     2
+    ],
+    [
+     22,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     22,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     0,
+     4
+    ],
+    [
+     5,
+     4,
+     6,
+     4
+    ],
+    [
+     22,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     6,
+     5
+    ],
+    [
+     22,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     1,
+     6
+    ],
+    [
+     22,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     1,
+     7
+    ],
+    [
+     22,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     1,
+     8
+    ],
+    [
+     22,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     1,
+     9
+    ],
+    [
+     22,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     1,
+     10
+    ],
+    [
+     22,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     1,
+     11
+    ],
+    [
+     22,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     1,
+     12
+    ],
+    [
+     22,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     9,
+     13
+    ],
+    [
+     12,
+     13,
+     23,
+     13
+    ]
+   ],
+   "note": "de la pierre claire, très épaisse ; deux hautes fenêtres dans le mur de l'est ; sans toit sur l'image"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "double porte",
+   "genre": "porte",
+   "case": [
+    10,
+    13
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "épaisse : on n'entend presque rien à travers quand elle est fermée"
+  },
+  {
+   "nom": "petite porte des archives",
+   "genre": "porte",
+   "case": [
+    5,
+    3
+   ],
+   "etat": "verrouillée",
+   "note": "seuls la reine, le Sénéchal et maître Fauvel en ont la clé ; outils de voleur difficulté 13"
+  },
+  {
+   "nom": "feu de la cheminée",
+   "genre": "feu",
+   "case": [
+    10,
+    2
+   ],
+   "taille": [
+    3,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "tabouret de la cheminée",
+   "genre": "chaise",
+   "case": [
+    13,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "bureau de la reine",
+   "genre": "bureau",
+   "case": [
+    17,
+    3
+   ],
+   "taille": [
+    3,
+    1
+   ],
+   "note": "une partie d'échecs commencée, les chroniques du Val, une dague à manche d'ivoire",
+   "peint": true
+  },
+  {
+   "nom": "fauteuil de la reine",
+   "genre": "chaise",
+   "case": [
+    18,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "chaise des visiteurs",
+   "genre": "chaise",
+   "case": [
+    18,
+    5
+   ],
+   "peint": true
+  },
+  {
+   "nom": "coffret du Grand Sceau",
+   "genre": "coffre",
+   "case": [
+    21,
+    7
+   ],
+   "etat": "verrouillé",
+   "note": "la reine porte sa clé d'argent à une chaîne autour du cou",
+   "peint": true
+  },
+  {
+   "nom": "aiguille de la serrure",
+   "genre": "aiguille empoisonnée",
+   "case": [
+    21,
+    7
+   ],
+   "note": "l'aiguille de la serrure du coffret : qui la force sans la clé se pique (un point de dégâts, la main gonfle une heure)"
+  },
+  {
+   "nom": "maquette du Val-Royal",
+   "genre": "table",
+   "case": [
+    2,
+    9
+   ],
+   "taille": [
+    4,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "chroniques du Val",
+   "genre": "livre",
+   "case": [
+    6,
+    11
+   ],
+   "etat": "ouvert",
+   "peint": true
+  },
+  {
+   "nom": "lit de camp",
+   "genre": "lit",
+   "case": [
+    2,
+    6
+   ],
+   "taille": [
+    4,
+    2
+   ],
+   "note": "replié contre le mur",
+   "peint": true
+  },
+  {
+   "nom": "bibliothèque basse",
+   "genre": "étagères",
+   "case": [
+    14,
+    12
+   ],
+   "taille": [
+    8,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "banc du palier",
+   "genre": "banc",
+   "case": [
+    14,
+    14
+   ],
+   "taille": [
+    4,
+    1
+   ],
+   "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "escalier du donjon",
+   "en": "the keep stairs",
+   "cases": [
+    [
+     0,
+     14
+    ],
+    [
+     0,
+     15
+    ]
+   ],
+   "vers": "grande_salle_de_hautemure",
+   "sens": "bas",
+   "moyen": "escalier",
+   "arrivee": [
+    14,
+    1
+   ]
+  }
+ ]
+}

@@ -42,6 +42,18 @@ check("two attacks in a turn both count", t.repeat_roll("Roland", roll("Roland",
 check("a roll nobody asked for counts", t.repeat_roll("Valère", roll("Valère", "Test de Perception", 12)) is None
       and t.repeat_roll("Valère", roll("Valère", "Test d'Athlétisme", 12)) is None)
 
+# the GM asks for a roll that has just come in (Alex, 14 Dec 2026: « Numégonov a encore eu 2 dés d'initiative »): no second request on the screen
+t2 = Table()
+t2.answered, t2.turn_no = {}, 50
+t2.state = {"jets": [{"qui": "numegonov", "jet": "Initiative", "de": "d20", "t": 49}], "combat": {"tour": None, "initiative": [{"nom": "Golgoth", "init": 8, "pj": True}]}}
+check("the answer arriving while the GM speaks is noted", t2.repeat_roll("numegonov", roll("numegonov", "Initiative", 23)) is None)
+check("the GM's request for that same roll, in that same reply, is not put on the screen", not t2.take_ask({"qui": "numegonov", "jet": "Initiative", "de": "d20"})
+      and all(a["t"] == 49 for a in t2.state["jets"]), str(t2.state["jets"]))
+check("an initiative already in the fight is not asked again", not t2.take_ask({"qui": "Golgoth", "jet": "Initiative", "de": "d20"}))
+t2.turn_no = 51
+check("asked in a later reply, after the GM heard the answer, it is a new roll", t2.take_ask({"qui": "numegonov", "jet": "Sauvegarde de Dextérité", "de": "d20"})
+      and t2.state["jets"][-1]["jet"] == "Sauvegarde de Dextérité")
+
 failed = [k for k, v in results.items() if not v]
 print(f"\n{len(results) - len(failed)}/{len(results)} passed" + (f"; failed: {failed}" if failed else ""))
 sys.exit(1 if failed else 0)

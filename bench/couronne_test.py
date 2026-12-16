@@ -260,6 +260,58 @@ for n in range(1, 9):
     check(f"[{n}] the English says nothing of the sea", not sea, str(sea))
     check(f"[{n}] no first name of the family's players, no edition name", not FAMILY.search(fr + en) and not re.search(r"D&D|5\.5|Donjons et Dragons|Wizards", fr + en))
 
+# ---------------------------------------------------------------- the exotic creatures woven into the chapters (DND-vrh, promised 14 Dec 2026)
+# chapter: (stat block, French name as the scale prices it, token type, place, zones where it stands, how many as written)
+EXOTIC = {
+    1: [("Griffon", "griffon", "griffon", "basse_cour_de_hautemure", ["écuries"], 1)],
+    2: [("Harpy", "harpie", "harpie", "peage_des_bornes", ["éboulis du nord"], 3)],
+    3: [("Giant Spider", "araignée géante", "araignee geante", "antre_de_la_ronce", ["arbres aux offrandes"], 2)],
+    4: [("Gargoyle", "gargouille", "gargouille", "abbaye_des_gisants", ["tour sans cloche", "jardin du cloître"], 2)],
+    5: [("Griffon", "griffon", "griffon", "cour_de_griffemont", ["chemin de ronde ouest", "chemin de ronde est"], 2)],
+    6: [("Griffon", "griffon", "griffon", "abbaye_des_gisants", ["tour sans cloche", "jardin du cloître"], 1)],
+    7: [("Wyvern", "vouivre", "vouivre", "gue_du_bois", ["amont"], 1)],
+    8: [("Griffon", "griffon", "griffon", "basse_cour_de_hautemure", ["milieu de la cour", "perron du donjon"], 2)],
+}
+BUDGET4 = {lvl: tuple(4 * b for b in row) for lvl, row in {3: (150, 225, 400), 4: (250, 375, 500), 5: (500, 750, 1100), 6: (600, 1000, 1400),
+                                                             7: (750, 1300, 1700), 8: (1000, 1700, 2100), 9: (1300, 2000, 2600), 10: (1600, 2300, 3100)}.items()}
+srd = {m["nom"]: m for m in json.loads((DATA / "monstres.json").read_text(encoding="utf-8"))["monstres"]}
+books = ({m["nom"] for m in json.loads((DATA / "monstres_mm.json").read_text(encoding="utf-8")).get("monstres", [])} if (DATA / "monstres_mm.json").exists() else set()) | set(srd)          # the public copy has no books
+token_img = json.loads((DATA / "tokens.json").read_text(encoding="utf-8"))["types"]
+figs = json.loads((ART / "fig" / "index.json").read_text(encoding="utf-8"))
+check("every chapter has an exotic creature woven in", sorted(EXOTIC) == list(range(1, 9)))
+for n, rows in EXOTIC.items():
+    adv = chapters.get(n)
+    if not adv:
+        continue
+    fr = (PARK / f"{adv}.md").read_text(encoding="utf-8")
+    en = (PARK / "en" / f"{adv}.md").read_text(encoding="utf-8")
+    lo, hi = n + 2, min(n + 3, 10)
+    scale = fr.split("## Échelle")[1].split("\n## ")[0] if "## Échelle" in fr else ""
+    for sheet, nom, kind, place, zones, count in rows:
+        m = srd.get(sheet)
+        check(f"[{n}] {sheet}: in the SRD bestiary (data/monstres.json), so in both content modes", m is not None and sheet in books)
+        check(f"[{n}] {sheet}: named by its stat block in French and English", f"fiche « {sheet} »" in fr and f'stat block "{sheet}"' in en)
+        img = token_img.get(kind, "")
+        check(f"[{n}] {sheet}: its token type « {kind} » exists, with its token picture and a figurine", kind in kinds and (ART / img).exists() and img in figs,
+              f"{kind} -> {img or 'no type'}")
+        check(f"[{n}] {sheet}: the French and English give its token type", f"ype de pion « {kind} »" in fr and f"oken type « {kind} »" in en)
+        b = json.loads((DATA / "maps" / f"{place}.json").read_text(encoding="utf-8")) if place in maps else {}
+        check(f"[{n}] {sheet}: stands on {place}, a map of the chapter, in its zones {zones}", b and all(z in b.get("zones", {}) for z in zones)
+              and place in set(re.findall(r"Lieu `([a-z_]+)`", fr)), str([z for z in zones if z not in b.get("zones", {})]))
+        scenes = [s for s in re.split(r"\n(?=## )", fr) if s.startswith("## Scène") and re.search(rf"Lieu `{place}`", s)]
+        here = [p for s in scenes for p in s.split("\n") if f"fiche « {sheet} »" in p and all(f"« {z} »" in p for z in zones)]
+        check(f"[{n}] {sheet}: the scene played on {place} brings it in with its zones, and the chapter gives its tactics", here
+              and any("actique" in p and f"fiche « {sheet} »" in p for p in fr.split("\n")))
+        scenes_en = [s for s in re.split(r"\n(?=## )", en) if s.startswith("## Scene") and re.search(rf"Place `{place}`", s)]
+        here_en = [p for s in scenes_en for p in s.split("\n") if f'stat block "{sheet}"' in p and all(f'"{z}"' in p for z in zones)]
+        check(f"[{n}] {sheet}: the English scene does the same", here_en and any("actics" in p and f'stat block "{sheet}"' in p for p in en.split("\n")))
+        if m:
+            cr = eval(m["cr"], {"__builtins__": {}}) if "/" in m["cr"] else float(m["cr"])
+            check(f"[{n}] {sheet} (CR {m['cr']}, {m['xp']} XP x{count}) fits levels {lo}-{hi}: CR at most {hi}, as written under a Moderate fight for four on its own",
+                  cr <= hi and m["xp"] * count <= BUDGET4[lo][1], f"{m['xp'] * count} > {BUDGET4[lo][1]}")
+            xp = f"{m['xp']:,}".replace(",", " ")
+            check(f"[{n}] {sheet}: the difficulty scale prices it (« {nom} {xp} »)", re.search(rf"\b(un|une|la|le) {re.escape(nom)} {xp}\b", scale), scale[:120])
+
 # ---------------------------------------------------------------- the plan of the new maps
 check(f"the plan has 8 to 12 new maps ({len(planned)})", 8 <= len(planned) <= 12)
 check("every planned map is played by a chapter", set(planned) <= used_maps, str(sorted(set(planned) - used_maps)))

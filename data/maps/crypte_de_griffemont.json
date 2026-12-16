@@ -195,7 +195,8 @@
      2
     ]
    ],
-   "note": "étroit ; il remonte derrière l'autel de la chapelle du château"
+   "note": "étroit ; il remonte derrière l'autel de la chapelle du château",
+   "interieur": "chapelle_de_griffemont"
   },
   {
    "nom": "roc et murs de la crypte",
@@ -468,6 +469,30 @@
     12
    ],
    "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "escalier de la chapelle",
+   "en": "the chapel stair",
+   "cases": [
+    [
+     11,
+     0
+    ],
+    [
+     12,
+     0
+    ]
+   ],
+   "vers": "chapelle_de_griffemont",
+   "arrivee": [
+    11,
+    2
+   ],
+   "sens": "haut",
+   "moyen": "escalier",
+   "dans": "la chapelle du château"
   }
  ]
 }

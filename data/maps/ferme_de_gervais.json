@@ -1,0 +1,659 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_ferme_de_gervais.jpg",
+ "sombre": false,
+ "arrivee": "cour de la ferme",
+ "description": "La ferme de Gervais, vue de haut, un matin d'automne, toits de chaume ôtés : à l'ouest, la grange, de la terre battue et de la vieille paille, un grand tas de foin dans l'angle, la charrette au milieu, l'échelle du fenil contre le mur, deux stalles de planches pleines de paille, des sacs de grain ; dans l'angle nord-est, les racines du vieux chêne ont crevé le sol et soulevé les planches autour d'une souche ; sa large porte donne au sud. À l'est, la maison qui penche : un vieux plancher fendu d'une longue lézarde, l'âtre et son feu dans le mur du nord, une longue table entre deux bancs, le lit clos dans l'angle, l'échelle qui monte à l'étage où la famille s'est réfugiée ; au nord, derrière un mur percé d'une porte, la laiterie, ses fromages, ses cruches, la baratte et le rouet. Au sud, la terre de la cour, semée de feuilles rouges.",
+ "zones": {
+  "cour de la ferme": [
+   10,
+   14
+  ],
+  "grange": [
+   6,
+   9
+  ],
+  "racines du chêne": [
+   8,
+   3
+  ],
+  "tas de foin": [
+   2,
+   2
+  ],
+  "stalles": [
+   2,
+   10
+  ],
+  "salle de la maison": [
+   17,
+   7
+  ],
+  "âtre": [
+   19,
+   6
+  ],
+  "laiterie": [
+   18,
+   3
+  ],
+  "lit clos": [
+   20,
+   10
+  ],
+  "échelle de l'étage": [
+   21,
+   7
+  ]
+ },
+ "grille": [
+  "########################",
+  "##oo......###ooooooooo##",
+  "##oo....oo###ooooooooo##",
+  "##oo...ooooo#o.......o##",
+  "##oo....oooo####.#######",
+  "##...ooooooo#.....#o#.##",
+  "##...ooooo..#........o##",
+  "##..........#o........##",
+  "##ooo..o....#ooooo....##",
+  "##..o..o....#o.......o##",
+  "##..o..o.ooo#o.......o##",
+  "##..o..o.ooo#........o##",
+  "##..o..o.ooo#.........##",
+  "#####..##########..#####",
+  "........................",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "murs de pierre de la ferme",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     1,
+     1
+    ],
+    [
+     12,
+     1,
+     12,
+     1
+    ],
+    [
+     22,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     1,
+     2
+    ],
+    [
+     12,
+     2,
+     12,
+     2
+    ],
+    [
+     22,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     1,
+     3
+    ],
+    [
+     12,
+     3,
+     12,
+     3
+    ],
+    [
+     22,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     1,
+     4
+    ],
+    [
+     12,
+     4,
+     15,
+     4
+    ],
+    [
+     17,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     1,
+     5
+    ],
+    [
+     12,
+     5,
+     12,
+     5
+    ],
+    [
+     22,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     1,
+     6
+    ],
+    [
+     12,
+     6,
+     12,
+     6
+    ],
+    [
+     22,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     1,
+     7
+    ],
+    [
+     12,
+     7,
+     12,
+     7
+    ],
+    [
+     22,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     1,
+     8
+    ],
+    [
+     12,
+     8,
+     12,
+     8
+    ],
+    [
+     22,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     1,
+     9
+    ],
+    [
+     12,
+     9,
+     12,
+     9
+    ],
+    [
+     22,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     1,
+     10
+    ],
+    [
+     12,
+     10,
+     12,
+     10
+    ],
+    [
+     22,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     1,
+     11
+    ],
+    [
+     12,
+     11,
+     12,
+     11
+    ],
+    [
+     22,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     1,
+     12
+    ],
+    [
+     12,
+     12,
+     12,
+     12
+    ],
+    [
+     22,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     4,
+     13
+    ],
+    [
+     7,
+     13,
+     16,
+     13
+    ],
+    [
+     19,
+     13,
+     23,
+     13
+    ]
+   ],
+   "note": "de la pierre et du torchis ; sans toit sur l'image"
+  },
+  {
+   "nom": "souche du chêne",
+   "cases": [
+    [
+     10,
+     1,
+     11,
+     2
+    ]
+   ],
+   "note": "le vieux chêne a poussé en une nuit à travers le mur : on ne passe pas"
+  },
+  {
+   "nom": "racines du chêne et planches soulevées",
+   "cases": [
+    [
+     8,
+     2,
+     9,
+     2
+    ],
+    [
+     7,
+     3,
+     11,
+     3
+    ],
+    [
+     8,
+     4,
+     11,
+     4
+    ],
+    [
+     10,
+     5,
+     11,
+     5
+    ]
+   ],
+   "note": "terrain difficile ; une racine peut saisir une cheville (Dextérité difficulté 12 ou Entravé)"
+  },
+  {
+   "nom": "tas de foin",
+   "cases": [
+    [
+     2,
+     1,
+     3,
+     4
+    ]
+   ],
+   "note": "on s'y cache ; on y tombe sans se faire mal"
+  },
+  {
+   "nom": "charrette",
+   "cases": [
+    [
+     5,
+     5,
+     9,
+     6
+    ]
+   ],
+   "note": "abri ; on monte dessus"
+  },
+  {
+   "nom": "stalles de planches",
+   "cases": [
+    [
+     2,
+     8,
+     4,
+     8
+    ],
+    [
+     4,
+     9,
+     4,
+     12
+    ],
+    [
+     7,
+     8,
+     7,
+     12
+    ]
+   ],
+   "note": "des cloisons qu'on enjambe"
+  },
+  {
+   "nom": "sacs de grain",
+   "cases": [
+    [
+     9,
+     10,
+     11,
+     12
+    ]
+   ],
+   "note": "abri ; terrain difficile"
+  },
+  {
+   "nom": "étagères de la laiterie",
+   "cases": [
+    [
+     13,
+     1,
+     13,
+     3
+    ],
+    [
+     14,
+     1,
+     17,
+     2
+    ]
+   ],
+   "note": "des fromages, des cruches de lait, des pots de beurre"
+  },
+  {
+   "nom": "baratte, rouet et cruche",
+   "cases": [
+    [
+     18,
+     1,
+     21,
+     2
+    ],
+    [
+     21,
+     3,
+     21,
+     3
+    ]
+   ]
+  },
+  {
+   "nom": "âtre de la maison",
+   "cases": [
+    [
+     18,
+     5,
+     20,
+     5
+    ]
+   ],
+   "note": "un feu de bois"
+  },
+  {
+   "nom": "banc du mur",
+   "cases": [
+    [
+     13,
+     7,
+     13,
+     10
+    ]
+   ]
+  },
+  {
+   "nom": "table de la maison",
+   "cases": [
+    [
+     14,
+     8,
+     17,
+     8
+    ]
+   ],
+   "note": "longue, entre deux bancs : on monte dessus"
+  },
+  {
+   "nom": "étagère et lit clos",
+   "cases": [
+    [
+     21,
+     6,
+     21,
+     6
+    ],
+    [
+     21,
+     9,
+     21,
+     11
+    ]
+   ],
+   "note": "le lit clos de Gervais : on s'y cache"
+  },
+  {
+   "nom": "lézarde du plancher",
+   "cases": [
+    [
+     14,
+     11,
+     20,
+     11
+    ]
+   ],
+   "note": "la maison penche un peu plus à chaque round du combat"
+  },
+  {
+   "nom": "cour de la ferme",
+   "cases": [
+    [
+     0,
+     14,
+     23,
+     15
+    ]
+   ],
+   "note": "de la terre battue et des feuilles rouges"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de la grange",
+   "genre": "porte",
+   "case": [
+    5,
+    13
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ]
+  },
+  {
+   "nom": "porte de la maison",
+   "genre": "porte",
+   "case": [
+    17,
+    13
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ]
+  },
+  {
+   "nom": "porte de la laiterie",
+   "genre": "porte",
+   "case": [
+    16,
+    4
+   ],
+   "etat": "ouverte"
+  },
+  {
+   "nom": "feu de l'âtre",
+   "genre": "feu",
+   "case": [
+    19,
+    5
+   ],
+   "peint": true
+  },
+  {
+   "nom": "échelle du fenil",
+   "genre": "echelle",
+   "case": [
+    2,
+    6
+   ],
+   "note": "elle monte au fenil, sous le chaume : on y voit toute la cour par les trous du toit",
+   "peint": true
+  },
+  {
+   "nom": "échelle de l'étage",
+   "genre": "echelle",
+   "case": [
+    21,
+    7
+   ],
+   "note": "elle monte à l'étage, où la famille de Gervais s'est barricadée ; retirée, plus personne ne monte",
+   "peint": true
+  },
+  {
+   "nom": "lit clos de Gervais",
+   "genre": "lit",
+   "case": [
+    21,
+    9
+   ],
+   "peint": true
+  },
+  {
+   "nom": "panier à cuillères",
+   "genre": "sac",
+   "case": [
+    15,
+    2
+   ],
+   "etat": "vidé",
+   "note": "vide : les lutins ont volé toutes les cuillères ; on en retrouve une plantée dans le foin"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte de la grange",
+   "en": "the barn door",
+   "cases": [
+    [
+     5,
+     13
+    ],
+    [
+     6,
+     13
+    ]
+   ],
+   "vers": "ferme_avalee",
+   "sens": "sortir",
+   "moyen": "porte",
+   "arrivee": [
+    6,
+    7
+   ]
+  },
+  {
+   "nom": "porte de la maison",
+   "en": "the farmhouse door",
+   "cases": [
+    [
+     17,
+     13
+    ],
+    [
+     18,
+     13
+    ]
+   ],
+   "vers": "ferme_avalee",
+   "sens": "sortir",
+   "moyen": "porte",
+   "arrivee": [
+    15,
+    7
+   ]
+  }
+ ]
+}

@@ -1,0 +1,589 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_caves_murees_du_guet.jpg",
+ "sombre": true,
+ "arrivee": "trou du mur",
+ "description": "Les caves murées du Guet, à Clavière, sous le cachot, vues de haut sans leur voûte, dans le noir, à la lueur d'une seule lanterne : de vieilles caves de pierre grise murées il y a deux cents ans ; au nord, le vieil escalier qui descend du cachot, et à son pied le mur de brique percé en son milieu, des briques cassées en tas de chaque côté ; juste derrière, les tonneaux de vin neufs du geôlier, une petite lanterne allumée sur l'un d'eux ; au milieu, une salle voûtée à quatre gros piliers carrés, de la poussière, des toiles d'araignée, et au sud une eau noire et immobile qui a noyé le bas de la salle ; à l'ouest, deux vieilles cellules ouvertes sur la salle, des chaînes rouillées au mur, un squelette en haillons dans chacune ; au nord-est, la cellule oubliée d'un serrurier, un établi chargé de serrures rouillées, de clés et d'outils fins, et un squelette assis contre le mur ; au sud-est, un vieil ossuaire, un grand tas d'os et de crânes, une niche pleine de crânes.",
+ "zones": {
+  "trou du mur": [
+   11,
+   3
+  ],
+  "vin du geôlier": [
+   12,
+   5
+  ],
+  "salle voûtée": [
+   11,
+   9
+  ],
+  "eau noire": [
+   11,
+   14
+  ],
+  "cellule de l'ouest": [
+   3,
+   5
+  ],
+  "cellule du sud-ouest": [
+   3,
+   11
+  ],
+  "cellule du serrurier": [
+   19,
+   6
+  ],
+  "ossuaire": [
+   17,
+   12
+  ]
+ },
+ "grille": [
+  "###########oo###########",
+  "###########oo###########",
+  "###########oo###########",
+  "#......#ooo..ooo#.ooooo#",
+  "#......#ooo..ooo#.ooooo#",
+  "#......#oo...ooo#......#",
+  "#......................#",
+  "#......#oo#..#oo#......#",
+  "########oo....oo########",
+  "#......#oo....oo#.oooo.#",
+  "#.........#..#....oooo.#",
+  "#......#........#.oooo.#",
+  "#......#........#.oooo.#",
+  "########..~~~~..#.oooo.#",
+  "########.~~~~~~.#......#",
+  "#########~~~~~~#########"
+ ],
+ "decor": [
+  {
+   "nom": "vieil escalier",
+   "cases": [
+    [
+     11,
+     0,
+     12,
+     2
+    ]
+   ],
+   "note": "il remonte au cachot du Guet ; terrain difficile"
+  },
+  {
+   "nom": "mur de brique percé",
+   "cases": [
+    [
+     8,
+     3,
+     10,
+     3
+    ],
+    [
+     13,
+     3,
+     15,
+     3
+    ]
+   ],
+   "note": "le mur qu'on a monté il y a deux cents ans ; le geôlier l'a ouvert pour y cacher son vin : on enjambe les briques"
+  },
+  {
+   "nom": "tonneaux du geôlier",
+   "cases": [
+    [
+     8,
+     4,
+     9,
+     5
+    ],
+    [
+     10,
+     4,
+     10,
+     4
+    ],
+    [
+     13,
+     4,
+     15,
+     5
+    ]
+   ],
+   "note": "du vin de Clavière, tout neuf : abri"
+  },
+  {
+   "nom": "tas de briques",
+   "cases": [
+    [
+     8,
+     7,
+     9,
+     9
+    ],
+    [
+     14,
+     7,
+     15,
+     9
+    ]
+   ],
+   "note": "terrain difficile"
+  },
+  {
+   "nom": "piliers de la salle voûtée",
+   "cases": [
+    [
+     10,
+     7,
+     10,
+     7
+    ],
+    [
+     13,
+     7,
+     13,
+     7
+    ],
+    [
+     10,
+     10,
+     10,
+     10
+    ],
+    [
+     13,
+     10,
+     13,
+     10
+    ]
+   ],
+   "note": "abri total"
+  },
+  {
+   "nom": "eau noire",
+   "cases": [
+    [
+     9,
+     13,
+     14,
+     15
+    ]
+   ],
+   "note": "immobile, froide, un mètre de fond, puis le noir : ce qui est mort ici remonte de là"
+  },
+  {
+   "nom": "établi du serrurier",
+   "cases": [
+    [
+     18,
+     3,
+     22,
+     4
+    ]
+   ],
+   "note": "des serrures, des clés, des outils fins ; gravé dans le bois, un nom à moitié effacé (Investigation difficulté 14 pour les trois premières lettres)"
+  },
+  {
+   "nom": "ossuaire",
+   "cases": [
+    [
+     18,
+     9,
+     21,
+     13
+    ]
+   ],
+   "note": "des os et des crânes en tas : terrain difficile ; une niche pleine de crânes au-dessus"
+  },
+  {
+   "nom": "chaînes des cellules",
+   "cases": [
+    [
+     1,
+     3,
+     1,
+     7
+    ],
+    [
+     1,
+     9,
+     1,
+     12
+    ]
+   ],
+   "note": "rouillées, scellées au mur"
+  },
+  {
+   "nom": "murs des caves",
+   "cases": [
+    [
+     0,
+     0,
+     10,
+     0
+    ],
+    [
+     13,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     10,
+     1
+    ],
+    [
+     13,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     10,
+     2
+    ],
+    [
+     13,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     0,
+     3
+    ],
+    [
+     7,
+     3,
+     7,
+     3
+    ],
+    [
+     16,
+     3,
+     16,
+     3
+    ],
+    [
+     23,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     0,
+     4
+    ],
+    [
+     7,
+     4,
+     7,
+     4
+    ],
+    [
+     16,
+     4,
+     16,
+     4
+    ],
+    [
+     23,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     0,
+     5
+    ],
+    [
+     7,
+     5,
+     7,
+     5
+    ],
+    [
+     16,
+     5,
+     16,
+     5
+    ],
+    [
+     23,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     0,
+     6
+    ],
+    [
+     23,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     0,
+     7
+    ],
+    [
+     7,
+     7,
+     7,
+     7
+    ],
+    [
+     10,
+     7,
+     10,
+     7
+    ],
+    [
+     13,
+     7,
+     13,
+     7
+    ],
+    [
+     16,
+     7,
+     16,
+     7
+    ],
+    [
+     23,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     7,
+     8
+    ],
+    [
+     16,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     0,
+     9
+    ],
+    [
+     7,
+     9,
+     7,
+     9
+    ],
+    [
+     16,
+     9,
+     16,
+     9
+    ],
+    [
+     23,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     0,
+     10
+    ],
+    [
+     10,
+     10,
+     10,
+     10
+    ],
+    [
+     13,
+     10,
+     13,
+     10
+    ],
+    [
+     23,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     0,
+     11
+    ],
+    [
+     7,
+     11,
+     7,
+     11
+    ],
+    [
+     16,
+     11,
+     16,
+     11
+    ],
+    [
+     23,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     0,
+     12
+    ],
+    [
+     7,
+     12,
+     7,
+     12
+    ],
+    [
+     16,
+     12,
+     16,
+     12
+    ],
+    [
+     23,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     7,
+     13
+    ],
+    [
+     16,
+     13,
+     16,
+     13
+    ],
+    [
+     23,
+     13,
+     23,
+     13
+    ],
+    [
+     0,
+     14,
+     7,
+     14
+    ],
+    [
+     16,
+     14,
+     16,
+     14
+    ],
+    [
+     23,
+     14,
+     23,
+     14
+    ],
+    [
+     0,
+     15,
+     8,
+     15
+    ],
+    [
+     15,
+     15,
+     23,
+     15
+    ]
+   ],
+   "note": "de la vieille pierre grise, humide"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "lanterne du geôlier",
+   "genre": "lanterne",
+   "case": [
+    10,
+    4
+   ],
+   "note": "elle s'éteint d'elle-même à minuit",
+   "peint": true
+  },
+  {
+   "nom": "grille du serrurier",
+   "genre": "grille",
+   "case": [
+    16,
+    6
+   ],
+   "note": "rouillée, coincée : Force difficulté 14 ; elle fermait de l'extérieur"
+  },
+  {
+   "nom": "trousseau du serrurier",
+   "genre": "sac",
+   "case": [
+    21,
+    6
+   ],
+   "note": "près du squelette assis : des clés de sa façon, et une plaque de cuivre gravée « au Guet, pour la serrure des cellules »"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "vieil escalier",
+   "en": "the old stair",
+   "cases": [
+    [
+     11,
+     0
+    ],
+    [
+     12,
+     0
+    ]
+   ],
+   "vers": "cachot_du_guet",
+   "sens": "haut",
+   "moyen": "escalier",
+   "arrivee": [
+    11,
+    13
+   ]
+  }
+ ]
+}

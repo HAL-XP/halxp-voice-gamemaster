@@ -163,7 +163,8 @@
      15
     ]
    ],
-   "note": "il s'arrête sur un mur de briques"
+   "note": "il s'arrête sur un mur de briques",
+   "interieur": "caves_murees_du_guet"
   }
  ],
  "objets": [
@@ -404,6 +405,29 @@
     17,
     7
    ]
+  }
+ ],
+ "liens": [
+  {
+   "nom": "vieil escalier des caves",
+   "en": "the old stair to the cellars",
+   "cases": [
+    [
+     11,
+     15
+    ],
+    [
+     12,
+     15
+    ]
+   ],
+   "vers": "caves_murees_du_guet",
+   "arrivee": [
+    11,
+    3
+   ],
+   "sens": "bas",
+   "moyen": "escalier"
   }
  ]
 }

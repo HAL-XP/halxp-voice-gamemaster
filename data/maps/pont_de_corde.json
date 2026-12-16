@@ -152,7 +152,8 @@
      9
     ]
    ],
-   "note": "une seule pièce, deux paillasses, une porte côté pont ; on peut monter sur le toit (Athlétisme difficulté 10)"
+   "note": "une seule pièce, deux paillasses, une porte côté pont ; on peut monter sur le toit (Athlétisme difficulté 10)",
+   "interieur": "cabane_du_peage"
   },
   {
    "nom": "tas de bûches contre la cabane",
@@ -330,6 +331,26 @@
    ],
    "note": "une perche en travers du sentier, à la sortie du pont : la renverser ouvre le passage",
    "angle": 90
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte de la cabane du péage",
+   "en": "the toll hut door",
+   "cases": [
+    [
+     20,
+     9
+    ]
+   ],
+   "vers": "cabane_du_peage",
+   "arrivee": [
+    4,
+    8
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "la cabane du péage"
   }
  ]
 }

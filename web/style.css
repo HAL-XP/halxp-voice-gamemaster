@@ -467,6 +467,12 @@ body.playing #voice, body.playing #thinking { bottom: 180px; }
 .attack-row .act { border-top: 0; }
 .attack-row .dmg { background: none; color: var(--fog); font-size: .9rem; padding: 4px 0 4px 10px; white-space: nowrap; }
 .attack-row .dmg:hover { color: var(--lamp); }
+.attack-row .dmg.wait-gm { font-style: italic; font-size: .8rem; }          /* the GM has not said « touché » yet (DND-pbq) */
+.attack-row .riders { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 4px; padding: 0 0 6px; }          /* Sneak Attack, Divine Strike... chosen before the damage (DND-gxd) */
+.attack-row .rider { font-size: .75rem; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); background: none; color: var(--fog); }
+.attack-row .rider.on { border-color: var(--lamp); color: var(--lamp); }
+.attack-row .rider:disabled { opacity: .45; }
+#levelup .class-picks .lane h4 { margin: 0; }
 
 /* The GM asked for a roll: the player's screen offers the right die */
 #ask { display: flex; gap: 12px; align-items: center; justify-content: center; flex-wrap: wrap; }
@@ -897,6 +903,15 @@ body.figs #tokens .token.mine .face, body.figs #tokens .token.target .face { opa
 #act-dock .confirm-no { background: none; color: var(--fog); padding: 10px 12px; }
 #act-dock .confirm-no:hover { background: var(--raise); color: var(--bone); }
 @keyframes dock-in { from { opacity: 0; transform: translateY(8px); } }
+/* Two readings of an unclear sentence (DND-8dp): over the map like the attack's confirmation, a little higher, two equal buttons. */
+#confirm-dock { position: fixed; left: 50%; bottom: calc(var(--talk, 150px) + 130px + var(--tabs, 0px)); transform: translateX(-50%); z-index: 31; width: max-content; max-width: min(720px, 96vw); }
+#confirm-dock .confirm { display: grid; gap: 8px; padding: 12px 14px; border-radius: 16px; background: rgba(9, 17, 21, .96);
+  box-shadow: 0 0 0 1.5px rgba(242, 181, 68, .75), 0 10px 34px rgba(0, 0, 0, .65); animation: dock-in .18s ease-out; }
+#confirm-dock .confirm-what { display: grid; gap: 1px; }
+#confirm-dock .confirm-what b { font-size: 1.15rem; }
+#confirm-dock .confirm-row { display: flex; flex-wrap: wrap; gap: 8px; }
+#confirm-dock .confirm-go { flex: 1 1 240px; background: var(--lamp); color: #1a1408; padding: 12px 18px; border-radius: 12px; font-size: 1.05rem; font-weight: 700; line-height: 1.25; text-align: left; }
+#confirm-dock .confirm-go:hover { background: #ffc85c; }
 body.docked #voice:not(.top) { bottom: calc(var(--talk, 150px) + 152px + var(--tabs, 0px)) !important; }
 @media (max-width: 700px) { #act-dock .confirm { flex-direction: column; align-items: stretch; text-align: center; gap: 8px; padding: 10px 12px; } #act-dock .confirm-row { justify-content: center; } }
 
@@ -1123,6 +1138,10 @@ body:has(#aim:not([hidden])) #voice:not(.top) { bottom: calc(var(--talk, 150px) 
 #world-side ul { margin: 4px 0 0; padding-left: 18px; }
 .world-place { padding: 12px 14px; border-radius: 10px; background: var(--raise); border-left: 3px solid var(--lamp); margin-bottom: 8px; }
 .world-place h3 { font-size: 1.3rem; }
+.world-plan { margin-top: 8px; }
+.world-go { margin-top: 6px; width: 100%; padding: 10px 12px; border-radius: 8px; border: 0; background: var(--lamp); color: #1b1408; font-weight: 700; font-size: 1rem; cursor: pointer; }
+.world-go:disabled { opacity: .5; cursor: default; }
+.world-go:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .world-card { text-align: left; display: grid; gap: 3px; padding: 10px 12px; background: #e9dfc6; color: #2a2318; border-radius: 3px 10px 4px 9px; box-shadow: 0 2px 0 #b9ab8a; }
 .world-card:hover:not(:disabled) { background: #f4ecd8; }
 .world-card b { font: 600 1.12rem/1.15 var(--tale); }
@@ -1133,6 +1152,20 @@ body.world-open #topbar { z-index: 19; }
 body.world-open #topbar #open-world { background: var(--bone); color: #17242a; font-weight: 800; }
 @media (max-width: 820px) { #world-body { grid-template-columns: 1fr; grid-template-rows: 1fr auto; } #world-side { border-left: 0; border-top: 1px solid var(--line); max-height: 34vh; } }
 @media (prefers-reduced-motion: reduce) { .world-party { transition: none; } }
+/* split up, join again (DND-e38): the other characters of the world, greyed; « Dans ce monde »; the notices */
+.world-other { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; pointer-events: auto; opacity: .7; filter: grayscale(1); }
+.world-other i { width: 14px; height: 14px; border-radius: 50%; background: #9aa3a6; border: 2px solid #17242a; box-shadow: 0 2px 6px rgba(0, 0, 0, .6); }
+.world-other.playing i { background: #c9c19a; }
+.world-other span { font-size: .72rem; color: #e8e2d0; text-shadow: 0 1px 2px #000, 0 0 4px #000; white-space: nowrap; margin-top: 2px; }
+.world-split { margin-top: .8rem; display: flex; flex-direction: column; gap: .4rem; }
+.world-roster ul.world-chars { list-style: none; padding: 0; margin: .3rem 0; display: flex; flex-direction: column; gap: .35rem; }
+.world-char { display: grid; grid-template-columns: 36px 1fr auto; grid-template-rows: auto auto; column-gap: .5rem; align-items: center; }
+.world-char img { grid-row: span 2; width: 36px; height: 36px; border-radius: 50%; object-fit: cover; }
+.world-char small { grid-column: 2; opacity: .8; }
+.world-char .world-bring { grid-row: 1 / span 2; grid-column: 3; }
+.world-notice { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 60; max-width: min(92vw, 30rem); background: #1d2a30; color: #eee;
+  border: 1px solid #4a5b62; border-radius: 10px; padding: .8rem 1rem; box-shadow: 0 10px 30px rgba(0, 0, 0, .6); display: flex; flex-direction: column; gap: .5rem; }
+.world-notice p { margin: 0; }
 
 /* ---- the other actions of a fight: a list that opens above the bar ---- */
 #turn-box { position: relative; }
@@ -1917,3 +1950,9 @@ body.atelier #sheet-list > p.muted.small:last-of-type { display: none; }        
 .create-own { display: grid; gap: 8px; padding: 12px; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--lamp); margin-bottom: 10px; }
 .create-own textarea, .create-own input { font: inherit; padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--deep); color: var(--bone); }
 .create-own .row { display: flex; gap: 10px; align-items: center; }
+/* Dice the table does not expect now (DND-efo): greyed, still tappable to say why (a test then tells the GM « Je tente… ») */
+button.closed, .act.closed, #tray .die.closed { opacity: .42; filter: grayscale(.85); cursor: help; }
+button.closed:hover, #tray .die.closed:hover { color: inherit; }
+.try-wish { background: none; color: var(--lamp); padding: 4px 12px; border: 1px dashed var(--lamp); border-radius: 99px; font-weight: 700; }
+.sheet .try-wish, #sheet .try-wish { width: 100%; margin: 6px 0 2px; }
+#ask .dice-locked { display: block; }

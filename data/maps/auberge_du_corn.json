@@ -1,0 +1,926 @@
+{
+ "cols": 24,
+ "rows": 16,
+ "image": "map_auberge_du_corn.jpg",
+ "sombre": true,
+ "arrivee": "porte de l'auberge",
+ "description": "L'auberge du Corn, à Haut-Corn, vue de haut sans son toit, la nuit, la veille de la fête, à la lueur des feux : une auberge basse de pierre grise. À l'ouest, la salle commune, un vieux plancher de pin, la grosse cheminée de pierre dans le mur de l'ouest et ses bûches, un comptoir de bois en équerre au nord devant les tonnelets, une longue table et ses bancs garnis de sapin et de rubans rouges, deux tables rondes, et le long du mur du sud, de part et d'autre de la porte, les paillasses où dorment les muletiers ; au nord-ouest, la trappe de planches de la petite cave. Au nord-est, la cuisine dallée, son âtre en biais dans l'angle, les meules de fromage des Bergeries hautes sur l'étagère, une table, une marmite ; une étagère basse la sépare du couloir. Au sud-est, trois alcôves fermées de cloisons de planches et ouvertes sur le couloir : le grand lit rouge, le lit bleu, et deux lits côte à côte. Au sud, la porte, et dehors la neige. L'aubergiste est Youenn, un grand muletier à la retraite qui parle peu et sert chaud. Au bout du couloir, à l'est, un passage sombre : le couloir des chambres, et l'escalier qui monte à l'étage, cinq chambres et sept lits de plus.",
+ "zones": {
+  "porte de l'auberge": [
+   7,
+   12
+  ],
+  "neige devant l'auberge": [
+   7,
+   14
+  ],
+  "salle commune": [
+   6,
+   9
+  ],
+  "cheminée": [
+   4,
+   6
+  ],
+  "derrière le comptoir": [
+   8,
+   3
+  ],
+  "longue table": [
+   5,
+   7
+  ],
+  "paillasses des muletiers": [
+   7,
+   11
+  ],
+  "cuisine": [
+   15,
+   3
+  ],
+  "âtre de la cuisine": [
+   19,
+   3
+  ],
+  "couloir": [
+   17,
+   7
+  ],
+  "chambre rouge": [
+   14,
+   9
+  ],
+  "chambre bleue": [
+   17,
+   9
+  ],
+  "chambre des deux lits": [
+   20,
+   9
+  ]
+ },
+ "grille": [
+  "########################",
+  "###.oo......############",
+  "###....o.oo.#oooooo.####",
+  "###....o....#o......o###",
+  "###o...ooooo#o..ooo..oo#",
+  "###o........#o.......oo#",
+  "###o..oooo..#ooooooooo##",
+  "###o..oooo............##",
+  "###o........#.........##",
+  "###.oo...ooo#o..#.#..o##",
+  "###ooo...ooo#oo.#o#ooo##",
+  "###oooo..ooo#oo.#o#ooo##",
+  "###.........#ooo#o#ooo##",
+  "#######..###############",
+  "........................",
+  "........................"
+ ],
+ "decor": [
+  {
+   "nom": "trappe de la cave, deux battants de planches",
+   "cases": [
+    [
+     4,
+     1,
+     5,
+     1
+    ]
+   ],
+   "note": "ouverte, elle donne sur l'escalier raide de la cave : les tonneaux, le râtelier à bouteilles et le cellier aux fromages"
+  },
+  {
+   "nom": "cheminée de la salle",
+   "cases": [
+    [
+     3,
+     5,
+     3,
+     7
+    ]
+   ],
+   "note": "un gros manteau de pierre, un feu de mélèze ; on s'y réchauffe en rentrant de la neige"
+  },
+  {
+   "nom": "bûches empilées",
+   "cases": [
+    [
+     3,
+     4,
+     3,
+     4
+    ],
+    [
+     3,
+     8,
+     3,
+     8
+    ]
+   ]
+  },
+  {
+   "nom": "comptoir de bois",
+   "cases": [
+    [
+     7,
+     2,
+     7,
+     4
+    ],
+    [
+     8,
+     4,
+     11,
+     4
+    ]
+   ],
+   "note": "en équerre ; on saute par-dessus, on s'abrite derrière"
+  },
+  {
+   "nom": "tonnelets de cidre et de bière",
+   "cases": [
+    [
+     9,
+     2,
+     10,
+     2
+    ]
+   ]
+  },
+  {
+   "nom": "longue table et ses bancs",
+   "cases": [
+    [
+     6,
+     6,
+     9,
+     7
+    ]
+   ],
+   "note": "garnie de branches de sapin et de rubans rouges pour la fête ; on monte dessus"
+  },
+  {
+   "nom": "tables rondes et tabourets",
+   "cases": [
+    [
+     4,
+     9,
+     5,
+     10
+    ],
+    [
+     9,
+     9,
+     10,
+     10
+    ]
+   ]
+  },
+  {
+   "nom": "paillasses des muletiers",
+   "cases": [
+    [
+     3,
+     10,
+     3,
+     11
+    ],
+    [
+     4,
+     11,
+     6,
+     11
+    ],
+    [
+     9,
+     11,
+     11,
+     11
+    ],
+    [
+     11,
+     9,
+     11,
+     10
+    ]
+   ],
+   "note": "de la paille et des couvertures de laine : les muletiers dorment ici, près du feu, pour un sou la nuit"
+  },
+  {
+   "nom": "meules de fromage et tonneaux de la cuisine",
+   "cases": [
+    [
+     13,
+     2,
+     18,
+     2
+    ]
+   ],
+   "note": "les tommes des Bergeries hautes, les tonneaux de lait caillé"
+  },
+  {
+   "nom": "buffet de la cuisine",
+   "cases": [
+    [
+     13,
+     3,
+     13,
+     5
+    ]
+   ]
+  },
+  {
+   "nom": "âtre de la cuisine",
+   "cases": [
+    [
+     19,
+     1,
+     22,
+     1
+    ],
+    [
+     20,
+     2,
+     22,
+     2
+    ],
+    [
+     20,
+     3,
+     22,
+     3
+    ]
+   ],
+   "note": "un feu sous une hotte de pierre en biais"
+  },
+  {
+   "nom": "table de la cuisine",
+   "cases": [
+    [
+     16,
+     4,
+     18,
+     4
+    ]
+   ]
+  },
+  {
+   "nom": "marmite et râtelier aux louches",
+   "cases": [
+    [
+     21,
+     4,
+     22,
+     5
+    ]
+   ]
+  },
+  {
+   "nom": "étagère basse entre la cuisine et le couloir",
+   "cases": [
+    [
+     13,
+     6,
+     21,
+     6
+    ]
+   ],
+   "note": "à hauteur de hanche : on l'enjambe (terrain difficile) ; c'est par là qu'on passe les plats"
+  },
+  {
+   "nom": "caisse de la chambre rouge",
+   "cases": [
+    [
+     13,
+     9,
+     13,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "lits des alcôves",
+   "cases": [
+    [
+     13,
+     10,
+     14,
+     12
+    ],
+    [
+     17,
+     10,
+     17,
+     12
+    ],
+    [
+     19,
+     10,
+     21,
+     12
+    ]
+   ],
+   "note": "le grand lit rouge, le lit bleu et deux lits côte à côte : on y dort pour le repos long"
+  },
+  {
+   "nom": "coffre de la chambre rouge",
+   "cases": [
+    [
+     15,
+     12,
+     15,
+     12
+    ]
+   ]
+  },
+  {
+   "nom": "petit buffet de l'alcôve du fond",
+   "cases": [
+    [
+     21,
+     9,
+     21,
+     9
+    ]
+   ]
+  },
+  {
+   "nom": "cloisons de planches des alcôves",
+   "cases": [
+    [
+     16,
+     9,
+     16,
+     12
+    ],
+    [
+     18,
+     9,
+     18,
+     12
+    ]
+   ],
+   "note": "des planches épaisses ; une poutre court au-dessus de l'entrée des alcôves, sans porte"
+  },
+  {
+   "nom": "murs de pierre grise",
+   "cases": [
+    [
+     0,
+     0,
+     23,
+     0
+    ],
+    [
+     0,
+     1,
+     2,
+     1
+    ],
+    [
+     12,
+     1,
+     23,
+     1
+    ],
+    [
+     0,
+     2,
+     2,
+     2
+    ],
+    [
+     12,
+     2,
+     12,
+     2
+    ],
+    [
+     20,
+     2,
+     23,
+     2
+    ],
+    [
+     0,
+     3,
+     2,
+     3
+    ],
+    [
+     12,
+     3,
+     12,
+     3
+    ],
+    [
+     21,
+     3,
+     23,
+     3
+    ],
+    [
+     0,
+     4,
+     2,
+     4
+    ],
+    [
+     12,
+     4,
+     12,
+     4
+    ],
+    [
+     23,
+     4,
+     23,
+     4
+    ],
+    [
+     0,
+     5,
+     2,
+     5
+    ],
+    [
+     12,
+     5,
+     12,
+     5
+    ],
+    [
+     23,
+     5,
+     23,
+     5
+    ],
+    [
+     0,
+     6,
+     2,
+     6
+    ],
+    [
+     12,
+     6,
+     12,
+     6
+    ],
+    [
+     22,
+     6,
+     23,
+     6
+    ],
+    [
+     0,
+     7,
+     2,
+     7
+    ],
+    [
+     22,
+     7,
+     23,
+     7
+    ],
+    [
+     0,
+     8,
+     2,
+     8
+    ],
+    [
+     12,
+     8,
+     12,
+     8
+    ],
+    [
+     22,
+     8,
+     23,
+     8
+    ],
+    [
+     0,
+     9,
+     2,
+     9
+    ],
+    [
+     12,
+     9,
+     12,
+     9
+    ],
+    [
+     16,
+     9,
+     16,
+     9
+    ],
+    [
+     18,
+     9,
+     18,
+     9
+    ],
+    [
+     22,
+     9,
+     23,
+     9
+    ],
+    [
+     0,
+     10,
+     2,
+     10
+    ],
+    [
+     12,
+     10,
+     12,
+     10
+    ],
+    [
+     16,
+     10,
+     16,
+     10
+    ],
+    [
+     18,
+     10,
+     18,
+     10
+    ],
+    [
+     22,
+     10,
+     23,
+     10
+    ],
+    [
+     0,
+     11,
+     2,
+     11
+    ],
+    [
+     12,
+     11,
+     12,
+     11
+    ],
+    [
+     16,
+     11,
+     16,
+     11
+    ],
+    [
+     18,
+     11,
+     18,
+     11
+    ],
+    [
+     22,
+     11,
+     23,
+     11
+    ],
+    [
+     0,
+     12,
+     2,
+     12
+    ],
+    [
+     12,
+     12,
+     12,
+     12
+    ],
+    [
+     16,
+     12,
+     16,
+     12
+    ],
+    [
+     18,
+     12,
+     18,
+     12
+    ],
+    [
+     22,
+     12,
+     23,
+     12
+    ],
+    [
+     0,
+     13,
+     6,
+     13
+    ],
+    [
+     9,
+     13,
+     23,
+     13
+    ]
+   ],
+   "note": "de la pierre grise et du mortier, une cloison de planches entre la salle et la cuisine ; sans toit sur l'image"
+  }
+ ],
+ "objets": [
+  {
+   "nom": "porte de l'auberge",
+   "genre": "porte",
+   "case": [
+    7,
+    13
+   ],
+   "etat": "ouverte",
+   "taille": [
+    2,
+    1
+   ],
+   "note": "une porte de mélèze ; Youenn la ferme à la barre quand tout le monde dort"
+  },
+  {
+   "nom": "feu de la cheminée",
+   "genre": "feu",
+   "case": [
+    3,
+    6
+   ],
+   "note": "un feu de mélèze : il éclaire toute la salle",
+   "peint": true
+  },
+  {
+   "nom": "feu de l'âtre",
+   "genre": "feu",
+   "case": [
+    20,
+    3
+   ],
+   "note": "la soupe d'orge du soir y mijote",
+   "peint": true
+  },
+  {
+   "nom": "lit rouge",
+   "genre": "lit",
+   "case": [
+    13,
+    10
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "note": "le meilleur lit de l'auberge : deux pièces d'argent la nuit",
+   "peint": true
+  },
+  {
+   "nom": "lit bleu",
+   "genre": "lit",
+   "case": [
+    17,
+    10
+   ],
+   "taille": [
+    1,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lit vert",
+   "genre": "lit",
+   "case": [
+    19,
+    10
+   ],
+   "taille": [
+    1,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "lit du fond",
+   "genre": "lit",
+   "case": [
+    20,
+    10
+   ],
+   "taille": [
+    2,
+    3
+   ],
+   "peint": true
+  },
+  {
+   "nom": "coffre de la chambre rouge",
+   "genre": "coffre",
+   "case": [
+    15,
+    12
+   ],
+   "note": "vide, la clé sur la serrure : pour les affaires du voyageur",
+   "peint": true
+  },
+  {
+   "nom": "longue table",
+   "genre": "table",
+   "case": [
+    6,
+    6
+   ],
+   "taille": [
+    4,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table ronde de l'ouest",
+   "genre": "table ronde",
+   "case": [
+    4,
+    9
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "table ronde de l'est",
+   "genre": "table ronde",
+   "case": [
+    9,
+    9
+   ],
+   "taille": [
+    2,
+    2
+   ],
+   "peint": true
+  },
+  {
+   "nom": "paillasses des muletiers",
+   "genre": "paillasse",
+   "case": [
+    4,
+    11
+   ],
+   "taille": [
+    3,
+    1
+   ],
+   "note": "trois muletiers y ronflent ; l'un d'eux dort sur sa bourse",
+   "peint": true
+  },
+  {
+   "nom": "paillasses du coin",
+   "genre": "paillasse",
+   "case": [
+    9,
+    11
+   ],
+   "taille": [
+    3,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "tonnelets du comptoir",
+   "genre": "tonneau",
+   "case": [
+    9,
+    2
+   ],
+   "taille": [
+    2,
+    1
+   ],
+   "note": "cidre de pomme sauvage et bière noire du col",
+   "peint": true
+  },
+  {
+   "nom": "meules de fromage",
+   "genre": "étagères",
+   "case": [
+    15,
+    2
+   ],
+   "taille": [
+    3,
+    1
+   ],
+   "note": "des tommes des Bergeries hautes : Youenn en vend une pour cinq pièces d'argent",
+   "peint": true
+  },
+  {
+   "nom": "table de la cuisine",
+   "genre": "table",
+   "case": [
+    16,
+    4
+   ],
+   "taille": [
+    3,
+    1
+   ],
+   "peint": true
+  },
+  {
+   "nom": "caisse de la recette",
+   "genre": "coffre",
+   "case": [
+    8,
+    2
+   ],
+   "etat": "verrouillé",
+   "note": "sous le comptoir : la recette de la veille de fête, une quarantaine de pièces d'argent ; Youenn a la clé à son cou"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "porte de l'auberge",
+   "en": "the inn door",
+   "cases": [
+    [
+     7,
+     13
+    ],
+    [
+     8,
+     13
+    ]
+   ],
+   "vers": "haut_corn",
+   "sens": "sortir",
+   "moyen": "porte",
+   "arrivee": [
+    16,
+    10
+   ],
+   "arrivee_sol": [
+    13,
+    11
+   ]
+  },
+  {
+   "nom": "couloir des chambres",
+   "en": "the passage to the rooms upstairs",
+   "cases": [
+    [
+     21,
+     7
+    ]
+   ],
+   "vers": "chambres_d_auberge",
+   "arrivee": [
+    18,
+    10
+   ],
+   "sens": "haut",
+   "moyen": "escalier",
+   "dans": "l'étage de l'auberge du Corn"
+  },
+  {
+   "nom": "trappe de la cave",
+   "en": "the cellar trapdoor",
+   "cases": [
+    [
+     4,
+     1
+    ],
+    [
+     5,
+     1
+    ]
+   ],
+   "vers": "cave_et_cellier",
+   "arrivee": [
+    2,
+    6
+   ],
+   "sens": "bas",
+   "moyen": "trappe",
+   "dans": "la cave de l'auberge du Corn"
+  }
+ ]
+}

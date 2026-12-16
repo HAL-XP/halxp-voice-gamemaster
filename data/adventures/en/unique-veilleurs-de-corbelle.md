@@ -28,11 +28,11 @@ The crime is the **grandfather's**. The present Baron Hugues de Griffemont is ac
 
 ## Places (identifiers for `lieu`)
 
-`donjon_de_corbelle`, `chapelle_froide`, `crypte_de_corbelle`
+`donjon_de_corbelle`, `chapelle_de_corbelle`, `crypte_de_corbelle`
 
 The `donjon_de_corbelle` serves for the bailey and for the great keep (scenes 1 and 3); the crypt trapdoor, top right of the great keep, goes down to the `crypte_de_corbelle` (scene 4).
 
-The `chapelle_froide` is here the Smith's chapel of Corbelle, behind the small arched door to the north of the bailey: many old chapels of the east belonged to the Smith. The statue lost its head on the Night of the Ravens, to the hammer of one of the king's soldiers. The carved hearth to the east burns with a blue flame that gives no heat: the fire of the dead. Do not say the map's name. At the start of scene 2, write `[CARTE] {"objets": [{"nom": "couchage de Pipette", "retire": true}, {"nom": "couchage des petits", "retire": true}, {"nom": "couchage du fond", "retire": true}, {"nom": "table de Cendrin", "retire": true}, {"nom": "lampe de l'autel", "etat": "éteint"}]}`: no one has slept here in eighty years, and the altar flame is dead.
+The `chapelle_de_corbelle` is the Smith's chapel of Corbelle, roofless since the fire, behind the small arched door of the bailey: many old chapels of the east belonged to the Smith. The statue lost its head on the Night of the Ravens, to the hammer of one of the king's soldiers; the head still lies on the ground beside it. The carved hearth to the east burns with a blue flame that gives no heat: the fire of the dead. The altar lamp is out: no one has prayed here in eighty years.
 
 ## Scene 1 — Corbelle, from dusk to midnight (40 minutes, atmosphere, trickery or fight)
 
@@ -61,7 +61,7 @@ Omen (if the table plays with the Dormants): as the garrison rises, the stone of
 
 ## Scene 2 — The Smith's chapel (25 minutes, clues, possible fight)
 
-Place `chapelle_froide`, ambiance `chapelle_froide`, music `mystere`.
+Place `chapelle_de_corbelle`, ambiance `chapelle_froide`, music `mystere`.
 
 Behind the small arched north door (`porte_grince`), a great hall of grey stone, roofless, under the moon. At the back, a great broken stained-glass window, and before it the statue of the Smith, headless, both hands open: the stone head lies on the floor beside it. In the middle, the anvil-shaped altar, and on it a small copper lamp, out. To the east, on a carved hearth, burns a blue flame that gives no heat. Overturned benches, stones. It is cold, colder than outside.
 
