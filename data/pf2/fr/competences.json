@@ -1,70 +1,70 @@
 {
  "Acrobatics": {
   "nom": "Acrobatie",
-  "texte": "Équilibre, souplesse et agilité : Garder l'équilibre, Passer en roulant à travers un ennemi, Manœuvrer en vol, Se faufiler, Se rattraper en tombant."
+  "texte": "L'Acrobatie mesure votre aptitude à accomplir des tâches qui exigent coordination et grâce. Quand vous utilisez l'action de base S'échapper, vous pouvez utiliser votre modificateur d'Acrobatie au lieu de votre modificateur d'attaque à mains nues. Vous pouvez aussi l'utiliser pour les actions de base Ralentir sa chute et Se rattraper au lieu des Réflexes."
  },
  "Arcana": {
   "nom": "Arcanes",
-  "texte": "Savoir sur la magie arcanique, les créatures artificielles et les autres plans : Se souvenir, Identifier la magie arcanique, Apprendre un sort arcanique."
+  "texte": "Arcanes mesure l'étendue de vos connaissances sur la magie arcanique et les créatures arcaniques."
  },
  "Athletics": {
   "nom": "Athlétisme",
-  "texte": "Force physique : Escalader, Nager, Sauter en hauteur ou en longueur, Ouvrir de force, et les manœuvres de combat (Saisir, Pousser, Croc-en-jambe, Désarmer, Repositionner)."
+  "texte": "L'Athlétisme vous permet d'accomplir des prouesses physiques. La plupart des actions d'Athlétisme vous permettent de vous déplacer dans l'environnement (Escalader, Sauter en hauteur, Sauter en longueur, Nager) ou de contrôler les mouvements de votre adversaire en combat (Saisir, Repositionner, Pousser, Croc-en-jambe et Désarmer). S'échapper : quand vous utilisez l'action de base S'échapper, vous pouvez utiliser votre modificateur d'Athlétisme au lieu de votre modificateur d'attaque à mains nues."
  },
  "Crafting": {
   "nom": "Artisanat",
-  "texte": "Fabriquer et Réparer des objets, Identifier un objet alchimique ; savoir sur les objets, les mécanismes et les créatures artificielles."
+  "texte": "Vous pouvez utiliser cette compétence pour fabriquer et réparer des objets."
  },
  "Deception": {
   "nom": "Supercherie",
-  "texte": "Tromper : Mentir, Feinter en combat, Faire diversion, Usurper une identité."
+  "texte": "Vous pouvez tromper et induire les autres en erreur grâce aux déguisements, aux mensonges et à d'autres formes de subterfuge. La Supercherie a souvent un revers si vous êtes démasqué, et mieux vaut souvent avoir quitté la ville quand cela arrive."
  },
  "Diplomacy": {
   "nom": "Diplomatie",
-  "texte": "Convaincre et charmer : Faire bonne impression, Demander un service, Recueillir des informations."
+  "texte": "Vous influencez les autres par la négociation et la flatterie, ou obtenez des informations grâce à des conversations amicales."
  },
  "Intimidation": {
   "nom": "Intimidation",
-  "texte": "Faire peur : Démoraliser un ennemi en combat, Contraindre quelqu'un hors combat."
+  "texte": "Vous pliez les autres à votre volonté par la menace. Contrairement à la Supercherie ou à la Diplomatie, l'Intimidation est généralement un instrument brutal qui laisse peu de place à la nuance ou au tact."
  },
  "Lore": {
   "nom": "Connaissance",
-  "texte": "Savoir pointu sur un seul sujet (une ville, un métier, une guerre...) ; chaque Connaissance est une compétence à part. Sert surtout à Se souvenir et à gagner sa vie."
+  "texte": "Vous détenez des informations spécialisées sur un sujet précis. Connaissance comprend de nombreuses sous-catégories. Vous pouvez avoir Connaissance militaire, Connaissance de la navigation, Connaissance des vampires ou toute autre sous-catégorie similaire de la compétence. Chaque sous-catégorie compte comme une compétence à part entière : par exemple, appliquer une augmentation de compétence à Connaissance des plans n'augmenterait pas votre maîtrise de Connaissance de la navigation. La plupart des historiques vous rendent qualifié dans une sous-catégorie précise de la compétence Connaissance. Le MJ détermine quelles autres sous-catégories il autorise comme compétences de Connaissance, mais ces catégories sont toujours moins larges que n'importe quelle autre compétence permettant de Se souvenir, et elles ne doivent jamais pouvoir remplacer l'action Se souvenir d'une autre compétence. Par exemple, vous ne pourriez pas choisir Connaissance de la magie pour vous rappeler toute l'étendue des connaissances sur la magie couvertes par Arcanes, Nature, Occultisme et Religion, ni choisir Connaissance de l'aventure pour obtenir toutes les informations dont un aventurier a besoin, ni choisir Connaissance des plans pour obtenir toutes les informations réparties entre diverses compétences et sous-catégories comme Connaissance du paradis. Si vous faites un test et que plusieurs sous-catégories de Connaissance pourraient s'appliquer, ou qu'une compétence autre que Connaissance pourrait s'appliquer, vous pouvez utiliser la compétence que vous préférez. S'il y a le moindre doute quant à savoir si une compétence de Connaissance s'applique à un sujet ou à une action précise, le MJ décide si elle peut être utilisée ou non. Même si vous êtes non qualifié en Connaissance, vous pouvez l'utiliser pour Se souvenir."
  },
  "Medicine": {
   "nom": "Médecine",
-  "texte": "Soigner : Prodiguer les premiers soins, Soigner les blessures, Soigner un empoisonnement ou une maladie ; savoir sur le corps et les maux."
+  "texte": "Vous pouvez panser les blessures et aider les gens à se remettre des maladies et des poisons. Soigner les blessures est particulièrement utile, car cela permet à votre groupe d'aventuriers de se soigner entre les combats. On peut le rendre plus efficace avec des dons de compétence comme Soins continus et Médecin de salle."
  },
  "Nature": {
   "nom": "Nature",
-  "texte": "Savoir sur les bêtes, les plantes, le climat et la magie primordiale : Se souvenir, Commander un animal, Identifier la magie primordiale."
+  "texte": "Vous connaissez le monde naturel, et vous commandez et dressez les animaux et les bêtes magiques."
  },
  "Occultism": {
   "nom": "Occultisme",
-  "texte": "Savoir sur l'étrange, les esprits, les mystères et la magie occulte : Se souvenir, Identifier la magie occulte."
+  "texte": "Vous en savez long sur les philosophies anciennes, le savoir ésotérique, le mysticisme obscur et les créatures surnaturelles."
  },
  "Performance": {
   "nom": "Représentation",
-  "texte": "Le spectacle (chant, danse, musique, comédie) : Se produire devant un public, gagner sa vie sur scène."
+  "texte": "Vous maîtrisez une forme de représentation, et vous utilisez vos talents pour impressionner une foule ou gagner votre vie."
  },
  "Religion": {
   "nom": "Religion",
-  "texte": "Savoir sur les dieux, les cultes, les plans divins et les morts-vivants : Se souvenir, Identifier la magie divine."
+  "texte": "Les secrets des divinités, des dogmes, de la foi et des royaumes des créatures divines, sublimes comme sinistres, vous sont ouverts. Vous comprenez aussi le fonctionnement de la magie, même si votre formation donne à ce savoir une orientation religieuse."
  },
  "Society": {
   "nom": "Société",
-  "texte": "Savoir sur les peuples, les villes, les lois et l'histoire : Se souvenir, Faire un faux, Subsister en ville, déchiffrer un écrit."
+  "texte": "Vous comprenez les gens et les systèmes qui font fonctionner la civilisation, et vous connaissez les événements historiques qui ont fait des sociétés ce qu'elles sont aujourd'hui. En outre, vous pouvez utiliser ce savoir pour vous y retrouver dans les rouages physiques, sociaux et économiques complexes des communautés."
  },
  "Stealth": {
   "nom": "Discrétion",
-  "texte": "Ne pas être vu ni entendu : Se cacher, Être furtif, Dissimuler un objet, Passer inaperçu en exploration."
+  "texte": "Vous savez éviter d'être repéré, ce qui vous permet de passer inaperçu devant vos ennemis, de vous cacher ou de dissimuler un objet."
  },
  "Survival": {
   "nom": "Survie",
-  "texte": "La vie sauvage : S'orienter, Pister, Effacer ses traces, Subsister dans la nature."
+  "texte": "Vous savez vivre dans la nature sauvage, chercher de la nourriture et construire un abri, et avec de l'entraînement, vous découvrez les secrets du pistage et de l'art de masquer votre piste."
  },
  "Thievery": {
   "nom": "Larcin",
-  "texte": "Mains agiles : Escamoter, Subtiliser, Crocheter une serrure, Désamorcer un dispositif."
+  "texte": "Vous êtes formé à un ensemble particulier de talents prisés des voleurs et des malfrats."
  }
 }

@@ -114,3 +114,9 @@ before any commercial use.
 | music | triste_epic2 |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |
 | music | triste_epic3 |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |
 | music | victoire | NC | Generated with MusicGen stereo large (Meta; weights CC-BY-NC 4.0: NON-COMMERCIAL use only) |
+| music | route |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |
+| music | route_nuit_v2 |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |
+| music | route_v2 |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |
+| music | route_v3 |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |
+| music | route_nuit |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |
+| music | route_nuit_v2 |  | Generated with ACE-Step v1.5 XL SFT (weights MIT licence: free use incl. commercial) |

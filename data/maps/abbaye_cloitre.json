@@ -274,7 +274,8 @@
      15
     ]
    ],
-   "note": "frère Malo y accueille les voyageurs"
+   "note": "frère Malo y accueille les voyageurs",
+   "sans_interieur": "aucun"
   },
   {
    "nom": "gros murs gris de l'abbaye",
@@ -612,6 +613,28 @@
    ],
    "peint": true,
    "note": "peint sur la carte"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "escalier de la crypte",
+   "en": "the crypt stair",
+   "cases": [
+    [
+     11,
+     1,
+     12,
+     1
+    ]
+   ],
+   "vers": "crypte_cloche",
+   "arrivee": [
+    12,
+    2
+   ],
+   "sens": "bas",
+   "moyen": "escalier",
+   "dans": "la crypte de la Cloche Noyée"
   }
  ]
 }

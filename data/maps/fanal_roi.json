@@ -232,5 +232,26 @@
    "peint": true,
    "note": "peint sur la carte"
   }
+ ],
+ "liens": [
+  {
+   "nom": "escalier des gardiens",
+   "en": "the guardians' stair",
+   "cases": [
+    [
+     11,
+     2,
+     12,
+     2
+    ]
+   ],
+   "vers": "quai_des_fanaux",
+   "arrivee": [
+    11,
+    14
+   ],
+   "sens": "bas",
+   "moyen": "escalier"
+  }
  ]
 }

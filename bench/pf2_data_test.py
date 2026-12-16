@@ -3,7 +3,7 @@
 - the numbers read from the books' data are right on known entries (Goblin Warrior, dwarf, fighter, Demoralize, longsword...);
 - every entry has its French name and text, and no English prose (the English name stays in "en", the rules words in *_en fields
   are for the build only);
-- no French text is the books' text: when runtime/pf2/raw is here (the family's copy), no run of 8 words is shared with the English.
+- the French is the project's translation of the books' English rules text (data/pf2/en/, ORC License; DND-kotf), never English left as it is.
   --partial: report the entries still without French instead of failing on them (while the French layer is being written).
 Usage: python bench/pf2_data_test.py [--partial] [file ...]"""
 import json
@@ -13,7 +13,6 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "pf2"
-RAW = ROOT / "runtime" / "pf2" / "raw"
 FILES = ["ascendances", "historiques", "classes", "dons", "competences", "actions", "etats", "sorts", "creatures", "equipement"]
 args = [a for a in sys.argv[1:] if not a.startswith("--")]
 PARTIAL = "--partial" in sys.argv
@@ -51,7 +50,7 @@ check("cantrips are rank 0", all(s["rang"] == 0 for s in data["sorts"].values() 
 ls = data["equipement"]["Longsword"]
 check("longsword: martial, 1d8, 1 po", ls["categorie"] == "martial" and ls["degats"]["de"] == "1d8" and ls["prix"]["po"] == 1)
 check("17 skills with their attribute", len(data["competences"]) == 17 and data["competences"]["Athletics"]["carac"] == "FOR")
-check("the slice's sizes", len(data["ascendances"]) == 7 and len(data["classes"]) == 4 and len(data["etats"]) >= 40 and len(data["sorts"]) >= 120
+check("the slice's sizes", len(data["ascendances"]) == 7 and len(data["classes"]) == 8 and len(data["etats"]) >= 40 and len(data["sorts"]) >= 120
       and len(data["creatures"]) >= 80 and len(data["dons"]) >= 150, {k: len(v) for k, v in data.items()})
 
 # ---- the French ----
@@ -75,41 +74,23 @@ def texts(e, path=""):
                     yield f"{path}{k}[{i}]", x
 
 
-def words(t):
-    return re.findall(r"[a-zà-ÿ0-9']+", t.lower())
-
-
-raw = {}
-if RAW.exists():
-    for kind in ("ancestry", "heritage", "background", "class", "feat", "skill", "action", "condition", "spell", "creature", "weapon", "armor", "shield", "equipment"):
-        p = RAW / f"{kind}.json"
-        if p.exists():
-            for r in json.loads(p.read_text(encoding="utf-8")):
-                raw[r["name"]] = r.get("text") or ""
 
 for file in args or FILES:
     entries = list(data[file].values())
     entries += [h for e in entries for h in e.get("heritages", [])]
     missing = [e["en"] for e in entries if e.get("a_traduire") or not e.get("nom")]
-    english, copied = [], []
+    english = []
     for e in entries:
         if e.get("a_traduire"):
             continue
         for path, t in texts(e):
             if len(ENGLISH.findall(t)) >= 2:
                 english.append(f"{e['en']}.{path}: {t[:60]}")
-            src = words(raw.get(e["en"], ""))
-            if len(src) >= 8:
-                grams = {" ".join(src[i:i + 8]) for i in range(len(src) - 7)}
-                w = words(t)
-                if any(" ".join(w[i:i + 8]) in grams for i in range(len(w) - 7)):
-                    copied.append(f"{e['en']}.{path}")
     if PARTIAL:
         print(f"INFO {file}: {len(entries) - len(missing)}/{len(entries)} in French")
     else:
         check(f"{file}: every entry in French", not missing, f"{len(missing)} without: {missing[:5]}")
     check(f"{file}: no English prose", not english, "; ".join(english[:3]))
-    check(f"{file}: nothing copied from the books (8 words in a row)", not copied, "; ".join(copied[:3]))
 
 # ---- the shared vocabulary: every rules word a screen will show has its French name ----
 glossary = json.loads((DATA / "fr" / "glossaire.json").read_text(encoding="utf-8")) if (DATA / "fr" / "glossaire.json").exists() else {}

@@ -111,7 +111,8 @@
      14
     ]
    ],
-   "note": "la ville au clair de lune, très bas ; une vitre à charnière"
+   "note": "la ville au clair de lune, très bas ; une vitre à charnière",
+   "sans_interieur": "ici"
   },
   {
    "nom": "les deux grandes aiguilles, au-dessus du vide",
@@ -188,6 +189,27 @@
    ],
    "note": "bloque le balancier (et arrête l'horloge : tout le Carillon le remarque)",
    "echelle": 0.8
+  }
+ ],
+ "liens": [
+  {
+   "nom": "escalier en colimaçon",
+   "en": "the spiral stair",
+   "cases": [
+    [
+     1,
+     11,
+     4,
+     14
+    ]
+   ],
+   "vers": "atelier_horloger",
+   "arrivee": [
+    18,
+    0
+   ],
+   "sens": "bas",
+   "moyen": "escalier"
   }
  ]
 }

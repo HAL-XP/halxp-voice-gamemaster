@@ -6,26 +6,86 @@
    "Reactive Strike": {
     "nom": "Reactive Strike",
     "niveau": 1,
-    "texte": "Gain the Reactive Strike reaction: when a creature within your reach uses a manipulate or move action, makes a ranged attack, or leaves a square during a move action, make a melee Strike against it, without multiple attack penalty and without counting toward it; on a critical hit against a manipulate action, that action is disrupted."
+    "texte": "Ever watchful for weaknesses, you can quickly attack foes that leave an opening in their defenses. You gain the Reactive Strike reaction. Reactive Strike [reaction] Trigger: A creature within your reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using. You lash out at a foe that leaves an opening. Make a melee Strike against the triggering creature. If your attack is a critical hit and the trigger was a manipulate action, you disrupt that action. This Strike doesn't count toward your multiple attack penalty, and your multiple attack penalty doesn't apply to this Strike."
    },
    "Shield Block": {
     "nom": "Shield Block",
     "niveau": 1,
-    "texte": "Gain the Shield Block general feat: as a reaction, when you take damage with your shield raised, the shield absorbs an amount equal to its Hardness; the rest is split between you and the shield, which can break."
+    "texte": "You gain the Shield Block general feat, a reaction that lets you reduce damage with your shield. Shield Block [reaction] Trigger: While you have your shield raised, you would take physical damage (bludgeoning, piercing, or slashing) from an attack. You snap your shield in place to ward off a blow. Your shield prevents you from taking an amount of damage up to the shield's Hardness. You and the shield each take any remaining damage, possibly breaking or destroying the shield."
    },
    "Bravery": {
     "nom": "Bravery",
     "niveau": 3,
-    "texte": "Will becomes expert; a success on a Will save against a fear effect becomes a critical success, and each time you become frightened, the value is reduced by 1."
+    "texte": "Having faced countless foes and the chaos of battle, you have learned how to stand strong in the face of fear. Your proficiency rank for Will saves increases to expert. When you roll a success at a Will save against a fear effect, you get a critical success instead. In addition, anytime you gain the frightened condition, reduce its value by 1."
    },
    "fighter weapon mastery": {
     "nom": "Fighter Weapon Mastery",
     "niveau": 5,
-    "texte": "Choose one weapon group: master with the simple and martial weapons and unarmed attacks of that group, expert with its advanced weapons, and access to the critical specialization effects of all weapons you have mastery with."
+    "texte": "Hours spent training with your preferred weapons, learning and developing new combat techniques, have made you particularly effective with your weapons of choice. Choose one weapon group. Your proficiency rank increases to master with the simple weapons, martial weapons, and unarmed attacks in that group, and to expert with the advanced weapons in that group. You gain access to the critical specialization effects of all weapons and unarmed attacks for which you have master proficiency."
+   },
+   "Battlefield surveyor": {
+    "nom": "Battlefield Surveyor",
+    "niveau": 7,
+    "texte": "Whether taking stock of an enemy army or simply standing guard, you excel at observing your foes. Your proficiency rank for Perception increases to master. In addition, you gain a +2 circumstance bonus to Perception checks for initiative, making you faster to react during combat."
+   },
+   "weapon specialization": {
+    "nom": "Weapon Specialization",
+    "niveau": 7,
+    "texte": "You've learned how to inflict greater injuries with the weapons you know best. You deal 2 additional damage with weapons and unarmed attacks in which you're an expert. This damage increases to 3 if you're a master, and 4 if you're legendary."
+   },
+   "battle hardened": {
+    "nom": "Battle Hardened",
+    "niveau": 9,
+    "texte": "Your experience in battle helps protect you against magic and toxins alike. Your proficiency rank for Fortitude saves increases to master. When you roll a success on a Fortitude save, you get a critical success instead."
+   },
+   "combat flexibility": {
+    "nom": "Combat Flexibility",
+    "niveau": 9,
+    "texte": "You can prepare your tactics to suit different situations. When you make your daily preparations, you gain one fighter feat of 8th level or lower that you meet the prerequisites for and don't already have. You can use that feat until your next daily preparations."
+   },
+   "Armor expertise": {
+    "nom": "Armor Expertise",
+    "niveau": 11,
+    "texte": "You have spent so much time in armor that you know how to make the most of its protection. Your proficiency ranks for light, medium, and heavy armor, as well as for unarmored defense, increase to expert. You gain the armor specialization effects of medium and heavy armor."
+   },
+   "fighter expertise": {
+    "nom": "Fighter Expertise",
+    "niveau": 11,
+    "texte": "Your practiced techniques have made you even more formidable. Your proficiency rank for your fighter class DC increases to expert."
+   },
+   "weapon legend": {
+    "nom": "Weapon Legend",
+    "niveau": 13,
+    "texte": "You've learned fighting techniques that apply to all armaments, and you've developed unparalleled skill with your favorite weapons. Your proficiency ranks for simple weapons, martial weapons, and unarmed attacks increase to master. Your proficiency rank for advanced weapons increases to expert. You can select one weapon group and increase your proficiency ranks to legendary for all simple weapons, martial weapons, and unarmed attacks in that weapon group, and to master for all advanced weapons in that weapon group."
+   },
+   "greater weapon specialization": {
+    "nom": "Greater Weapon Specialization",
+    "niveau": 15,
+    "texte": "Your damage from weapon specialization increases to 4 with weapons and unarmed attacks in which you're an expert, 6 if you're a master, and 8 if you're legendary."
+   },
+   "improved flexibility": {
+    "nom": "Improved Flexibility",
+    "niveau": 15,
+    "texte": "Your extensive experience gives you even greater ability to adapt to each day's challenges. When you use combat flexibility, you can gain two fighter feats instead of one. While the first feat must still be 8th level or lower, the second feat can be up to 14th level, and you can use the first feat to meet the prerequisites of the second feat. You must meet all of the feats' prerequisites."
+   },
+   "tempered reflexes": {
+    "nom": "Tempered Reflexes",
+    "niveau": 15,
+    "texte": "Practiced reflexes let you find safety even in the face of cataclysmic explosions. Your proficiency rank for Reflex saves increases to master. When you roll a success on a Reflex save, you get a critical success instead."
+   },
+   "armor mastery": {
+    "nom": "Armor Mastery",
+    "niveau": 17,
+    "texte": "Your skill with armor improves further. Your proficiency ranks for light, medium, and heavy armor, as well as for unarmored defense, increase to master."
+   },
+   "versatile legend": {
+    "nom": "Versatile Legend",
+    "niveau": 19,
+    "texte": "You are nigh-unmatched with any weapon. Your proficiency ranks for simple weapons, martial weapons, and unarmed attacks increase to legendary, and your proficiency rank for advanced weapons increases to master. Your proficiency rank for your fighter class DC increases to master."
    }
   },
   "choix": {},
-  "maitrises": "Perception expert. Fortitude expert, Reflex expert, Will trained. Simple weapons, martial weapons and unarmed attacks: expert; advanced weapons: trained. All armor and unarmored defense: trained. Skills: Acrobatics or Athletics of your choice, plus a number of skills equal to 3 + your Intelligence modifier. Fighter class DC: trained. Key attribute: Strength or Dexterity; 10 Hit Points + Constitution per level."
+  "maitrises": "At 1st level, you gain the listed proficiency ranks in the following statistics. You are untrained in anything not listed unless you gain a better proficiency rank in some other way. Perception: Expert in Perception. Saving Throws: Expert in Fortitude; Expert in Reflex; Trained in Will. Skills: Trained in your choice of Acrobatics or Athletics; Trained in a number of additional skills equal to 3 plus your Intelligence modifier. Attacks: Expert in simple weapons; Expert in martial weapons; Trained in advanced weapons; Expert in unarmed attacks. Defenses: Trained in all armor; Trained in unarmored defense. Class DC: Trained in fighter class DC. Key Attribute: Strength or Dexterity. Hit Points: 10 plus your Constitution modifier."
  },
  "Cleric": {
   "nom": "Cleric",
@@ -34,65 +94,110 @@
    "deity": {
     "nom": "Deity",
     "niveau": 1,
-    "texte": "You serve a deity, invented or chosen with the table: it makes you trained in one skill and with its favored weapon, adds spells to your list, and imposes taboos (anathema) whose violation cuts off divine powers until an atone ritual. Depending on the deity, you can or must be holy or unholy."
+    "texte": "As a cleric, you are a mortal servitor of a deity you revere above all others. The most common deities have edicts, areas of concern, and the benefits you get for being a cleric of that deity. Your deity grants you the trained proficiency rank in one skill and with the deity's favored weapon. If the favored weapon is uncommon, you also get access to that weapon. Your deity also adds spells to your spell list. You can prepare these just like you can any spell on the divine spell list once you can prepare spells of their rank as a cleric. Any of these spells that aren't normally on the divine list are still divine spells if you prepare them this way."
    },
    "cleric spellcasting": {
     "nom": "Cleric Spellcasting",
     "niveau": 1,
-    "texte": "Prepared divine spellcaster, based on Wisdom: at 1st level, every morning, two 1st-rank spells and five cantrips from the common divine list. Cantrips are cast at will and are heightened to a rank equal to half your level, rounded up."
+    "texte": "Your deity bestows on you the power to cast divine spells. You are a spellcaster, and you can cast spells of the divine tradition using the Cast a Spell activity. As a cleric, your chants generally invoke your deity and their powerful servants by name or title, while your gestures are followed by sacred symbols or other representations of your deity At 1st level, you can prepare two 1st-rank spells and five cantrips each morning from the common spells on the divine spell list or from other divine spells to which you gain access and learn via Learn a Spell. Prepared spells remain available to you until you cast them or until you prepare your spells again. The number of spells you can prepare each day is called your spell slots. As you increase in level as a cleric, the number of spells you can prepare each day increases, as does the highest rank of spell you can cast, as shown in Cleric Spells per Day table above. Some of your spells require you to attempt a spell attack to see how effective they are or for your enemies to roll against your spell DC (typically by attempting a saving throw). Since your key attribute is Wisdom, your spell attack modifier and spell DC use your Wisdom modifier."
    },
    "divine font": {
     "nom": "Divine Font",
     "niveau": 1,
-    "texte": "On top of your spell slots, 4 slots of your highest spell rank reserved for heal (or harm, depending on the deity), 5 at 5th level and 6 at 15th level. This choice is permanent."
+    "texte": "Through your deity's blessing, you gain additional spells that channel either the life force called vitality or its counterforce, the void. When you prepare your spells each day, you can prepare additional heal or harm spells, depending on your deity. The divine font spell your deity provides is listed in the Divine Font entry for your deity; if both are listed, you can choose between heal or harm. Once you choose, you can't change your choice short of divine intervention. Healing Font: You gain 4 additional spell slots each day at your highest rank of cleric spell slots. You can prepare only heal spells in these slots. At 5th level, the number of additional slots increases to 5, and at 15th level, the total number of additional slots increases to 6. Harmful Font: You gain 4 additional spell slots each day at your highest rank of cleric spell slots. You can prepare only harm spells in these slots. At 5th level, the number of additional slots increases to 5, and at 15th level, the total number of additional slots increases to 6."
    },
    "doctrine": {
     "nom": "Doctrine",
     "niveau": 1,
-    "texte": "Choose cloistered cleric or warpriest, which grants a first benefit at 1st level, then a new one at 3rd level and every 4 levels after that."
+    "texte": "Even among followers of the same deity, approaches vary. At 1st level, you select cloistered cleric or warpriest and gain the benefits of its first doctrine. At 3rd level and every four levels thereafter, you gain another benefit from your doctrine. Doctrines can be found here."
    },
    "second doctrine": {
     "nom": "Second Doctrine",
     "niveau": 3,
-    "texte": "The second benefit of your doctrine: expert Fortitude for the cloistered cleric, trained in martial weapons for the warpriest."
+    "texte": "Cloistered Cleric, Second Doctrine (3rd): Your proficiency rank for Fortitude saves increases to expert. Warpriest, Second Doctrine (3rd): You're trained in martial weapons."
    },
    "perception expertise": {
     "nom": "Perception Expertise",
     "niveau": 5,
-    "texte": "Perception becomes expert."
+    "texte": "You remain alert to threats around you. Your proficiency rank for Perception increases to expert."
+   },
+   "third doctrine": {
+    "nom": "Third Doctrine",
+    "niveau": 7,
+    "texte": "Cloistered Cleric, Third Doctrine (7th): Your proficiency ranks for the spell attack modifier and spell DC statistics increase to expert. Warpriest, Third Doctrine (7th): You gain expert proficiency with your deity's favored weapon, martial weapons, simple weapons, and unarmed attacks. When you critically succeed at an attack roll using your deity's favored weapon, you apply the weapon's critical specialization effect; You can use your spell DC in place of your class DC."
+   },
+   "resolute faith": {
+    "nom": "Resolute Faith",
+    "niveau": 9,
+    "texte": "Belief provides a bulwark against insidious thoughts. Your proficiency rank for Will saves increases to master. When you roll a success at a Will save, you get a critical success instead."
+   },
+   "fourth doctrine": {
+    "nom": "Fourth Doctrine",
+    "niveau": 11,
+    "texte": "Cloistered Cleric, Fourth Doctrine (11th): You gain expert proficiency with your deity's favored weapon, simple weapons, and unarmed attacks. When you critically succeed at an attack roll using your deity's favored weapon, you apply the weapon's critical specialization effect; use your spell DC in place of your class DC. Warpriest, Fourth Doctrine (11th): Your proficiency ranks for the spell attack modifier and spell DC statistics increase to expert."
+   },
+   "reflex expertise": {
+    "nom": "Reflex Expertise",
+    "niveau": 11,
+    "texte": "You've developed a knack for dodging danger. Your proficiency rank for Reflex saves increases to expert."
+   },
+   "divine defense": {
+    "nom": "Divine Defense",
+    "niveau": 13,
+    "texte": "Your training and your deity protect you from harm. Your proficiency rank in unarmored defense increases to expert."
+   },
+   "weapon specialization": {
+    "nom": "Weapon Specialization",
+    "niveau": 13,
+    "texte": "You've learned how to inflict greater injuries with your weapons. You deal 2 additional damage with weapons and unarmed attacks in which you are an expert. This damage increases to 3 if you're a master, and to 4 if you're legendary."
+   },
+   "fifth doctrine": {
+    "nom": "Fifth Doctrine",
+    "niveau": 15,
+    "texte": "Cloistered Cleric, Fifth Doctrine (15th): Your proficiency ranks for the spell attack modifier and spell DC statistics increase to master. Warpriest, Fifth Doctrine (15th): Your proficiency rank for Fortitude saves increases to master. When you roll a success at a Fortitude save, you get a critical success instead."
+   },
+   "Final doctrine": {
+    "nom": "Final Doctrine",
+    "niveau": 19,
+    "texte": "Cloistered Cleric, Final Doctrine (19th): Your proficiency ranks for the spell attack modifier and spell DC statistics increase to legendary. Warpriest, Final Doctrine (19th): You gain master proficiency with your deity's favored weapon, spell attack modifier, and spell DC."
+   },
+   "miraculous spell": {
+    "nom": "Miraculous Spell",
+    "niveau": 19,
+    "texte": "You're exalted by your deity and gain truly incredible spells. You gain a single 10th-rank spell slot and can prepare a spell in that slot using cleric spellcasting. Unlike with other spell slots, you can't use 10-rank slots with abilities that give you more spell slots or that let you cast spells without expending spell slots. You don't gain more 10th-rank spells as you level up, but you can take the Maker of Miracles feat to gain a second slot."
    }
   },
   "choix": {
    "doctrine": {
     "nom": "Doctrine",
-    "texte": "The path you follow in service to your deity.",
+    "texte": "Even among followers of the same deity, approaches vary. At 1st level, you select cloistered cleric or warpriest and gain the benefits of its first doctrine. At 3rd level and every four levels thereafter, you gain another benefit from your doctrine. Doctrines can be found here.",
     "options": {
      "Cloistered Cleric": {
       "nom": "Cloistered Cleric",
-      "texte": "The cleric of study and magic, focused on their deity's domains. 1st level: the Domain Initiate cleric feat (one domain spell, a focus pool of 1 Focus Point). Then: expert Fortitude (3rd level), expert spell attack and spell DC (7th), expert in favored weapon, simple weapons and unarmed attacks with the critical specialization of the favored weapon (11th), master spellcasting (15th) then legendary (19th)."
+      "texte": "You are a cleric of the cloth, focusing on divine magic and your connection to your deity's domains. • First Doctrine (1st): You gain the Domain Initiate cleric feat. • Second Doctrine (3rd): Your proficiency rank for Fortitude saves increases to expert. • Third Doctrine (7th): Your proficiency ranks for the spell attack modifier and spell DC statistics increase to expert. • Fourth Doctrine (11th): You gain expert proficiency with your deity's favored weapon, simple weapons, and unarmed attacks. When you critically succeed at an attack roll using your deity's favored weapon, you apply the weapon's critical specialization effect; use your spell DC in place of your class DC. • Fifth Doctrine (15th): Your proficiency ranks for the spell attack modifier and spell DC statistics increase to master. • Final Doctrine (19th): Your proficiency ranks for the spell attack modifier and spell DC statistics increase to legendary."
      },
      "Warpriest": {
       "nom": "Warpriest",
-      "texte": "The militant cleric, between spells and combat. 1st level: trained in light and medium armor, expert Fortitude, the Shield Block feat, and Deadly Simplicity if your deity's weapon is simple or an unarmed attack (expert in armor at 13th level with divine defense). Then: trained in martial weapons (3rd level), expert in favored weapon, martial and simple weapons and unarmed attacks with the critical specialization of the favored weapon (7th), expert spellcasting (11th), master Fortitude where a success becomes a critical success (15th), master in favored weapon and spellcasting (19th)."
+      "texte": "You have trained in the more militant doctrine of your church, focusing on both spells and battle. • First Doctrine (1st): You're trained in light and medium armor, and you have expert proficiency in Fortitude saves. You gain the Shield Block general feat, a reaction to reduce damage with a shield. If your deity's weapon is a simple weapon or an unarmed attack, you gain the Deadly Simplicity cleric feat. At 13th level, if you gain the divine defense class feature, you also gain expert proficiency in light and medium armor. • Second Doctrine (3rd): You're trained in martial weapons. • Third Doctrine (7th): You gain expert proficiency with your deity's favored weapon, martial weapons, simple weapons, and unarmed attacks. When you critically succeed at an attack roll using your deity's favored weapon, you apply the weapon's critical specialization effect; You can use your spell DC in place of your class DC. • Fourth Doctrine (11th): Your proficiency ranks for the spell attack modifier and spell DC statistics increase to expert. • Fifth Doctrine (15th): Your proficiency rank for Fortitude saves increases to master. When you roll a success at a Fortitude save, you get a critical success instead. • Final Doctrine (19th): You gain master proficiency with your deity's favored weapon, spell attack modifier, and spell DC."
      }
     }
    },
    "divine font": {
     "nom": "Divine Font",
-    "texte": "The kind of spell that fills the font's slots, set by the deity (your choice if it allows both).",
+    "texte": "Through your deity's blessing, you gain additional spells that channel either the life force called vitality or its counterforce, the void. When you prepare your spells each day, you can prepare additional heal or harm spells, depending on your deity. The divine font spell your deity provides is listed in the Divine Font entry for your deity; if both are listed, you can choose between heal or harm. Once you choose, you can't change your choice short of divine intervention.",
     "options": {
      "Healing Font": {
       "nom": "Healing Font",
-      "texte": "The extra slots can only be used to prepare heal: healing the living and hurting the undead."
+      "texte": "You gain 4 additional spell slots each day at your highest rank of cleric spell slots. You can prepare only heal spells in these slots. At 5th level, the number of additional slots increases to 5, and at 15th level, the total number of additional slots increases to 6."
      },
      "Harmful Font": {
       "nom": "Harmful Font",
-      "texte": "The extra slots can only be used to prepare harm: hurting the living and healing the undead."
+      "texte": "You gain 4 additional spell slots each day at your highest rank of cleric spell slots. You can prepare only harm spells in these slots. At 5th level, the number of additional slots increases to 5, and at 15th level, the total number of additional slots increases to 6."
      }
     }
    }
   },
-  "maitrises": "Perception trained. Fortitude trained, Reflex trained, Will expert. Simple weapons, your deity's favored weapon and unarmed attacks: trained. No armor (except through doctrine), unarmored defense: trained. Skills: Religion, your deity's skill, plus a number of skills equal to 2 + your Intelligence modifier. Divine spells (attack and DC): trained. Key attribute: Wisdom; 8 Hit Points + Constitution per level."
+  "maitrises": "At 1st level, you gain the listed proficiency ranks in the following statistics. You are untrained in anything not listed unless you gain a better proficiency rank in some other way. Perception: Trained in Perception. Saving Throws: Trained in Fortitude; Trained in Reflex; Expert in Will. Skills: Trained in Religion; Trained in one skill determined by your choice of deity; Trained in a number of additional skills equal to 2 plus your Intelligence modifier. Attacks: Trained in simple weapons; Trained in the favored weapon of your deity. If your deity's favored weapon is uncommon, you also gain access to that weapon.; Trained in unarmed attacks. Defenses: Untrained in all armor, though your doctrine might alter this; Trained in unarmored defense. Class DC: Trained in cleric class DC. Spells: Trained in spell attack modifier; Trained in spell DC. Key Attribute: Wisdom. Hit Points: 8 plus your Constitution modifier."
  },
  "Rogue": {
   "nom": "Rogue",
@@ -101,59 +206,144 @@
    "rogue’s racket": {
     "nom": "Rogue's Racket",
     "niveau": 1,
-    "texte": "Choose your way of working: it grants skills, a combat benefit and sometimes a key attribute other than Dexterity."
+    "texte": "You've begun to develop your techniques and approach to a job, while building your reputation in rogues' circles. Choose a rogue's racket."
    },
    "sneak attack 1d6": {
     "nom": "Sneak Attack",
     "niveau": 1,
-    "texte": "A Strike against an off-guard target, with an agile or finesse melee weapon or unarmed attack, or with a ranged weapon, adds 1d6 precision damage; 2d6 at 5th level, 3d6 at 11th level, 4d6 at 17th level. A thrown melee weapon must also be agile or finesse."
+    "texte": "When your enemy can't properly defend itself, you take advantage to deal extra damage. If you Strike a creature that has the off-guard condition with an agile or finesse melee weapon, an agile or finesse unarmed attack, a ranged weapon attack, or a ranged unarmed attack, you deal an extra 1d6 precision damage. For a ranged attack with a thrown melee weapon, that weapon must also be agile or finesse. As your rogue level increases, so does the number of damage dice for your sneak attack. Increase the number of dice by one at 5th, 11th, and 17th levels."
    },
    "surprise attack": {
     "nom": "Surprise Attack",
     "niveau": 1,
-    "texte": "In the first round, if you roll Deception or Stealth for initiative, creatures that haven't acted yet are off-guard to you."
+    "texte": "You spring into combat faster than foes can react. On the first round of combat, if you roll Deception or Stealth for initiative, creatures that haven't acted are off-guard to you."
    },
    "Deny advantage": {
     "nom": "Deny Advantage",
     "niveau": 3,
-    "texte": "You aren't off-guard to creatures that are hidden, undetected, flanking you or using a surprise attack, if they are your level or lower (they can still help their allies flank)."
+    "texte": "As someone who takes advantage of openings, you are careful not to leave such gaps yourself. You aren't off-guard to hidden, undetected, or flanking creatures of your level or lower, or creatures of your level or lower using surprise attack. However, they can still help their allies flank."
    },
    "sneak attack 2d6": {
     "nom": "Sneak Attack 2d6",
     "niveau": 5,
-    "texte": "Sneak attack increases to 2d6."
+    "texte": "As your rogue level increases, so does the number of damage dice for your sneak attack. Increase the number of dice by one at 5th, 11th, and 17th levels."
    },
    "weapon tricks": {
     "nom": "Weapon Tricks",
     "niveau": 5,
-    "texte": "Simple weapons, martial weapons and unarmed attacks become expert; a critical success against an off-guard target with an agile or finesse weapon applies the weapon's critical specialization effect."
+    "texte": "You gain expert proficiency in simple weapons, martial weapons, and unarmed attacks. When you critically succeed at an attack roll against an off-guard creature while using an agile or finesse weapon or an agile or finesse unarmed attack, you apply the critical specialization effect for that weapon or unarmed attack."
+   },
+   "Evasive reflexes": {
+    "nom": "Evasive Reflexes",
+    "niveau": 7,
+    "texte": "You've learned to move quickly to avoid explosions, dragons' breath, and worse. Your proficiency rank for Reflex saves increases to master. When you roll a success on a Reflex save, you get a critical success instead."
+   },
+   "perception mastery": {
+    "nom": "Perception Mastery",
+    "niveau": 7,
+    "texte": "You've developed keen awareness and attention to detail. Your proficiency rank for Perception increases to master."
+   },
+   "weapon specialization": {
+    "nom": "Weapon Specialization",
+    "niveau": 7,
+    "texte": "You've learned how to inflict greater injuries with the weapons you know best. You deal 2 additional damage with weapons and unarmed attacks in which you're an expert. This damage increases to 3 if you're a master, and 4 if you're legendary"
+   },
+   "debilitating strike": {
+    "nom": "Debilitating Strike",
+    "niveau": 9,
+    "texte": "When taking advantage of an opening, you both hinder and harm your foe. You gain the Debilitating Strike free action."
+   },
+   "rogue resilience": {
+    "nom": "Rogue Resilience",
+    "niveau": 9,
+    "texte": "Your physique is incredibly hardy. Your proficiency rank for Fortitude saves increases to expert. When you roll a success on a Fortitude save, you get a critical success instead."
+   },
+   "rogue expertise": {
+    "nom": "Rogue Expertise",
+    "niveau": 11,
+    "texte": "Your techniques are now harder to resist. Your proficiency rank for your rogue class DC increases to expert."
+   },
+   "sneak attack 3d6": {
+    "nom": "Sneak Attack 3d6",
+    "niveau": 11,
+    "texte": "As your rogue level increases, so does the number of damage dice for your sneak attack. Increase the number of dice by one at 5th, 11th, and 17th levels."
+   },
+   "greater rogue reflexes": {
+    "nom": "Greater Rogue Reflexes",
+    "niveau": 13,
+    "texte": "You elude danger to a degree that few can match. Your proficiency rank for Reflex saves increases to legendary. When you roll a critical failure on a Reflex save, you get a failure instead. When you roll a failure on a Reflex save against a damaging effect, you take half damage."
+   },
+   "light armor expertise": {
+    "nom": "Light Armor Expertise",
+    "niveau": 13,
+    "texte": "You've learned how to dodge while wearing light or no armor. Your proficiency ranks for light armor and unarmored defense increase to expert."
+   },
+   "master tricks": {
+    "nom": "Master Tricks",
+    "niveau": 13,
+    "texte": "You've mastered a rogue's fighting moves. Your proficiency ranks increase to master for all simple weapons, martial weapons, and unarmed attacks."
+   },
+   "perception legend": {
+    "nom": "Perception Legend",
+    "niveau": 13,
+    "texte": "You notice things almost impossible for an ordinary person to detect. Your proficiency rank for Perception increases to legendary."
+   },
+   "double debilitation": {
+    "nom": "Double Debilitation",
+    "niveau": 15,
+    "texte": "Your opportunistic attacks are particularly detrimental. When you use Debilitating Strike you can apply two debilitations simultaneously; removing one removes both."
+   },
+   "greater weapon specialization": {
+    "nom": "Greater Weapon Specialization",
+    "niveau": 15,
+    "texte": "Your damage from weapon specialization increases to 4 with weapons and unarmed attacks in which you're an expert, 6 if you're a master, and 8 if you're legendary."
+   },
+   "agile mind": {
+    "nom": "Agile Mind",
+    "niveau": 17,
+    "texte": "You play mental games and employ cognitive tricks to throw off mind-altering effects. Your proficiency rank for Will saves increases to master. When you roll a success at a Will save, you get a critical success instead."
+   },
+   "sneak attack 4d6": {
+    "nom": "Sneak Attack 4d6",
+    "niveau": 17,
+    "texte": "As your rogue level increases, so does the number of damage dice for your sneak attack. Increase the number of dice by one at 5th, 11th, and 17th levels."
+   },
+   "light armor mastery": {
+    "nom": "Light Armor Mastery",
+    "niveau": 19,
+    "texte": "Your skill with light armor improves, increasing your ability to dodge blows. Your proficiency ranks for light armor and unarmored defense increase to master."
+   },
+   "master strike": {
+    "nom": "Master Strike",
+    "niveau": 19,
+    "texte": "You can incapacitate an unwary foe with a single strike. Your proficiency rank for your rogue class DC increases to master. You gain the Master Strike free action."
    }
   },
   "choix": {
    "racket": {
     "nom": "Rogue's Racket",
-    "texte": "The rogue's style of work, chosen at 1st level.",
+    "texte": "You've begun to develop your techniques and approach to a job, while building your reputation in rogues' circles. Choose a rogue's racket.",
     "options": {
      "Mastermind": {
       "nom": "Mastermind",
-      "texte": "Always ten moves ahead. When you identify a creature with Recall Knowledge, it is off-guard to your attacks until the start of your next turn, and for 1 minute on a critical success. Trained in Society and, of your choice, Arcana, Nature, Occultism or Religion; Intelligence can be your key attribute."
+      "texte": "You rely on your intellect to craft intricate schemes, planning 10 steps ahead where others might plan three. You might be a driven detective, a spymaster in the service of a powerful house, or an aspiring crime lord or information broker. If you successfully identify a creature using Recall Knowledge, that creature is off-guard against your attacks until the start of your next turn; if you critically succeed, it's off-guard against your attacks for 1 minute. You're trained in Society and one of the following skills of your choice: Arcana, Nature, Occultism, or Religion. You can choose Intelligence as your key attribute."
      },
      "Ruffian": {
       "nom": "Ruffian",
-      "texte": "The hard way. Sneak attack works with any weapon, except a simple weapon with a damage die larger than d8 or a martial or advanced weapon with a die larger than d6; with those weapons, a critical hit against an off-guard target applies the critical specialization. Trained in Intimidation and in medium armor (expert then master at the same time as light armor); Strength can be your key attribute."
+      "texte": "You prefer the direct approach: strong-arming or intimidation. You might be an enforcer for organized crime, a highway bandit, or a noble who bullies others with threats of your family's power. You use whatever tools you have at hand to get the job done. You can deal sneak attack damage with any weapon, not just the weapons listed in the sneak attack class feature. This benefit doesn't apply to a simple weapon with a damage die greater than d8 or a martial or advanced weapon with a damage die greater than d6. (Apply any abilities that alter the damage die size first.) Critical hits you make with these weapons gain the weapon's critical specialization benefit if the target is off-guard to you. You're trained in Intimidation and medium armor. You can choose Strength as your key attribute. When you gain light armor expertise, you also gain expert proficiency in medium armor, and when you gain light armor mastery, you also gain master proficiency in medium armor."
      },
      "Scoundrel": {
       "nom": "Scoundrel",
-      "texte": "The smooth talker. A successful Feint leaves the target off-guard to your melee attacks until the end of your next turn (to everyone's on a critical success); when you Feint with an agile or finesse melee weapon, a free Step right after. Trained in Deception and Diplomacy; Charisma can be your key attribute."
+      "texte": "You use fast-talking, flattery, and a silver tongue to avoid danger and escape tricky situations. You might be a grifter or con artist, or you might use your skills in certain reputable professions, like a barrister or diplomat When you successfully Feint, the target is off-guard against your melee attacks until the end of your next turn. On a critical success, the target is off-guard against all melee attacks until the end of your next turn, not just yours. If you Feint while wielding an agile or finesse melee weapon, you can Step immediately after the Feint as a free action. You're trained in Deception and Diplomacy. You can choose Charisma as your key ability score."
      },
      "Thief": {
       "nom": "Thief",
-      "texte": "The quiet thief with light weapons. With a finesse melee weapon or unarmed attack, you can add your Dexterity to damage instead of your Strength. Trained in Thievery."
+      "texte": "Nothing beats the thrill of taking something that belongs to someone else, especially if you can do so completely unnoticed. You might be a pickpocket working the streets, a cat burglar sneaking through windows, or even a consultant, testing clients' vaults for openings. When a fight breaks out, you prefer swift, lightweight weapons, and you strike where it hurts. When you attack with a finesse melee weapon or finesse melee unarmed attack, you can add your Dexterity modifier to damage rolls instead of your Strength modifier. You are trained in Thievery."
      }
     }
    }
   },
-  "maitrises": "Perception expert. Fortitude trained, Reflex expert, Will expert. Simple weapons, martial weapons and unarmed attacks: trained. Light armor and unarmored defense: trained. Skills: Stealth, those of your racket, plus a number of skills equal to 7 + your Intelligence modifier. Rogue class DC: trained. Key attribute: Dexterity or the one from your racket; 8 Hit Points + Constitution per level."
+  "maitrises": "At 1st level, you gain the listed proficiency ranks in the following statistics. You are untrained in anything not listed unless you gain a better proficiency rank in some other way. Perception: Expert in Perception. Saving Throws: Trained in Fortitude; Expert in Reflex; Expert in Will. Skills: Trained in Stealth; Trained in one or more skills determined by your rogue's racket; Trained in a number of additional skills equal to 7 plus your Intelligence modifier. Attacks: Trained in simple weapons; Trained in martial weapons; Trained in unarmed attacks. Defenses: Trained in light armor; Trained in unarmored defense. Class DC: Trained in rogue class DC. Key Attribute: Dexterity or other. Hit Points: 8 plus your Constitution modifier."
  },
  "Wizard": {
   "nom": "Wizard",
@@ -162,95 +352,908 @@
    "wizard spellcasting": {
     "nom": "Wizard Spellcasting",
     "niveau": 1,
-    "texte": "Prepared arcane spellcaster, based on Intelligence: at 1st level, every morning, two 1st-rank spells and five cantrips from your spellbook, plus one cantrip and one spell per rank from your school's curriculum. The starting spellbook holds 10 cantrips and five 1st-rank spells, plus two 1st-rank spells from your school; you add 2 spells at each level."
+    "texte": "Through dedicated study and practice, you can construct spells with academic rigor by shaping arcane magic. You are a spellcaster, and you can cast spells of the arcane tradition using the Cast a Spell activity. As a wizard, when you cast spells, your incantations likely specify exactly what forces you call on and how to shape them, and your gestures precisely shape and direct your magic while circles of arcane runes flare to life. At 1st level, you can prepare up to two 1st-rank spells and five cantrips each morning from the spells in your spellbook, as well as one extra curriculum cantrip and one extra curriculum spell of each rank you can cast from your arcane school. Prepared spells remain available to you until you cast them or until you prepare your spells again. The number of spells you can prepare is called your spell slots. As you increase in level as a wizard, the number of spells you can prepare each day increases, as does the highest rank of spell you can cast, as shown in the Wizard Spells per Day table. Some of your spells require you to attempt a spell attack to see how effective they are, or have your enemies roll against your spell DC (typically by attempting a saving throw). Since your key attribute is Intelligence, your spell attack modifier and spell DC use your Intelligence modifier."
    },
    "arcane thesis": {
     "nom": "Arcane Thesis",
     "niveau": 1,
-    "texte": "The subject of your research, which grants a particular benefit of your choice."
+    "texte": "During your studies to become a full-fledged wizard, you produced a thesis of unique magical research. You gain a special benefit depending on the topic of your thesis research. The arcane thesis topics presented in this book are below; your specific thesis probably has a much longer and more technical title like “On the Methods of Spell Interpolation and the Genesis of a New Understanding of the Building Blocks of Magic.”"
    },
    "arcane school": {
     "nom": "Arcane School",
     "niveau": 1,
-    "texte": "The school where you studied: it adds spells to your curriculum (and an extra slot per rank for them), plus a focus school spell with 1 Focus Point."
+    "texte": "Most wizards acquire their knowledge of spells from a formal educational institution, such as a renowned academy of magic. At 1st level, you choose your arcane school, which grants you magical abilities. You gain additional spells and spell slots from the curriculum taught at the school you attended. Some wizards follow the school of unified magical theory, which attempts to forge a new school by studying independently and drawing information from a multitude of texts and tutors. Though a wizard with this approach lacks the focus of formal training, they have greater flexibility."
    },
    "arcane bond": {
     "nom": "Arcane Bond",
     "niveau": 1,
-    "texte": "Every morning, you designate an item you own (wand, ring, staff, weapon...) as your bonded item; once per day, the Drain Bonded Item free action lets you recast during that turn a prepared spell you already cast today, without spending a slot."
+    "texte": "You place some of your magical power in a bonded item. Each day when you prepare your spells, you can designate a single item you own as your bonded item. This is typically an item associated with spellcasting, such as a wand, ring, or staff, but you are free to designate a weapon or other item. You gain the Drain Bonded Item free action."
    },
    "reflex expertise": {
     "nom": "Reflex Expertise",
     "niveau": 5,
-    "texte": "Reflex becomes expert."
+    "texte": "You've developed a knack for dodging danger. Your proficiency rank for Reflex saves increases to expert."
+   },
+   "expert spellcaster": {
+    "nom": "Expert Spellcaster",
+    "niveau": 7,
+    "texte": "Extended practice of the arcane has improved your capabilities. Your proficiency ranks for spell attack modifier and spell DC increase to expert."
+   },
+   "magical fortitude": {
+    "nom": "Magical Fortitude",
+    "niveau": 9,
+    "texte": "Magical power has improved your body's resiliency. Your proficiency rank for Fortitude saves increases to expert."
+   },
+   "perception expertise": {
+    "nom": "Perception Expertise",
+    "niveau": 11,
+    "texte": "You remain alert to threats around you. Your proficiency rank for Perception increases to expert."
+   },
+   "wizard weapon expertise": {
+    "nom": "Wizard Weapon Expertise",
+    "niveau": 11,
+    "texte": "Through sheer experience, you've improved your technique with your weapons. Your proficiency ranks for simple weapons and unarmed attacks increase to expert."
+   },
+   "defensive robes": {
+    "nom": "Defensive Robes",
+    "niveau": 13,
+    "texte": "The flow of magic and your training combine to help you avoid attacks. Your proficiency rank in unarmored defense increases to expert."
+   },
+   "weapon specialization": {
+    "nom": "Weapon Specialization",
+    "niveau": 13,
+    "texte": "You've learned how to inflict greater injuries with the weapons you know best. You deal an additional 2 damage with weapons and unarmed attacks in which you are an expert. This damage increases to 3 if you're a master, and 4 if you're legendary."
+   },
+   "master spellcaster": {
+    "nom": "Master Spellcaster",
+    "niveau": 15,
+    "texte": "You command superlative spellcasting ability. Your proficiency ranks for spell attack modifier and spell DC increase to master."
+   },
+   "prodigious will": {
+    "nom": "Prodigious Will",
+    "niveau": 17,
+    "texte": "Your mind is simply too complex and sophisticated to be tampered with. Your proficiency rank for Will saves increases to master. When you roll a success at a Will save, you get a critical success instead."
+   },
+   "Archwizard’s spellcraft": {
+    "nom": "Archwizard's Spellcraft",
+    "niveau": 19,
+    "texte": "You command the most potent arcane magic and can cast a spell of truly incredible power. You gain a single 10th-rank spell slot and can prepare a spell in that slot using wizard spellcasting. Unlike with other spell slots, you can't use 10th-rank slots with abilities that give you more spell slots or that let you cast spells without expending spell slots. You don't gain more 10th-rank spells as you level up, but you can take the Archwizard's Might feat to gain a second slot."
+   },
+   "legendary spellcaster": {
+    "nom": "Legendary Spellcaster",
+    "niveau": 19,
+    "texte": "You are a consummate spellcaster, blending both arcane theory and practical spellcraft. Your proficiency ranks for spell attack modifier and spell DC increase to legendary."
    }
   },
   "choix": {
    "arcane school": {
     "nom": "Arcane School",
-    "texte": "The teaching you received, chosen at 1st level.",
+    "texte": "Most wizards acquire their knowledge of spells from a formal educational institution, such as a renowned academy of magic. At 1st level, you choose your arcane school, which grants you magical abilities. You gain additional spells and spell slots from the curriculum taught at the school you attended. Some wizards follow the school of unified magical theory, which attempts to forge a new school by studying independently and drawing information from a multitude of texts and tutors. Though a wizard with this approach lacks the focus of formal training, they have greater flexibility.",
     "options": {
      "School of Ars Grammatica": {
       "nom": "School of Ars Grammatica",
-      "texte": "Runes, words and wards, the foundations of all magic. Curriculum cantrips: message, sigil; 1st-rank spells: command, disguise magic, runic body, runic weapon. School spell: protective wards (+1 status bonus to AC for you and allies in an emanation that grows by 5 feet each time you Sustain it, up to 30 feet)."
+      "texte": "Runes and wards, numbers and letters—they underpin all magic, making them the logical subject for a wizard who studies fundamental forces. Perhaps you studied at a school of spells or a similar institution, but whether you're lacing your words with magic to compel others, casting wards around your workshop, or destabilizing the very structure of an opponent's spells, you know this unassuming school carries elegant power. Curriculum: • Cantrips: Message, Sigil • 1st: Command, Disguise Magic, Runic Body, Runic Weapon • 2nd: Dispel Magic, Translate • 3rd: Enthrall, Veil of Privacy • 4th: Dispelling Globe, Suggestion • 5th: Sending, Truespeech • 6th: Repulsion, Spellwrack • 7th: Contingency, Planar Seal • 8th: Quandary, Unrelenting Observation • 9th: Detonate Magic School Spells: • Initial: Protective Wards • Advanced: Rune of Observation"
      },
      "School of Battle Magic": {
       "nom": "School of Battle Magic",
-      "texte": "Magic in the service of battle, for attack as well as defense. Curriculum cantrips: shield, telekinetic projectile; 1st-rank spells: breathe fire, force barrage, mystic armor. School spell: force bolt (automatically hits one target within 30 feet, 1d4+1 force damage)."
+      "texte": "Magic is power, and there are always those who will use power for the art of battle. You may have studied in the military of a nation of the brink of war. You summon whirling energies that can lay waste to both soldiers and armies, while being sure not to neglect arcane countermeasures for common tactical complications or the shields and defenses that keep combatants alive on the battlefield. Curriculum: • Cantrips: Shield, Telekinetic Projectile • 1st: Breathe Fire, Force Barrage, Mystic Armor • 2nd: Mist, Resist Energy • 3rd: Earthbind, Fireball • 4th: Wall of Fire, Weapon Storm • 5th: Howling Blizzard, Impaling Spike • 6th: Chain Lightning, Disintegrate • 7th: Energy Aegis, True Target • 8th: Arctic Rift, Desiccate • 9th: Falling Stars School Spells: • Initial: Force Bolt • Advanced: Energy Absorption"
      },
      "School of the Boundary": {
       "nom": "School of the Boundary",
-      "texte": "The forces from beyond the world: spirits, shadows, dimensions and planes. Curriculum cantrips: telekinetic hand, void warp; 1st-rank spells: grim tendrils, phantasmal minion, summon undead. School spell: fortify summoning (+1 status bonus to all checks and DCs, AC included, of a creature you summoned within 30 feet)."
+      "texte": "Why use your magic to affect something as pedestrian as the physical world? Whether you studied at a college of dimensional studies or an underground school in a haunted land, you've turned your magic past the Universe to the forces beyond, summoning spirits and shades, manipulating dimensions and planes, and treading in a place not meant for mortals. Curriculum: • Cantrips: Telekinetic Hand, Void Warp • 1st: Grim Tendrils, Phantasmal Minion, Summon Undead • 2nd: Darkness, See the Unseen • 3rd: Bind Undead, Ghostly Weapon • 4th: Flicker, Translocate • 5th: Banishment, Invoke Spirits • 6th: Teleport, Vampiric Exsanguination • 7th: Eclipse Burst, Interplanar Teleport • 8th: Quandary, Unrelenting Observation • 9th: Massacre School Spells: • Initial: Fortify Summoning • Advanced: Spiral of Horrors"
      },
      "School of Civic Wizardry": {
       "nom": "School of Civic Wizardry",
-      "texte": "Magic useful to all: building, finding, getting around town, or demolishing. Curriculum cantrips: prestidigitation, read aura; 1st-rank spells: hydraulic push, pummeling rubble, summon construct. School spell: earthworks (1 to 3 actions, difficult terrain in a burst within 60 feet, larger depending on the actions)."
+      "texte": "Whether you studied in a city's observatory or an academy of applied magic, you learned that the fruits of arcane studies—like any other field—should ultimately help the common citizen. You've learned the humble art of construction, of finding lost people and things, of moving speedily among buildings and moats—yet these same arts can be turned to demolition, and the constructs you animate to build bridges can just as easily tear them down. Curriculum: • Cantrips: Prestidigitation, Read Aura • 1st: Hydraulic Push, Pummeling Rubble, Summon Construct • 2nd: Revealing Light, Water Walk • 3rd: Cozy Cabin, Safe Passage • 4th: Creation, Unfettered Movement • 5th: Control Water, Wall of Stone • 6th: Disintegrate, Wall of Force • 7th: Planar Palace, Retrocognition • 8th: Earthquake, Pinpoint • 9th: Foresight School Spells: • Initial: Earthworks • Advanced: Community Restoration"
      },
      "School of Mentalism": {
       "nom": "School of Mentalism",
-      "texte": "The art of deceiving minds through illusions, sensations and memories. Curriculum cantrips: daze, figment; 1st-rank spells: dizzying colors, sleep, sure strike. School spell: charming push (one target within 30 feet, Will save, diverts its hostility)."
+      "texte": "As a scholar, you know all too well the importance of a sound mind. Thus, you attended a school that taught the arts of befuddling lesser minds with figments and illusions or implanted sensations and memories. Curriculum: • Cantrips: Daze, Figment • 1st: Dizzying Colors, Sleep, Sure Strike • 2nd: Illusory Creature, Stupefy • 3rd: Dream Message, Mind Reading • 4th: Nightmare, Vision of Death • 5th: Hallucination, Illusory Scene • 6th: Never Mind, Phantasmal Calamity • 7th: Project Image, Warp Mind • 8th: Disappearance, Uncontrollable Dance • 9th: Phantasmagoria School Spells: • Initial: Charming Push • Advanced: Invisibility Cloak"
      },
      "School of Protean Form": {
       "nom": "School of Protean Form",
-      "texte": "Flesh and living things persuaded to change shape. Curriculum cantrips: gouging claw, tangle vine; 1st-rank spells: jump, pest form, spider sting. School spell: scramble body (one living creature within 30 feet, Fortitude save: sickened 1, or sickened 2 and slowed 1 on a critical failure)."
+      "texte": "The uninitiated often think of wizards as cerebral, focused on their studies more than the body, yet your school of magic taught of the relationship between the two. Your magic, whether learned at a storied institution or someplace more sinister, focuses on the ways that living matter can be convinced into another shape for a time, allowing you to polymorph a seed into a vine, a human into a beast, or a harmless germ into a deadly toxin. Curriculum: • Cantrips: Gouging Claw, Tangle Vine • 1st: Jump, Pest Form, Spider Sting • 2nd: Enlarge, Humanoid Form • 3rd: Feet to Fins, Vampiric Feast • 4th: Mountain Resilience, Vapor Form • 5th: Elemental Form, Toxic Cloud • 6th: Cursed Metamorphosis, Petrify • 7th: Duplicate Foe, Fiery Body • 8th: Desiccate, Monstrosity Form • 9th: Metamorphosis School Spells: • Initial: Scramble Body • Advanced: Shifting Form"
      },
      "School of Unified Magical Theory": {
       "nom": "School of Unified Magical Theory",
-      "texte": "The free study of the best of every school. No curriculum or school slots; instead, an extra 1st-level wizard feat, one more 1st-rank spell in your spellbook, and Drain Bonded Item once per day for each spell rank you can cast (each time for a spell of that rank). School spell: hand of the apprentice (hurls your held melee weapon at a target up to 500 feet away, spell attack roll)."
+      "texte": "You eschew the idea that magic can be neatly expressed by the teachings of any single school or college, instead directing your self-study to pick up the best of every school of magic. In doing so, you'll find the truths that lie at the intersection of each school, coming closer to the ideal nature of arcane magic. One day, you'll uncover that single elegant theory detailing all magic (perhaps a theory bearing your name?), but until then, your studies continue. No Curriculum: You don't have a set curriculum, and so you don't have curriculum spells and can't benefit from abilities that specifically affect them. Instead, you gain an additional 1st-level wizard class feat, and you add one 1st- rank spell of your choice to your spellbook to represent your diverse studies. Your studies into the very nature of magic itself have let you use it more efficiently—instead of using Drain Bonded Item only once per day, you can use it once per day for each rank of spell you can cast, recalling a spell of that rank each time. School Spells: • Initial: Hand of the Apprentice • Advanced: Interdisciplinary Incantation"
      }
     }
    },
    "arcane thesis": {
     "nom": "Arcane Thesis",
-    "texte": "The subject of your research, chosen at 1st level.",
+    "texte": "During your studies to become a full-fledged wizard, you produced a thesis of unique magical research. You gain a special benefit depending on the topic of your thesis research. The arcane thesis topics presented in this book are below; your specific thesis probably has a much longer and more technical title like “On the Methods of Spell Interpolation and the Genesis of a New Understanding of the Building Blocks of Magic.”",
     "options": {
      "Experimental Spellshaping": {
       "nom": "Experimental Spellshaping",
-      "texte": "One 1st-level wizard spellshape feat of your choice. From 4th level, at each daily preparation, another wizard spellshape feat of a level up to half your own, usable until your next preparations."
+      "texte": "Your thesis posits that the magical practice of spellshaping can be realized more efficiently by altering variables and parameters as you cast, imitating the wizards of long ago who had to work out their own spells themselves. This allows you efficient access to various spellshape effects. You gain one 1st-level spellshape wizard feat of your choice. Starting at 4th level, during your daily preparations, you can gain a spellshape wizard feat of your choice that has a level requirement of no more than half your level, which you can use until your next daily preparations."
      },
      "Improved Familiar Attunement": {
       "nom": "Improved Familiar Attunement",
-      "texte": "Gain the Familiar wizard feat; the familiar has one extra ability, then one more at 6th, 12th and 18th levels. Your arcane bond goes through it: the Drain Familiar free action replaces Drain Bonded Item and works the same way."
+      "texte": "You've long held that fine-tuning the magic that bonds a wizard and their familiar can improve the mystic connection and yield greater results, compared to the safe yet generic bond most wizards currently use. You've formed such a pact with your familiar, gaining more advantages from it than most wizards. You gain the Familiar wizard feat. Your familiar gains an extra ability, and it gains an additional extra ability when you reach 6th, 12th, and 18th levels. Your connection with your familiar alters your arcane bond class feature so that you store your magical energy in your familiar, rather than an item you own; you also gain the Drain Familiar free action instead of Drain Bonded Item. Drain Familiar can be used any time an ability would allow you to use Drain Bonded Item and functions identically, except that you draw magic from your familiar instead of an item."
      },
      "Spell Blending": {
       "nom": "Spell Blending",
-      "texte": "During preparations, two slots of the same rank can be traded for a bonus slot up to 2 ranks higher (a rank you can cast, only one bonus per rank, as many trades as you like); you can also trade a single slot for two more cantrips."
+      "texte": "You theorize that spell slots are a shorthand for an underlying energy that powers all spellcasting, and you've found a way to tinker with the hierarchy of spell slots, combining them to fuel more powerful spells. During your daily preparations, you can trade two spell slots of the same spell rank for a bonus spell slot of up to 2 spell ranks higher than the traded spell slots. You can exchange as many spell slots as you have available. Bonus spell slots must be of a spell rank you can normally cast, and each bonus spell slot must be of a different spell rank. You can also trade any spell slot for two additional cantrips, though you can't trade more than one spell slot at a time for additional cantrips in this way."
      },
      "Spell Substitution": {
       "nom": "Spell Substitution",
-      "texte": "In 10 minutes, you empty a prepared slot to prepare another spell from your spellbook in it; if you are interrupted, the original spell stays prepared."
+      "texte": "You don't accept the fact that once spells are prepared, they can't be changed until your next daily preparations, and you have uncovered a shortcut allowing you to substitute new spells for those you originally prepared. You can spend 10 minutes to empty one of your prepared spell slots and prepare a different spell from your spellbook in its place. If you are interrupted during such a swap, the original spell remains prepared and can still be cast. You can try again to swap out the spell later, but you must start the process over again."
      },
      "Staff Nexus": {
       "nom": "Staff Nexus",
-      "texte": "You start with a makeshift magical staff holding one cantrip and one 1st-rank spell from your spellbook. During preparations, sacrificing a spell gives it as many charges as its rank (lost after 24 hours); the 1st-rank spell costs 1 charge, the cantrip none. Remade in 1 hour if destroyed, can be merged with another staff; two spells sacrificed at 8th level, three at 16th level."
+      "texte": "Your thesis maintains that early and intense adoption of staves from the first days of study can create a symbiotic bond between spellcaster and staff, allowing them to create remarkable magic together. You've formed such a connection with a makeshift staff you built, and you are ready to infuse any staff you encounter with greater power. You begin play with a makeshift staff of your own invention. It has the magical trait and contains one cantrip and one 1st-rank spell, both from your spellbook. During your daily preparations, you can expend one spell to grant the staff a number of charges equal to that spell's rank, which dissipate after 24 hours. While you are holding the staff, you can Cast the Spells it contains. The 1st-rank spell consumes 1 charge but the cantrip doesn't require charges. If your staff is destroyed, you can create a new one over the course of 1 hour, though it has no charges. During your daily preparations, you can merge your makeshift staff with another staff in your possession, adding the two chosen spells to it. This staff gains charges from preparing it and from expending spells. Magical staves are described on the Staves page of GM Core. At 8th level, you can expend two spells instead of one when preparing any staff, adding additional charges equal to the combined ranks of the expended spells. At 16th level, you can expend up to a total of three spells to add charges to the staff, adding additional charges equal to the combined ranks of all three spells."
      }
     }
    },
    "arcane bond": {
     "nom": "Arcane Bond",
-    "texte": "Every morning, you designate an item you own (often a wand, ring or staff, but a weapon or anything else works) as your bonded item, which grants the Drain Bonded Item free action."
+    "texte": "You place some of your magical power in a bonded item. Each day when you prepare your spells, you can designate a single item you own as your bonded item. This is typically an item associated with spellcasting, such as a wand, ring, or staff, but you are free to designate a weapon or other item. You gain the Drain Bonded Item free action."
    }
   },
-  "maitrises": "Perception trained. Fortitude trained, Reflex trained, Will expert. Simple weapons and unarmed attacks: trained. No armor, unarmored defense: trained. Skills: Arcana, plus a number of skills equal to 2 + your Intelligence modifier. Arcane spells (attack and DC): trained. Key attribute: Intelligence; 6 Hit Points + Constitution per level."
+  "maitrises": "At 1st level, you gain the listed proficiency ranks in the following statistics. You are untrained in anything not listed unless you gain a better proficiency rank in some other way. Perception: Trained in Perception. Saving Throws: Trained in Fortitude; Trained in Reflex; Expert in Will. Skills: Trained in Arcana; Trained in a number of additional skills equal to 2 plus your Intelligence modifier. Attacks: Trained in simple weapons; Trained in unarmed attacks. Defenses: Untrained in all armor; Trained in unarmored defense. Class DC: Trained in wizard class DC. Spells: Trained in spell attack modifier; Trained in spell DC. Key Attribute: Intelligence. Hit Points: 6 plus your Constitution modifier."
+ },
+ "Bard": {
+  "nom": "Bard",
+  "texte": "The many-talented artist, keeper of secrets and smooth talker, whose magical performances rally allies and sway minds. A spontaneous occult caster, they move easily between support and combat, guided by their muse.",
+  "capacites": {
+   "bard spellcasting": {
+    "nom": "Bard Spellcasting",
+    "niveau": 1,
+    "texte": "You draw upon magic from esoteric knowledge. You are a spellcaster and can cast spells of the occult tradition using the Cast a Spell activity (see Casting Spells). As a bard, when you cast spells, your incantations might be musical riffs or clever limericks, your gestures might incorporate dance and dramatic pantomiming, and you might accompany your spellcasting by playing a musical instrument. Each day, you can cast up to two 1st-rank spells. You must know spells to cast them, and you learn them via the spell repertoire class feature. The number of spells you can cast each day is called your spell slots. As you increase in level as a bard, your number of spells per day increases, as does the highest rank of spells you can cast, as shown on the Bard Spells per Day table. Some of your spells require you to attempt a spell attack to see how effective they are or have your enemies roll against your spell DC (typically by attempting a saving throw). Since your key attribute is Charisma, your spell attack modifiers and spell DCs use your Charisma modifier."
+   },
+   "spell repertoire": {
+    "nom": "Spell Repertoire",
+    "niveau": 1,
+    "texte": "The collection of spells you can cast is called your spell repertoire. At 1st level, you learn two 1st-rank occult spells of your choice and five occult cantrips of your choice. You choose these from the common spells from the occult list or from other occult spells to which you have access. You can cast any spell in your spell repertoire by using a spell slot of an appropriate spell rank. You add to this spell repertoire as you increase in level. Each time you get a spell slot (see the Bard Spells per Day table), you add a spell to your spell repertoire of the same rank. At 2nd level, you select another 1st-rank spell; at 3rd level, you select two 2nd-rank spells, and so on. When you add spells, you might add a higher-rank version of a spell you already have, so you can cast a heightened version of that spell. Though you gain them at the same rate, your spell slots and the spells in your spell repertoire are separate. If a feat or other ability adds a spell to your spell repertoire, it wouldn't give you another spell slot, and vice versa."
+   },
+   "composition spells": {
+    "nom": "Composition Spells",
+    "niveau": 1,
+    "texte": "You can infuse your performances with magic to create unique effects called compositions. Compositions are a special type of spell that often require you to use the Performance skill when casting them. Composition spells are a type of focus spell. It costs 1 Focus Point to cast a focus spell, and you start with a focus pool of 1 Focus Point. You refill your focus pool during your daily preparations, and you can regain 1 Focus Point by spending 10 minutes using the Refocus activity to perform, write a new composition, or otherwise engage your muse. Focus spells are automatically heightened to half your level rounded up, much like cantrips. Focus spells don't require spell slots, and you can't cast them using spell slots. Taking feats can give you more focus spells and increase the size of your focus pool, though your focus pool can never hold more than 3 Focus Points. You learn the counter performance composition spell, protecting against auditory and visual effects."
+   },
+   "muse": {
+    "nom": "Muse",
+    "niveau": 1,
+    "texte": "As a bard, you select one muse at 1st level. This muse leads you to great things and might be someone you know, a supernatural creature, location, deity, philosophy, or captivating mystery. Depending on the type of inspiration you receive, your 1st-level muse grants you a specific 1st-level bard feat and adds a spell to your repertoire. In addition to this, each muse opens the door to many later bard feats. If one type of inspiration is not enough to represent your muse, consider the Multifarious Muse feat."
+   },
+   "reflex expertise": {
+    "nom": "Reflex Expertise",
+    "niveau": 3,
+    "texte": "You've developed a knack for dodging danger. Your proficiency rank for Reflex saves increases to expert."
+   },
+   "signature spells": {
+    "nom": "Signature Spells",
+    "niveau": 3,
+    "texte": "Experience allows you to cast some spells more flexibly. For each spell rank you have access to, choose one spell of that rank to be a signature spell. You don't need to learn heightened versions of signature spells separately; instead, you can heighten these spells freely. If you've learned a signature spell at a higher rank than its minimum, you can also cast all its lower-rank versions without learning those separately. If you swap out a signature spell, you can choose a replacement signature spell of the same spell rank at which you learned the previous spell. You can also retrain specifically to change a signature spell to a different spell of that rank without swapping any spells; this takes as much time as retraining a spell normally does."
+   },
+   "expert spellcaster": {
+    "nom": "Expert Spellcaster",
+    "niveau": 7,
+    "texte": "Your magical techniques grow stronger. Your proficiency ranks for spell attack modifiers and spell DCs increase to expert."
+   },
+   "fortitude expertise": {
+    "nom": "Fortitude Expertise",
+    "niveau": 9,
+    "texte": "Your physique has grown hardy in your adventures. Your proficiency rank for Fortitude saves increases to expert."
+   },
+   "performer’s heart": {
+    "nom": "Performer's Heart",
+    "niveau": 9,
+    "texte": "The greatest performances require an understanding of your own mind and flawless concentration. Your proficiency rank for Will saves increases to master. When you roll a success on a Will save, you get a critical success instead."
+   },
+   "bard weapon expertise": {
+    "nom": "Bard Weapon Expertise",
+    "niveau": 11,
+    "texte": "You have become thoroughly adept with bardic weapons. Your proficiency rank for martial weapons, simple weapons, and unarmed attacks increases to expert. When you critically succeed at an attack roll using one of these weapons or an unarmed attack while one of your compositions is active, you apply the critical specialization effect for that weapon or unarmed attack."
+   },
+   "perception mastery": {
+    "nom": "Perception Mastery",
+    "niveau": 11,
+    "texte": "You've developed keen awareness and attention to detail. Your proficiency rank for Perception increases to master."
+   },
+   "light armor expertise": {
+    "nom": "Light Armor Expertise",
+    "niveau": 13,
+    "texte": "You've learned how to dodge while wearing light or no armor. Your proficiency ranks for light armor and unarmored defense increase to expert."
+   },
+   "weapon specialization": {
+    "nom": "Weapon Specialization",
+    "niveau": 13,
+    "texte": "You've learned how to inflict greater injuries with the weapons you know best. You deal 2 additional damage with weapons and unarmed attacks in which you're an expert. This damage increases to 3 if you're a master and 4 if you're legendary."
+   },
+   "master spellcaster": {
+    "nom": "Master Spellcaster",
+    "niveau": 15,
+    "texte": "You pluck the threads of magic like the strings of a harp. Your proficiency ranks for spell attack modifiers and spell DCs increase to master."
+   },
+   "greater performer’s heart": {
+    "nom": "Greater Performer's Heart",
+    "niveau": 17,
+    "texte": "Your performances warp the mind and cause emotions to flower, and understanding how to do this also forges an incomparable understanding of your own mind. Your proficiency rank for Will saves increases to legendary. When you roll a critical failure on a Will save, you get a failure instead. When you fail a Will save against an effect that deals damage, you take half damage."
+   },
+   "legendary spellcaster": {
+    "nom": "Legendary Spellcaster",
+    "niveau": 19,
+    "texte": "Your command of magic is the stuff of legends. Your proficiency ranks for spell attack modifiers and spell DCs increase to legendary."
+   },
+   "magnum opus": {
+    "nom": "Magnum Opus",
+    "niveau": 19,
+    "texte": "You have tuned your spellcasting to the highest caliber. Add two common 10th-rank occult spells to your repertoire. You gain a single 10th-rank spell slot you can use to cast these spells using bard spellcasting. Unlike other spell slots, you can't use 10th-rank slots with abilities that give you more spell slots or that let you cast spells without expending spell slots. You don't gain more 10th-rank spells as you level up, but you can take the Perfect Encore feat to gain a second slot."
+   }
+  },
+  "choix": {
+   "muse": {
+    "nom": "Muse",
+    "texte": "As a bard, you select one muse at 1st level. This muse leads you to great things and might be someone you know, a supernatural creature, location, deity, philosophy, or captivating mystery. Depending on the type of inspiration you receive, your 1st-level muse grants you a specific 1st-level bard feat and adds a spell to your repertoire. In addition to this, each muse opens the door to many later bard feats. If one type of inspiration is not enough to represent your muse, consider the Multifarious Muse feat.",
+    "options": {
+     "Enigma": {
+      "nom": "Enigma",
+      "texte": "Your muse is a mystery, driving you to uncover the hidden secrets of life and the multiverse. These muses can be people you cannot fully grasp, texts layered deeply with symbolism, or emotional paradoxes that underline a lifetime's work. If your muse is an otherworldly creature, it might be a mysterious aeon or an occult dragon; if a deity, it might be a god of self-perfection or of magic. Art inspired by an enigma muse could be cryptic, eerie, or laden with speculation and conspiracy. As a bard with the enigma muse, you support your allies by providing knowledge alongside inspiration and occult support. Muse Feat: Bardic Lore Muse Spell: sure strike"
+     },
+     "Maestro": {
+      "nom": "Maestro",
+      "texte": "Your muse constantly inspires you to greater heights of artistic prowess. For many bards, a teacher or rival fills this role, although some set their sights higher and attempt to surpass great composers of the past or blaze a new trail entirely. If your muse is a supernatural creature, it might be one who loves to perform, such as a choral angel or a lyrakien azata; if a deity, it might be a god of art and beauty. Art inspired by a maestro muse is precise and inventive, a formalist achievement. As a bard with a maestro muse, you are an inspiration to your allies and confident of your musical and oratorical abilities. Muse Feat: Lingering Composition Muse Spell: soothe"
+     },
+     "Polymath": {
+      "nom": "Polymath",
+      "texte": "Your muse is a jack of all trades, flitting between skills and pursuits. Some bards are constantly moved by new muses or draw their inspiration from an idealized being, whether it's based on a real person or purely philosophical. If your muse is a single creature, it might be an eclectic creature like a fey or one who's learned a lot over a long lifespan; if a deity, it might be a god of travel or of passion. Art inspired by a polymath muse is restless, with each composition exhibiting new techniques and an ever-evolving style. As a bard with a polymath muse, you are interested in a wide array of topics but rarely dedicated to any one, and you rarely make up your mind—you want to try everything. Muse Feat: Versatile Performance Muse Spell: phantasmal minion"
+     },
+     "Warrior": {
+      "nom": "Warrior",
+      "texte": "The battlefield is your stage, the clang of steel, your song. Your muse has seen countless battles, whether reveling in combat or resigned to its necessity. An individual soldier or general might inspire you, but so might a battlefield or weapon with a particularly profound history. If your muse is a creature, it might be an otherworldly soldier, such as an archon or devil soldier. If it's a deity, it might be a god of battle. Art inspired by a warrior muse is triumphant and strident, often detailing epic battles. As a bard with a warrior muse, you train for battle in addition to performance, and you prepare your allies for the dangers of combat. You might even wade into the thick of things with them. Muse Feat: Martial Performance Muse Spell: fear"
+     }
+    }
+   }
+  },
+  "maitrises": "At 1st level, you gain the listed proficiency ranks in the following statistics. You are untrained in anything not listed unless you gain a better proficiency rank in some other way. Perception: Expert in Perception. Saving Throws: Trained in Fortitude; Trained in Reflex; Expert in Will. Skills: Trained in Occultism; Trained in Performance; Trained in a number of additional skills equal to 4 plus your Intelligence modifier. Attacks: Trained in simple weapons; Trained in martial weapons; Trained in unarmed attacks. Defenses: Trained in light armor; Trained in unarmored defense. Class DC: Trained in bard class DC. Spells: Trained in spell attack modifier; Trained in spell DC. Key Attribute: Charisma. Hit Points: 8 plus your Constitution modifier."
+ },
+ "Druid": {
+  "nom": "Druid",
+  "texte": "The warden of nature, who prepares primal spells every morning and protects the balance of the wild. Depending on their order, they fight beside an animal companion, command plants, unleash the storm or take the shape of a beast.",
+  "capacites": {
+   "druid spellcasting": {
+    "nom": "Druid Spellcasting",
+    "niveau": 1,
+    "texte": "The power of the wild world flows through you. You are a spellcaster and can cast spells of the primal tradition using the Cast a Spell activity (see Casting Spells). As a druid, your spellcasting incantations might be pleas to the environment around you or the invocation of ancient vows; your hands might sway like willows or curl into clawlike shapes as your gestures direct your magic. At 1st level, you can prepare two 1st-rank spells and five cantrips each morning from the common spells on the primal spell list, or from other primal spells to which you gain access and learn via Learn a Spell. Prepared spells remain available to you until you cast them or until you prepare your spells again. The number of spells you can prepare each day is called your spell slots. As you increase in level as a druid, the number of spells you can prepare each day increases, as does the highest rank of spell you can cast, as shown in the Druid Spells per Day table. Some of your spells require you to attempt a spell attack to see how effective they are, or have your enemies roll against your spell DC (typically by attempting a saving throw). Since your key attribute is Wisdom, your spell attack modifier and spell DC use your Wisdom modifier."
+   },
+   "anathema": {
+    "nom": "Anathema",
+    "niveau": 1,
+    "texte": "As stewards of the natural order, druids find affronts to nature anathema. If you repeatedly perform these acts, you lose your magical abilities from the druid class, including your druid spellcasting and the benefits of your order. These abilities can be regained only if you demonstrate your repentance with an atone ritual. The following acts are anathema to all druids. Anathema: despoil natural places, consume more natural resources than you require to live comfortably, teach the Wildsong to non-druids. Your choice of druidic order adds further anathema, as detailed in the order's entry"
+   },
+   "druidic order": {
+    "nom": "Druidic Order",
+    "niveau": 1,
+    "texte": "Upon becoming a druid, you align yourself with a druidic order, which grants you a class feat, an order spell (see below), and an additional trained skill tied to your order. While you'll always be a member of your initial order, it's not unheard of for a druid to request to study with other orders in search of greater understanding of the natural world, and PC druids are among the most likely to blend the powers of different orders. Order spells are a type of focus spell. It costs 1 Focus Point to cast a focus spell, and you start with a focus pool of 1 Focus Point. You refill your focus pool during your daily preparations, and you can regain 1 Focus Point by spending 10 minutes using the Refocus activity to commune with local nature spirits or otherwise tend to the wilderness in a way befitting your order. Focus spells are automatically heightened to half your level rounded up, much like cantrips. Focus spells don't require spell slots, and you can't cast them using spell slots. Certain feats give you more focus spells. The maximum Focus Points your focus pool can hold is equal to the number of focus spells you have, but can never be more than 3 points."
+   },
+   "Shield Block": {
+    "nom": "Shield Block",
+    "niveau": 1,
+    "texte": "You gain the Shield Block general feat, a reaction that lets you reduce damage with your shield. Shield Block [reaction] Trigger: While you have your shield raised, you would take physical damage (bludgeoning, piercing, or slashing) from an attack. You snap your shield in place to ward off a blow. Your shield prevents you from taking an amount of damage up to the shield's Hardness. You and the shield each take any remaining damage, possibly breaking or destroying the shield."
+   },
+   "voice of nature": {
+    "nom": "Voice of Nature",
+    "niveau": 1,
+    "texte": "You gain your choice of the Animal Empathy or Plant Empathy druid feat."
+   },
+   "Wildsong": {
+    "nom": "Wildsong",
+    "niveau": 1,
+    "texte": "You know the Wildsong, a secret language known only within druid orders, in addition to any languages you know through your ancestry. The Wildsong is a melodic and tonal language sounding more like animal calls than a spoken tongue, and its alphabet involves fractals and spirals, like the arrangement of a seashell's chambers, a snowflake's crystals, or a fern's fronds. Teaching the Wildsong to non-druids is anathema."
+   },
+   "fortitude expertise": {
+    "nom": "Fortitude Expertise",
+    "niveau": 3,
+    "texte": "Adventures have made your physique more hardy. Your proficiency rank for Fortitude saves increases to expert."
+   },
+   "perception expertise": {
+    "nom": "Perception Expertise",
+    "niveau": 3,
+    "texte": "You remain alert to threats around you. Your proficiency rank for Perception increases to expert."
+   },
+   "reflex expertise": {
+    "nom": "Reflex Expertise",
+    "niveau": 5,
+    "texte": "You've honed your ability to dodge dangers. Your proficiency rank for Reflex saves increases to expert."
+   },
+   "expert spellcaster": {
+    "nom": "Expert Spellcaster",
+    "niveau": 7,
+    "texte": "Your command of primal forces has deepened, empowering your spells. Your proficiency ranks for spell attack modifier and spell DC increase to expert."
+   },
+   "weapon expertise": {
+    "nom": "Weapon Expertise",
+    "niveau": 11,
+    "texte": "You've improved your combat skill. Your proficiency rank for simple weapons and unarmed attacks increases to expert."
+   },
+   "wild willpower": {
+    "nom": "Wild Willpower",
+    "niveau": 11,
+    "texte": "Your primal will, like that of the greatest beast, can't be tamed. Your proficiency rank for Will saves increases to master. When you roll a success at a Will save, you get a critical success instead."
+   },
+   "medium armor expertise": {
+    "nom": "Medium Armor Expertise",
+    "niveau": 13,
+    "texte": "You've learned to defend yourself better against attacks. Your proficiency ranks for light armor, medium armor, and unarmored defense increase to expert."
+   },
+   "weapon specialization": {
+    "nom": "Weapon Specialization",
+    "niveau": 13,
+    "texte": "You inflict great injuries with the weapons you know best. You deal 2 additional damage with weapons and unarmed attacks in which you are an expert. This damage increases to 3 if you're a master, and to 4 if you're legendary."
+   },
+   "master spellcaster": {
+    "nom": "Master Spellcaster",
+    "niveau": 15,
+    "texte": "Primal magic answers your command. Your proficiency ranks for spell attack modifier and spell DC increase to master."
+   },
+   "legendary spellcaster": {
+    "nom": "Legendary Spellcaster",
+    "niveau": 19,
+    "texte": "You have developed an unparalleled rapport with the magic of nature. Your proficiency ranks for spell attack modifier and spell DC increase to legendary."
+   },
+   "primal hierophant": {
+    "nom": "Primal Hierophant",
+    "niveau": 19,
+    "texte": "You command the most potent forces of primal magic and can cast a spell of truly incredible power. You gain a single 10th-rank spell slot and can prepare a spell in that slot using druid spellcasting. Unlike with other spell slots, you can't use 10-rank slots with abilities that give you more spell slots or that let you cast spells without expending spell slots. You don't gain more 10th-rank spells as you level up, but you can take the Hierophant's Power feat to gain a second slot."
+   }
+  },
+  "choix": {
+   "druidic order": {
+    "nom": "Druidic Order",
+    "texte": "Upon becoming a druid, you align yourself with a druidic order, which grants you a class feat, an order spell (see below), and an additional trained skill tied to your order. While you'll always be a member of your initial order, it's not unheard of for a druid to request to study with other orders in search of greater understanding of the natural world, and PC druids are among the most likely to blend the powers of different orders. Order spells are a type of focus spell. It costs 1 Focus Point to cast a focus spell, and you start with a focus pool of 1 Focus Point. You refill your focus pool during your daily preparations, and you can regain 1 Focus Point by spending 10 minutes using the Refocus activity to commune with local nature spirits or otherwise tend to the wilderness in a way befitting your order. Focus spells are automatically heightened to half your level rounded up, much like cantrips. Focus spells don't require spell slots, and you can't cast them using spell slots. Certain feats give you more focus spells. The maximum Focus Points your focus pool can hold is equal to the number of focus spells you have, but can never be more than 3 points.",
+    "options": {
+     "Animal": {
+      "nom": "Animal",
+      "texte": "You have a strong connection to beasts, always feeling like you understood them (and they you) better than your own people. You stand for the animals of nature, a powerful animal companion at your side."
+     },
+     "Leaf": {
+      "nom": "Leaf",
+      "texte": "You revere the bounty of nature, acting as both a gardener and warden for the wilderness. With your leshy familiar at your side, you help areas regrow after disasters or negligent expansion and turn flora against those who would abuse them."
+     },
+     "Storm": {
+      "nom": "Storm",
+      "texte": "Whether you were born under a tempest or survived a bolt of lightning from a clear blue sky, you now carry the fury of the storm in your heart, channeling thunder to terrifying destructive effect and riding the winds through the air."
+     },
+     "Untamed": {
+      "nom": "Untamed",
+      "texte": "The uncontrollable call of the natural world courses through your body. You might have been raised by a wild animal, or you might have come to reject the artifices of cities after growing up in one. Now, primal magic grants you the ability to wear the form of an untamed creature."
+     }
+    }
+   },
+   "voice of nature": {
+    "nom": "Voice of Nature",
+    "texte": "You gain your choice of the Animal Empathy or Plant Empathy druid feat.",
+    "options": {
+     "Animal Empathy": {
+      "nom": "Animal Empathy",
+      "texte": "You have a connection to the creatures of the natural world that allows you to communicate with them on a rudimentary level. You can ask questions of, receive answers from, and use the Diplomacy skill with animals. In most cases, wild animals will give you time to make your case."
+     },
+     "Plant Empathy": {
+      "nom": "Plant Empathy",
+      "texte": "You have a connection to flora that allows you to communicate with them on a rudimentary level. You can ask questions of, receive answers from, and use the Diplomacy skill with plants and fungus."
+     }
+    }
+   }
+  },
+  "maitrises": "At 1st level, you gain the listed proficiency ranks in the following statistics. You are untrained in anything not listed unless you gain a better proficiency rank in some other way. Perception: Trained in Perception. Saving Throws: Trained in Fortitude; Trained in Reflex; Expert in Will. Skills: Trained in Nature; Trained in one skill determined by your druidic order; Trained in a number of additional skills equal to 2 plus your Intelligence modifier. Attacks: Trained in simple weapons; Trained in unarmed attacks. Defenses: Trained in light armor; Trained in medium armor; Trained in unarmored defense. Class DC: Trained in druid class DC. Spells: Trained in spell attack modifier; Trained in spell DC. Key Attribute: Wisdom. Hit Points: 8 plus your Constitution modifier."
+ },
+ "Ranger": {
+  "nom": "Ranger",
+  "texte": "The tracker and hunter of the wilds, with a bow or in melee, who marks a quarry and hounds it relentlessly. Their survival know-how guides the group, and warden spells can round out their kit.",
+  "capacites": {
+   "hunt prey": {
+    "nom": "Hunt Prey",
+    "niveau": 1,
+    "texte": "When you focus your attention on a single foe, you become unstoppable in your pursuit. You gain the Hunt Prey action."
+   },
+   "hunter’s edge": {
+    "nom": "Hunter's Edge",
+    "niveau": 1,
+    "texte": "You have trained to become a skilled hunter and tracker, gaining an extra benefit when you Hunt Prey depending on the focus of your training. Choose a hunter's edge."
+   },
+   "will expertise": {
+    "nom": "Will Expertise",
+    "niveau": 3,
+    "texte": "Your mental defenses grow stronger. Your proficiency rank for Will saves increases to expert."
+   },
+   "ranger weapon expertise": {
+    "nom": "Ranger Weapon Expertise",
+    "niveau": 5,
+    "texte": "You gain every advantage from your weapons. Your proficiency rank for martial weapons, simple weapons, and unarmed attacks increases to expert. You gain access to the critical specialization effects of all such weapons and unarmed attacks when attacking your hunted prey."
+   },
+   "trackless journey": {
+    "nom": "Trackless Journey",
+    "niveau": 5,
+    "texte": "When you move through natural terrains, you are hard to track. You always gain the benefits of the Cover Tracks action in such terrains, without moving at half your Speed."
+   },
+   "natural reflexes": {
+    "nom": "Natural Reflexes",
+    "niveau": 7,
+    "texte": "You've honed your reflexes dodging falling trees and pounding hail. Your proficiency rank for Reflex saves increases to master. When you roll a success on a Reflex save, you get a critical success instead."
+   },
+   "perception mastery": {
+    "nom": "Perception Mastery",
+    "niveau": 7,
+    "texte": "You have highly developed acuity and attention to detail. Your proficiency rank for Perception increases to master."
+   },
+   "weapon specialization": {
+    "nom": "Weapon Specialization",
+    "niveau": 7,
+    "texte": "You inflict greater injuries with the weapons you know best. You deal 2 additional damage with weapons and unarmed attacks in which you're an expert. This damage increases to 3 if you're a master, and 4 if you're legendary."
+   },
+   "nature’s edge": {
+    "nom": "Nature's Edge",
+    "niveau": 9,
+    "texte": "You always find the weak points in your foes' defenses when they're on unfavorable terrain. Enemies are off-guard to you if they're in difficult terrain."
+   },
+   "ranger expertise": {
+    "nom": "Ranger Expertise",
+    "niveau": 9,
+    "texte": "You've gained techniques that improve your cunning and skill. Your proficiency rank for your ranger DC increases to expert. If you have warden spells, your proficiency rank for spell attacks and spell DCs increases to expert."
+   },
+   "warden’s endurance": {
+    "nom": "Warden's Endurance",
+    "niveau": 11,
+    "texte": "You shake off a grizzly's grab or a poison's ill effects with equal ease. Your proficiency rank for Fortitude saves increases to master. When you roll a success on a Fortitude save, you get a critical success instead."
+   },
+   "medium armor expertise": {
+    "nom": "Medium Armor Expertise",
+    "niveau": 11,
+    "texte": "You've learned to defend yourself better against attacks. Your proficiency ranks for light armor, medium armor, and unarmored defense increase to expert."
+   },
+   "unimpeded journey": {
+    "nom": "Unimpeded Journey",
+    "niveau": 11,
+    "texte": "You move quickly through obstacles, whether they're tumbled stone or tangled undergrowth. You can ignore the effects of difficult terrain. As normal for ignoring difficult terrain, this also lets you treat the hindrances of greater difficult terrain as those of difficult terrain."
+   },
+   "martial weapon mastery": {
+    "nom": "Martial Weapon Mastery",
+    "niveau": 13,
+    "texte": "You fully understand the intricacies of weapons. Your proficiency ranks for unarmed attacks, simple weapons, and martial weapons increase to master."
+   },
+   "greater natural reflexes": {
+    "nom": "Greater Natural Reflexes",
+    "niveau": 15,
+    "texte": "You avoid explosions with reflexes a cat would envy. Your proficiency rank for Reflex saves increases to legendary. When you roll a critical failure on a Reflex save, you get a failure instead. When you fail a Reflex save against an effect that deals damage, you halve the damage you take."
+   },
+   "greater weapon specialization": {
+    "nom": "Greater Weapon Specialization",
+    "niveau": 15,
+    "texte": "Your damage from weapon specialization increases to 4 with weapons and unarmed attacks in which you're an expert, 6 if you're a master, and 8 if you're legendary."
+   },
+   "perception legend": {
+    "nom": "Perception Legend",
+    "niveau": 15,
+    "texte": "You notice the almost imperceptible. Your proficiency rank for Perception increases to legendary."
+   },
+   "masterful hunter": {
+    "nom": "Masterful Hunter",
+    "niveau": 17,
+    "texte": "You have honed your abilities as a hunter to incredible levels. Your proficiency rank for your ranger class DC increases to master. If you have warden spells, your proficiency rank for spell attacks and spell DCs increases to master. When using a ranged weapon that you have master proficiency in, you can ignore the penalty if attacking your hunted prey within the weapon's second and third range increments. If you have master proficiency in Perception, you gain a +4 circumstance bonus to Perception checks when you Seek your prey, and if you have master proficiency in Survival, you gain a +4 circumstance bonus to Survival checks when you Track your prey. You also gain an additional benefit depending on your hunter's edge."
+   },
+   "medium armor mastery": {
+    "nom": "Medium Armor Mastery",
+    "niveau": 19,
+    "texte": "Your skill with light and medium armor improves, increasing your ability to avoid blows. Your proficiency ranks for light and medium armor, as well as for unarmored defense, increase to master."
+   },
+   "swift prey": {
+    "nom": "Swift Prey",
+    "niveau": 19,
+    "texte": "You size up your prey with a glance. You can use Hunt Prey as a free action if it's your first action of your turn."
+   }
+  },
+  "choix": {
+   "hunter's edge": {
+    "nom": "Hunter's Edge",
+    "texte": "You have trained to become a skilled hunter and tracker, gaining an extra benefit when you Hunt Prey depending on the focus of your training. Choose a hunter's edge.",
+    "options": {
+     "Flurry": {
+      "nom": "Flurry",
+      "texte": "You have trained to unleash a devastating flurry of attacks upon your prey. Your multiple attack penalty for attacks against your hunted prey is –3 (–2 with an agile attack) on your second attack of the turn instead of –5, and –6 (–4 with an agile attack) on your third or subsequent attack of the turn, instead of –10. Masterful Hunter (17th): You can blend your weapon mastery with skillful targeting to make a series of precise attacks. If you have master proficiency with your weapon, your multiple attack penalty for attacks against your hunted prey is –2 (–1 with an agile weapon) on your second attack of the turn, and –4 (–2 with an agile weapon) on your third and subsequent attacks of the turn."
+     },
+     "Precision": {
+      "nom": "Precision",
+      "texte": "You have trained to aim for your prey's weak points. The first time you hit your hunted prey in a round, you also deal 1d8 additional precision damage. (Precision damage increases the damage you already deal, using the same type, but is ineffective against creatures that lack vital organs or weak points.) At 11th level, the extra damage increases to 2d8 precision damage, and at 19th level, the extra damage increases to 3d8 precision damage. Masterful Hunter (17th): Your weapon mastery allows you to hit your prey's vital areas multiple times. The second time in a round you hit your hunted prey, you also deal 1d8 precision damage. At 19th level, your second hit in a round against your hunted prey deals 2d8 precision damage, and your third hit in a round against your hunted prey deals 1d8 precision damage."
+     },
+     "Outwit": {
+      "nom": "Outwit",
+      "texte": "You are talented at outwitting and evading your prey. You gain a +2 circumstance bonus to Deception checks, Intimidation checks, Stealth checks, and any checks to Recall Knowledge about the prey, and a +1 circumstance bonus to AC against your prey's attacks. Masterful Hunter (17th): Your mastery of skills allows you to overwhelm your prey. If you have master proficiency in Deception, Intimidation, Stealth, or the skill you use to Recall Knowledge about your prey, increase the circumstance bonus against the prey with that skill from +2 to +4. If you have master proficiency with your armor, increase the circumstance bonus to AC against the prey from +1 to +2."
+     }
+    }
+   }
+  },
+  "maitrises": "At 1st level, you gain the listed proficiency ranks in the following statistics. You are untrained in anything not listed unless you gain a better proficiency rank in some other way. Perception: Expert in Perception. Saving Throws: Expert in Fortitude; Expert in Reflex; Trained in Will. Skills: Trained in Nature; Trained in Survival; Trained in a number of additional skills equal to 4 plus your Intelligence modifier. Attacks: Trained in simple weapons; Trained in martial weapons; Trained in unarmed attacks. Defenses: Trained in light armor; Trained in medium armor; Trained in unarmored defense. Class DC: Trained in ranger class DC. Key Attribute: Strength or Dexterity. Hit Points: 10 plus your Constitution modifier."
+ },
+ "Witch": {
+  "nom": "Witch",
+  "texte": "A spellcaster whose magic is the gift of a mysterious patron, passed on through a familiar that holds their spells. Their hexes hamper foes and support allies, in the tradition their patron grants.",
+  "capacites": {
+   "patron": {
+    "nom": "Patron",
+    "niveau": 1,
+    "texte": "You weren't born with the power to cast spells, nor have you spent years dedicated to worship, study, or uncovering mystical secrets. Your magic instead has been gifted to you by a potent being, one who knows that by empowering you so, you'll further the being's agenda in the world, whatever it may be. This entity is typically mysterious and distant, revealing little of their identity and motivations. They make their will known to you in abstract signs such as omens, dreams, or similar subtleties rather than words. Rather than interacting with you directly, your patron works through a familiar—a mystical creature that teaches you, serves as the conduit for your patron's magic, and maybe even keeps an eye on you to ensure you're furthering your patron's nebulous ends. At 1st level, choose your patron, which determines your spellcasting tradition and grants you the skill for that tradition of magic, your first witch's lesson and a unique familiar ability."
+   },
+   "familiar": {
+    "nom": "Familiar",
+    "niveau": 1,
+    "texte": "Your patron has sent you a familiar, a mystical creature that teaches you magic and facilitates your spells. This familiar follows the familiar rules, though as it's a direct conduit between you and your patron, it's more powerful than typical familiars. Your familiar gains two additional familiar abilities: one of these is a unique ability based on your patron and is always selected, and the other is an additional familiar ability that can be selected daily as normal. Your familiar gains another extra ability at 6th, 12th, and 18th levels. Spells: Your familiar is the source and repository of the spells your patron has bestowed upon you, and you must commune with your familiar to prepare your spells each day using your witch spellcasting. Your familiar starts off knowing 10 cantrips, five 1st-rank spells, and one additional spell determined by your patron's initial lesson. You choose these spells from the common spells of the tradition determined by your patron or from other spells of that tradition you gain access to. Each time you gain a level, your patron teaches your familiar two new spells of any rank for which you have spell slots, chosen from common spells of your tradition or others you gain access to. Feats can also grant your familiar additional spells. Learning Spells: Your familiar can learn new spells independently of your patron. It can learn any spell on your tradition's spell list by physically consuming a written version of that spell over the course of 1 hour. This can be a scroll of that spell, or you can prepare a written version using the Learn a Spell exploration activity. You and your familiar can use the Learn a Spell activity to teach your familiar a spell from another witch's familiar. Both familiars must be present for the entirety of the activity, the spell must be on your spellcasting tradition's spell list, and you must pay the usual cost for that activity, typically in the form of an offering to the other familiar's patron. You can't prepare spells from another witch's familiar. Undying: If your familiar dies, your patron replaces it during your next daily preparations. The new familiar might be a duplicate or reincarnation of your former familiar or a new entity altogether, but it knows the same spells your former familiar knew regardless. Your familiar's death doesn't affect any spells you have already prepared."
+   },
+   "witch spellcasting": {
+    "nom": "Witch Spellcasting",
+    "niveau": 1,
+    "texte": "Using your familiar as a conduit, your patron provides you the power to cast spells. You are a spellcaster, and you can cast spells of your patron's tradition using the Cast a Spell activity. As a witch, when you cast spells, your incantations might rhyme, your gestures might be as simple as an ominous pointing finger or a complex folk sign, and your familiar might even echo your words or movements slightly as your patron's magic surges. At 1st level, you can prepare up to two 1st-rank spells and five cantrips each morning from the spells your familiar knows. Prepared spells remain available to you until you cast them or until you prepare your spells again. The number of spells you can prepare each day is called your spell slots. As you increase in level as a witch, the number of spells you can prepare each day increases, as does the highest rank of spell you can cast, as shown in the Witch Spells per Day table. Some of your spells require you to attempt a spell attack to see how effective they are, or have your enemies roll against your spell DC (typically by attempting a saving throw). Since your key attribute is Intelligence, your spell attack modifier and spell DC use your Intelligence modifier."
+   },
+   "hexes": {
+    "nom": "Hexes",
+    "niveau": 1,
+    "texte": "As a favored agent of your patron, you can invoke their power for a more direct magical intervention. A hex is a spell shaped by your patron and sent to you through your familiar, rather than an ability you use directly. Your patron expects you to advance its interests and does not take kindly to repeated requests for aid; as such, you can use only one hex each turn, and any attempts to use a second hex on that turn fail and the actions are lost. Hex spells are a type of focus spell. It costs 1 Focus Point to cast a focus spell, and you start with a focus pool of 1 Focus Point. You refill your focus pool during your daily preparations, and you can regain 1 Focus Point by spending 10 minutes using the Refocus activity to commune with your familiar. Focus spells are automatically heightened to half your level rounded up, much like cantrips. Focus spells don't require spell slots, and you can't cast them using spell slots. Certain feats give you more focus spells. The maximum Focus Points your focus pool can hold is equal to the number of focus spells you have, but it can never be more than 3 points. You learn your choice of the patron's puppet hex or phase familiar hex, which let you command your familiar or defend it from harm, respectively. You learn most other hexes from witch lessons."
+   },
+   "magical fortitude": {
+    "nom": "Magical Fortitude",
+    "niveau": 5,
+    "texte": "Your patron's power boosts your physical resiliency. Your proficiency rank for Fortitude saves increases to expert."
+   },
+   "Familiar ability": {
+    "nom": "Familiar Ability",
+    "niveau": 6,
+    "texte": "Your familiar gains another extra ability at 6th, 12th, and 18th levels."
+   },
+   "expert spellcaster": {
+    "nom": "Expert Spellcaster",
+    "niveau": 7,
+    "texte": "You've learned to better control the power your patron has granted you. Your proficiency ranks for spell attack modifier and spell DC increase to expert."
+   },
+   "reflex expertise": {
+    "nom": "Reflex Expertise",
+    "niveau": 9,
+    "texte": "Your reflexes are lightning fast, helping you avoid danger. Your proficiency rank for Reflex saves increases to expert."
+   },
+   "perception expertise": {
+    "nom": "Perception Expertise",
+    "niveau": 11,
+    "texte": "You remain alert to threats around you. Your proficiency rank for Perception increases to expert."
+   },
+   "weapon expertise": {
+    "nom": "Weapon Expertise",
+    "niveau": 11,
+    "texte": "Through sheer experience, you've improved your technique with your weapons. Your proficiency ranks for simple weapons and unarmed attacks increase to expert."
+   },
+   "defensive robes": {
+    "nom": "Defensive Robes",
+    "niveau": 13,
+    "texte": "The flow of magic through your spellcasting and your defensive training combine to help you get out of the way before an attack. Your proficiency rank in unarmored defense increases to expert."
+   },
+   "weapon specialization": {
+    "nom": "Weapon Specialization",
+    "niveau": 13,
+    "texte": "You can inflict greater injuries with the weapons you know. You deal 2 additional damage with weapons and unarmed attacks in which you are an expert. This damage increases to 3 if you're a master and 4 if you're legendary."
+   },
+   "master spellcaster": {
+    "nom": "Master Spellcaster",
+    "niveau": 15,
+    "texte": "You've achieved mastery over your patron's magic. Your proficiency ranks for spell attack modifier and spell DC increase to master."
+   },
+   "will of the pupil": {
+    "nom": "Will of the Pupil",
+    "niveau": 17,
+    "texte": "Communion with your familiar has steeled your mental fortitude. Your proficiency rank for Will saves increases to master. When you roll a success on a Will save, you get a critical success instead."
+   },
+   "legendary spellcaster": {
+    "nom": "Legendary Spellcaster",
+    "niveau": 19,
+    "texte": "You've perfected your command of the magic your patron provides. Your proficiency ranks for spell attack modifier and spell DC increase to legendary."
+   },
+   "patron’s gift": {
+    "nom": "Patron's Gift",
+    "niveau": 19,
+    "texte": "Your patron grants you the power to command incredible works of magic. You gain a single 10th-rank spell slot and can prepare a spell in that slot using witch spellcasting. Unlike with other spell slots, you can't use 10th-rank slots with abilities that give you more spell slots or that let you cast spells without expending spell slots. You don't gain more 10th-rank spells as you level up, but you can take the Patron's Truth feat to gain a second slot."
+   }
+  },
+  "choix": {
+   "patron": {
+    "nom": "Patron",
+    "texte": "You weren't born with the power to cast spells, nor have you spent years dedicated to worship, study, or uncovering mystical secrets. Your magic instead has been gifted to you by a potent being, one who knows that by empowering you so, you'll further the being's agenda in the world, whatever it may be. This entity is typically mysterious and distant, revealing little of their identity and motivations. They make their will known to you in abstract signs such as omens, dreams, or similar subtleties rather than words. Rather than interacting with you directly, your patron works through a familiar—a mystical creature that teaches you, serves as the conduit for your patron's magic, and maybe even keeps an eye on you to ensure you're furthering your patron's nebulous ends. At 1st level, choose your patron, which determines your spellcasting tradition and grants you the skill for that tradition of magic, your first witch's lesson and a unique familiar ability.",
+    "options": {
+     "Faith's Flamekeeper": {
+      "nom": "Faith's Flamekeeper",
+      "texte": "Your patron contacted you in a moment your willpower was close to sputtering out. Their reassuring presence was like breath and kindling bringing an ember back aflame, their magic giving you the strength to carry on and bring others to your cause. Your patron is likely a divine being like an angel or aeon acting covertly, though the possibility exists they might be a more sinister entity, using you to unknown ends. Spell List: Divine Patron Skill: Religion Lesson of Fervor's Grasp: Your patron has taught you that nothing can seize the heart like faith, whether used to inspire or direct. You gain the stoke the heart hex cantrip and your familiar learns command. Familiar of Restored Spirit: Your familiar is pleasantly warm and soft, seeming to wash away worries with its mere presence. When you Cast or Sustain a hex, one willing creature within 15 feet of your familiar gains temporary Hit Points equal to 2 + half your level, which last until the start of your next turn."
+     },
+     "The Inscribed One": {
+      "nom": "The Inscribed One",
+      "texte": "No words passed your patron's lips in the moment you met; instead, words and glyphs danced across their skin while symbols and numbers swam in the depths of their eyes, spelling out their will in a torrent of words and wisdom. Your patron might be a powerful archmage, or even one of their abandoned artifacts, searching for a successor. Spell List: Arcane Patron Skill: Arcana Lesson of Glyph's Supremacy: Your patron teaches that the written word can accomplish so much more than it seems. You gain the discern secrets hex and your familiar learns runic weapon. Familiar of Flowing Script: Your familiar is covered in a pattern that looks similar to letters in an unknown language, one that seems to draw attention even as it eludes understanding. When you Cast or Sustain a hex, the letters begin to rapidly change, causing a distraction. Until the start of your next turn, your familiar can provide flanking for you and your allies as though it were able to attack and had a reach of 5 feet; this is a visual effect."
+     },
+     "The Resentment": {
+      "nom": "The Resentment",
+      "texte": "A single feeling radiated from your patron in the moment you met them, as palpable as heat from a fire: the desire to see every tall poppy felled and every proud nail hammered down, whether to righteously bring justice for small folk or the base urge to see the powerful defeated. Your patron is likely far from the upper echelons of its kind, such as a hag ousted from its coven or a quasi-divinity or a lower-rank demon. This leaves it only subtler and weaker tools to see its ends met: curses, hexes, and you. Spell List: Occult Patron Skill: Occultism Lesson of Strength's Impermanence: Your patron has taught you that power can be taken much more easily that it can be built. You gain the evil eye hex cantrip and your familiar learns enfeeble. Familiar of Ongoing Misery: Your familiar seems hostile to all creatures other than you, hissing at them if they get too near. When you Cast or Sustain a hex, your familiar can curse a creature within 15 feet of it, prolonging one negative condition of your choice affecting the creature by 1 round. This extension can be applied only once to a given case of a condition. This is a curse effect. This prolongs only conditions with a timed duration (such as \"1 round\" or \"until the end of your next turn\") and doesn't prevent conditions from being removed by other means."
+     },
+     "Silence in Snow": {
+      "nom": "Silence in Snow",
+      "texte": "Bitter cold heralded your patron's appearance, in the depths of the winter solstice or on a frozen peak at the end of the world. Your patron might be a winter hag, ice yai, or other spirit of the cold, but one thing is clear as ice—their power is not to be underestimated. Spell List: Primal Patron Skill: Nature Lesson of Winter's Chill: Your patron taught you the power of winter firsthand by subjecting you to frost and snow. You learn the clinging ice hex cantrip and your familiar learns gust of wind. Familiar of Freezing Rime: Your familiar is cold to the touch, its breath always visible. When you Cast or Sustain a hex, you can cause ice to form in a 5-foot burst centered on a square of your familiar's space. Those squares are difficult terrain until the start of your next turn."
+     },
+     "Spinner of Threads": {
+      "nom": "Spinner of Threads",
+      "texte": "You met your patron in a memory of an encounter yet to come or a premonition of something long since passed, as they untangled and re-spun the tapestry of time and fate. Was your patron a norn? A herald of a deity of fate, of passages, or of trickery? Could it even be a single individual appearing at three or more points in its timeline—multiple versions of the same being, parallel threads converging on a single moment? Spell List: Occult Patron Skill: Occultism Lesson of Fate's Vicissitudes: Your patron's harsh lesson is that fate spares no one, rising and falling in turn for all. You gain the nudge fate hex cantrip and your familiar learns sure strike. Familiar of Balanced Luck: Your familiar has a spot on its body that looks like a good luck charm or a bad omen, depending on the angle. When you Cast or Sustain a hex, one creature within 15 feet of your familiar gets your choice of either a +1 status bonus to its AC or a –1 status penalty to its AC until the start of your next turn."
+     },
+     "Starless Shadow": {
+      "nom": "Starless Shadow",
+      "texte": "Your patron first contacted you at the witching hour, as your body lay paralyzed by sleep while your mind had yet to escape the waking world. Your patron might be a creature of the realm of shadows or a long-forgotten spirit of twilight—all you remember of them are haunting eyes of moonlight, offering you power from the darkness. Spell List: Occult Patron Skill: Occultism Lesson of Night's Terrors: Your patron taught you that the darkness can hide all manner of things best left unseen. You gain the shroud of night hex cantrip, and your familiar learns fear. Familiar of Stalking Night: Your familiar is dark of fur or feather, and light seems to disappear into it. When you Cast or Sustain a hex, and your familiar is adjacent to an enemy to which it's concealed, hidden, or undetected, the enemy becomes frightened 1."
+     },
+     "Wilding Steward": {
+      "nom": "Wilding Steward",
+      "texte": "When your patron appeared before you, they moved with the grace and ferocity of the wilderness, their voice the creaking of trees and the sound of hoof against unspoiled earth. They might have been a dryad queen or a primeval beast, but it seemed all of nature was theirs to defend. Spell List: Primal Patron Skill: Nature Lesson of Wild Speech: Your patron has taught you the complexities of nonverbal speech, letting you influence and call animals and plants to you. You gain the wilding word hex cantrip and your familiar learns your choice of summon animal or summon plant or fungus Familiar of Keen Senses: Your familiar has glinting eyes, twitching ears, or some other sign of a beast's powerful senses. When you Cast or Sustain a hex, your familiar gains your choice of an imprecise scent, tremorsense, or wavesense, with a range of 60 feet until the start of your next turn, and it can immediately Point Out as a free action."
+     }
+    }
+   },
+   "witch hex": {
+    "nom": "First Hex",
+    "texte": "As a favored agent of your patron, you can invoke their power for a more direct magical intervention. A hex is a spell shaped by your patron and sent to you through your familiar, rather than an ability you use directly. Your patron expects you to advance its interests and does not take kindly to repeated requests for aid; as such, you can use only one hex each turn, and any attempts to use a second hex on that turn fail and the actions are lost. Hex spells are a type of focus spell. It costs 1 Focus Point to cast a focus spell, and you start with a focus pool of 1 Focus Point. You refill your focus pool during your daily preparations, and you can regain 1 Focus Point by spending 10 minutes using the Refocus activity to commune with your familiar. Focus spells are automatically heightened to half your level rounded up, much like cantrips. Focus spells don't require spell slots, and you can't cast them using spell slots. Certain feats give you more focus spells. The maximum Focus Points your focus pool can hold is equal to the number of focus spells you have, but it can never be more than 3 points. You learn your choice of the patron's puppet hex or phase familiar hex, which let you command your familiar or defend it from harm, respectively. You learn most other hexes from witch lessons.",
+    "options": {
+     "Patron's Puppet": {
+      "nom": "Patron's Puppet",
+      "texte": "Trigger: Your turn begins. At your unspoken plea, your patron temporarily assumes control over your familiar. You Command your familiar, allowing it to take its normal actions this turn. Your Command does not have the auditory or concentrate traits; your patron simply moves its agent directly."
+     },
+     "Phase Familiar": {
+      "nom": "Phase Familiar",
+      "texte": "Trigger: Your familiar would take damage. Your patron momentarily recalls your familiar to the ether, shifting it from its solid, physical form into a ghostly version of itself. Against the triggering damage, your familiar gains resistance 5 to all damage and is immune to precision damage."
+     }
+    }
+   }
+  },
+  "maitrises": "At 1st level, you gain the listed proficiency ranks in the following statistics. You are untrained in anything not listed unless you gain a better proficiency rank in some other way. Perception: Trained in Perception. Saving Throws: Trained in Fortitude; Trained in Reflex; Expert in Will. Skills: Trained in one skill determined by your patron; Trained in a number of additional skills equal to 3 plus your Intelligence modifier. Attacks: Trained in simple weapons; Trained in unarmed attacks. Defenses: Untrained in all armor; Trained in unarmored defense. Class DC: Trained in witch class DC. Spells: Trained in spell attack modifier; Trained in spell DC. Key Attribute: Intelligence. Hit Points: 6 plus your Constitution modifier.",
+  "lecons": {
+   "Lesson of Dreams": {
+    "nom": "Lesson of Dreams",
+    "texte": "Lesson Type: Basic. Dreams can be a window to greater insights. You gain the Veil of Dreams hex, and your familiar learns Sleep."
+   },
+   "Lesson of the Elements": {
+    "nom": "Lesson of the Elements",
+    "texte": "Lesson Type: Basic. Natural disasters and inclement weather hold more power than the mightiest creature. You gain the Elemental Betrayal hex. Your familiar learns your choice of breathe fire, gust of wind, hydraulic push, or pummeling rubble."
+   },
+   "Lesson of Life": {
+    "nom": "Lesson of Life",
+    "texte": "Lesson Type: Basic. Life can be shared. You gain the Life Boost hex, and your familiar learns Spirit Link."
+   },
+   "Lesson of Protection": {
+    "nom": "Lesson of Protection",
+    "texte": "Lesson Type: Basic. An ounce of protection is worth a pound of cure. You gain the Blood Ward hex, and your familiar learns Mystic Armor."
+   },
+   "Lesson of Vengeance": {
+    "nom": "Lesson of Vengeance",
+    "texte": "Lesson Type: Basic. Suffer not even the smallest slights. You gain the Needle of Vengeance hex, and your familiar learns Phantom Pain."
+   },
+   "Lesson of Mischief": {
+    "nom": "Lesson of Mischief",
+    "texte": "Lesson Type: Greater. Nothing's wrong with some mischief, now and then. You gain the Deceiver's Cloak hex, and your familiar learns Mad Monkeys."
+   },
+   "Lesson of Shadow": {
+    "nom": "Lesson of Shadow",
+    "texte": "Lesson Type: Greater. A shadow is far from empty—it contains something of the person who casts it. You gain the Malicious Shadow hex, and your familiar learns Chilling Darkness."
+   },
+   "Lesson of Snow": {
+    "nom": "Lesson of Snow",
+    "texte": "Lesson Type: Greater. Emulate snow, for it can snuff out life despite its gentleness. You gain the Personal Blizzard hex, and your familiar learns Wall of Wind."
+   },
+   "Lesson of Death": {
+    "nom": "Lesson of Death",
+    "texte": "Lesson Type: Major. Death is final, yet not as inescapable as it may seem. You gain the Curse of Death hex, and your familiar learns Raise Dead."
+   },
+   "Lesson of Renewal": {
+    "nom": "Lesson of Renewal",
+    "texte": "Lesson Type: Major. Entropy comes for all, but it can be wound back through effort. You gain the Restorative Moment hex, and your familiar learns Field of Life."
+   }
+  },
+  "familier": {
+   "nom": "Familiar",
+   "texte": "Your patron has sent you a familiar, a mystical creature that teaches you magic and facilitates your spells. This familiar follows the familiar rules, though as it's a direct conduit between you and your patron, it's more powerful than typical familiars. Your familiar gains two additional familiar abilities: one of these is a unique ability based on your patron and is always selected, and the other is an additional familiar ability that can be selected daily as normal. Your familiar gains another extra ability at 6th, 12th, and 18th levels. Spells: Your familiar is the source and repository of the spells your patron has bestowed upon you, and you must commune with your familiar to prepare your spells each day using your witch spellcasting. Your familiar starts off knowing 10 cantrips, five 1st-rank spells, and one additional spell determined by your patron's initial lesson. You choose these spells from the common spells of the tradition determined by your patron or from other spells of that tradition you gain access to. Each time you gain a level, your patron teaches your familiar two new spells of any rank for which you have spell slots, chosen from common spells of your tradition or others you gain access to. Feats can also grant your familiar additional spells. Learning Spells: Your familiar can learn new spells independently of your patron. It can learn any spell on your tradition's spell list by physically consuming a written version of that spell over the course of 1 hour. This can be a scroll of that spell, or you can prepare a written version using the Learn a Spell exploration activity. You and your familiar can use the Learn a Spell activity to teach your familiar a spell from another witch's familiar. Both familiars must be present for the entirety of the activity, the spell must be on your spellcasting tradition's spell list, and you must pay the usual cost for that activity, typically in the form of an offering to the other familiar's patron. You can't prepare spells from another witch's familiar. Undying: If your familiar dies, your patron replaces it during your next daily preparations. The new familiar might be a duplicate or reincarnation of your former familiar or a new entity altogether, but it knows the same spells your former familiar knew regardless. Your familiar's death doesn't affect any spells you have already prepared.",
+   "capacites": {
+    "Accompanist": {
+     "nom": "Accompanist",
+     "texte": "On each Performance check you make, if your familiar is close by and able to act, it joins in: +1 circumstance bonus, +2 if you're a master in Performance.",
+     "type": "familiar"
+    },
+    "Construct": {
+     "nom": "Construct",
+     "texte": "Construct trait instead of animal: it can't be affected by disease, death effects, drained, doomed, fatigued, nonlethal attacks, healing, paralyzed, sickened, poison, spirit, unconscious, void and vitality. Requires Tough.",
+     "type": "familiar"
+    },
+    "Damage Avoidance": {
+     "nom": "Damage Avoidance",
+     "texte": "Pick one type of saving throw: on a success at it, the familiar takes no damage (other effects still apply).",
+     "type": "familiar"
+    },
+    "Dragon": {
+     "nom": "Dragon",
+     "texte": "Dragon trait instead of animal.",
+     "type": "familiar"
+    },
+    "Elemental": {
+     "nom": "Elemental",
+     "texte": "Elemental trait instead of animal, plus your choice of air, earth, fire, metal, water or wood; immune to bleed, paralyzed, poison, sleep and its own element. Requires Resistance.",
+     "type": "familiar"
+    },
+    "Focused Rejuvenation": {
+     "nom": "Focused Rejuvenation",
+     "texte": "Each time you Refocus, the familiar regains 1 Hit Point per level.",
+     "type": "familiar"
+    },
+    "Fungus": {
+     "nom": "Fungus",
+     "texte": "Fungus trait instead of animal.",
+     "type": "familiar"
+    },
+    "Independent": {
+     "nom": "Independent",
+     "texte": "In an encounter, if you don't command it, it still gets 1 action each round; you usually decide its use, though the GM may let it choose. No effect with Valet or other abilities needing a command, nor if you can ride it.",
+     "type": "familiar"
+    },
+    "Kinspeech": {
+     "nom": "Kinspeech",
+     "texte": "It understands and talks with animals of its own species. Requires an animal familiar, the Speech ability and 6th level.",
+     "type": "familiar"
+    },
+    "Major Resistance": {
+     "nom": "Major Resistance",
+     "texte": "The resistance from its Resistance ability rises to a value equal to your level. Requires 8th level.",
+     "type": "familiar"
+    },
+    "Master's Form": {
+     "nom": "Master's Form",
+     "texte": "1 action: it takes the shape of a humanoid of your ancestry (same age, gender and build as its true form), always the same one, keeping a visible trace of its nature (cat's eyes, forked tongue...). Like humanoid form, but only for looks: no new abilities. Requires Manual Dexterity and Speech.",
+     "type": "familiar"
+    },
+    "Partner in Crime": {
+     "nom": "Partner in Crime",
+     "texte": "Though a minion, it gets 1 reaction when each of its turns begins, usable solely to Aid your Deception or Thievery check (after the usual preparation); its check to Aid succeeds automatically, or critically succeeds if you're a master in that skill.",
+     "type": "familiar"
+    },
+    "Plant": {
+     "nom": "Plant",
+     "texte": "Plant trait instead of animal.",
+     "type": "familiar"
+    },
+    "Plant Form": {
+     "nom": "Plant Form",
+     "texte": "Plant familiar: 1 action to become a Tiny plant close to its nature, as with one with plants. Requires the plant trait.",
+     "type": "familiar"
+    },
+    "Resistance": {
+     "nom": "Resistance",
+     "texte": "Two types of your choice among acid, cold, electricity, fire, poison and sonic: resistance equal to half your level (at least 1).",
+     "type": "familiar"
+    },
+    "Skilled": {
+     "nom": "Skilled",
+     "texte": "One skill other than Acrobatics or Stealth: its modifier becomes your level + your spellcasting attribute modifier. Can be taken several times, for different skills.",
+     "type": "familiar"
+    },
+    "Speech": {
+     "nom": "Speech",
+     "texte": "It understands and speaks a language you know.",
+     "type": "familiar"
+    },
+    "Spellcasting": {
+     "nom": "Spellcasting",
+     "texte": "One spell from your repertoire or prepared today, at least 5 ranks below your highest slot: the familiar can cast it once a day, with your tradition, spell attack and spell DC. A drawback for the caster hits both of you. Requires casting 6th-rank spells from slots.",
+     "type": "familiar"
+    },
+    "Toolbearer": {
+     "nom": "Toolbearer",
+     "texte": "It carries a toolkit of up to light Bulk; while it's adjacent, you draw and stow the tools within the action that uses them, as if you wore them. Requires Manual Dexterity.",
+     "type": "familiar"
+    },
+    "Touch Telepathy": {
+     "nom": "Touch Telepathy",
+     "texte": "It communicates with you telepathically by touch; with Speech, with any creature it touches that shares a language with it.",
+     "type": "familiar"
+    },
+    "Valet": {
+     "nom": "Valet",
+     "texte": "When you command it, it doesn't spend its 2 actions at once: twice at most before your turn ends, you can have it Interact to fetch an item of light or negligible Bulk you're wearing (not a stowed one) and put it in a free hand. With a different number of actions: one item per action.",
+     "type": "familiar"
+    },
+    "Absorb Familiar": {
+     "nom": "Absorb Familiar",
+     "texte": "The familiar turns into a mark on your skin (birthmark, tattoo or gem loosely shaped like it). It can then only change back, isn't hit by area effects and must be targeted on its own, which means knowing it's a creature: allies can heal it, most foes overlook it. A DC 20 Perception check to Seek reveals what it is. It still shares its feelings by empathy. Changing form: a 1-minute activity, concentrate.",
+     "type": "master"
+    },
+    "Cantrip Connection": {
+     "nom": "Cantrip Connection",
+     "texte": "One more prepared cantrip, or one cantrip added to your repertoire, each time you pick this ability; it can be retrained but not changed otherwise. Requires preparing cantrips or having them in a repertoire.",
+     "type": "master"
+    },
+    "Familiar Focus": {
+     "nom": "Familiar Focus",
+     "texte": "Once a day, the familiar spends 2 actions (concentrate) to restore 1 Focus Point to your pool, up to your maximum. Requires a focus pool.",
+     "type": "master"
+    },
+    "Innate Surge": {
+     "nom": "Innate Surge",
+     "texte": "Once a day, you can cast again an innate spell from an ancestry feat that you already cast today (you still Cast the Spell and meet its other conditions).",
+     "type": "master"
+    },
+    "Lifelink": {
+     "nom": "Lifelink",
+     "texte": "Reaction (concentrate) when damage would drop the familiar to 0 Hit Points: you take all of it instead; special effects tied to that damage (a venom...) still apply.",
+     "type": "master"
+    },
+    "Recall Familiar": {
+     "nom": "Recall Familiar",
+     "texte": "Once a day, a 3-action activity (concentrate): teleports the familiar into your space if it's within 1 mile; otherwise the call fails. A teleportation effect.",
+     "type": "master"
+    },
+    "Restorative Familiar": {
+     "nom": "Restorative Familiar",
+     "texte": "Once a day, the familiar, in your space, spends 2 actions (concentrate) to heal you: you regain 1d8 Hit Points times half your level (at least 1d8).",
+     "type": "master"
+    },
+    "Share Senses": {
+     "nom": "Share Senses",
+     "texte": "Once every 10 minutes, 1 action (concentrate): you perceive through the familiar's senses for up to 1 minute, sensing nothing through your own body; you can Dismiss it.",
+     "type": "master"
+    },
+    "Spell Battery": {
+     "nom": "Spell Battery",
+     "texte": "One extra spell slot, at least 3 ranks below your highest slot. Requires casting 4th-rank spells from slots.",
+     "type": "master"
+    },
+    "Spell Delivery": {
+     "nom": "Spell Delivery",
+     "texte": "Familiar in your space: you cast a touch-range spell and hand it to the familiar, which spends its 2 actions that round to go and touch the chosen target; if it doesn't touch it this turn, the spell does nothing.",
+     "type": "master"
+    },
+    "Amphibious": {
+     "nom": "Amphibious",
+     "texte": "Amphibious trait: it breathes air and water, with both land and swim Speeds, each set to the higher of the two.",
+     "type": "familiar"
+    },
+    "Burrower": {
+     "nom": "Burrower",
+     "texte": "Burrow Speed of 5 feet, enough to dig Tiny holes.",
+     "type": "familiar"
+    },
+    "Climber": {
+     "nom": "Climber",
+     "texte": "Climb Speed of 25 feet.",
+     "type": "familiar"
+    },
+    "Darkvision": {
+     "nom": "Darkvision",
+     "texte": "It gains darkvision.",
+     "type": "familiar"
+    },
+    "Echolocation": {
+     "nom": "Echolocation",
+     "texte": "Hearing works as a precise sense for it within 20 feet.",
+     "type": "familiar"
+    },
+    "Fast Movement": {
+     "nom": "Fast Movement",
+     "texte": "One of its Speeds goes from 25 feet to 40 feet.",
+     "type": "familiar"
+    },
+    "Flier": {
+     "nom": "Flier",
+     "texte": "Fly Speed of 25 feet.",
+     "type": "familiar"
+    },
+    "Manual Dexterity": {
+     "nom": "Manual Dexterity",
+     "texte": "Up to two of its limbs serve as hands for manipulate actions.",
+     "type": "familiar"
+    },
+    "Scent": {
+     "nom": "Scent",
+     "texte": "Scent as an imprecise sense within 30 feet.",
+     "type": "familiar"
+    },
+    "Tough": {
+     "nom": "Tough",
+     "texte": "Its maximum Hit Points rise by 2 per level.",
+     "type": "familiar"
+    }
+   }
+  }
  }
 }

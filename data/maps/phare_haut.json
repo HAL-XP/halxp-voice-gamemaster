@@ -146,5 +146,26 @@
    "note": "seul accès ; refermée et chargée, on ne monte plus",
    "peint": true
   }
+ ],
+ "liens": [
+  {
+   "nom": "trappe de l'échelle",
+   "en": "the ladder's trapdoor",
+   "cases": [
+    [
+     8,
+     4,
+     9,
+     5
+    ]
+   ],
+   "vers": "phare_bas",
+   "arrivee": [
+    15,
+    6
+   ],
+   "sens": "bas",
+   "moyen": "trappe"
+  }
  ]
 }

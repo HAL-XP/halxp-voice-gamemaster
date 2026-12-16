@@ -40,7 +40,7 @@ Go to the cave as soon as they descend.
 
 Place `grotte`, ambiance `grotte_marine`, music `combat`.
 
-The tunnel opens at the top of a staircase carved into the rock. On the pebble beach, a chest bound in iron half buried near the boat: show it, `[CARTE] {"objets": [{"nom": "coffre de Morvan", "cache": false}]}`. As soon as a character moves toward it, the drowned emerge from the water (`eclaboussure`, `cri_monstre`).
+The tunnel comes out through the cave's arched door. On the pebble beach, a chest bound in iron half buried near the boat: show it, `[CARTE] {"objets": [{"nom": "coffre de Morvan", "cache": false}]}`. As soon as a character moves toward it, the drowned emerge from the water (`eclaboussure`, `cri_monstre`).
 
 - Enemies: **zombies** in sailor's clothing (token type « zombie », stat block "Zombie"). One per character, two at minimum. With them, **Morvan the One-Eyed**, a **ghoul** with a leather eye patch (token type « goule », stat block "Ghoul"): he arrives on the second round from the water's edge.
 - Place the tokens with their `fiche` to get their numbers, ask for initiative, and play the entire combat on the map: movements, attacks, hit points, round by round.

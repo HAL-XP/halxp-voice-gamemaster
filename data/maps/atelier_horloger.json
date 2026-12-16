@@ -163,6 +163,19 @@
     ]
    ],
    "note": "il monte au cœur de la Grande Horloge"
+  },
+  {
+   "nom": "ruelle du Carillon, devant la porte",
+   "cases": [
+    [
+     0,
+     15,
+     23,
+     15
+    ]
+   ],
+   "note": "elle file des deux côtés entre les tours à horloge du Carillon",
+   "sans_interieur": "aucun"
   }
  ],
  "objets": [
@@ -305,6 +318,26 @@
    ],
    "note": "une haute horloge : abri",
    "variante": "b"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "escalier de la tour",
+   "en": "the tower stair",
+   "cases": [
+    [
+     18,
+     0
+    ]
+   ],
+   "vers": "grande_horloge",
+   "arrivee": [
+    5,
+    13
+   ],
+   "sens": "haut",
+   "moyen": "escalier",
+   "dans": "la salle des rouages de la Grande Horloge"
   }
  ]
 }

@@ -407,6 +407,26 @@
    "sens": "entrer",
    "moyen": "porte",
    "dans": "la Halle aux Huiles"
+  },
+  {
+   "nom": "chaussée du Fanal-Roi",
+   "en": "the Fanal-Roi causeway",
+   "cases": [
+    [
+     10,
+     15,
+     11,
+     15
+    ]
+   ],
+   "vers": "fanal_roi",
+   "arrivee": [
+    11,
+    4
+   ],
+   "sens": "haut",
+   "moyen": "escalier",
+   "dans": "le sommet du Fanal-Roi, trois cents marches plus haut"
   }
  ]
 }

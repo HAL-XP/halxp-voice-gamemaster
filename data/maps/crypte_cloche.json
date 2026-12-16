@@ -254,5 +254,26 @@
    "peint": true,
    "note": "peint sur la carte"
   }
+ ],
+ "liens": [
+  {
+   "nom": "porte ferrée et marches",
+   "en": "the iron-bound door and steps",
+   "cases": [
+    [
+     11,
+     0,
+     13,
+     0
+    ]
+   ],
+   "vers": "abbaye_cloitre",
+   "arrivee": [
+    11,
+    1
+   ],
+   "sens": "haut",
+   "moyen": "escalier"
+  }
  ]
 }

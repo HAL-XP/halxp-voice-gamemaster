@@ -26,7 +26,7 @@ in English and French. Start the server with `DND_PF2=1` to offer it when a tabl
 follows a script (recorded voices); the map, the figurines, the 3D dice, the fog, the light and the trap are the real table's.
 Install it (below) to play with the real AI game master. Also in French: **[jouer la démo en français](https://hal-xp.github.io/halxp-voice-gamemaster/play/?lang=fr)**.
 
-🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: [0.13.0](https://github.com/HAL-XP/halxp-voice-gamemaster/releases/tag/v0.13.0): the code referees the fights while the game master tells them; dice only when expected; 37 interiors; set out from the world map, split up and join again; about $1.5 to $2.5 per hour of play).
+🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: [0.14.0](https://github.com/HAL-XP/halxp-voice-gamemaster/releases/tag/v0.14.0): rests, checks and coins kept by the code; fights that wait for every initiative and scale for a lone player; road maps and road music; Pathfinder with eight classes, levels 1 to 20, in the books' own words).
 
 💬 **Questions, ideas, play reports**: [Discussions](https://github.com/HAL-XP/halxp-voice-gamemaster/discussions). Bugs go in Issues.
 
@@ -49,6 +49,16 @@ with a flick of the finger.
 ## Adventures
 
 All original, in English and French. Full descriptions in [`ADVENTURES.md`](ADVENTURES.md).
+
+![The world map of the open world, Les Terres: a coast of lighthouses, the green kingdom of the Val-Royal in the north, snowy passes, a red forest, a volcano and salt marshes in the south](docs/screenshots/world_map.jpg)
+
+<img src="docs/screenshots/campaign_crown.jpg" width="270" alt="The Crown of Aubry: banners and knights at the lists below the castle of Highwall"> <img src="docs/screenshots/campaign_ember.jpg" width="270" alt="The Ember Beneath: the city of a thousand locks at dusk, its square lit by lanterns"> <img src="docs/screenshots/campaign_waves.jpg" width="270" alt="The Three Waves: a muddy road along the cliffs, smoke rising from the bay">
+
+*The open world's map, and the three campaigns: The Crown of Aubry, The Ember Beneath, The Three Waves.*
+
+<img src="docs/screenshots/battle_map.jpg" width="540" alt="A battle map in the aerial style: the great hall of Highwall seen from above, long tables set for a feast, a hearth, the stair to the cellars">
+
+*One of the 145 battle maps, seen from above as the table shows it (the great hall of Highwall).*
 
 | Adventure | Kind | Levels | Length | In one line |
 |---|---|---|---|---|

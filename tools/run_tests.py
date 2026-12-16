@@ -50,12 +50,15 @@ E2E = ("data/essai/characters/tancrede.json", "bench/characters/test-lysa.json")
 FAST = {
     "bench/pf2_data_test.py": [],
     "bench/pf2_en_test.py": [],
+    "bench/pf2_rules_text_test.py": [],          # 20 English entries are the books' rules text word for word (ORC License; skipped without runtime/pf2/raw) (DND-kotf)
     "bench/pf2_adventures_test.py": [],
     "bench/pf2_traps_test.py": [],
     "bench/stt_scribe_test.py": [],
     "bench/lamp_table_test.py": [],
     "bench/light_rooms_test.py": [],          # lights by room: old file shape, routing, two tables on one room, the relay by room, --add-bulb, --discover (DND-ds4)
-    "bench/pf2_rules_test.py": [],
+    "bench/pf2_rules_test.py": [],          # the rules the table keeps: degrees, multiple attack penalty, actions, conditions with a value, a Strike against the AC, Hero Points, slots and Focus Points (DND-1w1w)
+    "bench/pf2_levels_test.py": [],          # every Pathfinder class from 1 to 20 through web/pf2.js applyLevel (node): ranks, boosts, feats, features, spell slots, focus (DND-1w1w)
+    "bench/pf2_initiative_test.py": [],          # a Pathfinder character's first initiative counts for the whole fight; asked again: refused (DND-hep8, as D&D since DND-8dp)
     "bench/balance_test.py": [],
     "bench/chapters_test.py": [],
     "bench/bastion_test.py": [],
@@ -70,6 +73,7 @@ FAST = {
     "bench/levels_test.py": [],          # every class × subclass 1 to 20 through web/levels.js and Table.attacks_allowed, both rules modes (DND-gxd)
     "bench/fighting_style_test.py": [],          # Fighting Styles: Archery's +2 kept in a ranged weapon's bonus, never twice; styles said aloud kept (DND-pu6)
     "bench/stand_up_test.py": [],          # « je me relève » takes « À terre » off, whatever the GM writes (Alex, 14 Dec 2026)
+    "bench/road_board_test.py": [],          # on the road the board shows the road map, the bivouac by night (Alex, 16 Dec 2026)
     "bench/stt_keep_test.py": [],          # the last voice recordings kept a while when DND_STT_KEEP_HOURS is set (Alex, 14 Dec 2026)
     "bench/val_royal_test.py": [],
     "bench/couronne_test.py": [],
@@ -102,6 +106,9 @@ FAST = {
     "bench/code_touche_test.py": [],          # the code decides the hits (AC, natural 20 and 1), takes the damage off; [TOUCHE] overrides (DND-8dp slice « touche »)
     "bench/code_monstres_test.py": [],          # the code rolls the monsters' attacks ahead, [ATTAQUE] plays them, « adoucir » hidden and logged (DND-8dp slice « monstres »)
     "bench/code_confirmer_test.py": [],          # an unclear sentence in a fight: two buttons, the GM hears the one tapped, no roll meanwhile (DND-8dp slice « confirmer »)
+    "bench/code_repos_test.py": [],          # short and long rests by the table: Hit Point Dice, features' uses, Exhaustion (DND-p8x slice « repos »)
+    "bench/code_jets_test.py": [],          # a check or a save asked with a DC: judged by the table, no natural 20/1, "verdict" overrides (DND-p8x slice « jets »)
+    "bench/code_objets_test.py": [],          # coins and things by intents ("or", "donne", "retire"), what does not add up refused (DND-p8x slice « objets »)
     "bench/code_etat_test.py": [],          # the code holds hit points, conditions, slots and turns; the GM's [ETAT] is an intent (DND-8dp slice « etat »)          # tonight's 21:33-21:37 dice through Table.play: one shot, one attack counted; damage only after the GM's [TOUCHE] (DND-efo, DND-pbq)
     "bench/shove_test.py": [],
     "bench/map_variants_test.py": [],
@@ -120,6 +127,7 @@ FAST = {
     "bench/items_test.py": ["unit"],                 # its second part needs the real GM
     "tools/test_jump.py": [],
     "tools/test_traps.py": [],
+    "bench/rules_text_test.py": [],          # the rules texts word for word: SRD entries in the SRD, 20 per kind read in the books, French with the same lines and dice (DND-ndwx)
 }
 
 # BROWSER: (test, args, table) in run order. table = {"env": {...}, "script": file, "group": name}: tests of one group
@@ -284,6 +292,7 @@ EXCLUDED = {
     "bench/turn_test.py": "real GM (model)",
     "bench/voice_cast_test.py": "real GM (model) and real voices (DND_TTS=on)",
     "tools/test_pf2_gm_e2e.py": "real GM (model) playing the Pathfinder adventure (table started with DND_PF2=1)",
+    "bench/pf2_live_bench.py": "paid API (Sonnet): a short Pathfinder fight, the GM narrating the table's verdicts (DND-1w1w)",
     "tools/test_pf2_starts_e2e.py": "real GM (model) opening each Pathfinder adventure made from a D&D one (table started with DND_PF2=1)",
     "bench/playtest.py": "a whole session against the real GM, players played by a second model",
     "bench/test_campaign.py": "the archivist (model) on a real session log",
@@ -321,7 +330,7 @@ EXCLUDED = {
 }
 
 # Fast tests that need the family's own data (books, purchased sounds): skipped when it is missing (the public copy).
-PRIVATE_DATA = {"bench/creation_data_test.py": ["web/creation.json", "web/origins.json"], "bench/contracts_log_test.py": ["data/monde/terres.json", "data/adventures/monde-ouvert.md"], "bench/worlds_test.py": ["data/meta_terres.json", "data/monde/terres.json"], "bench/bastion_test.py": ["data/bastion.json"], "bench/meta_test.py": ["data/meta_terres.json", "data/monde/terres.json"], "bench/val_royal_test.py": ["data/monde/terres.json"], "bench/couronne_test.py": ["data/monde/terres.json"], "bench/fighting_style_test.py": ["web/creation.json"], "bench/split_join_test.py": ["data/bastion.json"], "bench/open_world_contracts_test.py": ["data/monde/terres.json", "data/adventures/monde-ouvert.md"]}          # bastions are the Dungeon Master's Guide's
+PRIVATE_DATA = {"bench/pf2_rules_text_test.py": ["runtime/pf2/raw"], "bench/rules_text_test.py": ["data/srd/srd_5.2.1.txt", "data/livres/phb2024.txt", "data/livres/textes_en.json"], "bench/creation_data_test.py": ["web/creation.json", "web/origins.json"], "bench/contracts_log_test.py": ["data/monde/terres.json", "data/adventures/monde-ouvert.md"], "bench/worlds_test.py": ["data/meta_terres.json", "data/monde/terres.json"], "bench/bastion_test.py": ["data/bastion.json"], "bench/meta_test.py": ["data/meta_terres.json", "data/monde/terres.json"], "bench/val_royal_test.py": ["data/monde/terres.json"], "bench/couronne_test.py": ["data/monde/terres.json"], "bench/fighting_style_test.py": ["web/creation.json"], "bench/split_join_test.py": ["data/bastion.json"], "bench/open_world_contracts_test.py": ["data/monde/terres.json", "data/adventures/monde-ouvert.md"]}          # bastions are the Dungeon Master's Guide's
 
 
 def needs_private(test):

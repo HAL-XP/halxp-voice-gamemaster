@@ -32,7 +32,7 @@ try:          # Pathfinder: a copy may leave it out (the server runs without it)
 except ImportError:
     pf2_balance = pf2_bestiary = pf2_lang = pf2_prompt = pf2_rules = None
 from . import models, sheets, worlds
-from . import bastion, bastion_map, floorgrid, combat, opportunity, names, accounts, backup, balance, content, engines, rules, shove, studio, styles, tables, traps, treasure, tts
+from . import bastion, bastion_map, floorgrid, combat, hors_combat, opportunity, names, accounts, backup, balance, content, engines, rules, shove, studio, styles, tables, traps, treasure, tts
 from .brain import Brain, ask as brain_ask
 from .lights import Lights, RELAY
 from .campaign import Campaigns
@@ -630,6 +630,10 @@ class Table:
         if key in self.answered and self.turn_no > self.answered[key]["t"]:          # asked again after the GM heard the answer: a new roll
             del self.answered[key]
         self.state["jets"] = ([a for a in self.state.get("jets") or [] if not same(a)] + [ask])[-8:]
+        dc = hors_combat.dc_of(raw) if self.code("jets") and self.dice_kind(ask.get("de")) == "d20" else None
+        if dc:          # the DC of a check or a save: kept by the table for its verdict, never shown on a screen (DND-p8x slice « jets »)
+            self.dcs = {k: v for k, v in getattr(self, "dcs", {}).items() if k != key and self.turn_no - v["t"] < 6}
+            self.dcs[key] = {"dd": dc, "t": self.turn_no, "jet": ask.get("jet", ""), "qui": ask.get("qui", "")}
         return True
 
     @staticmethod
@@ -655,7 +659,8 @@ class Table:
             label = str(roll.get("jet", "")).casefold()
             gone = [next((a for a in mine if str(a.get("jet", "")).casefold() and str(a.get("jet", "")).casefold() in label), mine[0])]
         fight = self.state.get("combat") if isinstance(self.state.get("combat"), dict) else {}
-        stale = [a for a in jets if self.turn_no - int(a.get("t") or 0) >= 3 or (fight.get("tour") and "initiative" in str(a.get("jet", "")).casefold())]
+        in_fight = lambda a: any(isinstance(e, dict) and token_key(e.get("nom") or "") == token_key(a.get("qui") or "") for e in fight.get("initiative") or [])
+        stale = [a for a in jets if self.turn_no - int(a.get("t") or 0) >= 3 or (fight.get("tour") and "initiative" in str(a.get("jet", "")).casefold() and in_fight(a))]
         keep = [a for a in jets if not any(a is g for g in gone) and not any(a is x for x in stale)]
         if len(keep) == len(jets):
             return False
@@ -826,6 +831,9 @@ class Table:
                 self.count_roll(name, sort, nat, roll)
                 return None
         elif sort == "hitdie":
+            sheet = self.sheet_of(name) if self.code("repos") else {}
+            if sheet and (self.state.get("des_de_vie") or {}).get(sheet.get("nom"), {}).get("reste", 1) <= 0:          # none left (DND-p8x)
+                return {"key": "server.no_hit_dice", "params": {"who": name}, "text": f"{name} n'a plus de dé de vie : ils reviennent au repos long."}
             return None
         return {"key": "server.dice_not_asked", "params": {"who": name},
                 "text": f"Le MJ n'a pas demandé ce jet à {name} : dis-lui ce que tu tentes, il te demandera le jet."}
@@ -944,10 +952,26 @@ class Table:
             if crit:
                 c["critique"] = int(c.get("critique") or 0) + 1
         self.code_log("touche", qui=name, cible=target, total=total, nat=nat, ca=ac, touche=hit, critique=crit)
+        asked = self.ask_damage(name, roll, target) if hit else False          # the damage dice come onto the map, as when the GM asked them
         why = f"{nat} naturel, " if nat in (1, 20) or (crit and nat >= crit_at) else ""
         self.rule_notes.append(f"Attaque de {name} contre {target} : {why}{total} contre CA {ac}, "
-                               + (("COUP CRITIQUE" if crit else "touché") + " ; ses dégâts sont ouverts sur son écran, la table les retirera elle-même." if hit else "raté.")
+                               + (("COUP CRITIQUE" if crit else "touché") + (" ; la table a mis ses dés de dégâts sur son écran et les retirera elle-même, ne les redemande pas."
+                                  if asked else " ; demande-lui son jet de dégâts avec [JET] (avec \"cible\"), la table les retirera elle-même.") if hit else "raté.")
                                + " Raconte ce verdict ; [TOUCHE] seulement pour passer outre.")
+        return True
+
+    def ask_damage(self, name: str, roll: dict | None, target: str) -> bool:
+        """A hit the table judged: the weapon's damage dice put on that player's screen like a roll the GM asks (Alex, 16 Dec 2026, Mathis
+        online: « il ne lui a pas donné de dé de dégâts »: the damage was open on the sheet, but no die came to the map). A weapon of the
+        sheet named in the attack roll; else False (a spell, an unknown weapon: the GM asks it)."""
+        label = rules.fold(str((roll or {}).get("jet") or ""))
+        weapon = next((a for a in self.sheet_of(name).get("attaques") or [] if isinstance(a, dict) and a.get("nom") and rules.fold(a["nom"]) in label), None)
+        m = re.match(r"\s*(\d*d\d+)", str((weapon or {}).get("degats") or ""))
+        if not m:
+            return False
+        jet = f"Dégâts, {weapon['nom']}"
+        self.state["jets"] = ([a for a in self.state.get("jets") or [] if not (token_key(a.get("qui") or "") == token_key(name) and self.dice_kind(a.get("de")) == self.dice_kind(m.group(1)))]
+                              + [{"qui": name, "jet": jet, "de": m.group(1), "t": self.turn_no}])[-8:]
         return True
 
     def pay(self, name: str, roll: dict | None) -> None:
@@ -1030,7 +1054,7 @@ class Table:
         if not who or not fight or not fight.get("tour") or token_key(fight["tour"]) != token_key(who):
             return False
         feats = self.features_text(self.sheet_of(who))
-        if re.search(r"\bfougue\b|action surge", feats) and self.SURGE_WORDS.search(said):
+        if re.search(r"\bfougue\b|action surge", feats) and self.SURGE_WORDS.search(said) and self.code_use(who, "fougue"):
             c = self.coups_of(who)
             c["max"] += self.attacks_allowed(who) - (1 if self.BONUS_ATTACK.search(feats) else 0)
             changed = True
@@ -1039,7 +1063,7 @@ class Table:
             changed = True
         if re.search(r"(^| ; )rage\b", feats) and self.RAGE_WORDS.search(said) and not re.search(r"\bne (me mets|rentre|passe) pas en rage\b", said):
             conds = rules._conds(self.state, who)
-            if not any(rules.fold(c) == "rage" for c in conds):
+            if not any(rules.fold(c) == "rage" for c in conds) and self.code_use(who, "rages"):
                 rules._set_conds(self.state, who, conds + ["Rage"])
                 self.rule_notes.append(f"{who} entre en rage : la table a mis « Rage » sur son pion et ajoute le bonus de rage à ses dégâts de Force. "
                                        "Retire « Rage » de ses états quand elle prend fin.")
@@ -1054,7 +1078,8 @@ class Table:
         return (self.folder or self.char_dir.parent) / "code_mj.json"
 
     def code(self, part: str) -> bool:
-        """Whether the code holds that slice in this game ("etat", "touche", "monstres", "confirmer"). Never for Pathfinder: its own rules."""
+        """Whether the code holds that slice in this game (combat.SLICES: "etat", "touche", "monstres", "confirmer", and out of combat
+        "repos", "jets", "objets"). Never for Pathfinder: its own rules."""
         if self.pf2:
             return False
         on = getattr(self, "code_on", None)
@@ -1082,6 +1107,12 @@ class Table:
         self.state["pv"] = pv
         if slots:
             self.state["emplacements"] = slots
+        if self.code("repos"):          # the Hit Point Dice and the features' uses, where the last session left them (DND-p8x)
+            self.state["des_de_vie"] = {n: dict(v) for n, v in (last.get("des_de_vie") or {}).items() if isinstance(v, dict)}
+            self.state["usages"] = {n: dict(v) for n, v in (last.get("usages") or {}).items() if isinstance(v, dict)}
+            for s in self.party():
+                if s.get("nom"):
+                    hors_combat.dice(self.state, s)
 
     def foe_dead(self, name: str, dead: bool = True) -> bool:
         """An enemy of the ledger at 0 hit points lies dead on the map (a monster dies at 0, 2024 rules); healed, it stands again."""
@@ -1190,17 +1221,35 @@ class Table:
                     else:
                         fight.setdefault("initiative", []).append({"nom": sheet["nom"], "init": total, "pj": True})
                     fight["initiative"] = combat.sort_order(fight["initiative"])
+                    if fight.get("attente"):          # the fight waited for the characters' initiative: when all are in, the first one plays
+                        fight["attente"] = [n for n in fight["attente"] if token_key(n) != token_key(sheet["nom"])]
+                        if not fight["attente"]:
+                            fight.pop("attente")
+                            dead = set(getattr(self.board, "dead", {}) or {})
+                            fight["tour"] = next((e["nom"] for e in fight["initiative"] if combat.standing(e, self.state, self.foes, dead)), fight["initiative"][0]["nom"])
+                            self.code_log("ordre", ordre=[[e["nom"], e.get("init")] for e in fight["initiative"]])
+                            self.rule_notes.append("Tout le monde a son initiative. La table a fixé l'ordre du combat : "
+                                                   + ", ".join(f"{e['nom']} {e.get('init')}" for e in fight["initiative"]) + f". C'est à {fight['tour']} de jouer (round 1).")
                     changed = True
         if roll and sort == "hitdie" and sheet and not fight and sheet["nom"] in (self.state.get("pv") or {}):
             try:
-                n = max(0, int(roll.get("total")))
+                n = int(roll.get("total")) if self.code("repos") else max(0, int(roll.get("total")))          # a die counts at least 1 (DND-p8x)
             except (TypeError, ValueError):
                 n = 0
             was = (self.state.get("pv") or {}).get(sheet["nom"], {}).get("pv")
+            if self.code("repos") and was != (self.state["pv"][sheet["nom"]].get("max")):          # one die fewer, at least 1 hit point (DND-p8x)
+                got = hors_combat.spend_die(self.state, sheet, n)
+                if got is None:
+                    self.rule_notes.append(f"{sheet['nom']} n'a plus de dé de vie : la table ne lui rend rien. Ils reviennent au repos long.")
+                    n = 0
+                else:
+                    n = got
             if n and was != (self.state["pv"][sheet["nom"]].get("max")):          # already at its maximum: nothing to do, nothing to tell
                 h = combat.heal_pc(self.state, sheet["nom"], n)
                 self.code_log("soins", qui=sheet["nom"], n=n, pv=h.get("pv"), par="de_de_vie")
-                self.rule_notes.append(f"Dé de vie de {sheet['nom']} : la table lui a rendu {n} points de vie ({combat.left(h)}). Ne les rajoute pas.")
+                left = (self.state.get("des_de_vie") or {}).get(sheet["nom"]) if self.code("repos") else None
+                self.rule_notes.append(f"Dé de vie de {sheet['nom']} : la table lui a rendu {n} points de vie ({combat.left(h)})"
+                                       + (f", il lui reste {left['reste']} dé{'s' if left['reste'] > 1 else ''} de vie sur {left['max']}" if left else "") + ". Ne les rajoute pas.")
                 changed = True
         if who and sheet and sheet.get("emplacements"):
             cast = combat.spell_cast(text if not roll else f"{text} {roll.get('jet') or ''}", [s for s in sheet.get("sorts_connus") or [] if isinstance(s, dict)])
@@ -1218,7 +1267,210 @@ class Table:
                 changed = True
         if who and fight and self.END_TURN.match(rules.fold(text).strip()):
             changed = self.end_turn(who) or changed
+        if who and sheet and not roll and self.code("repos") and re.match(r"^(j'utilise|i use|je prends|je depense|j'active) ", rules.fold(text).strip()):
+            key = hors_combat.feature_said(text)          # « J'utilise Second souffle » (its button): one use counted (DND-p8x)
+            if key and key not in ("rages", "fougue"):          # those two are counted with what they do (turn_words)
+                changed = self.code_use(sheet["nom"], key) or changed
         return changed
+
+    # ---- Out of combat (DND-p8x; Alex, 16 Dec 2026: « 2, 3 et 4 »): rests, checks against a DC, coins and things, held by the code
+    # like the combat (slices "repos", "jets", "objets"). server/hors_combat.py has the rules.
+    def code_use(self, who: str, key: str, n: int = 1, by_gm: bool = False) -> bool:
+        """A use of a feature (Rage, Second Wind, Action Surge...) counted by the table (slice « repos »). Returns False when none is
+        left (the GM is told; what it does does not happen), True otherwise, also when the slice is off or the sheet does not count it."""
+        if not self.code("repos"):
+            return True
+        sheet = self.sheet_of(who)
+        got = hors_combat.use(self.state, sheet, key, n) if sheet else None
+        if got is None:
+            return True
+        spent, left, top = got
+        name = hors_combat.NAMES.get(key, key)
+        self.code_log("usage", qui=sheet["nom"], capacite=key, n=n, reste=left, ok=spent, par="mj" if by_gm else "table")
+        if not spent:
+            self.rule_notes.append(f"{sheet['nom']} n'a plus d'usage de {name} ({top} sur {top} utilisés) : ça ne marche pas, rends-lui son action. "
+                                   "Les usages reviennent au repos" + (" long." if key in ("points de sorcellerie", "inspiration bardique") else " (court : un usage ; long : tous)."))
+            return False
+        self.rule_notes.append(f"{sheet['nom']} utilise {name} : la table l'a compté, il lui en reste {left} sur {top}.")
+        return True
+
+    def code_rest(self, said) -> None:
+        """[ETAT] "repos" when the code holds the rests (slice « repos »): "court" or "long" for everyone of the game, {"court": [names]},
+        {"long": true}. Not in a fight. The lines go to the GM."""
+        kinds = []
+        if isinstance(said, str):
+            kinds = [(rules.fold(said), "tous")]
+        elif isinstance(said, dict):
+            kinds = [(rules.fold(k), v) for k, v in said.items()]
+        for kind, names in kinds:
+            kind = "long" if kind.startswith("long") else "court" if kind.startswith(("court", "short")) else ""
+            if not kind:
+                continue
+            if self.state.get("combat"):
+                self.rule_notes.append("Pas de repos en plein combat : la table n'a rien rendu. Finis d'abord le combat (\"combat\": null).")
+                return
+            names = "tous" if names is True else names
+            lines = (hors_combat.long_rest if kind == "long" else hors_combat.short_rest)(self.state, self.party(), names)
+            self.code_log("repos", genre=kind, qui=names if isinstance(names, list) else "tous")
+            self.rule_notes += lines
+
+    def code_drink(self, who: str, text: str) -> bool:
+        """« Je bois Potion de soins (action bonus). », « Je fais boire … à Lysa » (slice « objets »): the potion leaves the drinker's bag
+        (the one who gives it), the GM told; one not carried is told too. Returns whether a bag changed."""
+        said = hors_combat.drink_said(text)
+        sheet = self.sheet_of(who) if said else {}
+        if not sheet:
+            return False
+        item, to = said
+        have = hors_combat.carried(sheet, item)
+        target = (combat.who(self.state, self.foes, to) or ("", to))[1] if to else sheet["nom"]
+        self.drinks = {**getattr(self, "drinks", {}), token_key(sheet["nom"]): (self.turn_no, target or sheet["nom"])}
+        if not have:
+            self.rule_notes.append(f"{sheet['nom']} n'a pas « {item} » dans son sac : rien n'est bu.")
+            self.code_log("refus", sur="boire", qui=sheet["nom"], objet=item)
+            return False
+        self.drunk = {**getattr(self, "drunk", {}), (token_key(sheet["nom"]), rules.fold(have["nom"])): self.turn_no}
+        left = int(have.get("qte") or 1) - 1
+        changed = self.keep_loot({sheet["nom"]: [{"nom": have["nom"], "qte": -1}]})
+        self.code_log("objet", qui=sheet["nom"], objet=have["nom"], qte=-1, par="table")
+        self.rule_notes.append(f"{sheet['nom']} {'boit' if target == sheet['nom'] else 'fait boire à ' + str(target)} {have['nom']} : la table l'a retiré de son sac"
+                               f" (il lui en reste {left}). N'écris pas \"retire\" pour elle." + (" Demande le jet de soins avec [JET] : la table rendra les points de vie de son total." if self.code("etat") and re.search(r"soin|healing", rules.fold(have["nom"])) else ""))
+        return changed
+
+    def code_heal(self, who: str | None, roll: dict | None) -> bool:
+        """A healing roll (« Soins, Potion de soins », Second Wind) when the code holds the hit points: its total healed at once, on the one
+        who drank the potion or the one the roll names (« … pour Lysa »), else the roller; the GM told not to write "soins" for it."""
+        if not roll or self.dice_kind(roll.get("de")) == "d20" or not hors_combat.HEAL_ROLL.search(rules.fold(roll.get("jet"))):
+            return False
+        name = str(roll.get("qui") or who or "")
+        drank = getattr(self, "drinks", {}).get(token_key(name))
+        m = re.search(r"\b(?:pour|sur|a|on|for) ([^,]+)$", rules.fold(roll.get("jet")))
+        target = (combat.who(self.state, self.foes, m.group(1)) or ("", ""))[1] if m else ""
+        target = target or (drank[1] if drank and self.turn_no - drank[0] <= 3 else "") or name
+        found = combat.who(self.state, self.foes, target)
+        try:
+            n = int(roll.get("total"))
+        except (TypeError, ValueError):
+            return False
+        if not found or found[0] != "pj" or n <= 0:
+            return False
+        line = self.mend(found[1], n)
+        self.healed = {**{k: v for k, v in getattr(self, "healed", {}).items() if self.turn_no - v <= 2}, (token_key(found[1]), n): self.turn_no}
+        h = (self.state.get("pv") or {}).get(found[1]) or {}
+        self.rule_notes.append(f"{roll.get('jet')} : la table a rendu {n} points de vie à {found[1]} ({combat.left(h)}). N'écris pas \"soins\" pour eux." + (" " + line if line else ""))
+        return True
+
+    def code_verdict(self, said) -> None:
+        """[ETAT] "verdict": {"Golgoth": "réussi"}: the GM overrides the table's verdict on that character's last check (logged)."""
+        for name, v in (said.items() if isinstance(said, dict) else []):
+            last = getattr(self, "checks", {}).get(token_key(str(name)))
+            ok = self.said_true(v) or rules.fold(str(v)).startswith(("reuss", "succ"))
+            self.code_log("passer_outre", sur="jet", qui=str(name), jet=(last or {}).get("jet"), table=(last or {}).get("ok"), mj=ok)
+
+    def code_goods(self, patch: dict) -> bool:
+        """[ETAT] when the code holds coins and things (slice « objets »): "or" (a gain or a payment, in gold pieces or coins), "donne" and
+        "retire" (things in and out of a bag), "butin" as before; an absolute "argent" that changes a purse is refused. A payment one
+        cannot make is refused, and so is what the same character was to get with it; a thing one does not carry cannot be taken
+        away. The lines go to the GM. Returns whether a sheet's bag changed."""
+        notes, held = [], set()
+        for k in ("po", "pa", "pc", "pe", "pp"):          # a coin key outside "or" (live bench, 16 Dec: {"or": {...}, "pa": 0}): never the state's
+            patch.pop(k, None)
+        sheets = {token_key(s.get("nom") or ""): s for s in self.party() if s.get("nom")}
+        purses = {}
+        said = patch.pop("argent", None)
+        for name, v in (said.items() if isinstance(said, dict) else []):
+            sheet = sheets.get(token_key(str(name)))
+            if not sheet or not isinstance(v, dict):
+                continue
+            now = hors_combat.purse_of(self.state, sheet)
+            new = {k: int(v[k]) if isinstance(v.get(k), (int, float)) and v[k] >= 0 else now[k] for k in ("po", "pa", "pc")}
+            if v.get("force"):
+                purses[sheet["nom"]] = new
+                self.code_log("passer_outre", sur="argent", qui=sheet["nom"], bourse=new)
+            elif new != now:
+                notes.append(f"{sheet['nom']} : la table tient sa bourse ({hors_combat.coins_text(now)}) ; ton « argent » n'est pas appliqué. "
+                             f"Écris ce qui change : \"or\": {{\"{sheet['nom']}\": -5}} pour une dépense de 5 po, +12 pour un gain.")
+        said = patch.pop("or", None)
+        for name, v in (said.items() if isinstance(said, dict) else []):
+            sheet = sheets.get(token_key(str(name)))
+            n = hors_combat.said_cp(v)
+            if not sheet or n is None or not n:
+                if not sheet and n:
+                    notes.append(f"Or pour « {name} » : aucun personnage de ce nom dans la partie.")
+                continue
+            now = purses.get(sheet["nom"]) or hors_combat.purse_of(self.state, sheet)
+            new = hors_combat.change(now, n)
+            if new is None:
+                held.add(sheet["nom"])
+                notes.append(f"{sheet['nom']} n'a que {hors_combat.coins_text(now)} : pas de quoi payer {hors_combat.amount_text(n)}. La table n'a rien retiré"
+                             " ni rien donné de cet échange ; dis-le, ou fais-le marchander.")
+                self.code_log("refus", sur="or", qui=sheet["nom"], n=n, bourse=now)
+                continue
+            purses[sheet["nom"]] = new
+            self.code_log("or", qui=sheet["nom"], n=n, bourse=new)
+            notes.append(f"{sheet['nom']} {'gagne' if n > 0 else 'paie'} {hors_combat.amount_text(n)} : il lui reste {hors_combat.coins_text(new)} (fait par la table).")
+        if purses:
+            self.state["argent"] = {**(self.state.get("argent") or {}), **purses}
+            self.keep_purses(purses)
+        loot: dict[str, list] = {}
+        for verb, sign in (("butin", 0), ("donne", 1), ("retire", -1)):
+            said = patch.pop(verb, None)
+            for name, v in (said.items() if isinstance(said, dict) else []):
+                sheet = sheets.get(token_key(str(name)))
+                if not sheet:
+                    notes.append(f"« {verb} » pour « {name} » : aucun personnage de ce nom dans la partie.")
+                    continue
+                for e in hors_combat.entries(v):
+                    q = e["qte"] if sign == 0 else sign * abs(e["qte"] or 1)
+                    if q > 0 and sheet["nom"] in held:
+                        notes.append(f"{e['nom']} n'est pas donné à {sheet['nom']} : il n'a pas pu payer.")
+                        continue
+                    if q < 0 and self.turn_no - getattr(self, "drunk", {}).get((token_key(sheet["nom"]), rules.fold((hors_combat.carried(sheet, e["nom"]) or {}).get("nom") or e["nom"])), -9) <= 1:
+                        self.code_log("doublon", qui=sheet["nom"], objet=e["nom"], sur=verb)          # the potion the table took out when it was drunk
+                        continue
+                    if q < 0:
+                        have = hors_combat.carried(sheet, e["nom"])
+                        if not have or int(have.get("qte") or 1) < -q:
+                            notes.append(f"{sheet['nom']} n'a pas « {e['nom']} »" + (f" en {-q} exemplaires (il en a {int(have.get('qte') or 1)})" if have else " dans son sac")
+                                         + " : la table n'a rien retiré.")
+                            self.code_log("refus", sur=verb, qui=sheet["nom"], objet=e["nom"], qte=q)
+                            continue
+                        e = {**e, "nom": have["nom"]}
+                    loot.setdefault(sheet["nom"], []).append({**e, "qte": q})
+                    self.code_log("objet", qui=sheet["nom"], objet=e["nom"], qte=q)
+        changed = bool(loot) and self.keep_loot(loot)
+        if notes:
+            self.rule_notes += notes
+        return changed
+
+    def check_roll(self, who: str | None, roll: dict | None) -> list[str]:
+        """A check or a save that answers a roll the GM asked with a DC (slice « jets »): the total (less 2 per Exhaustion level) against
+        the DC; no natural 20 or 1 for them (2024 rules). The GM is told « réussi » or « raté »; his "verdict" overrides it."""
+        if not roll or self.roll_sort(roll) != "check" or not getattr(self, "dcs", None):
+            return []
+        name = str(roll.get("qui") or who or "")
+        k, said = token_key(name), self.roll_name(roll.get("jet"))
+        mine = [(key, v) for key, v in self.dcs.items() if key[0] == k and self.turn_no - v["t"] < 6]
+        hit = next(((key, v) for key, v in mine if key[1] and key[1] in said), None)
+        if not hit and len(mine) == 1 and not any(a.get("regle") and token_key(a.get("qui") or "") == k for a in self.state.get("jets") or []):
+            hit = mine[0]
+        if not hit:
+            return []
+        self.dcs.pop(hit[0], None)
+        dc = hit[1]["dd"]
+        try:
+            nat, total = int(roll.get("resultat")), int(roll.get("total", roll.get("resultat")))
+        except (TypeError, ValueError):
+            return []
+        sheet = self.sheet_of(name)
+        who_ = sheet.get("nom") or name
+        worn = hors_combat.exhaustion(rules._conds(self.state, who_))
+        ok, counted, word = hors_combat.judge_check(nat, total, dc, worn)
+        self.checks = {**getattr(self, "checks", {}), k: {"jet": hit[1]["jet"], "ok": ok, "t": self.turn_no}}
+        self.code_log("jet", qui=who_, jet=hit[1]["jet"], total=counted, nat=nat, dd=dc, reussi=ok)
+        what = str(roll.get("jet") or hit[1]["jet"]).split(" : ")[0]
+        return [f"{what} de {who_} : {counted}" + (f" (Épuisement {worn} : −{2 * worn})" if worn else "") + f" contre DD {dc}, "
+                + ("RÉUSSI" if ok else "RATÉ") + (f" ({word})" if word else "") + ". Raconte ce verdict ; \"verdict\" seulement pour passer outre."]
 
     def beast_of(self, name: str) -> dict | None:
         """The stat block of a creature on the map: the one its token was given, else its own name in the bestiary."""
@@ -1286,6 +1538,16 @@ class Table:
             order = combat.sort_order(order)
             for e in order:
                 self.foe_in(e)
+            missing = [s.get("nom") for s in self.party() if s.get("nom") and not any(token_key(e["nom"]) == token_key(s["nom"]) for e in order)]
+            if missing:          # a character has not rolled yet: the table asks it, and the fight waits for it before anyone plays
+                self.state["combat"] = {"round": 1, "tour": None, "initiative": order, "attente": missing}          # (Alex, 16 Dec 2026: Mathis had to ask for his die)
+                for name in missing:
+                    self.state["jets"] = [a for a in self.state.get("jets") or [] if not (token_key(a.get("qui") or "") == token_key(name) and "initiative" in str(a.get("jet", "")).casefold())] \
+                        + [{"qui": name, "jet": "Initiative", "de": "d20", "t": self.turn_no}]
+                self.code_log("ordre", ordre=[[e["nom"], e["init"]] for e in order], gm=said.get("tour"), attente=missing)
+                self.rule_notes.append("La table demande l'initiative de " + ", ".join(missing) + " (le dé est sur son écran) : personne ne joue avant son jet, "
+                                       "ne fais encore agir aucune créature. La table fixera l'ordre et dira à qui c'est.")
+                return
             first = next((e["nom"] for e in order if combat.standing(e, self.state, self.foes, dead)), order[0]["nom"])
             self.state["combat"] = {"round": 1, "tour": first, "initiative": order}
             self.code_log("ordre", ordre=[[e["nom"], e["init"]] for e in order], gm=said.get("tour"))
@@ -1406,6 +1668,9 @@ class Table:
                     notes.append(line)
         for name, v in as_dict(take("soins")).items():
             n = combat.number(v)
+            if n and self.turn_no - getattr(self, "healed", {}).get((token_key(str(name)), n), -9) <= 1:          # a healing roll the table already gave
+                self.code_log("doublon", qui=str(name), n=n, sur="soins")
+                continue
             if n:
                 line = self.mend(str(name), n)
                 if line:
@@ -1463,6 +1728,13 @@ class Table:
                 slots.append(f"{s['nom']} " + ", ".join(f"niv. {k} : {n}" for k, n in have.items()))
         if slots:
             parts.append("emplacements restants : " + " ; ".join(slots))
+        if self.code("repos"):          # what is spent of the Hit Point Dice and the features (DND-p8x): nothing said while all is there
+            spent = [f"{n} {v.get('reste')}/{v.get('max')}" for n, v in (self.state.get("des_de_vie") or {}).items() if isinstance(v, dict) and v.get("reste", 0) < v.get("max", 0)]
+            if spent:
+                parts.append("dés de vie restants : " + ", ".join(spent))
+            used = hors_combat.uses_line(self.state, self.party())
+            if used:
+                parts.append("usages restants : " + used)
         fight = self.state.get("combat") if isinstance(self.state.get("combat"), dict) else None
         if fight:
             parts.append(f"combat, round {fight.get('round')}, tour de {fight.get('tour')} ; ordre : " + ", ".join(f"{e.get('nom')} {e.get('init')}" for e in fight.get("initiative") or []))
@@ -1822,6 +2094,52 @@ class Table:
                 self.state["sons"] = {**self.state["sons"], kind: "silence"}
                 self.seq += 1
                 await self.send({"type": "cue", "seq": self.seq, "cue": kind, "id": "silence"})
+
+    ROAD_MAPS = ("route_falaise", "route_col", "route_foret", "route_campagne", "route_cendres", "route_cotiere", "bivouac")
+
+    def road_board(self) -> bool:
+        """The party is on a road of the world map: the board shows that road's own map (its landscape, data/monde/terres.json
+        "carte"), the bivouac by night, and back to the road at dawn; never the town it left (Alex, 16 Dec 2026: « il est arrêté après
+        un jour de voyage, mais il n'y a pas de map générique de route. Ça montre toujours la carte de jeu de Haut-Corn »). A road map
+        the GM chose (an encounter elsewhere on the road) is kept; not in a fight. Returns whether the board changed."""
+        rid = self.world.party.get("route") if self.world.data else None
+        if not rid or self.state.get("combat"):
+            return False
+        road = next((r for r in self.world.data.get("routes", []) if r.get("id") == rid), None)
+        day_map = (road or {}).get("carte")
+        if not day_map or not (DATA / "maps" / f"{day_map}.json").exists():
+            return False
+        night = str(self.state.get("moment") or "").casefold() == "nuit"
+        here = self.board.place
+        if here in self.ROAD_MAPS and here not in (day_map, "bivouac"):
+            return False          # the GM put the party on another road map: his choice
+        want = "bivouac" if night and (DATA / "maps" / "bivouac.json").exists() else day_map
+        if here == want:
+            return False
+        self.board.apply({"lieu": want})
+        if self.board.place != want:
+            return False
+        self.notes_due.append(f"(en route : le plateau montre « {want} »" + (" pour la nuit au campement" if want == "bivouac" else ", la route de ce pays")
+                              + " ; tant que le groupe est sur la route, n'écris pas « lieu » vers la ville quittée.)")
+        return True
+
+    async def road_music(self) -> None:
+        """On the road, the road's music (Bruno:AudioTracks, 16 Dec 2026): « route » by day, « route_nuit » by night at the camp; after
+        the silence the party left the town in, or the other road piece. A music the GM chose in this reply, or one he put on the road
+        (tension, a fight), is kept; nothing in a fight."""
+        if not (self.world.data and self.world.party.get("route")) or self.state.get("combat"):
+            return
+        if getattr(self, "sound_turn", {}).get("music") == self.turn_no:
+            return
+        want = "route_nuit" if str(self.state.get("moment") or "").casefold() == "nuit" else "route"
+        if not ((MUSIC / f"{want}.ogg").exists() or (MUSIC / f"{want}.mp3").exists()):
+            return
+        now = (self.state.get("sons") or {}).get("music")
+        if now == want or now not in (None, "", "silence", "route", "route_nuit"):
+            return
+        self.state["sons"] = {**(self.state.get("sons") or {}), "music": want}
+        self.seq += 1
+        await self.send({"type": "cue", "seq": self.seq, "cue": "music", "id": want})
 
     async def set_out(self, who: str, goal: str, text: str) -> None:
         """A player touched a place on the world map: the party sets out on the first road of the quickest known way, at once on
@@ -2392,7 +2710,7 @@ class Table:
             self.campaign = self.campaigns.create(save_as.strip()[:60], self.state.get("adventure") or "", getattr(self, "systeme", "dnd5"))
             self.campaign["monde"] = self.world.saved()
             self.campaigns.begin(self.campaign, self.log_file)
-        campaign, end = self.campaign, {k: self.state.get(k) for k in ("pv", "etats", "emplacements", "argent", "lieu", "scene", "niveau", "moment")}
+        campaign, end = self.campaign, {k: self.state.get(k) for k in ("pv", "etats", "emplacements", "argent", "lieu", "scene", "niveau", "moment", "des_de_vie", "usages")}
         end["morts"] = sorted(set((getattr(self.board, "dead", {}) or {}).values()))          # the bodies left behind: still bodies next session
         seated = {n for d in self.devices.values() for n in d.get("seat", [])}          # who played tonight: shown on the list of games to take up again
         played = set(self.state.get("pv") or {})          # a character who had hit points in the game played, even if its screen left before the end
@@ -2799,6 +3117,8 @@ class Table:
                 self.last_said = {**getattr(self, "last_said", {}), token_key(who): (self.turn_no, text)}
             ruled = self.R.on_roll(self.state, who, roll) + self.R.on_cast(self.state, who or "", text, roll, self.concentration_spells())
             ruled += self.link_roll(who, roll) + self.trap_roll(who, roll) + self.sneak_roll(who, roll)
+            if self.code("jets"):          # a check or a save the GM asked with a DC: judged by the table (DND-p8x)
+                ruled += self.check_roll(who, roll)
             for thing, far in self.board.far_things(who or "", text):          # words about a thing out of reach: the token goes there first
                 self.rule_notes.append(f"{who} n'est pas à côté de « {thing} » (à {far:g} m). S'il agit dessus, fais-le d'abord y aller : "
                                        f"déplace son pion à côté avec [CARTE] avant de raconter le geste ; s'il n'y a pas de chemin à pied, dis-le.")
@@ -2808,12 +3128,14 @@ class Table:
                 self.sync_areas((self.state.get("combat") or {}).get("tour"))          # a spell cast or a concentration broken: its area too
             if self.settle(who, roll) or ruled:                # that player answered, or the request is too old: it goes away
                 await self.send({"type": "state", "state": self.state}, log=False)
-            if roll and self.roll_sort(roll) == "initiative" and not self.pf2:          # the first initiative of each character counts for the whole fight
+            if roll and self.roll_sort(roll) == "initiative":          # the first initiative of each character counts for the whole fight (Pathfinder too, DND-hep8)
                 mine = self.sheet_of(str(roll.get("qui") or who or "")).get("nom") or str(roll.get("qui") or who or "")
                 with contextlib.suppress(TypeError, ValueError):
                     self.inits = {token_key(mine): (mine, int(roll.get("total"))), **getattr(self, "inits", {})}
+            if self.code("objets") and who and not roll and self.code_drink(who, text):          # a potion drunk leaves the bag (live bench, 16 Dec)
+                await self.send({"type": "characters"}, log=False)
             if self.code("etat"):          # the code holds the order: initiative rolls, a Hit Die, a slot, the end of a turn (DND-8dp)
-                if self.code_roll(who, text, roll):
+                if self.code_roll(who, text, roll) | self.code_heal(who, roll):
                     await self.send({"type": "state", "state": self.state}, log=False)
             fight = self.state.get("combat")
             if who and fight and str(fight.get("tour", "")).casefold() == who.casefold() and text.strip().casefold().startswith(("je termine mon tour", "i end my turn")) and not self.code("etat"):
@@ -2928,6 +3250,17 @@ class Table:
                     before = {"pv": json.loads(json.dumps(self.state.get("pv") or {})), "combat": dict(self.state["combat"]) if isinstance(self.state.get("combat"), dict) else None}
                     if self.code("etat"):          # hit points, conditions, slots, the order: the GM's words are intents (DND-8dp)
                         self.code_state(ev["patch"])
+                    if self.code("objets") and self.code_goods(ev["patch"]):          # coins and things: intents too (DND-p8x)
+                        await self.send({"type": "characters"}, log=False)
+                    if self.code("jets") and "verdict" in ev["patch"]:          # the GM overrides the table's verdict on a check (DND-p8x)
+                        self.code_verdict(ev["patch"].pop("verdict"))
+                    if self.code("repos") and "usage" in ev["patch"]:          # a use of a feature the screens did not see (DND-p8x)
+                        uses = ev["patch"].pop("usage")
+                        for name, v in (uses.items() if isinstance(uses, dict) else []):
+                            for key, n in (v.items() if isinstance(v, dict) else [(x, 1) for x in (v if isinstance(v, list) else [v])]):
+                                feat = hors_combat.feature_said(key)
+                                if feat:
+                                    self.code_use(str(name), feat, max(1, combat.number(n) or 1), by_gm=True)
                     if isinstance(ev["patch"].get("combat"), dict):                  # the GM says whose turn it is: an ended turn is over for good
                         ev["patch"]["combat"].pop("fini", None)
                         if isinstance(self.state.get("combat"), dict):
@@ -2985,7 +3318,9 @@ class Table:
                             if any(rules.fold(c) == "rage" for c in rules._conds(self.state, name)):
                                 rules._set_conds(self.state, name, [c for c in rules._conds(self.state, name) if rules.fold(c) != "rage"])
                     self.rule_notes += self.R.on_state(self.state, before, self.turn_no, self.war_casters(), self.lang)          # concentration saves, death saves
-                    if isinstance(rest, dict):
+                    if rest is not None and self.code("repos"):          # the table does the whole rest: hit dice, features, exhaustion (DND-p8x)
+                        self.code_rest(rest)
+                    elif isinstance(rest, dict):
                         for kind in ("long", "court"):
                             if isinstance(rest.get(kind), list):
                                 self.rule_notes += self.R.rest(self.state, kind, rest[kind], self.board.pcs)
@@ -3008,6 +3343,11 @@ class Table:
                     await self.send({"type": "meter", "cost_usd": ev["cost_usd"]})
                     self.count_cost(ev["cost_usd"])
                     await self.send({"type": "spend", **self.spending()}, log=False)
+            if self.road_board():          # on the road: the road's own map, never the town left behind (Alex, 16 Dec 2026)
+                self.state["carte"] = self.board.public()
+                self.seq += 1
+                await self.send({"type": "state", "state": self.state, "seq": self.seq})
+            await self.road_music()
             await self.send({"type": "thinking", "on": False})
             self.length_note = self.too_long(spoken, self.board.place != place_was)
             if pending:

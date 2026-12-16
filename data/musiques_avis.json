@@ -130,5 +130,35 @@
   "ambiance": "victoire",
   "avis": "oui",
   "commentaire": ""
+ },
+ "route": {
+  "nom": "Version d'origine",
+  "ambiance": "route",
+  "avis": "oui",
+  "commentaire": "gardée avec les variantes (16 déc)"
+ },
+ "route_nuit_v2": {
+  "nom": "V 2",
+  "ambiance": "route_nuit",
+  "avis": "oui",
+  "commentaire": "variante AudioTracks 16 déc, à écouter"
+ },
+ "route_v2": {
+  "nom": "V 2",
+  "ambiance": "route",
+  "avis": "oui",
+  "commentaire": "variante AudioTracks 16 déc, à écouter"
+ },
+ "route_v3": {
+  "nom": "V 3",
+  "ambiance": "route",
+  "avis": "oui",
+  "commentaire": "variante AudioTracks 16 déc, à écouter"
+ },
+ "route_nuit": {
+  "nom": "Version d'origine",
+  "ambiance": "route_nuit",
+  "avis": "oui",
+  "commentaire": "gardée avec les variantes (16 déc)"
  }
 }

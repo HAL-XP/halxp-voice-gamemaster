@@ -206,7 +206,8 @@
      8
     ]
    ],
-   "note": "un conduit d'air glacé ; trop étroit pour un humain"
+   "note": "un conduit d'air glacé ; trop étroit pour un humain",
+   "sans_interieur": "aucun"
   },
   {
    "nom": "ancien passage du sud",
@@ -218,7 +219,8 @@
      15
     ]
    ],
-   "note": "éboulé un peu plus loin"
+   "note": "éboulé un peu plus loin",
+   "sans_interieur": "aucun"
   },
   {
    "nom": "givre sur les dalles",
@@ -353,6 +355,27 @@
    ],
    "peint": true,
    "note": "peint sur la carte"
+  }
+ ],
+ "liens": [
+  {
+   "nom": "escalier du cellier",
+   "en": "the stair up to the cellar",
+   "cases": [
+    [
+     12,
+     0,
+     12,
+     2
+    ]
+   ],
+   "vers": "monastere_cimeclaire",
+   "arrivee": [
+    12,
+    2
+   ],
+   "sens": "haut",
+   "moyen": "escalier"
   }
  ]
 }

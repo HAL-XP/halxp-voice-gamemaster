@@ -40,7 +40,7 @@ Passe à la grotte dès qu'ils descendent.
 
 Lieu `grotte`, ambiance `grotte_marine`, musique `combat`.
 
-Le boyau débouche en haut de l'escalier taillé dans la roche. Sur la plage de galets, un coffre cerclé de fer à demi enfoui près de la barque : montre-le, `[CARTE] {"objets": [{"nom": "coffre de Morvan", "cache": false}]}`. Dès qu'un personnage avance vers lui, les noyés sortent de l'eau (`eclaboussure`, `cri_monstre`).
+Le boyau débouche par la porte voûtée de la grotte. Sur la plage de galets, un coffre cerclé de fer à demi enfoui près de la barque : montre-le, `[CARTE] {"objets": [{"nom": "coffre de Morvan", "cache": false}]}`. Dès qu'un personnage avance vers lui, les noyés sortent de l'eau (`eclaboussure`, `cri_monstre`).
 
 - Ennemis : des **zombies** en vareuses de marin (type de pion « zombie », fiche du bestiaire « Zombie »). Un par personnage, deux au moins. Avec eux, **Morvan le Borgne**, une **goule** au bandeau de cuir (type de pion « goule », fiche du bestiaire « Ghoul ») : il arrive au deuxième round par le bord de l'eau.
 - Pose les pions avec leur `fiche` pour recevoir leurs chiffres, demande l'initiative, et joue le combat en entier sur la carte : déplacements, attaques, points de vie, tour par tour.

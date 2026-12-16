@@ -92,7 +92,8 @@
      14
     ]
    ],
-   "note": "seule sortie vers le quai"
+   "note": "seule sortie vers le quai",
+   "sans_interieur": "aucun"
   },
   {
    "nom": "lanternes accrochées aux murs",

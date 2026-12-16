@@ -137,7 +137,8 @@
      11,
      2
     ]
-   ]
+   ],
+   "sans_interieur": "aucun"
   },
   {
    "nom": "niche du mur est",
@@ -149,7 +150,8 @@
      9
     ]
    ],
-   "note": "derrière la porte secrète, le cabinet d'Orsolde"
+   "note": "derrière la porte secrète, le cabinet d'Orsolde",
+   "sans_interieur": "aucun"
   }
  ],
  "objets": [

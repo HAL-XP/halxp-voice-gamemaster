@@ -83,7 +83,8 @@
      9
     ]
    ],
-   "note": "il descend dans la tour : terrain difficile"
+   "note": "il descend dans la tour : terrain difficile",
+   "sans_interieur": "aucun"
   },
   {
    "nom": "établi aux horloges",

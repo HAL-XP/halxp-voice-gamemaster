@@ -5,11 +5,11 @@
   "capacites": {
    "Construct Armor": {
     "nom": "Construct Armor",
-    "texte": "Hardness 2: each blow it takes loses 2 damage. As soon as it drops below half its HP, or the first time it takes a critical hit, this armor breaks: no more Hardness and its AC drops to 13."
+    "texte": "Like normal objects, an animated broom has Hardness. This Hardness reduces any damage it takes by an amount equal to the Hardness. Once an animated broom is reduced to less than half its Hit Points, or immediately upon being damaged by a critical hit, its construct armor breaks, removing the Hardness and reducing its Armor Class to 13."
    },
    "Dust": {
     "nom": "Dust",
-    "texte": "A creature hit by the bristles attempts a DC 15 Fortitude save; on a failure, it spends its next action coughing (only one action, even after several hits). No effect on creatures that don't breathe."
+    "texte": "A creature hit by an animated broom's bristles must succeed at a DC 15 Fortitude save or spend its next action coughing. Even if hit by multiple dust attacks, the creature has to spend only 1 action coughing to clear the dust out. A creature who doesn't breathe is immune to this effect."
    }
   },
   "sens": "darkvision",
@@ -35,7 +35,7 @@
   "frappes": {
    "bristles": {
     "nom": "bristles",
-    "degats": "1d4 bludgeoning plus Dust",
+    "degats": "1d4 bludgeoning plus dust",
     "traits": [
      "Agile",
      "Magical",
@@ -50,11 +50,11 @@
   "capacites": {
    "Mark Quarry": {
     "nom": "Mark Quarry",
-    "texte": "Anointed with a drop of someone's blood, the hand makes them its quarry; with no quarry, it takes the first creature it damages. Against its quarry: +1 circumstance bonus to Perception to Seek it, to Survival to Track it and to damage with its Strikes."
+    "texte": "A crawling hand can be assigned a quarry by anointing the hand with a drop of the intended quarry's blood. If the hand ever has no quarry, it automatically gains the next creature it damages as its quarry. The hand gains a +1 circumstance bonus to Perception checks when it Seeks its quarry, to Survival checks when it Tracks its quarry, and to damage rolls when it Strikes its quarry."
    },
    "Throat Grab": {
     "nom": "Throat Grab",
-    "texte": "1 action. Like Grab, but the hand squeezes the throat of a Medium or smaller foe. While that foe stays grabbed or restrained this way, any action that requires speaking (including casting a spell) costs it one extra action."
+    "texte": "[1 action] This ability functions as Grab, but the crawling hand grips the throat of a Medium or smaller creature. A creature grabbed or restrained this way has difficulty speaking and must spend an extra action to perform any action that requires speaking, including casting spells."
    }
   },
   "sens": "lifesense 30 feet, tremorsense (imprecise) 30 feet",
@@ -88,7 +88,7 @@
   "capacites": {
    "Eagle Dive": {
     "nom": "Eagle Dive",
-    "texte": "2 actions. It Flies in a straight line up to double its fly Speed, descending at least 10 feet, then makes a talon Strike."
+    "texte": "[2 actions] The eagle Flies up to double its fly Speed in a straight line, descending at least 10 feet, and then makes a talon Strike."
    }
   },
   "sens": "low-light vision",
@@ -117,7 +117,7 @@
   "capacites": {
    "Giant Centipede Venom": {
     "nom": "Giant Centipede Venom",
-    "texte": "Poison, DC 14 Fortitude, maximum duration 6 rounds. Stage 1: 1d4 poison (1 round). Stage 2: 1d4 poison and off-guard (1 round). Stage 3: 1d4 poison, clumsy 1 and fatigued (1 round)."
+    "texte": "(Poison) Saving Throw: DC 14 Fortitude; Maximum Duration: 6 rounds; Stage 1: 1d4 poison damage (1 round); Stage 2: 1d4 poison damage and off-guard (1 round) Stage 3: 1d4 poison damage, clumsy 1, and fatigued (1 round)"
    }
   },
   "sens": "darkvision",
@@ -125,7 +125,7 @@
   "frappes": {
    "mandibles": {
     "nom": "mandibles",
-    "degats": "1d4-1 piercing plus Giant Centipede Venom",
+    "degats": "1d4-1 piercing plus giant centipede venom",
     "traits": [
      "Finesse"
     ]
@@ -138,7 +138,7 @@
   "capacites": {
    "Putrid Plague": {
     "nom": "Putrid Plague",
-    "texte": "Disease, DC 14 Fortitude; its sickened and unconscious conditions don't decrease or end until the disease is cured. Stage 1: carrier with no symptoms (1d4 hours). Stage 2: sickened 1 (1 day). Stage 3: sickened 1 and slowed 1 (1 day). Stage 4: unconscious (1 day). Stage 5: death."
+    "texte": "(Disease) The sickened and unconscious conditions from putrid plague can't end or be reduced until the disease is cured; Saving Throw: DC 14 Fortitude; Stage 1: carrier with no ill effect (1d4 hours), Stage 2: sickened 1 (1 day), Stage 3: sickened 1 and slowed 1 (1 day), Stage 4: unconscious (1 day), Stage 5: dead"
    }
   },
   "sens": "low-light vision, scent (imprecise) 30 feet",
@@ -146,7 +146,7 @@
   "frappes": {
    "jaws": {
     "nom": "jaws",
-    "degats": "1d6+1 piercing plus Putrid Plague",
+    "degats": "1d6+1 piercing plus putrid plague",
     "traits": [
      "Agile",
      "Finesse"
@@ -160,7 +160,7 @@
   "capacites": {
    "Goblin Scuttle": {
     "nom": "Goblin Scuttle",
-    "texte": "Reaction. When a goblin ally ends a move action adjacent to it, it Steps."
+    "texte": "[reaction] Trigger: A goblin ally ends a move action adjacent to the warrior; Effect: The goblin warrior Steps."
    }
   },
   "sens": "darkvision",
@@ -195,7 +195,7 @@
   "capacites": {
    "Pack Attack": {
     "nom": "Pack Attack",
-    "texte": "Its Strikes deal 1d4 extra damage to a foe within reach of at least two of its allies."
+    "texte": "The dog's Strikes deal 1d4 extra damage to creatures within the reach of at least two of the dog's allies."
    }
   },
   "sens": "low-light vision, scent (imprecise) 30 feet",
@@ -214,11 +214,11 @@
   "capacites": {
    "Scamper": {
     "nom": "Scamper",
-    "texte": "1 action, if adjacent to an enemy. It Strides up to its Speed + 5 feet, with a +2 circumstance bonus to AC against reactions this triggers; it must end in a space with no adjacent enemy."
+    "texte": "[1 action] Requirements: The kobold warrior is adjacent to at least one enemy; Effect: The kobold warrior Strides up to their Speed plus 5 feet and gains a +2 circumstance bonus to AC against reactions triggered by this movement. They must end this movement in a space that's not adjacent to any enemy."
    },
    "Sneak Attack": {
     "nom": "Sneak Attack",
-    "texte": "+1d4 precision damage against an off-guard foe."
+    "texte": "The kobold warrior deals an extra 1d4 precision damage to off-guard creatures."
    }
   },
   "sens": "darkvision",
@@ -293,7 +293,7 @@
   "capacites": {
    "Luminous Fire": {
     "nom": "Luminous Fire",
-    "texte": "It sheds light like a torch. A single concentrate action lets it put the light out, relight it or change its color. While it is out, its Strikes no longer deal fire damage and it loses its luminous spark."
+    "texte": "(light, primal) A sprite naturally sheds light like a torch. The sprite can extinguish, rekindle, or change the color of this light by using an action with the concentrate trait. While this light is extinguished, the sprite's Strikes don't deal fire damage, and they can't use their luminous spark Strike."
    }
   },
   "sens": "low-light vision",
@@ -337,11 +337,11 @@
   "capacites": {
    "Slink": {
     "nom": "Slink",
-    "texte": "Reaction, when someone ends their movement adjacent to it or in its space. It moves (Stride, Climb or Swim) up to 10 feet without triggering reactions, and must end more than 5 feet from every enemy."
+    "texte": "[reaction] Trigger: A creature ends its movement adjacent to the viper or within the viper's space; Effect: The viper Strides, Climbs, or Swims up to 10 feet (or up to the relevant Speed, if that Speed is less than 10 feet). It must end its movement in a location that isn't within 5 feet of a foe. This movement doesn't trigger reactions."
    },
    "Viper Venom": {
     "nom": "Viper Venom",
-    "texte": "Poison, DC 16 Fortitude, maximum duration 4 rounds. Stage 1: 1d8 poison (1 round)."
+    "texte": "(Poison) Saving Throw: DC 16 Fortitude; Maximum Duration: 4 rounds; Stage 1: 1d8 poison damage (1 round)"
    }
   },
   "sens": "low-light vision, scent (imprecise) 30 feet",
@@ -349,7 +349,7 @@
   "frappes": {
    "fangs": {
     "nom": "fangs",
-    "degats": "1d8-3 piercing plus Viper Venom",
+    "degats": "1d8-3 piercing plus viper venom",
     "traits": [
      "Agile",
      "Finesse",
@@ -364,11 +364,11 @@
   "capacites": {
    "Slow": {
     "nom": "Slow",
-    "texte": "It is permanently slowed 1 and can't use reactions."
+    "texte": "A zombie is permanently slowed 1 and can't use reactions."
    },
    "Zombie Bite": {
     "nom": "Zombie Bite",
-    "texte": "1 action, if it has a foe grabbed or restrained: a jaws Strike at +7 against that foe, 1d8+3 piercing."
+    "texte": "[1 action] Requirements: The zombie has a creature grabbed: or restrained; Effect: The zombie makes a jaws unarmed melee Strike against that creature with an attack modifier of +7 that deals 1d8+3 piercing damage."
    }
   },
   "sens": "darkvision",
@@ -396,11 +396,11 @@
   "capacites": {
    "Master Link": {
     "nom": "Master Link",
-    "texte": "Mute, it telepathically shares everything it knows and hears with its creator within 1,500 feet. If it is destroyed, the master takes 2d10 mental damage; if the master dies, the homunculus goes mad and attacks anyone who approaches its lair."
+    "texte": "(arcane, mental) A homunculus can't speak, but it is telepathically linked to its creator. It can share information back and forth, including its master's knowledge and everything the homunculus hears. The range of this link is 1,500 feet. The homunculus typically has a similar attitude to its creator and is utterly faithful. If the homunculus is destroyed, the master takes 2d10 mental damage. If the master is slain, the homunculus becomes mindless, claims its current location as its lair, and instinctively attacks anyone who comes near."
    },
    "Homunculus Poison": {
     "nom": "Homunculus Poison",
-    "texte": "A single dose, refilled with an Interact action. Poison, DC 15 Fortitude, maximum duration 6 rounds. Stage 1: 1d6 poison and enfeebled 1 (1 round)."
+    "texte": "(Poison) A homunculus has one dose of poison in a reservoir in its head. It can refill this poison from its reserves with an Interact action; Saving Throw: DC 15 Fortitude; Maximum Duration: 6 rounds; Stage 1: 1d6 poison and enfeebled 1 (1 round)."
    }
   },
   "sens": "darkvision",
@@ -428,7 +428,7 @@
   "frappes": {
    "jaws": {
     "nom": "jaws",
-    "degats": "1d4 piercing plus Homunculus Poison",
+    "degats": "1d4 piercing plus homunculus poison",
     "traits": [
      "Finesse",
      "Magical",
@@ -443,19 +443,19 @@
   "capacites": {
    "Verdant Burst": {
     "nom": "Verdant Burst",
-    "texte": "When it dies, a burst of vitality restores 1d4 HP to each plant in a 30-foot emanation, which fills with young trees (difficult terrain). If the place doesn't suit them, they wither within 24 hours."
+    "texte": "(healing, primal, vitality) When a leaf leshy dies, a burst of primal energy explodes from their body, restoring 1d4 Hit Points to each plant creature in a 30-foot emanation. This area is filled with tree saplings, becoming difficult terrain. If the terrain is not a viable environment for these trees, they wither after 24 hours."
    },
    "Change Shape": {
     "nom": "Change Shape",
-    "texte": "1 action. It takes the appearance of a small tree (Small size), as the one with plants spell."
+    "texte": "[1 action] (Concentrate, Polymorph, Primal) The leaf leshy transforms into a Small tree. This ability otherwise uses the effects of one with plants."
    },
    "Deafening Blow": {
     "nom": "Deafening Blow",
-    "texte": "When its seedpod hits, it bursts: DC 16 Fortitude save. Critical success: nothing, immune for 24 hours. Success: nothing. Failure: deafened for 1 round. Critical failure: deafened for 1 minute."
+    "texte": "When a leaf leshy hits with their seedpod Strike, the pod explodes loudly. The target must attempt a DC 16 Fortitude save. Critical Success: The target is unaffected and temporarily immune for 24 hours. Success: The target is unaffected. Failure: The target is deafened for 1 round. Critical Failure: The target is deafened for 1 minute."
    },
    "Glide": {
     "nom": "Glide",
-    "texte": "1 action. It descends 5 feet and moves up to 25 feet; as long as it Glides at least once per round, it stays in the air. It treats any fall as 20 feet shorter."
+    "texte": "[1 action] (Move) The leshy glides gently through the air, moving 5 feet toward the ground and up to 25 feet forward. As long as the leshy spends at least 1 action gliding each round, they remain in the air at the end of each turn. For the purpose of determining damage from falls, a leaf leshy always treats falls as if they were 20 feet shorter."
    }
   },
   "sens": "low-light vision",
@@ -477,7 +477,7 @@
    },
    "seedpod": {
     "nom": "seedpod",
-    "degats": "1d6 bludgeoning plus Deafening Blow",
+    "degats": "1d6 bludgeoning plus deafening blow",
     "traits": [
      "range increment 30 feet"
     ]
@@ -490,7 +490,7 @@
   "capacites": {
    "Ferocity": {
     "nom": "Ferocity",
-    "texte": "Reaction, when reduced to 0 HP: it stays standing at 1 HP and its wounded value increases by 1. At wounded 3, it can no longer use this."
+    "texte": "[reaction] Trigger: The monster is reduced to 0 HP; Effect: The monster avoids being knocked out and remains at 1 HP, but its wounded value increases by 1. When it is wounded 3, it can no longer use this ability."
    }
   },
   "sens": "darkvision",
@@ -530,11 +530,11 @@
   "capacites": {
    "Buck": {
     "nom": "Buck",
-    "texte": "Reaction, when someone mounts it or Commands an Animal while riding it; it usually spares a rider it trusts unless frightened or mistreated. The rider must succeed at a DC 15 Reflex save or fall prone; on a critical failure, they also take 1d6 bludgeoning damage in addition to falling damage."
+    "texte": "[reaction] DC 15. Most monsters that serve as mounts can attempt to buck off unwanted or annoying riders, but most mounts won't use this reaction against a trusted creature unless they're spooked or mistreated; Trigger: A creature Mounts or uses the Command an Animal action while riding the monster; Effect: The triggering creature must succeed at a Reflex saving throw against the listed DC or fall off the creature and land prone. If the save is a critical failure, the triggering creature also takes 1d6 bludgeoning damage in addition to the normal damage for the fall."
    },
    "Gallop": {
     "nom": "Gallop",
-    "texte": "2 actions. It Strides twice, with a +10-foot circumstance bonus to its Speed."
+    "texte": "[2 actions] The riding pony Strides twice. It has a +10-foot circumstance bonus to its Speed during these Strides."
    }
   },
   "sens": "low-light vision, scent (imprecise) 30 feet",
@@ -553,15 +553,15 @@
   "capacites": {
    "Web Sense": {
     "nom": "Web Sense",
-    "texte": "It senses, imprecisely, anyone who touches its web."
+    "texte": "The spider swarm has imprecise tremorsense to detect the vibrations of creatures touching its web."
    },
    "Swarming Bites": {
     "nom": "Swarming Bites",
-    "texte": "1 action. Each enemy in its space takes 1d4 piercing damage (DC 14 basic Reflex save); on a failure, it is exposed to the swarm's venom."
+    "texte": "[1 action] Each enemy in the spider swarm's space takes 1d4 piercing damage with a DC 14 basic Reflex save. A creature that fails its save is exposed to spider swarm venom."
    },
    "Spider Swarm Venom": {
     "nom": "Spider Swarm Venom",
-    "texte": "Poison, DC 14 Fortitude, maximum duration 4 rounds. Stage 1: 1 poison and enfeebled 1 (1 round). Stage 2: 1d4 poison and enfeebled 1 (1 round)."
+    "texte": "(Poison) Saving Throw: DC 14 Fortitude; Maximum Duration: 4 rounds; Stage 1: 1 poison damage and enfeebled 1 (1 round); Stage 2: 1d4 poison damage and enfeebled 1 (1 round)"
    }
   },
   "sens": "darkvision, web sense",
@@ -580,15 +580,15 @@
   "capacites": {
    "Shield Block": {
     "nom": "Shield Block",
-    "texte": "Reaction, when a physical blow hits it while its shield is raised: the shield absorbs 5 damage (its Hardness); it and the shield split the rest."
+    "texte": "[reaction] Trigger: The monster has its shield raised and takes damage from a physical attack; Effect: The monster snaps its shield into place to deflect a blow. The shield prevents the monster from taking an amount of damage up to the shield's Hardness. The monster and the shield each take any remaining damage, possibly breaking or destroying the shield."
    },
    "Dwarven Doughtiness": {
     "nom": "Dwarven Doughtiness",
-    "texte": "At the end of its turn, its frightened condition decreases by 2 instead of 1."
+    "texte": "A dwarf is often calm and collected in the face of imminent danger. At the end of this dwarf's turn, reduce their frightened condition by 2 instead of 1."
    },
    "Shielded Charge": {
     "nom": "Shielded Charge",
-    "texte": "2 actions. It Raises a Shield and Strides twice."
+    "texte": "[2 actions] The dwarf warrior Raises a Shield and Strides twice."
    }
   },
   "sens": "darkvision",
@@ -621,15 +621,15 @@
   "capacites": {
    "Double Shot": {
     "nom": "Double Shot",
-    "texte": "1 action. Two shortbow Strikes against two different targets within the first range increment, each at its current multiple attack penalty and -2."
+    "texte": "[1 action] The elf ranger makes two shortbow Strikes targeting two different creatures within the shortbow's first range increment. Both Strikes uses the elf's current multiple attack penalty, but each strike takes a –2 penalty."
    },
    "Elf Step": {
     "nom": "Elf Step",
-    "texte": "1 action. It Steps twice."
+    "texte": "[1 action] The elf Steps twice."
    },
    "Unimpeded Journey": {
     "nom": "Unimpeded Journey",
-    "texte": "It ignores difficult terrain."
+    "texte": "The elf ranger ignores difficult terrain."
    }
   },
   "sens": "low-light vision",
@@ -643,9 +643,8 @@
     "degats": "1d4+2 piercing",
     "traits": [
      "Agile",
-     "Finesse",
-     "versatile S",
-     "thrown 10 feet"
+     "thrown 10 feet",
+     "versatile S"
     ]
    },
    "shortbow": {
@@ -664,11 +663,11 @@
   "capacites": {
    "Smoke Vision": {
     "nom": "Smoke Vision",
-    "texte": "Smoke never makes anything concealed to it."
+    "texte": "The fire scamp ignores the concealed condition from smoke."
    },
    "Flame Breath": {
     "nom": "Flame Breath",
-    "texte": "2 actions. 15-foot cone: 2d4 fire damage (DC 17 basic Reflex save), plus 1d4 persistent fire damage on a failure. It can't use this again for 1d4 rounds."
+    "texte": "[2 actions] (Arcane, Fire) The fire scamp breathes flames in a 15-foot cone that deals 2d4 fire damage to each creature within the area (DC 17 basic Reflex save). Creatures that fail the save also take 1d4 persistent fire damage. The fire scamp can't use Flame Breath again for 1d4 rounds."
    }
   },
   "sens": "darkvision, smoke vision",
@@ -703,23 +702,23 @@
   "capacites": {
    "Stench": {
     "nom": "Stench",
-    "texte": "Olfactory aura of 10 feet, DC 14 Fortitude save when entering it or starting a turn in it. Failure: sickened 1; critical failure: also slowed 1 while sickened. A success, or the end of the sickened condition, grants immunity to all stenches for 1 minute."
+    "texte": "(aura, olfactory) 10 feet, DC 14. (aura, olfactory) A creature entering the aura or starting its turn in the area must succeed at a Fortitude save or become sickened 1 (plus slowed 1 as long as it's sickened on a critical failure). A creature that succeeds at its save or recovers from being sickened is temporarily immune to all stench auras for 1 minute."
    },
    "Consume Flesh": {
     "nom": "Consume Flesh",
-    "texte": "1 action, adjacent to a corpse dead for less than an hour: it tears off a piece and regains 1d6 HP (once per corpse)."
+    "texte": "[1 action] (Manipulate) 1d6 HP. Requirements: The ghoul is adjacent to the corpse of a creature that died within the last hour; Effect: The ghoul devours a chunk of the corpse and regains 1d6 Hit Points plus 1d6 for every 2 levels the ghoul has. It can regain Hit Points from any given corpse only once."
    },
    "Ghoul Whispers": {
     "nom": "Ghoul Whispers",
-    "texte": "1 action, auditory and occult, if a grabbed, paralyzed, restrained or unconscious creature is within its reach: it whispers foul cravings to it, and the creature attempts a DC 17 Will save against the curse ghoulish cravings. Stage 1: carrier with no effect (1 day). Stages 2 and 3: 2d6 void damage and sickened 1 until it eats raw meat (1 day). Stage 4: the same, but if it ate raw meat within 24 hours, 4d6 void and sickened 2 until it eats more. Stage 5: if it ate some within 24 hours, it dies and rises as a ghoul; otherwise it returns to stage 4. Sickened or not, it can always eat and drink."
+    "texte": "[1 action] (Auditory, Linguistic, Occult) DC 17. Requirement: A grabbed, paralyzed, restrained, or unconscious creature is within the ghoul's reach; Effect: The ghoul whispers dark thoughts and vile cravings into the creature's ears. The creature must save against the forbidden cravings curse."
    },
    "Grave Knowledge": {
     "nom": "Grave Knowledge",
-    "texte": "Once per hour, it draws on the knowledge of a creature it devoured in the last 7 days: a check with a skill that creature was trained in, at +7, at the usual pace. Or it automatically learns one specific fact the creature knew (a hiding place, a name), once per devoured creature."
+    "texte": "(Occult) +7 skill modifier. (occult) Frequency: once per hour; Effect: The ghoul calls upon knowledge it retains from one creature it has consumed in the past 7 days. The ghoul attempts a skill check using a skill in which the consumed creature was trained (if it's unclear whether the creature was trained, the GM decides). The ghoul is treated as trained and uses the high skill modifier for the ghoul's level. This takes the same amount of actions or time as usual for the check."
    },
    "Swift Leap": {
     "nom": "Swift Leap",
-    "texte": "1 action. It Leaps up to half its Speed; this movement doesn't trigger reactions."
+    "texte": "[1 action] (move). The ghoul jumps up to half its Speed. This movement doesn't trigger reactions."
    }
   },
   "sens": "darkvision",
@@ -759,11 +758,11 @@
   "capacites": {
    "Gnomish Shift": {
     "nom": "Gnomish Shift",
-    "texte": "Reaction, when it would take damage: it gains resistance 2 against that damage and teleports to an adjacent square."
+    "texte": "[reaction] (primal, teleportation) Trigger: The gnome bard would take damage; Effect: The gnome bard gains resistance 2 to the triggering damage and teleports to an adjacent space."
    },
    "Do a Jig": {
     "nom": "Do a Jig",
-    "texte": "1 action, mental, incapacitation. A catchy tune targets a creature within 30 feet: DC 19 Will save. Success: nothing. Failure: it loses 1 action to dancing on its next turn. Critical failure: it loses 2."
+    "texte": "[1 action] (Auditory, Incapacitation, Occult, Mental) the gnome bard plays a ditty that inspires dance. One creature within 30 feet must make a Will saving throw DC 19. Success: the target is unaffected. Failure: The target must waste 1 action on its next turn dancing. Critical Failure: The target must waste 2 actions on its next turn dancing."
    }
   },
   "sens": "low-light vision",
@@ -810,7 +809,7 @@
   "capacites": {
    "Goblin Scuttle": {
     "nom": "Goblin Scuttle",
-    "texte": "Reaction. When a goblin ally ends a move action adjacent to it, it Steps."
+    "texte": "[reaction] Trigger: A goblin ally ends a move action adjacent to the goblin; Effect: The goblin Steps."
    }
   },
   "sens": "darkvision",
@@ -845,23 +844,23 @@
   "capacites": {
    "Irritating Dander": {
     "nom": "Irritating Dander",
-    "texte": "Anyone who touches it (unarmed attack, attempt to Grapple or other contact) is exposed to goblin pox."
+    "texte": "A creature that hits a goblin dog with an unarmed attack, tries to Grapple it, or otherwise touches it is exposed to goblin pox."
    },
    "Buck": {
     "nom": "Buck",
-    "texte": "Reaction, when someone mounts it or Commands an Animal while riding it; it usually spares a rider it trusts unless frightened or mistreated. The rider must succeed at a DC 17 Reflex save or fall prone; on a critical failure, they also take 1d6 bludgeoning damage in addition to falling damage."
+    "texte": "[reaction] DC 17. Most monsters that serve as mounts can attempt to buck off unwanted or annoying riders, but most mounts won't use this reaction against a trusted creature unless they're spooked or mistreated; Trigger: A creature Mounts or uses the Command an Animal action while riding the monster; Effect: The triggering creature must succeed at a Reflex saving throw against the listed DC or fall off the creature and land prone. If the save is a critical failure, the triggering creature also takes 1d6 bludgeoning damage in addition to the normal damage for the fall."
    },
    "Juke": {
     "nom": "Juke",
-    "texte": "Reaction, while mounted, when its rider Commands it: it Steps before obeying."
+    "texte": "[reaction] Requirements: A creature must be mounted on the goblin dog; Trigger: The rider issues a command to the goblin dog; Effect: The goblin dog Steps before following the command."
    },
    "Goblin Pox": {
     "nom": "Goblin Pox",
-    "texte": "Disease, DC 17 Fortitude; goblins and goblin dogs are immune. Stage 1: sickened 1 (1 round). Stage 2: sickened 1 and slowed 1 (1 round). Stage 3: sickened 2, which can't drop below 1 (1 day)."
+    "texte": "(Disease) Goblins and goblin dogs are immune to goblin pox; Saving Throw: DC 17 Fortitude; Stage 1: sickened 1 (1 round); Stage 2: sickened 1 and slowed 1 (1 round); Stage 3: sickened 2 and can't reduce its sickened value below 1 (1 day)"
    },
    "Scratch": {
     "nom": "Scratch",
-    "texte": "2 actions. It scratches furiously and exposes every creature adjacent to it to goblin pox."
+    "texte": "[2 actions] (Manipulate) The goblin dog vigorously scratches itself, exposing all adjacent creatures to goblin pox."
    }
   },
   "sens": "low-light vision, scent (imprecise) 30 feet",
@@ -869,7 +868,7 @@
   "frappes": {
    "jaws": {
     "nom": "jaws",
-    "degats": "1d6+3 piercing plus Goblin Pox",
+    "degats": "1d6+3 piercing plus goblin pox",
     "traits": []
    }
   }
@@ -880,7 +879,7 @@
   "capacites": {
    "Goblin Scuttle": {
     "nom": "Goblin Scuttle",
-    "texte": "Reaction. When a goblin ally ends a move action adjacent to it, it Steps."
+    "texte": "[reaction] Trigger: A goblin ally ends a move action adjacent to the goblin; Effect: The goblin Steps."
    }
   },
   "sens": "darkvision",
@@ -912,11 +911,11 @@
   "capacites": {
    "Goblin Scuttle": {
     "nom": "Goblin Scuttle",
-    "texte": "Reaction. When a goblin ally ends a move action adjacent to it, it Steps."
+    "texte": "[reaction] Trigger: A goblin ally ends a move action adjacent to the goblin; Effect: The goblin Steps."
    },
    "Goblin Song": {
     "nom": "Goblin Song",
-    "texte": "1 action. A Performance check against the Will DC of up to two enemies within 30 feet. Critical success: -1 status penalty to Perception and Will for 1 minute. Success: the same for 1 round. Critical failure: the target is immune for 1 hour."
+    "texte": "[1 action] The war chanter sings annoying goblin songs, distracting foes with silly and repetitive lyrics. The chanter attempts a Performance check against the Will DCs of up to two enemies within 30 feet. This has the usual traits and restrictions for a Performance check. Critical Success: The target takes a –1 status penalty to Perception checks and Will saves for 1 minute. Success: As critical success, but the target is affected for only 1 round. Critical Failure: The target is temporarily immune to Goblin Song for 1 hour."
    }
   },
   "sens": "darkvision",
@@ -960,15 +959,15 @@
   "capacites": {
    "Graffiti Egg": {
     "nom": "Graffiti Egg",
-    "texte": "1 action. It throws an egg full of paint and glitter at a creature within 30 feet: DC 17 Reflex save or dazzled for 1 round (1 minute on a critical failure)."
+    "texte": "[1 action] the halfling troublemaker throws an egg filled with paint, glitter, and confetti at a creature within 30 feet. The target must succeed a DC 17 Reflex saving throw or become dazzled for 1 round (or 1 minute on a critical failure)."
    },
    "Keen Eyes": {
     "nom": "Keen Eyes",
-    "texte": "+2 circumstance bonus to Seek hidden or undetected creatures within 30 feet. Against a concealed target, its flat check is DC 3; against a hidden target, DC 9."
+    "texte": "The halfling gains a +2 circumstance bonus when using the Seek action to find hidden or undetected creatures within 30 feet of it. Whenever the halfling targets a creature that is concealed or hidden from them, reduce the DC of the flat check to 3 for a concealed target or 9 for a hidden one."
    },
    "Sneak Attack": {
     "nom": "Sneak Attack",
-    "texte": "+1d6 precision damage against an off-guard foe."
+    "texte": "The troublemaker deals an extra 1d6 precision damage to off-guard creatures."
    }
   },
   "langues": [
@@ -995,15 +994,15 @@
   "capacites": {
    "Formation": {
     "nom": "Formation",
-    "texte": "When adjacent to at least two allies, it gains a +1 circumstance bonus to AC and saving throws, +2 to Reflex saves against area effects."
+    "texte": "When they're adjacent to at least two other allies, the hobgoblin soldier gains a +1 circumstance bonus to AC and saving throws. This bonus increases to +2 to Reflex saves against area effects."
    },
    "Reactive Strike": {
     "nom": "Reactive Strike",
-    "texte": "Reaction, when an enemy within its reach uses a manipulate or move action, makes a ranged attack, or leaves a square during a move action: a melee Strike against it; a critical hit disrupts the manipulate action. This Strike doesn't count toward the multiple attack penalty."
+    "texte": "[reaction] Trigger: A creature within your reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using. You lash out at a foe that leaves an opening. Make a melee Strike against the triggering creature. If your attack is a critical hit and the trigger was a manipulate action, you disrupt that action. This Strike doesn't count toward your multiple attack penalty, and your multiple attack penalty doesn't apply to this Strike."
    },
    "Shield Block": {
     "nom": "Shield Block",
-    "texte": "Reaction, when a physical blow hits it while its shield is raised: the shield absorbs 3 damage (its Hardness); it and the shield split the rest."
+    "texte": "[reaction] Trigger: The monster has its shield raised and takes damage from a physical attack; Effect: The monster snaps its shield into place to deflect a blow. The shield prevents the monster from taking an amount of damage up to the shield's Hardness. The monster and the shield each take any remaining damage, possibly breaking or destroying the shield."
    }
   },
   "sens": "darkvision",
@@ -1036,23 +1035,23 @@
   "capacites": {
    "Web Sense": {
     "nom": "Web Sense",
-    "texte": "It senses, imprecisely, anyone who touches its web."
+    "texte": "The spider has imprecise tremorsense to detect the vibrations of creatures touching its web."
    },
    "Spring Upon Prey": {
     "nom": "Spring Upon Prey",
-    "texte": "Reaction, before rolling initiative, when someone touches its web while it is on it: it automatically notices them and Strides, Climbs or Descends on a Web before initiative."
+    "texte": "[reaction] Requirements: Initiative has not yet been rolled; Trigger: A creature touches the hunting spider's web while the spider is on it; Effect: The hunting spider automatically notices the creature and Strides, Climbs, or Descends on a Web before it rolls initiative."
    },
    "Descend on a Web": {
     "nom": "Descend on a Web",
-    "texte": "1 action. It descends straight down up to 40 feet, hanging from a thread, with no falling damage. Cutting the thread (AC 20, Hardness 3, 5 HP) makes it fall."
+    "texte": "[1 action] (Move) The hunting spider moves straight down up to 40 feet, suspended by a web line. It can hang from the web or drop off. The distance it Descends on a Web doesn't count for falling damage. A creature that successfully Strikes the web (AC 20, Hardness 3, 5 HP) severs it, causing the spider to fall."
    },
    "Hunting Spider Venom": {
     "nom": "Hunting Spider Venom",
-    "texte": "Poison, DC 16 Fortitude, maximum duration 6 rounds. Stage 1: 1d4 poison and off-guard (1 round). Stage 2: 1d6 poison, clumsy 1, off-guard (1 round). Stage 3: 1d6 poison, clumsy 2, off-guard (1 round)."
+    "texte": "(Poison) Saving Throw: DC 16 Fortitude; Maximum Duration: 6 rounds; Stage 1: 1d4 poison damage and off-guard (1 round); Stage 2: 1d6 poison damage, clumsy 1, and off-guard (1 round); Stage 3: 1d6 poison damage, clumsy 2, and off-guard (1 round)"
    },
    "Web Trap": {
     "nom": "Web Trap",
-    "texte": "A creature hit by the web is immobilized and stuck to the nearest surface until it Escapes (DC 17)."
+    "texte": "A creature hit by the hunting spider's web Strike is immobilized and stuck to the nearest surface until it Escapes (DC 17)."
    }
   },
   "sens": "darkvision, web sense",
@@ -1060,14 +1059,14 @@
   "frappes": {
    "fangs": {
     "nom": "fangs",
-    "degats": "1d6+2 piercing plus Hunting Spider Venom",
+    "degats": "1d6+2 piercing plus hunting spider venom",
     "traits": [
      "Finesse"
     ]
    },
    "web": {
     "nom": "web",
-    "degats": "Web Trap",
+    "degats": "web trap",
     "traits": [
      "range increment 30 feet"
     ]
@@ -1080,19 +1079,19 @@
   "capacites": {
    "Change Shape": {
     "nom": "Change Shape",
-    "texte": "1 action. It takes the form of a Medium or smaller animal: it gains that animal's senses and Speeds, loses its own senses, innate spells and special actions, keeps its attack numbers and can still speak, but its stinger no longer poisons."
+    "texte": "[1 action] (Concentrate, Divine, Polymorph) The imp takes on the appearance of a Medium or smaller animal (page 358). While transformed, the imp loses their normal senses, innate spells, and special actions, but doesn't otherwise change their statistics and can still speak and use telepathy. The imp also gains any special senses of the animal and any Speeds the animal has. This doesn't change the attack and damage modifiers of their Strikes but might change the damage type their Strikes deal (depending on what kinds of attacks the animal has) and prevents them from exposing creatures to imp venom."
    },
    "Fiendish Healing": {
     "nom": "Fiendish Healing",
-    "texte": "1 action, once per round: it regains 1d6 HP."
+    "texte": "[1 action] (Concentrate, Divine, Healing, Vitality) Frequency: once per round; Effect: The imp regains 1d6 Hit Points."
    },
    "Fiendish Temptation": {
     "nom": "Fiendish Temptation",
-    "texte": "1 action, once per day. It offers a pact to a non-fiend within 15 feet: if accepted, for 1 hour the creature can once roll an attack roll or saving throw twice and keep the better result. If it dies during that time, the imp claims its soul and only magic such as a wish can bring it back."
+    "texte": "[1 action] (Concentrate, Divine, Fortune, Unholy) Frequency: once per day; Effect: The imp offers a non-fiend within 15 feet a bargain, granting a boon of good luck if the creature accepts voluntarily. The boon lasts for 1 hour once accepted. Once during the hour, the creature can roll an attack roll or saving throw twice and use the higher result. If the creature dies while the boon is in place, the imp decides where the creature's soul travels. This typically makes the soul bound for eternity in the imp's home plane, and the creature unable to be raised or resurrected except by the wish ritual or similar magic."
    },
    "Imp Venom": {
     "nom": "Imp Venom",
-    "texte": "Poison, DC 16 Fortitude, maximum duration 6 rounds. Stage 1: 1d6 poison and clumsy 1 (1 round). Stage 2: 1d6 poison, clumsy 1 and slowed 1 (1 round)."
+    "texte": "(Poison) Saving Throw: DC 16 Fortitude; Maximum Duration: 6 rounds; Stage 1: 1d6 poison and clumsy 1 (1 round); Stage 2: 1d6 poison damage, clumsy 1, and slowed 1 (1 round)"
    }
   },
   "sens": "darkvision",
@@ -1112,7 +1111,7 @@
   "frappes": {
    "stinger": {
     "nom": "stinger",
-    "degats": "1d4-1 piercing plus Imp Venom",
+    "degats": "1d4-1 piercing plus imp venom",
     "traits": [
      "Agile",
      "Finesse",
@@ -1129,15 +1128,15 @@
   "capacites": {
    "Construct Trap": {
     "nom": "Construct Trap",
-    "texte": "3 actions. It sets a crude trap on an adjacent surface; the first creature to pass next to it takes 1d6 piercing damage and 1 persistent bleed damage (DC 16 basic Reflex save). The trap disappears once triggered or after an hour; it has materials for only one."
+    "texte": "[3 actions] (Manipulate) The kobold scout creates a rudimentary trap on any square adjacent to it. This must be on a surface, such as a floor, wall, or ceiling. The trap activates the next time a creature moves adjacent to it. The creature takes 1d6 piercing damage and 1 persistent bleed damage with a DC 16 basic Reflex save. The trap is destroyed when activated or after 1 hour, whichever comes first. The scout typically carries enough raw materials to make one trap."
    },
    "Scamper": {
     "nom": "Scamper",
-    "texte": "1 action, if adjacent to an enemy. It Strides up to its Speed + 5 feet, with a +2 circumstance bonus to AC against reactions this triggers; it must end in a space with no adjacent enemy."
+    "texte": "[1 action] Requirements: The kobold scout is adjacent to at least one enemy; Effect: The kobold scout Strides up to their Speed plus 5 feet and gains a +2 circumstance bonus to AC against reactions triggered by this movement. They must end this movement in a space that's not adjacent to any enemy."
    },
    "Sneak Attack": {
     "nom": "Sneak Attack",
-    "texte": "+1d6 precision damage against an off-guard foe."
+    "texte": "The kobold scout deals an extra 1d6 precision damage to off-guard creatures."
    }
   },
   "sens": "darkvision",
@@ -1171,19 +1170,19 @@
   "capacites": {
    "Deep Breath": {
     "nom": "Deep Breath",
-    "texte": "It can hold its breath for 15 minutes."
+    "texte": "A lizardfolk defender can hold their breath for 15 minutes."
    },
    "Reactive Strike": {
     "nom": "Reactive Strike",
-    "texte": "Reaction, when an enemy within its reach uses a manipulate or move action, makes a ranged attack, or leaves a square during a move action: a melee Strike against it; a critical hit disrupts the manipulate action. This Strike doesn't count toward the multiple attack penalty."
+    "texte": "[reaction] Trigger: A creature within your reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using. You lash out at a foe that leaves an opening. Make a melee Strike against the triggering creature. If your attack is a critical hit and the trigger was a manipulate action, you disrupt that action. This Strike doesn't count toward your multiple attack penalty, and your multiple attack penalty doesn't apply to this Strike."
    },
    "Shield Block": {
     "nom": "Shield Block",
-    "texte": "Reaction, when a physical blow hits it while its shield is raised: the shield absorbs 3 damage (its Hardness); it and the shield split the rest."
+    "texte": "[reaction] Trigger: The monster has its shield raised and takes damage from a physical attack; Effect: The monster snaps its shield into place to deflect a blow. The shield prevents the monster from taking an amount of damage up to the shield's Hardness. The monster and the shield each take any remaining damage, possibly breaking or destroying the shield."
    },
    "Terrain Advantage": {
     "nom": "Terrain Advantage",
-    "texte": "Any non-lizardfolk creature in difficult terrain, or in water without a swim Speed, is off-guard to it."
+    "texte": "Non-lizardfolk creatures that are in difficult terrain or are in water and lack a swim Speed are off-guard to the lizardfolk defender."
    }
   },
   "langues": [
@@ -1228,23 +1227,23 @@
   "capacites": {
    "Deep Breath": {
     "nom": "Deep Breath",
-    "texte": "It can hold its breath for 15 minutes."
+    "texte": "A lizardfolk scout can hold their breath for 15 minutes."
    },
    "Giant Centipede Venom": {
     "nom": "Giant Centipede Venom",
-    "texte": "Only one of its darts is coated with it. Poison, DC 14 Fortitude, maximum duration 6 rounds. Stage 1: 1d4 poison (1 round). Stage 2: 1d4 poison and off-guard (1 round). Stage 3: 1d4 poison, clumsy 1 and fatigued (1 round)."
+    "texte": "(Poison) Saving Throw: DC 14 Fortitude; Maximum Duration: 6 rounds; Stage 1: 1d4 poison damage (1 round); Stage 2: 1d4 poison damage and off-guard (1 round); Stage 3: 1d4 poison damage, clumsy 1, and fatigued (1 round)"
    },
    "Hidden Movement": {
     "nom": "Hidden Movement",
-    "texte": "If it starts its turn hidden from or undetected by a creature, that creature is off-guard against its attacks until the end of the turn."
+    "texte": "If the lizardfolk scout starts its turn hidden from or undetected by a creature, that creature is off-guard against the scout's attacks until the end of the turn."
    },
    "Sneak Attack": {
     "nom": "Sneak Attack",
-    "texte": "+1d6 precision damage against an off-guard foe."
+    "texte": "The lizardfolk scout deals an extra 1d6 precision damage to off-guard creatures."
    },
    "Terrain Advantage Non-lizardfolk creatures that are in difficult terrain or are in water and lack a swim Speed are off-guard to the lizardfolk scout.": {
     "nom": "Terrain Advantage",
-    "texte": "Any non-lizardfolk creature in difficult terrain, or in water without a swim Speed, is off-guard to it."
+    "texte": "Non-lizardfolk creatures that are in difficult terrain or are in water and lack a swim Speed are off-guard to the lizardfolk scout."
    }
   },
   "langues": [
@@ -1268,7 +1267,7 @@
    },
    "blowgun": {
     "nom": "blowgun",
-    "degats": "1 piercing plus Giant Centipede Venom",
+    "degats": "1 piercing plus giant centipede venom",
     "traits": [
      "Agile",
      "Nonlethal",
@@ -1284,11 +1283,11 @@
   "capacites": {
    "Ferocity": {
     "nom": "Ferocity",
-    "texte": "Reaction, when reduced to 0 HP: it stays standing at 1 HP and its wounded value increases by 1. At wounded 3, it can no longer use this."
+    "texte": "[reaction] Trigger: The monster is reduced to 0 HP; Effect: The monster avoids being knocked out and remains at 1 HP, but its wounded value increases by 1. When it is wounded 3, it can no longer use this ability."
    },
    "Reactive Strike": {
     "nom": "Reactive Strike",
-    "texte": "Reaction, when an enemy within its reach uses a manipulate or move action, makes a ranged attack, or leaves a square during a move action: a melee Strike against it; a critical hit disrupts the manipulate action. This Strike doesn't count toward the multiple attack penalty."
+    "texte": "[reaction] Trigger: A creature within your reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using. You lash out at a foe that leaves an opening. Make a melee Strike against the triggering creature. If your attack is a critical hit and the trigger was a manipulate action, you disrupt that action. This Strike doesn't count toward your multiple attack penalty, and your multiple attack penalty doesn't apply to this Strike."
    }
   },
   "sens": "darkvision",
@@ -1336,15 +1335,15 @@
   "capacites": {
    "Slow": {
     "nom": "Slow",
-    "texte": "It is permanently slowed 1 and can't use reactions."
+    "texte": "A zombie is permanently slowed 1 and can't use reactions."
    },
    "Zombie Bite": {
     "nom": "Zombie Bite",
-    "texte": "1 action, if it has a foe grabbed or restrained: a jaws Strike at +9 against that foe, 1d12+4 piercing, and exposure to zombie rot."
+    "texte": "[1 action] Requirements: The zombie has a creature grabbed or restrained; Effect: The zombie makes a jaws unarmed melee Strike against that creature with an attack modifier of +9 that deals 1d12+4 piercing damage and exposes the creature to zombie rot."
    },
    "Zombie Rot": {
     "nom": "Zombie Rot",
-    "texte": "Disease; its damage can't be healed until the disease is cured. DC 18 Fortitude. Stage 1: carrier with no symptoms (1 day). Stages 2 to 4: 1d6 void damage (1 day each). Stage 5: death, and the victim immediately rises as a plague zombie."
+    "texte": "(Disease, Divine, Void) An infected creature can't heal damage it takes from zombie rot until it has been cured of the disease; Saving Throw: DC 18 Fortitude; Stage 1: carrier with no ill effect (1 day); Stage 2: 1d6 void damage (1 day); Stage 3: 1d6 void damage (1 day); Stage 4: 1d6 void damage (1 day); Stage 5: dead, rising as a plague zombie immediately"
    }
   },
   "sens": "darkvision",
@@ -1361,7 +1360,7 @@
   "frappes": {
    "fist": {
     "nom": "fist",
-    "degats": "1d8+4 bludgeoning plus Grab and Zombie Rot",
+    "degats": "1d8+4 bludgeoning plus Grab and zombie rot",
     "traits": []
    }
   }
@@ -1372,11 +1371,11 @@
   "capacites": {
    "Putrid Plague": {
     "nom": "Putrid Plague",
-    "texte": "Disease, DC 14 Fortitude; its sickened and unconscious conditions don't decrease or end until the disease is cured. Stage 1: carrier with no symptoms (1d4 hours). Stage 2: sickened 1 (1 day). Stage 3: sickened 1 and slowed 1 (1 day). Stage 4: unconscious (1 day). Stage 5: death."
+    "texte": "(Disease) The sickened and unconscious conditions from putrid plague can't end or be reduced until the disease is cured; Saving Throw: DC 14 Fortitude; Stage 1: carrier with no ill effect (1d4 hours), Stage 2: sickened 1 (1 day), Stage 3: sickened 1 and slowed 1 (1 day), Stage 4: unconscious (1 day), Stage 5: dead"
    },
    "Swarming Bites": {
     "nom": "Swarming Bites",
-    "texte": "1 action. Each enemy in its space takes 1d6 piercing damage (DC 17 basic Reflex save); on a failure, it is exposed to putrid plague."
+    "texte": "[1 action] Each enemy in the swarm's space takes 1d6 piercing damage and must attempt a DC 17 basic Reflex save. A creature that fails its save is exposed to putrid plague."
    }
   },
   "sens": "low-light vision, scent (imprecise) 30 feet",
@@ -1395,11 +1394,11 @@
   "capacites": {
    "Buck": {
     "nom": "Buck",
-    "texte": "Reaction, when someone mounts it or Commands an Animal while riding it; it usually spares a rider it trusts unless frightened or mistreated. The rider must succeed at a DC 16 Reflex save or fall prone; on a critical failure, they also take 1d6 bludgeoning damage in addition to falling damage."
+    "texte": "[reaction] DC 16. Most monsters that serve as mounts can attempt to buck off unwanted or annoying riders, but most mounts won't use this reaction against a trusted creature unless they're spooked or mistreated; Trigger: A creature Mounts or uses the Command an Animal action while riding the monster; Effect: The triggering creature must succeed at a Reflex saving throw against the listed DC or fall off the creature and land prone. If the save is a critical failure, the triggering creature also takes 1d6 bludgeoning damage in addition to the normal damage for the fall."
    },
    "Gallop": {
     "nom": "Gallop",
-    "texte": "2 actions. It Strides twice, with a +10-foot circumstance bonus to its Speed."
+    "texte": "[2 actions] The riding horse Strides twice. It has a +10-foot circumstance bonus to its Speed during these Strides."
    }
   },
   "sens": "low-light vision, scent (imprecise) 30 feet",
@@ -1418,11 +1417,11 @@
   "capacites": {
    "Motion Sense": {
     "nom": "Motion Sense",
-    "texte": "It senses nearby movement through vibrations and air currents (precise, 60 feet)."
+    "texte": "A sewer ooze can feel nearby motion through vibration and air movement."
    },
    "Filth Wave": {
     "nom": "Filth Wave",
-    "texte": "1 action, once per minute. 20-foot emanation: DC 17 Reflex save or 1d4 acid damage and a -10-foot penalty to all Speeds for 1 minute (critical failure: also knocked prone). Each Interact action spent cleaning a creature reduces this penalty by 5 feet."
+    "texte": "[1 action] Frequency: once per minute; Effect: The sewer ooze unleashes a wave of filth, covering all creatures in a 20-foot emanation. Each creature in the area must succeed at a DC 17 Reflex save or take 1d4 acid damage and take a –10-foot penalty to its Speeds for 1 minute (on a critical failure, the creature also falls prone). A creature can spend an Interact action to clean someone off, decreasing the Speed penalty by 5 feet with each action."
    }
   },
   "sens": "motion sense (precise) 60 feet, no vision",
@@ -1450,11 +1449,11 @@
   "capacites": {
    "Echolocation": {
     "nom": "Echolocation",
-    "texte": "Its hearing serves as a precise sense out to 20 feet."
+    "texte": "A bat swarm can use its hearing as a precise sense at the listed range."
    },
    "Blood Feast": {
     "nom": "Blood Feast",
-    "texte": "1 action. Each enemy in its space takes 1d4 piercing damage (DC 16 basic Reflex save); on a failure, it also takes 1 persistent bleed damage."
+    "texte": "[1 action] Each enemy in the bat swarm's space takes 1d4 piercing damage (DC 16 basic Reflex save). Creatures that fail this save also take 1 persistent bleed damage."
    }
   },
   "sens": "echolocation (precise) 20 feet, low-light vision",
@@ -1473,7 +1472,7 @@
   "capacites": {
    "Pack Attack": {
     "nom": "Pack Attack",
-    "texte": "Its Strikes deal 1d4 extra damage to a foe within reach of at least two of its allies."
+    "texte": "The wolf's Strikes deal 1d4 extra damage to creatures within reach of at least two of the wolf's allies."
    }
   },
   "sens": "low-light vision, scent (imprecise) 30 feet",
@@ -1492,7 +1491,7 @@
   "capacites": {
    "Construct Armor": {
     "nom": "Construct Armor",
-    "texte": "Its Hardness removes that much damage from each blow it takes. As soon as it drops below half its HP, or the first time it takes a critical hit, this armor breaks: no more Hardness and its AC drops to 13."
+    "texte": "Like normal objects, animated armor has Hardness. This Hardness reduces any damage it takes by an amount equal to the Hardness. Once an animated armor is reduced to less than half its Hit Points, or immediately upon being damaged by a critical hit, its construct armor breaks, removing the Hardness and reducing its Armor Class to 13."
    }
   },
   "sens": "darkvision",
@@ -1543,11 +1542,11 @@
   "capacites": {
    "Ferocity": {
     "nom": "Ferocity",
-    "texte": "Reaction, when reduced to 0 HP: it stays standing at 1 HP and its wounded value increases by 1. At wounded 3, it can no longer use this."
+    "texte": "[reaction] Trigger: The monster is reduced to 0 HP; Effect: The monster avoids being knocked out and remains at 1 HP, but its wounded value increases by 1. When it is wounded 3, it can no longer use this ability."
    },
    "Boar Charge": {
     "nom": "Boar Charge",
-    "texte": "2 actions. Two Strides then a tusk Strike, with a +2 circumstance bonus if it moved at least 20 feet."
+    "texte": "[2 actions] The boar Strides twice and then makes a tusk Strike. As long as it moved at least 20 feet, it gains a +2 circumstance bonus to its attack roll."
    }
   },
   "sens": "low-light vision, scent (imprecise) 30 feet",
@@ -1566,11 +1565,11 @@
   "capacites": {
    "Bushwhack": {
     "nom": "Bushwhack",
-    "texte": "1 action. It moves up to 10 feet and attempts to Grapple a creature that hasn't detected it; if it succeeds, it also deals its fist damage to that creature."
+    "texte": "[1 action] The bugbear prowler Strides up to 10 feet and attempts to Grapple a creature they're undetected by. If they succeed, they also deal fist damage to that creature."
    },
    "Mauler": {
     "nom": "Mauler",
-    "texte": "+3 circumstance bonus to damage against a foe it has grabbed."
+    "texte": "The bugbear prowler gains a +3 circumstance bonus to damage rolls against creatures they have grabbed."
    }
   },
   "sens": "darkvision, scent (imprecise) 30 feet",
@@ -1609,15 +1608,15 @@
   "capacites": {
    "Deep Breath": {
     "nom": "Deep Breath",
-    "texte": "It can hold its breath for about 2 hours."
+    "texte": "The crocodile can hold its breath for about 2 hours."
    },
    "Aquatic Ambush": {
     "nom": "Aquatic Ambush",
-    "texte": "1 action, if it is hidden in water and a creature that hasn't noticed it passes within 35 feet: it rushes toward that creature at its swim Speed + 10 feet (on water as on land), then Strikes it; the target is off-guard against this attack."
+    "texte": "[1 action] 35 feet. Requirements: The monster is hiding in water and a creature that hasn't detected it is within the listed number of feet; Effect: The monster moves up to its swim Speed + 10 feet toward the triggering creature, traveling on water and on land. Once the creature is in reach, the monster makes a Strike against it. The creature is off-guard against this Strike."
    },
    "Death Roll": {
     "nom": "Death Roll",
-    "texte": "1 action, if it has a creature grabbed: it rolls over and makes a jaws Strike with a +2 circumstance bonus. Hit: the victim is also knocked prone. Miss: it releases the victim."
+    "texte": "[1 action] (Attack) Requirements: The crocodile must have a creature grabbed; Effect: The crocodile tucks its legs and rolls rapidly, twisting its victim. It makes a jaws Strike with a +2 circumstance bonus to the attack roll against the grabbed creature. If it hits, it also knocks the creature prone. If it fails, it releases the creature."
    }
   },
   "sens": "low-light vision",
@@ -1643,27 +1642,27 @@
   "capacites": {
    "Reactive Strike": {
     "nom": "Reactive Strike",
-    "texte": "Reaction, when an enemy within its reach uses a manipulate or move action, makes a ranged attack, or leaves a square during a move action: a melee Strike against it; a critical hit disrupts the manipulate action. This Strike doesn't count toward the multiple attack penalty."
+    "texte": "[reaction] Trigger: A creature within your reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using. You lash out at a foe that leaves an opening. Make a melee Strike against the triggering creature. If your attack is a critical hit and the trigger was a manipulate action, you disrupt that action. This Strike doesn't count toward your multiple attack penalty, and your multiple attack penalty doesn't apply to this Strike."
    },
    "Stench": {
     "nom": "Stench",
-    "texte": "Olfactory aura of 10 feet, DC 15 Fortitude save when entering it or starting a turn in it. Failure: sickened 1; critical failure: also slowed 1 while sickened. A success, or the end of the sickened condition, grants immunity to all stenches for 1 minute."
+    "texte": "(aura, olfactory) 10 feet, DC 15. (aura, olfactory) A creature entering the aura or starting its turn in the area must succeed at a Fortitude save or become sickened 1 (plus slowed 1 as long as it's sickened on a critical failure). A creature that succeeds at its save or recovers from being sickened is temporarily immune to all stench auras for 1 minute."
    },
    "Consume Flesh": {
     "nom": "Consume Flesh",
-    "texte": "1 action, adjacent to a corpse dead for less than an hour: it tears off a piece and regains 2d6 HP (once per corpse)."
+    "texte": "[1 action] (Manipulate) 2d6 HP. Requirements: The ghoul is adjacent to the corpse of a creature that died within the last hour; Effect: The ghoul devours a chunk of the corpse and regains 1d6 Hit Points plus 1d6 for every 2 levels the ghoul has. It can regain Hit Points from any given corpse only once."
    },
    "Ghoul Whispers": {
     "nom": "Ghoul Whispers",
-    "texte": "1 action, auditory and occult, if a grabbed, paralyzed, restrained or unconscious creature is within its reach: it whispers foul cravings to it, and the creature attempts a DC 18 Will save against the curse ghoulish cravings. Stage 1: carrier with no effect (1 day). Stages 2 and 3: 2d6 void damage and sickened 1 until it eats raw meat (1 day). Stage 4: the same, but if it ate raw meat within 24 hours, 4d6 void and sickened 2 until it eats more. Stage 5: if it ate some within 24 hours, it dies and rises as a ghoul; otherwise it returns to stage 4. Sickened or not, it can always eat and drink."
+    "texte": "[1 action] (Auditory, Linguistic, Occult) DC 18. Requirement: A grabbed, paralyzed, restrained, or unconscious creature is within the ghoul's reach; Effect: The ghoul whispers dark thoughts and vile cravings into the creature's ears. The creature must save against the forbidden cravings curse."
    },
    "Grave Knowledge": {
     "nom": "Grave Knowledge",
-    "texte": "Once per hour, it draws on the knowledge of a creature it devoured in the last 7 days: a check with a skill that creature was trained in, at +8, at the usual pace. Or it automatically learns one specific fact the creature knew (a hiding place, a name), once per devoured creature."
+    "texte": "(Occult) +8 skill modifier. (occult) Frequency: once per hour; Effect: The ghoul calls upon knowledge it retains from one creature it has consumed in the past 7 days. The ghoul attempts a skill check using a skill in which the consumed creature was trained (if it's unclear whether the creature was trained, the GM decides). The ghoul is treated as trained and uses the high skill modifier for the ghoul's level. This takes the same amount of actions or time as usual for the check."
    },
    "Swift Leap": {
     "nom": "Swift Leap",
-    "texte": "1 action. It Leaps up to half its Speed; this movement doesn't trigger reactions."
+    "texte": "[1 action] (Move). The ghoul jumps up to half its Speed. This movement doesn't trigger reactions."
    }
   },
   "sens": "darkvision",
@@ -1707,11 +1706,11 @@
   "capacites": {
    "Giant Ant Venom": {
     "nom": "Giant Ant Venom",
-    "texte": "Poison, DC 18 Fortitude, maximum duration 4 rounds. Stage 1: 1d8 poison and enfeebled 1 (1 round). Stage 2: 1d10 poison and enfeebled 2 (1 round). Stage 3: 1d12 poison and enfeebled 3 (1 round)."
+    "texte": "(Poison) Saving Throw: DC 18 Fortitude; Maximum Duration: 4 rounds; Stage 1: 1d8 poison and enfeebled 1 (1 round); Stage 2: 1d10 poison and enfeebled 2 (1 round); Stage 3: 1d12 poison and enfeebled 3 (1 round)"
    },
    "Haul Away": {
     "nom": "Haul Away",
-    "texte": "1 action, if it has a Large or smaller creature grabbed: it Strides its full Speed carrying the creature off; encumbered if the prey is Medium or larger."
+    "texte": "[1 action] Requirements: The giant ant has a Large or smaller creature grabbed; Effect: The giant ant Strides up to its full Speed, carrying the grabbed creature with it. It is encumbered if the grabbed creature is Medium or larger."
    }
   },
   "sens": "darkvision, scent (imprecise) 30 feet",
@@ -1724,7 +1723,7 @@
    },
    "stinger": {
     "nom": "stinger",
-    "degats": "1d6+4 piercing plus Giant Ant Venom",
+    "degats": "1d6+4 piercing plus giant ant venom",
     "traits": [
      "Agile"
     ]
@@ -1737,11 +1736,11 @@
   "capacites": {
    "Echolocation": {
     "nom": "Echolocation",
-    "texte": "Its hearing serves as a precise sense out to 40 feet."
+    "texte": "A bat can use its hearing as a precise sense at the listed range."
    },
    "Wing Thrash": {
     "nom": "Wing Thrash",
-    "texte": "Reaction, when an adjacent enemy damages it: one or two wing Strikes, one against that enemy, the other against another adjacent creature."
+    "texte": "[reaction] Trigger: An adjacent enemy damages the giant bat; Effect: The bat makes one or two wing Strikes—one against the triggering creature and one against another adjacent creature."
    }
   },
   "sens": "echolocation (precise) 40 feet, low-light vision",
@@ -1767,15 +1766,15 @@
   "capacites": {
    "Coiled Strike": {
     "nom": "Coiled Strike",
-    "texte": "Reaction. Like a Reactive Strike, but only while it is coiled."
+    "texte": "[reaction] As Reactive Strike, but the snake can use this reaction only if it's Coiled."
    },
    "Coil": {
     "nom": "Coil",
-    "texte": "1 action. While coiled, its fangs have 10 feet of reach and it has Reactive Strike; it uncoils after its next fangs Strike."
+    "texte": "[1 action] The giant viper uses an action to coil itself. While Coiled, the reach of its fangs is 10 feet and it has the Reactive Strike reaction. After the giant viper Strikes with its fangs, it becomes uncoiled."
    },
    "Giant Viper Venom": {
     "nom": "Giant Viper Venom",
-    "texte": "Poison, DC 17 Fortitude, maximum duration 6 rounds. Stage 1: 1d6 poison (1 round). Stage 2: 1d6 poison and drained 1."
+    "texte": "(Poison) Saving Throw: DC 17 Fortitude; Maximum Duration: 6 rounds; Stage 1: 1d6 poison damage (1 round); Stage 2: 1d6 poison damage and drained 1"
    }
   },
   "sens": "low-light vision, scent (imprecise) 30 feet",
@@ -1783,7 +1782,7 @@
   "frappes": {
    "fangs": {
     "nom": "fangs",
-    "degats": "1d8+3 piercing plus Giant Viper Venom",
+    "degats": "1d8+3 piercing plus giant viper venom",
     "traits": [
      "Finesse"
     ]
@@ -1796,11 +1795,11 @@
   "capacites": {
    "Buck": {
     "nom": "Buck",
-    "texte": "Reaction, when someone mounts it or Commands an Animal while riding it; it usually spares a rider it trusts unless frightened or mistreated. The rider must succeed at a DC 17 Reflex save or fall prone; on a critical failure, they also take 1d6 bludgeoning damage in addition to falling damage."
+    "texte": "[reaction] DC 17. Most monsters that serve as mounts can attempt to buck off unwanted or annoying riders, but most mounts won't use this reaction against a trusted creature unless they're spooked or mistreated; Trigger: A creature Mounts or uses the Command an Animal action while riding the monster; Effect: The triggering creature must succeed at a Reflex saving throw against the listed DC or fall off the creature and land prone. If the save is a critical failure, the triggering creature also takes 1d6 bludgeoning damage in addition to the normal damage for the fall."
    },
    "Flying Strafe": {
     "nom": "Flying Strafe",
-    "texte": "2 actions. It Flies up to its fly Speed and makes two talon Strikes along the way, against two different targets, with the usual multiple attack penalty."
+    "texte": "[2 actions] The hippogriff Flies up to its fly speed and makes two talon Strikes at any point during that movement. Each Strike must target a different creature. The attacks take the normal multiple attack penalty."
    }
   },
   "sens": "darkvision, scent (imprecise) 30 feet",
@@ -1833,11 +1832,11 @@
   "capacites": {
    "Inspiring Display": {
     "nom": "Inspiring Display",
-    "texte": "1 action, right after casting a spell: another kobold within 30 feet gains 4 temporary HP until the start of the mage's next turn."
+    "texte": "[1 action] (Auditory, Emotion, Linguistic, Mental) Requirements: The cavern mage's previous action was to Cast a Spell; Effect: The cavern mage uses their magical display to inspire another kobold within 30 feet. That kobold gains 4 temporary Hit Points that last until the start of the cavern mage's next turn."
    },
    "Scamper": {
     "nom": "Scamper",
-    "texte": "1 action, if adjacent to an enemy. It Strides up to its Speed + 5 feet, with a +2 circumstance bonus to AC against reactions this triggers; it must end in a space with no adjacent enemy."
+    "texte": "[1 action] Requirements: The cavern mage is adjacent to at least one enemy; Effect: The cavern mage Strides up to their Speed plus 5 feet and gains a +2 circumstance bonus to AC against reactions triggered by this movement. They must end this movement in a space that's not adjacent to any enemy."
    }
   },
   "sens": "darkvision",
@@ -1883,15 +1882,15 @@
   "capacites": {
    "Maul": {
     "nom": "Maul",
-    "texte": "1 action. Two claw Strikes against the foe it has grabbed; its multiple attack penalty increases only after both."
+    "texte": "[1 action] The leopard makes two claw Strikes against a creature it has grabbed. Both count toward its multiple attack penalty, but the penalty increases only after both attacks are made."
    },
    "Pounce": {
     "nom": "Pounce",
-    "texte": "1 action. It Strides, then Strikes at the end; if it was hidden at the start, it stays hidden until after this Strike."
+    "texte": "[1 action] The leopard Strides and makes a Strike at the end of that movement. If the leopard began this action hidden, it remains hidden until after this ability's Strike."
    },
    "Sneak Attack": {
     "nom": "Sneak Attack",
-    "texte": "+1d4 precision damage against an off-guard foe."
+    "texte": "The leopard deals 1d4 extra precision damage to off-guard creatures."
    }
   },
   "sens": "low-light vision, scent (imprecise) 30 feet",
@@ -1920,15 +1919,15 @@
   "capacites": {
    "Ferocity": {
     "nom": "Ferocity",
-    "texte": "Reaction, when reduced to 0 HP: it stays standing at 1 HP and its wounded value increases by 1. At wounded 3, it can no longer use this."
+    "texte": "[reaction] Trigger: The monster is reduced to 0 HP; Effect: The monster avoids being knocked out and remains at 1 HP, but its wounded value increases by 1. When it is wounded 3, it can no longer use this ability."
    },
    "Reactive Strike": {
     "nom": "Reactive Strike",
-    "texte": "Reaction, when an enemy within its reach uses a manipulate or move action, makes a ranged attack, or leaves a square during a move action: a melee Strike against it; a critical hit disrupts the manipulate action. This Strike doesn't count toward the multiple attack penalty."
+    "texte": "[reaction] Trigger: A creature within your reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using. You lash out at a foe that leaves an opening. Make a melee Strike against the triggering creature. If your attack is a critical hit and the trigger was a manipulate action, you disrupt that action. This Strike doesn't count toward your multiple attack penalty, and your multiple attack penalty doesn't apply to this Strike."
    },
    "Battle Cry": {
     "nom": "Battle Cry",
-    "texte": "1 action, auditory and mental. It and all its orc allies within 60 feet gain a +1 status bonus to attack and damage rolls until the start of its next turn."
+    "texte": "[1 action] (Auditory, Concentrate, Emotion, Mental) Bellowing mightily, the orc commander gives themself and all orc allies within 60 feet a +1 status bonus to attack and damage rolls until the start of the orc commander's next turn."
    }
   },
   "sens": "darkvision",
@@ -1968,11 +1967,11 @@
   "capacites": {
    "Reactive Strike": {
     "nom": "Reactive Strike",
-    "texte": "Reaction, when an enemy within its reach uses a manipulate or move action, makes a ranged attack, or leaves a square during a move action: a melee Strike against it; a critical hit disrupts the manipulate action. This Strike doesn't count toward the multiple attack penalty."
+    "texte": "[reaction] Trigger: A creature within your reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using. You lash out at a foe that leaves an opening. Make a melee Strike against the triggering creature. If your attack is a critical hit and the trigger was a manipulate action, you disrupt that action. This Strike doesn't count toward your multiple attack penalty, and your multiple attack penalty doesn't apply to this Strike."
    },
    "Shield Block": {
     "nom": "Shield Block",
-    "texte": "Reaction, when a physical blow hits it while its shield is raised: the shield absorbs 5 damage (its Hardness); it and the shield split the rest."
+    "texte": "[reaction] Trigger: The monster has its shield raised and takes damage from a physical attack; Effect: The monster snaps its shield into place to deflect a blow. The shield prevents the monster from taking an amount of damage up to the shield's Hardness. The monster and the shield each take any remaining damage, possibly breaking or destroying the shield."
    }
   },
   "sens": "darkvision",
@@ -2020,11 +2019,11 @@
   "capacites": {
    "Buck": {
     "nom": "Buck",
-    "texte": "Reaction, when someone mounts it or Commands an Animal while riding it; it usually spares a rider it trusts unless frightened or mistreated. The rider must succeed at a DC 17 Reflex save or fall prone; on a critical failure, they also take 1d6 bludgeoning damage in addition to falling damage."
+    "texte": "[reaction] DC 17. Most monsters that serve as mounts can attempt to buck off unwanted or annoying riders, but most mounts won't use this reaction against a trusted creature unless they're spooked or mistreated; Trigger: A creature Mounts or uses the Command an Animal action while riding the monster; Effect: The triggering creature must succeed at a Reflex saving throw against the listed DC or fall off the creature and land prone. If the save is a critical failure, the triggering creature also takes 1d6 bludgeoning damage in addition to the normal damage for the fall."
    },
    "Gallop": {
     "nom": "Gallop",
-    "texte": "2 actions. It Strides twice, with a +10-foot circumstance bonus to its Speed."
+    "texte": "[2 actions] The war horse Strides twice. It has a +10-foot circumstance bonus to its Speed during these Strides."
    }
   },
   "sens": "low-light vision, scent (imprecise) 30 feet",
@@ -2043,15 +2042,15 @@
   "capacites": {
    "Avenging Bite": {
     "nom": "Avenging Bite",
-    "texte": "Reaction, when an enemy within reach of its jaws attacks one of its allies: a jaws Strike against that enemy."
+    "texte": "[reaction] Trigger: A creature within reach of the warg's jaws attacks one of the warg's allies; Effect: The warg makes a jaws Strike against the triggering creature."
    },
    "Pack Attack": {
     "nom": "Pack Attack",
-    "texte": "Its Strikes deal 1d4 extra damage to a foe within reach of at least two of its allies."
+    "texte": "The warg's Strikes deal 1d4 extra damage to creatures within the reach of at least two of the warg's allies."
    },
    "Swallow Whole": {
     "nom": "Swallow Whole",
-    "texte": "1 action, attack. It tries to swallow a Small or smaller creature it holds in its jaws: an Athletics check against the creature's Reflex DC. Once swallowed, the victim is grabbed, slowed 1, must hold its breath, and takes 1d6+2 bludgeoning damage at once and again at the end of each of its turns. It can Escape through the mouth, or strike from inside (unarmed or a light weapon, the monster being off-guard): 9 piercing or slashing damage in one blow frees it. With a Small prey inside, it can't swallow another; its jaws are free to bite again."
+    "texte": "[1 action] (Attack) Small, 1d6+2 bludgeoning, Rupture 9. (attack) The monster attempts to swallow a creature of the listed size or smaller that it has grabbed or restrained in its jaws or mouth. If a swallowed creature is of the maximum size listed, the monster can't use Swallow Whole again. If the creature is smaller than the maximum, the monster can usually swallow more creatures; the GM determines the maximum. The monster attempts an Athletics check opposed by the target's Reflex DC. If it succeeds, it swallows the creature. The monster's mouth or jaws no longer clutch a creature it has swallowed, so the monster is free to use them to Strike or Grab once again. The monster can't attack creatures it has swallowed. A swallowed creature is grabbed, is slowed 1, and has to hold its breath or start suffocating. The swallowed creature takes the listed amount of damage when first swallowed and at the end of each of its turns while it's swallowed. If the victim Escapes this ability's grabbed condition, it exits through the monster's mouth. This frees any other creature captured in the monster's mouth or jaws. A swallowed creature can attack the monster that has swallowed it, but only with unarmed attacks or with weapons of light Bulk or less. The swallowing creature is off-guard against the attack. If the monster takes piercing or slashing damage equaling or exceeding the listed Rupture value from a single attack or spell, the swallowed creature cuts itself free. A creature that gets free by either Escaping or cutting itself free can immediately breathe and exits the swallowing monster's space. If the monster dies, a swallowed creature can be freed by creatures adjacent to the corpse if they spend a combined total of 3 actions cutting the monster open with a weapon or unarmed attack that deals piercing or slashing damage."
    }
   },
   "sens": "darkvision, scent (imprecise) 30 feet",
@@ -2074,27 +2073,27 @@
   "capacites": {
    "Rat Empathy": {
     "nom": "Rat Empathy",
-    "texte": "It can communicate with rodents."
+    "texte": "The wererat can communicate with rodents."
    },
    "Nimble Dodge": {
     "nom": "Nimble Dodge",
-    "texte": "Reaction, when targeted by an attacker it can see: +2 circumstance bonus to AC against that attack."
+    "texte": "[reaction] Trigger: A creature targets the wererat with an attack and the wererat can see the attacker; Effect: The wererat gains a +2 circumstance bonus to AC against the triggering attack."
    },
    "Change Shape": {
     "nom": "Change Shape",
-    "texte": "1 action. Human form (fist +10, 1d4+2 bludgeoning), hybrid form, or a Small rat (Speed 30 feet, climb 10 feet)."
+    "texte": "[1 action] (Concentrate, Polymorph, Primal) Human with fist +10 for 1d4+2 bludgeoning, or Small rat with Speed 30 feet, climb 10 feet. (concentrate, magical tradition, polymorph) The monster changes its shape indefinitely. It can use this action again to return to its natural shape or adopt a new shape. Unless otherwise noted, a monster cannot use Change Shape to appear as a specific individual. Using Change Shape counts as creating a disguise for the Impersonate use of Deception. The monster's transformation automatically defeats Perception DCs to determine whether the creature is a member of the ancestry or creature type into which it transformed, and it gains a +4 status bonus to its Deception DC to prevent others from seeing through its disguise. Change Shape abilities specify what shapes the monster can adopt. The monster doesn't gain any special abilities of the new shape, only its physical form. For example, in each shape, it replaces its normal Speeds and Strikes, and might potentially change its senses or size. Any changes are listed in its stat block."
    },
    "Curse of the Wererat": {
     "nom": "Curse of the Wererat",
-    "texte": "Curse carried by its bite, humanoids only: DC 15 Fortitude save. Once cursed, the victim rolls this save again at each full moon; on a failure, it becomes a wererat until dawn, ravages the surroundings for half the night under the GM's control, then falls unconscious until morning."
+    "texte": "(Curse, Primal) Saving Throw: DC 15 Fortitude"
    },
    "Moon Frenzy": {
     "nom": "Moon Frenzy",
-    "texte": "At the full moon, it must take its hybrid form and can't Change Shape: it grows one size, gains 5 feet of reach and +2 to jaws damage. When the moon sets or the sun rises, it returns to human form, fatigued for 2d4 hours."
+    "texte": "(Polymorph, Primal). (polymorph, primal) When a full moon appears in the night sky, the werecreature must enter hybrid form, can't Change Shape thereafter, becomes one size larger, increases its reach by 5 feet, and increases the damage of its jaws by 2. When the moon sets or the sun rises, the werecreature returns to humanoid form and is fatigued for 2d4 hours."
    },
    "Sneak Attack": {
     "nom": "Sneak Attack",
-    "texte": "+1d6 precision damage against an off-guard foe."
+    "texte": "The wererat deals 1d6 extra precision damage to off-guard creatures"
    }
   },
   "sens": "low-light vision, scent (imprecise) 30 feet",
@@ -2122,7 +2121,7 @@
    },
    "jaws": {
     "nom": "jaws",
-    "degats": "1d8+2 piercing plus Curse of the Wererat",
+    "degats": "1d8+2 piercing plus curse of the wererat",
     "traits": [
      "Finesse"
     ]
@@ -2143,7 +2142,7 @@
   "capacites": {
    "Slow": {
     "nom": "Slow",
-    "texte": "It is permanently slowed 1 and can't use reactions."
+    "texte": "A zombie is permanently slowed 1 and can't use reactions."
    }
   },
   "sens": "darkvision",
@@ -2173,11 +2172,11 @@
   "capacites": {
    "Armor-Rending Bite": {
     "nom": "Armor-Rending Bite",
-    "texte": "2 actions. A mandibles Strike; if it hits, the target's armor also takes the damage and the acid portion ignores its Hardness."
+    "texte": "[2 actions] The ankhrav makes a mandibles Strike; if the Strike hits, the target's armor takes the damage and the acid damage bypasses the armor's Hardness."
    },
    "Spray Acid": {
     "nom": "Spray Acid",
-    "texte": "2 actions, once per hour. 30-foot cone: 3d6 acid damage and 1d6 persistent acid damage (DC 20 basic Reflex save)."
+    "texte": "[2 actions] (Acid) Frequency: once per hour; Effect: The ankhrav spews acid in a 30-foot cone, dealing 3d6 acid damage and 1d6 persistent acid damage (DC 20 basic Reflex save)."
    }
   },
   "sens": "darkvision, tremorsense (imprecise) 60 feet",
@@ -2206,11 +2205,11 @@
   "capacites": {
    "Sneak Attack": {
     "nom": "Sneak Attack",
-    "texte": "+1d6 precision damage against an off-guard foe."
+    "texte": "The bugbear tormentor deals 1d6 extra precision damage to off-guard creatures."
    },
    "Twin Feint": {
     "nom": "Twin Feint",
-    "texte": "2 actions. One Strike with each of its two melee weapons against the same target, at the normal multiple attack penalty; the target is automatically off-guard against the second."
+    "texte": "[2 actions] The bugbear tormentor makes a dazzling series of attacks with two weapons, using the first attack to throw their foe off-guard against a second attack at a different angle. They make one Strike with each of their two melee weapons, both against the same target. The target is automatically off-guard against the second attack. The bugbear tormentor applies their multiple attack penalty to these Strikes normally."
    }
   },
   "sens": "darkvision, scent (imprecise) 30 feet",
@@ -2224,8 +2223,8 @@
     "degats": "1d4+6 piercing",
     "traits": [
      "Agile",
-     "Versatile S",
-     "Thrown 10 feet (when thrown, +10)"
+     "thrown 10 feet",
+     "versatile S"
     ]
    },
    "sickle": {
@@ -2244,11 +2243,11 @@
   "capacites": {
    "Centipede Swarm Venom": {
     "nom": "Centipede Swarm Venom",
-    "texte": "Poison, Fortitude DC 20, maximum duration 6 rounds. Stage 1: 1d6 poison and off-guard (1 round). Stage 2: 1d8 poison, clumsy 1 and off-guard (1 round)."
+    "texte": "(Poison) Saving Throw: DC 20 Fortitude; Maximum Duration: 6 rounds; Stage 1: 1d6 poison damage and off-guard (1 round); Stage 2: 1d8 poison damage, clumsy 1, and off-guard (1 round)"
    },
    "Swarming Bites": {
     "nom": "Swarming Bites",
-    "texte": "1 action. Each enemy in its space takes 1d8 piercing (basic Reflex DC 20) and is exposed to the swarm's venom."
+    "texte": "[1 action] Each enemy in the swarm's space takes 1d8 piercing damage (DC 20 basic Reflex save) plus centipede swarm venom."
    }
   },
   "sens": "darkvision, tremorsense (imprecise) 30 feet",
@@ -2267,7 +2266,7 @@
   "capacites": {
    "Calcification": {
     "nom": "Calcification",
-    "texte": "Incapacitation. On a hit, the target attempts a DC 20 Fortitude save: failure slowed 1, critical failure slowed 2, and each further failure raises the value. At 0 actions, the victim is petrified; otherwise it all ends after 1 minute without a failure. Once petrified, it retries the save every 24 hours: critical success, freed; success, freed but slowed 1 for 24 hours; critical failure, stone forever."
+    "texte": "(Incapacitation, Primal) A peck from a cockatrice hardens the flesh of the creature struck. The target must succeed at a DC 20 Fortitude save or become slowed 1 (or slowed 2 on a critical failure). Further failed saves against calcification increase the slowed condition. Once a creature's actions are reduced to 0 by calcification, that creature becomes petrified. If the creature isn't petrified, the slowed conditions end once 1 minute passes without the creature failing a save against calcification. Every 24 hours after it was petrified, the victim can attempt a DC 20 Fortitude save to recover. On a success, it becomes flesh again, but is slowed 1 for the next 24 hours. On a critical success, the creature recovers and isn't slowed. On a failure, the creature remains petrified but can try again in 24 hours. On a critical failure, the petrification is permanent, and the creature can't attempt any more saves."
    }
   },
   "sens": "darkvision",
@@ -2278,7 +2277,7 @@
   "frappes": {
    "beak": {
     "nom": "beak",
-    "degats": "1d8-2 piercing plus Calcification",
+    "degats": "1d8-2 piercing plus calcification",
     "traits": [
      "Finesse",
      "Magical"
@@ -2292,15 +2291,15 @@
   "capacites": {
    "Buck": {
     "nom": "Buck",
-    "texte": "Reaction, when someone mounts it or commands it (Command an Animal) while riding; it usually spares a rider it trusts, unless frightened or mistreated. The rider attempts a DC 20 Reflex save or falls prone; on a critical failure, they also take 1d6 bludgeoning on top of the falling damage."
+    "texte": "[reaction] DC 20. Most monsters that serve as mounts can attempt to buck off unwanted or annoying riders, but most mounts won't use this reaction against a trusted creature unless they're spooked or mistreated; Trigger: A creature Mounts or uses the Command an Animal action while riding the monster; Effect: The triggering creature must succeed at a Reflex saving throw against the listed DC or fall off the creature and land prone. If the save is a critical failure, the triggering creature also takes 1d6 bludgeoning damage in addition to the normal damage for the fall."
    },
    "Pack Attack": {
     "nom": "Pack Attack",
-    "texte": "Its Strikes deal 1d6 extra damage to a foe within reach of at least two of its allies."
+    "texte": "The dire wolf's Strikes deal 1d6 extra damage to creatures within reach of at least two of the wolf's allies."
    },
    "Worry": {
     "nom": "Worry",
-    "texte": "1 action, if it has a creature grabbed or restrained in its jaws: it shakes the creature violently, 1d10+2 damage (basic Fortitude DC 20)."
+    "texte": "[1 action] (Attack) Requirements: The dire wolf has a creature grabbed or restrained in its jaws; Effect: The dire wolf fiercely shakes the creature with its teeth, dealing 1d10+2 damage with a DC 20 basic Fortitude save."
    }
   },
   "sens": "low-light vision, scent (imprecise) 30 feet",
@@ -2321,15 +2320,15 @@
   "capacites": {
    "Nature Empathy": {
     "nom": "Nature Empathy",
-    "texte": "She can ask questions of animals and plants, understand their answers and use Diplomacy with them."
+    "texte": "The dryad can ask questions of, receive answers from, and use the Diplomacy skill with animals and plants."
    },
    "Tree Dependent": {
     "nom": "Tree Dependent",
-    "texte": "If she is more than 300 feet from her tree for 24 hours or more, she takes the weak adjustment until she returns. A 24-hour ritual binds her to a new tree."
+    "texte": "A dryad is bonded to a single great tree. If she is more than 300 feet away from it for 24 hours or more, she gains the weak adjustments until she returns. She can perform a 24-hour ritual to bond herself to a new tree."
    },
    "Tree Meld": {
     "nom": "Tree Meld",
-    "texte": "2 actions. Her One with Plants lasts without limit; in her own tree, she can instead enter a living extradimensional space and bring two willing adjacent creatures. She can still be expelled from it."
+    "texte": "[2 actions] A one with plants spell cast by a dryad has an unlimited duration. In addition, if the dryad merges with her bonded tree, she can choose to instead enter an extradimensional living space within the tree, and can bring up to two adjacent, willing creatures with her; the spell gains the extradimensional trait. The dryad can still be expelled from this space."
    }
   },
   "sens": "low-light vision",
@@ -2364,15 +2363,15 @@
   "capacites": {
    "Evasive Maneuvers": {
     "nom": "Evasive Maneuvers",
-    "texte": "A success on a Reflex save becomes a critical success."
+    "texte": "When a giant eagle rolls a success on a Reflex save, it gets a critical success instead."
    },
    "Carry": {
     "nom": "Carry",
-    "texte": "It can Fly at half speed while holding a grabbed or restrained creature in its talons."
+    "texte": "A giant eagle can Fly at half Speed while it has a creature grabbed or restrained in its talons, carrying that creature along with it."
    },
    "Eagle Dive": {
     "nom": "Eagle Dive",
-    "texte": "2 actions. It Flies in a straight line up to double its fly Speed, losing at least 10 feet of altitude, then makes a talon Strike."
+    "texte": "[2 actions] The giant eagle Flies up to double its fly Speed in a straight line, descending at least 10 feet, and then makes a talon Strike."
    }
   },
   "sens": "low-light vision",
@@ -2401,15 +2400,15 @@
   "capacites": {
    "Reactive Strike": {
     "nom": "Reactive Strike",
-    "texte": "Reaction, stinger only: when an enemy within its reach uses a manipulate or move action, makes a ranged attack, or leaves a square during a move action, it Strikes that enemy; a critical hit disrupts the manipulate action. This Strike doesn't count toward the multiple attack penalty."
+    "texte": "[reaction] Stinger only."
    },
    "Constrict": {
     "nom": "Constrict",
-    "texte": "1 action. Each foe it has grabbed or restrained takes 1d6+4 bludgeoning (basic Fortitude DC 20)."
+    "texte": "[1 action] 1d6+4 bludgeoning, DC 20. The monster deals the listed amount of damage to any number of creatures grabbed or restrained by it. Each of those creatures can attempt a basic Fortitude save with the listed DC."
    },
    "Giant Scorpion Venom": {
     "nom": "Giant Scorpion Venom",
-    "texte": "Poison, Fortitude DC 18, maximum duration 6 rounds. Stage 1: 1d10 poison and enfeebled 1 (1 round). Stage 2: 2d10 poison and enfeebled 1 (1 round). Stage 3: 2d10 poison and enfeebled 2 (1 round)."
+    "texte": "(Poison) Saving Throw: DC 18 Fortitude; Maximum Duration: 6 rounds; Stage 1: 1d10 poison damage and enfeebled 1 (1 round); Stage 2: 2d10 poison damage and enfeebled 1 (1 round); Stage 3: 2d10 poison damage and enfeebled 2 (1 round)"
    }
   },
   "sens": "darkvision, tremorsense (imprecise) 60 feet",
@@ -2425,7 +2424,7 @@
    },
    "stinger": {
     "nom": "stinger",
-    "degats": "1d6+6 piercing plus Giant Scorpion Venom",
+    "degats": "1d6+6 piercing plus giant scorpion venom",
     "traits": [
      "reach 10 feet"
     ]
@@ -2438,11 +2437,11 @@
   "capacites": {
    "Mauler": {
     "nom": "Mauler",
-    "texte": "+2 circumstance bonus to damage against a foe it has grabbed."
+    "texte": "The grizzly bear gains a +2 circumstance bonus to damage rolls against creatures it has grabbed."
    },
    "Rush": {
     "nom": "Rush",
-    "texte": "2 actions. It Strides with a +10-foot circumstance bonus to its Speed, then Strikes at the end."
+    "texte": "[2 actions] The grizzly bear Strides and makes a Strike at the end of that movement. During the Stride, the grizzly bear gains a +10-foot circumstance bonus to its Speed."
    }
   },
   "sens": "low-light vision, scent (imprecise) 30 feet",
@@ -2468,11 +2467,11 @@
   "capacites": {
    "Hellfire Breath": {
     "nom": "Hellfire Breath",
-    "texte": "1 action. 15-foot cone: 4d6 fire (basic Reflex DC 19). It then waits 1d4 rounds, unless a fire hits it or targets it: the breath recharges at once."
+    "texte": "[1 action] (Divine, Fire, Unholy) The hell hound breathes flames that deal 4d6 fire damage to all creatures in a 15-foot cone (DC 19 basic Reflex save). The hell hound can't use Hellfire Breath again for 1d4 rounds. If the hell hound would take fire damage or be targeted by a fire effect, their Hellfire Breath recharges."
    },
    "Pack Attack": {
     "nom": "Pack Attack",
-    "texte": "Its Strikes deal 1d4 extra damage to a foe within reach of at least two of its allies."
+    "texte": "The hell hound's Strikes deal 1d4 extra damage to creatures within the reach of at least two of the hell hounds' allies."
    }
   },
   "sens": "darkvision, scent (imprecise) 60 feet",
@@ -2505,7 +2504,7 @@
     "nom": "ogre hook",
     "degats": "1d10+7 piercing",
     "traits": [
-     "Deadly d10",
+     "deadly d10",
      "reach 10 feet",
      "Trip"
     ]
@@ -2514,7 +2513,7 @@
     "nom": "javelin",
     "degats": "1d6+7 piercing",
     "traits": [
-     "Thrown 30 feet"
+     "thrown 30 feet"
     ]
    }
   }
@@ -2525,19 +2524,19 @@
   "capacites": {
    "Tail Lash": {
     "nom": "Tail Lash",
-    "texte": "Reaction, when a creature within reach of its tail Strikes or attempts a skill check: tail Strike against it; on a hit, the creature takes a -2 circumstance penalty to that roll."
+    "texte": "[reaction] Trigger: A creature within reach of the river drake's tail uses an action to Strike or attempt a skill check; Effect: The river drake attempts to Strike the triggering creature with their tail. If it hits, the target takes a –2 circumstance penalty to the triggering roll."
    },
    "Caustic Mucus": {
     "nom": "Caustic Mucus",
-    "texte": "2 actions. A glob hurled up to 50 feet bursts in a 10-foot burst: 4d6 acid (basic Reflex DC 19); on a failure, 1d6 persistent acid and a -5-foot status penalty to Speed while the acid burns. Recharge 1d6 rounds."
+    "texte": "[2 actions] (Acid, Primal) The river drake spits a ball of caustic mucus up to a range of 50 feet that explodes in a 10-foot burst. Creatures within the burst take 4d6 acid damage (DC 19 basic Reflex save). Those that fail this save also take 1d6 persistent acid damage and take a –5-foot status penalty to their Speed. This Speed reduction ends with the persistent acid damage. The river drake can't use Caustic Mucus again for 1d6 rounds."
    },
    "Draconic Frenzy": {
     "nom": "Draconic Frenzy",
-    "texte": "2 actions. One fangs Strike and two tail Strikes, in any order."
+    "texte": "[2 actions] The river drake makes one fangs Strike and two tail Strikes in any order."
    },
    "Speed Surge": {
     "nom": "Speed Surge",
-    "texte": "1 action, three times per day: two Strides or two Flies."
+    "texte": "[1 action] (Move) Frequency: three times per day; Effect: The river drake Strides or Flies twice."
    }
   },
   "sens": "darkvision, scent (imprecise) 30 feet",
@@ -2569,15 +2568,15 @@
   "capacites": {
    "Coven": {
     "nom": "Coven",
-    "texte": "In a hag coven, she adds the spells Humanoid Form, Mariner's Curse and Water Walk; her spell DC is 20 when she leads the coven."
+    "texte": "A sea hag adds humanoid form, mariner's curse, and water walk to their coven's spells. Their spell DC when leading a coven is 20."
    },
    "Dread Gaze": {
     "nom": "Dread Gaze",
-    "texte": "2 actions, curse, mental, fear. One creature (which doesn't need to see her) attempts a DC 20 Will save. Success: frightened 1. Failure: frightened 1 and slowed 1 for 1 round; if it was dying, it stays unconscious for 1 day, then dies if it fails a Fortitude save at the same DC. Critical failure: as failure, but frightened 2 and slowed 1 for 1 minute."
+    "texte": "[2 actions] (Curse, Emotion, Fear, Mental, Occult) The hag gazes upon a creature, afflicting it with a gnawing sense of impending doom, with a result depending on its Will save (DC 20). The target doesn't need to be able to see the sea hag. Critical Success: The creature is unaffected. Success: The creature is frightened 1. Failure: The creature is frightened 1 and is slowed 1 for 1 round. If the target was dying, it remains unconscious for 1 day. At the end of the day, it must attempt a Fortitude save against the same DC; if it fails, it dies. Critical Failure: As failure, but the creature is frightened 2 and slowed 1 for 1 minute."
    },
    "Sea Hag's Bargain": {
     "nom": "Sea Hag's Bargain",
-    "texte": "In exchange for a cherished quality given freely (courage, beauty, voice...), she reshapes the asker's body as wished in 1 minute, by one size at most and with no time limit. While transformed, the asker stays sickened 2. Only defeating the hag or striking another bargain returns the quality and undoes the transformation."
+    "texte": "(Concentrate, Exploration, Occult, Polymorph) The sea hag can make a bargain with a willing creature who must be of sound mind. The creature gives away a special or cherished quality—such as its courage, its beauty, or its voice. In exchange, the sea hag spends 1 minute polymorphing the creature into a form the target desires. This functions as Change Shape. It might be a total transformation or just changing one or more aspects of the target's body, and it can't make the creature more than one size smaller or larger. The creature changes its Speeds as appropriate for the new form. It doesn't change the attack and damage bonuses with its Strikes, but it might change the damage type the Strikes deal. This has an unlimited duration, and as long as it's transformed, the creature is sickened 2 and can't reduce its sickened condition below 2. The creature can slowly and carefully eat and drink despite being sickened. The only way to restore the lost quality used as payment is to defeat the sea hag or make another bargain for its return. Ending the bargain in this way also removes the transformation."
    }
   },
   "sens": "darkvision",
@@ -2608,11 +2607,11 @@
   "capacites": {
    "Broad Swipe": {
     "nom": "Broad Swipe",
-    "texte": "2 actions. Two glaive Strikes against two foes adjacent to each other and within its reach; the multiple attack penalty increases only after both."
+    "texte": "[2 actions] The giant makes two Strikes with its glaive against two adjacent foes, both of whom are within its reach. Both attacks count toward the giant's multiple attack penalty, but the penalty doesn't increase until after both attacks."
    },
    "Terrifying Charge": {
     "nom": "Terrifying Charge",
-    "texte": "2 actions. It Strides, then makes a horns Strike with a +4 circumstance bonus to damage; on a hit, it attempts to Demoralize the target."
+    "texte": "[2 actions] The giant Strides and makes a horns Strike with a +4 circumstance bonus to damage. If the strike hits, the giant attempts to Demoralize the target."
    }
   },
   "sens": "darkvision",
@@ -2631,7 +2630,7 @@
     "nom": "glaive",
     "degats": "1d8+7 slashing",
     "traits": [
-     "Deadly d8",
+     "deadly d8",
      "Forceful",
      "reach 15 feet"
     ]
@@ -2651,15 +2650,15 @@
   "capacites": {
    "Animal Empathy": {
     "nom": "Animal Empathy",
-    "texte": "She can ask questions of animals, understand their answers and use Diplomacy with them."
+    "texte": "The unicorn has a connection to the creatures of the natural world that allows them to communicate with animals. They can ask questions of, receive answers from, and use the Diplomacy skill with animals."
    },
    "Ghost Touch": {
     "nom": "Ghost Touch",
-    "texte": "Her Strikes work like a weapon with a ghost touch rune: they fully affect incorporeal creatures."
+    "texte": "A unicorn's Strikes have the effects of a ghost touch property rune."
    },
    "Powerful Charge": {
     "nom": "Powerful Charge",
-    "texte": "2 actions. She Strides up to double her Speed in a straight line, then makes a horn Strike; +2d6 damage if it hits after moving at least 20 feet."
+    "texte": "[2 actions] The unicorn Strides up to double its Speed in a straight line and then makes a horn Strike. If the unicorn moved at least 20 feet, it deals an additional 2d6 damage on a hit."
    }
   },
   "sens": "darkvision, scent (imprecise) 30 feet",
@@ -2679,7 +2678,7 @@
   "frappes": {
    "horn": {
     "nom": "horn",
-    "degats": "1d10+4 piercing plus 1d4 spirit and Ghost Touch",
+    "degats": "1d10+4 piercing plus 1d4 spirit and ghost touch",
     "traits": [
      "Holy",
      "Magical"
@@ -2687,7 +2686,7 @@
    },
    "hoof": {
     "nom": "hoof",
-    "degats": "1d8+4 bludgeoning and Ghost Touch",
+    "degats": "1d8+4 bludgeoning and ghost touch",
     "traits": [
      "Agile",
      "Magical"
@@ -2701,27 +2700,27 @@
   "capacites": {
    "Wolf Empathy": {
     "nom": "Wolf Empathy",
-    "texte": "It can communicate with canines."
+    "texte": "The werewolf can communicate with canine creatures."
    },
    "Reactive Strike": {
     "nom": "Reactive Strike",
-    "texte": "Reaction, when an enemy within its reach uses a manipulate or move action, makes a ranged attack, or leaves a square during a move action: melee Strike against it; a critical hit disrupts the manipulate action. This Strike doesn't count toward the multiple attack penalty."
+    "texte": "[reaction] Trigger: A creature within your reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using. You lash out at a foe that leaves an opening. Make a melee Strike against the triggering creature. If your attack is a critical hit and the trigger was a manipulate action, you disrupt that action. This Strike doesn't count toward your multiple attack penalty, and your multiple attack penalty doesn't apply to this Strike."
    },
    "Change Shape": {
     "nom": "Change Shape",
-    "texte": "1 action. Human form (fist +11, 1d4+8 bludgeoning), hybrid form, or wolf (Speed 40 feet, jaws with Knockdown)."
+    "texte": "[1 action] (Concentrate, Polymorph, Primal) Human with fist +11 for 1d4+8 bludgeoning, or wolf with Speed 40 feet and jaws with Knockdown."
    },
    "Curse of the Werewolf": {
     "nom": "Curse of the Werewolf",
-    "texte": "Curse passed on by its bite, to humanoids only: Fortitude DC 17. Once cursed, the victim repeats this save each full moon; on a failure, it becomes a werewolf until dawn, rampages around for half the night under the GM's control, then falls unconscious until morning."
+    "texte": "(Curse, Primal) Saving Throw: DC 17 Fortitude"
    },
    "Moon Frenzy": {
     "nom": "Moon Frenzy",
-    "texte": "Under a full moon, it must take its hybrid form and can't Change Shape: it grows one size, gains 5 feet of reach and +2 to jaws damage. When the moon sets or the sun rises, it returns to human form, fatigued for 2d4 hours."
+    "texte": "(Polymorph, Primal). (polymorph, primal) When a full moon appears in the night sky, the werecreature must enter hybrid form, can't Change Shape thereafter, becomes one size larger, increases its reach by 5 feet, and increases the damage of its jaws by 2. When the moon sets or the sun rises, the werecreature returns to humanoid form and is fatigued for 2d4 hours."
    },
    "Pack Attack": {
     "nom": "Pack Attack",
-    "texte": "Its Strikes deal 1d6 extra damage to a foe within reach of at least two of its allies."
+    "texte": "The werewolf's Strikes deal 1d6 extra damage to creatures within reach of at least two of the werewolf's allies."
    }
   },
   "sens": "low-light vision, scent (imprecise) 30 feet",
@@ -2746,14 +2745,14 @@
    },
    "jaws": {
     "nom": "jaws",
-    "degats": "1d8+8 piercing plus Curse of the Werewolf",
+    "degats": "1d8+8 piercing plus curse of the werewolf",
     "traits": []
    },
    "composite shortbow": {
     "nom": "composite shortbow",
     "degats": "1d6+4 piercing",
     "traits": [
-     "Deadly d10",
+     "deadly d10",
      "range increment 60 feet",
      "reload 0"
     ]
@@ -2766,19 +2765,19 @@
   "capacites": {
    "Grave Weapon": {
     "nom": "Grave Weapon",
-    "texte": "It is bound to the dagger it was buried with; others are bound to a different weapon."
+    "texte": "(divine) The wight is bound to a dagger it was buried with. Other wights can be bound to different weapons."
    },
    "Final Spite": {
     "nom": "Final Spite",
-    "texte": "Reaction, when it drops to 0 HP: it makes a last Strike before being destroyed; this Strike can pass on corrupting spite but doesn't give it HP."
+    "texte": "[reaction] Trigger: The wight is reduced to 0 Hit Points; Effect: The wight makes a Strike before being destroyed. This Strike can inflict corrupting spite, but fueled by spite doesn't apply."
    },
    "Fueled by Spite": {
     "nom": "Fueled by Spite",
-    "texte": "Each time a victim of its corrupting spite loses HP, it gains 3 temporary HP."
+    "texte": "Each time a creature loses Hit Points due to a corrupting spite curse the wight inflicted, the wight gains 3 temporary Hit Points."
    },
    "Corrupting Spite": {
     "nom": "Corrupting Spite",
-    "texte": "Curse, Fortitude DC 17; a new hit forces a new save (at best you keep one failure). Stage 1: drained 1. Stage 2: drained 2 and no longer considers anyone an ally. Stages 3 and 4: the same with drained 3 then 4 (1 round per stage). A humanoid that dies of it rises as a thrall wight after 1d4 rounds."
+    "texte": "(Curse, Divine, Void) The wight's unarmed attacks and bound weapons inflict a curse that makes a creature grow weak and spiteful. If a wight inflicts corrupting spite on a creature already afflicted by it, the victim attempts a new save, ignoring the result if it's better than a failure. A living humanoid that dies while under the curse rises as a wight after 1d4 rounds, controlled by the wight that killed it. The wight spawn can't inflict corrupting spite and is clumsy 2. If its creator dies or after roughly a month of existence, the new wight becomes autonomous and turns into a normal wight; Saving Throw: DC 17 Fortitude; Stage 1: drained 1 (1 round); Stage 2: drained 2 and doesn't treat any creatures as allies (1 round); Stage 3: As stage 2, except drained 3 (1 round); Stage 4: As stage 2, except drained 4 (1 round)."
    }
   },
   "sens": "darkvision",
@@ -2797,16 +2796,16 @@
   "frappes": {
    "dagger": {
     "nom": "dagger",
-    "degats": "1d4+6 piercing plus Corrupting Spite",
+    "degats": "1d4+6 slashing plus corrupting spite",
     "traits": [
      "Agile",
-     "Versatile S",
-     "Thrown 10 feet (when thrown, +10)"
+     "thrown 10 feet",
+     "versatile S"
     ]
    },
    "claw": {
     "nom": "claw",
-    "degats": "1d4+6 slashing plus Corrupting Spite",
+    "degats": "1d4+6 slashing plus corrupting spite",
     "traits": [
      "Agile"
     ]
@@ -2819,15 +2818,15 @@
   "capacites": {
    "Primal Hunt": {
     "nom": "Primal Hunt",
-    "texte": "Reaction, when a creature within its reach moves or teleports: after that action, it teleports up to 60 feet to a square adjacent to that creature."
+    "texte": "[reaction] (primal, teleportation) Trigger: A creature within the barghest's reach takes a move or teleportation action; Effect: After the triggering action, the barghest can teleport up to 60 feet to a space adjacent to that creature."
    },
    "Change Shape": {
     "nom": "Change Shape",
-    "texte": "1 action. It takes its humanoid form, dog form (Speed 35 feet) or true form, with the matching size. In humanoid form, its claws deal bludgeoning damage and it loses its jaws."
+    "texte": "[1 action] (Concentrate, Polymorph, Primal) The barghest takes on the shape of a humanoid, a dog, or its true form. Their size changes to match the new form. When the barghest is a humanoid, their claw Strike deals bludgeoning damage and they lose their jaws Strike. When the barghest is a dog, their Speed changes to 35 feet. Each individual barghest has only one humanoid form and one dog form."
    },
    "Unhealing Wound": {
     "nom": "Unhealing Wound",
-    "texte": "Curse. A creature hurt by its claws attempts a DC 21 Fortitude save; on a failure, it regains HP only from magic until it is back to full. New save every 24 hours."
+    "texte": "(Curse, Primal) A creature damaged by the barghest's claws must succeed at a DC 21 Fortitude save or be cursed. The cursed creature can't regain Hit Points except via magic until it returns to maximum Hit Points. The creature can attempt a new saving throw against the curse every 24 hours."
    }
   },
   "sens": "darkvision, scent (imprecise) 30 feet",
@@ -2853,7 +2852,7 @@
    },
    "claw": {
     "nom": "claw",
-    "degats": "2d6+5 slashing plus Unhealing Wound",
+    "degats": "2d6+5 slashing plus unhealing wound",
     "traits": [
      "Agile",
      "Unholy"
@@ -2867,11 +2866,11 @@
   "capacites": {
    "Clawed Feet": {
     "nom": "Clawed Feet",
-    "texte": "Reaction, while flying, when a creature moves into an adjacent square beneath it: claw Strike against it."
+    "texte": "[reaction] (attack) Trigger: The gargoyle is Flying, and a creature moves into an adjacent square below it; Effect: The gargoyle makes a claw Strike against the triggering creature."
    },
    "Statue": {
     "nom": "Statue",
-    "texte": "1 action. Until its next action, it seems a mere statue: automatic result of 32 on Deception and on the DC to see through it."
+    "texte": "[1 action] (Concentrate) Until the next time it acts, the gargoyle appears to be a statue. It has an automatic result of 32 on Deception checks and DCs to pass as a statue."
    }
   },
   "sens": "darkvision",
@@ -2903,15 +2902,15 @@
   "capacites": {
    "Site Bound": {
     "nom": "Site Bound",
-    "texte": "It can stray only a short distance from the place it haunts, usually 120 feet; some are bound to a room, an object or a loved one."
+    "texte": "A typical ghost can stray only a short distance from where it was killed or the place it haunts. A typical limit is 120 feet. Some ghosts are instead bound to a room, building, item, or creature that was special to it rather than a location."
    },
    "Rejuvenation": {
     "nom": "Rejuvenation",
-    "texte": "When destroyed, it re-forms intact after 2d4 days in the place it haunts; only righting the injustice of its death lets it go in peace."
+    "texte": "(divine) Setting right the injustice that led to the commoner's death allows it to move on to the afterlife."
    },
    "Frightful Moan": {
     "nom": "Frightful Moan",
-    "texte": "1 action, mental, fear. Each living creature within 30 feet attempts a DC 21 Will save: failure frightened 2, critical failure frightened 3; a success grants immunity for 1 minute."
+    "texte": "[1 action] (Auditory, Divine, Emotion, Fear, Mental) DC 21 The ghost laments its fate, forcing each living creature within 30 feet to attempt a Will save. On a failure, a creature becomes frightened 2 (or frightened 3 on a critical failure). On a success, a creature is temporarily immune to this ghost's frightful moan for 1 minute"
    }
   },
   "sens": "darkvision",
@@ -2945,15 +2944,15 @@
   "capacites": {
    "Flying Strafe": {
     "nom": "Flying Strafe",
-    "texte": "2 actions. It Flies up to its fly Speed and makes two talon Strikes along the way, against two different targets, with the usual multiple attack penalty."
+    "texte": "[2 actions] The griffon Flies up to its fly Speed and makes two talon Strikes at any point during that movement. Each Strike must target a different creature. The attacks take the normal multiple attack penalty."
    },
    "Pounce": {
     "nom": "Pounce",
-    "texte": "1 action. It Strides, then makes a talon Strike at the end; if it was hidden at the start, it stays hidden until after this blow."
+    "texte": "[1 action] The griffon Strides and makes a talon Strike at the end of that movement. If the griffon began this action hidden, it remains hidden until after the attack."
    },
    "Regal Shriek": {
     "nom": "Regal Shriek",
-    "texte": "1 action, mental, fear. 60-foot emanation, Will DC 20; all are then immune for 10 minutes. Success: frightened 1. Failure: frightened 2 (an animal is also slowed 1 while frightened). Critical failure: frightened 3 (an animal is paralyzed while frightened)."
+    "texte": "[1 action] (Auditory, Emotion, Fear, Mental) The griffon unleashes a shriek that transitions into a terrifying roar. Each creature in a 60-foot emanation must attempt a DC 20 Will save. Regardless of the result, creatures are temporarily immune to all griffons' Regal Shrieks for 10 minutes. Critical Success: The creature is unaffected. Success: The creature is frightened 1. Failure: The creature is frightened 2. Animals are slowed 1 for as long as they're frightened. Critical Failure: The creature is frightened 3. Animals are paralyzed as long as they're frightened."
    }
   },
   "sens": "darkvision, scent (imprecise) 60 feet",
@@ -2963,7 +2962,7 @@
     "nom": "beak",
     "degats": "2d8+4 piercing",
     "traits": [
-     "Deadly d10"
+     "deadly d10"
     ]
    },
    "talon": {
@@ -2988,19 +2987,19 @@
   "capacites": {
    "Formation": {
     "nom": "Formation",
-    "texte": "Adjacent to at least two allies, he gains a +1 circumstance bonus to AC and saving throws, +2 on Reflex saves against area effects."
+    "texte": "When they're adjacent to at least two other allies, the hobgoblin archer gains a +1 circumstance bonus to AC and saving throws. This bonus increases to +2 to Reflex saves against area effects."
    },
    "Crossbow Precision": {
     "nom": "Crossbow Precision",
-    "texte": "His first crossbow hit each round deals 1d8 extra precision damage."
+    "texte": "The first time the archer hits with a crossbow attack in a round, it deals 1d8 extra precision damage."
    },
    "Perfect Aim": {
     "nom": "Perfect Aim",
-    "texte": "He ignores the concealed condition; lesser cover doesn't protect against his shots and standard cover grants only +0 instead of +2 to AC."
+    "texte": "The hobgoblin archer ignores the concealed condition. Their targets don't benefit from lesser cover, and they reduce the AC bonus from standard cover by 2 against the hobgoblin archer's attack."
    },
    "Running Reload": {
     "nom": "Running Reload",
-    "texte": "1 action. He Strides, Steps or Sneaks, then reloads."
+    "texte": "[1 action] The archer Strides, Steps, or Sneaks, then Interacts to reload."
    }
   },
   "sens": "darkvision",
@@ -3014,12 +3013,12 @@
     "degats": "1d6+4 piercing",
     "traits": [
      "Agile",
-     "Versatile S"
+     "versatile S"
     ]
    },
    "crossbow": {
     "nom": "crossbow",
-    "degats": "1d8+2 piercing plus Crossbow Precision",
+    "degats": "1d8+2 piercing plus crossbow precision",
     "traits": [
      "range increment 120 feet",
      "reload 1"
@@ -3033,19 +3032,19 @@
   "capacites": {
    "Perfect Orienteering": {
     "nom": "Perfect Orienteering",
-    "texte": "Its Survival checks to Sense Direction or Track are always critical successes."
+    "texte": "A minotaur automatically critically succeeds at Survival checks to Sense Direction or Track."
    },
    "Axe Swipe": {
     "nom": "Axe Swipe",
-    "texte": "2 actions. Two greataxe Strikes against two foes adjacent to each other and within its reach; the multiple attack penalty increases only after both."
+    "texte": "[2 actions] The minotaur swings their axe in a wide arc, making greataxe Strikes against any two foes who are adjacent to each other and within the minotaur's reach. The multiple attack penalty does not increase until after both attacks are resolved."
    },
    "Hunted Fear": {
     "nom": "Hunted Fear",
-    "texte": "1 action. A single Intimidation check to Demoralize every living creature within 60 feet that hears it without seeing it, with a +4 circumstance bonus in a labyrinth. Those it frightens take a -2 circumstance penalty to Survival to avoid getting lost for 1 minute; each is then immune for 1 minute."
+    "texte": "[1 action] The minotaur snorts and clomps as they hunt their prey, inspiring terror. The minotaur makes an Intimidation check to Demoralize all living creatures within 60 feet that can hear the minotaur but not see them. Roll once and apply the result to all creatures. If the targets are in a maze or similarly difficult-to-navigate structure, the minotaur gains a +4 circumstance bonus to this check. Creatures that become frightened as a result also take a –2 circumstance penalty to Survival checks to avoid getting lost for 1 minute. Each target is temporarily immune for 1 minute."
    },
    "Powerful Charge": {
     "nom": "Powerful Charge",
-    "texte": "2 actions. Two Strides, then a horn Strike; after moving at least 20 feet, its damage becomes 2d8+10."
+    "texte": "[2 actions] The minotaur Strides twice, then makes a horn Strike. If they moved at least 20 feet from their starting position, the Strike's damage is increased to 2d8+10."
    }
   },
   "sens": "darkvision",
@@ -3075,15 +3074,15 @@
   "capacites": {
    "Glutton's Feast": {
     "nom": "Glutton's Feast",
-    "texte": "When its bite hurts a living creature, it gains 1d4 temporary HP for 1 minute."
+    "texte": "If the ogre glutton damages a living creature with their jaws Strike, they gain 1d4 temporary Hit Points for 1 minute."
    },
    "Glutton's Rush": {
     "nom": "Glutton's Rush",
-    "texte": "2 actions. Two Strides, then a jaws Strike; if it hurts a living creature, the feast grants 2d4 temporary HP."
+    "texte": "[2 actions] The ogre glutton Strides twice and makes a jaws Strike. If they damage a living creature with this Strike, the temporary Hit Points they receive from glutton's feast is increased to 2d4."
    },
    "Swallow Whole": {
     "nom": "Swallow Whole",
-    "texte": "1 action, attack. It tries to swallow a Small or smaller creature it holds in its jaws: Athletics check against its Reflex DC. Once swallowed, the victim is grabbed, slowed 1, must hold its breath, and takes 2d4+4 bludgeoning at once and then at the end of each of its turns. It can Escape through the mouth, or attack from inside (unarmed or a light weapon, the monster being off-guard): 14 piercing or slashing damage in one blow frees it. With a Small prey inside, it can't swallow another; its mouth is free again to bite."
+    "texte": "[1 action] (Attack) Small, 2d4+4 bludgeoning, Rupture 14. (attack) The monster attempts to swallow a creature of the listed size or smaller that it has grabbed or restrained in its jaws or mouth. If a swallowed creature is of the maximum size listed, the monster can't use Swallow Whole again. If the creature is smaller than the maximum, the monster can usually swallow more creatures; the GM determines the maximum. The monster attempts an Athletics check opposed by the target's Reflex DC. If it succeeds, it swallows the creature. The monster's mouth or jaws no longer clutch a creature it has swallowed, so the monster is free to use them to Strike or Grab once again. The monster can't attack creatures it has swallowed. A swallowed creature is grabbed, is slowed 1, and has to hold its breath or start suffocating. The swallowed creature takes the listed amount of damage when first swallowed and at the end of each of its turns while it's swallowed. If the victim Escapes this ability's grabbed condition, it exits through the monster's mouth. This frees any other creature captured in the monster's mouth or jaws. A swallowed creature can attack the monster that has swallowed it, but only with unarmed attacks or with weapons of light Bulk or less. The swallowing creature is off-guard against the attack. If the monster takes piercing or slashing damage equaling or exceeding the listed Rupture value from a single attack or spell, the swallowed creature cuts itself free. A creature that gets free by either Escaping or cutting itself free can immediately breathe and exits the swallowing monster's space. If the monster dies, a swallowed creature can be freed by creatures adjacent to the corpse if they spend a combined total of 3 actions cutting the monster open with a weapon or unarmed attack that deals piercing or slashing damage."
    }
   },
   "sens": "darkvision",
@@ -3101,7 +3100,7 @@
    },
    "jaws": {
     "nom": "jaws",
-    "degats": "1d8+8 piercing plus Grab and Glutton's Feast",
+    "degats": "1d8+8 piercing plus Grab and glutton's feast",
     "traits": []
    }
   }
@@ -3112,7 +3111,7 @@
   "capacites": {
    "Sprinkle Pixie Dust": {
     "nom": "Sprinkle Pixie Dust",
-    "texte": "1 action. She sprinkles an arrow; if it hits before her next turn, instead of damage, the target attempts a DC 21 Will save (one degree worse on a critical hit) against the chosen effect: charm (as the spell, the adoration possibly aimed at someone else), forgetting the last 5 minutes, sleep (as the 3rd-rank spell) or 4d6 nonlethal mental damage (basic Will)."
+    "texte": "[1 action] (Manipulate, Primal) The pixie sprinkles pixie dust onto one of their arrows. If the pixie hits a creature with that arrow before the pixie's next turn, the arrow inflicts one of the following special effects of the pixie's choice instead of dealing damage. Each effect depends on the target's DC 21 Will save. On a critical hit, the target gets a result one degree worse than it rolled. • Charm (emotion, incapacitation, mental) The arrow has the effect of a charm spell, except the target doesn't gain a bonus to its save if the only hostile act was the pixie firing its bow, and the pixie can choose to direct the target's adoration toward another creature rather than itself. • Memory Loss (mental) On a failed Will save, the target loses the last 5 minutes of its memory. • Sleep (incapacitation, mental, sleep) The target suffers the effects of a 3rd- rank sleep spell. • Subdual (mental, nonlethal) The target takes 4d6 mental damage, depending on its basic Will save."
    }
   },
   "sens": "low-light vision",
@@ -3138,17 +3137,17 @@
     "traits": [
      "Agile",
      "Finesse",
-     "Versatile S"
+     "versatile S"
     ]
    },
    "longbow": {
     "nom": "longbow",
     "degats": "1d8+4 piercing",
     "traits": [
-     "Deadly d10",
+     "deadly d10",
      "range increment 100 feet",
      "reload 0",
-     "Volley 20 feet"
+     "volley 20 feet"
     ]
    }
   }
@@ -3159,15 +3158,15 @@
   "capacites": {
    "Sylvan Wine": {
     "nom": "Sylvan Wine",
-    "texte": "His wineskin enchants the alcohol (8 sips). Drinking one (Interact action) grants for 1 hour a +1 item bonus to Will saves, +3 against fear. Away from the satyr, the magic lasts until the wine sours."
+    "texte": "(emotion, mental, primal) A satyr's wineskin magically enchants any alcohol inside. With an Interact action, a living creature can imbibe the alcohol and gain a +1 item bonus to Will saves and a +3 item bonus to Will saves against fear effects for the following hour. When the wineskin is removed from a satyr's person, the magic remains only until the wine spoils. The wineskin holds up to eight drafts of wine."
    },
    "Fleet Performer": {
     "nom": "Fleet Performer",
-    "texte": "When he plays his pipes to cast a spell, he can Step or Stride at the same time."
+    "texte": "When the satyr Plays the Pipes to cast a spell, he can Step or Stride as part of the activity."
    },
    "Play the Pipes": {
     "nom": "Play the Pipes",
-    "texte": "3 actions, instrument in hand. He casts Charm, Fear, Sleep or Suggestion without spending a spell, on all creatures in a 60-foot emanation. A creature that succeeds at its Will save is immune to his pipes for 1 minute; satyrs aren't affected."
+    "texte": "[3 actions] (Auditory, Primal) Requirements: The satyr is holding a musical instrument; Effect: The satyr plays a melody on his instrument to cast charm, fear, sleep, or suggestion without expending the spell slot. The spell gains the auditory trait and targets all creatures in a 60-foot emanation instead of its usual targets. A creature that succeeds at its Will save against any spell is then temporarily immune from spells played from that satyr's pipes for 1 minute. Satyrs are immune to this music."
    }
   },
   "sens": "low-light vision",
@@ -3192,16 +3191,15 @@
     "degats": "1d4+6 piercing",
     "traits": [
      "Agile",
-     "Finesse",
-     "Versatile S",
-     "Thrown 10 feet (when thrown)"
+     "thrown 10 feet",
+     "versatile S"
     ]
    },
    "shortbow": {
     "nom": "shortbow",
     "degats": "1d6+3 piercing",
     "traits": [
-     "Deadly d10",
+     "deadly d10",
      "range increment 60 feet",
      "reload 0"
     ]
@@ -3214,19 +3212,19 @@
   "capacites": {
    "Scarecrow's Leer": {
     "nom": "Scarecrow's Leer",
-    "texte": "40-foot aura, mental and visual: a creature can't go below frightened 1 in it. On entering it or starting its turn in it, Will DC 18 (-2 for birds). Critical success: immune for 24 hours. Success: frightened 1. Failure: frightened 2 and fascinated by it until the end of its next turn. Critical failure: the same with frightened 3."
+    "texte": "(aura, emotion, fear, mental, occult, visual) 40 feet. The scarecrow's eyes flicker with an unnerving glow. A creature can't reduce its frightened condition below 1 as long as it's in the aura. When a creature enters or starts its turn in the aura, it must attempt a DC 18 Will save. Birds and other avian creatures take a –2 circumstance penalty to this save. Critical Success: The creature is unaffected and is then temporarily immune for 24 hours. Success: The creature is frightened 1. Failure: The creature is frightened 2 and is fascinated by the scarecrow until the end of its next turn. Critical Failure: As failure, but frightened 3."
    },
    "Baleful Glow": {
     "nom": "Baleful Glow",
-    "texte": "Free action. Its head bursts into cold flame: bright light in 20 feet, dim light in 20 feet more. On the first round, those who haven't acted yet are off-guard to it for 1 round. It puts it out the same way."
+    "texte": "[free action] (Concentrate, Mental, Light, Occult) The scarecrow's head bursts into ghostly, heatless flame that sheds bright light in a 20-foot emanation (and dim light to the next 20 feet). If the scarecrow uses this ability on the first round of combat, any creature that has not acted yet is startled, becoming off-guard against the scarecrow for 1 round. The scarecrow can suppress the light by using this action again."
    },
    "Clawing Fear": {
     "nom": "Clawing Fear",
-    "texte": "Its Strikes deal 1d6 extra mental damage to frightened creatures."
+    "texte": "The scarecrow's strikes deal an additional 1d6 mental damage to frightened creatures."
    },
    "Mundane Appearance": {
     "nom": "Mundane Appearance",
-    "texte": "1 action. Until it acts, it seems an ordinary scarecrow: automatic result of 32 on Deception and on the DC to see through it."
+    "texte": "[1 action] (Concentrate) Until it acts, the scarecrow resembles an ordinary scarecrow. It has an automatic result of 32 on Deception checks and DCs to pass as an ordinary scarecrow."
    }
   },
   "sens": "darkvision",
@@ -3252,9 +3250,9 @@
   "frappes": {
    "claw": {
     "nom": "claw",
-    "degats": "2d6+7 bludgeoning plus Clawing Fear",
+    "degats": "2d6+7 bludgeoning plus clawing fear",
     "traits": [
-     "Versatile S"
+     "versatile S"
     ]
    }
   }
@@ -3265,19 +3263,19 @@
   "capacites": {
    "Light Vulnerability": {
     "nom": "Light Vulnerability",
-    "texte": "Any attack made from within magical light, or with an object bathed in such light, counts as magical against it."
+    "texte": "Attacks against the shadow are treated as magical if made by a creature who is in magical light or with an object that is in magical light (such as from the light spell)."
    },
    "Shadow Spawn": {
     "nom": "Shadow Spawn",
-    "texte": "A torn-away shadow becomes a spawn under its orders, without Steal Shadow and permanently clumsy 2. If the victim dies, the spawn becomes a free shadow; if the victim recovers from the enfeeblement, its shadow returns and the spawn fades."
+    "texte": "When a creature's shadow is pulled free by Steal Shadow, it becomes a shadow spawn under the command of the shadow that created it. This shadow spawn doesn't have Steal Shadow and is perpetually and incurably clumsy 2. If the creature the shadow spawn was pulled from dies, the shadow spawn becomes a full-fledged, autonomous shadow. If the creature recovers from its enfeeblement, its shadow returns to it and the shadow spawn is extinguished."
    },
    "Slink in Shadows": {
     "nom": "Slink in Shadows",
-    "texte": "It can Hide or end its Sneak in the shadow of a creature or object."
+    "texte": "The shadow can Hide or end its Sneak in a creature's or object's shadow."
    },
    "Steal Shadow": {
     "nom": "Steal Shadow",
-    "texte": "1 action, right after hitting a living creature with its shadow hand: the target becomes enfeebled 1, cumulative with other shadows up to enfeebled 4. At 3 or more, its shadow breaks free (shadow spawn). This value drops by 1 per hour."
+    "texte": "[1 action] (Divine) Requirements: The shadow hit a living creature with a shadow hand Strike on its previous action; Effect: The shadow pulls at the target's shadow, making the creature enfeebled 1. This is cumulative with other enfeebled conditions from shadows, to a maximum of enfeebled 4. If this increases a creature's enfeebled value to 3 or more, the target's shadow is separated from its body (see shadow spawn). The enfeebled value from Steal Shadow decreases by 1 every hour."
    }
   },
   "sens": "darkvision",
@@ -3310,15 +3308,15 @@
   "capacites": {
    "Pounce": {
     "nom": "Pounce",
-    "texte": "1 action. It Strides, then Strikes at the end; if it was hidden at the start, it stays hidden until after this Strike."
+    "texte": "[1 action] The tiger Strides and makes a Strike at the end of that movement. If the tiger began this action hidden, it remains hidden until after this ability's Strike."
    },
    "Sneak Attack": {
     "nom": "Sneak Attack",
-    "texte": "+1d6 precision damage against an off-guard foe."
+    "texte": "The tiger deals 1d6 extra precision damage to off-guard creatures."
    },
    "Wrestle": {
     "nom": "Wrestle",
-    "texte": "1 action. Claw Strike against the creature it has grabbed; on a hit, the victim falls prone."
+    "texte": "[1 action] The tiger makes a claw Strike against a creature it is grabbing. If the attack hits, that creature is knocked prone."
    }
   },
   "sens": "low-light vision, scent (imprecise) 30 feet",
@@ -3344,15 +3342,15 @@
   "capacites": {
    "Vampire Vulnerabilities": {
     "nom": "Vampire Vulnerabilities",
-    "texte": "At 0 HP it falls unconscious instead of being destroyed; 1 hour in its coffin restores 1 HP. Restrictions: it doesn't cross running water of its own will (unless hidden in its coffin) nor the threshold of a home without being invited. Revulsion: it won't come within 10 feet of garlic or a brandished holy symbol (an Interact action, lasting 1 round); if it ends up there against its will, it is fleeing until it gets away; after 1 round of exposure, a concentrate action and a DC 25 Will save free it for 1d6 rounds (1 hour on a critical success). Stake: 3 actions on the unconscious vampire; it stays at 0 HP while the stake is in place, and cutting off its head then anointing it with holy water destroys it. Sunlight: slowed 1, +1 at the end of each turn in sunlight, destroyed if it has no actions left; it casts no shadow and has no reflection."
+    "texte": "All vampires possess the following vulnerabilities. • Compulsions: Vampires are creatures with strange and unknowable compulsions. A typical vampire can't voluntarily cross running water unless they're transported while they hide within their coffin, nor can they enter a private dwelling unless invited in by someone with the authority to do so. At your discretion, vampires might have different compulsions—a pirate vampire might not be able to set foot on solid ground without being invited, for example. The vampire can still be forced to do these things and might be able to overcome their compulsion just as they do their revulsion (see below). • Revulsion: A vampire can't voluntarily come within 10 feet of brandished garlic or a brandished religious symbol of a deity with a holy sanctification option. To brandish garlic or a religious symbol, a creature must Interact to do so, and it remains brandished for 1 round (similar to Raising a Shield). If the vampire involuntarily comes within 10 feet of an object of their revulsion, they gain the fleeing condition, running from the object of their revulsion until they end an action beyond 10 feet. After 1 round of being exposed to the subject of their revulsion, a vampire can attempt a DC 25 Will save as a single action, which has the concentrate trait. On a success, they overcome their revulsions for 1d6 rounds (or 1 hour on a critical success). • Stake: A wooden stake driven through a vampire's heart drops the vampire to 0 HP and prevents them from healing above 0 HP, even in their coffin. Staking a vampire requires 3 actions and works only if the vampire is unconscious. If the stake is removed, the vampire can heal above 0 HP again, and if they're in their coffin, the 1-hour rest period begins once the stake is removed. If the vampire's head is severed and anointed with holy water while the stake is in place, the vampire is destroyed. • Sunlight: If exposed to direct sunlight, a vampire immediately becomes slowed 1. The slowed value increases by 1 each time the vampire ends their turn in sunlight, and the condition ends when they're no longer in sunlight. If the vampire loses all their actions in this way, they're destroyed. Due to their supernatural aversion to light, vampires don't cast shadows or show a reflection in mirrors. Climb Speed: Vampires gain a climb Speed equal to their land Speed."
    },
    "Drink Blood": {
     "nom": "Drink Blood",
-    "texte": "1 action, if a grabbed, paralyzed, restrained, unconscious or willing creature is within its reach (Athletics check against its Fortitude DC if it is only grabbed, automatic otherwise). The victim becomes drained 1 and it regains 5 HP, the excess as temporary HP. On an already drained victim, it regains nothing but drained increases by 1 (death at drained 5); drained drops by 1 per week."
+    "texte": "[1 action] (Divine) When Drinking Blood, the servitor regains 5 HP."
    },
    "Sneak Attack": {
     "nom": "Sneak Attack",
-    "texte": "+1d6 precision damage against an off-guard foe."
+    "texte": "The servitor deals 1d6 extra precision damage to off-guard creatures."
    }
   },
   "sens": "darkvision",
@@ -3383,11 +3381,11 @@
   "capacites": {
    "Petrifying Glance": {
     "nom": "Petrifying Glance",
-    "texte": "Reaction, when a creature it can see within 30 feet starts its turn: DC 20 Fortitude save, or slowed 1 for 1 minute."
+    "texte": "[reaction] (arcane, aura, visual) Trigger: A creature within 30 feet that the basilisk can see starts its turn; Effect: The target must attempt a DC 20 Fortitude save. If it fails, it's slowed 1 for 1 minute as its body slowly stiffens."
    },
    "Petrifying Gaze": {
     "nom": "Petrifying Gaze",
-    "texte": "2 actions, incapacitation. It stares at a creature it can see within 30 feet: DC 22 Fortitude save. Failure: slowed 1; if it was already slowed by one of these gazes, it is petrified permanently. Smeared with fresh basilisk blood (less than an hour old), it returns to flesh; one basilisk has enough for 1d4 Medium creatures."
+    "texte": "[2 actions] (Arcane, Concentrate, Incapacitation, Visual) The basilisk stares at a creature it can see within 30 feet. That creature must attempt a DC 22 Fortitude save. If it fails and has not already been slowed by Petrifying Glance or this ability, it becomes slowed 1. If the creature was already slowed by this ability or Petrifying Glance, a failed save causes the creature to be petrified permanently. A creature petrified in this manner that is coated (not just splashed) with fresh basilisk blood no more than 1 hour old is instantly restored to flesh. A single basilisk contains enough blood to coat 1d4 Medium creatures in this manner."
    }
   },
   "sens": "darkvision",
@@ -3409,23 +3407,23 @@
   "capacites": {
    "Smoke Vision": {
     "nom": "Smoke Vision",
-    "texte": "Smoke doesn't hinder its sight: it ignores the concealment smoke grants."
+    "texte": "Smoke doesn't impair a flame drake's vision; they ignore concealment from smoke."
    },
    "Reactive Strike": {
     "nom": "Reactive Strike",
-    "texte": "Reaction, fangs only: when an enemy within its reach uses a manipulate or move action, makes a ranged attack, or leaves a square during a move action, it Strikes that enemy; a critical hit disrupts the manipulate action. This Strike doesn't count toward the multiple attack penalty."
+    "texte": "[reaction] Fangs only."
    },
    "Draconic Frenzy": {
     "nom": "Draconic Frenzy",
-    "texte": "2 actions. Two fangs Strikes and one tail Strike, in any order."
+    "texte": "[2 actions] The flame drake makes two fangs Strikes and one tail Strike in any order."
    },
    "Fireball Breath": {
     "nom": "Fireball Breath",
-    "texte": "2 actions. A ball of flame hurled up to 180 feet bursts in a 20-foot burst: 6d6 fire (basic Reflex DC 22). Recharge 1d6 rounds."
+    "texte": "[2 actions] (Fire, Primal) The flame drake expels a ball of flame to a range of 180 feet that explodes in a 20-foot burst. Creatures in the burst take 6d6 fire damage (DC 22 basic Reflex save). The flame drake can't use Fireball Breath again for 1d6 rounds."
    },
    "Speed Surge": {
     "nom": "Speed Surge",
-    "texte": "1 action, three times per day: two Strides or two Flies."
+    "texte": "[1 action] (Move) Frequency: three times per day; Effect: The flame drake Strides or Flies twice."
    }
   },
   "sens": "darkvision, scent (imprecise) 30 feet, smoke vision",
@@ -3458,19 +3456,19 @@
   "capacites": {
    "Easily Misled": {
     "nom": "Easily Misled",
-    "texte": "-4 circumstance penalty to its Perception DC against Deception."
+    "texte": "The forest troll gets a –4 circumstance penalty to their Perception DC against Deception checks."
    },
    "Furious Flailing": {
     "nom": "Furious Flailing",
-    "texte": "Reaction, when it takes fire or electricity damage: claw Strike against a random creature within its reach; if it is burning (persistent fire), it also attempts a DC 15 flat check to put it out."
+    "texte": "[reaction] Trigger: The forest troll takes electricity or fire damage; Effect: The troll makes a claw Strike against a random creature within its reach. If the troll has persistent fire damage, they attempt a DC 15 flat check to remove it."
    },
    "Chase Prey": {
     "nom": "Chase Prey",
-    "texte": "2 actions. It rushes on all fours: Stride, then two claw Strikes."
+    "texte": "[2 actions] The forest troll rushes forward on all fours, Striding and then making two claw Strikes."
    },
    "Rend": {
     "nom": "Rend",
-    "texte": "1 action, after two consecutive successful claw Strikes against the same enemy in the round: it automatically deals the claw damage to that enemy again."
+    "texte": "[1 action] claw. A Rend entry lists a Strike the monster has; Requirements: The monster hit the same enemy with two consecutive Strikes of the listed type in the same round; Effect: The monster automatically deals that Strike's damage again to the enemy."
    }
   },
   "sens": "darkvision",
@@ -3501,19 +3499,19 @@
   "capacites": {
    "Wind's Whispers": {
     "nom": "Wind's Whispers",
-    "texte": "When she speaks, she can choose a creature within 90 feet: only it hears her, above any other noise."
+    "texte": "(air, primal) When a harpy speaks, they can choose one creature within 90 feet. That creature can hear the harpy's words over any other sound, but no other creature hears the words at all."
    },
    "Stench": {
     "nom": "Stench",
-    "texte": "30-foot olfactory aura, Fortitude DC 21 on entering it or starting a turn in it. Failure: sickened 1; critical failure: also slowed 1 as long as the creature stays sickened. A success, or the end of the sickened condition, grants immunity to all stenches for 1 minute."
+    "texte": "(aura, olfactory) 30 feet, DC 21. (aura, olfactory) A creature entering the aura or starting its turn in the area must succeed at a Fortitude save or become sickened 1 (plus slowed 1 as long as it's sickened on a critical failure). A creature that succeeds at its save or recovers from being sickened is temporarily immune to all stench auras for 1 minute."
    },
    "Hungry Winds": {
     "nom": "Hungry Winds",
-    "texte": "2 actions. A target within 20 feet attempts a DC 21 Fortitude save; on a failure, the wind pulls it next to the harpy, which bites it at once. Lifted without being able to fly, it then falls back down."
+    "texte": "[2 actions] (Air, Concentrate, Primal) The harpy uses the wind to pull its prey closer. A target within 20 feet must succeed at a DC 21 Fortitude save or be pulled adjacent to the harpy, where they make a jaws Strike against the target. If the target was pulled off the ground and can't fly, it then falls as normal."
    },
    "Putrid Plague": {
     "nom": "Putrid Plague",
-    "texte": "Disease, Fortitude DC 19; its sickened and unconscious conditions don't decrease or end until it is cured. Stage 1: carrier with no ill effect (1d4 hours). Stage 2: sickened 1 (1 day). Stage 3: sickened 1 and slowed 1 (1 day). Stage 4: unconscious (1 day). Stage 5: death."
+    "texte": "(Disease) The sickened and unconscious conditions from putrid plague can't end or be reduced until the disease is cured; Saving Throw: DC 19 Fortitude; Stage 1: carrier with no ill effect (1d4 hours), Stage 2: sickened 1 (1 day), Stage 3: sickened 1 and slowed 1 (1 day), Stage 4: unconscious (1 day), Stage 5: dead"
    }
   },
   "sens": "darkvision",
@@ -3524,7 +3522,7 @@
   "frappes": {
    "jaws": {
     "nom": "jaws",
-    "degats": "2d8+4 piercing plus Putrid Plague",
+    "degats": "2d8+4 piercing plus putrid plague",
     "traits": [
      "Finesse"
     ]
@@ -3545,19 +3543,19 @@
   "capacites": {
    "Earthbound": {
     "nom": "Earthbound",
-    "texte": "When not touching the ground, it is slowed 1 and can't use reactions."
+    "texte": "When not touching solid ground, the living landslide is slowed 1 and can't use reactions."
    },
    "Crumble": {
     "nom": "Crumble",
-    "texte": "Reaction, when an enemy hurts it while it is on rock or earth: it sinks 10 feet into the ground without triggering reactions. Recharge 1d4 rounds."
+    "texte": "[reaction] Trigger: The living landslide takes damage from a hostile source while atop rock or earth Effect: The living landslide crumbles into the ground, Burrowing down 10 feet. This Burrowing does not trigger reactions. The living landslide can't Crumble again for 1d4 rounds."
    },
    "Earth Glide": {
     "nom": "Earth Glide",
-    "texte": "It burrows at full Speed through any earthen matter, rock included, leaving no tunnel or trace."
+    "texte": "The elemental can Burrow through any earthen matter, including rock. When it does so, the elemental moves at its full burrow Speed, leaving no tunnels or signs of its passing."
    },
    "Sliding Earth": {
     "nom": "Sliding Earth",
-    "texte": "2 actions. It Strides in a straight line up to double its Speed, then Trips a creature within its reach; if the creature falls prone, it takes 1d4 bludgeoning per 10 feet traveled."
+    "texte": "[2 actions] The living landslide Strides up to twice its normal Speed in a straight line, then attempts to Trip a creature in its reach. If a creature falls prone from this Trip, it takes 1d4 bludgeoning damage for every 10 feet the living landslide moved."
    }
   },
   "sens": "darkvision, tremorsense (imprecise) 60 feet",
@@ -3586,15 +3584,15 @@
   "capacites": {
    "Waterbound": {
     "nom": "Waterbound",
-    "texte": "When not touching water, it is slowed 1 and can't use reactions."
+    "texte": "When not touching water, the living waterfall is slowed 1 and can't use reactions."
    },
    "Vortex": {
     "nom": "Vortex",
-    "texte": "30-foot aura: water in the same body as it is difficult terrain for creatures swimming without the water trait."
+    "texte": "(aura, water) 30 feet. Water in the area that is in the same body of water as the living waterfall is difficult terrain for Swimming creatures that don't have the water trait."
    },
    "Drench": {
     "nom": "Drench",
-    "texte": "1 action. It puts out every nonmagical fire in a 5-foot emanation and attempts to counteract magical fires (+14)."
+    "texte": "[1 action] (Primal, Water) The elemental puts out all fires in a 5-foot emanation. It extinguishes all non-magical fires automatically and attempts to counteract magical fires (+14 counteract modifier)."
    }
   },
   "sens": "darkvision",
@@ -3623,19 +3621,19 @@
   "capacites": {
    "High Winds": {
     "nom": "High Winds",
-    "texte": "20-foot aura: the air in it is difficult terrain for creatures flying without the air trait."
+    "texte": "(air, aura) 20 feet. Air within the emanation is difficult terrain for Flying creatures that don't have the air trait."
    },
    "Disperse": {
     "nom": "Disperse",
-    "texte": "Reaction, when a hostile action hurts it: until the end of the turn, it can't be attacked or targeted, it occupies no space and its aura ends. At the end of the turn, it re-forms in an open square within 25 feet."
+    "texte": "[reaction] (air) Trigger: The living whirlwind takes damage from a hostile action; Effect: The living whirlwind disperses. Until the end of the current turn, it can't be attacked or targeted, doesn't take up space, and its high winds aura is suppressed. At the end of the turn, the living whirlwind reforms in any unoccupied space within 25 feet of where it dispersed, and its high winds are restored."
    },
    "Forceful Winds": {
     "nom": "Forceful Winds",
-    "texte": "2 actions. 60-foot line of wind: Fortitude DC 25, or pushed back 10 feet and knocked prone."
+    "texte": "[2 actions] (Air) The living whirlwind creates a 60-foot line of violent wind. Creatures in the area must succeed at a DC 25 Fortitude save or be pushed back 10 feet and knocked prone."
    },
    "Swiftness": {
     "nom": "Swiftness",
-    "texte": "Its movement doesn't trigger reactions."
+    "texte": "The living whirlwind's movement doesn't trigger reactions."
    }
   },
   "sens": "darkvision",
@@ -3665,15 +3663,15 @@
   "capacites": {
    "Smoke Vision": {
     "nom": "Smoke Vision",
-    "texte": "Smoke never makes anything concealed from its eyes."
+    "texte": "The living wildfire ignores the concealed condition from smoke."
    },
    "Explosion": {
     "nom": "Explosion",
-    "texte": "When it dies, it explodes: 3d6 fire to each creature in a 10-foot emanation (basic Reflex DC 19)."
+    "texte": "(fire) When the living wildfire dies, it explodes, dealing 3d6 fire damage to each creature in a 10-foot emanation (DC 19 basic Reflex save)."
    },
    "Spreading Flames": {
     "nom": "Spreading Flames",
-    "texte": "1 action, right after a Strike that dealt fire damage: each creature adjacent to the target takes 3d6 fire (basic Reflex DC 19)."
+    "texte": "[1 action] (Fire, Primal) Requirements: The living wildfire's last action was a Strike that dealt fire damage; Effect: The fire flares, dealing 3d6 fire damage to each creature adjacent to that target with a DC 19 basic Reflex save."
    }
   },
   "sens": "darkvision, smoke vision",
@@ -3712,27 +3710,27 @@
   "capacites": {
    "Site Bound": {
     "nom": "Site Bound",
-    "texte": "It can't stray more than 120 feet from the place where it was born; some are bound to a room or a building."
+    "texte": "A poltergeist is tied to a location and can't travel more than 120 feet from the place where it was created or formed. Some poltergeists are instead bound to a specific room, building, or similar area."
    },
    "Natural Invisibility": {
     "nom": "Natural Invisibility",
-    "texte": "It is invisible; it shows itself only when it uses Frighten."
+    "texte": "A poltergeist is naturally invisible. It becomes visible only when it uses Frighten."
    },
    "Rejuvenation": {
     "nom": "Rejuvenation",
-    "texte": "When destroyed, it re-forms intact in the same place after 2d4 days, unless what keeps it from resting is found and set right."
+    "texte": "(occult) When a poltergeist is destroyed, it reforms, fully healed, where it was destroyed after 2d4 days. A poltergeist can be permanently destroyed only if someone determines the reason for its existence and sets right whatever prevents the spirit from resting."
    },
    "Telekinetic Defense": {
     "nom": "Telekinetic Defense",
-    "texte": "Reaction, when a creature comes within 10 feet of it: telekinetic object Strike against that creature."
+    "texte": "[reaction] Trigger: A creature approaches within 10 feet of the poltergeist; Effect: The poltergeist makes a telekinetic object Strike against the triggering creature."
    },
    "Frighten": {
     "nom": "Frighten",
-    "texte": "1 action, mental, fear, incapacitation, if it is invisible. It appears as a gaunt specter: each creature within 30 feet attempts a DC 21 Will save, failure frightened 2, critical failure also fleeing for as long as it is frightened; a success grants immunity for 1 minute. It becomes invisible again at the start of its next turn."
+    "texte": "[1 action] (Concentrate, Emotion, Fear, Incapacitation, Mental) Requirements: The poltergeist must be invisible; Effect: The poltergeist becomes visible, appearing as a skeletal, ghostlike humanoid. Each creature within 30 feet must attempt a DC 21 Will save, becoming frightened 2 on a failure. On a critical failure, it's also fleeing for as long as it's frightened. On a success, the creature is temporarily immune for 1 minute. At the start of its next turn, the poltergeist becomes invisible again."
    },
    "Telekinetic Storm": {
     "nom": "Telekinetic Storm",
-    "texte": "2 actions. Either a telekinetic object Strike at -2 against each creature within 30 feet (counted as a single attack for the penalty), or a single Strike against one target for 3d12 damage, which still deals 1d12 on a failure (nothing on a critical failure)."
+    "texte": "[2 actions] (Concentrate, Occult) The poltergeist telekinetically throws numerous small objects, such as dozens of pieces of silverware or books, either spreading them out among multiple foes or directing them at one target. • When this effect is spread out among multiple foes, the poltergeist makes a telekinetic object Strike at a –2 penalty against each creature within 30 feet. These count as one attack for the poltergeist's multiple attack penalty, and the penalty doesn't increase until after all the attacks. • When this effect has only one target, the poltergeist makes a telekinetic object Strike against the target, and the damage increases to 3d12. It deals 1d12 damage on a failure, and no damage on a critical failure."
    }
   },
   "sens": "darkvision",
@@ -3755,7 +3753,7 @@
   "frappes": {
    "telekinetic object": {
     "nom": "telekinetic object",
-    "degats": "2d12 bludgeoning, piercing, or slashing (depending on the object)",
+    "degats": "2d12 bludgeoning, piercing, or slashing (depending on object)",
     "traits": [
      "Magical",
      "Occult",
@@ -3770,23 +3768,23 @@
   "capacites": {
    "Red Cap": {
     "nom": "Red Cap",
-    "texte": "Without its cap, it loses its fast healing and takes a -4 status penalty to damage. It makes a new one in 10 minutes, which only works once reddened by Blood Soak, and only for it."
+    "texte": "(primal) A redcap's woolen hat is dyed with the blood of their victims. If the redcap loses their cap, they no longer benefit from fast healing and take a –4 status penalty to their damage rolls. They can create a new cap in 10 minutes, but that cap doesn't grant them powers until the redcap has turned it red with Blood Soak. A cap has no benefit for creatures other than the redcap who made it."
    },
    "Divine Revulsion": {
     "nom": "Divine Revulsion",
-    "texte": "If it sees a religious symbol brandished, or a divine spell cast by someone wearing one, it attempts a DC 19 Will save and is then immune for 10 minutes. Critical success: nothing. Success: frightened 2. Failure: fleeing for 1 round and frightened 4."
+    "texte": "(emotion, fear, mental) If a redcap sees a creature brandish a religious symbol of a deity (which requires an Interact action by that creature) or cast a divine spell while wearing a religious symbol, the redcap must attempt a DC 19 Will save. They then become temporarily immune to all brandished religious symbols for 10 minutes. Critical Success: The redcap is unaffected. Success: The redcap is frightened 2. Failure: The redcap gains the fleeing condition for 1 round and is frightened 4."
    },
    "Blood Soak": {
     "nom": "Blood Soak",
-    "texte": "1 action. It dips its cap in the blood of an enemy dead for less than a minute that it helped kill: +4 status bonus to damage for 1 minute."
+    "texte": "[1 action] (Manipulate) The redcap dips their cap in the blood of a slain foe. The foe must have died in the last minute, and the redcap must have helped kill it. The redcap gains a +4 status bonus to damage rolls for 1 minute."
    },
    "Deadly Cleave": {
     "nom": "Deadly Cleave",
-    "texte": "Reaction, when its halberd drops someone to 0 HP: another halberd Strike against a different creature, at the same multiple attack penalty (which then counts normally)."
+    "texte": "[reaction] Trigger: The redcap reduces a creature to 0 Hit Points with a halberd Strike; Effect: The redcap makes another halberd Strike against a different creature, using the same multiple attack penalty as the halberd Strike that triggered this reaction. This counts toward their multiple attack penalty as normal."
    },
    "Stomp": {
     "nom": "Stomp",
-    "texte": "1 action. It Strides up to half its Speed with a boot Strike along the way; against a prone creature, the boot also deals 2d6 persistent bleed damage."
+    "texte": "[1 action] The redcap Strides up to half their Speed and makes a boot Strike at any point during that movement. If the boot Strike hits a prone creature, it deals an extra 2d6 persistent bleed damage."
    }
   },
   "sens": "low-light vision",
@@ -3800,7 +3798,7 @@
     "degats": "1d10+10 slashing",
     "traits": [
      "reach 10 feet",
-     "Versatile S"
+     "versatile S"
     ]
    },
    "iron boot": {
@@ -3808,7 +3806,7 @@
     "degats": "1d6+8 piercing",
     "traits": [
      "Agile",
-     "Versatile B"
+     "versatile B"
     ]
    }
   }
@@ -3819,11 +3817,11 @@
   "capacites": {
    "Mauler": {
     "nom": "Mauler",
-    "texte": "+4 circumstance bonus to damage against a foe it has grabbed."
+    "texte": "The bear gains a +4 circumstance bonus to damage rolls against creatures it has grabbed."
    },
    "Rush": {
     "nom": "Rush",
-    "texte": "2 actions. It Strides with a +10-foot circumstance bonus to its Speed, then Strikes at the end."
+    "texte": "[2 actions] The cave bear Strides and makes a Strike at the end of that movement. During the Stride, it gains a +10-foot circumstance bonus to its Speed."
    }
   },
   "sens": "low-light vision, scent (imprecise) 30 feet",
@@ -3849,15 +3847,15 @@
   "capacites": {
    "General's Cry": {
     "nom": "General's Cry",
-    "texte": "When he rolls initiative and sees an enemy, he attempts as a free action to Demoralize an enemy within 60 feet; on a success, each ally can, on its first action of the combat, Stride up to double its Speed for a single action."
+    "texte": "When a hobgoblin general rolls initiative, as long as they can perceive at least one foe, they can yell a mighty battle cry. The hobgoblin general attempts an Intimidation check to Demoralize a single foe within 60 feet as a free action. If successful, any ally can, as its first action on its first turn of the combat, Stride up to double its speed as a single action."
    },
    "Formation": {
     "nom": "Formation",
-    "texte": "Adjacent to at least two allies, he gains a +1 circumstance bonus to AC and saving throws, +2 on Reflex saves against area effects."
+    "texte": "When they're adjacent to at least two other allies, the hobgoblin general gains a +1 circumstance bonus to AC and saving throws. This bonus increases to +2 to Reflex saves against area effects."
    },
    "Polearm Critical Specialization": {
     "nom": "Polearm Critical Specialization",
-    "texte": "On a critical hit, he moves the target 5 feet in a direction of his choice."
+    "texte": "On a critical hit, the target of the critical hit is moved 5 feet in a direction of the hobgoblin general's choice."
    }
   },
   "sens": "darkvision",
@@ -3870,7 +3868,7 @@
     "nom": "+1 glaive",
     "degats": "1d8+10 slashing",
     "traits": [
-     "Deadly d8",
+     "deadly d8",
      "Forceful",
      "Reach"
     ]
@@ -3880,7 +3878,7 @@
     "degats": "1d6+8 piercing",
     "traits": [
      "Brutal",
-     "Deadly d10",
+     "deadly d10",
      "Propulsive",
      "range increment 60 feet",
      "reload 0"
@@ -3894,27 +3892,27 @@
   "capacites": {
    "Head Regrowth": {
     "nom": "Head Regrowth",
-    "texte": "Five heads of 15 HP each: targeting a head and dealing its HP severs it; damaged without being severed, it returns to full at the end of the turn. Acid or fire on the stump cauterizes it (an area of that type cauterizes them all); with five stumps cauterized, the hydra dies."
+    "texte": "A hydra ordinarily has five heads. A creature can attempt to sever one of the hydra's heads by specifically targeting it and dealing damage equal to the head's Hit Points. A head that is not completely severed returns to full Hit Points at the end of any creature's turn. A hydra can regrow a severed head using hydra regeneration. A creature can prevent this regrowth by dealing acid or fire damage to the stump, cauterizing it. Single-target acid or fire effects need to be targeted at a specific stump, but effects that deal splash damage or affect areas covering the hydra's whole space cauterize all stumps if they deal acid or fire damage. If the attack that severs a head deals any acid or fire damage, the stump is cauterized instantly. If all five heads are cauterized, the hydra dies."
    },
    "Hydra Regeneration": {
     "nom": "Hydra Regeneration",
-    "texte": "Regeneration equal to 3 × its number of heads. After regenerating, if it has an uncauterized stump left, Fortitude DC 25: success, one stump grows two heads; critical success, two stumps grow two each. Never more than 10 heads."
+    "texte": "The hydra has regeneration equal to 3 × the number of heads it has. If a hydra's body is missing any heads and the remaining stumps have not been cauterized, the hydra attempts a DC 25 Fortitude save after it regains Hit Points from regeneration. On a success, one uncauterized stump regrows two heads; on a critical success, two uncauterized stumps regrow into two heads each. The hydra can never grow more than double the number of heads it ordinarily has. The hydra's regeneration only fully deactivates if all its heads are severed and all stumps are cauterized, at which point it dies."
    },
    "Reactive Heads": {
     "nom": "Reactive Heads",
-    "texte": "One extra reaction per round for each head beyond the first, only for Reactive Strikes, a different head each time and only one per triggering action. Each severed head removes one of these reactions."
+    "texte": "A hydra gains an extra reaction per round for each of its heads beyond the first, which it can use only to make Reactive Strikes. It can't use more than 1 reaction on the same triggering action, even if a creature leaves several squares within its reach, and the hydra must use a different head for each Reactive Strike it makes. Whenever one of the hydra's heads is severed, the hydra loses 1 of its extra reactions per round."
    },
    "Reactive Strike": {
     "nom": "Reactive Strike",
-    "texte": "Reaction, when an enemy within its reach uses a manipulate or move action, makes a ranged attack, or leaves a square during a move action: fangs Strike against it; a critical hit disrupts the manipulate action. This Strike doesn't count toward the multiple attack penalty."
+    "texte": "[reaction] (see reactive heads). Trigger: A creature within your reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using. You lash out at a foe that leaves an opening. Make a melee Strike against the triggering creature. If your attack is a critical hit and the trigger was a manipulate action, you disrupt that action. This Strike doesn't count toward your multiple attack penalty, and your multiple attack penalty doesn't apply to this Strike."
    },
    "Focused Assault": {
     "nom": "Focused Assault",
-    "texte": "2 actions. One fangs Strike against a target: on a hit, +1d6 per head beyond the first; on a miss (except a critical failure), the target still takes the damage of one bite. Counts as many attacks as it has heads for the penalty."
+    "texte": "[2 actions] The hydra attacks a single target with its heads, overwhelming its foe with multiple attacks and leaving almost nowhere to dodge. The hydra Strikes with its fangs. On a successful attack, the hydra deals damage from its fangs Strike to the target, plus an additional 1d6 damage for every head it has beyond the first. On a failure (but not a critical failure), the hydra deals the damage from one fangs Strike to the target creature. This Strike counts as a number of attacks equal to the number of heads the hydra has toward the hydra's multiple attack penalty."
    },
    "Storm of Jaws": {
     "nom": "Storm of Jaws",
-    "texte": "2 actions. As many Strikes as it has heads, each against a different target; the multiple attack penalty increases only after all of them."
+    "texte": "[2 actions] The hydra makes a number of Strikes up to its number of heads, each against a different target. These attacks count toward the hydra's multiple attack penalty, but the multiple attack penalty doesn't increase until after the hydra makes all its attacks."
    }
   },
   "sens": "low-light vision, scent (imprecise) 30 feet",
@@ -3938,7 +3936,7 @@
   "capacites": {
    "Lamia's Caress": {
     "nom": "Lamia's Caress",
-    "texte": "2 actions, curse, mental. She touches a creature: DC 23 Will save, or stupefied 1; each new failure raises it by 1 (stupefied 4 at most). The value drops by 1 every 24 hours."
+    "texte": "[2 actions] (Curse, Mental, Occult) The lamia touches a creature, who must succeed at a DC 23 Will save or become stupefied 1. If the target fails additional saves against this ability, the condition value increases by 1 (to a maximum of stupefied 4). This condition value decreases by 1 every 24 hours."
    }
   },
   "sens": "darkvision",
@@ -3961,7 +3959,7 @@
     "nom": "+1 spear",
     "degats": "1d6+10 piercing",
     "traits": [
-     "Thrown 10 feet (when thrown, +14)"
+     "thrown 10 feet"
     ]
    },
    "tail": {
@@ -3975,7 +3973,7 @@
     "nom": "javelin",
     "degats": "1d6+10 piercing",
     "traits": [
-     "Thrown 30 feet"
+     "thrown 30 feet"
     ]
    }
   }
@@ -3986,7 +3984,7 @@
   "capacites": {
    "Spike Volley": {
     "nom": "Spike Volley",
-    "texte": "1 action. Two spikes: either one Strike against each of two creatures no more than 20 feet apart (a single attack for the penalty), or a single Strike against one creature which, on a hit, is pinned immobilized until it Forces the spike out or Escapes (DC 23). At most 12 spikes per 24 hours."
+    "texte": "[1 action] The manticore flings up to two spikes from its tail, targeting either two different creatures or a single creature. If the manticore targets two different creatures, these creatures must be within 20 feet of one another, and the manticore makes a separate Strike against each; this counts as only one Strike for the manticore's multiple attack penalty, and the penalty doesn't increase until after both attacks. If the manticore flings both spikes at the same creature, it makes a single Strike. If the attack hits, it deals the damage of a single spike, but the target is pinned in place, rendering it immobilized. A creature can get free if it Forces Open the spike or Escapes; either option is DC 23. A manticore can hurl no more than 12 spikes in 24 hours."
    }
   },
   "sens": "darkvision, scent (imprecise) 30 feet",
@@ -4016,7 +4014,7 @@
    },
    "stinger": {
     "nom": "stinger (variant)",
-    "degats": "1d8+8 piercing plus manticore venom (Fortitude DC 22; 1d10 poison and enfeebled 1, then 2d10 and enfeebled 1, then 2d10 and enfeebled 2)",
+    "degats": "1d8+8 piercing plus manticore venom",
     "traits": [
      "reach 10 feet"
     ]
@@ -4029,15 +4027,15 @@
   "capacites": {
    "Alchemical Weakness": {
     "nom": "Alchemical Weakness",
-    "texte": "Its weakness 5 applies to damage from alchemical items, and it also takes 5 damage whenever a harmless alchemical item splashes it or an alchemical poison reaches it, even if it ignores the other effects."
+    "texte": "The guardian's weakness to alchemical items not only applies to damage from alchemical items, but the guardian also takes 5 damage when splashed with non-damaging alchemical items or dosed with alchemical poisons, even if they're immune to their other effects."
    },
    "Blighted Consumption": {
     "nom": "Blighted Consumption",
-    "texte": "Reaction, when a creature within 30 feet eats or drinks (potion or elixir included): Fortitude DC 24, or sickened 2 once done; it can't reduce this condition while within 30 feet of a mummy."
+    "texte": "[reaction] (curse, divine, poison) Trigger: A creature within 30 feet eats or drinks (including an alchemical item or potion); Effect: The food or drink burns like the caustic substances fed to the mummy before its death. If the creature fails a DC 24 Fortitude save, they become sickened 2 after they finish the consumption and can't reduce their sickened condition while within 30 feet of any mummy."
    },
    "Choking Pain": {
     "nom": "Choking Pain",
-    "texte": "1 action, right after a successful fist Strike: the target relives its agony, 3d8 void damage (basic Will DC 24); on a critical failure, it can't speak (or cast spells) for 1 round."
+    "texte": "[1 action] (Divine, Illusion, Mental, Void) Requirements: The mummy's last action was a successful fist Strike; Effect: The mummy shares the pain of its dying moments with the target of that Strike. That creature takes 3d8 void damage with a DC 24 basic Will save. If the creature critically fails the saving throw, it can't speak for 1 round, including to Cast a Spell."
    }
   },
   "sens": "darkvision",
@@ -4069,23 +4067,23 @@
   "capacites": {
    "Sense Murderer": {
     "nom": "Sense Murderer",
-    "texte": "It knows the direction of its murderer (on the same plane), but not the distance."
+    "texte": "(occult, scrying) A revenant knows the direction of their murderer (as long as both are on the same plane), but not the distance."
    },
    "Self-Loathing": {
     "nom": "Self-Loathing",
-    "texte": "If it sees its reflection or a cherished object from its life, Will DC 25. Critical success: never affected by that thing again. Success: slowed 1 for 1 round. Failure: fascinated and bent on destroying it until the end of its next turn. Critical failure: immobilized as long as it sees it, until it is attacked or sees its murderer."
+    "texte": "(emotion, mental, visual) If a revenant sees their own reflection or any object that was important to them in life, they must attempt a DC 25 Will save. Critical Success: The revenant is unaffected and can no longer be affected by that reflection or object in this way. Success: The revenant is distracted by self-loathing and becomes slowed 1 for 1 round. Failure: The revenant becomes fascinated by the source that triggered their self-loathing and does everything they can to destroy it until the end of the revenant's next turn. Critical Failure: The revenant becomes immobilized as long as the source of their self-loathing is apparent, until they're attacked, or until they see their murderer."
    },
    "Undying Vendetta": {
     "nom": "Undying Vendetta",
-    "texte": "If its murderer dies (truly), it is destroyed at once. If it no longer senses them, DC 11 flat check every 24 hours or it falls immobilized and prone until it senses them again. +2 status bonus to checks and DCs against it."
+    "texte": "(emotion, occult) If the revenant's murderer dies, the revenant is immediately destroyed. A revenant that can't sense their murderer must attempt a DC 11 flat check once every 24 hours to avoid becoming immobilized and prone; they immediately rise again once they can sense their murderer. A murderer who becomes undead does not trigger the revenant's destruction until the murderer is finally destroyed. The revenant gains a +2 status bonus to checks and DCs against their murderer."
    },
    "Baleful Shriek": {
     "nom": "Baleful Shriek",
-    "texte": "2 actions, mental, fear, incapacitation. 60-foot burst, Will DC 23; all are then immune for 1 hour. Success: frightened 2. Failure: frightened 2 and paralyzed for 1 round. Critical failure: frightened 3 and paralyzed for 1d4 rounds. Its murderer never improves their result. Recharge 1d4 rounds."
+    "texte": "[2 actions] (Auditory, Emotion, Fear, Incapacitation, Mental) The revenant wails horribly. Each creature within a 60-foot burst must attempt a DC 23 Will save. Regardless of the outcome of their saving throw affected creatures are then immune to Baleful Shriek for 1 hour. The revenant's murderer never improves their degree of success due to this ability's incapacitation trait. The revenant can't use Baleful Shriek again for 1d4 rounds. Critical Success: The creature is unaffected. Success: The creature is frightened 2. Failure: The creature is frightened 2 and paralyzed for 1 round. Critical Failure: The creature is frightened 3 and paralyzed for 1d4 rounds."
    },
    "Constrict": {
     "nom": "Constrict",
-    "texte": "1 action. Each foe it has grabbed or restrained takes 2d6+5 bludgeoning (basic Fortitude DC 24)."
+    "texte": "[1 action] 2d6+5 bludgeoning, DC 24. The monster deals the listed amount of damage to any number of creatures grabbed or restrained by it. Each of those creatures can attempt a basic Fortitude save with the listed DC."
    }
   },
   "sens": "darkvision, sense murderer",
@@ -4117,35 +4115,35 @@
   "capacites": {
    "Children of the Night": {
     "nom": "Children of the Night",
-    "texte": "His presence draws the beasts of the night (rat or bat swarms, wolves...) which serve him; he gives them orders telepathically within 100 feet, though they can't answer."
+    "texte": "(divine, mental). (divine, mental) The vampire's presence brings forth creatures of the night to do the master's bidding. These typically include rat swarms, bat swarms, and wolves but can include other creatures. The vampire can give telepathic orders to these creatures as long as they're within 100 feet, but they can't communicate back."
    },
    "Vampire Vulnerabilities": {
     "nom": "Vampire Vulnerabilities",
-    "texte": "At 0 HP it falls unconscious instead of being destroyed; 1 hour in its coffin restores 1 HP. Restrictions: it doesn't cross running water of its own will (unless hidden in its coffin) nor the threshold of a home without being invited. Revulsion: it won't come within 10 feet of garlic or a brandished holy symbol (an Interact action, lasting 1 round); if it ends up there against its will, it is fleeing until it gets away; after 1 round of exposure, a concentrate action and a DC 25 Will save free it for 1d6 rounds (1 hour on a critical success). Stake: 3 actions on the unconscious vampire; it stays at 0 HP while the stake is in place, and cutting off its head then anointing it with holy water destroys it. Sunlight: slowed 1, +1 at the end of each turn in sunlight, destroyed if it has no actions left; it casts no shadow and has no reflection."
+    "texte": "All vampires possess the following vulnerabilities. • Compulsions: Vampires are creatures with strange and unknowable compulsions. A typical vampire can't voluntarily cross running water unless they're transported while they hide within their coffin, nor can they enter a private dwelling unless invited in by someone with the authority to do so. At your discretion, vampires might have different compulsions—a pirate vampire might not be able to set foot on solid ground without being invited, for example. The vampire can still be forced to do these things and might be able to overcome their compulsion just as they do their revulsion (see below). • Revulsion: A vampire can't voluntarily come within 10 feet of brandished garlic or a brandished religious symbol of a deity with a holy sanctification option. To brandish garlic or a religious symbol, a creature must Interact to do so, and it remains brandished for 1 round (similar to Raising a Shield). If the vampire involuntarily comes within 10 feet of an object of their revulsion, they gain the fleeing condition, running from the object of their revulsion until they end an action beyond 10 feet. After 1 round of being exposed to the subject of their revulsion, a vampire can attempt a DC 25 Will save as a single action, which has the concentrate trait. On a success, they overcome their revulsions for 1d6 rounds (or 1 hour on a critical success). • Stake: A wooden stake driven through a vampire's heart drops the vampire to 0 HP and prevents them from healing above 0 HP, even in their coffin. Staking a vampire requires 3 actions and works only if the vampire is unconscious. If the stake is removed, the vampire can heal above 0 HP again, and if they're in their coffin, the 1-hour rest period begins once the stake is removed. If the vampire's head is severed and anointed with holy water while the stake is in place, the vampire is destroyed. • Sunlight: If exposed to direct sunlight, a vampire immediately becomes slowed 1. The slowed value increases by 1 each time the vampire ends their turn in sunlight, and the condition ends when they're no longer in sunlight. If the vampire loses all their actions in this way, they're destroyed. Due to their supernatural aversion to light, vampires don't cast shadows or show a reflection in mirrors. Climb Speed: Vampires gain a climb Speed equal to their land Speed."
    },
    "Mist Escape": {
     "nom": "Mist Escape",
-    "texte": "Free action, when he drops to 0 HP: he turns into mist and can move toward his coffin despite being at 0 HP, taking no more damage. He takes physical form again, unconscious, on reaching his coffin or after 2 hours."
+    "texte": "[free action] Trigger: The vampire is reduced to 0 HP; Effect: The vampire uses Turn to Mist. They can take move actions to move toward their coffin even though they're at 0 HP. While at 0 HP in this form, the vampire is unaffected by further damage. They automatically return to their corporeal form, unconscious, if they reach their coffin or after 2 hours, whichever comes first."
    },
    "Change Shape": {
     "nom": "Change Shape",
-    "texte": "1 action. He becomes a giant bat (or returns to his form): echolocation 40 feet, Speed 20 feet, fly 30 feet, fangs +15 for 1d8+9 piercing."
+    "texte": "[1 action] (Concentrate, Divine, Polymorph) Giant bat with fangs +15 for 1d8+9 piercing (page 358)."
    },
    "Create Servitor": {
     "nom": "Create Servitor",
-    "texte": "Downtime activity: a creature that died after being dropped to 0 HP by Drink Blood becomes a vampire servitor if he gives it some of his blood and buries it for 3 nights. The servitor obeys him; if he controls too many, or if the servitor is of higher level, it can break free with a Will save against his Will DC."
+    "texte": "(Divine, Downtime). (divine, downtime) If a creature dies after being reduced to 0 HP by Drink Blood, the vampire can turn this victim into a vampire servitor by donating some of their own blood to the victim and burying the victim in earth for 3 nights. A vampiric servitor is compelled to obey its creator, but if a vampire controls too many vampiric servitors at once (as determined by the GM), or if the servitor is a higher level than the vampire that created it, strong-willed servitors can free themselves by succeeding at a Will saving throw against the vampire's Will DC."
    },
    "Dominate": {
     "nom": "Dominate",
-    "texte": "2 actions, at will, incapacitation. He stares into the eyes of a creature within 30 feet: Will DC 22. Critical success: nothing. Success: stunned 1. Failure: controlled, with a new save at the end of each of its turns to break free. Critical failure: controlled, new save only against an order contrary to its nature. The hold lasts until his next daily preparations and only the vampire's true destruction breaks it; a success grants immunity for 24 hours."
+    "texte": "[2 actions] (Divine, Incapacitation, Mental, Visual) DC 22. The vampire can cast dominate at will as a divine innate spell. Casting it requires staring into the target's eyes, giving the spell the visual trait. The save DC uses the high spell DC of the vampire's level, and a creature that succeeds is temporarily immune to that vampire's Dominate for 24 hours. Fully destroying the vampire ends the domination, but merely reducing the vampire to 0 HP is insufficient to break the spell."
    },
    "Drink Blood": {
     "nom": "Drink Blood",
-    "texte": "1 action, if a grabbed, paralyzed, restrained, unconscious or willing creature is within his reach (Athletics check against its Fortitude DC if it is only grabbed, automatic otherwise). The victim becomes drained 2 and he regains 10 HP, the excess as temporary HP. On an already drained victim, he regains nothing but drained increases by 1 (death at drained 5); drained drops by 1 per week."
+    "texte": "[1 action] (Divine) When Drinking Blood, the vampire count regains 10 HP."
    },
    "Turn to Mist": {
     "nom": "Turn to Mist",
-    "texte": "1 action. He becomes a cloud of vapor, or returns to his form, for as long as he likes: resistance 8 to physical damage, immune to precision, fly 10 feet, slips through cracks. He can't attack, manipulate or cast spells, and loses his armor bonuses and his fast healing."
+    "texte": "[1 action] (Air, Concentrate, Divine, Polymorph). The vampire turns into a cloud of vapor, as the vapor form spell, or back to their normal form. The vampire loses fast healing while turned to mist. The vampire can remain in this form indefinitely."
    }
   },
   "sens": "darkvision",
@@ -4166,8 +4164,8 @@
     "nom": "+1 rapier",
     "degats": "1d6+11 piercing",
     "traits": [
-     "Deadly d8",
-     "Disarm (+1)"
+     "deadly d8",
+     "disarm +1"
     ]
    },
    "claw": {
@@ -4185,19 +4183,19 @@
   "capacites": {
    "Glow": {
     "nom": "Glow",
-    "texte": "20-foot aura: naturally invisible, it shines with a bright colored light that makes it visible."
+    "texte": "(aura, light) 20 feet. A will-o'-wisp is itself naturally invisible, but glows with a colored light, casting bright light in the aura and making it visible."
    },
    "Magic Immunity": {
     "nom": "Magic Immunity",
-    "texte": "Immune to all spells except Force Barrage, Quandary and Revealing Light."
+    "texte": "A will-o'-wisp is immune to all spells except force barrage, quandary, and revealing light."
    },
    "Feed on Fear": {
     "nom": "Feed on Fear",
-    "texte": "1 action, once per round, if an enemy within 15 feet is under a fear effect or dying: it regains 2d4 HP and, if it was dark, lights up again."
+    "texte": "[1 action] (Concentrate) Frequency: once per round; Requirements: An enemy within 15 feet is under a fear effect or dying; Effect: The will-o'-wisp feeds on the creature's terror. It regains 2d4 Hit Points, and if it has Gone Dark, its glow reignites."
    },
    "Go Dark": {
     "nom": "Go Dark",
-    "texte": "1 action. It puts out its glow and becomes invisible (same action to light it again). If it strikes this way, the arc gives away its position: it is only hidden until it moves."
+    "texte": "[1 action] (Concentrate) The will-o'-wisp extinguishes its glow, becoming invisible. It can end this effect with another use of this action. If it uses its shock attack while invisible, the arc of electricity lets any observer determine its location, making the will-o'-wisp only hidden to all observers until it moves."
    }
   },
   "sens": "darkvision",
@@ -4225,19 +4223,19 @@
   "capacites": {
    "Sunlight Powerlessness": {
     "nom": "Sunlight Powerlessness",
-    "texte": "In direct sunlight, it is blinded and slowed 2."
+    "texte": "While in sunlight, a wraith is blinded and slowed 2."
    },
    "Grip of Fear": {
     "nom": "Grip of Fear",
-    "texte": "2 actions, mental, fear, nonlethal. It squeezes the heart of an adjacent creature: 6d6 mental (basic Will DC 24); on a critical failure, paralyzed until the start of its next turn."
+    "texte": "[2 actions] (Emotion, Fear, Mental, Nonlethal) The wraith reaches into an adjacent creature's chest, gripping their heart. The target takes 6d6 mental damage with a DC 24 basic Will save. On a critical failure, the creature is also paralyzed until the start of the wraith's next turn."
    },
    "Robes of Welcome": {
     "nom": "Robes of Welcome",
-    "texte": "1 action, once per round. It wraps an adjacent living creature in its robe and exposes it to Void's Embrace; it can curse only one creature at a time."
+    "texte": "[1 action] (Divine, Void) Frequency: once per round; Effect: The wraith wraps its robes around an adjacent living creature, exposing it to void's embrace. If any creature is cursed by the wraith's void's embrace, the wraith can't impose void's embrace on another creature."
    },
    "Void's Embrace": {
     "nom": "Void's Embrace",
-    "texte": "Curse, Will DC 24; a success in direct sunlight ends it, and the victim ignores this wraith's resistance. Stage 1: dazzled in any light (1 hour). Stage 2: lifesense 30 feet but blinded in any light (1 hour). Stage 3: the same, and healed by void (1 hour). Stage 4: unconscious with no way to wake (1 day). Stage 5: dead, it becomes a wraith."
+    "texte": "(Curse, Death, Divine, Void) If the victim succeeds at a saving throw against this curse while in sunlight, the curse ends. While you have this curse, you bypass the resistance of the wraith that cursed you; Saving Throw: DC 24 Will; Stage 1: the victim is dazzled in any light (1 hour); Stage 2: the victim gains lifesense 30 feet but is blinded in any light (1 hour); Stage 3: as stage 2, but the creature also has void healing (1 hour); Stage 4: the victim becomes unconscious and can't awaken (1 day); Stage 5: the creature dies and becomes a wraith, its body crumbling to ash"
    }
   },
   "sens": "darkvision, lifesense 60 feet",
@@ -4273,23 +4271,23 @@
   "capacites": {
    "Reactive Strike": {
     "nom": "Reactive Strike",
-    "texte": "Reaction, when an enemy within its reach uses a manipulate or move action, makes a ranged attack, or leaves a square during a move action: melee Strike against it; a critical hit disrupts the manipulate action. This Strike doesn't count toward the multiple attack penalty."
+    "texte": "[reaction] Trigger: A creature within your reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using. You lash out at a foe that leaves an opening. Make a melee Strike against the triggering creature. If your attack is a critical hit and the trigger was a manipulate action, you disrupt that action. This Strike doesn't count toward your multiple attack penalty, and your multiple attack penalty doesn't apply to this Strike."
    },
    "Savage": {
     "nom": "Savage",
-    "texte": "Reaction, when a creature it has grabbed or restrained critically fails an attempt to Escape: stinger Strike against it."
+    "texte": "[reaction] Trigger: A creature grabbed or restrained by the wyvern critically fails a skill check to Escape; Effect: The wyvern makes a stinger Strike against the triggering creature."
    },
    "Powerful Dive": {
     "nom": "Powerful Dive",
-    "texte": "2 actions. It Flies up to its fly Speed, moving at least 20 feet and descending at least 10 feet; if it ends within reach of an enemy its size or smaller, talon Strike. On a hit: as a free action, it automatically Grabs the enemy or knocks it prone."
+    "texte": "[2 actions] (Move) The wyvern Flies up to their fly Speed and must both move forward at least 20 feet and descend at least 10 feet. If they end the movement within melee reach of at least one enemy their size or smaller, they can make a claw Strike against that enemy. If the claw hits, as a free action, the wyvern can either automatically Grab the target or knock it prone."
    },
    "Punishing Momentum": {
     "nom": "Punishing Momentum",
-    "texte": "1 action, if it grabbed someone with a Powerful Dive this turn: either it Flies at half speed carrying them and drops them at the end, or it Strikes them with its stinger at a +2 circumstance bonus."
+    "texte": "[1 action] Requirements: The wyvern grabbed a creature this turn using Powerful Dive; Effect: The wyvern can Fly at half Speed while holding the creature in their claws, carrying that creature along with them and dropping it at the end of their movement. Alternatively, the wyvern can Strike the creature with their stinger with a +2 circumstance bonus."
    },
    "Wyvern Venom": {
     "nom": "Wyvern Venom",
-    "texte": "Poison, Fortitude DC 22, maximum duration 6 rounds. Stage 1: 2d6 poison (1 round). Stage 2: 3d6 poison (1 round). Stage 3: 4d6 poison (1 round)."
+    "texte": "(Poison) Saving Throw: DC 22 Fortitude; Maximum Duration: 6 rounds; Stage 1: 2d6 poison damage (1 round); Stage 2: 3d6 poison damage (1 round); Stage 3: 4d6 poison damage (1 round)"
    }
   },
   "sens": "darkvision, scent (imprecise) 30 feet",
@@ -4313,7 +4311,7 @@
    },
    "stinger": {
     "nom": "stinger",
-    "degats": "2d6+5 piercing plus Wyvern Venom",
+    "degats": "2d6+5 piercing plus wyvern venom",
     "traits": [
      "Agile",
      "reach 10 feet"
@@ -4327,15 +4325,15 @@
   "capacites": {
    "Slow": {
     "nom": "Slow",
-    "texte": "It is permanently slowed 1 and can't use reactions."
+    "texte": "A zombie is permanently slowed 1 and can't use reactions."
    },
    "Corpse Throwing": {
     "nom": "Corpse Throwing",
-    "texte": "It hurls Medium or smaller corpses, or zombies of that size; a thrown zombie takes the same damage as its target and falls prone if it survives."
+    "texte": "A zombie hulk can throw Medium or smaller corpses at foes. They can also throw Medium or smaller zombies for this purpose, who take just as much damage as the target they hit. A zombie that survives being thrown falls prone."
    },
    "Wide Swing": {
     "nom": "Wide Swing",
-    "texte": "1 action. Two hunk of meat Strikes against two different targets within its reach."
+    "texte": "[1 action] The zombie hulk makes two hunk of meat Strikes against different targets within its reach."
    }
   },
   "sens": "darkvision",
@@ -4373,11 +4371,11 @@
   "capacites": {
    "Grabbing Trunk": {
     "nom": "Grabbing Trunk",
-    "texte": "A Medium or smaller creature hit by the trunk is grabbed; if the elephant moves, it can carry the creature along."
+    "texte": "A Medium or smaller creature hit by the elephant's trunk is grabbed. If the elephant moves, it can bring the grabbed creature along with it."
    },
    "Trample": {
     "nom": "Trample",
-    "texte": "3 actions. It Strides up to double its Speed moving through Large or smaller creatures, once each; each takes the foot damage (basic Reflex DC 24: nothing on a critical success, half on a success, double on a critical failure)."
+    "texte": "[3 actions] Large or smaller, foot, DC 24. The monster Strides up to double its Speed and can move through the spaces of creatures of the listed size, Trampling each creature whose space it enters. The monster can attempt to Trample the same creature only once in a single use of Trample. The monster deals the damage of the listed Strike, but trampled creatures can attempt a basic Reflex save at the listed DC (no damage on a critical success, half damage on a success, double damage on a critical failure)."
    }
   },
   "sens": "low-light vision, scent (imprecise) 30 feet",
@@ -4392,7 +4390,7 @@
    },
    "trunk": {
     "nom": "trunk",
-    "degats": "Grabbing Trunk",
+    "degats": "grabbing trunk",
     "traits": [
      "reach 15 feet"
     ]
@@ -4412,27 +4410,27 @@
   "capacites": {
    "Snow Vision": {
     "nom": "Snow Vision",
-    "texte": "Snow doesn't hinder its sight: it ignores the concealment snow grants."
+    "texte": "Snow doesn't impair a frost drake's vision; they ignore concealment from snowfall."
    },
    "Retaliatory Strike": {
     "nom": "Retaliatory Strike",
-    "texte": "Reaction, when a creature within reach of its tail hurts it with a Strike: tail Strike against it, +1d6 damage on a hit."
+    "texte": "[reaction] Trigger: A creature within reach of the frost drake's tail successfully damages the frost drake with a Strike; Effect: The frost drake attempts to Strike with their tail. If the Strike hits, it deals an additional 1d6 damage."
    },
    "Draconic Frenzy": {
     "nom": "Draconic Frenzy",
-    "texte": "2 actions. Two fangs Strikes and one tail Strike, in any order."
+    "texte": "[2 actions] The frost drake makes two fangs Strikes and one tail Strike in any order."
    },
    "Freezing Mist Breath": {
     "nom": "Freezing Mist Breath",
-    "texte": "2 actions. A ball hurled up to 60 feet bursts in a 20-foot cloud: 8d6 cold (basic Reflex DC 25). Recharge 1d6 rounds, during which the area, covered in ice, is difficult terrain."
+    "texte": "[2 actions] (Cold, Primal) The frost drake spits a ball of liquid up to 60 feet that explodes into a 20-foot-burst cloud of freezing mist. Those in the burst take 8d6 cold damage (DC 25 basic Reflex save). The frost drake can't use Freezing Mist Breath again for 1d6 rounds, during which the mist cakes all surfaces in the area with a sheet of slippery ice that turns the area into difficult terrain."
    },
    "Ice Stride": {
     "nom": "Ice Stride",
-    "texte": "Snow and ice don't hinder it, and it never slips on ice."
+    "texte": "A frost drake isn't impeded by difficult terrain caused by snow or ice, nor do they need to attempt Acrobatics checks to keep from falling on slippery ice."
    },
    "Speed Surge": {
     "nom": "Speed Surge",
-    "texte": "1 action, three times per day: two Strides or two Flies."
+    "texte": "[1 action] (Move) Frequency: three times per day; Effect: The frost drake Strides or Flies twice."
    }
   },
   "sens": "darkvision, scent (imprecise) 30 feet, snow vision",
@@ -4465,15 +4463,15 @@
   "capacites": {
    "Construct Armor": {
     "nom": "Construct Armor",
-    "texte": "Its Hardness removes that much damage from each hit it takes. As soon as it drops below half its HP, or on the first critical hit it takes, this armor breaks: no more Hardness and its AC drops to 22."
+    "texte": "Like normal objects, an animated statue has Hardness. This Hardness reduces any damage it takes by an amount equal to the Hardness. Once an animated statue is reduced to less than half its Hit Points, or immediately upon being damaged by a critical hit, its construct armor breaks, removing the Hardness and reducing its Armor Class to 22."
    },
    "Brazier": {
     "nom": "Brazier",
-    "texte": "It needs its brazier in hand or within reach to hurl coals or Burn Alive. The brazier can be targeted (same AC and saves): 15 cold damage or 2 gallons of water put it out, which removes Burn Alive and the fire from its shots."
+    "texte": "The statue carries a wide brazier full of hot coals. To make flaming coal Strikes or use Burn Alive, the statue must have the brazier held in one hand or otherwise within reach. Instead of targeting the statue with an attack, a creature can target the brazier directly. The brazier has the same AC and saves as the statue. Dealing 15 cold damage to the brazier or dousing it with at least 2 gallons of water extinguishes the coals. This prevents the statue from using Burn Alive and causes its ranged attacks to no longer deal fire damage."
    },
    "Burn Alive": {
     "nom": "Burn Alive",
-    "texte": "1 action. It thrusts a creature it has grabbed or restrained into its embers: 3d8 fire and 1d8 persistent fire."
+    "texte": "[1 action] (Fire) The statue grinds a creature it has grabbed or restrained into the red-hot coals of its brazier. The target takes 3d8 fire damage and 1d8 persistent fire damage."
    }
   },
   "sens": "darkvision",
@@ -4521,19 +4519,19 @@
   "capacites": {
    "Light Vulnerability": {
     "nom": "Light Vulnerability",
-    "texte": "Any attack made from within magical light, or with an object bathed in such light, counts as magical against it."
+    "texte": "Attacks against the shadow are treated as magical if made by a creature who is in magical light or with an object that is in magical light (such as from the light spell)."
    },
    "Shadow Spawn": {
     "nom": "Shadow Spawn",
-    "texte": "A torn-away shadow becomes a spawn under its orders, without Steal Shadow. If the victim dies, the spawn becomes a free shadow; if the victim recovers from the enfeeblement, its shadow returns and the spawn fades."
+    "texte": "When a creature's shadow is pulled free by Steal Shadow, it becomes a shadow spawn under the command of the shadow that created it. This shadow spawn doesn't have Steal Shadow. If the creature the shadow spawn was pulled from dies, the shadow spawn becomes a full-fledged, autonomous shadow. If the creature recovers from its enfeeblement, its shadow returns to it and the shadow spawn is extinguished."
    },
    "Slink in Shadows": {
     "nom": "Slink in Shadows",
-    "texte": "It can Hide or end its Sneak in the shadow of a creature or object."
+    "texte": "The shadow can Hide or end its Sneak in a creature's or object's shadow."
    },
    "Steal Shadow": {
     "nom": "Steal Shadow",
-    "texte": "1 action, right after hitting a living creature with its shadow hand: enfeebled 2 (3 on a critical hit), cumulative with other shadows up to enfeebled 4. At 3 or more, its shadow breaks free (shadow spawn). This value drops by 1 per hour."
+    "texte": "[1 action] (Divine) Requirements: The shadow hit a living creature with a shadow hand Strike on its previous action; Effect: The shadow pulls at the target's shadow, making the creature enfeebled 2 (or enfeebled 3 on a critical hit). This is cumulative with other enfeebled conditions from shadows, to a maximum of enfeebled 4. If this increases a creature's enfeebled value to 3 or more, the target's shadow is separated from its body (see shadow spawn). The enfeebled value from Steal Shadow decreases by 1 every hour."
    }
   },
   "sens": "darkvision",
@@ -4569,19 +4567,19 @@
   "capacites": {
    "Petrifying Gaze": {
     "nom": "Petrifying Gaze",
-    "texte": "30-foot visual aura: a creature that ends its turn in it attempts a DC 25 Fortitude save, or slowed 1 for 1 minute. A concentrate action turns it on or off."
+    "texte": "(arcane, aura, visual) 30 feet. When a creature ends its turn in the aura, it must attempt a DC 25 Fortitude save. If the creature fails, it becomes slowed 1 for 1 minute. The medusa can deactivate or activate this aura by using a single action, which has the concentrate trait."
    },
    "Biting Snakes": {
     "nom": "Biting Snakes",
-    "texte": "Reaction, when a creature ends its turn next to her: snake fangs Strike against it."
+    "texte": "[reaction] Trigger: A creature ends its turn adjacent to the medusa; Effect: The medusa makes a snake fangs Strike against the creature."
    },
    "Focus Gaze": {
     "nom": "Focus Gaze",
-    "texte": "1 action, incapacitation. She stares at a creature she can see within 30 feet: it immediately attempts its save against the petrifying gaze; if it was already slowed by this gaze, a failure petrifies it permanently. It is then immune until her next turn."
+    "texte": "[1 action] (Arcane, Concentrate, Incapacitation, Visual) The medusa fixes their glare at a creature they can see within 30 feet. The target must immediately attempt a Fortitude save against the medusa's petrifying gaze. If the creature was already slowed by petrifying gaze before attempting its save, a failed save causes it to be petrified permanently. After attempting its save, the creature is then temporarily immune until the start of the medusa's next turn."
    },
    "Serpent Venom": {
     "nom": "Serpent Venom",
-    "texte": "Poison, Fortitude DC 25, maximum duration 6 rounds. Stage 1: 1d6 poison and enfeebled 1 (1 round). Stage 2: 2d6 poison and enfeebled 2 (1 round)."
+    "texte": "(Poison) Saving Throw: DC 25 Fortitude; Maximum Duration: 6 rounds; Stage 1: 1d6 poison damage and enfeebled 1 (1 round); Stage 2: 2d6 poison damage and enfeebled 2 (1 round)"
    }
   },
   "sens": "darkvision",
@@ -4591,16 +4589,16 @@
   "frappes": {
    "shortsword": {
     "nom": "shortsword",
-    "degats": "1d6+8 piercing plus Serpent Venom",
+    "degats": "1d6+8 piercing plus serpent venom",
     "traits": [
      "Agile",
      "Finesse",
-     "Versatile S"
+     "versatile S"
     ]
    },
    "snake fangs": {
     "nom": "snake fangs",
-    "degats": "1d4+8 piercing plus Serpent Venom",
+    "degats": "1d4+8 piercing plus serpent venom",
     "traits": [
      "Agile",
      "Finesse"
@@ -4608,9 +4606,9 @@
    },
    "composite shortbow": {
     "nom": "+1 composite shortbow",
-    "degats": "1d6+7 piercing plus Serpent Venom",
+    "degats": "1d6+7 piercing plus serpent venom",
     "traits": [
-     "Deadly d10",
+     "deadly d10",
      "Magical",
      "Propulsive",
      "range increment 60 feet",
@@ -4625,15 +4623,15 @@
   "capacites": {
    "Reactive Strike": {
     "nom": "Reactive Strike",
-    "texte": "Reaction, when an enemy within its reach uses a manipulate or move action, makes a ranged attack, or leaves a square during a move action: melee Strike against it; a critical hit disrupts the manipulate action. This Strike doesn't count toward the multiple attack penalty."
+    "texte": "[reaction] Trigger: A creature within your reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using. You lash out at a foe that leaves an opening. Make a melee Strike against the triggering creature. If your attack is a critical hit and the trigger was a manipulate action, you disrupt that action. This Strike doesn't count toward your multiple attack penalty, and your multiple attack penalty doesn't apply to this Strike."
    },
    "Bellowing Command": {
     "nom": "Bellowing Command",
-    "texte": "1 action. Each ogre ally that hears and understands him becomes quickened until the end of its next turn, the extra action usable only to Step or Stride."
+    "texte": "[1 action] (Auditory, Emotion, Fear, Linguistic, Mental) The ogre boss issues a command to hasten their fellows. Each ogre ally who hears and understands this command becomes quickened until the end of that ally's next turn but can use the extra action only to Step or Stride."
    },
    "Sweeping Hook": {
     "nom": "Sweeping Hook",
-    "texte": "Reaction, when he succeeds at a Trip with his hook: hook Strike against the tripped creature."
+    "texte": "[reaction] Trigger: The ogre boss successfully Trips a creature using an ogre hook; Effect: The ogre boss makes an ogre hook Strike against the creature they tripped."
    }
   },
   "sens": "darkvision",
@@ -4646,7 +4644,7 @@
     "nom": "+1 ogre hook",
     "degats": "1d10+11 piercing",
     "traits": [
-     "Deadly d10",
+     "deadly d10",
      "reach 10 feet",
      "Trip"
     ]
@@ -4655,7 +4653,7 @@
     "nom": "javelin",
     "degats": "1d6+11 piercing",
     "traits": [
-     "Thrown 30 feet"
+     "thrown 30 feet"
     ]
    }
   }
@@ -4666,11 +4664,11 @@
   "capacites": {
    "Broad Swipe": {
     "nom": "Broad Swipe",
-    "texte": "2 actions. Two claw Strikes against two foes adjacent to each other and within its reach; the multiple attack penalty increases only after both."
+    "texte": "[2 actions] As skeletal giant, but with its claw Strike."
    },
    "Massive Rush": {
     "nom": "Massive Rush",
-    "texte": "2 actions. It Strides, then makes a claw Strike with a +4 circumstance bonus to damage; on a hit, the target is pushed back 10 feet."
+    "texte": "[2 actions] The hulk Strides and makes a claw Strike with a +4 circumstance bonus to damage. If the Strike hits, the hulk automatically pushes the target 10 feet."
    }
   },
   "sens": "darkvision",

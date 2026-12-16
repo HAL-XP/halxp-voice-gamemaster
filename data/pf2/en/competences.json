@@ -1,70 +1,70 @@
 {
  "Acrobatics": {
   "nom": "Acrobatics",
-  "texte": "Balance, flexibility and agility: Balance, Tumble Through an enemy, Maneuver in Flight, Squeeze, Grab an Edge when falling."
+  "texte": "Acrobatics measures your ability to perform tasks requiring coordination and grace. When you use the Escape basic action, you can use your Acrobatics modifier instead of your unarmed attack modifier. You can also use it for the basic actions Arrest a Fall and Grab an Edge instead of Reflex."
  },
  "Arcana": {
   "nom": "Arcana",
-  "texte": "Knowledge of arcane magic, constructs and other planes: Recall Knowledge, Identify arcane Magic, Learn an arcane Spell."
+  "texte": "Arcana measures how much you know about arcane magic and creatures."
  },
  "Athletics": {
   "nom": "Athletics",
-  "texte": "Physical might: Climb, Swim, High Jump or Long Jump, Force Open, and combat maneuvers (Grapple, Shove, Trip, Disarm, Reposition)."
+  "texte": "Athletics allows you to perform deeds of physical prowess. Most Athletics actions let you move about the environment (Climb, High Jump, Long Jump, Swim) or control your opponent's movement in combat (Grapple, Reposition, Shove, Trip, and Disarm). Escape: When you use the Escape basic action, you can use your Athletics modifier instead of your unarmed attack modifier."
  },
  "Crafting": {
   "nom": "Crafting",
-  "texte": "Craft and Repair items, Identify Alchemy; knowledge of items, mechanisms and constructs."
+  "texte": "You can use this skill to create and repair items."
  },
  "Deception": {
   "nom": "Deception",
-  "texte": "Deceiving: Lie, Feint in combat, Create a Diversion, Impersonate."
+  "texte": "You can trick and mislead others using disguises, lies, and other forms of subterfuge. Deception often has a drawback if you get found out, and it's often best to be out of town by the time this happens."
  },
  "Diplomacy": {
   "nom": "Diplomacy",
-  "texte": "Persuading and charming: Make an Impression, Request a favor, Gather Information."
+  "texte": "You influence others through negotiation and flattery, or find out information through friendly chats."
  },
  "Intimidation": {
   "nom": "Intimidation",
-  "texte": "Frightening: Demoralize an enemy in combat, Coerce someone outside combat."
+  "texte": "You bend others to your will using threats. Unlike Deception or Diplomacy, Intimidation is typically a blunt instrument with little room for nuance or care."
  },
  "Lore": {
   "nom": "Lore",
-  "texte": "Specialized knowledge of a single subject (a city, a trade, a war...); each Lore is a separate skill. Mostly used to Recall Knowledge and Earn Income."
+  "texte": "You have specialized information on a narrow topic. Lore features many subcategories. You might have Military Lore, Sailing Lore, Vampire Lore, or any similar subcategory of the skill. Each subcategory counts as its own skill, so applying a skill increase to Planar Lore wouldn't increase your proficiency with Sailing Lore, for example. Most backgrounds make you trained in a specific subcategory of the Lore skill. The GM determines what other subcategories they'll allow as Lore skills, though these categories are always less broad than any of the other skills that allow you to Recall Knowledge, and they should never be able to take the place of another skill's Recall Knowledge action. For instance, you couldn't choose Magic Lore to recall the breadth of knowledge about magic covered by Arcana, Nature, Occultism, and Religion, or choose Adventuring Lore to give you all the information an adventurer needs, or choose Planar Lore to gain all the information spread across various skills and subcategories such as Heaven Lore. If you're making a check and multiple subcategories of Lore could apply, or a non-Lore skill could apply, you can use whichever skill you prefer. If there's any doubt whether a Lore skill applies to a specific topic or action, the GM decides whether it can be used or not. Even if you're untrained in Lore, you can use it to Recall Knowledge."
  },
  "Medicine": {
   "nom": "Medicine",
-  "texte": "Healing: Administer First Aid, Treat Wounds, Treat Poison or Treat Disease; knowledge of the body and its ailments."
+  "texte": "You can patch up wounds and help people recover from diseases and poisons. Treat Wounds is especially useful, allowing your adventuring party to heal up between fights. It can be made more efficient with skill feats like Continual Recovery and Ward Medic."
  },
  "Nature": {
   "nom": "Nature",
-  "texte": "Knowledge of beasts, plants, weather and primal magic: Recall Knowledge, Command an Animal, Identify primal Magic."
+  "texte": "You know about the natural world, and you command and train animals and magical beasts."
  },
  "Occultism": {
   "nom": "Occultism",
-  "texte": "Knowledge of the strange, spirits, mysteries and occult magic: Recall Knowledge, Identify occult Magic."
+  "texte": "You know a great deal about ancient philosophies, esoteric lore, obscure mysticism, and supernatural creatures."
  },
  "Performance": {
   "nom": "Performance",
-  "texte": "Entertainment (singing, dancing, music, acting): Perform for an audience, Earn Income on stage."
+  "texte": "You are skilled at a form of performance, using your talents to impress a crowd or make a living."
  },
  "Religion": {
   "nom": "Religion",
-  "texte": "Knowledge of gods, faiths, divine planes and undead: Recall Knowledge, Identify divine Magic."
+  "texte": "The secrets of deities, dogma, faith, and the realms of divine creatures both sublime and sinister are open to you. You also understand how magic works, though your training imparts a religious slant to that knowledge."
  },
  "Society": {
   "nom": "Society",
-  "texte": "Knowledge of peoples, cities, laws and history: Recall Knowledge, Create Forgery, Subsist in a city, decipher writing."
+  "texte": "You understand the people and systems that make civilization run, and you know the historical events that make societies what they are today. Further, you can use that knowledge to navigate the complex physical, societal, and economic workings of settlements."
  },
  "Stealth": {
   "nom": "Stealth",
-  "texte": "Not being seen or heard: Hide, Sneak, Conceal an Object, Avoid Notice during exploration."
+  "texte": "You are skilled at avoiding detection, allowing you to slip past foes, hide, or conceal an item."
  },
  "Survival": {
   "nom": "Survival",
-  "texte": "The wilds: Sense Direction, Track, Cover Tracks, Subsist in the wild."
+  "texte": "You are adept at living in the wilderness, foraging for food and building shelter, and with training you discover the secrets of tracking and hiding your trail."
  },
  "Thievery": {
   "nom": "Thievery",
-  "texte": "Nimble hands: Palm an Object, Steal, Pick a Lock, Disable a Device."
+  "texte": "You are trained in a particular set of skills favored by thieves and miscreants."
  }
 }

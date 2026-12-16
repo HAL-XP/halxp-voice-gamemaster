@@ -1724,7 +1724,7 @@ function diceWhy(name, label, dice) {          // "" when the table expects this
     if (sort === "spell") return "";
     if (sort === "attack") return c.attaques >= c.max ? t("dice.closed_attacks_done", { n: c.max }) : "";
     if (sort === "damage") return c.degats > 0 ? "" : (c.attente || []).length ? t("dice.closed_wait_gm") : t("dice.closed_no_damage");          // opened by the GM's [TOUCHE] (DND-pbq)
-  } else if (sort === "hitdie") return "";
+  } else if (sort === "hitdie") return (state.des_de_vie || {})[name]?.reste === 0 ? t("server.no_hit_dice", { who: name }) : "";          // none left: the table holds them (DND-p8x)
   return t("dice.closed_not_asked");
 }
 const wishOf = label => String(label || "").replace(/^(Test|Jet|Sauvegarde)\b/, w => w.toLowerCase());
@@ -1857,7 +1857,7 @@ let liveAsks = [];
 const askSettled = new Set();       // answered on this screen: stays out until the server's list has dropped it (the server may be busy with the GM for a while)
 const liveOf = a => liveAsks.find(l => askKey(l) === askKey(a)) || liveAsks.find(l => askSpec(l) === askSpec(a) && (l.t ?? 0) > (a.t ?? 0));
 const askOpen = a => { const l = liveOf(a); return !!l && !askSettled.has(askKey(l)) && !askSettled.has(askKey(a))
-  && !(state.combat?.tour && fold(a.jet || "").includes("initiative")); };          // the fight has begun: nobody is asked for initiative any more
+  && !(state.combat?.tour && fold(a.jet || "").includes("initiative") && (state.combat.initiative || []).some(i => fold(i.nom || "") === fold(a.qui || ""))); };          // the fight has begun: only who is not in its order yet is still asked for initiative (Alex, 16 Dec 2026)
 const openAsks = () => (state.jets || []).filter(askOpen);
 const askedOf = c => c && liveAsks.find(a => fold(a.qui) === fold(c.nom) && askOpen(a));          // what the GM wants from this character, even before the voice says it
 function settleAsks(name, roll) {          // dice thrown for a character: they answer the request they name, else the oldest one of that kind of dice
@@ -3218,7 +3218,7 @@ function renderSheet() {
       const die = (options.classes.find(x => fold(x.nom) === fold(c.classe || "")) || {}).de_vie || 8, btn = (text, title, fn) => { const b = el("button", { type: "button", textContent: text, title }); b.onclick = fn; return b; };
       return el("div", { className: "rest-row" },
         btn(t("sheet.short_rest"), t("sheet.short_rest_desc"), () => say(L10N.proto("sheet.short_rest_msg"))),
-        gateButton(btn(t("sheet.hit_die", {die}), t("sheet.hit_die_desc", {die, bonus: signed(m.CON || 0)}), () => rollFor(c, L10N.proto("sheet.hit_die_roll", {die}), m.CON || 0, die)), c, L10N.proto("sheet.hit_die_roll", {die}), [{ d: die }]),
+        gateButton(btn(t("sheet.hit_die", {die}), t("sheet.hit_die_desc", {die, bonus: signed(m.CON || 0)}) + ((state.des_de_vie || {})[c.nom] ? " " + t("sheet.hit_dice_left", (state.des_de_vie || {})[c.nom]) : ""), () => rollFor(c, L10N.proto("sheet.hit_die_roll", {die}), m.CON || 0, die)), c, L10N.proto("sheet.hit_die_roll", {die}), [{ d: die }]),
         btn(t("sheet.long_rest"), t("sheet.long_rest_desc"), () => say(L10N.proto("sheet.long_rest_msg"))));
     })()] : []),
     el("div", { className: "abils" }, ...ABILITIES.map(([k, label]) => {
@@ -4235,13 +4235,14 @@ function renderCampaign() {
     el("p", { textContent: s.resume || "" }),
     ...((s.fils_ouverts || []).length ? [el("p", { className: "muted", textContent: t("campaign.open_threads", {threads: s.fils_ouverts.join(" ; ")}) })] : []))) : []));
 }
+const oneLine = s => String(s || "").replace(/\s*\n\s*/g, " ");          // a rules text word for word has its paragraphs; a line of the sheet holds one feature (DND-ndwx)
 function addFeat() {
   const pick = $("#feat-pick"), name = pick.value.trim(), box = $("#sheet-form").elements.capacites;
   if (!name) return;
   const choice = (options.options_classe || []).flatMap(g => g.options.map(([n, effect]) => ({ n, effect, groupe: g.groupe }))).find(o => fold(o.n) === fold(name));
   const group = choice?.groupe || (options.dons || []).find(g => g.noms.some(n => fold(n) === fold(name)))?.groupe;
   const lines = box.value.split(NL).map(l => l.trim()).filter(Boolean);
-  if (!lines.some(l => fold(l).startsWith(fold(name)))) lines.push((group ? `${name} (${group.toLowerCase()})` : name) + (choice ? ` : ${choice.effect}` : ""));
+  if (!lines.some(l => fold(l).startsWith(fold(name)))) lines.push((group ? `${name} (${group.toLowerCase()})` : name) + (choice ? ` : ${oneLine(choice.effect)}` : ""));
   box.value = lines.join(NL);
   pick.value = "";
   armorHint(); classHint();
@@ -4397,7 +4398,7 @@ function classFacts() {
     slots = casts.emplacements;
     ability = casts.carac; dd = 8 + prof + abilityMod(ability);
   }
-  if (sub) for (let l = 1; l <= level; l++) for (const [n, effect] of sub[1].niveaux[l] || []) lines.push(n + subclassTag(...sub) + effect);
+  if (sub) for (let l = 1; l <= level; l++) for (const [n, effect] of sub[1].niveaux[l] || []) lines.push(n + subclassTag(...sub) + oneLine(effect));
   const saves = window.Levels ? Levels.saves(cls.nom, fieldFr(f, "sous_classe").trim(), level, cls.sauvegardes) : cls.sauvegardes;          // Disciplined Survivor, Slippery Mind...
   return { cls, prof, dd, ability, lines, slots, saves, count: lines.length ? lines[0].split(" : ")[1].split(", ").length : 0 };
 }
@@ -4634,7 +4635,7 @@ function choiceOptions(lv, ch) {          // [value, label, detail] the step off
   if (ch.type === "option") {
     const g = (options.options_classe || []).find(x => x.groupe === ch.groupe || x.groupe.startsWith(ch.groupe));
     return (g?.options || []).filter(([n, e]) => !lines.some(l => l.startsWith(fold(n)) || l.includes(": " + fold(n)) || l.includes(", " + fold(n)))
-      && !(Number((/^niveau (\d+)/.exec(fold(e)) || [])[1]) > lv.to)).map(([n, e]) => [n, rn(n), rn(e)]);
+      && !(Number((/^(?:niveau (\d+)|prerequis : \D*niveau (\d+))/.exec(fold(e)) || []).slice(1).find(Boolean)) > lv.to)).map(([n, e]) => [n, rn(n), rn(e)]);          // « Prérequis : occultiste de niveau 5+ » (word for word since DND-ndwx)
   }
   if (ch.type === "botte") {
     const had = (lines.find(l => l.startsWith("bottes d'arme :")) || "").split(":").slice(1).join(":").split(",").map(x => x.trim());
@@ -4820,7 +4821,7 @@ async function applyLevelUp() {
     else {          // a line of the sheet: « Bottes d'arme : a, b », « Frappes bénies : Frappe divine — effect », « Maîtrise des sorts : … »
       const head = ch.type === "botte" ? "Bottes d'arme" : ch.capacite, lines = sheetLines(), at = lines.findIndex(l => fold(l).startsWith(fold(head) + " :"));
       const was = ch.type === "botte" && at >= 0 ? lines[at].slice(lines[at].indexOf(":") + 1).split(",").map(x => x.trim()).filter(Boolean) : [];
-      const effect = ch.type === "un_parmi" ? (ch.options.find(([n]) => n === got[0]) || [])[1] : "";
+      const effect = ch.type === "un_parmi" ? oneLine((ch.options.find(([n]) => n === got[0]) || [])[1] || "") : "";
       const line = `${head} : ${[...was, ...got].join(", ")}${effect ? " — " + effect : ""}`;
       if (at >= 0) lines[at] = line; else lines.push(line);
       f.elements.capacites.value = lines.join(NL);

@@ -312,5 +312,69 @@
    "dx": 0.1,
    "dy": -0.3
   }
+ ],
+ "liens": [
+  {
+   "nom": "échelle de l'étage",
+   "en": "the ladder up",
+   "cases": [
+    [
+     15,
+     4,
+     16,
+     5
+    ]
+   ],
+   "vers": "phare_haut",
+   "arrivee": [
+    9,
+    6
+   ],
+   "sens": "haut",
+   "moyen": "echelle",
+   "dans": "le sommet du phare"
+  },
+  {
+   "nom": "trappe de la grotte",
+   "en": "the cave trapdoor",
+   "cases": [
+    [
+     11,
+     7,
+     12,
+     8
+    ]
+   ],
+   "vers": "grotte",
+   "arrivee": [
+    9,
+    6
+   ],
+   "arrivee_sol": [
+    14,
+    3
+   ],
+   "sens": "bas",
+   "moyen": "trappe"
+  },
+  {
+   "nom": "porte d'entrée",
+   "en": "the front door",
+   "cases": [
+    [
+     8,
+     3,
+     10,
+     5
+    ]
+   ],
+   "vers": "sentier",
+   "arrivee": [
+    19,
+    1
+   ],
+   "sens": "sortir",
+   "moyen": "porte"
+  }
  ]
 }

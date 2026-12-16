@@ -2,6 +2,49 @@
 
 Newest first. Each entry is also a release on GitHub (Releases, on the right of the repository page).
 
+## 0.14.0 — 16 December 2026
+
+### The code keeps the book outside fights too
+Three more boxes in Settings → « Arbitrage du code », ticked by default:
+- **Rests**: short and long rests applied by the code (Hit Dice spent and healed, the features that come back, spell slots,
+  Exhaustion). A long rest gives back all Hit Dice, as in the 2024 rules.
+- **Checks with a DC**: the DC stays on the server, the code tells the game master success or failure; he may still overrule.
+- **Coins and things**: purchases, loot and gifts written as intents and applied to the sheet; a purchase the character cannot
+  pay is refused; a potion drunk leaves the bag and its healing is applied.
+
+The game master's instructions are lighter now that the code holds these rules.
+
+### Fights that fit the table
+- A fight opened without a player's initiative **waits for it**: his die is on his screen, nobody acts before he rolls.
+- On a hit the code judged, the **weapon's damage dice come onto the map** by themselves.
+- **A character playing alone** gets fight budgets one notch lower; more than two enemies against him is flagged as too
+  dangerous before the fight starts, and the game master keeps a way out (flight, surrender) if he falls low.
+
+### On the road
+- While the party travels, the board shows **the road of that country** (coast, mountain pass, forest, countryside, ash), the
+  **bivouac by night** and the road again at dawn, instead of the town it left.
+- Road music by day and by night at the camp, played by the table on its own.
+- The painted doors, stairs and trapdoors of the older maps lead where the stories say (the lighthouse trapdoor down to the cave,
+  its ladder up to the lantern room, the monastery cellar to its crypt, the clockmaker's stair to the great clock…); the others
+  are marked to be played in words.
+
+### Pathfinder: eight classes, levels 1 to 20
+- **Bard, druid, ranger and witch** join fighter, cleric, rogue and wizard; level-up from 1 to 20 for all eight, with their
+  choices (muses, orders, hunter's edges, patrons and familiar).
+- 731 feats and 439 spells across the four traditions, with focus spells (compositions, hexes, order and warden spells).
+- The code applies the three actions, the multiple attack penalty, degrees of success against the creature's AC, conditions with
+  a value, Hero Points, slots and Focus Points, Hunt Prey and its edges, Courageous Anthem.
+- **The rules text is the books' own words**, under the ORC License (proper nouns of the setting left out, as the license reserves
+  them), with a faithful French translation.
+
+### The free rules, word for word
+The descriptions taken from the System Reference Document 5.2.1 (spells, class features, magic items, traps…) are now its exact
+text, under CC-BY-4.0, with a French translation that follows it sentence for sentence. Several numbers were corrected against it
+(magic item tables, a few stat blocks).
+
+### Also
+- The README shows the open world's map, the three campaigns and a battle map.
+
 ## 0.13.0 — 16 December 2026
 
 ### The code referees the fights, the game master tells them

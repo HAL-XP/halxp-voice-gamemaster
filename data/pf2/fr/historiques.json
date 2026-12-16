@@ -1,7 +1,7 @@
 {
  "Acolyte": {
   "nom": "Acolyte",
-  "texte": "Élevé dans un monastère ou un cloître, on garde au fond de soi les leçons de sa foi, qu'on la serve ou qu'on l'ait quittée. Primes : Intelligence ou Sagesse, plus une prime libre. Qualifié en Religion et en Connaissance (écriture). Don de compétence : Érudit des cultes.",
+  "texte": "Vous avez passé vos jeunes années dans un monastère ou un cloître religieux. Vous êtes peut-être parti parcourir le monde pour répandre le message de votre religion, ou parce que vous avez rejeté les enseignements de votre foi, mais au fond de vous, vous porterez toujours les leçons que vous y avez apprises. Choisissez deux primes de caractéristique. L'une doit porter sur l'Intelligence ou la Sagesse, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Religion et dans la compétence Connaissance de l'écriture. Vous gagnez le don de compétence Érudit des cultes.",
   "competences": [
    "Religion",
    "Connaissance (écriture)"
@@ -10,7 +10,7 @@
  },
  "Acrobat": {
   "nom": "Acrobate",
-  "texte": "Artiste de cirque ou de rue, on gagnait sa vie en sauts et en voltiges avant de chercher l'aventure. Primes : Force ou Dextérité, plus une prime libre. Qualifié en Acrobatie et en Connaissance (cirque). Don de compétence : Équilibre stable.",
+  "texte": "Dans un cirque ou dans la rue, vous gagniez votre vie en vous produisant comme acrobate. Vous vous êtes peut-être tourné vers l'aventure quand l'argent s'est tari, ou vous avez simplement décidé de faire un meilleur usage de vos talents. Choisissez deux primes de caractéristique. L'une doit porter sur la Force ou la Dextérité, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Acrobatie et dans la compétence Connaissance du cirque. Vous gagnez le don de compétence Équilibre stable.",
   "competences": [
    "Acrobatie",
    "Connaissance (cirque)"
@@ -19,7 +19,7 @@
  },
  "Animal Whisperer": {
   "nom": "Ami des bêtes",
-  "texte": "Un lien naturel avec les animaux, qu'on apprivoise et dresse au fil des rencontres. Primes : Sagesse ou Charisme, plus une prime libre. Qualifié en Nature et en Connaissance d'un milieu peuplé d'animaux aimés (plaines, marais...). Don de compétence : Dresser un animal.",
+  "texte": "Vous vous êtes toujours senti lié aux animaux, et il n'y avait qu'un petit pas à franchir pour apprendre à les dresser. Au fil de vos voyages, vous rencontrez sans cesse des créatures différentes, dont vous vous faites des amies en chemin. Choisissez deux primes de caractéristique. L'une doit porter sur la Sagesse ou le Charisme, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Nature et dans une compétence de Connaissance liée à un terrain habité par des animaux que vous aimez (comme Connaissance des plaines ou Connaissance des marais). Vous gagnez le don de compétence Dresser un animal.",
   "competences": [
    "Nature",
    "Connaissance d'un milieu peuplé d'animaux aimés (plaines, marais...)"
@@ -28,7 +28,7 @@
  },
  "Artisan": {
   "nom": "Artisan",
-  "texte": "Apprenti forgeron, tailleur ou charpentier, on a appris un métier manuel à force d'heures d'atelier. Primes : Force ou Intelligence, plus une prime libre. Qualifié en Artisanat et en Connaissance (guildes). Don de compétence : Artisanat spécialisé.",
+  "texte": "En tant qu'apprenti, vous avez pratiqué une forme particulière de construction ou de fabrication, développant un savoir-faire spécialisé. Vous avez peut-être été un apprenti forgeron peinant à la forge pendant d'innombrables heures, un jeune tailleur cousant des vêtements de toutes sortes, ou un charpentier de marine façonnant des coques de navires. Choisissez deux primes de caractéristique. L'une doit porter sur la Force ou l'Intelligence, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Artisanat et dans la compétence Connaissance des guildes. Vous gagnez le don de compétence Artisanat spécialisé.",
   "competences": [
    "Artisanat",
    "Connaissance (guildes)"
@@ -37,7 +37,7 @@
  },
  "Artist": {
   "nom": "Artiste",
-  "texte": "L'art est sa grande passion, et l'aventure une source d'inspiration ou un moyen de survivre en attendant la gloire. Primes : Dextérité ou Charisme, plus une prime libre. Qualifié en Artisanat et en Connaissance (art). Don de compétence : Artisanat spécialisé.",
+  "texte": "Votre art est votre plus grande passion, quelle que soit la forme qu'il prend. L'aventure pourrait vous aider à trouver l'inspiration, ou n'être qu'un moyen de survivre jusqu'à ce que vous deveniez un artiste de renommée mondiale. Choisissez deux primes de caractéristique. L'une doit porter sur la Dextérité ou le Charisme, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Artisanat et dans la compétence Connaissance de l'art. Vous gagnez le don de compétence Artisanat spécialisé.",
   "competences": [
    "Artisanat",
    "Connaissance (art)"
@@ -46,7 +46,7 @@
  },
  "Bandit": {
   "nom": "Brigand",
-  "texte": "On a détroussé les voyageurs sur les routes de campagne avant d'être rattrapé par une vie d'aventure. Primes : Dextérité ou Charisme, plus une prime libre. Qualifié en Intimidation et en Connaissance du terrain où l'on sévissait (désert, plaines...). Don de compétence : Contrainte collective.",
+  "texte": "Votre passé comprend une bonne dose de brigandage rural : vous détroussiez les voyageurs sur les routes et vivotiez tant bien que mal. Que vos vols aient été cautionnés par un noble local ou que vous ayez agi de votre propre chef, vous avez fini par être happé par la vie d'aventurier. Désormais, l'aventure est votre gagne-pain, et des années de bivouacs et d'escarmouches n'ont pu que vous y aider. Choisissez deux primes de caractéristique. L'une doit porter sur la Dextérité ou le Charisme, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Intimidation et dans une compétence de Connaissance liée au terrain où vous opériez (comme Connaissance du désert ou Connaissance des plaines). Vous gagnez le don de compétence Contrainte collective.",
   "competences": [
    "Intimidation",
    "Connaissance du terrain où l'on sévissait (désert, plaines...)"
@@ -55,7 +55,7 @@
  },
  "Barkeep": {
   "nom": "Tavernier",
-  "texte": "Derrière un comptoir, on a appris à rouler les tonneaux, tenir l'alcool et animer une salle. Primes : Constitution ou Charisme, plus une prime libre. Qualifié en Diplomatie et en Connaissance (alcools). Don de compétence : Mondain.",
+  "texte": "Vous avez cinq spécialités : soulever des tonneaux, boire, astiquer des chopes, boire et boire. Vous avez travaillé dans un bar, où vous avez appris à tenir l'alcool et à fréquenter bruyamment les gens. Choisissez deux primes de caractéristique. L'une doit porter sur la Constitution ou le Charisme, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Diplomatie et dans la compétence Connaissance de l'alcool. Vous gagnez le don de compétence Mondain.",
   "competences": [
    "Diplomatie",
    "Connaissance (alcools)"
@@ -64,7 +64,7 @@
  },
  "Barrister": {
   "nom": "Avocat",
-  "texte": "Codes, maîtres sévères et audiences ont fait de soi quelqu'un qui sait plaider et connaît les lois locales. Primes : Intelligence ou Charisme, plus une prime libre. Qualifié en Diplomatie et en Connaissance (droit). Don de compétence : Impression collective.",
+  "texte": "Des piles de manuels de droit, des professeurs sévères et l'expérience des tribunaux vous ont instruit en matière juridique. Vous êtes capable de mener une accusation ou une défense devant un tribunal, et vous avez tendance à vous tenir au courant des lois locales, car on ne sait jamais quand on pourrait avoir besoin de les connaître au pied levé. Choisissez deux primes de caractéristique. L'une doit porter sur l'Intelligence ou le Charisme, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Diplomatie et dans la compétence Connaissance du droit. Vous gagnez le don de compétence Impression collective.",
   "competences": [
    "Diplomatie",
    "Connaissance (droit)"
@@ -73,7 +73,7 @@
  },
  "Bounty Hunter": {
   "nom": "Chasseur de primes",
-  "texte": "Traquer les hors-la-loi remplissait sa bourse, et ces méthodes de traque servent tout autant à l'aventure. Primes : Force ou Sagesse, plus une prime libre. Qualifié en Survie et en Connaissance (droit). Don de compétence : Pisteur aguerri.",
+  "texte": "Ramener des hors-la-loi vous a rempli les poches. Peut-être aviez-vous un motif altruiste et cherchiez-vous à arrêter les criminels pour rendre les rues plus sûres, ou peut-être l'argent était-il une motivation suffisante. Vos techniques de traque des criminels se transposent facilement à la vie d'aventurier. Choisissez deux primes de caractéristique. L'une doit porter sur la Force ou la Sagesse, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Survie et dans la compétence Connaissance du droit. Vous gagnez le don de compétence Pisteur aguerri.",
   "competences": [
    "Survie",
    "Connaissance (droit)"
@@ -82,7 +82,7 @@
  },
  "Charlatan": {
   "nom": "Charlatan",
-  "texte": "De ville en ville, on vendait faux remèdes et fausses promesses, et jouer au héros est peut-être la prochaine arnaque. Primes : Intelligence ou Charisme, plus une prime libre. Qualifié en Supercherie et en Connaissance (pègre). Don de compétence : Menteur charmant.",
+  "texte": "Vous alliez de ville en ville, colportant de fausses prédictions et des remèdes miracles dans l'une, vous faisant passer pour un membre d'une famille royale en exil pour séduire un riche héritier dans la suivante. Devenir aventurier est peut-être votre prochaine grande escroquerie, ou une tentative de mettre vos talents au service d'une plus grande cause. C'est peut-être un peu des deux, car vous vous rendez compte qu'à force de jouer les héros, vous êtes devenu le masque. Choisissez deux primes de caractéristique. L'une doit porter sur l'Intelligence ou le Charisme, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Supercherie et dans la compétence Connaissance de la pègre. Vous gagnez le don de compétence Menteur charmant.",
   "competences": [
    "Supercherie",
    "Connaissance (pègre)"
@@ -91,7 +91,7 @@
  },
  "Cook": {
   "nom": "Cuisinier",
-  "texte": "Grandi dans les cuisines d'une auberge, on y est devenu un excellent cuisinier avant de vouloir voir le monde. Primes : Constitution ou Intelligence, plus une prime libre. Qualifié en Survie et en Connaissance (cuisine). Don de compétence : Fin cuisinier.",
+  "texte": "Vous avez grandi dans les cuisines d'une taverne ou d'un autre établissement de restauration et vous y avez excellé, devenant un cuisinier exceptionnel. Pâtisserie, cuisine, un peu de brassage à côté : vous avez passé beaucoup de temps à l'abri des regards. Il est grand temps que vous partiez découvrir le monde par vous-même. Choisissez deux primes de caractéristique. L'une doit porter sur la Constitution ou l'Intelligence, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Survie et dans la compétence Connaissance de la cuisine. Vous gagnez le don de compétence Fin cuisinier.",
   "competences": [
    "Survie",
    "Connaissance (cuisine)"
@@ -100,7 +100,7 @@
  },
  "Criminal": {
   "nom": "Criminel",
-  "texte": "Seul ou au sein d'une bande, on a vécu du crime, et l'aventure offre rédemption, fuite ou meilleur butin. Primes : Dextérité ou Intelligence, plus une prime libre. Qualifié en Discrétion et en Connaissance (pègre). Don de compétence : Contrebandier aguerri.",
+  "texte": "En indépendant sans scrupules ou en membre d'une organisation de la pègre, vous avez mené une vie de crime. Vous êtes peut-être devenu aventurier pour chercher la rédemption, pour échapper à la loi, ou simplement pour accéder à des butins plus gros et plus beaux. Choisissez deux primes de caractéristique. L'une doit porter sur la Dextérité ou l'Intelligence, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Discrétion et dans la compétence Connaissance de la pègre. Vous gagnez le don de compétence Contrebandier aguerri.",
   "competences": [
    "Discrétion",
    "Connaissance (pègre)"
@@ -109,7 +109,7 @@
  },
  "Cultist": {
   "nom": "Membre d'un culte",
-  "texte": "On appartient, ou on a appartenu, à un culte aux rites étranges, dont on sert les buts ou qu'on cherche à fuir. Primes : Intelligence ou Charisme, plus une prime libre. Qualifié en Occultisme et en Connaissance liée à sa divinité ou à son culte. Don de compétence : Initié aux secrets.",
+  "texte": "Vous étiez (ou êtes toujours) membre d'un culte dont les rites peuvent comprendre des danses sacrées pour assurer une bonne récolte ou de sinistres rituels invoquant des puissances obscures. Vous vous êtes peut-être lancé dans l'aventure pour servir les desseins de votre culte, pour vous initier aux plus grands mystères du monde, ou pour fuir des pratiques ou des interdits déplaisants. Choisissez deux primes de caractéristique. L'une doit porter sur l'Intelligence ou le Charisme, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Occultisme et dans une compétence de Connaissance liée à votre divinité ou à votre culte. Vous gagnez le don de compétence Initié aux secrets.",
   "competences": [
    "Occultisme",
    "Connaissance liée à sa divinité ou à son culte"
@@ -118,7 +118,7 @@
  },
  "Detective": {
   "nom": "Enquêteur",
-  "texte": "Inspecteur ou détective privé, on résolvait des crimes, et une ancienne affaire a peut-être lancé l'aventure. Primes : Intelligence ou Sagesse, plus une prime libre. Qualifié en Société et en Connaissance (pègre). Don de compétence : Connaissance de la rue.",
+  "texte": "Vous résolviez des crimes comme inspecteur de police, ou acceptiez des missions pour de riches clients comme enquêteur privé. Vous êtes peut-être devenu aventurier dans le cadre de votre prochaine grande énigme, mais c'est plus probablement à cause des conséquences ou des suites d'une affaire passée. Choisissez deux primes de caractéristique. L'une doit porter sur l'Intelligence ou la Sagesse, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Société et dans la compétence Connaissance de la pègre. Vous gagnez le don de compétence Connaissance de la rue.",
   "competences": [
    "Société",
    "Connaissance (pègre)"
@@ -127,7 +127,7 @@
  },
  "Emissary": {
   "nom": "Émissaire",
-  "texte": "Diplomate ou messager, on a parcouru bien des contrées pour nouer des alliances. Primes : Intelligence ou Charisme, plus une prime libre. Qualifié en Société et en Connaissance d'une ville souvent visitée. Don de compétence : Polyglotte.",
+  "texte": "En tant que diplomate ou messager, vous avez voyagé dans des contrées proches et lointaines. Communiquer avec de nouvelles personnes et nouer des alliances était votre gagne-pain. Choisissez deux primes de caractéristique. L'une doit porter sur l'Intelligence ou le Charisme, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Société et dans une compétence de Connaissance liée à une ville que vous avez souvent visitée. Vous gagnez le don de compétence Polyglotte.",
   "competences": [
    "Société",
    "Connaissance d'une ville souvent visitée"
@@ -136,7 +136,7 @@
  },
  "Entertainer": {
   "nom": "Saltimbanque",
-  "texte": "Acteur, danseur, musicien ou illusionniste de rue, on a appris à captiver les foules. Primes : Dextérité ou Charisme, plus une prime libre. Qualifié en Représentation et en Connaissance (théâtre). Don de compétence : Représentation fascinante.",
+  "texte": "Grâce à une formation artistique ou à force de pratique obstinée, vous avez appris à divertir les foules. Vous avez peut-être été acteur, danseur, musicien, magicien de rue ou tout autre type d'artiste de scène. Choisissez deux primes de caractéristique. L'une doit porter sur la Dextérité ou le Charisme, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Représentation et dans la compétence Connaissance du théâtre. Vous gagnez le don de compétence Représentation fascinante.",
   "competences": [
    "Représentation",
    "Connaissance (théâtre)"
@@ -145,7 +145,7 @@
  },
  "Farmhand": {
   "nom": "Ouvrier agricole",
-  "texte": "Dos solide et sens des saisons : on a cultivé la terre jusqu'au jour où l'aventure l'a emporté. Primes : Constitution ou Sagesse, plus une prime libre. Qualifié en Athlétisme et en Connaissance (agriculture). Don de compétence : Assurance (Athlétisme).",
+  "texte": "Avec un dos solide et une bonne compréhension du cycle des saisons, vous avez labouré la terre et soigné les cultures. Votre ferme a peut-être été rasée par des envahisseurs, vous avez peut-être perdu la famille qui vous attachait à la terre, ou vous vous êtes simplement lassé de la corvée, mais à un moment donné, vous êtes devenu aventurier. Choisissez deux primes de caractéristique. L'une doit porter sur la Constitution ou la Sagesse, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Athlétisme et dans la compétence Connaissance de l'agriculture. Vous gagnez le don de compétence Assurance en Athlétisme.",
   "competences": [
    "Athlétisme",
    "Connaissance (agriculture)"
@@ -154,7 +154,7 @@
  },
  "Field Medic": {
   "nom": "Médecin de campagne",
-  "texte": "Au cœur des batailles, on soignait les blessés et on a appris la logistique des armées. Primes : Constitution ou Sagesse, plus une prime libre. Qualifié en Médecine et en Connaissance (guerre). Don de compétence : Médecine de guerre.",
+  "texte": "Dans le tumulte chaotique de la bataille, vous avez appris à vous adapter à des conditions qui changent rapidement en soignant les blessés. Vous avez rafistolé des soldats, des gardes ou d'autres combattants, et vous avez beaucoup appris sur la logistique de la guerre. Choisissez deux primes de caractéristique. L'une doit porter sur la Constitution ou la Sagesse, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Médecine et dans la compétence Connaissance de la guerre. Vous gagnez le don de compétence Médecine de guerre.",
   "competences": [
    "Médecine",
    "Connaissance (guerre)"
@@ -163,7 +163,7 @@
  },
  "Fortune Teller": {
   "nom": "Diseur de bonne aventure",
-  "texte": "Cartes, lignes de la main ou feuilles de thé : on lit l'avenir, et ce don touche aux mystères occultes. Primes : Intelligence ou Charisme, plus une prime libre. Qualifié en Occultisme et en Connaissance (divination). Don de compétence : Repérage des bizarreries.",
+  "texte": "Les fils du destin sont clairs pour vous, car vous avez appris de nombreuses méthodes traditionnelles grâce auxquelles les profanes peuvent prédire l'avenir. Vous avez peut-être utilisé ces talents pour guider votre communauté, ou simplement pour gagner de l'argent. Mais même le moindre aperçu de ces pratiques vous relie aux mystères occultes de l'univers. Choisissez deux primes de caractéristique. L'une doit porter sur l'Intelligence ou le Charisme, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Occultisme et dans la compétence Connaissance de la divination. Vous gagnez le don de compétence Repérage des bizarreries.",
   "competences": [
    "Occultisme",
    "Connaissance (divination)"
@@ -172,7 +172,7 @@
  },
  "Gambler": {
   "nom": "Joueur",
-  "texte": "Le frisson du gain a fait de soi un habitué des jeux de hasard, pour le meilleur ou pour le pire. Primes : Dextérité ou Charisme, plus une prime libre. Qualifié en Supercherie et en Connaissance (jeux). Don de compétence : Mens-moi donc.",
+  "texte": "Le frisson de la victoire vous a attiré vers les jeux de hasard. C'était peut-être une activité annexe lucrative qui pâlit en comparaison des vrais risques de l'aventure, ou bien vous êtes tombé dans la misère à cause du jeu et vous vous êtes tourné vers l'aventure pour sortir de cette spirale. Choisissez deux primes de caractéristique. L'une doit porter sur la Dextérité ou le Charisme, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Supercherie et dans la compétence Connaissance des jeux. Vous gagnez le don de compétence Mens-moi donc.",
   "competences": [
    "Supercherie",
    "Connaissance (jeux)"
@@ -181,7 +181,7 @@
  },
  "Gladiator": {
   "nom": "Gladiateur",
-  "texte": "Les combats sanglants de l'arène ont appris à se battre et à soulever une foule, avant le départ ou l'évasion. Primes : Force ou Charisme, plus une prime libre. Qualifié en Représentation et en Connaissance (arène). Don de compétence : Représentation impressionnante.",
+  "texte": "Les jeux sanglants de l'arène vous ont enseigné l'art du combat. Avant d'atteindre la véritable gloire, vous avez quitté l'arène (ou vous vous en êtes évadé) pour explorer le monde. Votre talent pour faire couler le sang comme pour captiver une foule porte ses fruits dans votre nouvelle vie d'aventurier. Choisissez deux primes de caractéristique. L'une doit porter sur la Force ou le Charisme, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Représentation et dans la compétence Connaissance des gladiateurs. Vous gagnez le don de compétence Représentation impressionnante.",
   "competences": [
    "Représentation",
    "Connaissance (arène)"
@@ -190,7 +190,7 @@
  },
  "Guard": {
   "nom": "Garde",
-  "texte": "Au service de la garde, par devoir ou pour la solde, on a appris à faire parler un suspect récalcitrant. Primes : Force ou Charisme, plus une prime libre. Qualifié en Intimidation et en Connaissance (droit) ou Connaissance (guerre). Don de compétence : Contrainte rapide.",
+  "texte": "Vous avez servi dans la garde, par patriotisme ou par besoin d'argent. Quoi qu'il en soit, vous savez comment faire parler un suspect récalcitrant. Quelle que soit la façon dont vous avez quitté la garde, vous voyez peut-être l'aventure comme un moyen d'exercer vos talents sur une scène plus vaste. Choisissez deux primes de caractéristique. L'une doit porter sur la Force ou le Charisme, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Intimidation et dans la compétence Connaissance du droit ou Connaissance de la guerre. Vous gagnez le don de compétence Contrainte rapide.",
   "competences": [
    "Intimidation",
    "Connaissance (droit) ou Connaissance (guerre)"
@@ -199,7 +199,7 @@
  },
  "Herbalist": {
   "nom": "Herboriste",
-  "texte": "Apothicaire formé ou guérisseur de village, on connaît les vertus des plantes et l'art de les préparer. Primes : Constitution ou Sagesse, plus une prime libre. Qualifié en Nature et en Connaissance (herboristerie). Don de compétence : Médecine naturelle.",
+  "texte": "En apothicaire formé dans les règles ou en guérisseur rural pratiquant la médecine populaire, vous avez appris les propriétés curatives de diverses herbes. Vous savez récolter les bons remèdes naturels dans toutes sortes de milieux et les préparer correctement. Choisissez deux primes de caractéristique. L'une doit porter sur la Constitution ou la Sagesse, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Nature et dans la compétence Connaissance de l'herboristerie. Vous gagnez le don de compétence Médecine naturelle.",
   "competences": [
    "Nature",
    "Connaissance (herboristerie)"
@@ -208,7 +208,7 @@
  },
  "Hermit": {
   "nom": "Ermite",
-  "texte": "Dans une grotte, une oasis ou un manoir isolé, on a longtemps vécu seul et l'on reste un peu rugueux. Primes : Constitution ou Intelligence, plus une prime libre. Qualifié au choix en Nature ou Occultisme et en Connaissance du milieu de son ermitage (grotte, désert...). Don de compétence : Savoir douteux.",
+  "texte": "Dans un endroit isolé, comme une grotte, une oasis reculée ou un manoir à l'écart, vous avez mené une vie de solitude. L'aventure représente peut-être votre première incursion parmi d'autres gens depuis longtemps. C'est peut-être un répit bienvenu après la solitude ou un changement non désiré, mais dans les deux cas, vous avez sans doute encore les manières un peu rustres. Choisissez deux primes de caractéristique. L'une doit porter sur la Constitution ou l'Intelligence, et l'autre est une prime de caractéristique libre. Vous êtes qualifié au choix dans la compétence Nature ou dans la compétence Occultisme, ainsi que dans une compétence de Connaissance liée au terrain où vous avez vécu en ermite (comme Connaissance des grottes ou Connaissance du désert). Vous gagnez le don de compétence Savoir douteux.",
   "competences": [
    "Nature",
    "Occultisme",
@@ -218,7 +218,7 @@
  },
  "Hunter": {
   "nom": "Chasseur",
-  "texte": "On traquait le gibier, on le dépeçait et on le cuisait, des savoirs bien utiles loin des villes. Primes : Dextérité ou Sagesse, plus une prime libre. Qualifié en Survie et en Connaissance (tannerie). Don de compétence : Étude de la faune.",
+  "texte": "Vous avez traqué et abattu des animaux et d'autres créatures sauvages. Dépouiller les animaux, prélever leur chair et les cuisiner faisaient aussi partie de votre formation, ce qui peut vous fournir des ressources utiles au cours de vos aventures. Choisissez deux primes de caractéristique. L'une doit porter sur la Dextérité ou la Sagesse, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Survie et dans la compétence Connaissance de la tannerie. Vous gagnez le don de compétence Étude de la faune.",
   "competences": [
    "Survie",
    "Connaissance (tannerie)"
@@ -227,7 +227,7 @@
  },
  "Laborer": {
   "nom": "Manœuvre",
-  "texte": "Des années de travail physique éreintant ont forgé un corps qui encaisse. Primes : Force ou Constitution, plus une prime libre. Qualifié en Athlétisme et en Connaissance (labeur). Don de compétence : Porteur costaud.",
+  "texte": "Vous avez passé des années à effectuer de pénibles travaux physiques. C'était une vie difficile, mais vous y avez survécu tant bien que mal. Vous avez peut-être embrassé l'aventure comme un moyen plus facile de faire votre chemin dans le monde, ou vous partez peut-être à l'aventure sous les ordres de quelqu'un d'autre. Choisissez deux primes de caractéristique. L'une doit porter sur la Force ou la Constitution, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Athlétisme et dans la compétence Connaissance du travail manuel. Vous gagnez le don de compétence Porteur costaud.",
   "competences": [
    "Athlétisme",
    "Connaissance (labeur)"
@@ -236,7 +236,7 @@
  },
  "Martial Disciple": {
   "nom": "Disciple martial",
-  "texte": "Monastère, académie militaire ou compagnie de mercenaires : un entraînement acharné a fait de soi un vrai combattant. Primes : Force ou Dextérité, plus une prime libre. Qualifié au choix en Acrobatie ou Athlétisme et en Connaissance (guerre). Don de compétence : Chute féline avec Acrobatie, ou Saut rapide avec Athlétisme.",
+  "texte": "Vous vous êtes consacré à un entraînement intense et à une étude rigoureuse pour devenir un grand guerrier. L'école que vous avez fréquentée était peut-être un monastère traditionaliste, une académie militaire d'élite ou la branche locale d'une prestigieuse organisation de mercenaires. Choisissez deux primes de caractéristique. L'une doit porter sur la Force ou la Dextérité, et l'autre est une prime de caractéristique libre. Vous êtes qualifié au choix dans la compétence Acrobatie ou dans la compétence Athlétisme, ainsi que dans la compétence Connaissance de la guerre. Vous gagnez un don de compétence : Chute féline si vous avez choisi Acrobatie, ou Saut rapide si vous avez choisi Athlétisme.",
   "competences": [
    "Acrobatie",
    "Athlétisme",
@@ -246,7 +246,7 @@
  },
  "Merchant": {
   "nom": "Marchand",
-  "texte": "Boutique, étal ou caravane, on a appris à marchander, et une bonne affaire sur une armure peut sauver une vie. Primes : Intelligence ou Charisme, plus une prime libre. Qualifié en Diplomatie et en Connaissance (commerce). Don de compétence : Chasseur de bonnes affaires.",
+  "texte": "Dans une boutique poussiéreuse, sur un étal de marché ou dans une caravane marchande, vous échangiez des marchandises contre des pièces et des biens de commerce. Les talents que vous avez acquis s'appliquent toujours dans la vie d'aventurier, où une bonne affaire sur une armure pourrait vous éviter la mort. Choisissez deux primes de caractéristique. L'une doit porter sur l'Intelligence ou le Charisme, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Diplomatie et dans la compétence Connaissance du commerce. Vous gagnez le don de compétence Chasseur de bonnes affaires.",
   "competences": [
    "Diplomatie",
    "Connaissance (commerce)"
@@ -255,7 +255,7 @@
  },
  "Miner": {
   "nom": "Mineur",
-  "texte": "On arrachait des minerais aux profondeurs ; si l'on y redescend, ce sera cette fois avec une vraie arme. Primes : Force ou Sagesse, plus une prime libre. Qualifié en Survie et en Connaissance (mines). Don de compétence : Expert d'un terrain (souterrain).",
+  "texte": "Vous gagniez votre vie en arrachant des minerais précieux aux profondeurs obscures de la terre. L'aventure vous a peut-être semblé lucrative ou prestigieuse comparée à ce labeur éreintant ; et si vous devez retourner sous terre, cette fois vous comptez le faire armé d'une vraie arme plutôt que d'un pic de mineur. Choisissez deux primes de caractéristique. L'une doit porter sur la Force ou la Sagesse, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Survie et dans la compétence Connaissance de la mine. Vous gagnez le don de compétence Expert d'un terrain pour le terrain souterrain.",
   "competences": [
    "Survie",
    "Connaissance (mines)"
@@ -264,7 +264,7 @@
  },
  "Noble": {
   "nom": "Noble",
-  "texte": "Né dans la noblesse, on sait que ce rang est fait d'obligations et d'intrigues, troquées contre la route. Primes : Intelligence ou Charisme, plus une prime libre. Qualifié en Société et en Connaissance (généalogie) ou Connaissance (héraldique). Don de compétence : Manières de cour.",
+  "texte": "Pour le commun des mortels, la vie d'un noble semble faite d'un luxe idyllique, mais ayant grandi comme noble ou comme membre d'une petite noblesse ambitieuse, vous connaissez la réalité : le lot d'un noble, ce sont les obligations et les intrigues. Que vous cherchiez à fuir vos devoirs par l'aventure ou à améliorer votre rang, vous avez troqué les soieries et l'apparat contre une vie d'aventurier. Choisissez deux primes de caractéristique. L'une doit porter sur l'Intelligence ou le Charisme, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Société et dans la compétence Connaissance de la généalogie ou Connaissance de l'héraldique. Vous gagnez le don de compétence Manières de cour.",
   "competences": [
    "Société",
    "Connaissance (généalogie) ou Connaissance (héraldique)"
@@ -273,7 +273,7 @@
  },
  "Nomad": {
   "nom": "Nomade",
-  "texte": "Toujours en route, on a appris à survivre avec peu dans des terres inconnues. Primes : Constitution ou Sagesse, plus une prime libre. Qualifié en Survie et en Connaissance d'un milieu parcouru (désert, marais...). Don de compétence : Assurance (Survie).",
+  "texte": "En voyageant de par le vaste monde, vous avez appris les tactiques de base pour survivre sur les routes et en terre inconnue, en vous débrouillant avec peu de provisions et encore moins de confort. En tant qu'aventurier, vous voyagez toujours, souvent vers des lieux encore plus dangereux. Choisissez deux primes de caractéristique. L'une doit porter sur la Constitution ou la Sagesse, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Survie et dans une compétence de Connaissance liée à un terrain que vous avez parcouru (comme Connaissance du désert ou Connaissance des marais). Vous gagnez le don de compétence Assurance en Survie.",
   "competences": [
    "Survie",
    "Connaissance d'un milieu parcouru (désert, marais...)"
@@ -282,7 +282,7 @@
  },
  "Prisoner": {
   "nom": "Prisonnier",
-  "texte": "Enfermé, coupable ou non, ou réduit en servitude, on profite pleinement d'une liberté retrouvée. Primes : Force ou Constitution, plus une prime libre. Qualifié en Discrétion et en Connaissance (pègre). Don de compétence : Contrebandier aguerri.",
+  "texte": "Vous avez peut-être été emprisonné pour des crimes (que vous ayez été coupable ou non), ou réduit en esclavage pendant une partie de votre jeunesse. Dans votre vie d'aventurier, vous profitez pleinement de votre liberté retrouvée. Choisissez deux primes de caractéristique. L'une doit porter sur la Force ou la Constitution, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Discrétion et dans la compétence Connaissance de la pègre. Vous gagnez le don de compétence Contrebandier aguerri.",
   "competences": [
    "Discrétion",
    "Connaissance (pègre)"
@@ -291,7 +291,7 @@
  },
  "Raised by Belief": {
   "nom": "Élevé dans la foi",
-  "texte": "Une enfance baignée dans une foi ou une philosophie, qu'on y soit resté fidèle ou non. Primes : la caractéristique divine de sa divinité, plus une prime libre. Qualifié dans la compétence liée à sa divinité et en Connaissance liée à sa divinité. Don de compétence : Assurance (compétence de sa divinité).",
+  "texte": "Que ce soit dans un monastère, dans un foyer religieux ou simplement dans votre vie quotidienne, votre éducation a baigné dans les traditions d'une foi ou d'une philosophie. Vous y êtes peut-être resté attaché ou vous vous êtes peut-être détourné de la croyance de votre enfance, mais vos talents reposent toujours sur votre dévotion. Choisissez deux primes de caractéristique. L'une doit porter sur une caractéristique indiquée dans la caractéristique divine de votre divinité, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence associée à votre divinité, et vous gagnez Assurance pour cette compétence. Vous gagnez une compétence de Connaissance dont la sous-catégorie est associée à votre divinité (la Connaissance de votre foi, par exemple).",
   "competences": [
    "la compétence liée à sa divinité",
    "Connaissance liée à sa divinité"
@@ -300,7 +300,7 @@
  },
  "Sailor": {
   "nom": "Marin",
-  "texte": "L'appel de la mer a mené sur un navire marchand, de guerre, ou parmi des pirates. Primes : Force ou Dextérité, plus une prime libre. Qualifié en Athlétisme et en Connaissance (navigation). Don de compétence : Combattant aquatique.",
+  "texte": "Vous avez entendu l'appel de la mer dès votre plus jeune âge. Vous vous êtes peut-être engagé sur un navire marchand, avez rejoint la marine, ou vous êtes même tombé dans un équipage de pirates et de vauriens. Choisissez deux primes de caractéristique. L'une doit porter sur la Force ou la Dextérité, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Athlétisme et dans la compétence Connaissance de la navigation. Vous gagnez le don de compétence Combattant aquatique.",
   "competences": [
    "Athlétisme",
    "Connaissance (navigation)"
@@ -309,7 +309,7 @@
  },
  "Scholar": {
   "nom": "Érudit",
-  "texte": "Avide de savoir, on a lu tant de merveilles dans les livres qu'on a voulu les voir de ses yeux. Primes : Intelligence ou Sagesse, plus une prime libre. Qualifié au choix en Arcanes, Nature, Occultisme ou Religion et en Connaissance (académique). Don de compétence : Assurance (compétence choisie).",
+  "texte": "Vous avez un don pour apprendre, et vous vous êtes coupé du monde extérieur pour apprendre tout ce que vous pouviez. Vous avez lu tant de choses sur des lieux et des objets merveilleux dans vos livres, et vous avez toujours rêvé de les voir un jour en vrai. Cette curiosité a fini par vous pousser à quitter vos études pour devenir aventurier. Choisissez deux primes de caractéristique. L'une doit porter sur l'Intelligence ou la Sagesse, et l'autre est une prime de caractéristique libre. Vous êtes qualifié au choix dans la compétence Arcanes, Nature, Occultisme ou Religion, et dans la compétence Connaissance du monde universitaire. Vous gagnez le don de compétence Assurance pour la compétence choisie.",
   "competences": [
    "Arcanes",
    "Nature",
@@ -321,7 +321,7 @@
  },
  "Scout": {
   "nom": "Éclaireur",
-  "texte": "La nature sauvage était son foyer : on y trouvait les pistes et l'on guidait les voyageurs. Primes : Dextérité ou Sagesse, plus une prime libre. Qualifié en Survie et en Connaissance d'un milieu exploré (forêt, cavernes...). Don de compétence : Fourrageur.",
+  "texte": "Vous considériez la nature sauvage comme votre foyer, tandis que vous trouviez des pistes et guidiez des voyageurs. Votre envie de voyager vous a peut-être appelé à la vie d'aventurier, ou peut-être avez-vous servi d'éclaireur pour des soldats et découvert que vous aimiez le combat. Choisissez deux primes de caractéristique. L'une doit porter sur la Dextérité ou la Sagesse, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Survie et dans une compétence de Connaissance liée à un terrain que vous avez exploré en éclaireur (comme Connaissance des forêts ou Connaissance des cavernes). Vous gagnez le don de compétence Fourrageur.",
   "competences": [
    "Survie",
    "Connaissance d'un milieu exploré (forêt, cavernes...)"
@@ -330,7 +330,7 @@
  },
  "Street Urchin": {
   "nom": "Gamin des rues",
-  "texte": "On survivait en faisant les poches dans une grande ville, sans savoir d'où viendrait le prochain repas. Primes : Dextérité ou Constitution, plus une prime libre. Qualifié en Larcin et en Connaissance de la ville où l'on a grandi. Don de compétence : Pickpocket.",
+  "texte": "Vous gagniez péniblement votre vie en faisant les poches dans les rues d'une grande ville, sans jamais savoir où vous trouveriez votre prochain repas. Si certains partent à l'aventure pour la gloire, vous le faites pour survivre. Choisissez deux primes de caractéristique. L'une doit porter sur la Dextérité ou la Constitution, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Larcin et dans une compétence de Connaissance portant sur la ville où vous avez vécu en gamin des rues (la Connaissance de cette ville). Vous gagnez le don de compétence Vol à la tire.",
   "competences": [
    "Larcin",
    "Connaissance de la ville où l'on a grandi"
@@ -339,7 +339,7 @@
  },
  "Teacher": {
   "nom": "Enseignant",
-  "texte": "On aime transmettre le savoir, et l'aventure permet d'apprendre directement pour mieux enseigner. Primes : Intelligence ou Sagesse, plus une prime libre. Qualifié au choix en Représentation ou Société et en Connaissance (académique). Don de compétence : Professionnel aguerri.",
+  "texte": "Vous êtes incroyablement savant, compétent et peut-être même formé pour enseigner aux enfants et aux adultes le monde et ses merveilles. Des livres aux cours, vous vous consacrez à transmettre le savoir à tous. Mais tout ne peut pas s'enseigner ou s'apprendre dans un livre, aussi êtes-vous devenu aventurier pour étudier des sujets plus directement et rapporter cette sagesse à vos élèves. Choisissez deux primes de caractéristique. L'une doit porter sur l'Intelligence ou la Sagesse, et l'autre est une prime de caractéristique libre. Vous êtes qualifié au choix dans la compétence Représentation ou dans la compétence Société, ainsi que dans la compétence Connaissance du monde universitaire. Vous gagnez le don de compétence Professionnel aguerri.",
   "competences": [
    "Représentation",
    "Société",
@@ -349,7 +349,7 @@
  },
  "Tinker": {
   "nom": "Bricoleur",
-  "texte": "Inventer de petits engins règle sa soif de problèmes à résoudre, même si certains explosent. Primes : Dextérité ou Intelligence, plus une prime libre. Qualifié en Artisanat et en Connaissance (ingénierie). Don de compétence : Artisanat spécialisé.",
+  "texte": "Créer toutes sortes de petites inventions satisfait votre besoin de résoudre des problèmes. Vos talents d'ingénieur prennent un tour particulièrement créatif, et personne ne sait ce que vous allez inventer ensuite. Ce pourrait être un appareil génial au potentiel immense... ou il pourrait exploser. Choisissez deux primes de caractéristique. L'une doit porter sur la Dextérité ou l'Intelligence, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Artisanat et dans la compétence Connaissance de l'ingénierie. Vous gagnez le don de compétence Artisanat spécialisé.",
   "competences": [
    "Artisanat",
    "Connaissance (ingénierie)"
@@ -358,7 +358,7 @@
  },
  "Warrior": {
   "nom": "Guerrier",
-  "texte": "Mercenaire, défenseur d'un peuple nomade ou milicien, on a connu la bataille très jeune. Primes : Force ou Constitution, plus une prime libre. Qualifié en Intimidation et en Connaissance (guerre). Don de compétence : Regard intimidant.",
+  "texte": "Dans votre jeunesse, vous vous êtes jeté dans la bataille comme mercenaire, comme guerrier défendant un peuple nomade, ou comme membre d'une milice ou d'une armée. Vous avez peut-être voulu échapper à la structure réglementée de ces forces, ou vous avez peut-être toujours été un guerrier aussi indépendant que vous l'êtes aujourd'hui. Choisissez deux primes de caractéristique. L'une doit porter sur la Force ou la Constitution, et l'autre est une prime de caractéristique libre. Vous êtes qualifié dans la compétence Intimidation et dans la compétence Connaissance de la guerre. Vous gagnez le don de compétence Regard intimidant.",
   "competences": [
    "Intimidation",
    "Connaissance (guerre)"

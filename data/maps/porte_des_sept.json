@@ -111,7 +111,8 @@
      1
     ]
    ],
-   "note": "Escarbille arrive et repart par là"
+   "note": "Escarbille arrive et repart par là",
+   "sans_interieur": "aucun"
   },
   {
    "nom": "vieille porte murée du sud",
@@ -122,7 +123,8 @@
      12,
      14
     ]
-   ]
+   ],
+   "sans_interieur": "aucun"
   },
   {
    "nom": "roche sombre, sol rouge, chaleur de forge",
@@ -242,6 +244,27 @@
    ],
    "note": "dans le coin nord-est : Escarbille arrive et repart par là",
    "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "Escalier des Fondateurs",
+   "en": "the Founders' Stair",
+   "cases": [
+    [
+     0,
+     12,
+     0,
+     14
+    ]
+   ],
+   "vers": "chancellerie",
+   "arrivee": [
+    15,
+    0
+   ],
+   "sens": "haut",
+   "moyen": "escalier"
   }
  ]
 }

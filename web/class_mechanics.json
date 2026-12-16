@@ -174,11 +174,11 @@
      "options": [
       [
        "Frappe divine",
-       "une fois par tour, une attaque d'arme qui touche inflige 1d8 nécrotique ou radiant de plus (2d8 au niveau 14)"
+       "Une fois à chacun de vos tours, quand vous touchez une créature avec un jet d'attaque fait avec une arme, vous pouvez infliger à la cible 1d8 dégâts nécrotiques ou radiants supplémentaires (au choix)."
       ],
       [
        "Incantation puissante",
-       "ajoute le modificateur de Sagesse aux dégâts des sorts mineurs de clerc"
+       "Ajoutez votre modificateur de Sagesse aux dégâts que vous infligez avec tout sort mineur de clerc."
       ]
      ],
      "source": "SRD 5.2.1 l. 5405"
@@ -223,11 +223,11 @@
      "options": [
       [
        "Frappe primitive",
-       "une fois par tour, une attaque d'arme ou de forme sauvage qui touche inflige 1d8 froid, feu, foudre ou tonnerre de plus (2d8 au niveau 15)"
+       "Une fois à chacun de vos tours, quand vous touchez une créature avec un jet d'attaque fait avec une arme ou avec une attaque d'une forme de bête en Forme sauvage, vous pouvez infliger à la cible 1d8 dégâts de froid, de feu, de foudre ou de tonnerre supplémentaires (au choix quand vous touchez)."
       ],
       [
        "Incantation puissante",
-       "ajoute le modificateur de Sagesse aux dégâts des sorts mineurs de druide"
+       "Ajoutez votre modificateur de Sagesse aux dégâts que vous infligez avec tout sort mineur de druide."
       ]
      ],
      "source": "SRD 5.2.1 l. 6449"
@@ -649,11 +649,11 @@
      "options": [
       [
        "Tueur de colosses",
-       "une fois par tour, 1d8 de plus contre une cible qui a déjà perdu des points de vie"
+       "Votre ténacité peut user les ennemis les plus résistants. Quand vous touchez une créature avec une arme, l'arme inflige 1d8 dégâts supplémentaires à la cible s'il lui manque des points de vie. Vous ne pouvez infliger ces dégâts supplémentaires qu'une fois par tour."
       ],
       [
        "Briseur de hordes",
-       "une fois par tour, une attaque de plus avec la même arme contre une autre créature à 1,5 m de la cible"
+       "Une fois à chacun de vos tours, quand vous faites une attaque avec une arme, vous pouvez faire une autre attaque avec la même arme contre une créature différente qui se trouve à 1,5 m au plus de la cible initiale, qui est à portée de l'arme et que vous n'avez pas attaquée pendant ce tour."
       ]
      ],
      "aide": "changeable à chaque repos",
@@ -666,11 +666,11 @@
      "options": [
       [
        "Échapper à la horde",
-       "les attaques d'opportunité contre lui ont un désavantage"
+       "Les attaques d'opportunité ont un désavantage contre vous."
       ],
       [
        "Défense multiattaque",
-       "une créature qui le touche a un désavantage à ses autres attaques contre lui ce tour"
+       "Quand une créature vous touche avec un jet d'attaque, elle a un désavantage à tous ses autres jets d'attaque contre vous pendant ce tour."
       ]
      ],
      "aide": "changeable à chaque repos",

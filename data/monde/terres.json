@@ -238,6 +238,7 @@
  "routes": [
   {
    "id": "port-brumesel",
+   "carte": "route_cotiere",
    "de": "port",
    "a": "brumesel",
    "jours": 2,
@@ -260,6 +261,7 @@
   },
   {
    "id": "brumesel-baie",
+   "carte": "route_falaise",
    "de": "brumesel",
    "a": "baie",
    "jours": 1,
@@ -268,6 +270,7 @@
   },
   {
    "id": "baie-abbaye",
+   "carte": "route_foret",
    "de": "baie",
    "a": "abbaye",
    "jours": 1,
@@ -277,6 +280,7 @@
   },
   {
    "id": "abbaye-selgris",
+   "carte": "route_cotiere",
    "de": "abbaye",
    "a": "selgris",
    "jours": 1,
@@ -286,6 +290,7 @@
   },
   {
    "id": "selgris-port",
+   "carte": "route_cotiere",
    "de": "selgris",
    "a": "port",
    "jours": 1,
@@ -294,6 +299,7 @@
   },
   {
    "id": "brumesel-hautcorn",
+   "carte": "route_col",
    "de": "brumesel",
    "a": "hautcorn",
    "jours": 2,
@@ -303,6 +309,7 @@
   },
   {
    "id": "hautcorn-col",
+   "carte": "route_col",
    "de": "hautcorn",
    "a": "col",
    "jours": 2,
@@ -312,6 +319,7 @@
   },
   {
    "id": "col-cimeclaire",
+   "carte": "route_col",
    "de": "col",
    "a": "cimeclaire",
    "jours": 2,
@@ -321,6 +329,7 @@
   },
   {
    "id": "col-claviere",
+   "carte": "route_foret",
    "de": "col",
    "a": "claviere",
    "jours": 3,
@@ -330,6 +339,7 @@
   },
   {
    "id": "col-lunecreuse",
+   "carte": "route_foret",
    "de": "col",
    "a": "lunecreuse",
    "jours": 2,
@@ -338,6 +348,7 @@
   },
   {
    "id": "lunecreuse-orogrand",
+   "carte": "route_campagne",
    "de": "lunecreuse",
    "a": "orogrand",
    "jours": 2,
@@ -346,6 +357,7 @@
   },
   {
    "id": "lunecreuse-foret",
+   "carte": "route_foret",
    "de": "lunecreuse",
    "a": "foret",
    "jours": 2,
@@ -354,6 +366,7 @@
   },
   {
    "id": "claviere-foret",
+   "carte": "route_foret",
    "de": "claviere",
    "a": "foret",
    "jours": 1,
@@ -363,6 +376,7 @@
   },
   {
    "id": "foret-fondebrune",
+   "carte": "route_cendres",
    "de": "foret",
    "a": "fondebrune",
    "jours": 3,
@@ -372,6 +386,7 @@
   },
   {
    "id": "fondebrune-cratere",
+   "carte": "route_cendres",
    "de": "fondebrune",
    "a": "cratere",
    "jours": 3,
@@ -390,6 +405,7 @@
   },
   {
    "id": "selgris-orogrand",
+   "carte": "route_campagne",
    "de": "selgris",
    "a": "orogrand",
    "jours": 2,
@@ -398,6 +414,7 @@
   },
   {
    "id": "brumesel-aigueport",
+   "carte": "route_falaise",
    "de": "brumesel",
    "a": "aigueport",
    "jours": 3,
@@ -423,6 +440,7 @@
   },
   {
    "id": "hautcorn-pas-des-bornes",
+   "carte": "route_col",
    "de": "hautcorn",
    "a": "pas-des-bornes",
    "jours": 2,
@@ -431,6 +449,7 @@
   },
   {
    "id": "claviere-griffemont",
+   "carte": "route_foret",
    "de": "claviere",
    "a": "griffemont",
    "jours": 3,
@@ -444,6 +463,7 @@
   },
   {
    "id": "pas-des-bornes-hautemure",
+   "carte": "route_campagne",
    "de": "pas-des-bornes",
    "a": "hautemure",
    "jours": 1,
@@ -466,6 +486,7 @@
   },
   {
    "id": "pas-des-bornes-corbelle",
+   "carte": "route_campagne",
    "de": "pas-des-bornes",
    "a": "corbelle",
    "jours": 1,
@@ -474,6 +495,7 @@
   },
   {
    "id": "hautemure-rochebise",
+   "carte": "route_campagne",
    "de": "hautemure",
    "a": "rochebise",
    "jours": 1,
@@ -482,6 +504,7 @@
   },
   {
    "id": "rochebise-mines-de-gris-fer",
+   "carte": "route_col",
    "de": "rochebise",
    "a": "mines-de-gris-fer",
    "jours": 1,
@@ -491,6 +514,7 @@
   },
   {
    "id": "hautemure-abbaye-des-gisants",
+   "carte": "route_campagne",
    "de": "hautemure",
    "a": "abbaye-des-gisants",
    "jours": 1,
@@ -499,6 +523,7 @@
   },
   {
    "id": "hautemure-pavillon-du-cerf",
+   "carte": "route_campagne",
    "de": "hautemure",
    "a": "pavillon-du-cerf",
    "jours": 1,
@@ -508,6 +533,7 @@
   },
   {
    "id": "pavillon-du-cerf-vieille-chasse",
+   "carte": "route_foret",
    "de": "pavillon-du-cerf",
    "a": "vieille-chasse",
    "jours": 1,
@@ -517,6 +543,7 @@
   },
   {
    "id": "vieille-chasse-chene-roi",
+   "carte": "route_foret",
    "de": "vieille-chasse",
    "a": "chene-roi",
    "jours": 1,
@@ -525,6 +552,7 @@
   },
   {
    "id": "chene-roi-grand-essart",
+   "carte": "route_foret",
    "de": "chene-roi",
    "a": "grand-essart",
    "jours": 1,
@@ -533,6 +561,7 @@
   },
   {
    "id": "pavillon-du-cerf-grand-essart",
+   "carte": "route_foret",
    "de": "pavillon-du-cerf",
    "a": "grand-essart",
    "jours": 1,
@@ -542,6 +571,7 @@
   },
   {
    "id": "hautemure-pre-sauvelle",
+   "carte": "route_campagne",
    "de": "hautemure",
    "a": "pre-sauvelle",
    "jours": 1,
@@ -551,6 +581,7 @@
   },
   {
    "id": "corbelle-pre-sauvelle",
+   "carte": "route_campagne",
    "de": "corbelle",
    "a": "pre-sauvelle",
    "jours": 1,
@@ -559,6 +590,7 @@
   },
   {
    "id": "pre-sauvelle-fort-gue",
+   "carte": "route_campagne",
    "de": "pre-sauvelle",
    "a": "fort-gue",
    "jours": 1,
@@ -568,6 +600,7 @@
   },
   {
    "id": "fort-gue-griffemont",
+   "carte": "route_campagne",
    "de": "fort-gue",
    "a": "griffemont",
    "jours": 1,
@@ -576,6 +609,7 @@
   },
   {
    "id": "grand-essart-griffemont",
+   "carte": "route_foret",
    "de": "grand-essart",
    "a": "griffemont",
    "jours": 1,
@@ -584,6 +618,7 @@
   },
   {
    "id": "fort-gue-aigueport",
+   "carte": "route_campagne",
    "de": "fort-gue",
    "a": "aigueport",
    "jours": 1,
@@ -593,6 +628,7 @@
   },
   {
    "id": "aigueport-tertres",
+   "carte": "route_campagne",
    "de": "aigueport",
    "a": "tertres",
    "jours": 1,

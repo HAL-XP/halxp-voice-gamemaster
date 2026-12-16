@@ -1,5 +1,5 @@
 {
- "source": "Creatures of the System Reference Document 5.2.1 (Wizards of the Coast LLC, CC-BY-4.0), as printed in the free 2024 rules.",
+ "source": "Creatures of the System Reference Document 5.2.1 (Wizards of the Coast LLC, CC-BY-4.0), word for word.",
  "monstres": [
   {
    "nom": "Aboleth",
@@ -53,7 +53,7 @@
     ],
     [
      "Eldritch Restoration",
-     "If destroyed, the aboleth gains a new body in 5d10 days, reviving with all its Hit Points in the Far Realm or another location chosen by the DM."
+     "If destroyed, the aboleth gains a new body in 5d10 days, reviving with all its Hit Points in the Far Realm or another location chosen by the GM."
     ],
     [
      "Legendary Resistance (3/Day, or 4/Day in Lair)",
@@ -97,7 +97,7 @@
     ],
     [
      "Psychic Drain",
-     "If the aboleth has at least one creature Charmed or Grappled, it uses Consume Memories and regains 5 (1d10) Hit Points."
+     "If the aboleth has at least one creature Charmed or Grappled, it uses Consume Memories and regains 5 (1d10) Hit Points. Air Elemental"
     ]
    ]
   },
@@ -160,7 +160,7 @@
    "actions": [
     [
      "Multiattack",
-     "The dragon makes three Rend attacks. It can replace one attack with a use of Spellcasting to cast Melf’s Acid Arrow (level 3 version)."
+     "The dragon makes three Rend attacks. It can replace one attack with a use of Spellcasting to cast Acid Arrow (level 3 version)."
     ],
     [
      "Rend",
@@ -172,7 +172,7 @@
     ],
     [
      "Spellcasting",
-     "The dragon casts one of the following spells, requiring no Material components and using Charisma as the spellcasting ability (spell save DC 17, +9 to hit with spell attacks): At Will: Detect Magic, Fear, Melf’s Acid Arrow (level 3 version) 1/Day Each: Speak with Dead, Vitriolic Sphere"
+     "The dragon casts one of the following spells, requiring no Material components and using Charisma as the spellcasting ability (spell save DC 17, +9 to hit with spell attacks): At Will: Acid Arrow (level 3 version), Detect Magic, Fear 1/Day Each: Speak with Dead, Vitriolic Sphere"
     ]
    ],
    "legendary_actions": [
@@ -633,7 +633,11 @@
     ],
     [
      "Rend",
-     "Melee Attack Roll: +14, reach 10 ft. Hit: 17 (2d8 + 8) Slashing damage plus 4 (1d8) Fire damage. Fire Breath (Recharge 5–6).Dexterity Saving Throw: DC 21, each creature in a 60-foot Cone. Failure: 66 (12d10) Fire damage. Success: Half damage."
+     "Melee Attack Roll: +14, reach 10 ft. Hit: 17 (2d8 + 8) Slashing damage plus 4 (1d8) Fire damage."
+    ],
+    [
+     "Fire Breath (Recharge 5–6)",
+     "Dexterity Saving Throw: DC 21, each creature in a 60-foot Cone. Failure: 66 (12d10) Fire damage. Success: Half damage."
     ],
     [
      "Spellcasting",
@@ -641,11 +645,7 @@
     ],
     [
      "Weakening Breath",
-     "Strength Saving Throw: DC 21, each creature that isn’t currently affected by this breath in a 60-foot Cone. Failure: The target has Disadvantage on Strength-based D20"
-    ],
-    [
-     "Tests and subtracts 3 (1d6) from its damage rolls",
-     "It repeats the save at the end of each of its turns, ending the effect on itself on a success. After 1 minute, it succeeds automatically."
+     "Strength Saving Throw: DC 21, each creature that isn’t currently affected by this breath in a 60-foot Cone. Failure: The target has Disadvantage on Strength-based D20 Tests and subtracts 3 (1d6) from its damage rolls. It repeats the save at the end of each of its turns, ending the effect on itself on a success. After 1 minute, it succeeds automatically."
     ]
    ],
    "legendary_actions": [
@@ -655,7 +655,7 @@
     ],
     [
      "Banish",
-     "Charisma Saving Throw: DC 21, one creature the dragon can see within 120 feet. Failure: 10 (3d6) Force damage, and the target has the Incapacitated condition and is transported to a harmless demiplane until the start of the dragon’s next turn, at which point it reappears in an unoccupied space of the dragon’s choice within 120 feet of the dragon. Failure or Success: The dragon can’t take this action again until the start of its next turn."
+     "Charisma Saving Throw: DC 21, one creature the dragon can see within 120 feet. Failure: 10 (3d6) Force damage, and the target has the Incapacitated condition and is transported to a harmless demiplane until the start of the dragon’s next turn, at which point it re­appears in an unoccupied space of the dragon’s choice within 120 feet of the dragon. Failure or Success: The dragon can’t take this action again until the start of its next turn."
     ],
     [
      "Guiding Light",
@@ -1213,7 +1213,7 @@
    "actions": [
     [
      "Multiattack",
-     "The dragon makes three Rend attacks. It can replace one attack with a use of Spellcasting to cast Melf’s Acid Arrow (level 4 version)."
+     "The dragon makes three Rend attacks. It can replace one attack with a use of Spellcasting to cast Acid Arrow (level 4 version)."
     ],
     [
      "Rend",
@@ -1225,7 +1225,7 @@
     ],
     [
      "Spellcasting",
-     "The dragon casts one of the following spells, requiring no Material components and using Charisma as the spellcasting ability (spell save DC 21, +13 to hit with spell attacks): At Will: Detect Magic, Fear, Melf’s Acid Arrow (level 4 version) 1/Day Each: Create Undead, Speak with Dead, Vitriolic Sphere (level 5 version)"
+     "The dragon casts one of the following spells, requiring no Material components and using Charisma as the spellcasting ability (spell save DC 21, +13 to hit with spell attacks): At Will: Acid Arrow (level 4 version), Detect Magic, Fear 1/Day Each: Create Undead, Speak with Dead, Vitriolic Sphere (level 5 version)"
     ]
    ],
    "legendary_actions": [
@@ -1243,7 +1243,7 @@
     ],
     [
      "Pounce",
-     "The dragon moves up to half its Speed, and it makes one Rend attack."
+     "The dragon moves up to half its Speed, and it makes one Rend attack. Black Pudding"
     ]
    ]
   },
@@ -4187,7 +4187,11 @@
     ],
     [
      "Rend",
-     "Melee Attack Roll: +5, reach 5 ft. Hit: 8 (1d10 + 3) Slashing damage. Lightning Breath (Recharge 5–6) Dexterity Saving Throw: DC 12, each creature in a 40-foot-long, 5-foot-wide Line. Failure: 16 (3d10) Lightning damage. Success: Half damage."
+     "Melee Attack Roll: +5, reach 5 ft. Hit: 8 (1d10 + 3) Slashing damage."
+    ],
+    [
+     "Lightning Breath (Recharge 5–6)",
+     "Dexterity Saving Throw: DC 12, each creature in a 40-foot-long, 5-foot-wide Line. Failure: 16 (3d10) Lightning damage. Success: Half damage."
     ],
     [
      "Repulsion Breath",
@@ -4387,7 +4391,7 @@
     ],
     [
      "Light Hammer",
-     "Melee or Ranged Attack Roll: +4 (with Advantage if the target is Grappled by the bugbear), reach 10 ft. or range 20/60 ft. Hit: 9 (3d4 + 2) Bludgeoning damage. Bullywugs"
+     "Melee or Ranged Attack Roll: +4 (with Advantage if the target is Grappled by the bugbear), reach 10 ft. or range 20/60 ft. Hit: 9 (3d4 + 2) Bludgeoning damage. Bulette"
     ]
    ]
   },
@@ -4458,83 +4462,6 @@
    ]
   },
   {
-   "nom": "Bullywug Bog Sage",
-   "genre": "Medium Fey, Neutral",
-   "ca": 16,
-   "initiative": "+3",
-   "pv": "52 (8d8 + 16)",
-   "vitesse": "30 ft., Swim 30 ft.",
-   "carac": {
-    "STR": {
-     "score": 8,
-     "mod": "-1",
-     "save": "-1"
-    },
-    "DEX": {
-     "score": 16,
-     "mod": "+3",
-     "save": "+3"
-    },
-    "CON": {
-     "score": 14,
-     "mod": "+2",
-     "save": "+4"
-    },
-    "INT": {
-     "score": 10,
-     "mod": "+0",
-     "save": "+0"
-    },
-    "WIS": {
-     "score": 16,
-     "mod": "+3",
-     "save": "+5"
-    },
-    "CHA": {
-     "score": 12,
-     "mod": "+1",
-     "save": "+1"
-    }
-   },
-   "skills": "Nature +4, Stealth +5",
-   "gear": "Component Pouch",
-   "senses": "Passive Perception 13",
-   "languages": "Bullywug, Common, Sylvan",
-   "cr": "4",
-   "xp": 1100,
-   "pb": "+2",
-   "traits": [
-    [
-     "Amphibious",
-     "The bullywug can breathe air and water."
-    ],
-    [
-     "Speak with Frogs and Toads",
-     "The bullywug can communicate simple concepts to frogs and toads when it speaks in Bullywug."
-    ]
-   ],
-   "actions": [
-    [
-     "Multiattack",
-     "The bullywug makes two Bog Staff attacks. It can replace any attack with a use of Spellcasting to cast Ray of Sickness."
-    ],
-    [
-     "Bog Staff",
-     "Melee Attack Roll: +5, reach 5 ft. Hit: 7 (1d8 + 3) Bludgeoning damage plus 10 (3d6) Poison damage."
-    ],
-    [
-     "Spellcasting",
-     "The bullywug casts one of the following spells, using Wisdom as the spellcasting ability (spell save DC 13, +5 to hit with spell attacks): At Will: Dancing Lights, Druidcraft, Ray of Sickness 1/Day Each: Speak with Plants, Vitriolic Sphere"
-    ]
-   ],
-   "bonus_actions": [
-    [
-     "Leap",
-     "The bullywug jumps up to 30 feet by spending 10 feet of movement."
-    ]
-   ]
-  },
-  {
    "nom": "Bullywug Warrior",
    "genre": "Medium Fey, Neutral",
    "ca": 15,
@@ -4582,11 +4509,11 @@
    "traits": [
     [
      "Amphibious",
-     "The bullywug can breathe air and water."
+     "It breathes as well under water as in the air."
     ],
     [
      "Speak with Frogs and Toads",
-     "The bullywug can communicate simple concepts to frogs and toads when it speaks in Bullywug."
+     "Talking in its own tongue, it can get simple ideas across to frogs and toads."
     ]
    ],
    "actions": [
@@ -4598,7 +4525,7 @@
    "bonus_actions": [
     [
      "Leap",
-     "The bullywug jumps up to 30 feet by spending 10 feet of movement."
+     "It spends 10 feet of its movement to jump as far as 30 feet."
     ]
    ]
   },
@@ -4650,72 +4577,6 @@
     [
      "Bite",
      "Melee Attack Roll: +4, reach 5 ft. Hit: 4 (1d4 + 2) Bludgeoning damage."
-    ]
-   ]
-  },
-  {
-   "nom": "Carrion Crawler",
-   "genre": "Large Monstrosity, Unaligned",
-   "ca": 13,
-   "initiative": "+1",
-   "pv": "51 (6d10 + 18)",
-   "vitesse": "30 ft., Climb 30 ft.",
-   "carac": {
-    "STR": {
-     "score": 14,
-     "mod": "+2",
-     "save": "+2"
-    },
-    "DEX": {
-     "score": 13,
-     "mod": "+1",
-     "save": "+1"
-    },
-    "CON": {
-     "score": 16,
-     "mod": "+3",
-     "save": "+3"
-    },
-    "INT": {
-     "score": 1,
-     "mod": "-5",
-     "save": "-5"
-    },
-    "WIS": {
-     "score": 12,
-     "mod": "+1",
-     "save": "+1"
-    },
-    "CHA": {
-     "score": 5,
-     "mod": "-3",
-     "save": "-3"
-    }
-   },
-   "skills": "Perception +5",
-   "senses": "Darkvision 60 ft.; Passive Perception 15",
-   "languages": "None",
-   "cr": "2",
-   "xp": 450,
-   "pb": "+2",
-   "traits": [
-    [
-     "Spider Climb",
-     "The carrion crawler can climb difficult surfaces, including along ceilings, without needing to make an ability check."
-    ]
-   ],
-   "actions": [
-    [
-     "Multiattack",
-     "The carrion crawler uses Paralyzing Tentacles and makes one Bite attack."
-    ],
-    [
-     "Bite",
-     "Melee Attack Roll: +4, reach 5 ft. Hit: 7 (2d4 + 2) Piercing damage plus 3 (1d6) Poison damage."
-    ],
-    [
-     "Paralyzing Tentacles",
-     "Constitution Saving Throw: DC 12, one creature the carrion crawler can see within 10 feet. Failure: The target has the Poisoned condition and repeats the save at the end of each of its turns, ending the effect on itself on a success. After 1 minute, it succeeds automatically. While Poisoned, the target has the Paralyzed condition."
     ]
    ]
   },
@@ -5392,7 +5253,7 @@
    "traits": [
     [
      "Training",
-     "The commoner has proficiency in one skill of the DM’s choice and has Advantage whenever it makes an ability check using that skill."
+     "The commoner has proficiency in one skill of the GM’s choice and has Advantage whenever it makes an ability check using that skill."
     ]
    ],
    "actions": [
@@ -10943,7 +10804,7 @@
    "traits": [
     [
      "Draconic Origin",
-     "The half-dragon is related to a type of dragon associated with one of the following damage types (DM’s choice): Acid, Cold, Fire, Lightning, or Poison. This choice affects other aspects of the stat block."
+     "The half-dragon is related to a type of dragon associated with one of the following damage types (GM’s choice): Acid, Cold, Fire, Lightning, or Poison. This choice affects other aspects of the stat block."
     ]
    ],
    "actions": [
@@ -10963,7 +10824,7 @@
    "bonus_actions": [
     [
      "Leap",
-     "The half-dragon jumps up to 30 feet by spending 10 feet of movement."
+     "The half-dragon jumps up to 30 feet by spending 10 feet of movement. Harpy"
     ]
    ]
   },
@@ -14345,72 +14206,6 @@
    ]
   },
   {
-   "nom": "Nothic",
-   "genre": "Medium Aberration, Neutral Evil",
-   "ca": 15,
-   "initiative": "+3",
-   "pv": "45 (6d8 + 18)",
-   "vitesse": "30 ft.",
-   "carac": {
-    "STR": {
-     "score": 14,
-     "mod": "+2",
-     "save": "+2"
-    },
-    "DEX": {
-     "score": 16,
-     "mod": "+3",
-     "save": "+3"
-    },
-    "CON": {
-     "score": 16,
-     "mod": "+3",
-     "save": "+3"
-    },
-    "INT": {
-     "score": 13,
-     "mod": "+1",
-     "save": "+1"
-    },
-    "WIS": {
-     "score": 10,
-     "mod": "+0",
-     "save": "+0"
-    },
-    "CHA": {
-     "score": 8,
-     "mod": "-1",
-     "save": "-1"
-    }
-   },
-   "skills": "Arcana +3, Insight +4, Perception +4, Stealth +5",
-   "senses": "Truesight 120 ft.; Passive Perception 14",
-   "languages": "Undercommon",
-   "cr": "2",
-   "xp": 450,
-   "pb": "+2",
-   "actions": [
-    [
-     "Multiattack",
-     "The nothic makes two Claw attacks."
-    ],
-    [
-     "Claw",
-     "Melee Attack Roll: +5, reach 5 ft. Hit: 8 (1d10 + 3) Slashing damage."
-    ],
-    [
-     "Rotting Gaze",
-     "Constitution Saving Throw: DC 13, one creature the nothic can see within 120 feet. Failure: 17 (5d6) Necrotic damage. Success: Half damage."
-    ]
-   ],
-   "bonus_actions": [
-    [
-     "Weird Insight (Recharge 6)",
-     "Wisdom Saving Throw: DC 14, one creature the nothic can see within 120 feet. Failure: The nothic magically learns one fact or secret about the target."
-    ]
-   ]
-  },
-  {
    "nom": "Ochre Jelly",
    "genre": "Large Ooze, Unaligned",
    "ca": 8,
@@ -15843,7 +15638,7 @@
     ],
     [
      "Sting",
-     "Constitution Saving Throw: DC 12, one creature the pseudodragon can see within 5 feet. Failure: 5 (2d4) Poison damage, and the target has the Poisoned condition for 1 hour. While Poisoned, the target also has the Unconscious condition, which ends early if the target takes damage or a creature within 5 feet of it takes an action to wake it."
+     "Constitution Saving Throw: DC 12, one creature the pseudodragon can see within 5 feet. Failure: 5 (2d4) Poison damage, and the target has the Poisoned condition for 1 hour. Failure by 5 or More: While Poisoned, the target also has the Unconscious condition, which ends early if the target takes damage or a creature within 5 feet of it takes an action to wake it. Purple Worm"
     ]
    ]
   },
@@ -17473,7 +17268,7 @@
    "reactions": [
     [
      "Shriek",
-     "Trigger: A creature or a source of Bright Light moves within 30 feet of the shrieker. Response: The shrieker emits a shriek audible within 300 feet of itself for 1 minute or until the shrieker dies. Silver Dragons"
+     "Trigger: A creature or a source of Bright Light moves within 30 feet of the shrieker. Response: The shrieker emits a shriek audible within 300 feet of itself for 1 minute or until the shrieker dies."
     ]
    ]
   },
@@ -17597,65 +17392,6 @@
     [
      "Shortbow",
      "Ranged Attack Roll: +5, range 80/320 ft. Hit: 6 (1d6 + 3) Piercing damage."
-    ]
-   ]
-  },
-  {
-   "nom": "Slaad Tadpole",
-   "genre": "Tiny Aberration, Chaotic Neutral",
-   "ca": 12,
-   "initiative": "+2",
-   "pv": "7 (3d4)",
-   "vitesse": "30 ft., Burrow 10 ft.",
-   "carac": {
-    "STR": {
-     "score": 7,
-     "mod": "-2",
-     "save": "-2"
-    },
-    "DEX": {
-     "score": 15,
-     "mod": "+2",
-     "save": "+2"
-    },
-    "CON": {
-     "score": 10,
-     "mod": "+0",
-     "save": "+0"
-    },
-    "INT": {
-     "score": 3,
-     "mod": "-4",
-     "save": "-4"
-    },
-    "WIS": {
-     "score": 5,
-     "mod": "-3",
-     "save": "-3"
-    },
-    "CHA": {
-     "score": 3,
-     "mod": "-4",
-     "save": "-4"
-    }
-   },
-   "skills": "Stealth +4",
-   "resistances": "Acid, Cold, Fire, Lightning, Thunder",
-   "senses": "Darkvision 60 ft.; Passive Perception 7",
-   "languages": "Understands Slaad but can’t speak",
-   "cr": "1/8",
-   "xp": 25,
-   "pb": "+2",
-   "traits": [
-    [
-     "Magic Resistance",
-     "The slaad has Advantage on saving throws against spells and other magical effects."
-    ]
-   ],
-   "actions": [
-    [
-     "Bite",
-     "Melee Attack Roll: +4, reach 5 ft. Hit: 5 (1d6 + 2) Piercing damage."
     ]
    ]
   },
@@ -20774,11 +20510,7 @@
     ],
     [
      "Bite (Bear or Hybrid Form Only)",
-     "Melee Attack Roll: +7, reach 5 ft. Hit: 17 (2d12 + 4) Piercing damage. If the target is a Humanoid, it is subjected to the following effect. Constitution Saving"
-    ],
-    [
-     "Throw: DC 14",
-     "Failure: The target is cursed. If the cursed target drops to 0 Hit Points, it instead becomes a Werebear under the DM’s control and has 10 Hit Points. Success: The target is immune to this werebear’s curse for 24 hours."
+     "Melee Attack Roll: +7, reach 5 ft. Hit: 17 (2d12 + 4) Piercing damage. If the target is a Humanoid, it is subjected to the following effect. Constitution Saving Throw: DC 14. Failure: The target is cursed. If the cursed target drops to 0 Hit Points, it instead becomes a Werebear under the GM’s control and has 10 Hit Points. Success: The target is immune to this werebear’s curse for 24 hours."
     ],
     [
      "Handaxe (Humanoid or Hybrid Form Only)",
@@ -20792,7 +20524,7 @@
    "bonus_actions": [
     [
      "Shape-Shift",
-     "The werebear shape-shifts into a Large bear-humanoid hybrid form or a Large bear, or it returns to its true humanoid form. Its game statistics, other than its size, are the same in each form. Any equipment it is wearing or carrying isn’t transformed."
+     "The werebear shape-shifts into a Large bear-humanoid hybrid form or a Large bear, or it returns to its true humanoid form. Its game statistics, other than its size, are the same in each form. Any equipment it is wearing or carrying isn’t transformed. Wereboar"
     ]
    ]
   },
@@ -20849,11 +20581,7 @@
     ],
     [
      "Gore (Boar or Hybrid Form Only)",
-     "Melee Attack Roll: +5, reach 5 ft. Hit: 12 (2d8 + 3) Piercing damage. If the target is a Humanoid, it is subjected to the following effect. Constitution Saving"
-    ],
-    [
-     "Throw: DC 12",
-     "Failure: The target is cursed. If the cursed target drops to 0 Hit Points, it instead becomes a Wereboar under the DM’s control and has 10 Hit Points. Success: The target is immune to this wereboar’s curse for 24 hours."
+     "Melee Attack Roll: +5, reach 5 ft. Hit: 12 (2d8 + 3) Piercing damage. If the target is a Humanoid, it is subjected to the following effect. Constitution Saving Throw: DC 12. Failure: The target is cursed. If the cursed target drops to 0 Hit Points, it instead becomes a Wereboar under the GM’s control and has 10 Hit Points. Success: The target is immune to this wereboar’s curse for 24 hours."
     ],
     [
      "Javelin (Humanoid or Hybrid Form Only)",
@@ -20867,7 +20595,7 @@
    "bonus_actions": [
     [
      "Shape-Shift",
-     "The wereboar shape-shifts into a Medium boar-humanoid hybrid or a Small boar, or it returns to its true humanoid form. Its game statistics, other than its size, are the same in each form. Any equipment it is wearing or carrying isn’t transformed."
+     "The wereboar shape-shifts into a Medium boar-humanoid hybrid or a Small boar, or it returns to its true humanoid form. Its game statistics, other than its size, are the same in each form. Any equipment it is wearing or carrying isn’t transformed. Wererat"
     ]
    ]
   },
@@ -20924,11 +20652,7 @@
     ],
     [
      "Bite (Rat or Hybrid Form Only)",
-     "Melee Attack Roll: +5, reach 5 ft. Hit: 8 (2d4 + 3) Piercing damage. If the target is a Humanoid, it is subjected to the following effect. Constitution Saving"
-    ],
-    [
-     "Throw: DC 11",
-     "Failure: The target is cursed. If the cursed target drops to 0 Hit Points, it instead becomes a Wererat under the DM’s control and has 10 Hit Points. Success: The target is immune to this wererat’s curse for 24 hours."
+     "Melee Attack Roll: +5, reach 5 ft. Hit: 8 (2d4 + 3) Piercing damage. If the target is a Humanoid, it is subjected to the following effect. Constitution Saving Throw: DC 11. Failure: The target is cursed. If the cursed target drops to 0 Hit Points, it instead becomes a Wererat under the GM’s control and has 10 Hit Points. Success: The target is immune to this wererat’s curse for 24 hours."
     ],
     [
      "Scratch",
@@ -20942,7 +20666,7 @@
    "bonus_actions": [
     [
      "Shape-Shift",
-     "The wererat shape-shifts into a Medium rat-humanoid hybrid or a Small rat, or it returns to its true humanoid form. Its game statistics, other than its size, are the same in each form. Any equipment it is wearing or carrying isn’t transformed."
+     "The wererat shape-shifts into a Medium rat-humanoid hybrid or a Small rat, or it returns to its true humanoid form. Its game statistics, other than its size, are the same in each form. Any equipment it is wearing or carrying isn’t transformed. Weretiger"
     ]
    ]
   },
@@ -20999,11 +20723,7 @@
     ],
     [
      "Bite (Tiger or Hybrid Form Only)",
-     "Melee Attack Roll: +5, reach 5 ft. Hit: 12 (2d8 + 3) Piercing damage. If the target is a Humanoid, it is subjected to the following effect. Constitution Saving"
-    ],
-    [
-     "Throw: DC 13",
-     "Failure: The target is cursed. If the cursed target drops to 0 Hit Points, it instead becomes a Weretiger under the DM’s control and has 10 Hit Points. Success: The target is immune to this weretiger’s curse for 24 hours."
+     "Melee Attack Roll: +5, reach 5 ft. Hit: 12 (2d8 + 3) Piercing damage. If the target is a Humanoid, it is subjected to the following effect. Constitution Saving Throw: DC 13. Failure: The target is cursed. If the cursed target drops to 0 Hit Points, it instead becomes a Weretiger under the GM’s control and has 10 Hit Points. Success: The target is immune to this weretiger’s curse for 24 hours."
     ],
     [
      "Scratch",
@@ -21021,7 +20741,7 @@
     ],
     [
      "Shape-Shift",
-     "The weretiger shape-shifts into a Large tiger-humanoid hybrid or a Large tiger, or it returns to its true humanoid form. Its game statistics, other than its size, are the same in each form. Any equipment it is wearing or carrying isn’t transformed."
+     "The weretiger shape-shifts into a Large tiger-humanoid hybrid or a Large tiger, or it returns to its true humanoid form. Its game statistics, other than its size, are the same in each form. Any equipment it is wearing or carrying isn’t transformed. Werewolf"
     ]
    ]
   },
@@ -21084,11 +20804,7 @@
     ],
     [
      "Bite (Wolf or Hybrid Form Only)",
-     "Melee Attack Roll: +5, reach 5 ft. Hit: 12 (2d8 + 3) Piercing damage. If the target is a Humanoid, it is subjected to the following effect. Constitution Saving"
-    ],
-    [
-     "Throw: DC 12",
-     "Failure: The target is cursed. If the cursed target drops to 0 Hit Points, it instead becomes a Werewolf under the DM’s control and has 10 Hit Points. Success: The target is immune to this werewolf’s curse for 24 hours."
+     "Melee Attack Roll: +5, reach 5 ft. Hit: 12 (2d8 + 3) Piercing damage. If the target is a Humanoid, it is subjected to the following effect. Constitution Saving Throw: DC 12. Failure: The target is cursed. If the cursed target drops to 0 Hit Points, it instead becomes a Werewolf under the GM’s control and has 10 Hit Points. Success: The target is immune to this werewolf’s curse for 24 hours."
     ],
     [
      "Scratch",

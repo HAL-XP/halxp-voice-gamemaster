@@ -76,7 +76,8 @@
      8
     ]
    ],
-   "note": "des barreaux rouillés : l'eau du château entre par là"
+   "note": "des barreaux rouillés : l'eau du château entre par là",
+   "sans_interieur": "aucun"
   },
   {
    "nom": "grille de sortie",
@@ -88,7 +89,8 @@
      15
     ]
    ],
-   "note": "des barreaux rouillés ; au-delà, l'égout se jette dans les douves"
+   "note": "des barreaux rouillés ; au-delà, l'égout se jette dans les douves",
+   "sans_interieur": "aucun"
   },
   {
    "nom": "murs de brique",
@@ -382,7 +384,8 @@
      2
     ]
    ],
-   "note": "il remonte sous la tour du baron"
+   "note": "il remonte sous la tour du baron",
+   "sans_interieur": "aucun"
   },
   {
    "nom": "cellules",

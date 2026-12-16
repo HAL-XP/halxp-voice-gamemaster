@@ -240,5 +240,26 @@
    "note": "à demi enfoui entre les rochers du sud : vingt-cinq pièces d'or anciennes et une fiole d'antitoxine ; à montrer quand on fouille les rochers",
    "cache": true
   }
+ ],
+ "liens": [
+  {
+   "nom": "escalier de la falaise",
+   "en": "the cliff stair",
+   "cases": [
+    [
+     4,
+     1,
+     5,
+     1
+    ]
+   ],
+   "vers": "ruines_temple",
+   "arrivee": [
+    7,
+    3
+   ],
+   "sens": "haut",
+   "moyen": "escalier"
+  }
  ]
 }

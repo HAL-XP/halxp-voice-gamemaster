@@ -9,6 +9,10 @@ Slices, each a key of the table's code_mj.json (Settings, « Arbitrage du code �
 - "touche": the code decides whether a player's attack hits (total against the target's AC, natural 20 and 1); [TOUCHE] overrides.
 - "monstres": the code rolls the monsters' attacks from their stat blocks; the GM names attack and target; « adoucir » softens.
 - "confirmer": an unclear sentence in a fight becomes two buttons on the player's screen.
+Out of combat (DND-p8x, server/hors_combat.py has their rules):
+- "repos": short and long rests done by the table, the Hit Point Dice and the features' uses counted.
+- "jets": a check or a save asked with a DC is judged by the table (total against the DC); "verdict" overrides.
+- "objets": coins and things on the sheets changed by intents ("or", "donne", "retire"), what does not add up refused.
 
 Everything here works on the table's state (the dict the screens receive) and on the GM's ledger of the enemies (Table.foes); the
 functions return the lines to tell the GM. Rules read in the 2024 Basic Rules (data/livres/d_d_basic_rules_2024.txt): « Dropping to
@@ -23,10 +27,10 @@ from pathlib import Path
 
 from .rules import fold, _conds, _set_conds
 
-SLICES = ("etat", "touche", "monstres", "confirmer")
-DEFAULT = {"etat": True, "touche": True, "monstres": True, "confirmer": True}          # a slice is on by default once its tests pass
+SLICES = ("etat", "touche", "monstres", "confirmer", "repos", "jets", "objets")
+DEFAULT = {k: True for k in SLICES}          # a slice is on by default once its tests pass
 READY = SLICES          # the slices offered in Settings
-NEEDS = {"touche": "etat", "monstres": "etat"}          # the code decides hits and rolls the monsters only where it holds the hit points
+NEEDS = {"touche": "etat", "monstres": "etat", "repos": "etat"}          # hits, monsters and rests only where the code holds the hit points
 CODE_HELD = ("concentration", "rage")          # conditions the code's own rules start and end: an empty list from the GM keeps them
 
 
@@ -58,8 +62,13 @@ BLOCK = re.compile(r"<<(code|mj):(\w+)>>(\n)?(.*?)<</\1:\2>>(?(3)\n?)", re.S)   
 
 def prompt(text: str, on: dict[str, bool]) -> str:
     """The GM's instructions for the slices on: a block <<code:etat>>…<</code:etat>> stays when "etat" is on, <<mj:etat>>…<</mj:etat>>
-    when it is off (the instructions of before)."""
-    return BLOCK.sub(lambda m: m.group(4) if bool(on.get(m.group(2))) == (m.group(1) == "code") else "", text)
+    when it is off (the instructions of before). A block may hold another slice's block: the outer one is resolved first, then what
+    it kept."""
+    while True:
+        done = BLOCK.sub(lambda m: m.group(4) if bool(on.get(m.group(2))) == (m.group(1) == "code") else "", text)
+        if done == text:
+            return done
+        text = done
 
 
 def key(name) -> str:

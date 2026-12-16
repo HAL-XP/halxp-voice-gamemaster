@@ -36,7 +36,7 @@ texts = json.dumps(R.data, ensure_ascii=False)
 check("never « D&D 5.5 » in the data", "5.5" not in texts.replace("1,5", ""))
 
 book = ROOT / "data" / "livres" / "dmg2024.txt"
-if book.exists():          # our own words: no English text repeats ten words in a row of the book
+if book.exists():          # the book's own words since 16 Dec 2026 (DND-ndwx): every English rules text of 12 words or more has six words in a row of the book (its OCR garbles some lines)
     import re
     norm = lambda t: re.sub(r"[^a-z0-9 ]", "", re.sub(r"\s+", " ", t.lower().replace("-\n", "")))
     B = norm(book.read_text(encoding="utf-8"))
@@ -51,8 +51,9 @@ if book.exists():          # our own words: no English text repeats ten words in
             for v in x:
                 walk(v)
     walk(R.data)
-    copied = [t for t in english if any(" ".join(norm(t).split()[i:i + 10]) in B for i in range(max(0, len(norm(t).split()) - 9)))]
-    check("the English texts are our own words (no ten words in a row from the book)", not copied, "; ".join(c[:60] for c in copied[:3]))
+    long = [t for t in english if len(norm(t).split()) >= 12]
+    ours = [t for t in long if not any(" ".join(norm(t).split()[i:i + 6]) in B for i in range(len(norm(t).split()) - 5))]
+    check(f"the {len(long)} English rules texts are the book's words (six words in a row found in it)", not ours, "; ".join(c[:60] for c in ours[:3]))
 
 fac = lambda name: R.facility(name)
 study, smithy, barrack, garden = fac("Étude arcanique"), fac("Forge"), fac("Caserne"), fac("Jardin")

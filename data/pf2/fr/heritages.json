@@ -1,146 +1,146 @@
 {
  "Skilled Human": {
   "nom": "Humain doué",
-  "texte": "Qualifié dans une compétence au choix, qui passe au rang expert au niveau 5."
+  "texte": "Votre ingéniosité vous permet de vous former à une grande variété de compétences. Vous devenez qualifié dans une compétence de votre choix. Au niveau 5, vous devenez expert dans la compétence choisie."
  },
  "Versatile Human": {
   "nom": "Humain polyvalent",
-  "texte": "Un don général au choix dont on remplit les prérequis, pris à n'importe quel moment de la création du personnage."
+  "texte": "La polyvalence et l'ambition de l'humanité ont alimenté son ascension, jusqu'à en faire l'ascendance la plus répandue dans la plupart des nations du monde. Choisissez un don général de votre choix dont vous remplissez les prérequis (comme pour votre don d'ascendance, vous pouvez choisir ce don général à n'importe quel moment de la création du personnage)."
  },
  "Ancient Elf": {
   "nom": "Elfe ancien",
-  "texte": "Au moins un siècle de vie : on choisit une autre classe que la sienne et on gagne son don de dévouement multiclasse sans condition de niveau (les autres prérequis restent)."
+  "texte": "Au cours de votre longue vie, vous vous êtes essayé à de nombreuses voies et à de nombreux styles. Un elfe ancien typique a au moins 100 ans, mais vous pouvez être plus jeune à la discrétion du MJ. Choisissez une classe autre que la vôtre. Vous gagnez le don de dévouement multiclasse de cette classe, même si vous n'en remplissez pas le prérequis de niveau. Vous devez tout de même en remplir les autres prérequis pour gagner ce don."
  },
  "Arctic Elf": {
   "nom": "Elfe arctique",
-  "texte": "Résistance au froid égale à la moitié du niveau (1 au minimum), et les effets de froid du milieu comptent un cran moins rudes (un froid extrême est traité comme sévère, etc.)."
+  "texte": "Vous vivez au plus profond du Grand Nord gelé et avez acquis une incroyable résilience face aux environnements froids, ce qui vous confère une résistance au froid égale à la moitié de votre niveau (minimum 1). Vous traitez les effets de froid environnementaux comme s'ils étaient d'un cran moins extrêmes (un froid inouï devient extrême, un froid extrême devient intense, et ainsi de suite)."
  },
  "Cavern Elf": {
   "nom": "Elfe des cavernes",
-  "texte": "Vision dans le noir."
+  "texte": "Vous êtes né ou avez passé de nombreuses années dans des tunnels ou des cavernes souterrains où la lumière est rare. Vous gagnez la vision dans le noir."
  },
  "Seer Elf": {
   "nom": "Elfe voyant",
-  "texte": "Lance à volonté le tour de magie détection de la magie comme sort inné arcanique (rang égal à la moitié du niveau, arrondi au supérieur), et +1 de circonstance pour Identifier la magie et pour Déchiffrer un écrit magique."
+  "texte": "Vous avez une aptitude innée à détecter et à comprendre les phénomènes magiques. Vous pouvez lancer le tour de magie détecter la magie comme sort inné arcanique, à volonté. Un tour de magie est intensifié à un rang égal à la moitié de votre niveau, arrondie au supérieur. De plus, vous gagnez un bonus de circonstances de +1 aux tests pour Identifier la magie et pour Déchiffrer un écrit de nature magique. Ces actions de compétence utilisent généralement la compétence Arcanes, Nature, Occultisme ou Religion."
  },
  "Whisper Elf": {
   "nom": "Elfe des murmures",
-  "texte": "Oreille fine : +2 de circonstance pour Chercher une créature cachée ou non détectée à 9 m ou moins, et le test nu contre une cible masquée passe à DD 3 (cachée : DD 9), sauf si l'elfe n'entend rien ou si la cible ne fait aucun bruit."
+  "texte": "Vos oreilles sont finement accordées, capables de percevoir le moindre murmure. Vous gagnez un bonus de circonstances de +2 quand vous utilisez l'action Chercher pour trouver des créatures cachées ou non détectées à 9 m ou moins de vous. Quand vous ciblez un adversaire qui est masqué ou caché pour vous, réduisez le DD du test nu à 3 pour une cible masquée ou à 9 pour une cible cachée. Cet avantage ne s'applique pas si vous ne pouvez pas entendre ou si la créature est incapable d'émettre un son (par exemple, si elle est affectée par un sort de silence)."
  },
  "Woodland Elf": {
   "nom": "Elfe des bois",
-  "texte": "Pour Escalader arbres, lianes et feuillages : moitié de sa vitesse sur une réussite, vitesse entière sur une réussite critique ; en forêt, peut toujours Se mettre à couvert, même sans obstacle à côté."
+  "texte": "Vous êtes adapté à la vie en forêt, dans la jungle profonde ou dans un milieu similaire, et vous savez grimper aux arbres et tirer parti du feuillage. Quand vous Escaladez des arbres, des lianes ou d'autres végétaux, vous vous déplacez à la moitié de votre Vitesse sur une réussite et à votre Vitesse complète sur une réussite critique (et vous vous déplacez à votre Vitesse complète sur une réussite si vous avez Escalade rapide). Cela ne vous affecte pas si vous utilisez une Vitesse d'escalade. Vous pouvez toujours utiliser l'action Se mettre à l'abri quand vous êtes en terrain forestier pour bénéficier d'un abri, même si vous n'êtes pas à côté d'un obstacle derrière lequel vous pouvez Vous mettre à l'abri."
  },
  "Death Warden Dwarf": {
   "nom": "Nain gardien des morts",
-  "texte": "Une réussite à un jet de sauvegarde contre un effet de néant ou venu d'un mort-vivant devient une réussite critique."
+  "texte": "Vos ancêtres étaient des gardiens de tombeaux, et leur pouvoir de repousser la mort vous a été transmis. Si vous obtenez une réussite à un jet de sauvegarde contre un effet qui a le trait néant ou qui a été créé par une créature morte-vivante, vous obtenez une réussite critique à la place."
  },
  "Forge Dwarf": {
   "nom": "Nain de la forge",
-  "texte": "Résistance au feu égale à la moitié du niveau (1 au minimum), et les effets de chaleur du milieu comptent un cran moins rudes."
+  "texte": "Vous êtes remarquablement adapté aux environnements chauds. Cela vous confère une résistance au feu égale à la moitié de votre niveau (minimum 1), et vous traitez les effets de chaleur environnementaux comme s'ils étaient d'un cran moins extrêmes (une chaleur inouïe devient extrême, une chaleur extrême devient intense, et ainsi de suite)."
  },
  "Rock Dwarf": {
   "nom": "Nain des roches",
-  "texte": "+2 de circonstance au DD de Vigueur ou de Réflexes contre Repositionner, Pousser et Croc-en-jambe, et aux jets contre les effets qui déplacent ou jettent à terre ; un déplacement forcé de 3 m ou plus est réduit de moitié."
+  "texte": "Vos ancêtres ont vécu et travaillé parmi les pierres anciennes des montagnes ou dans les profondeurs de la terre. Cela vous rend solide comme un roc quand vous êtes bien campé sur vos pieds. Vous gagnez un bonus de circonstances de +2 à votre DD de Vigueur ou de Réflexes contre les tentatives de vous Repositionner, de vous Pousser ou de vous faire un Croc-en-jambe. Ce bonus s'applique aussi aux jets de sauvegarde contre les sorts ou effets qui tentent de vous forcer à vous déplacer ou de vous jeter à terre. De plus, si un effet devait vous forcer à vous déplacer de 3 m ou plus, vous n'êtes déplacé que de la moitié de la distance."
  },
  "Strong-Blooded Dwarf": {
   "nom": "Nain au sang fort",
-  "texte": "Résistance au poison égale à la moitié du niveau (1 au minimum) ; chaque jet réussi contre une affliction de poison la fait baisser de 2 stades (1 si virulente), et une réussite critique de 3 stades (2 si virulente)."
+  "texte": "Votre sang coule vigoureux et fort, et vous pouvez vous débarrasser des toxines. Vous gagnez une résistance au poison égale à la moitié de votre niveau (minimum 1), et chacun de vos jets de sauvegarde réussis contre une affliction de poison en réduit le stade de 2, ou de 1 pour un poison virulent. Chaque réussite critique contre un poison en cours en réduit le stade de 3, ou de 2 pour un poison virulent."
  },
  "Ancient-Blooded Dwarf": {
   "nom": "Nain au sang ancien",
-  "texte": "Réaction Appel du sang ancien : juste avant un jet de sauvegarde contre un effet magique, +1 de circonstance à ce jet et jusqu'à la fin du tour."
+  "texte": "Les héros nains d'autrefois pouvaient ignorer la magie de leurs ennemis, et une partie de cette résistance se manifeste en vous. Vous gagnez la réaction Appel du sang ancien."
  },
  "Chameleon Gnome": {
   "nom": "Gnome caméléon",
-  "texte": "Peau et cheveux changent de teinte ; d'une action, on se fond dans un décor de couleur proche et on gagne +2 de circonstance en Discrétion tant que le décor ne change pas."
+  "texte": "La couleur de vos cheveux et de votre peau est changeante, peut-être à cause d'une magie latente issue d'influences féeriques ou d'effets d'illusion persistants. Vous pouvez changer lentement l'éclat et la couleur exacte, et la coloration peut varier d'une partie de votre corps à l'autre, ce qui vous permet de créer des motifs ou d'autres dessins colorés. Il faut une action simple pour de petits changements localisés et jusqu'à une heure pour des changements spectaculaires sur tout votre corps. Pendant votre sommeil, les couleurs changent d'elles-mêmes au gré de vos rêves, vous donnant une coloration inhabituelle chaque matin. Quand vous êtes dans une zone où votre coloration est à peu près similaire à l'environnement (par exemple, vert forêt dans une forêt), vous pouvez utiliser l'action simple pour faire de petits changements localisés destinés à vous aider à vous fondre dans votre environnement. Cela vous confère un bonus de circonstances de +2 aux tests de Discrétion jusqu'à ce que la coloration ou les motifs de votre environnement changent."
  },
  "Fey-touched Gnome": {
   "nom": "Gnome touché par les fées",
-  "texte": "Gagne le trait fée et un tour de magie primordial au choix, lancé à volonté comme sort inné (rang égal à la moitié du niveau, arrondi au supérieur), qu'on peut changer une fois par jour par 10 minutes de méditation."
+  "texte": "Le sang des fées coule dans vos veines, vous imprégnant de leur magie et faisant de vous l'une d'entre elles à part entière. Vous gagnez le trait fée, en plus des traits gnome et humanoïde. Choisissez un tour de magie de la liste des sorts primordiaux. Vous pouvez lancer ce sort comme sort inné primordial, à volonté. Un tour de magie est intensifié à un rang égal à la moitié de votre niveau, arrondie au supérieur. Vous pouvez remplacer ce tour de magie par un autre de la même liste une fois par jour en méditant pour vous réaccorder avec le royaume des fées ; il s'agit d'une activité de 10 minutes qui a le trait concentration."
  },
  "Sensate Gnome": {
   "nom": "Gnome sensitif",
-  "texte": "Odorat imprécis à 9 m (portée doublée sous le vent, réduite de moitié contre le vent), et +2 de circonstance en Perception pour localiser une créature non détectée à portée de ce flair."
+  "texte": "Vous voyez toutes les couleurs plus vives, entendez tous les sons plus riches et, surtout, sentez toutes les odeurs avec un incroyable niveau de détail. Vous gagnez un sens spécial : odorat imprécis avec une portée de 9 m. Cela signifie que vous pouvez utiliser votre odorat pour déterminer l'emplacement exact d'une créature. Le MJ double généralement la portée si vous êtes sous le vent de la créature, ou la réduit de moitié si vous êtes face au vent. De plus, vous gagnez un bonus de circonstances de +2 aux tests de Perception chaque fois que vous essayez de localiser une créature non détectée qui se trouve à portée de votre odorat."
  },
  "Umbral Gnome": {
   "nom": "Gnome des ombres",
-  "texte": "Vision dans le noir."
+  "texte": "Que ce soit grâce à un lien avec des fées obscures ou ténébreuses, à des gnomes souterrains ou à une autre source, vous pouvez voir dans l'obscurité totale. Vous gagnez la vision dans le noir."
  },
  "Wellspring Gnome": {
   "nom": "Gnome de la source",
-  "texte": "Choisit la tradition arcanique, divine ou occulte : un tour de magie de cette liste, lancé à volonté comme sort inné de cette tradition ; les sorts innés primordiaux de ses dons de gnome passent eux aussi dans cette tradition."
+  "texte": "Une autre source de magie a plus d'emprise sur vous que la magie primordiale de votre lignée féerique. Ce lien peut provenir d'un plan occulte ou d'un ancien chant occulte ; d'une divinité, d'un céleste ou d'un fiélon ; de résidus magiques laissés par une guerre de mages ; ou d'une ancienne magie runique. Choisissez arcanique, divine ou occulte. Vous gagnez un tour de magie de la liste de sorts de cette tradition magique. Vous pouvez lancer ce sort comme sort inné, à volonté, en tant que sort de la tradition choisie. Un tour de magie est intensifié à un rang égal à la moitié de votre niveau, arrondie au supérieur. Chaque fois que vous gagnez un sort inné primordial grâce à un don d'ascendance gnome, sa tradition passe de primordiale à la tradition que vous avez choisie."
  },
  "Gutsy Halfling": {
   "nom": "Halfelin intrépide",
-  "texte": "Une réussite à un jet de sauvegarde contre un effet d'émotion devient une réussite critique."
+  "texte": "Votre lignée familiale est connue pour garder la tête froide et tenir la peur à distance quand la situation tourne mal. Quand vous obtenez une réussite à un jet de sauvegarde contre un effet d'émotion, vous obtenez une réussite critique à la place."
  },
  "Hillock Halfling": {
   "nom": "Halfelin des collines",
-  "texte": "Ajoute son niveau aux points de vie regagnés pendant la nuit, et aussi à ceux rendus par Soigner les blessures s'il grignote un en-cas pendant les soins."
+  "texte": "Habitué à une vie paisible dans les collines, votre peuple trouve le repos et la détente particulièrement revigorants, surtout quand il s'adonne aux petits plaisirs matériels. Quand vous récupérez des points de vie pendant la nuit, ajoutez votre niveau aux points de vie récupérés. Quand quelqu'un utilise la compétence Médecine pour Soigner vos blessures, vous pouvez manger un en-cas pour ajouter votre niveau aux points de vie que vous récupérez grâce à ses soins."
  },
  "Nomadic Halfling": {
   "nom": "Halfelin nomade",
-  "texte": "Deux langues supplémentaires au choix (courantes ou peu courantes accessibles), et une de plus chaque fois qu'on prend le don Polyglotte."
+  "texte": "Vos ancêtres voyagent de lieu en lieu depuis des générations, sans jamais se résoudre à s'installer. Vous gagnez deux langues supplémentaires de votre choix, choisies parmi les langues courantes et peu courantes auxquelles vous avez accès, et chaque fois que vous prenez le don Polyglotte, vous gagnez une autre langue."
  },
  "Twilight Halfling": {
   "nom": "Halfelin du crépuscule",
-  "texte": "Vision nocturne."
+  "texte": "Vos ancêtres ont accompli de nombreux actes secrets sous le couvert dissimulateur du crépuscule, pour le meilleur ou pour le pire, et ils ont fini par développer la capacité de voir dans la pénombre, au-delà même de la vue perçante habituelle des halfelins. Vous gagnez la vision nocturne."
  },
  "Wildwood Halfling": {
   "nom": "Halfelin des forêts sauvages",
-  "texte": "Ignore le terrain difficile dû aux plantes et aux champignons (buissons, lianes, sous-bois)."
+  "texte": "Vous venez des profondeurs d'une jungle ou d'une forêt, et vous avez appris à tirer parti de votre petite taille pour vous faufiler à travers les sous-bois et d'autres obstacles. Vous ignorez tout terrain difficile causé par les plantes et les champignons, comme les buissons, les lianes et les sous-bois."
  },
  "Jinxed Halfling": {
   "nom": "Halfelin porte-poisse",
-  "texte": "Ne peut jamais prendre le don Chance halfeline, mais gagne Mauvais sort (2 actions, une fois par jour) : une cible visible à 9 m ou moins fait un jet de Volonté contre le plus haut de ses DD de classe ou de sort ; échec : maladroit 1 pendant 1 minute ; échec critique : maladroit 2 ; réussite : rien, et immunisée 24 heures."
+  "texte": "Vous êtes né avec une étrange bénédiction : privé de la chance habituelle des halfelins, vous pouvez à la place manipuler la fortune des autres. Vous ne pouvez jamais prendre le don Chance halfeline, et vous gagnez l'action Mauvais sort."
  },
  "Charhide Goblin": {
   "nom": "Gobelin peau-de-braise",
-  "texte": "Résistance au feu égale à la moitié du niveau (1 au minimum), et le test nu pour éteindre un feu persistant est DD 10 au lieu de 15 (DD 5 avec une aide bien adaptée)."
+  "texte": "Vos ancêtres ont toujours eu un lien avec le feu et une peau plus épaisse, ce qui vous permet de résister aux brûlures. Vous gagnez une résistance au feu égale à la moitié de votre niveau (minimum 1). Vous récupérez aussi plus facilement quand vous êtes en feu. Votre test nu pour mettre fin aux dégâts de feu persistants est de DD 10 au lieu de DD 15, et il est réduit à DD 5 si une autre créature utilise une action particulièrement appropriée pour vous aider."
  },
  "Irongut Goblin": {
   "nom": "Gobelin estomac-de-fer",
-  "texte": "Se nourrit de déchets en ville sans activité de subsistance, peut manger même malade, et gagne +2 de circonstance contre les afflictions et l'état malade venus de ce qu'il a avalé (une réussite en Vigueur devient alors une réussite critique)."
+  "texte": "Vous pouvez subsister avec une nourriture que la plupart des gens jugeraient avariée. Vous pouvez vous nourrir de repas médiocres dans une communauté tant que des ordures sont facilement disponibles, sans utiliser l'activité d'intermède Subsister. Vous pouvez manger et boire quand vous êtes malade. Vous gagnez un bonus de circonstances de +2 aux jets de sauvegarde contre les afflictions, contre l'état malade et pour vous débarrasser de l'état malade. Quand vous obtenez une réussite à un jet de Vigueur affecté par ce bonus, vous obtenez une réussite critique à la place. Tous ces avantages ne s'appliquent que si l'affliction ou l'état résulte de quelque chose que vous avez ingéré."
  },
  "Razortooth Goblin": {
   "nom": "Gobelin dents-de-rasoir",
-  "texte": "Attaque à mains nues de mâchoires : 1d6 perçant, groupe pugilat, traits finesse et mains nues."
+  "texte": "Les dents de votre famille sont des armes redoutables. Vous gagnez une attaque à mains nues de mâchoires qui inflige 1d6 dégâts perforants. Vos mâchoires appartiennent au groupe pugilat et ont les traits finesse et mains nues."
  },
  "Snow Goblin": {
   "nom": "Gobelin des neiges",
-  "texte": "Résistance au froid égale à la moitié du niveau (1 au minimum), et les effets de froid du milieu comptent un cran moins rudes."
+  "texte": "Vous êtes acclimaté à la vie dans les contrées glaciales, avec une peau dont la couleur va du bleu ciel au bleu marine, ainsi qu'une fourrure bleue. Vous gagnez une résistance au froid égale à la moitié de votre niveau (minimum 1). Vous traitez les effets de froid environnementaux comme s'ils étaient d'un cran moins extrêmes (un froid inouï devient extrême, un froid extrême devient intense, et ainsi de suite)."
  },
  "Unbreakable Goblin": {
   "nom": "Gobelin incassable",
-  "texte": "10 points de vie d'ascendance au lieu de 6, et une chute fait les dégâts de la moitié de sa hauteur."
+  "texte": "Vous vous remettez facilement de vos blessures grâce à un crâne exceptionnellement épais, des os cartilagineux ou quelque autre bénédiction ambiguë. Vous gagnez 10 points de vie grâce à votre ascendance au lieu de 6. Quand vous chutez, réduisez les dégâts de chute que vous subissez comme si vous étiez tombé de la moitié de la distance."
  },
  "Badlands Orc": {
   "nom": "Orc des terres arides",
-  "texte": "Peut Forcer l'allure deux fois plus longtemps en exploration, et les effets de chaleur du milieu comptent un cran moins rudes."
+  "texte": "Vous venez de terres arides brûlées par le soleil, où de longues jambes et la capacité de résister aux éléments vous ont permis de prospérer. Vous pouvez Presser le pas deux fois plus longtemps pendant l'exploration avant de devoir vous arrêter, et vous traitez les effets de chaleur environnementaux comme s'ils étaient d'un cran moins extrêmes (une chaleur inouïe devient extrême, une chaleur extrême devient intense, et ainsi de suite)."
  },
  "Battle-Ready Orc": {
   "nom": "Orc prêt au combat",
-  "texte": "Qualifié en Intimidation, avec le don de compétence Regard intimidant."
+  "texte": "Vous descendez d'une lignée de terrifiants commandants sur le champ de bataille. Vous devenez qualifié en Intimidation et vous gagnez le don de compétence Regard intimidant."
  },
  "Deep Orc": {
   "nom": "Orc des profondeurs",
-  "texte": "Gagne les dons de compétence Expert d'un terrain (souterrain) et Grimpeur combattant."
+  "texte": "Vos mains calleuses et vos yeux rouges témoignent d'une vie passée dans les profondes ténèbres des cavernes de montagne, où vous avez appris à combattre sur des falaises rocheuses et à survivre avec un minimum de ressources. Vous gagnez le don de compétence Expert d'un terrain pour le terrain souterrain et le don de compétence Grimpeur combattant."
  },
  "Grave Orc": {
   "nom": "Orc des tombes",
-  "texte": "Résistance au néant égale à la moitié du niveau (1 au minimum), et +1 de circonstance aux jets de sauvegarde contre les effets de mort ou de néant."
+  "texte": "Vous avez été exposé à de puissantes énergies nécromantiques qui auraient dû vous tuer, mais vous avez survécu. Votre peau est froide, moite et grise. Vous gagnez une résistance aux dégâts de néant égale à la moitié de votre niveau (minimum 1). Vous gagnez aussi un bonus de circonstances de +1 aux jets de sauvegarde contre les effets qui ont le trait mort ou néant."
  },
  "Hold-Scarred Orc": {
   "nom": "Orc aux cicatrices rituelles",
-  "texte": "12 points de vie d'ascendance au lieu de 10, et le don Dur à cuire."
+  "texte": "Vous faites partie d'une communauté orque qui pratique la scarification ou le tatouage rituels. Les marques sur votre peau témoignent de votre robustesse et de votre vitalité exceptionnelles. Vous gagnez 12 points de vie grâce à votre ascendance au lieu de 10. Vous gagnez aussi le don Dur à cuire."
  },
  "Rainfall Orc": {
   "nom": "Orc des forêts pluvieuses",
-  "texte": "+2 de circonstance en Athlétisme pour Escalader ou Nager, et +1 de circonstance aux jets de sauvegarde contre les maladies."
+  "texte": "Vous êtes né dans une forêt pluviale où seuls des enchevêtrements d'arbres vous protégeaient des pluies torrentielles et des crues soudaines. Vous avez appris à vous déplacer avec aisance en terrain de jungle et à résister aux divers maux courants dans les milieux humides. Vous gagnez un bonus de circonstances de +2 aux tests d'Athlétisme pour Escalader ou Nager et un bonus de circonstances de +1 aux jets de sauvegarde contre les maladies."
  },
  "Winter Orc": {
   "nom": "Orc de l'hiver",
-  "texte": "Qualifié en Survie, et les effets de froid du milieu comptent un cran moins rudes."
+  "texte": "Vos ancêtres ont survécu dans des climats froids. Vous devenez qualifié en Survie, et vous traitez les effets de froid environnementaux comme s'ils étaient d'un cran moins extrêmes (un froid inouï devient extrême, un froid extrême devient intense, et ainsi de suite)."
  }
 }

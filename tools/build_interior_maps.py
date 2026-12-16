@@ -16,7 +16,8 @@ The maps are in four lots, one file each (tools/interieurs/lot1.py ... lot4.py),
                  the other "sens" and the same "moyen"}
   EN             French name of each new place (its description opens on it) -> English name, for data/places_en.json
   EXISTING       (marques.py) doors between two maps made before: as DOORS, with "dedans" (inside landing) and "sortie": {"nom", "en",
-                 "cases"} (the way back out, written into the interior too)
+                 "cases"} (the way back out, written into the interior too; its own "moyen" if it differs, a trapdoor above a stair;
+                 None: one way only); also the old maps' painted ways out between two maps (DND-b1jo), "dehors" being then any map
   MARKS          outdoor buildings with no map of their own: {outdoor place: {scenery name: "ici" (painted roofless on that map) or "aucun"}}
 Every paint is paid (~0.15 USD) and counted in runtime/interieurs/ledger.jsonl; a lot never goes past 130 % of its estimate.
 Usage: python tools/build_interior_maps.py sketch place ...            -> runtime/interieurs/sketch_<place>.png
@@ -246,14 +247,15 @@ def doors() -> None:
     interiors that are built, its building's scenery says which interior (or "sans_interieur"); an existing interior of EXISTING gets its
     way back out; data/places_en.json gets the English names. Links that are not these doors (a ladder, a drainpipe) are kept as they are."""
     ours = set(L)
-    pairs = {(e["vers"], e["nom"]) for e in EXISTING} | {(e["dehors"], e["sortie"]["nom"]) for e in EXISTING}
-    touched = sorted({d["dehors"] for d in DOORS} | {e["dehors"] for e in EXISTING} | {e["vers"] for e in EXISTING} | set(MARKS))
+    pairs = {(e["vers"], e["nom"]) for e in EXISTING} | {(e["dehors"], e["sortie"]["nom"]) for e in EXISTING if e.get("sortie")}
+    touched = sorted({d["dehors"] for d in DOORS} | {e["dehors"] for e in EXISTING} | {e["vers"] for e in EXISTING if e.get("sortie")} | set(MARKS))
     for place in touched:
         path = MAPS / f"{place}.json"
         m = json.loads(path.read_text(encoding="utf-8"))
         mine = [d for d in DOORS if d["dehors"] == place and (MAPS / f"{d['vers']}.json").exists()]
-        mine += [{**e, "sortie": e["sortie"]["nom"], "_dedans": e["dedans"]} for e in EXISTING if e["dehors"] == place]
-        backs = [e for e in EXISTING if e["vers"] == place]
+        mine += [{**e, "sortie": (e.get("sortie") or {}).get("nom"), "_dedans": e["dedans"]} for e in EXISTING if e["dehors"] == place]
+        backs = [e for e in EXISTING if e["vers"] == place and e.get("sortie")]          # "sortie": None, a way one only takes one way (marques.py)
+        assert not (backs and m.get("sol")), (place, "a way back written onto a calibrated board: put that board as \"dehors\" (marques.py)")
         for key, cells in (("liens", "cases"), ("sol_liens", "sol_cases")):
             if key == "sol_liens" and not m.get("sol"):
                 continue
@@ -271,7 +273,7 @@ def doors() -> None:
                 back = {"entrer": "sortir", "bas": "haut", "haut": "bas"}[e.get("sens", "entrer")]
                 new.append({"nom": e["sortie"]["nom"], "en": e["sortie"]["en"], "cases": e["sortie"]["cases"], "vers": e["dehors"], "arrivee": e["dehors_arrivee"],
                             **({"arrivee_sol": e.get("sol_arrivee") or to_floor(outdoor, e["dehors_arrivee"])} if outdoor.get("sol") else {}),
-                            "sens": back, "moyen": e.get("moyen", "porte")})
+                            "sens": back, "moyen": e["sortie"].get("moyen") or e.get("moyen", "porte")})          # a trapdoor above, a stair below
             m[key] = kept + new
             if not m[key]:
                 m.pop(key)

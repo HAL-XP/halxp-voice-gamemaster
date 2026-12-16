@@ -1,0 +1,2421 @@
+{
+ "note": "What each Pathfinder class feature does to the numbers of a sheet, level by level (DND-1w1w), read in the Remaster's Player Core (ORC licence): the class's table, its class features and its doctrines/rackets. Read by web/pf2.js (level-up, creation, the sheet) and checked by bench/pf2_levels_test.py. Keys of a level's entry: cle (the feature's name in capacites_par_niveau_en), rangs (perception, vigueur, reflexes, volonte, classe = class DC, sorts = spell attack and DC; a rank never goes down), armes / armures (rank by category: simple, martial, advanced, unarmed / light, medium, heavy, unarmored), groupe (a weapon group chosen at that level: the ranks for weapons of that group), si (only with that choice of the class: doctrine, racket), ameliore (save -> degrees one better: 'reussite' = a success becomes a critical success, 'echec_critique' = a critical failure becomes a failure), specialisation (1 = weapon specialization 2/3/4 by rank expert/master/legendary, 2 = greater 4/6/8), sournoise (sneak attack dice), initiative (circumstance bonus to Perception for initiative), focalisation (focus spells gained). sorts: the tradition, cantrips, the slots per rank by level (the class's Spells per Day table), the extras (divine font, school curriculum). DND-hep8 added the bard, druid, ranger and witch: focalisation (the focus spells and focus cantrips a class or a choice gives, by English name), dons (feats a choice gives), competences (skills a choice trains), repertoire (spells a muse adds), tradition (the witch's, by its patron), familier, familier_sort, familier_capacites (one more familiar ability), proie and avantage (Hunt Prey and the hunter's edge: the numbers the server applies), chasseur_accompli (Masterful Hunter's edge improvements), emblematiques (signature spells), sorts.spontane (a repertoire, not prepared spells); dons_sorts (a feat that gives a named focus spell), dons_choix_sort (a feat that gives a focus spell of a tier, a warden spell or a witch's lesson).",
+ "competences_max": {
+  "1": 2,
+  "7": 3,
+  "15": 4
+ },
+ "classes": [
+  {
+   "id": "fighter",
+   "source": "Player Core pp. 136-139",
+   "initial": {
+    "rangs": {
+     "perception": 2,
+     "vigueur": 2,
+     "reflexes": 2,
+     "volonte": 1,
+     "classe": 1
+    },
+    "armes": {
+     "simple": 2,
+     "martial": 2,
+     "unarmed": 2,
+     "advanced": 1
+    },
+    "armures": {
+     "light": 1,
+     "medium": 1,
+     "heavy": 1,
+     "unarmored": 1
+    }
+   },
+   "niveaux": {
+    "3": [
+     {
+      "cle": "Bravery",
+      "rangs": {
+       "volonte": 2
+      }
+     }
+    ],
+    "5": [
+     {
+      "cle": "fighter weapon mastery",
+      "groupe": {
+       "simple": 3,
+       "martial": 3,
+       "unarmed": 3,
+       "advanced": 2
+      }
+     }
+    ],
+    "7": [
+     {
+      "cle": "Battlefield surveyor",
+      "rangs": {
+       "perception": 3
+      },
+      "initiative": 2
+     },
+     {
+      "cle": "weapon specialization",
+      "specialisation": 1
+     }
+    ],
+    "9": [
+     {
+      "cle": "battle hardened",
+      "rangs": {
+       "vigueur": 3
+      },
+      "ameliore": {
+       "vigueur": [
+        "reussite"
+       ]
+      }
+     },
+     {
+      "cle": "combat flexibility"
+     }
+    ],
+    "11": [
+     {
+      "cle": "Armor expertise",
+      "armures": {
+       "light": 2,
+       "medium": 2,
+       "heavy": 2,
+       "unarmored": 2
+      }
+     },
+     {
+      "cle": "fighter expertise",
+      "rangs": {
+       "classe": 2
+      }
+     }
+    ],
+    "13": [
+     {
+      "cle": "weapon legend",
+      "armes": {
+       "simple": 3,
+       "martial": 3,
+       "unarmed": 3,
+       "advanced": 2
+      },
+      "groupe": {
+       "simple": 4,
+       "martial": 4,
+       "unarmed": 4,
+       "advanced": 3
+      }
+     }
+    ],
+    "15": [
+     {
+      "cle": "greater weapon specialization",
+      "specialisation": 2
+     },
+     {
+      "cle": "improved flexibility"
+     },
+     {
+      "cle": "tempered reflexes",
+      "rangs": {
+       "reflexes": 3
+      },
+      "ameliore": {
+       "reflexes": [
+        "reussite"
+       ]
+      }
+     }
+    ],
+    "17": [
+     {
+      "cle": "armor mastery",
+      "armures": {
+       "light": 3,
+       "medium": 3,
+       "heavy": 3,
+       "unarmored": 3
+      }
+     }
+    ],
+    "19": [
+     {
+      "cle": "versatile legend",
+      "armes": {
+       "simple": 4,
+       "martial": 4,
+       "unarmed": 4,
+       "advanced": 3
+      },
+      "rangs": {
+       "classe": 3
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "cleric",
+   "source": "Player Core pp. 108-113",
+   "initial": {
+    "rangs": {
+     "perception": 1,
+     "vigueur": 1,
+     "reflexes": 1,
+     "volonte": 2,
+     "classe": 1,
+     "sorts": 1
+    },
+    "armes": {
+     "simple": 1,
+     "unarmed": 1
+    },
+    "armures": {
+     "unarmored": 1
+    }
+   },
+   "choix_initial": {
+    "doctrine": {
+     "Warpriest": {
+      "rangs": {
+       "vigueur": 2
+      },
+      "armures": {
+       "light": 1,
+       "medium": 1
+      },
+      "dons": [
+       "Shield Block"
+      ]
+     },
+     "Cloistered Cleric": {
+      "dons": [
+       "Domain Initiate"
+      ],
+      "focalisation": "domaine"
+     }
+    }
+   },
+   "niveaux": {
+    "3": [
+     {
+      "cle": "second doctrine",
+      "si": {
+       "doctrine": "Cloistered Cleric"
+      },
+      "rangs": {
+       "vigueur": 2
+      }
+     },
+     {
+      "cle": "second doctrine",
+      "si": {
+       "doctrine": "Warpriest"
+      },
+      "armes": {
+       "martial": 1
+      }
+     }
+    ],
+    "5": [
+     {
+      "cle": "perception expertise",
+      "rangs": {
+       "perception": 2
+      }
+     }
+    ],
+    "7": [
+     {
+      "cle": "third doctrine",
+      "si": {
+       "doctrine": "Cloistered Cleric"
+      },
+      "rangs": {
+       "sorts": 2
+      }
+     },
+     {
+      "cle": "third doctrine",
+      "si": {
+       "doctrine": "Warpriest"
+      },
+      "armes": {
+       "simple": 2,
+       "martial": 2,
+       "unarmed": 2
+      }
+     }
+    ],
+    "9": [
+     {
+      "cle": "resolute faith",
+      "rangs": {
+       "volonte": 3
+      },
+      "ameliore": {
+       "volonte": [
+        "reussite"
+       ]
+      }
+     }
+    ],
+    "11": [
+     {
+      "cle": "fourth doctrine",
+      "si": {
+       "doctrine": "Cloistered Cleric"
+      },
+      "armes": {
+       "simple": 2,
+       "unarmed": 2
+      }
+     },
+     {
+      "cle": "fourth doctrine",
+      "si": {
+       "doctrine": "Warpriest"
+      },
+      "rangs": {
+       "sorts": 2
+      }
+     },
+     {
+      "cle": "reflex expertise",
+      "rangs": {
+       "reflexes": 2
+      }
+     }
+    ],
+    "13": [
+     {
+      "cle": "divine defense",
+      "armures": {
+       "unarmored": 2
+      }
+     },
+     {
+      "cle": "divine defense",
+      "si": {
+       "doctrine": "Warpriest"
+      },
+      "armures": {
+       "light": 2,
+       "medium": 2
+      }
+     },
+     {
+      "cle": "weapon specialization",
+      "specialisation": 1
+     }
+    ],
+    "15": [
+     {
+      "cle": "fifth doctrine",
+      "si": {
+       "doctrine": "Cloistered Cleric"
+      },
+      "rangs": {
+       "sorts": 3
+      }
+     },
+     {
+      "cle": "fifth doctrine",
+      "si": {
+       "doctrine": "Warpriest"
+      },
+      "rangs": {
+       "vigueur": 3
+      },
+      "ameliore": {
+       "vigueur": [
+        "reussite"
+       ]
+      }
+     }
+    ],
+    "19": [
+     {
+      "cle": "Final doctrine",
+      "si": {
+       "doctrine": "Cloistered Cleric"
+      },
+      "rangs": {
+       "sorts": 4
+      }
+     },
+     {
+      "cle": "Final doctrine",
+      "si": {
+       "doctrine": "Warpriest"
+      },
+      "rangs": {
+       "sorts": 3
+      }
+     },
+     {
+      "cle": "miraculous spell"
+     }
+    ]
+   },
+   "sorts": {
+    "tradition": "divine",
+    "carac": "SAG",
+    "tours": 5,
+    "emplacements": {
+     "1": {
+      "1": 2
+     },
+     "2": {
+      "1": 3
+     },
+     "3": {
+      "1": 3,
+      "2": 2
+     },
+     "4": {
+      "1": 3,
+      "2": 3
+     },
+     "5": {
+      "1": 3,
+      "2": 3,
+      "3": 2
+     },
+     "6": {
+      "1": 3,
+      "2": 3,
+      "3": 3
+     },
+     "7": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 2
+     },
+     "8": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3
+     },
+     "9": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2
+     },
+     "10": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3
+     },
+     "11": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 2
+     },
+     "12": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3
+     },
+     "13": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 2
+     },
+     "14": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3
+     },
+     "15": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 2
+     },
+     "16": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3
+     },
+     "17": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 2
+     },
+     "18": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 3
+     },
+     "19": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 3,
+      "10": 1
+     },
+     "20": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 3,
+      "10": 1
+     }
+    },
+    "source_divine": {
+     "1": 4,
+     "5": 5,
+     "15": 6
+    },
+    "source": "Player Core p. 109 (Cleric Spells per Day), p. 110 (Divine Font)"
+   }
+  },
+  {
+   "id": "rogue",
+   "source": "Player Core pp. 164-167",
+   "initial": {
+    "rangs": {
+     "perception": 2,
+     "vigueur": 1,
+     "reflexes": 2,
+     "volonte": 2,
+     "classe": 1
+    },
+    "armes": {
+     "simple": 1,
+     "martial": 1,
+     "unarmed": 1
+    },
+    "armures": {
+     "light": 1,
+     "unarmored": 1
+    },
+    "sournoise": "1d6"
+   },
+   "choix_initial": {
+    "racket": {
+     "Ruffian": {
+      "armures": {
+       "medium": 1
+      }
+     }
+    }
+   },
+   "niveaux": {
+    "5": [
+     {
+      "cle": "sneak attack 2d6",
+      "sournoise": "2d6"
+     },
+     {
+      "cle": "weapon tricks",
+      "armes": {
+       "simple": 2,
+       "martial": 2,
+       "unarmed": 2
+      }
+     }
+    ],
+    "7": [
+     {
+      "cle": "Evasive reflexes",
+      "rangs": {
+       "reflexes": 3
+      },
+      "ameliore": {
+       "reflexes": [
+        "reussite"
+       ]
+      }
+     },
+     {
+      "cle": "perception mastery",
+      "rangs": {
+       "perception": 3
+      }
+     },
+     {
+      "cle": "weapon specialization",
+      "specialisation": 1
+     }
+    ],
+    "9": [
+     {
+      "cle": "rogue resilience",
+      "rangs": {
+       "vigueur": 2
+      },
+      "ameliore": {
+       "vigueur": [
+        "reussite"
+       ]
+      }
+     },
+     {
+      "cle": "debilitating strike"
+     }
+    ],
+    "11": [
+     {
+      "cle": "rogue expertise",
+      "rangs": {
+       "classe": 2
+      }
+     },
+     {
+      "cle": "sneak attack 3d6",
+      "sournoise": "3d6"
+     }
+    ],
+    "13": [
+     {
+      "cle": "greater rogue reflexes",
+      "rangs": {
+       "reflexes": 4
+      },
+      "ameliore": {
+       "reflexes": [
+        "reussite",
+        "echec_critique"
+       ]
+      }
+     },
+     {
+      "cle": "perception legend",
+      "rangs": {
+       "perception": 4
+      }
+     },
+     {
+      "cle": "light armor expertise",
+      "armures": {
+       "light": 2,
+       "unarmored": 2
+      }
+     },
+     {
+      "cle": "light armor expertise",
+      "si": {
+       "racket": "Ruffian"
+      },
+      "armures": {
+       "medium": 2
+      }
+     },
+     {
+      "cle": "master tricks",
+      "armes": {
+       "simple": 3,
+       "martial": 3,
+       "unarmed": 3
+      }
+     }
+    ],
+    "15": [
+     {
+      "cle": "double debilitation"
+     },
+     {
+      "cle": "greater weapon specialization",
+      "specialisation": 2
+     }
+    ],
+    "17": [
+     {
+      "cle": "agile mind",
+      "rangs": {
+       "volonte": 3
+      },
+      "ameliore": {
+       "volonte": [
+        "reussite"
+       ]
+      }
+     },
+     {
+      "cle": "sneak attack 4d6",
+      "sournoise": "4d6"
+     }
+    ],
+    "19": [
+     {
+      "cle": "light armor mastery",
+      "armures": {
+       "light": 3,
+       "unarmored": 3
+      }
+     },
+     {
+      "cle": "light armor mastery",
+      "si": {
+       "racket": "Ruffian"
+      },
+      "armures": {
+       "medium": 3
+      }
+     },
+     {
+      "cle": "master strike",
+      "rangs": {
+       "classe": 3
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "wizard",
+   "source": "Player Core pp. 192-200",
+   "initial": {
+    "rangs": {
+     "perception": 1,
+     "vigueur": 1,
+     "reflexes": 1,
+     "volonte": 2,
+     "classe": 1,
+     "sorts": 1
+    },
+    "armes": {
+     "simple": 1,
+     "unarmed": 1
+    },
+    "armures": {
+     "unarmored": 1
+    },
+    "focalisation": "ecole"
+   },
+   "niveaux": {
+    "5": [
+     {
+      "cle": "reflex expertise",
+      "rangs": {
+       "reflexes": 2
+      }
+     }
+    ],
+    "7": [
+     {
+      "cle": "expert spellcaster",
+      "rangs": {
+       "sorts": 2
+      }
+     }
+    ],
+    "9": [
+     {
+      "cle": "magical fortitude",
+      "rangs": {
+       "vigueur": 2
+      }
+     }
+    ],
+    "11": [
+     {
+      "cle": "perception expertise",
+      "rangs": {
+       "perception": 2
+      }
+     },
+     {
+      "cle": "wizard weapon expertise",
+      "armes": {
+       "simple": 2,
+       "unarmed": 2
+      }
+     }
+    ],
+    "13": [
+     {
+      "cle": "defensive robes",
+      "armures": {
+       "unarmored": 2
+      }
+     },
+     {
+      "cle": "weapon specialization",
+      "specialisation": 1
+     }
+    ],
+    "15": [
+     {
+      "cle": "master spellcaster",
+      "rangs": {
+       "sorts": 3
+      }
+     }
+    ],
+    "17": [
+     {
+      "cle": "prodigious will",
+      "rangs": {
+       "volonte": 3
+      },
+      "ameliore": {
+       "volonte": [
+        "reussite"
+       ]
+      }
+     }
+    ],
+    "19": [
+     {
+      "cle": "Archwizard’s spellcraft"
+     },
+     {
+      "cle": "legendary spellcaster",
+      "rangs": {
+       "sorts": 4
+      }
+     }
+    ]
+   },
+   "sorts": {
+    "tradition": "arcane",
+    "carac": "INT",
+    "tours": 5,
+    "emplacements": {
+     "1": {
+      "1": 2
+     },
+     "2": {
+      "1": 3
+     },
+     "3": {
+      "1": 3,
+      "2": 2
+     },
+     "4": {
+      "1": 3,
+      "2": 3
+     },
+     "5": {
+      "1": 3,
+      "2": 3,
+      "3": 2
+     },
+     "6": {
+      "1": 3,
+      "2": 3,
+      "3": 3
+     },
+     "7": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 2
+     },
+     "8": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3
+     },
+     "9": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2
+     },
+     "10": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3
+     },
+     "11": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 2
+     },
+     "12": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3
+     },
+     "13": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 2
+     },
+     "14": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3
+     },
+     "15": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 2
+     },
+     "16": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3
+     },
+     "17": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 2
+     },
+     "18": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 3
+     },
+     "19": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 3,
+      "10": 1
+     },
+     "20": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 3,
+      "10": 1
+     }
+    },
+    "programme": {
+     "tours": 1,
+     "par_rang": 1,
+     "sauf": "School of Unified Magical Theory"
+    },
+    "source": "Player Core p. 193 (Wizard Spells per Day), p. 194 (curriculum)"
+   }
+  },
+  {
+   "id": "bard",
+   "source": "Player Core pp. 94-98 (the class, its features, the muses p. 98)",
+   "initial": {
+    "rangs": {
+     "perception": 2,
+     "vigueur": 1,
+     "reflexes": 1,
+     "volonte": 2,
+     "classe": 1,
+     "sorts": 1
+    },
+    "armes": {
+     "simple": 1,
+     "martial": 1,
+     "unarmed": 1
+    },
+    "armures": {
+     "light": 1,
+     "unarmored": 1
+    },
+    "focalisation": [
+     "Counter Performance",
+     "Courageous Anthem"
+    ]
+   },
+   "choix_initial": {
+    "muse": {
+     "Enigma": {
+      "dons": [
+       "Bardic Lore"
+      ],
+      "repertoire": [
+       "Sure Strike"
+      ]
+     },
+     "Maestro": {
+      "dons": [
+       "Lingering Composition"
+      ],
+      "repertoire": [
+       "Soothe"
+      ]
+     },
+     "Polymath": {
+      "dons": [
+       "Versatile Performance"
+      ],
+      "repertoire": [
+       "Phantasmal Minion"
+      ]
+     },
+     "Warrior": {
+      "dons": [
+       "Martial Performance"
+      ],
+      "repertoire": [
+       "Fear"
+      ]
+     }
+    }
+   },
+   "niveaux": {
+    "3": [
+     {
+      "cle": "reflex expertise",
+      "rangs": {
+       "reflexes": 2
+      }
+     },
+     {
+      "cle": "signature spells",
+      "emblematiques": true
+     }
+    ],
+    "7": [
+     {
+      "cle": "expert spellcaster",
+      "rangs": {
+       "sorts": 2
+      }
+     }
+    ],
+    "9": [
+     {
+      "cle": "fortitude expertise",
+      "rangs": {
+       "vigueur": 2
+      }
+     },
+     {
+      "cle": "performer’s heart",
+      "rangs": {
+       "volonte": 3
+      },
+      "ameliore": {
+       "volonte": [
+        "reussite"
+       ]
+      }
+     }
+    ],
+    "11": [
+     {
+      "cle": "bard weapon expertise",
+      "armes": {
+       "simple": 2,
+       "martial": 2,
+       "unarmed": 2
+      }
+     },
+     {
+      "cle": "perception mastery",
+      "rangs": {
+       "perception": 3
+      }
+     }
+    ],
+    "13": [
+     {
+      "cle": "light armor expertise",
+      "armures": {
+       "light": 2,
+       "unarmored": 2
+      }
+     },
+     {
+      "cle": "weapon specialization",
+      "specialisation": 1
+     }
+    ],
+    "15": [
+     {
+      "cle": "master spellcaster",
+      "rangs": {
+       "sorts": 3
+      }
+     }
+    ],
+    "17": [
+     {
+      "cle": "greater performer’s heart",
+      "rangs": {
+       "volonte": 4
+      },
+      "ameliore": {
+       "volonte": [
+        "echec_critique"
+       ]
+      }
+     }
+    ],
+    "19": [
+     {
+      "cle": "legendary spellcaster",
+      "rangs": {
+       "sorts": 4
+      }
+     },
+     {
+      "cle": "magnum opus"
+     }
+    ]
+   },
+   "sorts": {
+    "tradition": "occult",
+    "carac": "CHA",
+    "tours": 5,
+    "spontane": true,
+    "emplacements": {
+     "1": {
+      "1": 2
+     },
+     "2": {
+      "1": 3
+     },
+     "3": {
+      "1": 3,
+      "2": 2
+     },
+     "4": {
+      "1": 3,
+      "2": 3
+     },
+     "5": {
+      "1": 3,
+      "2": 3,
+      "3": 2
+     },
+     "6": {
+      "1": 3,
+      "2": 3,
+      "3": 3
+     },
+     "7": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 2
+     },
+     "8": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3
+     },
+     "9": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2
+     },
+     "10": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3
+     },
+     "11": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 2
+     },
+     "12": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3
+     },
+     "13": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 2
+     },
+     "14": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3
+     },
+     "15": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 2
+     },
+     "16": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3
+     },
+     "17": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 2
+     },
+     "18": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 3
+     },
+     "19": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 3,
+      "10": 1
+     },
+     "20": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 3,
+      "10": 1
+     }
+    },
+    "source": "Player Core p. 95 (Bard Spells per Day), p. 96 (spell repertoire, signature spells), p. 97 (composition spells: counter performance, courageous anthem)"
+   }
+  },
+  {
+   "id": "druid",
+   "source": "Player Core pp. 122-126 (the class, its features, the orders pp. 125-126)",
+   "initial": {
+    "rangs": {
+     "perception": 1,
+     "vigueur": 1,
+     "reflexes": 1,
+     "volonte": 2,
+     "classe": 1,
+     "sorts": 1
+    },
+    "armes": {
+     "simple": 1,
+     "unarmed": 1
+    },
+    "armures": {
+     "light": 1,
+     "medium": 1,
+     "unarmored": 1
+    },
+    "dons": [
+     "Shield Block"
+    ]
+   },
+   "choix_initial": {
+    "druidic order": {
+     "Animal": {
+      "competences": [
+       "Athletics"
+      ],
+      "dons": [
+       "Animal Companion"
+      ],
+      "focalisation": [
+       "Heal Animal"
+      ]
+     },
+     "Leaf": {
+      "competences": [
+       "Diplomacy"
+      ],
+      "dons": [
+       "Leshy Familiar"
+      ],
+      "focalisation": [
+       "Cornucopia"
+      ],
+      "familier": true
+     },
+     "Storm": {
+      "competences": [
+       "Acrobatics"
+      ],
+      "dons": [
+       "Storm Born"
+      ],
+      "focalisation": [
+       "Tempest Surge"
+      ]
+     },
+     "Untamed": {
+      "competences": [
+       "Intimidation"
+      ],
+      "dons": [
+       "Untamed Form"
+      ],
+      "focalisation": [
+       "Untamed Shift"
+      ]
+     }
+    },
+    "voice of nature": {
+     "Animal Empathy": {
+      "dons": [
+       "Animal Empathy"
+      ]
+     },
+     "Plant Empathy": {
+      "dons": [
+       "Plant Empathy"
+      ]
+     }
+    }
+   },
+   "niveaux": {
+    "3": [
+     {
+      "cle": "fortitude expertise",
+      "rangs": {
+       "vigueur": 2
+      }
+     },
+     {
+      "cle": "perception expertise",
+      "rangs": {
+       "perception": 2
+      }
+     }
+    ],
+    "5": [
+     {
+      "cle": "reflex expertise",
+      "rangs": {
+       "reflexes": 2
+      }
+     }
+    ],
+    "7": [
+     {
+      "cle": "expert spellcaster",
+      "rangs": {
+       "sorts": 2
+      }
+     }
+    ],
+    "11": [
+     {
+      "cle": "weapon expertise",
+      "armes": {
+       "simple": 2,
+       "unarmed": 2
+      }
+     },
+     {
+      "cle": "wild willpower",
+      "rangs": {
+       "volonte": 3
+      },
+      "ameliore": {
+       "volonte": [
+        "reussite"
+       ]
+      }
+     }
+    ],
+    "13": [
+     {
+      "cle": "medium armor expertise",
+      "armures": {
+       "light": 2,
+       "medium": 2,
+       "unarmored": 2
+      }
+     },
+     {
+      "cle": "weapon specialization",
+      "specialisation": 1
+     }
+    ],
+    "15": [
+     {
+      "cle": "master spellcaster",
+      "rangs": {
+       "sorts": 3
+      }
+     }
+    ],
+    "19": [
+     {
+      "cle": "legendary spellcaster",
+      "rangs": {
+       "sorts": 4
+      }
+     },
+     {
+      "cle": "primal hierophant"
+     }
+    ]
+   },
+   "sorts": {
+    "tradition": "primal",
+    "carac": "SAG",
+    "tours": 5,
+    "emplacements": {
+     "1": {
+      "1": 2
+     },
+     "2": {
+      "1": 3
+     },
+     "3": {
+      "1": 3,
+      "2": 2
+     },
+     "4": {
+      "1": 3,
+      "2": 3
+     },
+     "5": {
+      "1": 3,
+      "2": 3,
+      "3": 2
+     },
+     "6": {
+      "1": 3,
+      "2": 3,
+      "3": 3
+     },
+     "7": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 2
+     },
+     "8": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3
+     },
+     "9": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2
+     },
+     "10": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3
+     },
+     "11": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 2
+     },
+     "12": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3
+     },
+     "13": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 2
+     },
+     "14": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3
+     },
+     "15": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 2
+     },
+     "16": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3
+     },
+     "17": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 2
+     },
+     "18": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 3
+     },
+     "19": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 3,
+      "10": 1
+     },
+     "20": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 3,
+      "10": 1
+     }
+    },
+    "source": "Player Core p. 123 (Druid Spells per Day), p. 122 (druidic order: order spell, focus pool)"
+   }
+  },
+  {
+   "id": "ranger",
+   "source": "Player Core pp. 152-154 (the class, its features, Hunt Prey and the hunter's edges p. 154)",
+   "initial": {
+    "rangs": {
+     "perception": 2,
+     "vigueur": 2,
+     "reflexes": 2,
+     "volonte": 1,
+     "classe": 1
+    },
+    "armes": {
+     "simple": 1,
+     "martial": 1,
+     "unarmed": 1
+    },
+    "armures": {
+     "light": 1,
+     "medium": 1,
+     "unarmored": 1
+    },
+    "proie": true
+   },
+   "choix_initial": {
+    "hunter's edge": {
+     "Flurry": {
+      "avantage": "deluge"
+     },
+     "Precision": {
+      "avantage": "precision"
+     },
+     "Outwit": {
+      "avantage": "ruse"
+     }
+    }
+   },
+   "niveaux": {
+    "3": [
+     {
+      "cle": "will expertise",
+      "rangs": {
+       "volonte": 2
+      }
+     }
+    ],
+    "5": [
+     {
+      "cle": "ranger weapon expertise",
+      "armes": {
+       "simple": 2,
+       "martial": 2,
+       "unarmed": 2
+      }
+     },
+     {
+      "cle": "trackless journey"
+     }
+    ],
+    "7": [
+     {
+      "cle": "natural reflexes",
+      "rangs": {
+       "reflexes": 3
+      },
+      "ameliore": {
+       "reflexes": [
+        "reussite"
+       ]
+      }
+     },
+     {
+      "cle": "perception mastery",
+      "rangs": {
+       "perception": 3
+      }
+     },
+     {
+      "cle": "weapon specialization",
+      "specialisation": 1
+     }
+    ],
+    "9": [
+     {
+      "cle": "nature’s edge"
+     },
+     {
+      "cle": "ranger expertise",
+      "rangs": {
+       "classe": 2,
+       "sorts": 2
+      }
+     }
+    ],
+    "11": [
+     {
+      "cle": "warden’s endurance",
+      "rangs": {
+       "vigueur": 3
+      },
+      "ameliore": {
+       "vigueur": [
+        "reussite"
+       ]
+      }
+     },
+     {
+      "cle": "medium armor expertise",
+      "armures": {
+       "light": 2,
+       "medium": 2,
+       "unarmored": 2
+      }
+     },
+     {
+      "cle": "unimpeded journey"
+     }
+    ],
+    "13": [
+     {
+      "cle": "martial weapon mastery",
+      "armes": {
+       "simple": 3,
+       "martial": 3,
+       "unarmed": 3
+      }
+     }
+    ],
+    "15": [
+     {
+      "cle": "greater natural reflexes",
+      "rangs": {
+       "reflexes": 4
+      },
+      "ameliore": {
+       "reflexes": [
+        "echec_critique"
+       ]
+      }
+     },
+     {
+      "cle": "greater weapon specialization",
+      "specialisation": 2
+     },
+     {
+      "cle": "perception legend",
+      "rangs": {
+       "perception": 4
+      }
+     }
+    ],
+    "17": [
+     {
+      "cle": "masterful hunter",
+      "rangs": {
+       "classe": 3,
+       "sorts": 3
+      },
+      "chasseur_accompli": true
+     }
+    ],
+    "19": [
+     {
+      "cle": "medium armor mastery",
+      "armures": {
+       "light": 3,
+       "medium": 3,
+       "unarmored": 3
+      }
+     },
+     {
+      "cle": "swift prey"
+     }
+    ]
+   },
+   "focalisation": {
+    "tradition": "primal",
+    "carac": "SAG",
+    "source": "Player Core p. 156 (warden spells: primal, Wisdom, trained in spell attacks and DCs with the first one; ranger expertise and masterful hunter raise them only with warden spells)"
+   },
+   "proie": {
+    "source": "Player Core p. 154 (Hunt Prey, hunter's edge), p. 152 (masterful hunter)",
+    "precision": {
+     "1": "1d8",
+     "11": "2d8",
+     "19": "3d8"
+    },
+    "precision_maitre": {
+     "17": [
+      "1d8"
+     ],
+     "19": [
+      "2d8",
+      "1d8"
+     ]
+    },
+    "deluge": {
+     "normal": [
+      -3,
+      -6
+     ],
+     "agile": [
+      -2,
+      -4
+     ]
+    },
+    "deluge_maitre": {
+     "normal": [
+      -2,
+      -4
+     ],
+     "agile": [
+      -1,
+      -2
+     ]
+    },
+    "ruse": {
+     "competences": 2,
+     "ca": 1
+    },
+    "ruse_maitre": {
+     "competences": 4,
+     "ca": 2
+    }
+   }
+  },
+  {
+   "id": "witch",
+   "source": "Player Core pp. 178-185 (the class, its features, the patrons pp. 184-185, the lessons p. 185)",
+   "initial": {
+    "rangs": {
+     "perception": 1,
+     "vigueur": 1,
+     "reflexes": 1,
+     "volonte": 2,
+     "classe": 1,
+     "sorts": 1
+    },
+    "armes": {
+     "simple": 1,
+     "unarmed": 1
+    },
+    "armures": {
+     "unarmored": 1
+    },
+    "familier": true
+   },
+   "choix_initial": {
+    "patron": {
+     "Faith's Flamekeeper": {
+      "tradition": "divine",
+      "competences": [
+       "Religion"
+      ],
+      "focalisation": [
+       "Stoke the Heart"
+      ],
+      "familier_sort": [
+       "Command"
+      ]
+     },
+     "The Inscribed One": {
+      "tradition": "arcane",
+      "competences": [
+       "Arcana"
+      ],
+      "focalisation": [
+       "Discern Secrets"
+      ],
+      "familier_sort": [
+       "Runic Weapon"
+      ]
+     },
+     "The Resentment": {
+      "tradition": "occult",
+      "competences": [
+       "Occultism"
+      ],
+      "focalisation": [
+       "Evil Eye"
+      ],
+      "familier_sort": [
+       "Enfeeble"
+      ]
+     },
+     "Silence in Snow": {
+      "tradition": "primal",
+      "competences": [
+       "Nature"
+      ],
+      "focalisation": [
+       "Clinging Ice"
+      ],
+      "familier_sort": [
+       "Gust of Wind"
+      ]
+     },
+     "Spinner of Threads": {
+      "tradition": "occult",
+      "competences": [
+       "Occultism"
+      ],
+      "focalisation": [
+       "Nudge Fate"
+      ],
+      "familier_sort": [
+       "Sure Strike"
+      ]
+     },
+     "Starless Shadow": {
+      "tradition": "occult",
+      "competences": [
+       "Occultism"
+      ],
+      "focalisation": [
+       "Shroud of Night"
+      ],
+      "familier_sort": [
+       "Fear"
+      ]
+     },
+     "Wilding Steward": {
+      "tradition": "primal",
+      "competences": [
+       "Nature"
+      ],
+      "focalisation": [
+       "Wilding Word"
+      ],
+      "familier_sort": [
+       "Summon Animal"
+      ]
+     }
+    },
+    "witch hex": {
+     "Patron's Puppet": {
+      "focalisation": [
+       "Patron's Puppet"
+      ]
+     },
+     "Phase Familiar": {
+      "focalisation": [
+       "Phase Familiar"
+      ]
+     }
+    }
+   },
+   "niveaux": {
+    "5": [
+     {
+      "cle": "magical fortitude",
+      "rangs": {
+       "vigueur": 2
+      }
+     }
+    ],
+    "6": [
+     {
+      "cle": "Familiar ability",
+      "familier_capacites": 1
+     }
+    ],
+    "7": [
+     {
+      "cle": "expert spellcaster",
+      "rangs": {
+       "sorts": 2
+      }
+     }
+    ],
+    "9": [
+     {
+      "cle": "reflex expertise",
+      "rangs": {
+       "reflexes": 2
+      }
+     }
+    ],
+    "11": [
+     {
+      "cle": "perception expertise",
+      "rangs": {
+       "perception": 2
+      }
+     },
+     {
+      "cle": "weapon expertise",
+      "armes": {
+       "simple": 2,
+       "unarmed": 2
+      }
+     }
+    ],
+    "12": [
+     {
+      "cle": "Familiar ability",
+      "familier_capacites": 1
+     }
+    ],
+    "13": [
+     {
+      "cle": "defensive robes",
+      "armures": {
+       "unarmored": 2
+      }
+     },
+     {
+      "cle": "weapon specialization",
+      "specialisation": 1
+     }
+    ],
+    "15": [
+     {
+      "cle": "master spellcaster",
+      "rangs": {
+       "sorts": 3
+      }
+     }
+    ],
+    "17": [
+     {
+      "cle": "will of the pupil",
+      "rangs": {
+       "volonte": 3
+      },
+      "ameliore": {
+       "volonte": [
+        "reussite"
+       ]
+      }
+     }
+    ],
+    "18": [
+     {
+      "cle": "Familiar ability",
+      "familier_capacites": 1
+     }
+    ],
+    "19": [
+     {
+      "cle": "legendary spellcaster",
+      "rangs": {
+       "sorts": 4
+      }
+     },
+     {
+      "cle": "patron’s gift"
+     }
+    ]
+   },
+   "sorts": {
+    "tradition": null,
+    "carac": "INT",
+    "tours": 5,
+    "emplacements": {
+     "1": {
+      "1": 2
+     },
+     "2": {
+      "1": 3
+     },
+     "3": {
+      "1": 3,
+      "2": 2
+     },
+     "4": {
+      "1": 3,
+      "2": 3
+     },
+     "5": {
+      "1": 3,
+      "2": 3,
+      "3": 2
+     },
+     "6": {
+      "1": 3,
+      "2": 3,
+      "3": 3
+     },
+     "7": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 2
+     },
+     "8": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3
+     },
+     "9": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 2
+     },
+     "10": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3
+     },
+     "11": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 2
+     },
+     "12": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3
+     },
+     "13": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 2
+     },
+     "14": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3
+     },
+     "15": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 2
+     },
+     "16": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3
+     },
+     "17": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 2
+     },
+     "18": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 3
+     },
+     "19": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 3,
+      "10": 1
+     },
+     "20": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 3,
+      "10": 1
+     }
+    },
+    "familier": {
+     "tours": 10,
+     "rang1": 5
+    },
+    "source": "Player Core p. 179 (Witch Spells per Day), p. 180 (familiar: 10 cantrips, five 1st-rank spells and the lesson's spell; two more a level), p. 181 (hexes)"
+   },
+   "familier": {
+    "pv_par_niveau": 5,
+    "capacites": 2,
+    "capacites_sorciere": 2,
+    "source": "Player Core p. 259 (Pet: level, AC and saves as yours, 3 + level to Perception, Acrobatics and Stealth, 5 HP a level, 7.5 m), p. 212 (familiars: two abilities chosen each day), p. 180 (a witch's familiar: two more, one of them its patron's, and one more at 6, 12, 18)"
+   },
+   "lecons": {
+    "Lesson of Dreams": {
+     "type": "basic",
+     "malefice": "Veil of Dreams",
+     "sort": [
+      "Sleep"
+     ]
+    },
+    "Lesson of the Elements": {
+     "type": "basic",
+     "malefice": "Elemental Betrayal",
+     "sort": [
+      "Breathe Fire",
+      "Gust of Wind",
+      "Hydraulic Push",
+      "Pummeling Rubble"
+     ]
+    },
+    "Lesson of Life": {
+     "type": "basic",
+     "malefice": "Life Boost",
+     "sort": [
+      "Spirit Link"
+     ]
+    },
+    "Lesson of Protection": {
+     "type": "basic",
+     "malefice": "Blood Ward",
+     "sort": [
+      "Mystic Armor"
+     ]
+    },
+    "Lesson of Vengeance": {
+     "type": "basic",
+     "malefice": "Needle of Vengeance",
+     "sort": [
+      "Phantom Pain"
+     ]
+    },
+    "Lesson of Mischief": {
+     "type": "greater",
+     "malefice": "Deceiver's Cloak",
+     "sort": [
+      "Mad Monkeys"
+     ]
+    },
+    "Lesson of Shadow": {
+     "type": "greater",
+     "malefice": "Malicious Shadow",
+     "sort": [
+      "Chilling Darkness"
+     ]
+    },
+    "Lesson of Snow": {
+     "type": "greater",
+     "malefice": "Personal Blizzard",
+     "sort": [
+      "Wall of Wind"
+     ]
+    },
+    "Lesson of Death": {
+     "type": "major",
+     "malefice": "Curse of Death",
+     "sort": [
+      "Raise Dead"
+     ]
+    },
+    "Lesson of Renewal": {
+     "type": "major",
+     "malefice": "Restorative Moment",
+     "sort": [
+      "Field of Life"
+     ]
+    }
+   }
+  }
+ ],
+ "dons_focalisation": {
+  "Domain Initiate": "domaine_initial",
+  "Advanced Domain": "domaine_avance",
+  "Advanced School Spell": "ecole_avance"
+ },
+ "focalisation_max": 3,
+ "focalisation_source": "Player Core p. 298 (focus spells, a pool of 1 Focus Point per focus spell, 3 at most), p. 113 (Domain Initiate), p. 117 (Advanced Domain), p. 203 (Advanced School Spell); p. 98 (bard's composition cantrips do not count toward the pool), pp. 157-161 (warden feats), pp. 186-189 (lessons), the feats that give a named focus spell (Hymn of Healing p. 100, Untamed Form p. 128, Wind Caller p. 132, Cackle p. 186...)",
+ "dons_sorts": {
+  "Hymn of Healing": "Hymn of Healing",
+  "Lingering Composition": "Lingering Composition",
+  "Loremaster's Etude": "Loremaster's Etude",
+  "Song of Strength": "Song of Strength",
+  "Uplifting Overture": "Uplifting Overture",
+  "Rallying Anthem": "Rallying Anthem",
+  "Triple Time": "Triple Time",
+  "Dirge of Doom": "Dirge of Doom",
+  "Song of Marching": "Song of Marching",
+  "Fortissimo Composition": "Fortissimo Composition",
+  "House of Imaginary Walls": "House of Imaginary Walls",
+  "Ode to Ouroboros": "Ode to Ouroboros",
+  "Symphony of the Unfettered Heart": "Symphony of the Unfettered Heart",
+  "Allegro": "Allegro",
+  "Soothing Ballad": "Soothing Ballad",
+  "Fatal Aria": "Fatal Aria",
+  "Pied Piping": "Pied Piping",
+  "Untamed Form": "Untamed Form",
+  "Wind Caller": "Stormwind Flight",
+  "Primal Summons": "Primal Summons",
+  "Impaling Briars": "Impaling Briars",
+  "Invoke Disaster": "Storm Lord",
+  "Cackle": "Cackle"
+ },
+ "dons_choix_sort": {
+  "Initiate Warden": {
+   "classe": "ranger",
+   "palier": [
+    "initial"
+   ]
+  },
+  "Advanced Warden": {
+   "classe": "ranger",
+   "palier": [
+    "avance"
+   ]
+  },
+  "Masterful Warden": {
+   "classe": "ranger",
+   "palier": [
+    "maitre"
+   ]
+  },
+  "Peerless Warden": {
+   "classe": "ranger",
+   "palier": [
+    "sans_egal"
+   ]
+  },
+  "Basic Lesson": {
+   "classe": "witch",
+   "lecon": [
+    "basic"
+   ]
+  },
+  "Greater Lesson": {
+   "classe": "witch",
+   "lecon": [
+    "basic",
+    "greater"
+   ]
+  },
+  "Major Lesson": {
+   "classe": "witch",
+   "lecon": [
+    "basic",
+    "greater",
+    "major"
+   ]
+  }
+ }
+}

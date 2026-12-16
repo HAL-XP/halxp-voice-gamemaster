@@ -215,7 +215,18 @@
   "Swashbuckler": "bretteur",
   "Thaumaturge": "thaumaturge",
   "Witch": "sorcier",
-  "Wizard": "magicien"
+  "Wizard": "magicien",
+  "Champion": "champion",
+  "Focus": "focalisé",
+  "Metal": "métal",
+  "Misfortune": "infortune",
+  "Monk": "moine",
+  "Shadow": "ombre",
+  "Summoner": "conjurateur",
+  "Uncommon": "peu courant",
+  "Alchemist": "alchimiste",
+  "Composition": "composition",
+  "Hex": "maléfice"
  },
  "competences": {
   "Acrobatics": "Acrobatie",

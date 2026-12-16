@@ -1,146 +1,146 @@
 {
  "Skilled Human": {
   "nom": "Skilled Human",
-  "texte": "Trained in one skill of your choice, which becomes expert at 5th level."
+  "texte": "Your ingenuity allows you to train in a wide variety of skills. You become trained in one skill of your choice. At 5th level, you become an expert in the chosen skill."
  },
  "Versatile Human": {
   "nom": "Versatile Human",
-  "texte": "One general feat of your choice whose prerequisites you meet, taken at any point during character creation."
+  "texte": "Humanity's versatility and ambition have fueled its ascendance to be the most common ancestry in most nations throughout the world. Select a general feat of your choice for which you meet the prerequisites (as with your ancestry feat, you can select this general feat at any point during character creation)."
  },
  "Ancient Elf": {
   "nom": "Ancient Elf",
-  "texte": "At least a century of life: choose a class other than your own and gain its multiclass dedication feat with no level requirement (the other prerequisites still apply)."
+  "texte": "In your long life, you've dabbled in many paths and many styles. A typical ancient elf is at least 100 years old, though you might be younger at the GM's discretion. Choose a class other than your own. You gain the multiclass dedication feat for that class, even though you don't meet its level prerequisite. You must still meet its other prerequisites to gain the feat."
  },
  "Arctic Elf": {
   "nom": "Arctic Elf",
-  "texte": "Cold resistance equal to half your level (minimum 1), and environmental cold effects count one step less severe (extreme cold is treated as severe, and so on)."
+  "texte": "You dwell deep in the frozen north and have gained incredible resilience against cold environments, granting you cold resistance equal to half your level (minimum 1). You treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on)."
  },
  "Cavern Elf": {
   "nom": "Cavern Elf",
-  "texte": "Darkvision."
+  "texte": "You were born or spent many years in underground tunnels or caverns where light is scarce. You gain darkvision."
  },
  "Seer Elf": {
   "nom": "Seer Elf",
-  "texte": "Cast the detect magic cantrip at will as an arcane innate spell (rank equal to half your level, rounded up), and +1 circumstance bonus to Identify Magic and to Decipher Writing of a magical nature."
+  "texte": "You have an inborn ability to detect and understand magical phenomena. You can cast the detect magic cantrip as an arcane innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up. In addition, you gain a +1 circumstance bonus to checks to Identify Magic and to Decipher Writing of a magical nature. These skill actions typically use the Arcana, Nature, Occultism, or Religion skill."
  },
  "Whisper Elf": {
   "nom": "Whisper Elf",
-  "texte": "Keen hearing: +2 circumstance bonus to Seek a hidden or undetected creature within 30 feet, and the flat check against a concealed target drops to DC 3 (hidden: DC 9), unless the elf can't hear or the target makes no noise at all."
+  "texte": "Your ears are finely tuned, able to detect even the slightest whispers of sound. You gain a +2 circumstance bonus when using the Seek action to find hidden or undetected creatures within 30 feet of you. When you target an opponent that is concealed from you or hidden from you, reduce the DC of the flat check to 3 for a concealed target or 9 for a hidden one. This benefit doesn't apply if you can't hear or if the creature is incapable of making sound (for example, if it's affected by a silence spell)."
  },
  "Woodland Elf": {
   "nom": "Woodland Elf",
-  "texte": "When you Climb trees, vines and foliage: half your Speed on a success, full Speed on a critical success; in a forest, you can always Take Cover, even with no obstacle nearby."
+  "texte": "You're adapted to life in the forest, the deep jungle, or a similar environment, and you know how to climb trees and use foliage to your advantage. When Climbing trees, vines, and other foliage, you move at half your Speed on a success and at full Speed on a critical success (and you move at full Speed on a success if you have Quick Climb). This doesn't affect you if you're using a climb Speed. You can always use the Take Cover action when you are within forest terrain to gain cover, even if you're not next to an obstacle you can Take Cover behind."
  },
  "Death Warden Dwarf": {
   "nom": "Death Warden Dwarf",
-  "texte": "A success on a saving throw against a void effect or an effect from an undead creature becomes a critical success."
+  "texte": "Your ancestors were tomb guardians, and their power to ward off death passed on to you. If you roll a success on a saving throw against an effect that has the void trait or was created by an undead creature, you get a critical success instead."
  },
  "Forge Dwarf": {
   "nom": "Forge Dwarf",
-  "texte": "Fire resistance equal to half your level (minimum 1), and environmental heat effects count one step less severe."
+  "texte": "You have a remarkable adaptation to hot environments. This grants you fire resistance equal to half your level (minimum 1), and you treat environmental heat effects as if they were one step less extreme (incredible heat becomes extreme, extreme heat becomes severe, and so on)."
  },
  "Rock Dwarf": {
   "nom": "Rock Dwarf",
-  "texte": "+2 circumstance bonus to your Fortitude or Reflex DC against Reposition, Shove and Trip, and to saves against effects that move you or knock you prone; forced movement of 10 feet or more is halved."
+  "texte": "Your ancestors lived and worked among the ancient stones of the mountains or the depths of the earth. This makes you solid as a rock when you plant your feet. You gain a +2 circumstance bonus to your Fortitude or Reflex DC against attempts to Reposition, Shove, or Trip you. This bonus also applies to saving throws against spells or effects that attempt to force you to move or knock you prone. In addition, if any effect would force you to move 10 feet or more, you are moved only half the distance."
  },
  "Strong-Blooded Dwarf": {
   "nom": "Strong-Blooded Dwarf",
-  "texte": "Poison resistance equal to half your level (minimum 1); every successful save against a poison affliction reduces its stage by 2 (1 if virulent), and a critical success by 3 (2 if virulent)."
+  "texte": "Your blood runs hearty and strong, and you can shake off toxins. You gain poison resistance equal to half your level (minimum 1), and each of your successful saving throws against a poison affliction reduces its stage by 2, or by 1 for a virulent poison. Each critical success against an ongoing poison reduces its stage by 3, or by 2 for a virulent poison."
  },
  "Ancient-Blooded Dwarf": {
   "nom": "Ancient-Blooded Dwarf",
-  "texte": "Call on Ancient Blood reaction: just before a saving throw against a magical effect, +1 circumstance bonus to that save and until the end of the turn."
+  "texte": "Dwarven heroes of old could shrug off their enemies' magic, and some of that resistance manifests in you. You gain the Call on Ancient Blood reaction."
  },
  "Chameleon Gnome": {
   "nom": "Chameleon Gnome",
-  "texte": "Your skin and hair change color; with one action, you blend into surroundings of a similar color and gain a +2 circumstance bonus to Stealth as long as the surroundings don't change."
+  "texte": "The color of your hair and skin is mutable, possibly due to latent magic from fey influences or lingering illusion effects. You can slowly change the vibrancy and the exact color, and the coloration can be different across your body, allowing you to create patterns or other colorful designs. It takes a single action for minor localized shifts and up to an hour for dramatic shifts throughout your body. While you're asleep, the colors shift on their own in tune with your dreams, giving you an unusual coloration each morning. When you're in an area where your coloration is roughly similar to the environment (for instance, forest green in a forest), you can use the single action to make minor localized shifts designed to help you blend into your surroundings. This grants you a +2 circumstance bonus to Stealth checks until your surroundings shift in coloration or pattern."
  },
  "Fey-touched Gnome": {
   "nom": "Fey-touched Gnome",
-  "texte": "Gain the fey trait and one primal cantrip of your choice, cast at will as an innate spell (rank equal to half your level, rounded up), which you can swap once per day with 10 minutes of meditation."
+  "texte": "The blood of the fey flows through your veins, saturating you with their magic and making you truly one of them. You gain the fey trait, in addition to the gnome and humanoid traits. Choose one cantrip from the primal spell list. You can cast this spell as a primal innate spell at will. A cantrip is heightened to a spell rank equal to half your level rounded up. You can change this cantrip to a different one from the same list once per day by meditating to realign yourself with the fey realm; this is a 10-minute activity that has the concentrate trait."
  },
  "Sensate Gnome": {
   "nom": "Sensate Gnome",
-  "texte": "Imprecise scent at 30 feet (range doubled downwind, halved upwind), and +2 circumstance bonus to Perception to locate an undetected creature within range of that scent."
+  "texte": "You see all colors as brighter, hear all sounds as richer, and especially smell all scents with incredible detail. You gain a special sense: imprecise scent with a range of 30 feet. This means you can use your sense of smell to determine the exact location of a creature. The GM will usually double the range if you're downwind from the creature or halve the range if you're upwind. In addition, you gain a +2 circumstance bonus to Perception checks whenever you're trying to locate an undetected creature that is within the range of your scent."
  },
  "Umbral Gnome": {
   "nom": "Umbral Gnome",
-  "texte": "Darkvision."
+  "texte": "Whether from a connection to dark or shadowy fey, from underground gnomes, or from another source, you can see in complete darkness. You gain darkvision."
  },
  "Wellspring Gnome": {
   "nom": "Wellspring Gnome",
-  "texte": "Choose the arcane, divine or occult tradition: one cantrip from that list, cast at will as an innate spell of that tradition; the primal innate spells from your gnome feats also switch to that tradition."
+  "texte": "Some other source of magic has a greater hold on you than the primal magic of your fey lineage does. This connection might come from an occult plane or an ancient occult song; a deity, celestial, or fiend; magical effluent left behind by a mage war; or ancient rune magic. Choose arcane, divine, or occult. You gain one cantrip from that magical tradition's spell list. You can cast this spell as an innate spell at will, as a spell of your chosen tradition. A cantrip is heightened to a spell rank equal to half your level rounded up. Whenever you gain a primal innate spell from a gnome ancestry feat, change its tradition from primal to your chosen tradition."
  },
  "Gutsy Halfling": {
   "nom": "Gutsy Halfling",
-  "texte": "A success on a saving throw against an emotion effect becomes a critical success."
+  "texte": "Your family line is known for keeping a level head and staving off fear when the chips were down. When you roll a success on a saving throw against an emotion effect, you get a critical success instead."
  },
  "Hillock Halfling": {
   "nom": "Hillock Halfling",
-  "texte": "Add your level to the Hit Points you regain overnight, and also to those restored by Treat Wounds if you nibble a snack during the treatment."
+  "texte": "Accustomed to a calm life in the hills, your people find rest and relaxation especially replenishing, particularly when indulging in creature comforts. When you regain Hit Points overnight, add your level to the Hit Points regained. When anyone uses the Medicine skill to Treat your Wounds, you can eat a snack to add your level to the Hit Points you regain from their treatment."
  },
  "Nomadic Halfling": {
   "nom": "Nomadic Halfling",
-  "texte": "Two additional languages of your choice (common or accessible uncommon ones), and one more each time you take the Multilingual feat."
+  "texte": "Your ancestors have traveled from place to place for generations, never content to settle down. You gain two additional languages of your choice, chosen from among the common and uncommon languages available to you, and every time you take the Multilingual feat, you gain another new language."
  },
  "Twilight Halfling": {
   "nom": "Twilight Halfling",
-  "texte": "Low-light vision."
+  "texte": "Your ancestors performed many secret acts under the concealing cover of dusk, whether for good or ill, and over time they developed the ability to see in twilight beyond even the usual keen sight of halflings. You gain low-light vision."
  },
  "Wildwood Halfling": {
   "nom": "Wildwood Halfling",
-  "texte": "Ignore difficult terrain caused by plants and fungi (bushes, vines, undergrowth)."
+  "texte": "You hail from deep within a jungle or forest, and you've learned how to use your small size to wriggle through undergrowth and other obstacles. You ignore any difficult terrain caused by plants and fungi, such as bushes, vines, and undergrowth."
  },
  "Jinxed Halfling": {
   "nom": "Jinxed Halfling",
-  "texte": "You can never take the Halfling Luck feat, but gain Jinx (2 actions, once per day): one visible target within 30 feet attempts a Will save against the higher of your class DC or spell DC; failure: clumsy 1 for 1 minute; critical failure: clumsy 2; success: nothing, and immune for 24 hours."
+  "texte": "You were born with a strange blessing: bereft of the typical halfling luck, you can instead manipulate the fortunes of others. You can never take the Halfling Luck feat, and you gain the Jinx action."
  },
  "Charhide Goblin": {
   "nom": "Charhide Goblin",
-  "texte": "Fire resistance equal to half your level (minimum 1), and the flat check to end persistent fire damage is DC 10 instead of 15 (DC 5 with particularly appropriate help)."
+  "texte": "Your ancestors have always had a connection to fire and a thicker skin, which allows you to resist burning. You gain fire resistance equal to half your level minimum 1). You can also recover from being on fire more easily. Your flat check to remove persistent fire damage is DC 10 instead of DC 15, which is reduced to DC 5 if another creature uses a particularly appropriate action to help."
  },
  "Irongut Goblin": {
   "nom": "Irongut Goblin",
-  "texte": "Feed yourself on garbage in a town without a Subsist activity, eat even while sickened, and gain a +2 circumstance bonus against afflictions and the sickened condition from things you swallowed (a success on a Fortitude save then becomes a critical success)."
+  "texte": "You can subsist on food that most folks would consider spoiled. You can keep yourself fed with poor meals in a settlement as long as garbage is readily available, without using the Subsist downtime activity. You can eat and drink things when you are sickened. You gain a +2 circumstance bonus to saving throws against afflictions, against gaining the sickened condition, and to remove the sickened condition. When you roll a success on a Fortitude save affected by this bonus, you get a critical success instead. All these benefits apply only when the affliction or condition resulted from something you ingested."
  },
  "Razortooth Goblin": {
   "nom": "Razortooth Goblin",
-  "texte": "Jaws unarmed attack: 1d6 piercing, brawling group, finesse and unarmed traits."
+  "texte": "Your family's teeth are formidable weapons. You gain a jaws unarmed attack that deals 1d6 piercing damage. Your jaws are in the brawling group and have the finesse and unarmed traits."
  },
  "Snow Goblin": {
   "nom": "Snow Goblin",
-  "texte": "Cold resistance equal to half your level (minimum 1), and environmental cold effects count one step less severe."
+  "texte": "You are acclimated to living in frigid lands and have skin ranging from sky blue to navy in color, as well as blue fur. You gain cold resistance equal to half your level (minimum 1). You treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on)."
  },
  "Unbreakable Goblin": {
   "nom": "Unbreakable Goblin",
-  "texte": "10 ancestry Hit Points instead of 6, and a fall deals damage as if from half its height."
+  "texte": "You're able to bounce back from injuries easily due to an exceptionally thick skull, cartilaginous bones, or some other mixed blessing. You gain 10 Hit Points from your ancestry instead of 6. When you fall, reduce the falling damage you take as though you had fallen half the distance."
  },
  "Badlands Orc": {
   "nom": "Badlands Orc",
-  "texte": "You can Hustle twice as long during exploration, and environmental heat effects count one step less severe."
+  "texte": "You come from sun-scorched badlands, where long legs and an ability to withstand the elements helped you thrive. You can Hustle twice as long while exploring before you have to stop, and you treat environmental heat effects as if they were one step less extreme (incredible heat becomes extreme, extreme heat becomes severe, and so on)."
  },
  "Battle-Ready Orc": {
   "nom": "Battle-Ready Orc",
-  "texte": "Trained in Intimidation, with the Intimidating Glare skill feat."
+  "texte": "You descend from a line of terrifying battlefield commanders. You become trained in Intimidation, and you gain the Intimidating Glare skill feat."
  },
  "Deep Orc": {
   "nom": "Deep Orc",
-  "texte": "Gain the Terrain Expertise (underground) and Combat Climber skill feats."
+  "texte": "Your calloused hands and red eyes speak to a life spent in the deep darkness of mountain caverns, where you learned to battle on rocky cliffs and survive with minimal resources. You gain the Terrain Expertise skill feat for underground terrain and the Combat Climber skill feat."
  },
  "Grave Orc": {
   "nom": "Grave Orc",
-  "texte": "Void resistance equal to half your level (minimum 1), and +1 circumstance bonus to saving throws against death or void effects."
+  "texte": "You were exposed to powerful necromantic energies that should have killed you—but you survived. Your skin is cold, clammy, and gray. You gain resistance to void damage equal to half your level (minimum 1). You also gain a +1 circumstance bonus to saving throws against effects with the death or void trait."
  },
  "Hold-Scarred Orc": {
   "nom": "Hold-Scarred Orc",
-  "texte": "12 ancestry Hit Points instead of 10, and the Diehard feat."
+  "texte": "You are part of an orc community that participates in ritual scarification or tattooing. The marks on your skin show your exceptional hardiness and vitality. You gain 12 Hit Points from your ancestry instead of 10. You also gain the Diehard feat."
  },
  "Rainfall Orc": {
   "nom": "Rainfall Orc",
-  "texte": "+2 circumstance bonus to Athletics checks to Climb or Swim, and +1 circumstance bonus to saving throws against diseases."
+  "texte": "You were born in a rain forest with only tangles of trees providing protection from torrential rainstorms and flash floods. You've learned to move adeptly through jungle terrain and resist the various ailments common in humid environs. You gain a +2 circumstance bonus to Athletics checks to Climb or Swim and a +1 circumstance bonus to saving throws against diseases."
  },
  "Winter Orc": {
   "nom": "Winter Orc",
-  "texte": "Trained in Survival, and environmental cold effects count one step less severe."
+  "texte": "Your ancestors survived in cold climates. You become trained in Survival, and you treat environmental cold effects as if they were one step less extreme (incredible cold becomes extreme, extreme cold becomes severe, and so on)."
  }
 }

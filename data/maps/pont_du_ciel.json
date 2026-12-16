@@ -276,5 +276,27 @@
    "peint": true,
    "note": "peint sur la carte"
   }
+ ],
+ "liens": [
+  {
+   "nom": "porte du Pont du Ciel",
+   "en": "the Sky Bridge door",
+   "cases": [
+    [
+     1,
+     5,
+     1,
+     11
+    ]
+   ],
+   "vers": "monastere_cimeclaire",
+   "arrivee": [
+    21,
+    10
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "le réfectoire du monastère"
+  }
  ]
 }

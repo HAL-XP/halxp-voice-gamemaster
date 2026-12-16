@@ -274,5 +274,25 @@
    "peint": true,
    "note": "peint sur la carte"
   }
+ ],
+ "liens": [
+  {
+   "nom": "escalier derrière la porte scellée",
+   "en": "the stair behind the sealed door",
+   "cases": [
+    [
+     7,
+     3
+    ]
+   ],
+   "vers": "crique_promontoire",
+   "arrivee": [
+    5,
+    2
+   ],
+   "sens": "bas",
+   "moyen": "escalier",
+   "dans": "la crique sous le promontoire"
+  }
  ]
 }

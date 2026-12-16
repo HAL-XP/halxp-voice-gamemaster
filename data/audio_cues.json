@@ -71,7 +71,9 @@
     "fete_ville": "Fête en ville, accordéon, violon et tambourin, joyeuse",
     "songe": "Le monde du rêve, boîte à musique et chœur sans paroles, tendre et étrange",
     "guerre_geants": "Guerre de géants, tambours énormes, chœur d'hommes grave",
-    "urgence": "Course contre la montre épique, cordes graves, percussions qui tictaquent"
+    "urgence": "Course contre la montre épique, cordes graves, percussions qui tictaquent",
+    "route": "Sur la route, de jour : marche tranquille, pas de voyageurs, cordes et flûte",
+    "route_nuit": "Sur la route, la nuit au campement : feu de camp, calme, un peu de mystère"
   },
   "sfx": {
     "porte_grince": "Porte lourde qui grince",

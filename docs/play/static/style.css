@@ -1314,7 +1314,7 @@ body.figs #tokens .token:hover .name, body.figs #tokens .token:focus-visible .na
 /* ---- choosing new spells at a level: each one says what it does ---- */
 #levelup .spell-picks { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); max-height: min(52vh, 520px); }
 #levelup .spell-pick { align-items: flex-start; padding: 8px 10px; }
-#levelup .spell-pick .spell-what { margin-top: 3px; font-style: normal; font-size: .84rem; line-height: 1.3; color: var(--fog); white-space: normal; }
+#levelup .spell-pick .spell-what { margin-top: 3px; font-style: normal; font-size: .84rem; line-height: 1.3; color: var(--fog); white-space: pre-line; }
 #levelup .spell-pick[aria-pressed="true"] .spell-what { color: var(--ink, inherit); }
 #levelup .spell-pick .spell-what.stats { font-size: .78rem; opacity: .8; }
 
@@ -1341,7 +1341,7 @@ body.figs #tokens .token:hover .name, body.figs #tokens .token:focus-visible .na
 #spellpick .spell-pick { display: flex; gap: 8px; align-items: flex-start; text-align: left; padding: 8px 10px; }
 #spellpick .spell-pick span { display: grid; line-height: 1.15; min-width: 0; }
 #spellpick .spell-pick small { color: var(--fog); font-size: .8rem; }
-#spellpick .spell-pick .spell-what { margin-top: 3px; font-style: normal; font-size: .84rem; line-height: 1.3; color: var(--fog); white-space: normal; }
+#spellpick .spell-pick .spell-what { margin-top: 3px; font-style: normal; font-size: .84rem; line-height: 1.3; color: var(--fog); white-space: pre-line; }
 #spellpick .spell-pick .spell-what.stats { font-size: .78rem; opacity: .8; }
 #spellpick .spell-pick[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--lamp); background: var(--deep); }
 

@@ -95,9 +95,13 @@ async def main():
                           R("Golgoth", "J'attaque Loup un avec Hache à deux mains", "d20", 10, 5))
         check("an attack against a stat block's AC is judged by the table (15 against AC 12: a hit)", "15 contre CA 12, touché" in heard and t.state["coups"]["degats"] == 1
               and not t.state["coups"]["attente"], heard[:300])
+        dmg = [a for a in t.state.get("jets") or [] if a.get("qui") == "Golgoth" and "gâts" in a.get("jet", "")]
+        check("16 Dec (Mathis online): on a hit the weapon's damage dice come onto the player's screen, the GM told not to ask them again",
+              dmg and dmg[-1]["de"] == "1d12" and "ne les redemande pas" in heard, f"{dmg} | {heard[:200]}")
         heard = await say(t, "Golgoth", "Dégâts de Hache à deux mains contre Loup un : les dés font 5, +3, total 8 tranchant.", "[MJ] Il vacille.\n" + ST({"degats": {"Loup un": 8}}),
                           R("Golgoth", "Dégâts, Hache à deux mains", "1d12", 5, 3))
         check("its damage is taken off the wolf by the table, the GM told what is left", "il lui reste 3/11" in heard, heard[:400])
+        check("…and the damage request is gone once thrown", not [a for a in t.state.get("jets") or [] if a.get("qui") == "Golgoth" and "gâts" in a.get("jet", "")], str(t.state.get("jets")))
         heard = await say(t, "Golgoth", "?", "[MJ] Il tient.")
         check("a GM « degats » repeating the player's damage in that reply is taken once", t.foes["Loup un"]["pv"] == 3 and any(j["verbe"] == "doublon" for j in journal(t)), str(t.foes["Loup un"]))
         await say(t, "Golgoth", "Je termine mon tour.", "[MJ] numegonov, à toi.")
@@ -163,6 +167,29 @@ async def main():
                           R("Golgoth", "J'attaque Loup un avec Hache à deux mains", "d20", 10, 5))
         check("unticked: the attack waits for the GM's [TOUCHE] as before", t.state["coups"]["attente"] and not t.state["coups"]["degats"] and "contre CA" not in heard, str(t.state.get("coups")))
         check("unticked: the instructions say « juge-la toi-même »", "juge-la toi-même" in t.system_prompt("essai-la-cave-du-fanal"))
+        await t.reset()
+
+    with tempfile.TemporaryDirectory() as tmp:          # 16 Dec 2026, Mathis online: the GM opened the fight with the bandits' initiative only
+        folder = Path(tmp)
+        (folder / "characters").mkdir(exist_ok=True)
+        (folder / "characters" / "numegonov.json").write_text(json.dumps(NUMEGONOV, ensure_ascii=False), encoding="utf-8")
+        (folder / "code_mj.json").write_text(json.dumps(ON), encoding="utf-8")
+        t = Table(folder=folder)
+        s1 = Screen("numegonov")
+        t.clients, t.devices, t.cast = {s1}, {s1: {"seat": ["numegonov"]}}, {"numegonov"}
+        engines.Script.lines, engines.Script.heard = ["[MJ] La lande."], []
+        await t.start("essai-la-cave-du-fanal")
+        await say(t, "numegonov", "Je tire sur les bandits !", "[MJ] Initiative, numegonov !\n" + CARTE({"lieu": "village", "pions": [{"nom": "numegonov", "case": [4, 4]},
+                  {"nom": "Bandit un", "type": "bandit", "fiche": "Bandit", "case": [10, 4]}]}) + "\n" + ST({"combat": {"initiative": [{"nom": "Bandit un", "init": 15}]}}))
+        fight = t.state.get("combat") or {}
+        asks = [a for a in t.state.get("jets") or [] if a.get("qui") == "numegonov" and "nitiative" in a.get("jet", "")]
+        check("16 Dec: a fight opened without a character's initiative waits for it: no turn yet, his die is on his screen", fight.get("tour") is None and fight.get("attente") == ["numegonov"] and asks, f"{fight} {asks}")
+        heard = await say(t, "numegonov", "?", "[MJ] Lance ton dé.")
+        check("…the GM is told to wait for it, and the request is not dropped meanwhile", [a for a in t.state.get("jets") or [] if "nitiative" in a.get("jet", "")] and "personne ne joue avant son jet" in heard, f"{t.state.get('jets')} | {heard[:300]}")
+        heard = await say(t, "numegonov", "Initiative : le d20 fait 12, +3, total 15.", "[MJ] À toi.", R("numegonov", "Initiative", "d20", 12, 3))
+        fight = t.state.get("combat") or {}
+        check("…his roll goes into the order and the first one plays", fight.get("tour") in ("numegonov", "Bandit un") and "attente" not in fight
+              and any(e.get("nom") == "numegonov" and e.get("init") == 15 for e in fight.get("initiative") or []) and "Tout le monde a son initiative" in heard, f"{fight} | {heard[:300]}")
         await t.reset()
 
     bad = [k for k, v in results.items() if not v]

@@ -23,8 +23,13 @@ def level(sheet: dict) -> int:
 
 
 def budget(sheets: list[dict]) -> tuple[int, int, int]:
-    """Low, moderate and high budgets of this party, each character counted at its own level."""
+    """Low, moderate and high budgets of this party, each character counted at its own level. A character alone gets one notch
+    lower (Alex, 16 Dec 2026, Mathis alone against five archers: « s'assurer de bien scaler les combats quand un joueur joue tout
+    seul »): one action a round against several, no one to get them up when they fall; the book's numbers assume a group."""
     rows = [BUDGET[level(s)] for s in sheets]
+    if len(rows) == 1:
+        low, mid, high = rows[0]
+        return (low // 2, low, mid)
     return tuple(sum(r[i] for r in rows) for i in range(3)) if rows else (0, 0, 0)
 
 
@@ -62,11 +67,15 @@ def line(sheets: list[dict], foes: list[tuple[str, str | None, int | None]]) -> 
         kinds.setdefault(sheet or "?", []).append(xp)
     told = ", ".join(f"{len(v)} {k} ({v[0]} PX{' chacun' if len(v) > 1 else ''})" for k, v in kinds.items())
     text = (f"(équilibre, pour toi seul : {who(sheets)}, budget du combat faible {budgets[0]}, modéré {budgets[1]}, élevé {budgets[2]} PX. "
-            f"En jeu : {told or 'aucune créature chiffrée'} = {total} PX, difficulté {verdict(total, budgets)}.")
+            f"En jeu : {told or 'aucune créature chiffrée'} = {total} PX, difficulté "
+            + (f"trop dangereuse pour un personnage seul ({len(foes)} créatures contre une seule action par round)" if len(sheets) == 1 and len(foes) > 2 else verdict(total, budgets)) + ".")
     unknown = len(foes) - len(known)
     if unknown:
         text += f" {unknown} créature{'s' if unknown > 1 else ''} sans fiche du bestiaire : compte-la{'s' if unknown > 1 else ''} toi-même."
-    if len(foes) > 2 * len(sheets):
+    if len(sheets) == 1:
+        text += (" Personnage SEUL : budgets déjà abaissés d'un cran ; au plus deux créatures qui agissent, les autres fuient, se rendent ou restent loin ; jamais plusieurs tireurs à la fois sur lui."
+                 if len(foes) > 2 else " Personnage SEUL : budgets déjà abaissés d'un cran.")
+    elif len(foes) > 2 * len(sheets):
         text += " Plus de deux créatures par personnage : garde-les fragiles, surtout aux niveaux 1 et 2."
     return text + " Ajuste le nombre avant de demander l'initiative si ce n'est pas la difficulté voulue par la scène.)"
 
@@ -84,6 +93,8 @@ def prompt_section(sheets: list[dict]) -> str:
             "- Vise « modéré » par défaut, « faible » pour un premier combat ou une scène de passage, « élevé » pour la scène finale. "
             "Quand l'aventure donne un nombre de créatures qui ne correspond pas au budget du groupe réel, c'est le budget qui décide : ajoute ou retire des créatures.\n"
             "- Jamais plus de deux créatures par personnage sauf si elles sont fragiles.\n"
+            "- Un personnage qui joue SEUL : vise « faible », deux créatures au plus (les contrats sont écrits pour un groupe : divise les bandes, "
+            "les autres fuient ou se rendent), jamais plusieurs tireurs à la fois, et une porte de sortie (fuite, reddition, aide d'un PNJ) s'il tombe sous la moitié de ses points de vie.\n"
             "- Pose toujours les ennemis avec leur `fiche` : c'est elle qui permet le compte. La ligne d'équilibre arrive avec le message suivant de la table : "
             "si elle dit « trop dangereux » ou « sans enjeu », corrige tout de suite (renforts, fuyards, créatures retirées) avant que le combat s'installe.\n"
             "- Un combat déjà installé qui tourne à la promenade : ne touche jamais aux dés. Seulement si c'est une scène qui doit compter (le sommet d'un chapitre, "

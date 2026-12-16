@@ -2,7 +2,8 @@
 down and up the drainpipe (an Athletics check first: passed, the character goes; failed going down, it falls the whole height and lands below;
 failed going up, it falls half way back), a jump into the alley (the whole fall, onto the same square of the street). The party may stand on
 both maps at once: the GM plays the place where most of it stands, the screens get the other one in "ailleurs", the GM's note names it, a
-character on the other map walks there and is moved there by the GM, never made twice. No server, no model.
+character on the other map walks there and is moved there by the GM, never made twice. Then every link between two old maps (DND-b1jo) is
+walked through and back, flat grid and floor grid. No server, no model.
 Usage: python bench/links_test.py"""
 import random
 import re
@@ -144,6 +145,47 @@ for path in sorted((ROOT / "data" / "maps").glob("*.json")):
             near = [dest["grille"][y + dy][x + dx] for dx in (-1, 0, 1) for dy in (-1, 0, 1) if 0 <= y + dy < len(dest["grille"]) and 0 <= x + dx < len(dest["grille"][0])] if dest else []
             check(f"{path.stem}: {link['nom']} lands on a square one can stand on [{x},{y}]", dest and (dest["grille"][y][x] in ".o" or (not link.get("arrivee") and set(near) & set(".o"))),
                   dest and dest["grille"][y][x])
+
+# the old maps' painted ways out (DND-b1jo, tools/interieurs/marques.py EXISTING): each is walked through and back, with the floor grid off and
+# on (the live table plays the calibrated cave on its floor grid, DND_FLOOR=1): the character lands on a square one can stand on, on the grid
+# of that map, and the way back brings it to the square written for it
+sys.path.insert(0, str(ROOT / "tools"))
+from interieurs.marques import EXISTING          # noqa: E402
+
+
+def walk(b, name, place, link_name, vers):
+    """Aria, put on the link's first square on `place`, takes the link: (place reached, (x, y), the grid there)."""
+    with b._at(b.where(name)):
+        link = next((k for k in b.links() if k["nom"] == link_name and k["vers"] == vers), None)
+        if not link:
+            return None, None, None
+        t = b.tokens[name.lower()]
+        t["x"], t["y"] = link["cells"][0]
+        r = b.climb(name, link["i"])
+    if not r.get("ok"):
+        return None, None, None
+    there = b.where(name)
+    with b._at(there):
+        t = b.tokens[name.lower()]
+        return there, (t["x"], t["y"]), b.map["grille"]
+
+
+for floor in (False, True):
+    for e in EXISTING[4:]:          # the first four are the doors of the interiors' lots, walked in tools/test_doors_e2e.py
+        b = Board(ROOT / "data", ROOT / "web" / "art")
+        b.floor = floor
+        b.reset([{"id": "a", "nom": "Aria"}])
+        b.apply({"lieu": e["dehors"]})
+        place, at, grid = walk(b, "Aria", e["dehors"], e["nom"], e["vers"])
+        tag = f"[{'floor grid' if floor else 'flat grid'}] {e['dehors']} « {e['nom']} »"
+        check(f"{tag}: goes to `{e['vers']}` and lands on a square one can stand on", place == e["vers"] and grid[at[1]][at[0]] in ".o"
+              and max(abs(at[0] - e["dedans"][0]), abs(at[1] - e["dedans"][1])) <= 1, str((place, at)))
+        if not e.get("sortie") or place != e["vers"]:
+            continue
+        place, at, grid = walk(b, "Aria", e["vers"], e["sortie"]["nom"], e["dehors"])
+        want = e.get("sol_arrivee") if floor and e.get("sol_cases") else e["dehors_arrivee"]
+        check(f"{tag}: back by « {e['sortie']['nom']} » onto its square [{want[0]},{want[1]}]", place == e["dehors"] and grid[at[1]][at[0]] in ".o"
+              and max(abs(at[0] - want[0]), abs(at[1] - want[1])) <= 1, str((place, at)))
 
 print(f"{ok} passed, {fail} failed")
 print("RESULT", "PASS" if not fail else "FAIL")

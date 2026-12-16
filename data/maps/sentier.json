@@ -138,5 +138,27 @@
     ]
    ]
   }
+ ],
+ "liens": [
+  {
+   "nom": "porte du phare",
+   "en": "the lighthouse door",
+   "cases": [
+    [
+     17,
+     0,
+     20,
+     0
+    ]
+   ],
+   "vers": "phare_bas",
+   "arrivee": [
+    9,
+    6
+   ],
+   "sens": "entrer",
+   "moyen": "porte",
+   "dans": "le rez-de-chaussée du phare"
+  }
  ]
 }

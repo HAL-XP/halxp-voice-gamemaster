@@ -215,7 +215,18 @@
   "Swashbuckler": "swashbuckler",
   "Thaumaturge": "thaumaturge",
   "Witch": "witch",
-  "Wizard": "wizard"
+  "Wizard": "wizard",
+  "Champion": "champion",
+  "Focus": "focus",
+  "Metal": "metal",
+  "Misfortune": "misfortune",
+  "Monk": "monk",
+  "Shadow": "shadow",
+  "Summoner": "summoner",
+  "Uncommon": "uncommon",
+  "Alchemist": "alchemist",
+  "Composition": "composition",
+  "Hex": "hex"
  },
  "competences": {
   "Acrobatics": "Acrobatics",

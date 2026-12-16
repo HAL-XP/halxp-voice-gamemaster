@@ -32,9 +32,13 @@ including paizo.com/orclicense, azoralaw.com/orclicense, and others. All warrant
   Patrick Renie, Alex Riggs, David N. Ross, Michael Sayre, Mark Seifter, Chris S. Sims, Amber Stewart, Jeffrey Swank,
   William Thompson, Jason Tondro, Clark Valentine, Landon Winkler, Tonya Woldridge, and Linda Zayas-Palmer.
 
-The Licensed Material in this product is the Pathfinder rules data under `data/pf2/` (numbers, names and game terms, with
-descriptions rewritten in our own words, in French in `data/pf2/fr/` and in English in `data/pf2/en/`) and the rules the code
-applies (`server/pf2/`, `web/pf2.js`, `prompts/gm_system_pf2.md`).
+The Licensed Material in this product is the Pathfinder rules data under `data/pf2/` and the rules the code applies (`server/pf2/`,
+`web/pf2.js`, `prompts/gm_system_pf2.md`). The English rules text in `data/pf2/en/` (actions, heritages, backgrounds, class
+features, feats, spells, conditions, equipment, creature abilities, skills) is reproduced from the Paizo books listed above under
+the ORC License, with their Reserved Material left out (where a rules text names a deity, place, organization or character of
+Paizo's setting, that bit is replaced by neutral wording of ours). The French text in `data/pf2/fr/` and the root files of
+`data/pf2/` is the project's translation of that English text. The short introductions of ancestries and classes and the
+descriptions of creatures are the project's own words, not Paizo's lore or flavor text.
 
 **Reserved Material:** Reserved Material elements in this product include all elements designated as Reserved Material under the
 ORC License. To avoid confusion, such items include: all trademarks, registered trademarks, proper nouns (characters, deities,

@@ -75,7 +75,7 @@ async def game():
         (folder / "characters" / "roland.json").write_text(json.dumps({"id": "roland", "nom": "Roland", "niveau": 2, "po": 10, "pa": 0, "pc": 0, "inventaire": []}), encoding="utf-8")
         engines.Script.lines, engines.Script.heard = [
             '[MJ] La cave.\n[CARTE] {"lieu": "taverne"}\n[ETAT] {"scene": "La cave"}',
-            '[MJ] Le coffre cède.\n[ETAT] {"argent": {"Roland": {"po": 50, "pa": 0, "pc": 0}}, "butin": {"Roland": [{"nom": "Potion de soins", "fiche": "Potion of Healing", "qte": 1}]}}',
+            '[MJ] Le coffre cède.\n[ETAT] {"or": {"Roland": 40}, "butin": {"Roland": [{"nom": "Potion de soins", "fiche": "Potion of Healing", "qte": 1}]}}',
             "[MJ] Bien."], []
         t = Table(folder=folder)
         await t.start("essai-la-cave-du-fanal")

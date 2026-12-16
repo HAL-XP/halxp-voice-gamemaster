@@ -3,7 +3,9 @@
    every wall, drop and square one climbs on; the board takes every thing; a party of five is put down on free ground; every zone and every
    door out can be walked to; a dark map has a light; an inn has beds; a generic interior's variants are all painted; its English name.
 2. Doors both ways: every door out of an interior leads to a map (or back where the party came in, "@retour"), and the outdoor map has the
-   door in ("entrer", on its floor grid too when calibrated), landing on free ground on both sides.
+   door in ("entrer", on its floor grid too when calibrated), landing on free ground on both sides. The old maps' painted ways out (DND-b1jo):
+   each link of marques.py both ways (one way when the other map is painted again for other places), and every painted door, stair,
+   trapdoor, ladder or grate of those maps is in the list of where it leads: linked to its map, or marked « sans intérieur ».
 3. Coverage: on every map the open world and the Val-Royal send the party to, a building in the scenery (an inn, a house, a chapel...) has a
    door to its interior, or is marked « sans intérieur » ("ici": painted roofless on that map, "aucun": played in words).
 4. The server's guard: a place with no map leaves the board and its tokens as they are, and the GM is told; a generic interior's way out
@@ -157,13 +159,101 @@ for mid in sorted({m for m in built if m.startswith("auberge")} | {"taverne", "a
     check(f"[{mid}] an inn sleeps a table of {PARTY}: {beds(m)} bed(s) downstairs + the rooms upstairs = {total}", ups and total >= PARTY,
           f"links up: {[k['nom'] for k in ups]}")
 
-for e in bim.EXISTING:          # doors between two maps made before (tools/interieurs/marques.py)
+for e in bim.EXISTING:          # doors between two maps made before (tools/interieurs/marques.py), and the old maps' painted ways out (DND-b1jo)
     out, ins = load(e["dehors"]), load(e["vers"])
     go = [k for k in out.get("liens", []) if k["vers"] == e["vers"] and k["nom"] == e["nom"]]
-    back = [k for k in ins.get("liens", []) if k["vers"] == e["dehors"] and k["nom"] == e["sortie"]["nom"]]
-    check(f"[{e['dehors']}] « {e['nom']} » to `{e['vers']}` goes both ways, landing on free ground on each side",
-          go and back and ins["grille"][go[0]["arrivee"][1]][go[0]["arrivee"][0]] == "." and out["grille"][back[0]["arrivee"][1]][back[0]["arrivee"][0]] == "."
-          and near_free(out["grille"], [c for cc in go[0]["cases"] for c in cells(cc)]) and near_free(ins["grille"], [c for cc in back[0]["cases"] for c in cells(cc)]))
+    land = go[0]["arrivee"] if go else [0, 0]
+    ok = bool(go) and ins["grille"][land[1]][land[0]] == "." and near_free(out["grille"], [c for cc in go[0]["cases"] for c in cells(cc)])
+    if not e.get("sortie"):          # one way only: the other map is painted again for other places
+        check(f"[{e['dehors']}] « {e['nom']} » to `{e['vers']}` (one way: `{e['vers']}` is painted again for other places) lands on free ground there, from a square one can stand beside", ok)
+    else:
+        back = [k for k in ins.get("liens", []) if k["vers"] == e["dehors"] and k["nom"] == e["sortie"]["nom"]]
+        ok = ok and bool(back) and out["grille"][back[0]["arrivee"][1]][back[0]["arrivee"][0]] == "." and near_free(ins["grille"], [c for cc in back[0]["cases"] for c in cells(cc)])
+        check(f"[{e['dehors']}] « {e['nom']} » to `{e['vers']}` goes both ways, landing on free ground on each side", ok)
+    if out.get("sol"):          # a calibrated board (the cave): the same way on its floor grid, and the way back lands on that grid
+        sgo = [k for k in out.get("sol_liens", []) if k["vers"] == e["vers"] and k["nom"] == e["nom"]]
+        sback = [k for k in ins.get("liens", []) if k["vers"] == e["dehors"] and e.get("sortie") and k["nom"] == e["sortie"]["nom"]]
+        al = sback[0].get("arrivee_sol") if sback else None
+        check(f"[{e['dehors']}] « {e['nom']} » on its floor grid too, from a square one can stand beside, and the way back lands on free ground of that grid",
+              sgo and near_free(out["sol_grille"], [c for cc in sgo[0]["cases"] for c in cells(cc)])
+              and (not e.get("sortie") or (al and out["sol_grille"][al[1]][al[0]] == ".")), f"{sgo[:1]} back {al}")
+
+# every painted door, stair, trapdoor, ladder, grate... of the old maps the adventures send the party to (DND-b1jo, Alex 16 Dec 2026, idea 3)
+# leads somewhere: to a map, by a link from its squares; or it is marked « sans intérieur » ("aucun": played in words, "ici": what lies behind
+# is painted on the same map); "dedans": a door between two rooms of the same map. Each was read on the painting and in the adventures.
+WAYS_OUT = {
+    ("phare_bas", "porte d'entrée, lumière orange, trois marches qui descendent dans la pièce"): "sentier",
+    ("phare_bas", "échelle de bois dressée contre le mur, vers l'étage"): "phare_haut",
+    ("phare_bas", "trappe ronde à croisillons de bois, au centre du sol"): "grotte",
+    ("phare_bas", "deux veilleuses dans le mur, de part et d'autre de la porte"): "sentier",
+    ("phare_haut", "trappe et haut de l'échelle, cadre de bois"): "phare_bas",
+    ("grotte", "escalier taillé dans la roche, qui monte vers le phare"): "phare_bas",
+    ("grotte", "porte cintrée dans la paroi, lumière orange derrière"): "taverne",
+    ("taverne", "porte de l'arrière-salle, en bois cintré, dans le mur nord"): "chambres_d_auberge",
+    ("taverne", "porte d'entrée, dans le mur sud"): "aucun",
+    ("crypte_cimeclaire", "escalier de la crypte"): "monastere_cimeclaire",
+    ("crypte_cimeclaire", "soupirail de l'ouest"): "aucun",
+    ("crypte_cimeclaire", "ancien passage du sud"): "aucun",
+    ("monastere_cimeclaire", "cellier, sous son toit et son arche"): "crypte_cimeclaire",
+    ("monastere_cimeclaire", "terrasse de l'est"): "pont_du_ciel",
+    ("monastere_cimeclaire", "escalier du chemin du col"): "aucun",
+    ("atelier_horloger", "escalier en colimaçon de la tour"): "grande_horloge",
+    ("atelier_horloger", "ruelle du Carillon, devant la porte"): "aucun",
+    ("grande_horloge", "escalier en colimaçon"): "atelier_horloger",
+    ("grande_horloge", "envers du grand cadran de verre"): "ici",
+    ("grande_horloge", "le cœur de l'horloge, coffre de cuivre au petit cadran"): "dedans",
+    ("grande_horloge", "le vide derrière le cadran"): "dedans",
+    ("chancellerie", "Escalier des Fondateurs, derrière sa grille"): "porte_des_sept",
+    ("chancellerie", "porte d'entrée de la Chancellerie, au sud"): "aucun",
+    ("chancellerie", "cour des cuisines"): "aucun",
+    ("porte_des_sept", "palier rond de l'Escalier des Fondateurs"): "chancellerie",
+    ("porte_des_sept", "grille du Souffle, dans le coin nord-est"): "aucun",
+    ("porte_des_sept", "vieille porte murée du sud"): "aucun",
+    ("porte_des_sept", "la Porte des Sept, un disque de métal au sol, sept serrures en cercle"): "dedans",
+    ("porte_des_sept", "niche rougeoyante du nord"): "dedans",
+    ("crypte_cloche", "porte ferrée et marches, au nord"): "abbaye_cloitre",
+    ("abbaye_cloitre", "porche de l'abbatiale, sous la tour : des marches et une porte de chêne"): "crypte_cloche",
+    ("abbaye_cloitre", "porterie : la grande porte du sud et ses marches"): "aucun",
+    ("abbaye_cloitre", "scriptorium, pièce fermée au nord-ouest, sa porte donne sur la salle du chapitre, éclairée de chandelles"): "dedans",
+    ("abbaye_cloitre", "comptoir du cellérier, petite pièce fermée au nord-est, sa porte donne sur le réfectoire"): "dedans",
+    ("egouts_de_griffemont", "grille d'arrivée d'eau"): "aucun",
+    ("egouts_de_griffemont", "grille de sortie"): "aucun",
+    ("egouts_de_griffemont", "escalier de la tour"): "aucun",
+    ("cabinet_d_orbrun", "escalier à vis"): "aucun",
+    ("cabinet_d_orbrun", "palier"): "dedans",
+    ("carene_d_aube_haute", "escalier de la Régente"): "aucun",
+    ("carene_d_aube_haute", "niche du mur est"): "aucun",
+    ("fanal_roi", "escalier des gardiens, par une brèche du mur"): "quai_des_fanaux",
+    ("oreille_du_titan", "escalier du trésor"): "ici",
+    ("crique_promontoire", "escalier taillé dans la falaise, raide et mouillé"): "ruines_temple",
+    ("ruines_temple", "porte de pierre scellée, dans le mur au nord-ouest, une lueur derrière"): "crique_promontoire",
+    ("ruines_temple", "brèche dans le mur, au sud"): "dedans",
+}
+WAY = re.compile(r"\b(portes?|escaliers?|trappe|échelle|grilles?|soupirail|passage|ruelle|niche|cadran|brèche|porterie|porche|palier|marches)\b", re.I)
+unread, wrong = [], []
+for mid in sorted({m for m, _ in WAYS_OUT}):
+    m = load(mid)
+    names = {d["nom"]: d for d in m["decor"]}
+    unread += [f"{mid}: « {n} »" for n in names if WAY.search(n) and (mid, n) not in WAYS_OUT]
+    for (wm, n), to in WAYS_OUT.items():
+        if wm != mid:
+            continue
+        d = names.get(n)
+        if not d:
+            wrong.append(f"{mid}: no scenery « {n} »")
+            continue
+        here = {c for cc in d["cases"] for c in cells(cc)}
+        linked = sorted({k["vers"] for k in m.get("liens", []) if here & {c for cc in k["cases"] for c in cells(cc)}})
+        if to in ("aucun", "ici"):
+            ok = d.get("sans_interieur") == to and not linked
+        elif to == "dedans":
+            ok = not linked and not d.get("sans_interieur")
+        else:
+            ok = to in linked and (to in bim.L or load(to) is not None)
+        if not ok:
+            wrong.append(f"{mid}: « {n} » should be {to}, is {linked or d.get('sans_interieur')}")
+check(f"every painted way out of the {len({m for m, _ in WAYS_OUT})} old maps (DND-b1jo) has been read: none left out of the list", not unread, "; ".join(unread))
+check("each leads where the list says: a link to its map from its squares, or marked « sans intérieur » (aucun / ici)", not wrong, "; ".join(wrong))
 
 # ---------------------------------------------------------------- 3. coverage of the buildings on the maps the texts send the party to
 TEXTS = ["monde-ouvert.md", "unique-sceau-de-hautemure.md", "unique-chasse-du-cerf-blanc.md", "unique-veilleurs-de-corbelle.md", "unique-siege-de-fort-gue.md",

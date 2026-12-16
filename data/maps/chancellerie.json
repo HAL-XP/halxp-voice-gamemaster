@@ -224,7 +224,21 @@
      23,
      11
     ]
-   ]
+   ],
+   "sans_interieur": "aucun"
+  },
+  {
+   "nom": "porte d'entrée de la Chancellerie, au sud",
+   "cases": [
+    [
+     14,
+     14,
+     15,
+     15
+    ]
+   ],
+   "note": "le tapis rouge sort par là, sur la rue de la Colline",
+   "sans_interieur": "aucun"
   }
  ],
  "objets": [
@@ -477,6 +491,28 @@
     11
    ],
    "peint": true
+  }
+ ],
+ "liens": [
+  {
+   "nom": "Escalier des Fondateurs",
+   "en": "the Founders' Stair",
+   "cases": [
+    [
+     14,
+     0,
+     16,
+     0
+    ]
+   ],
+   "vers": "porte_des_sept",
+   "arrivee": [
+    2,
+    13
+   ],
+   "sens": "bas",
+   "moyen": "escalier",
+   "dans": "la salle de la Porte des Sept"
   }
  ]
 }

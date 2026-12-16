@@ -86,7 +86,7 @@
      4
     ]
    ],
-   "note": "entrée par la cave"
+   "note": "elle remonte par le boyau des contrebandiers à la cave de la taverne du Fanal"
   },
   {
    "nom": "barque à fond plat tirée sur le sable",
@@ -515,7 +515,7 @@
      1
     ]
    ],
-   "note": "entrée par la cave"
+   "note": "elle remonte par le boyau des contrebandiers à la cave de la taverne du Fanal"
   },
   {
    "nom": "barque à fond plat tirée sur le sable",
@@ -575,6 +575,120 @@
      9
     ]
    ]
+  }
+ ],
+ "liens": [
+  {
+   "nom": "escalier du phare",
+   "en": "the stair up to the lighthouse",
+   "cases": [
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     2
+    ],
+    [
+     10,
+     2
+    ],
+    [
+     10,
+     1
+    ],
+    [
+     11,
+     1
+    ],
+    [
+     11,
+     0
+    ],
+    [
+     12,
+     0
+    ]
+   ],
+   "vers": "phare_bas",
+   "arrivee": [
+    11,
+    9
+   ],
+   "sens": "haut",
+   "moyen": "escalier",
+   "dans": "le rez-de-chaussée du phare"
+  },
+  {
+   "nom": "porte cintrée",
+   "en": "the arched door",
+   "cases": [
+    [
+     6,
+     3,
+     7,
+     4
+    ]
+   ],
+   "vers": "taverne",
+   "arrivee": [
+    6,
+    8
+   ],
+   "sens": "haut",
+   "moyen": "porte",
+   "dans": "la cave de la taverne du Fanal, par le boyau des contrebandiers"
+  }
+ ],
+ "sol_liens": [
+  {
+   "nom": "escalier du phare",
+   "en": "the stair up to the lighthouse",
+   "cases": [
+    [
+     15,
+     2
+    ],
+    [
+     16,
+     2
+    ],
+    [
+     17,
+     1
+    ],
+    [
+     18,
+     1
+    ]
+   ],
+   "vers": "phare_bas",
+   "arrivee": [
+    11,
+    9
+   ],
+   "sens": "haut",
+   "moyen": "escalier",
+   "dans": "le rez-de-chaussée du phare"
+  },
+  {
+   "nom": "porte cintrée",
+   "en": "the arched door",
+   "cases": [
+    [
+     13,
+     1
+    ]
+   ],
+   "vers": "taverne",
+   "arrivee": [
+    6,
+    8
+   ],
+   "sens": "haut",
+   "moyen": "porte",
+   "dans": "la cave de la taverne du Fanal, par le boyau des contrebandiers"
   }
  ]
 }

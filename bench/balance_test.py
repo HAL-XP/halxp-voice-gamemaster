@@ -62,6 +62,12 @@ gm.party = lambda: two          # its own party: the table's sheets (none in the
 full = gm.system_prompt("phare-de-brumesel")
 check("it is part of the GM's instructions", "# ÉQUILIBRE DES COMBATS" in full)
 
+solo = [{"nom": "numegonov", "niveau": 2}]
+check("a character alone: budgets one notch lower (16 Dec 2026, Mathis against five archers)", balance.budget(solo) == (50, 100, 150), str(balance.budget(solo)))
+five = balance.line(solo, [(f"Bandit {i}", "Bandit", 25) for i in range(5)])
+check("…five bandits against him: too dangerous, at most two acting, never several shooters", "trop dangereuse pour un personnage seul" in five and "au plus deux créatures" in five and "plusieurs tireurs" in five, five)
+check("…one wolf: low, no warning", "difficulté faible" in balance.line(solo, [("Loup", "Wolf", 50)]))
+check("…and the instructions say how to play a character alone", "joue SEUL" in balance.prompt_section(solo))
 bad = [k for k, v in results.items() if not v]
 print(f"RESULT {'PASS' if not bad else 'FAIL'} {len(results) - len(bad)}/{len(results)}")
 sys.exit(1 if bad else 0)
