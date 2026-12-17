@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_reserve_de_grignote.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "pied de l'échelle",
  "description": "La réserve de Grignote, vue de haut, dans le noir : au nord-ouest une petite cave au pied d'une échelle ; de là, un couloir de pierre de trois cases de large file vers l'est jusqu'au seuil de la chambre forte, qui tient tout l'est, encombrée de caisses et de tonneaux ; au sud de la cave, le boyau des contrebandiers s'enfonce dans la roche.",

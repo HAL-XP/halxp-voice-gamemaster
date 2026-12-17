@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_carene_d_aube_haute.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "bas de l'escalier",
  "description": "La Carène, sous Aube-Haute, vue de haut : une immense salle taillée dans le roc blanc ; au nord, l'escalier de la Régente et sa grille ; au milieu, un grand cercle de runes où une djinn est prise dans une colonne d'orage, tenue par quatre chaînes d'éclairs ; à l'ouest, la Fournaise, un four de laiton rond, froid et fendu ; quatre trous ronds dans le sol, les œils de la carène, ouverts sur le ciel nocturne ; à l'est, un mur nu où s'ouvre une niche.",

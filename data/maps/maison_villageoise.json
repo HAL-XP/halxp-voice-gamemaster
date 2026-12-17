@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_maison_villageoise.jpg",
+ "vue": "dessus",
  "sombre": false,
  "arrivee": "seuil de la maison",
  "description": "La maison du village, vue de haut sans son toit, de jour : deux pièces entre des murs épais (du granit sur la côte, des rondins dans la montagne, des colombages dans le Val) ; à l'ouest, la salle, l'âtre et son petit feu dans le mur de l'ouest, la grande table entre ses deux bancs, le vaisselier contre le mur du nord, un tonneau d'eau près de la porte ; la porte de la maison au sud donne sur la ruelle, la porte de derrière au nord donne sur la cour ; par une porte dans le mur du milieu, la chambre, à l'est : le lit clos de bois sombre contre le mur du nord, une paillasse dans l'angle du sud-est, un rouet ; au nord, la cour fermée d'un muret (ou d'une palissade), le potager à l'ouest, le bois fendu empilé, le billot et sa hache ; une bande d'herbe court des deux côtés de la maison jusqu'à la ruelle.",

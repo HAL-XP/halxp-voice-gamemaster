@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_route_cotiere.jpg",
+ "vue": "oblique",
  "sombre": false,
  "arrivee": "route nord",
  "description": "La route de la côte, vue de haut, de jour sous un ciel gris : un chemin de terre qui descend du nord-ouest vers le sud dans la lande, des blocs de granit, un oratoire de pierre, une charrette renversée, et à l'est le bord de la falaise, la mer loin en dessous.",

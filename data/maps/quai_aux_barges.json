@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_quai_aux_barges.jpg",
+ "vue": "dessus",
  "sombre": false,
  "arrivee": "rue de la Halle",
  "description": "Le quai aux barges d'Aigueport, vu de haut, à l'aube grise, une brume légère sur l'eau : au sud, la Sauvelle, large et lente, et deux longues barges plates chargées de tonneaux de vin, amarrées au quai, une planche jetée vers chacune ; le quai de grosses dalles usées, ses anneaux de fer, la grande grue à roue au milieu, un tas de tonneaux à l'ouest, des caisses et des sacs sous une lanterne, une charrette à bras, et à l'est la guérite de planches du péage de la Reine et sa barrière rouge et blanche ; au nord, deux grands bâtiments de pierre sans toit sur l'image, séparés par la rue pavée de la Halle : à l'ouest la Halle aux Draps, son plancher, ses tables couvertes de coupons de drap, sa large porte au sud et, à côté, le tableau de bois où sont affichés les contrats ; à l'est un entrepôt dallé, plein de tonneaux et de sacs, sa porte au sud.",

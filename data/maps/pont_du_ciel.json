@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_pont_du_ciel.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "terrasse du monastère",
  "description": "Le Pont du Ciel, vu de haut, de nuit, dans la tempête : à l'ouest l'étroite terrasse du monastère ; un pont de pierre large de deux cases, bordé d'un simple rebord, traverse le vide vers l'est ; le Rocher des Cloches, un grand plateau rond couvert de neige, porte une cloche de bronze au nord, à l'est, au sud et à l'ouest, et une cinquième, fendue, au sud-ouest ; au centre, un berceau de pierre où la neige tourne en spirale. Partout ailleurs, le vide.",

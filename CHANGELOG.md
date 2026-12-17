@@ -2,6 +2,23 @@
 
 Newest first. Each entry is also a release on GitHub (Releases, on the right of the repository page).
 
+## 0.16.0 — 17 December 2026
+
+### People where the game master says they are
+- When the party enters an inn, its **innkeeper stands behind the counter** already (the six inns that name theirs).
+- Anyone the game master gives a line to **gets a token on the map at once**, next to the player who acted, with a figurine guessed
+  from the name (a goblin, a village woman…); the game master is also told to place the people he describes when a scene opens.
+  Before, an inn described as full stayed empty on the map until someone spoke.
+
+### Figurines that match the painting
+The battle maps come in two styles: painted straight from above, or at an angle. Each map now says which, and the figurines follow:
+**seen from higher up (60°) on the maps painted from above**, as before (42°) on the others, changing by themselves when the party
+walks from one map to the next. A new map must say its style (a test checks it).
+
+### The microphone is let go
+The page kept the microphone once it had used it, so no other program on the computer could take it (« in use by Google Chrome »).
+It is now released as soon as a sentence is recorded, and when the app goes to the background.
+
 ## 0.15.0 — 17 December 2026
 
 ### A home page that starts from what you want to do

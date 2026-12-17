@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_crypte_cimeclaire.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "bas de l'escalier",
  "description": "Sous le monastère, vu de haut, dans le noir : l'escalier descend du nord, étroit, entre deux murs, jusqu'à une porte de fer ; derrière, une grande salle voûtée où le givre couvre tout : à l'ouest, la glacière, trois paillasses alignées sous le givre ; au sud, les tombeaux des moines ; au nord-est, dans une niche, la statue de Mère Sigrune qui tient une lampe de pierre ; une ligne de pas gravés monte vers elle en se courbant ; à l'est, au pied de l'estrade, le reliquaire de la fondatrice ; contre le mur de l'est, un coffre noir sur un socle.",

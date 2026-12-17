@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_cour_de_griffemont.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "perron du donjon",
  "description": "La cour du château de Griffemont, vue de haut, la nuit, sous la lune, à la lueur de deux feux et de quelques torches : des courtines épaisses tout autour, des pavés ; au nord, au milieu, la façade de pierre du grand donjon, sa grande porte et son perron de marches claires ; à l'ouest, les écuries de bois, trois stalles pleines de paille, ouvertes à l'est ; à l'est, le chenil de pierre, de la paille dedans, sa grille à l'ouest ; au milieu de la cour, le puits rond ; au sud, au milieu, le passage de la porte sous le treuil du pont-levis, puis le pont-levis baissé au-dessus des douves sèches ; des escaliers de pierre montent au chemin de ronde dans les deux angles du sud ; au nord-est, dans le mur de l'est, la poterne, sous une torche ; une charrette de foin et un râtelier près du perron, des bottes de foin devant les écuries, du bois en tas.",

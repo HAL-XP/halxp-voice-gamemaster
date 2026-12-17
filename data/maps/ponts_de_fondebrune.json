@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_ponts_de_fondebrune.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "terrasse nord-ouest",
  "description": "Les ponts de Fondebrune, vus de haut, au crépuscule : une gorge où coule du nord au sud un chenal de lave vive ; de chaque côté, des terrasses de pierre noire, des forges au nord, quelques marches qui séparent la terrasse haute de la basse, une cloche de bronze à chaque coin ; deux ponts de planches pendus à des chaînes enjambent la lave, au nord et au sud, et au milieu, au-dessus de la lave, une plateforme ronde pendue à six chaînes, reliée à chaque rive par une passerelle étroite : on y fait les duels.",

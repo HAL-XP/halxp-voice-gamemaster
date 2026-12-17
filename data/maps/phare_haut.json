@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_phare_haut.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "haut de l'escalier",
  "description": "Le sommet du phare, vu de dessus : une plate-forme ronde de pierre cerclée d'une rambarde de fer, le mécanisme de cuivre de la lampe au centre, le vide et la brume tout autour.",

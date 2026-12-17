@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_bivouac.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "près du feu",
  "description": "Un bivouac au bord de la route, vu de haut, la nuit, à la lueur de son feu : une petite clairière dans la forêt, fermée tout autour par de gros arbres dont on voit les troncs et les racines, et par le noir des feuillages ; au sud, la route de terre passe d'ouest en est, et la clairière s'ouvre sur elle ; au milieu, un feu de camp dans son cercle de pierres, une marmite, un tronc pour s'asseoir, un tas de bois ; autour du feu, cinq couchages vides ; au nord-ouest et au nord-est, deux petites tentes de toile claire ; au sud-est, une charrette à deux roues, ses brancards à terre, des sacs sous une bâche ; à l'est, une corde tendue entre deux arbres pour attacher les bêtes, une selle, un seau et un tas de foin ; de l'herbe rase, des feuilles mortes, des fougères à la lisière.",

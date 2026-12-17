@@ -109,6 +109,8 @@ FAST = {
     "bench/code_repos_test.py": [],          # short and long rests by the table: Hit Point Dice, features' uses, Exhaustion (DND-p8x slice « repos »)
     "bench/code_jets_test.py": [],          # a check or a save asked with a DC: judged by the table, no natural 20/1, "verdict" overrides (DND-p8x slice « jets »)
     "bench/code_objets_test.py": [],          # coins and things by intents ("or", "donne", "retire"), what does not add up refused (DND-p8x slice « objets »)
+    "bench/map_view_test.py": [],          # every map says how it is painted ("vue": dessus / oblique), the builders keep it, the figurines follow it (DND-l2n0)
+    "bench/pnj_pions_test.py": [],          # the people of a scene stand on the map: a place's own people placed on entry, whoever speaks without a token gets one (DND-czob)
     "bench/code_etat_test.py": [],          # the code holds hit points, conditions, slots and turns; the GM's [ETAT] is an intent (DND-8dp slice « etat »)          # tonight's 21:33-21:37 dice through Table.play: one shot, one attack counted; damage only after the GM's [TOUCHE] (DND-efo, DND-pbq)
     "bench/shove_test.py": [],
     "bench/map_variants_test.py": [],
@@ -213,7 +215,8 @@ BROWSER = [
     B("bench/vfx_test.py"),
     B("bench/voice_pause_test.py"),
     B("bench/world_test.py"),
-    B("bench/pwa_test.py"),          # the table installs as an app: manifest, icons, service worker, the page for no network (Alex, 17 Dec 2026)
+    B("bench/pwa_test.py"),
+    B("bench/mic_release_test.py"),          # the microphone is let go between two sentences (Alex, 17 Dec 2026: « in use by google chrome »)          # the table installs as an app: manifest, icons, service worker, the page for no network (Alex, 17 Dec 2026)
     B("bench/world_travel_test.py"),          # set out by touching the world map; the old place's sounds stop on the road (Alex, 14 Dec 2026)
     B("bench/levelup_classes_test.py"),          # every class × subclass from 1 to 20 through the page's level-up, the sheets checked against the rules (DND-gxd)
     B("bench/levelup_classes_test.py", env={"DND_CONTENT": "srd"}),          # the same on a free table: only the SRD's classes and subclasses (DND-gxd)
@@ -234,6 +237,7 @@ BROWSER = [
     B("tools/test_climb_e2e.py", script="tools/test_climb_script.txt", chars=E2E),
     B("tools/test_doors_e2e.py", script="tools/test_doors_script.txt", chars=E2E),
     B("tools/test_interiors_e2e.py", script="tools/test_interiors_script.txt", chars=E2E),
+    B("tools/test_map_view_e2e.py", script="tools/test_map_view_script.txt", chars=E2E),          # the figurines seen from 60° on a map painted from above, 42° on one painted at an angle (DND-l2n0)
     B("tools/test_val_royal_e2e.py", script="tools/test_val_royal_script.txt", chars=E2E),
     B("tools/test_couronne_e2e.py", script="tools/test_couronne_script.txt", chars=E2E),
     B("tools/test_road_maps_e2e.py", script="tools/test_road_maps_script.txt", chars=E2E),

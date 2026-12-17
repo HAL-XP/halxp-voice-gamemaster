@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_ruines_temple.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "entrée sud",
  "description": "Les pierres du promontoire, vues de haut, de nuit : un mur rond à demi écroulé ferme un cercle de dix pierres levées, une pierre d'autel au centre sur des dalles fendues, un brasier à son pied, une porte de pierre scellée dans le mur au nord-ouest, une brèche au sud, et à l'est le bord de la falaise.",

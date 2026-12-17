@@ -1572,6 +1572,8 @@ def build(place: str) -> None:
     data = whole(place)
     path = ROOT / "data" / "maps" / f"{place}.json"
     tmp = OUT / f"{place}.json.tmp"          # written beside, then moved in one step: nobody reads half a file
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); import map_view          # the map's "vue" (dessus / oblique) is kept (DND-l2n0)
+    data = map_view.keep(place, data, 'dessus')
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     os.replace(tmp, path)
     print(f"{place}: {sum(r.count('.') for r in data['grille'])} free, {len(data['objets'])} things")

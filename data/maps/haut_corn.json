@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_haut_corn.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "chemin muletier",
  "description": "La place de Haut-Corn, vue de haut, à la tombée de la nuit, la veille de la fête : un creux abrité entre des talus de neige et de sapins, un grand feu au centre, quatre longues tables dressées autour, des lanternes et des branches de sapin dessus ; au nord la chapelle et la maison commune, à l'ouest la maison de Mamm Goz, à l'est l'auberge ; des caisses, un tonneau.",

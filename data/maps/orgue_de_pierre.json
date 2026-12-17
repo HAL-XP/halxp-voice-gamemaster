@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_orgue_de_pierre.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "sentier du col",
  "description": "L'Orgue de pierre, vu de haut, de nuit, sous la neige : au col, un cirque de colonnes de basalte hautes comme des tours, serrées comme des tuyaux d'orgue ; entre elles, cinq niches en ogive fermées de portes de bois, des marches devant chacune ; trois veilleuses brûlent devant les bouches de l'ouest, du milieu et de l'est ; au centre d'un sol de dalles à six côtés, une pierre levée gravée ; près de l'entrée, le chevalet du grand cor.",

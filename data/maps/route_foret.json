@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_route_foret.jpg",
+ "vue": "dessus",
  "sombre": false,
  "arrivee": "route de l'ouest",
  "description": "La route de la forêt, vue de haut, dans le jour vert et bas d'une vieille futaie : une route de terre noire aux ornières profondes, pleines de flaques, traverse toute l'image d'ouest en est ; un grand arbre mort est tombé en travers, du nord au sud, son tronc moussu sur la route, sa souche arrachée dressée au nord ; de grands chênes aux racines moussues, larges de trois pas, de chaque côté de la route ; au sud-est, un creux, une cuvette aux bords raides pleine de feuilles mortes ; des fougères, des souches couvertes de champignons, des feuilles mortes ; au nord et au sud, le sous-bois s'épaissit jusqu'à ne plus laisser passer personne.",

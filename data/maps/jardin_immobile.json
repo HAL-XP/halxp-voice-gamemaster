@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_jardin_immobile.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "seuil du jardin",
  "description": "Sur la première pente des Hautes-Cendres, un jardin de pierre grise et de givre, vu de haut, la nuit : un dallage givré entre des haies mortes et des rochers, des arbres morts ; des bêtes changées en statues (un renard, un cerf, une créature, une hure de sanglier) ; un bassin rond à sec ; un escalier qui monte au nord-ouest ; au nord-est, contre un haut mur, la serre de verre noir où luit une lueur chaude, le trône d'Escarbille ; le coffre en pots de Sinople au milieu ; un réverbère ; on entre au sud-ouest par une grille de fer.",

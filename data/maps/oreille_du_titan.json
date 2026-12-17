@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_oreille_du_titan.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "sentier de la falaise",
  "description": "L'Oreille d'Orogrand, vue de haut, de nuit : sur le flanc d'une montagne, un grand pavillon de roche taillée, carré, son creux rond au milieu où brûle un brasier, des niches tout autour ; à l'ouest, le vide de la falaise, et un sentier qui arrive au sud-ouest ; à l'est, un conduit de pierre mène à une salle ronde dont le sol est un disque de pierre pâle et lisse, le Tympan ; au nord de la salle, le nid de Nébride, un amas de bronze et de pierres et un brasier ; au sud, un escalier caché descend à la niche du trésor.",

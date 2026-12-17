@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_conduits_du_souffle.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "pied de l'échelle",
  "description": "Sous les Cheminées, vue de haut, une grande caverne de pierre où courent de gros tuyaux de laiton : l'échelle de la forge au nord-ouest, un tuyau qui longe tout le nord et redescend à l'est jusqu'à une grosse vanne ; au milieu, un grand puits d'où monte un souffle brûlant, traversé du nord au sud par une passerelle de fer ; une bouche de vapeur au nord ; au sud-ouest, sous le grand cadran de pression, la galerie effondrée vers le four abandonné ; à l'est, le carrefour où veille Martel, et au sud-est, par un passage étroit, la salle des vannes.",

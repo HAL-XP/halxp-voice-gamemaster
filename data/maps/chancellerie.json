@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_chancellerie.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "hall d'entrée",
  "description": "La Chancellerie des Clés, vue de haut, toits ôtés : on entre au sud dans un grand hall où un long tapis rouge serpente jusqu'au nord, vers l'Escalier des Fondateurs fermé d'une grille ; au nord-ouest, la Galerie des Fondateurs, ses statues et la grande roue de fer de la serrure-mère, et le coin de Grisaille ; au sud-ouest, les Archives sous une verrière, derrière une grille et ses quatre leviers ; au nord-est, le cabinet de la Chancelière ; au sud-est, les cuisines et leur porte de service ; la septième statue veille devant le cabinet.",

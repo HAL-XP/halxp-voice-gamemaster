@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_forge_des_compagnons.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "grandes portes",
  "description": "La grande forge des Compagnons du Feu, vue de haut, toit ôté : une halle de pierre noire ; au nord, les grandes portes entre deux foyers et deux bancs, des tas de charbon au nord-est ; au milieu, le grand foyer rond, sa grille et, dessous, un puits tiède et une trappe de fer neuve ; à l'ouest, les râteliers et un foyer creux ; à l'est, la grande cuve de trempe vide et sèche ; au sud, trois foyers dans le mur et des caisses de fers.",

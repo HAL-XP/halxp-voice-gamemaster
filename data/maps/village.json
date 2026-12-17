@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_village.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "quai",
  "description": "Le quai de Brumesel, vu de haut, de nuit : un quai pavé mouillé bordé de maisons à toits d'ardoise au nord, l'eau sombre du port au sud et à l'est. Les caisses, tonneaux, cordages et lanternes ne sont pas peints : ce sont les objets posés sur le quai.",

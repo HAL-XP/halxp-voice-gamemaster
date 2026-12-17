@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_creux_des_araignees.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "bord du creux",
  "description": "Un vallon encaissé sous des arbres serrés, vu de haut, dans la pénombre verte : une clairière de terre nue entre de grands troncs aux racines tordues, une toile géante tendue au ras du sol au milieu, des os, des cocons ; au nord, sous les racines du plus gros arbre, la bouche noire de la tanière des ettercaps ; on y descend par le sud-ouest, un sentier entre les buissons.",

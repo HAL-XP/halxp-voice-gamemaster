@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_village_racine.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "plateforme de l'ouest",
  "description": "Le village des Marcheurs, vu de haut, au niveau des plateformes, très haut dans les arbres : quatre plateformes de bois autour de troncs énormes ; au sud-ouest la plateforme du monte-charge et ses leviers ; au nord-ouest la place du conseil au pied du plus gros tronc ; au nord, la cabane de l'Aïeule Bruyère ; à l'est, les cabanes et la réserve ; deux longs ponts de planches se croisent au milieu, un troisième descend au sud-est ; entre les plateformes, le vide (vingt mètres jusqu'au sol).",

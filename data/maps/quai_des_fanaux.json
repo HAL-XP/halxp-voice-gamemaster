@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_quai_des_fanaux.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "bout du quai, côté ville",
  "description": "Le quai des Fanaux, vu de haut, à la nuit, sous la pluie : un large quai de dalles mouillées, les façades de pierre de la ville au nord avec, au milieu, le porche de la Prévôté et ses deux lanternes, une fontaine ronde à l'ouest, une voiture noire dételée à l'est, trois petits mâts de lanterne le long du bord ; au sud la mer, et deux jetées de pierre : la large est la chaussée du Fanal-Roi.",

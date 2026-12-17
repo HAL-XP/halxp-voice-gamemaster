@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_chapelle_froide.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "porte de la chapelle",
  "description": "L'ancien temple d'Ardéon, vu de haut, toit ôté : une grande salle de pierre grise ; au nord, un grand vitrail brisé et, devant lui, la statue du forgeron sans tête ; au milieu, l'autel en forme d'enclume où brûle une petite lampe de cuivre ; à l'ouest les couchages des Allumeurs, à l'est la cuisine de Frère Cendrin autour d'un foyer gravé ; deux portes de sacristie murées au nord ; la porte de la rue au sud.",

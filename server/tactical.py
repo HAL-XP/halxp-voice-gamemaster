@@ -16,6 +16,8 @@ from pathlib import Path
 from . import traps, treasure
 
 METRES_PER_CELL = 1.5
+VIEWS = ("dessus", "oblique")          # how a map is painted (its "vue", DND-l2n0): straight from above, or at an angle; the figurines follow it
+_SMALL_WORDS = {"le", "la", "les", "l", "un", "une", "de", "du", "des", "d", "the", "a", "an", "of", "maitre", "maitresse", "dame", "sire", "messire"}
 VOID_FALL_M = 9               # a creature shoved into the void of a map that says nothing of its depth: a fall of 9 m (3d6)
 
 
@@ -51,6 +53,7 @@ class Board:
         self.floor = os.environ.get("DND_FLOOR", "") == "1"
         self.art_dir = art_dir
         self.tokens_file = data_dir / "tokens.json"
+        self.people_file = data_dir / "gens_des_lieux.json"          # who lives in a place and stands there when the party comes in (DND-czob)
         self.pcs: list[dict] = []
         self.place: str | None = None
         self.map: dict | None = None
@@ -327,6 +330,64 @@ class Board:
             x, y = self._free_near(*self._zone_cell(self.map.get("arrivee")))
             self.tokens[_key(name)] = {"nom": name, "x": x, "y": y, "img": self._pc_portrait(sheet, i), "pj": True,
                                        "lamp": 4 if self.map.get("sombre") else 0, "tient": _carried_light(sheet)}
+        for who in self.residents(place):          # the innkeeper stands behind his counter when the party comes in (DND-czob: the inn was empty)
+            self._pion({"nom": who["nom"], "type": who.get("type"), "zone": who.get("zone")})
+
+    def residents(self, place: str | None) -> list[dict]:
+        """The people who live in a place (data/gens_des_lieux.json): {nom, type, zone, qui}."""
+        if getattr(self, "_people", None) is None:
+            self._people = json.loads(self.people_file.read_text(encoding="utf-8")) if self.people_file.exists() else {}
+        found = self._people.get(_key(place or "").replace(" ", "_")) if place else None
+        return [w for w in found or [] if isinstance(w, dict) and w.get("nom")]
+
+    def has_token(self, name: str) -> bool:
+        """Somebody of that name stands on the board, on this level or another one: the same name, or one holding the other's words
+        (« Youenn » and « Youenn l'aubergiste »)."""
+        want = set(_key(name).replace("'", " ").split()) - _SMALL_WORDS
+        if not want:
+            return True
+        for toks in [self.tokens, *[lv.get("tokens") or {} for lv in self.levels.values()]]:
+            for k, t in toks.items():
+                have = set(_key(t.get("nom") or k).replace("'", " ").split()) - _SMALL_WORDS
+                if have and (want <= have or have <= want):
+                    return True
+        return False
+
+    def kind_for(self, name: str) -> str:
+        """A token type for somebody known only by the name the GM gave a speaker (« Muletier », « Voyageuse », « Gobelin chef »): the name
+        itself or one of its words when the token list holds it, else a villager, a woman when the word sounds feminine."""
+        types = self.catalog().get("types") or {}
+        if _key(name) in types:
+            return _key(name)
+        words = [w for w in _key(name).replace("'", " ").split() if w not in _SMALL_WORDS]
+        whole = " ".join(words)
+        if whole in types:
+            return whole
+        for w in sorted(words, key=len, reverse=True):
+            if w in types:
+                return w
+            if w.endswith("s") and w[:-1] in types:
+                return w[:-1]
+        head = words[0] if words else ""
+        return "villageoise" if head.endswith(("euse", "ere", "esse", "enne", "ienne", "ine", "trice", "ette", "elle")) else "villageois"
+
+    def speaker_token(self, name: str, near: str | None = None) -> bool:
+        """Somebody who speaks and has no token gets one next to the party (DND-czob: the traveller appeared only when she acted, the people the
+        GM spoke of never did). Marked "auto": the GM's own type, given later, replaces the guessed picture. True when a token was placed."""
+        if not self.map or self.has_token(name):
+            return False
+        pcs = [t for t in self.tokens.values() if t["pj"]]
+        if not pcs:
+            return False
+        anchor = next((t for t in pcs if near and _key(t["nom"]) == _key(near)), pcs[0])
+        kind = self.kind_for(name)
+        self._pion({"nom": name, "type": kind, "pres_de": anchor["nom"]})
+        tok = self.tokens.get(_key(name))
+        if not tok:
+            return False
+        tok["auto"] = True
+        tok["neutre"] = True          # one who talks with the party is no foe until the GM says so
+        return True
 
     # ---- geometry ----------------------------------------------------------------------------------------------
     def _zone_cell(self, zone: str | None) -> tuple[int, int]:
@@ -550,6 +611,9 @@ class Board:
         tok = self.tokens.get(key)
         if p.get("chute"):                              # it fell: the table rolls the fall (server/traps.py)
             self.falls.append((tok["nom"] if tok else str(p["nom"])[:40], p["chute"], bool(tok and tok["pj"])))
+        if tok and tok.pop("auto", None) and p.get("type"):          # placed by the table when it spoke (speaker_token): the GM's type wins
+            tok["img"] = self._portrait(p["nom"], p.get("type"))
+            tok["neutre"] = bool({key, _key(p.get("type") or "")} & set(self.catalog().get("neutres", [])))
         if tok and not tok["pj"]:                       # the GM may reveal, hide or light an existing token
             if "cache" in p:
                 tok["cache"] = bool(p["cache"])
@@ -1258,7 +1322,7 @@ class Board:
         # fog of war: what is in sight now and what was seen before, the same on every screen and after a reload; a thing never seen is not sent
         fog = {"brume": True, "vue": self._cell_runs(sight), "vu": self._cell_runs(known)} if sight is not None else {"brume": False}
         unknown = (lambda o: not any((x, y) in known for x in range(o["x"], o["x"] + o["w"]) for y in range(o["y"], o["y"] + o["h"]))) if known is not None else (lambda o: False)
-        return {"lieu": self.place, **fog, "image": self.map["image"], "cols": self.map["cols"], "rows": self.map["rows"], "regard": self.facing(),
+        return {"lieu": self.place, **fog, "image": self.map["image"], "prise": self.map.get("vue") or "", "cols": self.map["cols"], "rows": self.map["rows"], "regard": self.facing(),
                 **({"sol": self.map["sol"], "sol_pins": self.map.get("sol_pins") or []} if self.map.get("sol") else {}),
                 "sombre": bool(self.map.get("sombre")), "labyrinthe": bool(self.map.get("labyrinthe")), "pions": [self._shown(k, t, sight) for k, t in self.tokens.items() if self._seen(t)],
                 "effet": self.effect and {k: self.effect[k] for k in ("nom", "forme", "cells")},
@@ -1443,6 +1507,10 @@ class Board:
         for o in m.get("objets", []):         # the things of the place that change during the game
             lines.append(f"  - objet « {o['nom']} » ({o['genre']}, {o.get('etat') or self.kinds().get(o['genre'], {}).get('defaut', '')}" + (", caché des joueurs" if o.get("cache") else "")
                          + f") en [{o['case'][0]},{o['case'][1]}]" + treasure.thing_note(o["genre"], o.get("note") or ""))
+        people = self.residents(place)
+        if people:          # placed by the table when the party comes in (Board._enter): the GM knows they are there and who they are
+            lines.append("  Personnes du lieu, posées sur la carte dès l'arrivée du groupe : " + "; ".join(
+                f"{w['nom']}" + (f" ({w['qui']}" + (f", {w['zone']}" if w.get("zone") else "") + ")" if w.get("qui") else f" ({w['zone']})" if w.get("zone") else "") for w in people) + ".")
         return lines
 
     def place_sheet(self, place: str) -> str:

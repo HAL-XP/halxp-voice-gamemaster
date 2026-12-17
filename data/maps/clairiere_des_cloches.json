@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_clairiere_des_cloches.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "entrée de la clairière",
  "description": "Une grande clairière ronde, vue de haut, à la tombée du jour : une terre claire et craquelée au milieu, une haute pierre levée gravée de spirales au centre, couronnée de fleurs rouges ; tout autour des hêtres et des chênes aux branches chargées de cloches de bronze (la grande au nord, celle du milieu à l'ouest, la petite à l'est) ; deux foyers de pierre, un à l'ouest, un au sud ; on entre par le sud.",

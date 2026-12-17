@@ -3525,6 +3525,13 @@ async function micOpen(again) {            // (re)open the chosen microphone and
   mic.src.connect(mic.gain);
   mic.stream = mic.out.stream;
 }
+function micClose() {                      // let the microphone go: Chrome kept it « in use » between two sentences, and no other program
+  if (mic.rec?.state === "recording") return;          // on the PC could take it (Alex, 17 Dec 2026: « in use by google chrome », even for the other programs of the PC)
+  mic.raw?.getTracks().forEach(t => t.stop());
+  mic.src?.disconnect();
+  mic.raw = mic.src = mic.stream = null;
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden && !mic.down) micClose(); });
 function micLevel() {                      // loudest sample right now, 0 to 1
   if (!mic.meter) return 0;
   const buf = new Uint8Array(mic.meter.fftSize);
@@ -3576,6 +3583,7 @@ async function micHeard(blob) {            // the words of a recording, or "" wh
 }
 async function micSend() {
   const blob = new Blob(mic.chunks, { type: mic.rec.mimeType });
+  if ($("#settings").hidden) micClose();          // the sentence is recorded: the microphone is free again (the settings' meter keeps it while open)
   if (blob.size < 2000) { $("#mic-status").textContent = t("voice.too_short"); return; }
   $("#mic-status").textContent = t("voice.transcribing");
   try {
@@ -3605,7 +3613,7 @@ const micSetup = {
     cancelAnimationFrame(this.loop);
     let held = 0;
     const tick = () => {
-      if ($("#settings").hidden) return;
+      if ($("#settings").hidden) { if (!mic.down) micClose(); return; }          // the settings closed: the microphone goes free
       const now = micLevel();
       held = Math.max(now, held * 0.94);
       $("#mic-meter i").style.width = Math.round(Math.min(1, held * 1.4) * 100) + "%";

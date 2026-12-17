@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_auberge_de_l_anguille.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "porte de la rue",
  "description": "L'auberge de l'Anguille, à Aigueport, vue de haut sans son toit, la nuit, à la lueur du feu et des chandelles : à l'ouest, la grande salle commune, un vieux plancher sombre, la grosse cheminée de pierre dans le mur de l'ouest, un comptoir de chêne en équerre au nord devant l'étagère aux tonnelets, quatre tables rondes et une grande table entre deux bancs ; au sud, la porte de la rue, pavée ; au nord-est, la cuisine carrelée de rouge, son âtre dans l'angle, sa table, et tout le long du mur du nord les casseroles de cuivre qui brillent ; au sud-est, le cellier de terre battue, quatre grands tonneaux, des jambons et des cruches pendus, des caisses ; dans le mur est du cellier, un trou percé dans la maçonnerie, des gravats, et derrière, un boyau de terre étayé de bois qui file vers l'est.",

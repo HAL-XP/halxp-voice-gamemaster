@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_lac_de_lave.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "rive ouest",
  "description": "Le lac de lave sous le cœur du dieu, vu de haut : une caverne remplie de lave ; au milieu, une île de roche noire avec une enclume de fer qui sert d'autel ; deux ponts de planches pendus à des chaînes vers la rive ouest (où arrive la rampe) et la rive est (où une petite grotte brille d'or) ; au-dessus du lac, au nord, le cœur de pierre du dieu, immense, fendu, suspendu à des veines de métal, qui bat une fois par minute.",

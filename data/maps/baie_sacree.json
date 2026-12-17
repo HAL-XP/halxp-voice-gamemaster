@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_baie_sacree.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "pied du sentier",
  "description": "Baie-Sacrée, vue de haut, au crépuscule : trois maisons de pierre à toit d'ardoise adossées à un mur, lanternes aux portes, une grève de sable et de galets avec des barques tirées au sec, un rond de pierres noirci, un ponton de bois à l'est, et la mer qui ferme tout le sud.",

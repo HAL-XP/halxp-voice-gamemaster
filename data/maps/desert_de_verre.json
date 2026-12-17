@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_desert_de_verre.jpg",
+ "vue": "oblique",
  "sombre": false,
  "arrivee": "bord ouest des Miroirs",
  "description": "Les Miroirs, une grande cuvette du Désert de Verre, vue de haut, à la fin de la tempête : un sol de verre lisse comme une mer figée, des dunes de verre pilé tout autour, au milieu un lac de verre clair comme un miroir, sept aiguilles de verre noir dressées comme des arbres morts, trois voyageurs changés en statues de verre, et à l'est du lac les os énormes d'une vieille bête.",

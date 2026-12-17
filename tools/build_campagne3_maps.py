@@ -3,6 +3,7 @@ from the picture (24 x 16 squares of 1.5 m), and the country of the chapter (dat
 The fourth place of the chapter, the salt galleries, is a maze made by tools/gen_maze.py (galeries_de_sel sel 11).
 Usage: python tools/build_campagne3_maps.py     then python tools/build_map_objects.py"""
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -162,6 +163,8 @@ for place, m in MAPS.items():
     assert not cut, (place, "cannot be reached", cut)
     data = {"cols": COLS, "rows": ROWS, "image": m["image"], "sombre": m["sombre"], "arrivee": m["arrivee"], "description": m["description"], "zones": m["zones"], "grille": grid,
             "decor": [{"nom": n, "cases": c, **({"note": note} if note else {})} for n, c, note in m["decor"]]}
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); import map_view          # the map's "vue" (dessus / oblique) is kept (DND-l2n0)
+    data = map_view.keep(place, data, None)
     (ROOT / "data" / "maps" / f"{place}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 # ---- the country of the chapter, laid on web/art/monde_mares_grises.jpg ----

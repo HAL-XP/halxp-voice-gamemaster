@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_crypte_de_corbelle.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "bas de l'escalier",
  "description": "La crypte des Corbelle, sous le donjon, vue de haut, dans le noir, à la lueur de quelques bougies bleues : au nord, au milieu, un escalier étroit descend dans une longue salle voûtée aux grandes dalles grises ; quatre grosses colonnes carrées, et entre elles quatre tombeaux de pierre, un chevalier couché sur chaque couvercle ; au sud, sur une estrade, le long tombeau de Dame Ysaline en pierre blanche, un corbeau de pierre à ses pieds ; à l'ouest, derrière le mur, l'ossuaire, un couloir étroit aux niches pleines de crânes, son bout sud effondré ; à l'est, un mur nu ; derrière lui, un petit caveau fermé, poussiéreux ; des toiles d'araignée, des feuilles mortes tombées de l'escalier.",

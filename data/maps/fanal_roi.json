@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_fanal_roi.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "haut de l'escalier",
  "description": "Le sommet du Fanal-Roi, vu de haut, de nuit, dans la tempête : une grande plate-forme ronde de dalles pâles à ciel ouvert, ceinte d'un mur large comme un chemin de ronde et d'un garde-fou de fer ; au centre, la grande lampe de cuivre et de verre, éteinte, une barre de fer en travers de sa lentille ; au nord, l'escalier qui débouche par une brèche du mur ; tout autour, très loin en bas, la mer.",

@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_forge_de_village.jpg",
+ "vue": "dessus",
  "sombre": false,
  "arrivee": "portail de la cour",
  "description": "La forge du village, vue de haut sans ses toits, de jour : au nord-ouest, l'atelier du forgeron, de la terre battue noire de suie, ouvert sur la cour par une large baie entre deux poteaux ; dans l'angle, le grand foyer de briques et ses braises, un feu vif, le gros soufflet de cuir à côté ; au milieu, l'enclume sur sa souche ; contre le mur de l'ouest, l'auge de pierre où l'on trempe le fer, un seau ; le long du mur du nord, l'établi, ses marteaux, ses pinces et ses fers à cheval ; au sud-est de l'atelier, un tas de charbon ; au nord-est, l'écurie de ferrage, de la paille au sol, un râtelier à foin, une cloison de planches entre deux stalles, et le lourd travail à ferrer, des poteaux et des poutres pour tenir un cheval, ouverte sur la cour elle aussi ; au sud, la cour de terre battue, fermée d'une palissade de bois, son portail ouvert au sud : un long abreuvoir de pierre, une vieille roue de charrette, un tas de vieux fers à cheval, du bois fendu au sud-ouest, des sacs de charbon au sud-est.",

@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_place_des_lanternes.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "rue des Pênes",
  "description": "La Place des Lanternes, vue de haut, un soir de fête : une grande place pavée, un kiosque à musique rond au centre bâti dans une ancienne fontaine sèche, des étals à auvents rayés, des réverbères allumés, des guirlandes de petites clés, des façades de briques tout autour ; quatre rues entrent par les côtés ouest, est, sud et nord, et la ruelle de la Colline par le coin nord-ouest ; l'estrade de la fête est dressée au débouché de la rue du nord.",

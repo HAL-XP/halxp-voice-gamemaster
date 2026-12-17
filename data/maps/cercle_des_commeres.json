@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_cercle_des_commeres.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "sentier du sud",
  "description": "Le cercle des Commères, vu de haut, la nuit, à la lueur d'un feu vert : une clairière morte au plus noir de la Vieille-Chasse, fermée tout autour par des arbres morts et des ronces noires ; un seul sentier arrive au sud ; une terre battue grise, semée de feuilles mortes, d'os et de champignons pâles ; six pierres levées couvertes de mousse, en cercle ; au milieu, un gros chaudron de fer noir plein de flammes vertes ; au nord, au milieu, une cage tressée de ronces vivantes, grande comme une hutte ; au sud-est du chaudron, un siège fait de bois de cerf et d'os ; au nord-ouest du chaudron, un tas de fagots ; à l'est, une tourbière noire aux roseaux morts.",

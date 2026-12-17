@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_crypte_cloche.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "bas de l'escalier",
  "description": "La crypte de la Cloche Noyée, vue de haut : une salle ronde aux murs épais, percés de niches, un bassin d'eau noire au centre dans une margelle de pierre, et, pendue juste au-dessus de l'eau, une énorme cloche de bronze verdie ; des tombeaux dressés en cercle, des cierges au sol, des gargouilles de pierre accrochées aux murs, la porte et ses marches au nord.",

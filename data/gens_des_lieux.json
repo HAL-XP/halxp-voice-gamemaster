@@ -1,0 +1,9 @@
+{
+ "_note": "The people who live in a place and stand there when the party comes in (DND-czob): placed by Board._enter, named in the place sheet. The GM may move them or remove them like any token.",
+ "auberge_du_corn": [{"nom": "Youenn", "type": "aubergiste", "zone": "derrière le comptoir", "qui": "l'aubergiste"}],
+ "auberge_de_claviere": [{"nom": "Ysolde Taquet", "type": "aubergiste femme", "zone": "derrière le comptoir", "qui": "l'aubergiste"}],
+ "auberge_de_fondebrune": [{"nom": "Berthe Cuivrière", "type": "aubergiste femme", "zone": "derrière le comptoir de cuivre", "qui": "la patronne"}],
+ "auberge_de_hautemure": [{"nom": "Thibert Lerond", "type": "aubergiste", "zone": "salle commune", "qui": "l'aubergiste"}],
+ "auberge_de_port_lumineux": [{"nom": "Armelle", "type": "aubergiste femme", "zone": "derrière le comptoir", "qui": "la patronne"}],
+ "auberge_de_sel_gris": [{"nom": "Margot Lessel", "type": "vieille femme", "zone": "comptoir", "qui": "la patronne"}]
+}

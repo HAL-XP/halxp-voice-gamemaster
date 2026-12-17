@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_maison_des_cles.jpg",
+ "vue": "oblique",
  "sombre": false,
  "arrivee": "vestibule",
  "description": "La Maison des Clés, le grand hall de la Guilde des Serruriers, vue de haut, toits ôtés : au sud, l'escalier et la porte de la rue ; une allée centrale entre deux piliers mène au nord à la salle du coffre ; de part et d'autre de l'allée, l'Atelier des Épreuves en deux ailes, établis, armoires, le coffre d'épreuve et ses trois leviers au mur ouest ; dans la salle du coffre, deux grands coffres contre le mur nord, la statue du premier maître qui tient la vitrine de la Clé de Fer, des dalles gravées de petites clés, et une grille de laiton tiède dans le sol.",

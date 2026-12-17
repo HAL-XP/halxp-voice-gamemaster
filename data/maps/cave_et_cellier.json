@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_cave_et_cellier.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "pied de l'escalier",
  "description": "Une cave, vue de haut sans son plafond, dans le noir, à la lueur d'une lanterne pendue à la voûte : au nord-ouest, un escalier de pierre étroit qui monte le long du mur de l'ouest vers la maison ; à l'ouest, la grande cave voûtée, quatre piliers carrés, tout le long du mur du nord un râtelier de bouteilles, un tonneau dans le coin, deux tonneaux couchés contre le mur de l'ouest et, le long du mur du sud, une rangée de sept gros tonneaux sur leurs chantiers ; au milieu du mur de l'est, une porte mène au cellier : des étagères de jarres et de pots au nord et à l'est, des jambons et des chapelets d'oignons pendus, une table basse, un coffre à pommes de terre et à navets au sud-ouest, un tas de sacs au sud-est. Selon la maison, de la pierre grise moussue et des dalles (la cave d'une auberge), ou de la brique, des moellons et de la terre battue semée de paille (la cave d'une ferme).",

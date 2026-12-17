@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_crique_promontoire.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "haut de l'escalier",
  "description": "Sous les pierres du promontoire, une crique cachée, vue de haut, de nuit : un escalier taillé dans la falaise descend au nord-ouest sur une plage de sable gris, un bassin d'eau de mer s'ouvre à l'est vers le large, un îlot de roche au milieu, et sous l'eau, tout près, une lueur bleue qui bat comme une respiration.",

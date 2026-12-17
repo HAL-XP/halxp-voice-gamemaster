@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_hotel_de_la_prevote.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "double porte",
  "description": "Le grand cabinet du Prévôt des Lumières, vu de haut, de nuit : un parquet sombre, un grand tapis bleu marqué d'une rose des vents, des boiseries, une cheminée de pierre au nord où le feu est bas, de hautes fenêtres où la pluie ruisselle, la double porte à l'ouest, une petite porte au sud. Les meubles sont les objets posés dans la pièce : la maquette de la côte, le bureau, le lutrin, le coffre.",

@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_coeur_de_bois.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "fente de l'ouest",
  "description": "L'intérieur du chêne creux du Cœur-de-Bois, vu de haut, ouvert vers le ciel : une salle ronde au plancher de cernes de bois, de hauts murs de bois vivant ; au nord, le cœur du tronc, un nœud de racines où bat une lueur rouge-or, la braise de sève et la Clé de Sève ; deux fentes lumineuses dans les murs, au nord-ouest et au nord-est, mènent dehors ; au sud, le mur s'est effondré en gros blocs ; autour, la forêt rouge.",

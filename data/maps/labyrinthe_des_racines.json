@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_labyrinthe_des_racines.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "entrée du labyrinthe",
  "description": "Un dédale de terre et de racines géantes sous la forêt, vu de haut, à la lueur de grands champignons orangés : à l'ouest le couloir d'entrée et la grille A ; au centre la salle des racines ; au nord, derrière la grille B, la chambre de la statue de bronze d'Ardéon et son vieux puits de racines ; au sud, derrière la grille C, la chambre basse des bêtes ; à l'est, derrière la grille D, le couloir qui sort vers le Cœur-de-Bois.",

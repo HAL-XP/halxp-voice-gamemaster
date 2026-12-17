@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_marche_du_verre.jpg",
+ "vue": "oblique",
  "sombre": false,
  "arrivee": "escalier des terrasses",
  "description": "Le marché du verre de Fondebrune, vu de haut, en plein jour : une place de dalles de basalte noir, des façades de pierre noire aux toits de cuivre vert sur trois côtés, une rue qui sort à l'ouest et une à l'est, au nord l'estrade de bois du Conseil des Maîtres Fondeurs, deux fours de souffleurs aux coins nord, deux rangées d'étals couverts de verre de toutes les couleurs, quatre piliers de fer d'une halle ouverte, au sud-ouest les caisses du tribut scellées de cire noire, et au sud un parapet au-dessus des terrasses avec un escalier qui descend au milieu.",

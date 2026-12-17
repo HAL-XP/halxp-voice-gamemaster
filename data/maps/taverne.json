@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_taverne.jpg",
+ "vue": "oblique",
  "sombre": false,
  "arrivee": "entrée",
  "description": "La salle de la taverne du Fanal, vue de dessus : murs de grosses pierres, plancher, une grande cheminée allumée au nord-est, la porte de l'arrière-salle au nord, l'entrée au sud. Les meubles ne sont pas peints : ce sont les objets posés dans la salle (longue table commune à l'ouest, tables rondes, chaises, tonneaux), que l'on peut déplacer, renverser ou briser.",

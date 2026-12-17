@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_foire_aux_sels.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "ponton sud",
  "description": "La place de la Foire aux Sels, vue de haut, de nuit : un grand plancher sur pilotis éclairé de lanternes, un puits rond à margelle de pierre en son centre, la maison du poids au nord sous son auvent, des tas de sel, des paniers et des barriques, des canaux d'eau sombre de chaque côté, une passerelle vers le quai de l'est, un petit ponton au sud.",

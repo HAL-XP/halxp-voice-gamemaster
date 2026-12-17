@@ -188,6 +188,8 @@ def build(place, theme, seed, name):
             "decor": [{"nom": f"{words['sol']} des couloirs et des salles", "cases": [[0, 0, COLS - 1, ROWS - 1]]},
                       {"nom": words["mur"], "cases": [[0, 0, COLS - 1, ROWS - 1]], "note": "on ne passe pas, on ne voit pas à travers"}],
             "objets": things}
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); import map_view          # the map's "vue" (dessus / oblique) is kept (DND-l2n0)
+    data = map_view.keep(place, data, 'dessus')
     (ROOT / "data" / "maps" / f"{place}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     paint(place, theme, grid, rng, {(t['case'][0] + i, t['case'][1] + j) for t in things for i in range((t.get('taille') or [1, 1])[0]) for j in range((t.get('taille') or [1, 1])[1])})
     print(f"{place}: {sum(r.count('.') for r in grid)} free squares, way through {len(path)} squares, {len(ends)} dead ends, {len(rooms)} rooms, {len(things)} things")

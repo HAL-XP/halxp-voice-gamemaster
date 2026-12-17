@@ -14,8 +14,7 @@ Edition** (Remaster, ORC License). English and French. Independent project, not 
 **🎲 [Play a ten-minute demo in your browser](https://hal-xp.github.io/halxp-voice-gamemaster/play/)**, no install (scripted game
 master, the real table's map, figurines, dice and trap; [en français](https://hal-xp.github.io/halxp-voice-gamemaster/play/?lang=fr)).
 
-🆕 [What's new](CHANGELOG.md) (latest: [0.15.0](https://github.com/HAL-XP/halxp-voice-gamemaster/releases/tag/v0.15.0), a home page that
-starts from your characters, and the table installs as an app) · 💬 [Discussions](https://github.com/HAL-XP/halxp-voice-gamemaster/discussions)
+🆕 [What's new](CHANGELOG.md) (latest: [0.16.0](https://github.com/HAL-XP/halxp-voice-gamemaster/releases/tag/v0.16.0), people placed on the map when the game master names them, figurines that match each map's painting) · 💬 [Discussions](https://github.com/HAL-XP/halxp-voice-gamemaster/discussions)
 for questions and play reports, Issues for bugs · ⭐ Star it to follow: our own table plays it, and the project grows with it.
 
 ![A player's screen: her character sheet on the left, and the d20 the game master asked for, ready to throw on the map](docs/screenshots/roll.jpg)

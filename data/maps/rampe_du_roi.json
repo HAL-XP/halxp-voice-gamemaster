@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_rampe_du_roi.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "haut de la rampe",
  "description": "La rampe du roi, vue de haut : trois longues terrasses d'os gris taillées dans la paroi du puits du cœur, qui descendent en lacets, séparées par le vide où l'on voit la lave tout en bas. En haut à l'ouest, l'arrivée de la galerie d'os et la sphère de fer noir du roi tenue par une chaîne, une rainure droite le long de la terrasse du haut ; le premier virage à l'est ; le poste de garde au bout est de la terrasse du milieu ; le deuxième virage à l'ouest ; la descente vers le lac au sud-est. Pas de parapet.",

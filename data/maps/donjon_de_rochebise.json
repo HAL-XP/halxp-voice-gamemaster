@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_donjon_de_rochebise.jpg",
+ "vue": "dessus",
  "sombre": false,
  "arrivee": "palier de l'escalier",
  "description": "Le donjon de Rochebise, vu de haut, à l'étage, par un jour gris d'hiver, toit ôté : des murs de pierre grise épais d'un mètre et demi, percés de meurtrières où la neige est entrée, un plancher de chêne. Au nord-est, l'escalier à vis qui monte du rez-de-chaussée autour de son noyau de pierre. À l'ouest, derrière un mur de refend percé d'une porte, la chambre de Sire Bertrand : le grand lit aux couvertures rouges, son coffre au pied, un coffret, un banc-coffre, la cheminée et son petit feu dans le mur de l'ouest, un tapis rouge, la table à écrire. À l'est, la salle des gardes : la table de guerre et la carte des Crêtes, des râteliers de lances et d'arbalètes au nord, à l'est et au sud, des tonneaux de carreaux, un brasero de fer plein de braises.",

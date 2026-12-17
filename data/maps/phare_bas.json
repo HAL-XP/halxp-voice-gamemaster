@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_phare_bas.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "porte",
  "description": "Le rez-de-chaussée du phare, vu de haut : une pièce ronde aux murs de pierre épais, sol dallé fissuré, une trappe ronde au centre, la porte et ses trois marches au nord-ouest, l'échelle de l'étage au nord-est. La chambre du gardien a été mise à sac : le lit, les bureaux, le coffre, les caisses et les chaises sont les objets posés dans la pièce.",

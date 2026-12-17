@@ -3151,11 +3151,14 @@ class Table:
             spoken: list[str] = []           # what the voice says this turn: measured afterwards
             place_was = self.board.place
             placed: list[dict] = []          # tokens the GM placed this turn, kept if the place changes afterwards
+            talkers: list[tuple[str, str | None]] = []          # who spoke this turn ([PNJ:Nom]) and on which map: given a token if they have none (DND-czob)
             # the turn's state apart (the engine keeps it out of the cached conversation); a stand-in GM of a test takes one text
             async for ev in (self.brain.turn(message, state) if isinstance(self.brain, Brain) else self.brain.turn(message + "\n" + state)):
                 kind = ev["kind"]
                 if kind == "say":
                     spoken.append(ev["text"])
+                    if ev["speaker"] != "MJ":
+                        talkers.append((str(ev["speaker"]), self.board.place))
                     self.seq += 1
                     seq = self.seq
                     await self.send({"type": "say", "seq": seq, "speaker": ev["speaker"], "text": tts.strip_tags(ev["text"])})          # the voice acts the [tags], the screen does not show them
@@ -3345,6 +3348,10 @@ class Table:
                     await self.send({"type": "meter", "cost_usd": ev["cost_usd"]})
                     self.count_cost(ev["cost_usd"])
                     await self.send({"type": "spend", **self.spending()}, log=False)
+            if self.place_talkers(talkers, who):
+                self.state["carte"] = self.board.public()
+                self.seq += 1
+                await self.send({"type": "state", "state": self.state, "seq": self.seq})
             if self.road_board():          # on the road: the road's own map, never the town left behind (Alex, 16 Dec 2026)
                 self.state["carte"] = self.board.public()
                 self.seq += 1
@@ -3354,6 +3361,26 @@ class Table:
             self.length_note = self.too_long(spoken, self.board.place != place_was)
             if pending:
                 await asyncio.gather(*pending, return_exceptions=True)
+
+    # a speaker that is no one standing in the scene: a voice, a crowd, a letter read aloud, a thought
+    NOT_THERE = {"voix", "echo", "foule", "choeur", "lettre", "message", "pensee", "narrateur", "tous", "assemblee", "public", "pnj", "mj", "voice", "crowd", "letter"}
+
+    def place_talkers(self, talkers: list[tuple[str, str | None]], who: str | None) -> bool:
+        """Who spoke this turn and has no token on the map where they spoke gets one, next to the player who acted (DND-czob, Alex 17 Dec 2026:
+        « la voyageuse est apparue seulement quand elle a interagi »). Done after the whole reply, so the GM's own [CARTE] of the same reply
+        counts first. Never a character of the players, never a voice off stage, never on a map the party left during the reply."""
+        if not self.board.active:
+            return False
+        pcs = {token_key(s.get("nom") or "") for s in self.party()}
+        done = False
+        for name, place in dict.fromkeys(talkers):
+            key = token_key(name)
+            if not key or place != self.board.place or key in pcs or set(key.replace("'", " ").split()) & self.NOT_THERE:
+                continue
+            if self.board.speaker_token(name, who):
+                self.code_log("pion_parle", qui=name, pres_de=who)
+                done = True
+        return done
 
     def turn_message(self, text: str, who: str | None) -> tuple[str, str]:
         """What the GM gets this turn, in two parts (DND-d3p). The message stays in the conversation: the words said, the table's

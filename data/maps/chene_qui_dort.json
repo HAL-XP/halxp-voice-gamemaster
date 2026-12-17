@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_chene_qui_dort.jpg",
+ "vue": "oblique",
  "sombre": false,
  "arrivee": "sentier",
  "description": "Une clairière paisible, vue de haut, au matin : au milieu, un chêne immense aux feuilles rouges et or, le Vieux Marcheur endormi, ses racines étalées comme des pieds ; un creux rond dans son écorce, à droite du tronc ; quelques souches ; des buissons tout autour ; un sentier de terre arrive par le sud.",

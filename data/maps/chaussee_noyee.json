@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_chaussee_noyee.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "chaussée ouest",
  "description": "La chaussée noyée, vue de haut, au crépuscule : une vieille route de pierre traverse le marais d'ouest en est, bordée de roseaux, coupée en son milieu par une brèche où l'eau passe ; un sentier dallé part vers le sud entre deux étangs ; deux torches plantées de part et d'autre de la brèche ; une charrette de sel abandonnée ; des îlots dans l'eau.",

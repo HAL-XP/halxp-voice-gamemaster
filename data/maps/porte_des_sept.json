@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_porte_des_sept.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "bas de l'escalier",
  "description": "Sous la Chancellerie, vue de haut, une grande salle de roche sombre au sol rouge, chaude comme une forge : l'Escalier des Fondateurs arrive au sud-ouest sur un palier rond ; au milieu du sol, la Porte des Sept, un grand disque de métal sombre aux sept serrures en cercle ; au nord, dans une niche qui rougeoie, la cage de la Clé d'Argent ; deux forgerons de pierre de part et d'autre ; un levier près du mur nord-est, une grille du Souffle dans le coin nord-est ; au sud, une vieille porte murée.",

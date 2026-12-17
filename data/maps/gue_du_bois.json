@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_gue_du_bois.jpg",
+ "vue": "oblique",
  "sombre": false,
  "arrivee": "route ouest",
  "description": "Le gué du Bois-Muet, vu de haut, un après-midi gris : une rivière claire coule du nord au sud entre des berges de gros galets, une chaussée de pierres plates la traverse d'ouest en est, un chemin de terre y mène des deux côtés, de grands hêtres ferment le haut et le bas de l'image.",

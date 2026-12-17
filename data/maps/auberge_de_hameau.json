@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_auberge_de_hameau.jpg",
+ "vue": "dessus",
  "sombre": false,
  "arrivee": "entrée",
  "description": "Une auberge de hameau, vue de haut sans son toit, l'après-midi : au sud, devant la porte, le chemin ; dedans, à l'ouest, la salle commune, un plancher, une cheminée de pierre allumée au milieu du mur de l'ouest, un comptoir en équerre au nord devant l'étagère aux tonnelets et aux chopes, trois tables rondes et leurs tabourets, une grande table entre deux bancs au milieu ; à l'est, trois petites pièces l'une au-dessus de l'autre, chacune sa porte sur la salle : au nord la cuisine, son âtre, sa table de travail et un tonneau ; au milieu une chambre à deux ou trois lits et un coffre ; au sud une petite chambre, un lit et une paillasse. Selon le pays, du granit gris, des filets, des flotteurs et du poisson séché, les pavés mouillés devant la porte (la côte) ; de la pierre, du mélèze, des peaux et des fourrures, de la neige jusque sur le seuil (la montagne) ; ou des colombages blanchis, du houblon pendu aux poutres, des nappes à carreaux et une route de terre (le Val). À l'angle du sud-est de la salle, près de la porte de la petite chambre : le couloir des chambres, et l'escalier qui monte à l'étage, cinq chambres et sept lits de plus.",

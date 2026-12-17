@@ -543,6 +543,8 @@ def build(place: str) -> None:
     assert g[a[1]][a[0]] == ".", (place, "arrival", a)
     data = {"cols": COLS, "rows": ROWS, "image": f"map_{place}.jpg", "sombre": lay["sombre"], "arrivee": lay["arrivee"], "description": lay["description"],
             "zones": zones, "grille": g, "decor": [{"nom": n, "cases": c, **({"note": note} if note else {})} for n, c, note in lay["decor"]]}
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); import map_view          # the map's "vue" (dessus / oblique) is kept (DND-l2n0)
+    data = map_view.keep(place, data, 'dessus')
     (ROOT / "data" / "maps" / f"{place}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(f"{place}: {sum(r.count('.') for r in g)} free")
 

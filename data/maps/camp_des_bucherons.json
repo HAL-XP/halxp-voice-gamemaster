@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_camp_des_bucherons.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "lisière de l'ouest",
  "description": "Le camp de la Compagnie Taille-Haut, vu de haut, la nuit : une clairière de terre battue entre de grands sapins et des troncs rouges ; un grand feu au milieu ; trois tentes de toile, la plus grande, rayée, au nord-est, celle de Brunehaut ; une pile de troncs au nord, un chariot chargé d'un énorme tonneau de poix au sud-est, d'autres tonneaux, une petite table ; un chemin sort au nord entre les arbres.",

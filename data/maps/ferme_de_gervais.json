@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_ferme_de_gervais.jpg",
+ "vue": "dessus",
  "sombre": false,
  "arrivee": "cour de la ferme",
  "description": "La ferme de Gervais, vue de haut, un matin d'automne, toits de chaume ôtés : à l'ouest, la grange, de la terre battue et de la vieille paille, un grand tas de foin dans l'angle, la charrette au milieu, l'échelle du fenil contre le mur, deux stalles de planches pleines de paille, des sacs de grain ; dans l'angle nord-est, les racines du vieux chêne ont crevé le sol et soulevé les planches autour d'une souche ; sa large porte donne au sud. À l'est, la maison qui penche : un vieux plancher fendu d'une longue lézarde, l'âtre et son feu dans le mur du nord, une longue table entre deux bancs, le lit clos dans l'angle, l'échelle qui monte à l'étage où la famille s'est réfugiée ; au nord, derrière un mur percé d'une porte, la laiterie, ses fromages, ses cruches, la baratte et le rouet. Au sud, la terre de la cour, semée de feuilles rouges.",

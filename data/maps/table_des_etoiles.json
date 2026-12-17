@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_table_des_etoiles.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "près de l'écuelle",
  "description": "Le dessus d'une immense table de bois dans une chambre d'enfant géant, vu de haut, la nuit : de larges planches, une écuelle comme une tour ronde au nord-ouest, une énorme chandelle au nord, une boîte à trésors fermée par un loquet de fer au nord-est, une cuillère de bois couchée au sud-ouest, un grand mouton de bois au milieu, une toile d'araignée et une bille de verre à l'ouest, des miettes au sud-est ; tout autour, le bord, et le plancher très loin en bas.",

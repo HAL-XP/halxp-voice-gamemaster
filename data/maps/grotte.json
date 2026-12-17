@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_grotte.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "bas de l'escalier",
  "description": "La grotte des naufrageurs, vue de haut : une plage de sable et de galets enfermée dans la roche, un escalier taillé qui monte au nord, une porte éclairée à l'ouest, l'eau de mer qui entre par l'est et le sud. Une barque est tirée sur le sable ; les caisses, les tonnelets et les cordages sont les objets posés sur la plage.",

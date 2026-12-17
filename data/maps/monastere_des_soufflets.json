@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_monastere_des_soufflets.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "portail",
  "description": "Le Monastère des Soufflets, vu de haut, toits ôtés, au crépuscule : une cour carrée de dalles de basalte fermée d'un mur épais, le portail au sud-ouest, une tour trapue à chaque coin, un soufflet de forge géant au milieu de chaque côté, avec son grand levier ; les cellules des moines au nord, le réfectoire au sud-est ; au centre, sous une charpente de cuivre ouverte, l'enclume d'Ardéon, un bloc de fer noir grand comme un lit sur un foyer de cendres froides, et devant elle, sur un socle, la statue de pierre noire du gardien, un marteau à la main.",

@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_cratere_du_maitre.jpg",
+ "vue": "oblique",
  "sombre": false,
  "arrivee": "bord sud du cratère",
  "description": "Le fond du Cratère du Maître, vu de haut, à l'aube : une plaine de roche noire fendue de crevasses de lave ; à gauche, la main gauche du dieu posée ouverte, une paume de pierre grise avec une fissure rougeoyante au milieu, quatre doigts de pierre longs comme des rues couchés vers l'ouest avec des couloirs entre eux, le pouce vers le sud ; à droite, l'avant-bras qui monte comme une digue vers l'épaule, au nord-est, où une porte de fer noir ferme un tunnel creusé dans la clavicule, et devant elle une statue d'Ignar, la bouche ouverte.",

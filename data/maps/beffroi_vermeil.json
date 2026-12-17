@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_beffroi_vermeil.jpg",
+ "vue": "dessus",
  "sombre": false,
  "arrivee": "haut de l'échelle",
  "description": "La chambre de l'horloge du Grand Beffroi, vue de haut, à midi : un plancher de bois entre d'épais murs de pierre ; au centre, sous la grosse cloche de bronze, la couronne de rouages du mécanisme et son berceau ; de part et d'autre de la cloche, le plancher des deux jacquemarts ; du mécanisme descend vers le sud le grand balancier ; au sud, le dos du cadran où le jour passe ; la trappe et son échelle au sud-ouest, le levier de l'heure tout près, le coffre du sonneur à l'est.",

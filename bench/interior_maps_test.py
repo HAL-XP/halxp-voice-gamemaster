@@ -107,7 +107,7 @@ for mid in built:
           m.get("objets") == listed and all(o["genre"] in kinds and o.get("etat", kinds[o["genre"]]["defaut"]) in kinds[o["genre"]]["etats"] for o in listed)
           and {o["nom"] for o in listed} == on, str(sorted({o["nom"] for o in listed} - on)))
     shut = [t["nom"] for t in board.tokens.values() if board._blocked(t["x"], t["y"]) or g[t["y"]][t["x"]] != "."]
-    check(f"[{mid}] a party of five is put down on free ground", len(board.tokens) == 5 and not shut, str(shut))
+    check(f"[{mid}] a party of five is put down on free ground", sum(t["pj"] for t in board.tokens.values()) == 5 and not shut, str(shut))          # the place's own people (the innkeeper) stand there too (DND-czob)
     walk = reach(g, start)
     check(f"[{mid}] every zone and every door out can be walked to from the arrival",
           all(tuple(c) in walk for c in zones.values()) and all(any(near in walk for c in k["cases"] for near in [(x + dx, y + dy) for x, y in cells(c) for dx in (-1, 0, 1) for dy in (-1, 0, 1)]) for k in m.get("liens", [])),

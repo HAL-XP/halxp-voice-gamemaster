@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_cachot_du_guet.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "couloir des cellules",
  "description": "Le sous-sol de la Tour du Guet, vu de haut, à la lueur des lanternes : au nord, l'escalier de la tour arrive dans une salle de pierre ouverte sur une large salle de garde qui court d'ouest en est ; au nord-ouest le poste de garde (table, coffre, quatre leviers au mur) ; au sud, les cellules fermées de grilles, I et II chacune la sienne, III et IIII une grande cellule à deux grilles ; au nord-est, derrière une porte vermoulue, la vieille aile condamnée, son oubliette couverte et son conduit à charbon ; au sud, au milieu, un vieil escalier qui descend vers des caves murées.",

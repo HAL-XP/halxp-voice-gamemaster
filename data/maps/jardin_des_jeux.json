@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_jardin_des_jeux.jpg",
+ "vue": "oblique",
  "sombre": false,
  "arrivee": "porte du jardin",
  "description": "Le jardin des jeux de Pampre, vu de haut, dans une lumière dorée : des haies taillées, des allées de gravier pâle en croix autour d'une pelouse carrée au milieu ; au nord, sous une arche de pierre, le coffre du midi, et de part et d'autre sur la pelouse, les coffres de l'aube et du crépuscule ; à l'est, le banc de Pampre ; à l'ouest, une petite armoire et un pot ; la porte du jardin au sud.",

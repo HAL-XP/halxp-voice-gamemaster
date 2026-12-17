@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_salle_de_griffemont.jpg",
+ "vue": "dessus",
  "sombre": false,
  "arrivee": "grande porte",
  "description": "Le château de Griffemont, vu de haut, le soir, à la lueur des torches : à l'ouest, la grande salle au plancher de chêne sombre ; au nord, la haute table du baron sous sa nappe verte, et son siège sculpté contre le mur ; deux très longues tables de festin chargées de sangliers rôtis, un banc de chaque côté ; au milieu, entre elles, le grand griffon de pierre, ailes ouvertes, sur son socle ; devant la grande porte, au sud, un tapis d'ours ; la cheminée dans le mur de l'ouest ; à l'est de la salle, le couloir dallé de gris, du nord au sud, sa petite porte vers la cour tout au sud ; au nord-est, le cabinet du baron, un tapis rouge, le bureau couvert de lettres et de cartes, un fauteuil, une étagère de registres, une table de cartes ; au sud-est, l'armurerie dallée de pierre, un râtelier d'épées et de lances, un lit étroit.",

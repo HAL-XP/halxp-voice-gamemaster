@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_pont_de_corde.jpg",
+ "vue": "oblique",
  "sombre": false,
  "arrivee": "sentier de l'ouest",
  "description": "Le pont de corde, vu de haut, par un jour froid : une gorge profonde coupe l'image du nord au sud, un torrent blanc très loin en bas ; un seul pont de planches et de cordes la traverse d'ouest en est, amarré à quatre poteaux ; à l'ouest un sentier muletier entre des névés ; à l'est une cabane de péage en pierre au toit d'ardoise, un tas de bûches, un feu de camp, le sentier qui repart vers le nord-est.",

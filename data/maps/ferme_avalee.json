@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_ferme_avalee.jpg",
+ "vue": "oblique",
  "sombre": false,
  "arrivee": "chemin de la ferme",
  "description": "Une ferme que la forêt a cernée pendant la nuit, vue de haut, au matin : la forêt rouge tout autour, à l'ouest la grande grange, entre elle et la maison un vieux chêne qui a poussé là d'un coup, à l'est la maison de bois et de chaume qui penche, une échelle contre son pignon jusqu'à l'étage ; au milieu une cour de terre battue, au sud-ouest un champ de blé et une charrette cassée ; le chemin de la ferme sort par le sud.",

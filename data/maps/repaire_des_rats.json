@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_repaire_des_rats.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "pied de l'escalier",
  "description": "Le repaire des Rats, à Aigueport, sous l'entrepôt du quai, vu de haut sans ses voûtes, la nuit, à la lueur de bouts de chandelle et d'un feu vert d'alchimiste : de vieilles caves de brique de contrebandiers ; au nord-ouest, la réserve au pied de l'escalier de bois qui monte à la trappe, des caisses empilées et deux tonneaux volés ; en dessous, la salle des nids, quatre grands nids de paille, de chiffons et de draps déchirés ; au milieu, la plus grande salle, l'officine de Maître Sorbier : une longue table d'alambics, de fioles vertes et de livres ouverts, un chaudron noir qui bouillonne d'un liquide vert, deux tables le long des murs et une bibliothèque basse ; au nord-est, derrière une grille rouillée, la chambre forte, des piles de vaisselle d'argent, des chandeliers, des rouleaux de drap fin et un tas de pièces d'or et d'argent ; au sud-est, la salle commune, une table de planches, des tabourets renversés, des tonneaux ; au sud, d'un bout à l'autre, un vieil égout voûté, une eau noire et verdâtre entre deux quais de brique, une passerelle de planches au milieu, et à chaque bout la bouche noire d'un boyau qui file sous les autres entrepôts.",

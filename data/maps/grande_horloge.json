@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_grande_horloge.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "haut de l'escalier",
  "description": "La salle des rouages en haut de la tour, vue de haut : un plancher de bois, une immense roue dentée couchée au nord-ouest, des passerelles de planches pâles ; au nord, contre le mur, le cœur de l'horloge, un petit coffre de cuivre à cadran ; le grand balancier passe et repasse au milieu de la salle d'ouest en est ; l'escalier arrive au sud-ouest ; le mur est est l'envers de l'immense cadran de verre, avec une vitre à charnière, et dehors, les deux grandes aiguilles au-dessus du vide.",

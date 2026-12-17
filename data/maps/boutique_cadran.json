@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_boutique_cadran.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "rue des Horlogers",
  "description": "La boutique d'horloger À l'Heure Juste, vue de haut, toit ôté, de nuit : au sud la rue pavée ; au nord, tout le long, l'atelier, ses établis couverts de rouages et, contre le mur ouest, le Grand Régulateur, une haute horloge noire aux trois leviers de cuivre ; une cloison et sa porte le séparent du salon, au milieu, où donne la porte de la rue ; à l'ouest du salon, la pièce de la vitrine et son grand tapis rouge, reliée à l'atelier par trois marches ; à l'est, la réserve, sa porte de la cour et une vieille grille sur la ruelle.",

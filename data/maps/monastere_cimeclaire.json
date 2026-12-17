@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_monastere_cimeclaire.jpg",
+ "vue": "oblique",
  "sombre": false,
  "arrivee": "chemin du col",
  "description": "Le monastère de Cimeclaire, vu de haut, toits ôtés, à la fin d'un jour de neige : une cour enneigée autour d'un mât à rubans de prière ; on y entre au sud par un escalier et la porte du monastère ; au nord, sous son toit et son arche, le cellier, où descend l'escalier de la crypte ; au nord-ouest la cellule de la Mère, au nord-est la chapelle et son Miroir ; au sud-ouest le dortoir des hôtes, au sud-est le réfectoire, au fond duquel la porte du Pont du Ciel s'ouvre sur une étroite terrasse au bord du vide. Dehors, la neige est profonde.",

@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_echoppe.jpg",
+ "vue": "dessus",
  "sombre": false,
  "arrivee": "entrée",
  "description": "Une échoppe, vue de haut sans son toit, l'après-midi : au sud, la rue et la porte de la boutique ; dedans, la boutique, un long comptoir de bois qui la traverse d'ouest en est au tiers de sa hauteur, ouvert à son bout est pour passer derrière ; derrière le comptoir, de hautes étagères pleines tout le long du mur du nord et, dans le coin, un petit bureau, son registre et son tabouret ; devant, côté clients, des étagères le long du mur de l'ouest et du mur de l'est, une table de marchandises au milieu, des tonneaux, des sacs et des paniers près de la porte, un tapis sur le seuil ; à l'est, derrière le comptoir, une porte dans le mur mène à la réserve : des étagères au nord et à l'est, des sacs, un établi dans le coin sud-ouest et une grosse pile de caisses au sud-est. Selon la ville, une boutique de granit et de dalles grises, pleine de cordages, de lanternes et de goudron (un shipchandler de la côte), une boutique de brique rouge et de tomettes, pleine de cadenas, de clés et de petites horloges (Clavière), ou une boutique à colombages blanchis et à plancher blond, pleine de draps de couleur, de poteries et de pots de miel (le Val).",

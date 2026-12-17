@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_chambres_d_auberge.jpg",
+ "vue": "dessus",
  "sombre": false,
  "arrivee": "palier de l'escalier",
  "description": "L'étage d'une auberge, vu de haut sans son toit, le soir, à la lueur des chandelles : au milieu, d'ouest en est, un long couloir et son tapis rouge, une lanterne pendue au mur à chaque bout ; au nord du couloir, trois chambres, chacune sa porte sur le couloir : à l'ouest la grande chambre, un grand lit, un coffre, un tapis ; au milieu la chambre aux deux lits, une petite table entre eux ; à l'est la chambre du coin, un lit, une table de toilette, sa cuvette et son broc ; au sud du couloir, deux chambres : à l'ouest deux lits étroits, au milieu un grand lit et un petit bureau ; au sud-est, la cage d'escalier, ouverte sur le couloir, l'escalier de bois qui descend le long de son mur est vers la salle du bas. Selon la maison, des murs blanchis entre des poutres de chêne et des courtepointes, ou du granit gris, un plancher goudronné et de grosses couvertures de laine.",

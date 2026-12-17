@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_clou_du_ciel.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "cercle de téléportation",
  "description": "Un Clou du Ciel, vu de haut, de nuit : une terrasse dallée au bord de la ville, trois portes au nord, quatre jardins aux angles ; au milieu, une estrade ronde de marbre où se dresse le Clou, un énorme pieu de bronze, et à son pied sud la chaîne de cristal bleu qui plonge dans le puits ; dans le jardin du nord-est, une statue de génie de bronze ; au sud, une balustrade blanche, ouverte au milieu sur le vide.",

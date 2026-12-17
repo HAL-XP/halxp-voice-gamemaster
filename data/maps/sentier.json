@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_sentier.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "sentier sud",
  "description": "Le sentier de la falaise, vu de haut : un chemin dallé qui serpente du sud au nord dans l'herbe, des rochers épars, et à l'ouest le bord de la falaise, des rochers noirs battus par l'écume six mètres plus bas.",

@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_abbaye_cloitre.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "porterie",
  "description": "L'Abbaye du Silence, vue de haut, toits ôtés, au crépuscule : un cloître carré dallé autour de deux carrés d'herbe et d'un puits rond, de gros murs gris tout autour, des salles éclairées aux chandelles à l'ouest et à l'est, le porche de l'abbatiale au nord sous la tour, la porterie au sud.",

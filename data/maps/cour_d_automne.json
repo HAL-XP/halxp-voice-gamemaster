@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_cour_d_automne.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "allée des érables",
  "description": "La Cour d'Automne, vue de haut, la nuit : au nord le pied de l'érable géant, ses racines comme des murs, et devant lui, en haut de quelques marches, le trône de la Reine et son tapis rouge ; deux longues tables chargées de fruits et de chandelles de part et d'autre de l'allée de pierre claire qui monte du sud ; à l'est, un chemin de dalles qui serpente sous les arbres jusqu'à la clairière de la danse ; à l'ouest, la pelouse du duel ; des érables rouges, des haies sombres.",

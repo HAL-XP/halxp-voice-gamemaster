@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_puits_sans_nom.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "galerie de l'est",
  "description": "La salle du puits, vue de haut : une grande caverne de sel blanc sous la place, de gros piliers de sel, un bassin rond de saumure sombre dans une margelle de blocs, et au-dessus de lui la corde et le seau qui pendent du puits ; des galeries noires s'ouvrent au nord, à l'ouest et à l'est ; des caisses, des tonneaux, un treuil de bois, une rampe de sel.",

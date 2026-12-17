@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_galeries_de_sel.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "entrée",
  "labyrinthe": true,

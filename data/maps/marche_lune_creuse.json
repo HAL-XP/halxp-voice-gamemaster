@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_marche_lune_creuse.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "porte de l'Oreille",
  "description": "Le Marché de la Lune Creuse, vu de haut, de nuit : une grande salle ronde de carrière taillée dans la roche, dallée, ses étals à auvents rouges et bleus tout autour, des lanternes ; au sud l'entrée, un passage sous l'Oreille de pierre ; au nord, un passage qui monte au Puits de Lune ; à côté, l'estrade de la criée ; au nord-est, le grand étal de Grignote et son comptoir ; à l'ouest, l'étal des rêves et ses bocaux qui brillent ; à l'est, Plumes et Lucioles et le marchand de noms.",

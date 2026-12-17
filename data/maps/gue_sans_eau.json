@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_gue_sans_eau.jpg",
+ "vue": "oblique",
  "sombre": false,
  "arrivee": "route de l'ouest",
  "description": "Un lit de rivière à sec, vu de haut, en fin d'après-midi : de la boue grise craquelée et des galets du nord au sud au milieu de la carte, un vieux pont de pierre à parapets qui l'enjambe d'ouest en est ; des chemins de terre pâle qui partent du pont vers le nord-ouest, le sud-ouest et l'est ; un sentier qui descend au gué sous l'arche ; sur la rive est, un grand chêne mort, gris, où dort une dryade ; la forêt rouge autour.",

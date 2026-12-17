@@ -3,6 +3,7 @@ by hand from the picture (24 x 16 squares of 1.5 m), and the plan of the city of
 The rooms are painted empty: their furniture is laid as things by tools/build_map_objects.py.
 Usage: python tools/build_campagne5_maps.py     then python tools/build_map_objects.py"""
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -143,6 +144,8 @@ for place, m in MAPS.items():
     assert not cut, (place, "cannot be reached", cut)
     data = {"cols": COLS, "rows": ROWS, "image": m["image"], "sombre": m["sombre"], "arrivee": m["arrivee"], "description": m["description"], "zones": m["zones"], "grille": grid,
             "decor": [{"nom": n, "cases": c, **({"note": note} if note else {})} for n, c, note in m["decor"]]}
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); import map_view          # the map's "vue" (dessus / oblique) is kept (DND-l2n0)
+    data = map_view.keep(place, data, None)
     (ROOT / "data" / "maps" / f"{place}.json").write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
 # ---- the plan of the city, laid on web/art/monde_port_lumineux.jpg ----

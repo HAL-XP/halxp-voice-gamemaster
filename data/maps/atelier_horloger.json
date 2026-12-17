@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_atelier_horloger.jpg",
+ "vue": "dessus",
  "sombre": true,
  "arrivee": "ruelle",
  "description": "L'atelier de Dame Rouage, vu de haut, toit ôté : une grande salle au parquet de bois pleine d'horloges, un mur de coucous au nord et des horloges en arc sur l'ouest, deux établis au nord, un grand tapis rouge au milieu ; à l'est, dans une alcôve voûtée, le Veilleur de Bronze, un automate-horloge à la bouche ronde, deux grandes aiguilles d'acier croisées au sol, des armoires contre le mur est où se cache le coffre-fort ; au nord-est, une grille ferme l'escalier de la tour.",

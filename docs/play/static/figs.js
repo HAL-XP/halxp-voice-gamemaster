@@ -4,7 +4,13 @@
    No skeleton: a figurine hops when it moves, lunges when it strikes, recoils when it is hit, lies down when it falls. */
 let THREE, GLTFLoader;          // loaded only on a screen that asks for figurines
 
-const KEY = "dnd-figs", PITCH = 42 * Math.PI / 180, S = Math.sin(PITCH), C = Math.cos(PITCH);
+// How high the figurines are seen from follows the way the map is painted (DND-l2n0, Alex 17 Dec 2026): a map painted straight from above
+// ("prise": "dessus") shows them from 60°, a map painted at an angle (the village quay) from 42°, as before. ?pitch=50 in the address forces one angle (tests).
+const KEY = "dnd-figs", FORCED = Number(new URLSearchParams(location.search).get("pitch")) || 0, PITCHES = { dessus: 60, oblique: 42 };
+const pitchFor = prise => FORCED ? Math.min(85, Math.max(20, FORCED)) : PITCHES[prise] || 42;
+let PITCH = 0, S = 0, C = 0;          // the angle in degrees, its sine and cosine: S and C lay the ground and the figurines' height on the painting
+const setPitch = deg => { PITCH = deg; S = Math.sin(deg * Math.PI / 180); C = Math.cos(deg * Math.PI / 180); };
+setPitch(pitchFor(""));
 /* A player's character stands as tall as its species, whatever portrait was picked for it (a gnome with a human's portrait stays small).
    Small folk are drawn taller than the rules say, as on a real table: at their true metre they are lost next to the others. */
 const SPECIES = { humain: 1.75, elfe: 1.75, "demi-elfe": 1.72, nain: 1.45, halfelin: 1.25, gnome: 1.25, drakeide: 1.95, orc: 1.9, "demi-orc": 1.85, tieffelin: 1.75, aasimar: 1.78, goliath: 2.25 };
@@ -97,6 +103,8 @@ const figs = {
     this.hook();
     this.renderer.setAnimationLoop(now => this.frame(now));
   },
+
+  pitch() { return PITCH; },          // the angle the figurines are seen from now, in degrees
 
   set(on) {
     this.on = on;
@@ -254,6 +262,7 @@ const figs = {
     if (!this.on || !this.scene) return;
     const map = state.carte, box = document.querySelector("#board");
     if (!map || box.hidden) { this.flames.clear(); if (this.list.size) { for (const n of [...this.list.keys()]) this.drop(n); this.renderer.clear(); } return; }
+    if (pitchFor(map.prise) !== PITCH) { setPitch(pitchFor(map.prise)); this.cols = this.rows = null; }          // another kind of map: the camera is laid again
     this.fit(map.cols, map.rows);
     const b = box.getBoundingClientRect(), dt = Math.min(0.1, (now - (this.last || now)) / 1000);
     this.last = now;

@@ -236,7 +236,7 @@ def build(rules, sheet: dict, maps_dir: Path, art_dir: Path, table: str = "famil
     for p in plan["pieces"]:
         x0, y0, x1, y1 = p["box"]
         zones[p["nom"].lower() if p["id"] != "vide" else SLOT_NAMES[p["place"]]] = [(x0 + x1) // 2, (y0 + y1) // 2]
-    data = {"cols": plan["cols"], "rows": plan["rows"], "image": f"bastions/{picture.name}", "sombre": False, "arrivee": "entrée",
+    data = {"cols": plan["cols"], "rows": plan["rows"], "image": f"bastions/{picture.name}", "vue": "dessus", "sombre": False, "arrivee": "entrée",
             "description": (f"Le bastion de {owner}, « {b.get('nom') or 'sans nom'} », vu de haut sans son toit : " +
 "un petit château carré" + (" avec une tour ronde à chaque coin et une enceinte" if plan["remparts"] else ", sans tours pour l'instant (les coins sont de l'herbe)")
                             + ", une cour pavée avec un puits au milieu, et autour d'elle "

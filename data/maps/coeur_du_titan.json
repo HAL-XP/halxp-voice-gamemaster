@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_coeur_du_titan.jpg",
+ "vue": "oblique",
  "sombre": true,
  "arrivee": "artère de l'ouest",
  "description": "Le cœur d'Orogrand, vu de haut : une caverne de pierre rouge sombre aux parois boursouflées ; au milieu, dans un cercle gravé, un énorme rocher rouge en forme de cœur, veiné, qui bat, ses racines comme des doigts dans le sol ; au nord-ouest, dans une niche éclairée, une cloche de verre où brille une jeune femme de lumière ; des fissures de nuit noire et sans fond dans le sol ; on arrive par l'ouest, une veine s'ouvre au nord.",

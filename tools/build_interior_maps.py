@@ -201,7 +201,7 @@ def whole(place: str) -> dict:
         assert t.get("etat", kind["defaut"]) in kind["etats"] and (t.get("peint") or not kind.get("peint_seul")), (place, t["nom"])
     traps = [o for o in board.objects.values() if board._trap(o) and not o.get("manuel")]
     caught = [(t["nom"], o["nom"]) for t in board.tokens.values() for o in traps if o["x"] <= t["x"] < o["x"] + o["w"] and o["y"] <= t["y"] < o["y"] + o["h"]]
-    assert len(board.tokens) == 5 and not caught and all(g[t["y"]][t["x"]] == "." and not board._blocked(t["x"], t["y"]) for t in board.tokens.values()), (place, "the party's arrival", caught)
+    assert sum(t["pj"] for t in board.tokens.values()) == 5 and not caught and all(g[t["y"]][t["x"]] == "." and not board._blocked(t["x"], t["y"]) for t in board.tokens.values()), (place, "the party's arrival", caught)
     seen, todo = {tuple(a)}, [tuple(a)]          # every named zone and every door out can be walked to from where the party arrives
     while todo:
         x, y = todo.pop()
@@ -227,6 +227,8 @@ def build(place: str) -> None:
     data = whole(place)
     OUT.mkdir(parents=True, exist_ok=True)
     tmp = OUT / f"{place}.json.tmp"          # written beside, then moved in one step: nobody reads half a file
+    sys.path.insert(0, str(Path(__file__).resolve().parent)); import map_view          # the map's "vue" (dessus / oblique) is kept (DND-l2n0)
+    data = map_view.keep(place, data, 'dessus')
     tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     os.replace(tmp, MAPS / f"{place}.json")
     print(f"{place}: {sum(r.count('.') for r in data['grille'])} free, {len(data['objets'])} things, {len(data['liens'])} links")

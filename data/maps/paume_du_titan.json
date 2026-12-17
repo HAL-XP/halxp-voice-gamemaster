@@ -2,6 +2,7 @@
  "cols": 24,
  "rows": 16,
  "image": "map_paume_du_titan.jpg",
+ "vue": "oblique",
  "sombre": false,
  "arrivee": "creux de la paume",
  "description": "La paume ouverte d'un titan, vue de haut, sous un ciel rouge : une grande plaine de pierre couleur de grès, sillonnée de plis qui rayonnent ; un cercle de plis autour de la pierre du serment, au milieu ; le pouce à l'ouest, quatre doigts au nord, et un sixième doigt à l'est (dans le songe, la main du titan en a six) ; le poignet au sud ; à l'ouest le camp du Roi Brasier, à l'est celui de la Reine Sterne ; tout autour, soixante mètres plus bas, un champ de bataille rouge.",
