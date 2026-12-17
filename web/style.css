@@ -151,6 +151,22 @@ body.aiming .token { pointer-events: none; }
 #scene small { color: var(--fog); }
 
 #topbar { position: fixed; right: 14px; top: 12px; display: flex; gap: 6px; align-items: center; }
+/* « Mon perso » (DND-2hot): one's portrait at the top left opens what one does with one's character */
+#topbar #my-char { display: flex; gap: 7px; align-items: center; padding: 3px 11px 3px 3px; border-radius: 99px; }
+#topbar #my-char[hidden] { display: none; }
+#my-char img { width: 26px; height: 26px; border-radius: 50%; object-fit: cover; }
+#my-char i { font-style: normal; color: var(--fog); }
+#my-menu { width: min(460px, 100vw); max-height: 92vh; border: 1px solid var(--line); border-radius: 18px; background: var(--deep); color: var(--bone); padding: 14px 16px 18px; }
+#my-menu::backdrop { background: rgba(0, 0, 0, .55); }
+#my-menu .my-head { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: center; margin-bottom: 6px; }
+#my-menu .my-head img { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; }
+#my-menu .my-head b { font-size: 1.15rem; display: block; }
+#my-menu-rows { display: grid; }
+#my-menu .my-row { display: grid; grid-template-columns: 1fr; text-align: left; background: none; border-top: 1px solid var(--line); border-radius: 0; padding: 11px 4px; }
+#my-menu .my-row small { color: var(--fog); }
+#my-menu .my-row:disabled small { color: var(--lamp); }
+@media (max-width: 720px) { #my-menu { margin: auto 0 0; border-radius: 20px 20px 0 0; width: 100vw; max-width: 100vw; } }
+#settings .settings-part { font: 800 .82rem/1.2 var(--ui); text-transform: uppercase; letter-spacing: .12em; color: var(--lamp); margin: 18px 0 0; }
 #topbar button { background: var(--glass); padding: 5px 12px; }
 .conn { font-size: .85rem; padding: 3px 10px; border-radius: 99px; background: var(--glass); white-space: nowrap; }
 .conn.on { color: var(--kelp); }
@@ -487,8 +503,9 @@ body.playing #voice.top, body.playing:has(#ask:not([hidden])) #voice.top { botto
 
 #quick { max-width: 640px; }
 #quick-form { display: grid; gap: 12px; }
-#save-game, #quick { width: min(640px, 94vw); max-height: 90vh; border: 1px solid var(--line); border-radius: 14px; background: var(--abyss, #0c161b); color: var(--bone); padding: 18px 20px; }
-#save-game::backdrop, #quick::backdrop { background: rgba(0, 0, 0, .6); }
+#save-game, #quick, #bring-dialog { width: min(640px, 94vw); max-height: 90vh; border: 1px solid var(--line); border-radius: 14px; background: var(--abyss, #0c161b); color: var(--bone); padding: 18px 20px; }
+#save-game::backdrop, #quick::backdrop, #bring-dialog::backdrop { background: rgba(0, 0, 0, .6); }
+#bring-dialog h3 { margin: 0 0 8px; font: 600 1.3rem/1.2 var(--tale); }
 #save-game h2, #quick h2 { margin: 0; font: 600 1.3rem/1.2 var(--tale); }
 
 /* The token this screen aims at */
@@ -1166,6 +1183,7 @@ body.world-open #topbar #open-world { background: var(--bone); color: #17242a; f
 .world-notice { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 60; max-width: min(92vw, 30rem); background: #1d2a30; color: #eee;
   border: 1px solid #4a5b62; border-radius: 10px; padding: .8rem 1rem; box-shadow: 0 10px 30px rgba(0, 0, 0, .6); display: flex; flex-direction: column; gap: .5rem; }
 .world-notice p { margin: 0; }
+.world-notice a.primary { display: block; text-align: center; background: var(--bone); color: #17242a; font-weight: 800; border-radius: 8px; padding: 9px 14px; text-decoration: none; }          /* « Ouvrir ma table », a real button (DND-2hot) */
 
 /* ---- the other actions of a fight: a list that opens above the bar ---- */
 #turn-box { position: relative; }
@@ -1716,7 +1734,8 @@ body.phone-ui #stage, body.phone-ui.has-sheet #stage { bottom: calc(var(--talk, 
 @media (min-width: 1280px) {
   #start-panel:not(.choosing) { width: min(1480px, 92vw); grid-template-columns: minmax(360px, 440px) 1fr; column-gap: 28px; align-content: start; }
   #start-panel:not(.choosing) > * { grid-column: 1; }
-  #start-panel:not(.choosing) > #adventure-box { grid-column: 2; grid-row: 1 / span 14; align-self: start; }          /* one scroll, the panel's (Alex: no scroll inside a scroll) */
+  #start-panel:not(.choosing) > #adventure-box { grid-column: 2; grid-row: 1 / span 40; align-self: start; }          /* many rows: its height spreads thin over them, the left column keeps its own spacing (DND-2hot) */
+  #start-panel:not(.choosing) > :not(#adventure-box) { align-self: start; }          /* one scroll, the panel's (Alex: no scroll inside a scroll) */
   #start-panel:not(.choosing) > #start-row { grid-column: 1 / -1; }
   #start-panel:not(.choosing) #adventure-list { grid-template-columns: repeat(auto-fill, minmax(460px, 1fr)); align-items: start; }
   #start-panel:not(.choosing) #adv-filters { position: sticky; top: 0; z-index: 2; background: var(--glass); padding: 4px 0 8px; backdrop-filter: blur(6px); }
@@ -1845,6 +1864,21 @@ body.phone-ui #your-turn { top: 96px; animation: turn-said 3.2s ease-in forwards
 /* The rules first (Pathfinder next to D&D): the step hides the rest of the start panel until a choice is made */
 #rules-step { display: none; }
 #start-panel.rules-first > :not(#rules-step) { display: none !important; }
+/* « Prêts à jouer ? » (DND-2hot): three steps, and « Quoi » as three choices; what a choice does not need is folded away */
+#start-panel .ready-step { display: flex; gap: 10px; align-items: center; font: 800 1.02rem/1.2 var(--ui); margin: 6px 0 -4px; }
+#start-panel .ready-step span { width: 26px; height: 26px; border-radius: 50%; background: var(--kelp); color: #0c161b; display: grid; place-items: center; font-size: .9rem; flex: none; }
+#what { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; }
+#what .what-opt { display: grid; gap: 2px; align-content: start; text-align: left; padding: 10px 12px; border-radius: 12px; background: var(--deep); box-shadow: inset 0 0 0 1px var(--line); }
+#what .what-opt b { font-size: 1.02rem; }
+#what .what-opt small { color: var(--fog); line-height: 1.25; }
+#what .what-opt[aria-checked="true"] { box-shadow: inset 0 0 0 2px var(--lamp); background: rgba(242, 181, 68, .1); }
+#start-panel.what-continue #saved-row, #start-panel.what-continue #adventure-box, #start-panel.what-continue #campaign-name-box,
+#start-panel.what-saved #adventure-box, #start-panel.what-adventure #saved-row, #start-panel.what-adventure #journal { display: none !important; }
+#start-panel.what-saved .camp-card[data-id=""], #start-panel.what-saved .camp-card[data-id="+"] { display: none; }
+#start-panel.choosing .ready-step, #start-panel.choosing #what, #start-panel.choosing #journal-box { display: none; }
+@media (min-width: 1101px) {
+  #start-panel.what-continue:not(.choosing), #start-panel.what-saved:not(.choosing) { width: min(760px, 92vw); grid-template-columns: 1fr; }
+}
 #start-panel.rules-first #rules-step { display: block; }
 #rules-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 14px; }
 .rules-card { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; text-align: left; padding: 18px; min-height: 96px; }

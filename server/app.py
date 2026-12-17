@@ -298,8 +298,10 @@ class Table:
                 "seated": sorted({n for d in devs for n in d.get("seat", [])})}
         for ws in list(self.clients):            # each screen also learns which characters are played on the others
             others = {n for w, d in self.devices.items() if w is not ws and w in self.clients for n in d.get("seat", [])}
+            loud = [{"nom": d.get("nom") or ", ".join(d.get("seat", [])), "ecran": d.get("role") == "ecran"}          # who else plays the sound now (Alex, 17 Dec 2026, DND-2hot)
+                    for w, d in self.devices.items() if w is not ws and w in self.clients and d.get("sound") and not str(d.get("id", "")).endswith(":projecteur")]
             try:
-                await ws.send_json({**base, "taken": sorted(others)})
+                await ws.send_json({**base, "taken": sorted(others), "sound_others": loud})
             except Exception:
                 self.clients.discard(ws)
 
@@ -3607,7 +3609,7 @@ async def fresh_code(request: Request, call_next):
 
 
 OPEN = ("/api/health", "/api/me", "/api/mentions")          # what a stranger may ask of a server that has accounts
-ACCOUNT_WIDE = ("/api/tables", "/api/mes-personnages", "/api/systems", "/api/atelier")          # asked of the server by a signed-in account, about all its tables
+ACCOUNT_WIDE = ("/api/tables", "/api/mes-personnages", "/api/systems", "/api/atelier", "/api/accueil", "/api/accueil/seul")          # asked of the server by a signed-in account, about all its tables
 
 
 async def who_asks(request: Request, call_next):
@@ -3651,6 +3653,18 @@ def reads_books(request: Request) -> bool:
     if table.id:
         return bool(people.role(table.id, account))
     return account["role"] == "super_admin" or any((registry.settings(t) or {}).get("rules") == "books" for t in people.tables_of(account))
+
+
+@app.get("/manifest.webmanifest")
+async def web_manifest():
+    """The table installs as an app on a phone or a computer (Alex, 17 Dec 2026: « On peut supporter le web app pour installer ? »)."""
+    return FileResponse(WEB / "manifest.webmanifest", media_type="application/manifest+json", headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/sw.js")
+async def service_worker():
+    """The app's service worker, at the root so that it covers every table (/t/<id>/): it caches nothing but a page for no network."""
+    return FileResponse(WEB / "sw.js", media_type="text/javascript", headers={"Cache-Control": "no-cache", "Service-Worker-Allowed": "/"})
 
 
 @app.get("/")
@@ -3845,12 +3859,23 @@ async def sign_out(request: Request):
     return answer
 
 
+def others_characters(account: dict) -> set[str]:
+    """The names of this table's characters that belong to another account (an ownerless sheet is anyone's)."""
+    out = set()
+    for f in table.char_dir.glob("*.json"):
+        with contextlib.suppress(OSError, ValueError):
+            sheet = read_sheet(f)
+            if sheet.get("compte") and sheet.get("compte") != account["id"]:
+                out.add(sheet.get("nom") or f.stem)
+    return out
+
+
 @app.get("/api/me")
 async def me(request: Request):
     """Who is signed in on this browser. A server without accounts says so."""
     account = getattr(request.state, "account", None) if accounts.ON else None
     return {"comptes": accounts.ON, "google": accounts.ON and people.configured(),
-            "compte": {k: account[k] for k in ("nom", "email", "role", "packs")} if account else None,
+            "compte": {**{k: account[k] for k in ("nom", "email", "role", "packs")}, "id": account["id"]} if account else None,          # the id: a screen ticks its own characters (DND-2hot)
             "role": (people.role(table.id, account) or ("ecran" if people.screen_of(request.cookies.get(accounts.SCREEN_COOKIE)) == table.id else "")) if accounts.ON and table.id else ""}
 
 
@@ -4140,6 +4165,171 @@ async def my_characters_everywhere(request: Request):
             c["tables"].append({"id": tid, "nom": names_of.get(tid, tid), "campagne": campaign_with(registry.home / tid, sheet.get("nom", "")), "en_partie": playing,
                                 "atelier": tid in workshops})
     return sorted(out.values(), key=lambda c: c["nom"].lower())
+
+
+def _world_place(mid: str, pos: dict | None, cache: dict) -> dict:
+    """Where a roster position is on its world map: {"lieu": place name} or {"vers": the place it walks to}, names only."""
+    if mid not in cache:
+        cache[mid] = None
+        with contextlib.suppress(OSError, ValueError):
+            if re.fullmatch(r"[a-z0-9-]+", mid or ""):
+                cache[mid] = json.loads((DATA / "monde" / f"{mid}.json").read_text(encoding="utf-8")).get("lieux") or {}
+    places = cache[mid] or {}
+    if not pos:
+        return {}
+    if pos.get("lieu") in places:
+        return {"lieu": places[pos["lieu"]].get("nom", "")}
+    if pos.get("a") in places:
+        return {"vers": places[pos["a"]].get("nom", "")}
+    return {}
+
+
+def _last_session(tid: str, lang: str) -> dict | None:
+    """The latest session written in one of this table's campaigns: its campaign, adventure, date, where it stopped and who played."""
+    best = None
+    for f in sorted((registry.home / tid / "campaigns").glob("*.json")):
+        try:
+            c = json.loads(f.read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            continue
+        seances = c.get("seances") or []
+        if not seances:
+            continue
+        last, fin = seances[-1], seances[-1].get("etat_fin") or {}
+        if best is None or str(last.get("date") or "") > best["date"]:
+            best = {"campagne": c.get("id") or f.stem, "nom": c.get("nom") or f.stem, "aventure": c.get("aventure") or "", "date": str(last.get("date") or ""),
+                    "seances": len(seances), "ou": (last.get("memoire") or {}).get("ou_on_en_est") or "",
+                    "joueurs": list(fin.get("joueurs") or sorted(fin.get("pv") or {}))}
+    if not best:
+        return None
+    faces = {}
+    for f in (registry.home / tid / "characters").glob("*.json"):
+        with contextlib.suppress(OSError, ValueError):
+            sheet = read_sheet(f)
+            faces[sheet.get("nom", "")] = sheet.get("portrait", "")
+    best["joueurs"] = [{"nom": n, "portrait": faces.get(n, "")} for n in best["joueurs"]]
+    if best["aventure"]:
+        with contextlib.suppress(OSError, ValueError, IndexError):
+            best["titre"] = adventure_path(best["aventure"], lang).read_text(encoding="utf-8").splitlines()[0].lstrip("# ").strip()
+        with contextlib.suppress(OSError, ValueError):
+            best["image"] = json.loads(adventure_path(best["aventure"], lang, ".fiche.json").read_text(encoding="utf-8")).get("image") or ""
+    return best
+
+
+@app.get("/api/accueil")
+async def home_summary(request: Request, lang: str = "fr"):
+    """The home screen in one call (DND-2hot, docs/etude_ecran_depart.html): one's characters, each once, with the tables it is at, where
+    and on which day it stands in each world it walked, and the game it plays in now; one's tables, with the game going on there (who
+    plays, where the group is) and their last written session; the session to « Continuer ». Names, portraits and places only."""
+    account = getattr(request.state, "account", None) if accounts.ON else None
+    if not tables.MULTI or not account:
+        raise HTTPException(401)
+    lang = lang if lang in ("fr", "en") else "fr"
+    mine = people.tables_of(account)
+    listed = {t["id"]: t for t in registry.list()}
+    locks, maps, rosters = LOCKS.all(), {}, {}
+    out_tables, persos = [], {}
+    for tid, role in mine.items():
+        t = listed.get(tid)
+        if not t:
+            continue
+        wid = worlds.chosen(registry.home / tid)
+        live = registry.live.get(tid)
+        started = bool(live and live.state.get("started") and live.clients)
+        info = {"id": tid, "nom": t["name"], "role": role, "regles": t.get("rules") or "srd", "systeme": t.get("systeme") or "dnd5",
+                "monde": {"id": wid, "nom": WORLDS.name(wid)}, "atelier": bool(t.get("atelier"))}
+        if not info["atelier"]:
+            members = people.members_full(tid)
+            info["seul"] = role == "maitre" and len(members) == 1          # « ma table »: only its master sits there (decision 6)
+            info["joueurs"] = len(members)
+            info["en_partie"] = started
+            if started:
+                info["partie"] = {"scene": live.state.get("scene") or "", "persos": [{"nom": s.get("nom", ""), "portrait": s.get("portrait", ""), "joueur": s.get("joueur", "")} for s in live.party()
+                                  if not live.cast or s.get("nom") in live.cast],
+                                  "lieu": ((live.state.get("monde") or {}).get("groupe") or {}).get("nom", ""), "jour": live.state.get("jour") or 0,
+                                  "aventure": live.state.get("adventure") or live.state.get("aventure") or ""}
+            info["rassemble"] = bool(live and not started and getattr(live, "gathering", None))          # « Ready? » asked: the game is about to start
+            info["derniere"] = _last_session(tid, lang)
+            out_tables.append(info)
+        for f in sorted((registry.home / tid / "characters").glob("*.json")):
+            try:
+                sheet = read_sheet(f)
+            except (OSError, ValueError):
+                continue
+            if sheet.get("compte") != account["id"]:
+                continue
+            c = persos.setdefault(f.stem, {"id": f.stem, "nom": sheet.get("nom", f.stem), "classe": sheet.get("classe", ""), "sous_classe": sheet.get("sous_classe", ""),
+                                           "espece": sheet.get("espece", ""), "niveau": sheet.get("niveau", 1), "portrait": sheet.get("portrait", ""),
+                                           "systeme": system_of(sheet), "tables": [], "mondes": [], "en_partie": None})
+            playing = bool(started and sheet.get("nom") in {s.get("nom") for s in live.party()} and (not live.cast or sheet.get("nom") in live.cast))
+            c["tables"].append({"id": tid, "nom": t["name"], "atelier": bool(t.get("atelier")), "en_partie": playing,
+                                "campagne": "" if t.get("atelier") else campaign_with(registry.home / tid, sheet.get("nom", ""))})
+            key = f"{account['id']}/{f.stem}"
+            if wid not in rosters:
+                rosters[wid] = WORLDS.roster(wid).all()
+            r = rosters[wid].get(key)
+            if r and not any(m["id"] == wid for m in c["mondes"]):
+                mid = r.get("carte") or ""
+                pos = ((r.get("cartes") or {}).get(mid) or {}).get("groupe")
+                c["mondes"].append({"id": wid, "nom": WORLDS.name(wid), "jour": r.get("jour") or 0, **_world_place(mid, pos, maps)})
+            lk = locks.get(key)
+            other = table_by_id(lk.get("table")) if lk else None
+            if lk and other is not None and other.state.get("started") and other.clients:
+                c["en_partie"] = {"table": lk.get("table"), "nom": lk.get("nom") or listed.get(lk.get("table"), {}).get("name", "")}
+            elif playing and not c["en_partie"]:
+                c["en_partie"] = {"table": tid, "nom": t["name"]}
+    for c in persos.values():          # the table it lives at: its workshop, else the first one
+        home = next((x for x in c["tables"] if x["atelier"]), None) or (c["tables"][0] if c["tables"] else None)
+        c["maison"] = home["id"] if home else ""
+        c["tables"] = [x for x in c["tables"] if not x["atelier"]]
+    sessions = [t for t in out_tables if t.get("derniere")]
+    best = max(sessions, key=lambda t: t["derniere"]["date"], default=None)
+    return {"moi": {"nom": account.get("nom") or "", "id": account["id"]},
+            "persos": sorted(persos.values(), key=lambda c: c["nom"].lower()),
+            "tables": sorted(out_tables, key=lambda t: (not t["en_partie"], t.get("seul", False), t["nom"].lower())),
+            "continuer": {"table": best["id"], "table_nom": best["nom"], "role": best["role"], **best["derniere"]} if best else None}
+
+
+@app.post("/api/accueil/seul")
+async def play_alone(body: dict, request: Request):
+    """« Jouer seul » from the home screen (DND-2hot, decision 7): one's character goes to one's own table in its world (made if needed),
+    where and when it stands. Playing in a game at another table, it leaves that game first, out of a fight (as « Partir de mon côté »:
+    that table's GM tells the farewell). Returns the address that opens the table with the character played and the open world chosen."""
+    account = getattr(request.state, "account", None) if accounts.ON else None
+    if not tables.MULTI or not account:
+        raise HTTPException(401)
+    cid = str(body.get("id") or "")
+    if not re.fullmatch(r"[a-z0-9_-]{1,60}", cid):
+        raise HTTPException(400, "personnage inconnu")
+    found = [(tid, f, sheet) for tid, f, sheet in own_sheets(account) if f.stem == cid]
+    if not found:
+        raise HTTPException(404, "personnage inconnu")
+    workshops = {t["id"] for t in registry.list() if t.get("atelier")}
+    key = f"{account['id']}/{cid}"
+    lk = LOCKS.all().get(key) or {}
+    playing = [tid for tid, f, sheet in found if tid not in workshops and (lambda live: bool(live and live.state.get("started") and live.clients
+               and sheet.get("nom") in ((live.cast or set()) | {s.get("nom") for s in live.party()})))(registry.live.get(tid))]
+    where = lk.get("table") if lk.get("table") in {tid for tid, _, _ in found} else (playing[0] if playing else "")
+    other = registry.live.get(where) if where else None
+    sheet = next((s for tid, f, s in found if tid == where), None) or max(found, key=lambda x: x[1].stat().st_mtime)[2]
+    name = sheet.get("nom", "")
+    if other is not None and other.state.get("started"):
+        if other.state.get("combat") and name in ((other.cast or set()) | {s.get("nom") for s in other.party()}):
+            raise HTTPException(409, {"key": "world.not_in_fight", "text": "pas pendant un combat"})
+        await other.part_ways(name)
+    home = next((tid for tid, f, s in found if tid == where), None) or next((tid for tid, f, s in found if tid not in workshops), None) or found[0][0]
+    wid = worlds.chosen(registry.home / home) if home not in workshops else worlds.DEFAULT
+    systeme = "pf2" if system_of(sheet) == "pf2" else None
+    rules = "srd" if systeme else ((registry.settings(home) or {}).get("rules") or "srd")
+    there = own_table(account, rules, systeme, wid)
+    dest = registry.home / there["id"] / "characters" / f"{cid}.json"
+    if not dest.exists():
+        write_sheet(dest, sheet)
+        live = registry.live.get(there["id"])
+        if live:
+            asyncio.create_task(live.send({"type": "characters"}, log=False))
+    return {"ok": True, "table": there["id"], "table_nom": there["name"], "parti": bool(other is not None and where),
+            "url": f"/t/{there['id']}/?avec={cid}&lancer=monde-ouvert"}
 
 
 @app.get("/api/mes-persos")
@@ -4527,6 +4717,31 @@ async def world_characters(request: Request):
                     "jour": r.get("jour") or 0, "en_partie": lk.get("nom") if live else "", "ici": key in here, "en_jeu_ici": key in playing,
                     "a_moi": mine, **({"id": key.split("/", 1)[1] if "/" in key else key.split(":", 1)[-1]} if mine else {})})
     return {"monde": WORLDS.name(table.world_id), "persos": sorted(out, key=lambda c: (not c["a_moi"], c["nom"].lower()))}
+
+
+@app.get("/api/monde/rejoindre")
+async def join_preview(request: Request, id: str = ""):
+    """What joining this table's game would mean for one's character, said before it is done (DND-2hot, decision 8): the game it plays in
+    elsewhere (it leaves it), and in the open world the road from where it stands to the group, in days, and the day everyone moves to."""
+    path, sheet = own_sheet_here(str(id or ""))
+    may_move(request, sheet)
+    key = table.char_key(sheet)
+    lk = LOCKS.all().get(key) or {}
+    other = table_by_id(lk.get("table")) if lk and lk.get("table") != (table.id or "famille") else None
+    out = {"nom": sheet.get("nom", ""), "joue_a": (lk.get("nom") or "") if other is not None and other.state.get("started") and other.clients else ""}
+    if table.state.get("started") and table.open_world() and table.world.data:
+        rec = table.roster.get(key) or {}
+        mid = table.world.id
+        frm = ((rec.get("cartes") or {}).get(mid) or {}).get("groupe")
+        here = dict(table.world.party)
+        group_day = table.day_exact()
+        own = float(rec["jour"]) if isinstance(rec.get("jour"), (int, float)) else group_day
+        way = 0
+        if frm and frm != here:
+            way = table.world.days_between(frm, roads=list({*table.world.known["routes"], *(((rec.get("cartes") or {}).get(mid) or {}).get("connu") or {}).get("routes", [])}))
+        out.update({"de": table.world.place_name(frm) if frm else "", "a": table.world.place_name(here), "jours": way,
+                    "jour": max(group_day, own + (way or 0)), "jour_groupe": group_day})
+    return out
 
 
 @app.post("/api/monde/reprendre")
@@ -5634,10 +5849,15 @@ async def ws_endpoint(ws: WebSocket):
                 if taken & set(seat):
                     await ws.send_json({"type": "seat", "refused": sorted(taken & set(seat))})
                     seat = [n for n in seat if n not in taken]
+                if accounts.ON and account and role not in ("maitre", "super_admin"):          # another player's character: only the master gives it to a screen (DND-2hot, decision 4)
+                    theirs = others_characters(account)
+                    if theirs & set(seat):
+                        await ws.send_json({"type": "seat", "refused": sorted(theirs & set(seat))})
+                        seat = [n for n in seat if n not in theirs]
                 held = table.held_elsewhere(set(seat))          # playing in a game at another table: one game at a time (DND-e38)
                 if held:
                     seat = [n for n in seat if n not in {h["nom"] for h in held}]
-                table.devices[ws] = {"sound": bool(msg.get("sound")), "seat": seat, "id": screen, "role": role, "account": (account or {}).get("id")}
+                table.devices[ws] = {"sound": bool(msg.get("sound")), "seat": seat, "id": screen, "role": role, "account": (account or {}).get("id"), "nom": (account or {}).get("nom") or ""}
                 if held:
                     await table.refuse_held(held, only=ws)
                 await table.presence()

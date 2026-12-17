@@ -3,6 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#0c161b">
+<link rel="icon" type="image/png" sizes="192x192" href="/static/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="MJ">
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(() => {});</script>
 <title data-l10n="page.index.la_table">Maître du jeu vocal</title>
 <link rel="stylesheet" href="/static/fonts/fonts.css">
 <link rel="stylesheet" href="/static/style.css">
@@ -47,7 +55,13 @@
   </div>
 </section>
 
+<dialog id="my-menu" aria-labelledby="my-menu-name">
+  <div class="my-head"><img id="my-menu-face" alt=""><div><b id="my-menu-name"></b><small id="my-menu-sub" class="muted"></small></div><button type="button" id="my-menu-close" data-l10n="page.index.fermer">Fermer</button></div>
+  <div id="my-menu-rows"></div>
+  <section id="my-menu-world" class="world-roster" hidden></section>
+</dialog>
 <div id="topbar">
+  <button type="button" id="my-char" hidden aria-haspopup="dialog" aria-controls="my-menu"><img alt=""><span></span><i aria-hidden="true">▾</i></button>
   <button id="open-world" hidden data-l10n="page.index.carte_du_monde">Carte du monde</button>
   <button id="open-history" data-l10n="page.index.historique_log">Historique</button>
   <button id="open-sheets" data-l10n="page.index.fiches">Fiches</button>
@@ -104,7 +118,8 @@
     <div id="rules-cards" role="group"></div>
   </div>
   <p id="rules-chip" class="muted small" hidden></p>
-  <h1 id="start-title" data-l10n="page.index.qui_s_assoit_a_la_table_ce_soir">Qui s'assoit à la table ce soir ?</h1>
+  <h1 id="start-title" data-l10n="start.ready_title">Prêts à jouer ?</h1>
+  <h2 class="ready-step" id="step-who"><span>1</span> <b data-l10n="ready.who">Qui joue</b></h2>
   <p id="start-chars" class="muted"></p>
   <button type="button" id="start-sheets" data-l10n="page.index.creer_ou_modifier_les_personnages">Créer ou modifier les personnages</button>
   <fieldset id="seat-box">
@@ -112,9 +127,10 @@
     <div id="seat" class="seat"></div>
     <p class="muted small" data-l10n="page.index.cochez_le_personnage_joue_sur_cet_appare">Cochez le personnage joué sur cet appareil, ou les deux si deux joueurs partagent l'écran : eux seuls pourront y être joués et déplacés. Rien de coché : ce poste regarde la partie, sans déplacer de pion.</p>
   </fieldset>
-  <label class="check"><input type="checkbox" id="sound-on"> <span data-l10n="page.index.ce_poste_est_branche_a_l_enceinte_il_jou">Ce poste est branché à l'enceinte : il joue la voix du maître du jeu, la musique et les bruitages</span></label>
-  <p id="sound-warn" class="warn small" hidden></p>
-  <div class="row">
+  <h2 class="ready-step" id="step-what"><span>2</span> <b data-l10n="ready.what">Quoi</b></h2>
+  <div id="what" role="radiogroup" aria-labelledby="step-what"></div>
+  <label class="check" id="journal-box" hidden><input type="checkbox" id="keep-journal" checked> <span data-l10n="ready.keep_journal">Garder un journal : la partie devient une campagne, reprise la fois suivante</span></label>
+  <div class="row" id="saved-row">
     <div class="field grow"><span id="campaign-label" data-l10n="page.index.quelle_partie">Quelle partie ?</span><select id="campaign" hidden></select>
       <div id="campaign-list" role="radiogroup" aria-labelledby="campaign-label"></div></div>
   </div>
@@ -125,6 +141,10 @@
     <div id="adv-filters"></div>
     <div id="adventure-list" role="radiogroup" aria-labelledby="adventure-label"></div></div>
   <p id="party-note" class="muted small" role="status"></p>
+  <h2 class="ready-step" id="step-sound"><span>3</span> <b data-l10n="ready.sound">Son</b></h2>
+  <label class="check" id="sound-box"><input type="checkbox" id="sound-on"> <span data-l10n="page.index.ce_poste_est_branche_a_l_enceinte_il_jou">Ce poste est branché à l'enceinte : il joue la voix du maître du jeu, la musique et les bruitages</span></label>
+  <p id="sound-others" class="muted small" role="status" hidden></p>
+  <p id="sound-warn" class="warn small" hidden></p>
   <section id="world-roster" class="world-roster" hidden></section>
   <div id="start-row">
     <small id="start-pick"></small><button id="start" class="primary big" data-l10n="page.index.commencer_la_partie">Commencer la partie</button>
@@ -139,11 +159,13 @@
 
 <aside id="settings" class="drawer" hidden>
   <header><h2 data-l10n="page.index.reglages_de_ce_poste">Réglages de ce poste</h2><button class="close" data-close="settings" data-l10n="page.index.fermer">Fermer</button></header>
+  <h2 class="settings-part" data-l10n="settings.part_screen">Cet écran</h2>
   <h3 data-l10n="page.index.langue">Langue</h3>
   <label class="field" data-i18n-skip><span data-l10n="page.index.langue_des_ecrans_screen_language">Langue des écrans / Screen language</span> <select id="ui-lang"><option value="fr" data-l10n="page.index.francais">Français</option><option value="en" data-l10n="page.index.english">English</option></select></label>
   <label class="field"><span data-l10n="page.index.unites">Distances</span> <select id="ui-units"><option value="" data-l10n="page.index.unites_auto">Selon la langue</option><option value="m" data-l10n="page.index.unites_m">Mètres</option><option value="ft" data-l10n="page.index.unites_ft">Pieds</option></select></label>
   <h3 data-l10n="page.index.son">Son</h3>
   <label class="check"><input type="checkbox" id="sound-on-2"> <span data-l10n="page.index.ce_poste_joue_le_son">Ce poste joue le son</span></label>
+  <p id="sound-others-2" class="muted small" role="status" hidden></p>
   <p id="sound-warn-2" class="warn small" hidden></p>
   <label class="slider"><span data-l10n="page.index.voix">Voix</span> <input type="range" id="vol-voice" min="0" max="100" value="100"></label>
   <label class="slider"><span data-l10n="page.index.debit_du_recit">Débit du récit</span> <input type="range" id="pace-narrator" min="85" max="140" step="5" value="115"><output id="pace-narrator-value">115 %</output></label>
@@ -167,6 +189,9 @@
   <label class="check" id="lamp-row" hidden><input type="checkbox" id="lamp-on" checked> <span data-l10n="page.index.lampe_de_la_piece_pilotee_par_le_jeu_pou">Lampe de la pièce pilotée par le jeu (pour toute la table)</span></label>
   <label class="check"><input type="checkbox" id="camera-on" checked> <span data-l10n="page.index.camera_cinematique">Caméra qui suit le combat (zoom sur le tour en cours, secousse sur un critique)</span></label>
   <label class="check"><input type="checkbox" id="figs-on"> <span data-l10n="page.index.figurines_en_relief_sur_la_carte_essai">Figurines en relief sur la carte (essai)</span></label>
+  <section id="table-settings">
+  <h2 class="settings-part" data-l10n="settings.part_table">La table</h2>
+  <p class="small muted" data-l10n="settings.part_table_note">Pour toute la table : seul son maître les change.</p>
   <h3 data-l10n="page.index.depenses_du_mj">Maître du jeu</h3>
   <label class="field"><span data-l10n="page.index.modele_du_mj">Modèle</span> <select id="gm-model"></select></label>
   <p id="gm-model-note" class="small muted" hidden></p>
@@ -178,6 +203,7 @@
   <div id="dice-locks" class="small"></div>
   <h3 id="code-mj-head" data-l10n="settings.code_mj" hidden>Arbitrage du code</h3>
   <div id="code-mj" class="small" hidden></div>
+  </section>
   <h3 data-l10n="page.index.ce_poste">Ce poste</h3>
   <button id="change-seat" data-l10n="page.index.changer_les_personnages_de_ce_poste">Changer les personnages de ce poste</button>
   <a class="button" href="/?vue=projecteur" target="_blank" rel="noopener" data-l10n="page.index.ouvrir_la_vue_projecteur">Ouvrir la vue projecteur</a>
@@ -205,7 +231,7 @@
     <ul id="chars"></ul>
     <button id="quick-open" class="primary" data-l10n="page.index.personnage_rapide">Créer un personnage</button>
     <button id="new-char" data-l10n="page.index.nouveau_personnage_fiche_vide">Nouveau personnage, fiche vide</button>
-    <button type="button" id="bring-char" hidden>Amener un de mes persos</button>
+    <button type="button" id="bring-char" hidden data-l10n="bring.title">Amener un de mes persos</button>
     <button type="button" id="open-homebrew" data-open-homebrew data-l10n="page.index.contenu_maison">Contenu maison</button>
     <p class="muted small" data-l10n="page.index.le_maitre_du_jeu_lit_ces_fiches_au_debut">Le maître du jeu lit ces fiches au début de la partie. Modifiez-les avant de commencer.</p>
   </aside>

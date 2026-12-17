@@ -2,6 +2,37 @@
 
 Newest first. Each entry is also a release on GitHub (Releases, on the right of the repository page).
 
+## 0.15.0 — 17 December 2026
+
+### A home page that starts from what you want to do
+We were lost ourselves on the old start screen: everything started from a table, and the key actions hid inside a running game.
+The new home page, the same for the game master and the players, on a phone or a computer:
+- **A game going on** is on top: « Join with Brannoc » in one tap.
+- **Continue** picks up the last session.
+- **My characters**, each with its table, its place in the world and its day, and the button that fits: « Join », « Play alone »
+  (your own table opens with the character, where it stands, in two taps), « Bring to… » another of your tables.
+- **My tables** after them, and « My settings » for this device.
+
+Inside a table, starting a game is now « Ready to play? » in three short steps (who plays, what, sound), already filled in: the
+open world's journey when the characters stand in it, the last game otherwise. Your own character is ticked for you; another
+player's character can only be taken by the table's master. Sound is never cut for you: a line says when it is also playing on
+someone else's screen.
+
+In a game, tap your portrait for « My character »: your sheet, the world map, « Go my own way », « Who is where in this world »,
+« Leave the game ». Settings are split into « This screen » (for everyone) and « The table » (its master only).
+
+Measured by the tests: playing your character alone went from 12 clicks over 6 screens to 2; starting the family evening from 6
+to 2; joining from a phone from 4 to 1; leaving the group and going on alone from 8 to 3.
+
+### Install it as an app
+The table installs on a phone or a computer (Chrome, Edge: « Install app »; Safari on iPhone: Share → « Add to Home Screen »): a
+d20 icon, full screen, straight to the home page. Nothing is cached, so you always get the latest version; with no network a small
+page says so, with a retry button.
+
+### Also
+- The README says how to play at home on the wifi, or online on your own server, whenever you like, each with your own
+  characters and one shared open world.
+
 ## 0.14.0 — 16 December 2026
 
 ### The code keeps the book outside fights too

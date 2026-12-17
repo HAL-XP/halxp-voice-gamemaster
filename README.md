@@ -26,7 +26,7 @@ in English and French. Start the server with `DND_PF2=1` to offer it when a tabl
 follows a script (recorded voices); the map, the figurines, the 3D dice, the fog, the light and the trap are the real table's.
 Install it (below) to play with the real AI game master. Also in French: **[jouer la démo en français](https://hal-xp.github.io/halxp-voice-gamemaster/play/?lang=fr)**.
 
-🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: [0.14.0](https://github.com/HAL-XP/halxp-voice-gamemaster/releases/tag/v0.14.0): rests, checks and coins kept by the code; fights that wait for every initiative and scale for a lone player; road maps and road music; Pathfinder with eight classes, levels 1 to 20, in the books' own words).
+🆕 **What's new**: see [`CHANGELOG.md`](CHANGELOG.md) (latest: [0.15.0](https://github.com/HAL-XP/halxp-voice-gamemaster/releases/tag/v0.15.0): a new home page that starts from your characters and what you want to do, two taps to play alone, « Ready to play? » in three steps, and the table installs as an app).
 
 💬 **Questions, ideas, play reports**: [Discussions](https://github.com/HAL-XP/halxp-voice-gamemaster/discussions). Bugs go in Issues.
 
@@ -160,8 +160,24 @@ The server prints two addresses: `https://localhost:8443/` on the machine, and `
 computers at home. The certificate is made on the spot (browsers only allow the microphone on HTTPS pages): the browser warns the
 first time, accept it.
 
-On the first screen: create the characters, tick who plays on this device, pick a single game or a campaign and the adventure,
-then « Start game ».
+On the first screen: make the characters, then « Ready to play? » (who plays, what, sound) and the game starts.
+
+## Play at home, or online whenever you like
+
+**At home**: one PC runs the table, phones and computers on the same wifi join it. No accounts, nothing to install on the phones.
+
+**Online, on your own server**: put the table on a small rented Linux server (Ubuntu 24.04) with its own address and a real
+certificate, and everyone plays from anywhere, at any time:
+- each player signs in (Google) and has **their own characters**, one sheet each, the same on every table;
+- several tables on one server: the family's evening table, and **a table of your own** to play your character alone, between
+  two evenings, with « Play alone » on the home page;
+- everyone shares **one open world**: what a player did alone (a village freed, a contract done) is true at the family table too,
+  and the characters come back to the group stronger;
+- the table installs as an app on the phones.
+
+`deploy/install.sh` sets the server up (Python, the voices, Caddy for the certificate, a service that keeps the table running) and
+`tools/cloud_push.sh` sends the table to it and updates it, never while a game is going on. Turn the accounts on there: see
+`AGENTS.md`. The lights of the room stay at home, through a small relay on a home PC (`tools/lights_relay.py`).
 
 ## Contributing
 

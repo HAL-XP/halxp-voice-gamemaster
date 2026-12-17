@@ -213,6 +213,7 @@ BROWSER = [
     B("bench/vfx_test.py"),
     B("bench/voice_pause_test.py"),
     B("bench/world_test.py"),
+    B("bench/pwa_test.py"),          # the table installs as an app: manifest, icons, service worker, the page for no network (Alex, 17 Dec 2026)
     B("bench/world_travel_test.py"),          # set out by touching the world map; the old place's sounds stop on the road (Alex, 14 Dec 2026)
     B("bench/levelup_classes_test.py"),          # every class × subclass from 1 to 20 through the page's level-up, the sheets checked against the rules (DND-gxd)
     B("bench/levelup_classes_test.py", env={"DND_CONTENT": "srd"}),          # the same on a free table: only the SRD's classes and subclasses (DND-gxd)
@@ -256,6 +257,12 @@ BROWSER.append(B("bench/atelier_test.py", env=GOOGLE))
 BROWSER.append(B("bench/gather_test.py", env=GOOGLE))          # « Ready? » on every screen before the narrator starts          # a character made before any table, in one's workshop
 BROWSER.append(B("bench/open_world_flow_test.py", env=GOOGLE, script="bench/open_world_flow_script.txt"))          # workshop, own table in the open world, a level, then the family table (Alex, 14 Dec 2026)
 BROWSER.append(B("bench/split_join_e2e_test.py", env=GOOGLE, script="runtime/test/split_join_script.txt"))          # split up, travel apart, join again: « Partir de mon côté », « Le reprendre », the road's days, « Se séparer » (DND-e38; the test writes the GM's replies)
+BROWSER.append(B("bench/start_defaults_test.py", env=GOOGLE, script="runtime/test/start_defaults_script.txt"))          # start screen slice 1: own character ticked, others' refused, one sound, open world by default (DND-2hot)
+BROWSER.append(B("bench/accueil_summary_test.py", env=GOOGLE, script="runtime/test/accueil_summary_script.txt"))          # start screen slice 2: GET /api/accueil, one's characters, tables, games going on, « Continuer » (DND-2hot)
+BROWSER.append(B("bench/accueil_home_test.py", env=GOOGLE, script="runtime/test/accueil_home_script.txt"))          # start screen slice 3: the new home page, joining a game in one click (DND-2hot)
+BROWSER.append(B("bench/one_click_test.py", env=GOOGLE, script="runtime/test/one_click_script.txt"))          # start screen slice 4: « Jouer seul », « Lancer la soirée », « Je suis prêt avec … », « Rejoindre » with the road said first; clicks counted (DND-2hot)
+BROWSER.append(B("bench/ready_sheet_test.py"))          # start screen slice 5: « Prêts à jouer ? » in three steps, « Quoi » as Continuer / Une aventure / Partie sauvegardée (DND-2hot)
+BROWSER.append(B("bench/my_menu_test.py", env=GOOGLE, script="runtime/test/my_menu_script.txt"))          # start screen slice 6: « Mon perso » in a game, Settings « Cet écran » / « La table », « Mes réglages » (DND-2hot)
 BROWSER.append(B("bench/lobby_rules_test.py", env={**GOOGLE, "DND_PF2": "1"}))          # the lobby: rules first, tables and characters of those rules
 BROWSER.append(B("bench/lights_relay_test.py", env={"DND_LIGHTS": "relay", "DND_LIGHTS_FILE": "runtime/test/lights_relay.json",
                                                     "DND_LIGHTS_RELAY_TOKEN": "test-relay-token-4dec"}))          # the lamps through the relay at home, a fake bulb          # one table with accounts; the test answers as Google on 8455 itself
@@ -267,6 +274,7 @@ TWO_TABLES = [
 ]
 
 EXCLUDED = {
+    "bench/start_kit.py": "helper of the start-screen tests (DND-2hot), not a test",
     # real model (subscription or API), or costs money
     "bench/aim_test.py": "real GM (model)",
     "bench/bestiary_test.py": "real GM (model)",
@@ -404,6 +412,7 @@ def start_table(port, env_extra=None, script=None, log=None):
     # the next table would play them (a YouTube bed has no file: bench/audio_test.py cannot check it).
     (ROOT / "runtime" / "test" / "musiques_perso.json").unlink(missing_ok=True)
     shutil.rmtree(ROOT / "runtime" / "test" / "musique_perso", ignore_errors=True)
+    shutil.rmtree(ROOT / "runtime" / "test" / "campaigns", ignore_errors=True)          # the games a test saved: the next table starts with none (its « Continuer » would take them up, DND-2hot)
     env = {**os.environ, "DND_EDIT": "free", "DND_PORT": str(port), "DND_CHARS": "runtime/test/characters",
            "DND_TABLES_DIR": "runtime/test/tables", "DND_VOICE_NOTES": "runtime/test/voix_avis.json",
            "DND_MUSIC_NOTES": "runtime/test/musiques_avis.json",          # the house's music is read from audio/music, as tools/test_server.sh does;

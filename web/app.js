@@ -1551,11 +1551,12 @@ function renderState() {
   const choose = started && !device.watch && characters.length && !device.mine().length;      // every player picks a character first
   $("#start-panel").hidden = PROJECTOR || (started && !choose && !seatOpen);
   $("#start-panel").classList.toggle("choosing", started);
-  $("#start-title").textContent = started ? t("start.choose_char") : t("start.who_sits");
+  $("#start-title").textContent = started ? t("start.choose_char") : t("start.ready_title");
   $("#start").hidden = started; $("#close-start").hidden = !started;
   $("#talk").hidden = !started || PROJECTOR;
   $("#end-game").hidden = !started; $("#end-top").hidden = true;          // ending the game: in Settings only (Alex, 3 Dec 2026)
   $("#leave-game").hidden = !started || PROJECTOR || !device.mine().length;          // this screen's characters leave; the game goes on for the others
+  myMenu.button();
   $("#end-top").textContent = state.campagne ? t("start.end_session") : t("start.end_game");
   $("#end-game").textContent = state.campagne ? t("start.end_session_log") : t("start.end_game");
   renderTray(); renderAsk();
@@ -1635,8 +1636,8 @@ function renderWho() {
 }
 function renderSeat() {
   $("#seat").replaceChildren(...(characters.length ? characters.map(c => {
-    const here = device.seat.includes(c.id), taken = !here && device.taken.includes(c.nom);
-    const box = el("input", { type: "checkbox", checked: here, disabled: taken });
+    const here = device.seat.includes(c.id), taken = !here && device.taken.includes(c.nom), theirs = !here && notMine(c);
+    const box = el("input", { type: "checkbox", checked: here, disabled: taken || theirs });
     box.onchange = () => {
       device.seat = box.checked ? [...device.seat, c.id].slice(-3) : device.seat.filter(i => i !== c.id);      // two players may share a screen
       if (box.checked) device.watch = false;
@@ -1651,11 +1652,11 @@ function renderSeat() {
       device.taken = device.taken.filter(n => n !== c.nom);
       device.save([c.nom]); renderWho(); renderSeat(); adventureCards(); if (state.carte) board.tokens();
     };
-    return el("label", { className: "check seat-row" + (taken ? " taken" : "") }, box, face,
+    return el("label", { className: "check seat-row" + (taken || theirs ? " taken" : "") }, box, face,
       el("span", { className: "seat-who" }, el("strong", { textContent: c.nom }),
         el("small", { textContent: what || t("sheet.incomplete") }),
         el("small", { className: "muted", textContent: taken ? t("sheet.already_taken") : c.joueur ? t("sheet.played_by", {player: c.joueur}) : "" }),
-        ...(taken ? [here_now] : [])));
+        ...(taken && !theirs ? [here_now] : [])));
   }) : [el("span", { className: "muted small", textContent: t("sheet.none_yet") })]));
   for (const id of ["sound-on", "sound-on-2"]) $("#" + id).checked = device.sound;
   $("#close-start").textContent = device.mine().length ? t("start.return_game") : t("start.watch_only");
@@ -3334,9 +3335,8 @@ function connect() {
     else if (m.type === "aim") { if (board.aiming) { board.aiming.cells = m.cells; board.light(); } }
     else if (m.type === "presence") {
       device.taken = m.taken || []; renderSeat(); adventureCards();
-      const msg = m.sound === 1 ? "" : m.sound === 0
-        ? t("settings.no_sound_device")
-        : t("settings.multiple_sound_devices", {count: m.sound});
+      soundOthers(m);
+      const msg = m.sound === 0 ? t("settings.no_sound_device") : "";          // several: the line under the switch names them (DND-2hot)
       for (const id of ["sound-warn", "sound-warn-2"]) { $("#" + id).textContent = msg; $("#" + id).hidden = !msg; }
     }
     else if (m.type === "history") {           // on arrival or after a reload: what was said so far, without replaying the sound
@@ -4068,6 +4068,76 @@ async function loadOptions() {
 const NL = String.fromCharCode(10);
 // ---- campaigns: the same table and characters from one evening to the next ----
 let campaigns = [];
+/* « Quoi » (DND-2hot, slice 5): Continuer (the last campaign played here, else the journey in the open world when the characters stand
+   in it), Une aventure (the catalogue, « garder un journal » ticked by default: a campaign, decision 10), Partie sauvegardée (the
+   saved games). The choice drives the hidden selects the start sends, as before. */
+const what = { mode: "", world: false };
+function continueOption() {
+  const c = campaigns.find(x => x.seances.length);          // most recently played first (the server's order)
+  if (c) return { kind: "campaign", c };
+  return what.world && [...$("#adventure").options].some(o => o.value === "monde-ouvert") ? { kind: "world" } : null;
+}
+function whatChoose(mode) {
+  what.mode = mode;
+  const opt = continueOption();
+  if (mode === "continue" && opt?.kind === "campaign") $("#campaign").value = opt.c.id;
+  else if (mode === "continue" && opt?.kind === "world") { $("#campaign").value = ""; $("#adventure").value = "monde-ouvert"; }
+  else if (mode === "adventure") $("#campaign").value = $("#keep-journal").checked ? "+" : "";
+  else if (mode === "saved" && !campaigns.some(c => c.id === $("#campaign").value)) $("#campaign").value = campaigns[0]?.id || "";
+  adventureCards.picked = true;
+  renderCampaign();
+}
+function whatRender() {
+  const box = $("#what");
+  if (!box) return;
+  const opt = continueOption(), saved = campaigns.length;
+  if (!what.mode) what.mode = $("#campaign").value && $("#campaign").value !== "+" ? (opt?.kind === "campaign" && opt.c.id === $("#campaign").value ? "continue" : "saved")
+    : $("#campaign").value === "+" ? "adventure" : opt?.kind === "world" && $("#adventure").value === "monde-ouvert" ? "continue" : "adventure";
+  if (what.mode === "continue" && !opt) what.mode = "adventure";
+  if (what.mode === "saved" && !saved) what.mode = "adventure";
+  const card = (mode, title, sub) => {
+    const b = el("button", { type: "button", className: "what-opt", role: "radio" }, el("b", { textContent: title }), el("small", { textContent: sub }));
+    b.dataset.what = mode; b.setAttribute("aria-checked", String(what.mode === mode));
+    b.onclick = () => whatChoose(mode);
+    return b;
+  };
+  const last = opt?.kind === "campaign" ? opt.c.seances[opt.c.seances.length - 1] : null;
+  box.replaceChildren(...[
+    opt?.kind === "campaign" ? card("continue", t("ready.continue_campaign", { name: opt.c.nom }), t("ready.continue_campaign_sub", { n: opt.c.seances.length + 1, where: last?.ou_on_en_est || "" })) : null,
+    opt?.kind === "world" ? card("continue", t("ready.continue_world"), t("ready.continue_world_sub")) : null,
+    card("adventure", t("ready.adventure"), t("ready.adventure_sub")),
+    saved ? card("saved", t("ready.saved"), tn("ready.saved_sub", saved)) : null].filter(Boolean));
+  const panel = $("#start-panel");
+  for (const m of ["continue", "adventure", "saved"]) panel.classList.toggle("what-" + m, what.mode === m);
+  $("#journal-box").hidden = what.mode !== "adventure";
+}
+/* « Quoi » by default (DND-2hot, decision 10): on a table whose characters already stand somewhere in its world (the open world was
+   played here, or one of them went their own way to this table), the open world; never over a choice made on this screen. */
+async function defaultAdventure() {
+  const asked = intent.get("lancer"), camp = intent.get("continuer");
+  if (camp && campaigns.some(c => c.id === camp)) {          // « Continuer » / « Lancer la soirée » from the home screen: that campaign, ready to start
+    dropIntent("continuer");
+    $("#campaign").value = camp; adventureCards.picked = true; what.mode = campaigns.find(c => c.seances.length)?.id === camp ? "continue" : "saved"; renderCampaign(); $("#start").focus();
+    return;
+  }
+  if (asked && [...$("#adventure").options].some(o => o.value === asked)) {          // « Jouer seul »: the open world, ready to start
+    dropIntent("lancer");
+    what.world = true; what.mode = asked === "monde-ouvert" ? "continue" : "adventure";
+    $("#campaign").value = ""; $("#adventure").value = asked; adventureCards.picked = true; renderCampaign(); $("#start").focus();
+    return;
+  }
+  const got = await fetch("/api/monde/persos").then(r => r.ok ? r.json() : null).catch(() => null);
+  if (!got || adventureCards.picked || $("#campaign").value) return;
+  what.world = (got.persos || []).some(c => c.ici && c.lieu);
+  const opt = continueOption();
+  if (opt && !$("#campaign").value) { whatChoose("continue"); return; }          // the last campaign played here, or the journey
+  if (!opt && !$("#campaign").value && $("#keep-journal").checked) { whatChoose("adventure"); return; }          // an adventure keeps its journal by default
+  whatRender();
+  if (!what.world) return;
+  if (![...$("#adventure").options].some(o => o.value === "monde-ouvert")) return;
+  $("#adventure").value = "monde-ouvert";
+  adventureCards(); nameCampaign();
+}
 async function loadCampaigns() {
   try { const r = await fetch("/api/campaigns"); campaigns = r.ok ? (await r.json()).filter(forRules) : []; } catch { campaigns = []; }
   const sel = $("#campaign"), keep = sel.value;
@@ -4141,7 +4211,7 @@ function adventureCards() {
   const band = LEVEL_BANDS[ADV_FILTER.lvl], fits = f => !band || !Array.isArray(f.niveaux) || (f.niveaux[0] <= band[1] && f.niveaux[1] >= band[0]);
   const levelsOf = f => !Array.isArray(f.niveaux) ? "" : f.niveaux[0] === f.niveaux[1] ? t("campaign.level_n", {level: f.niveaux[0]}) : t("campaign.levels_range", {lo: f.niveaux[0], hi: f.niveaux[1]});
   const picture = f => f.image ? [Object.assign(el("img", { src: ART + f.image, alt: "", loading: "lazy" }), { style: f.cadrage ? `object-position: ${f.cadrage}` : "" })] : [];
-  const pick = v => { sel.value = v; adventureCards(); nameCampaign(); };
+  const pick = v => { sel.value = v; adventureCards.picked = true; adventureCards(); nameCampaign(); };
   // who among the characters at the table has already played it (the sheets' "deja_joue", written by the table at the end of a game)
   const atTable = characters.filter(c => device.seat.includes(c.id) || device.taken.includes(c.nom));
   const doneBy = id => atTable.filter(c => (c.deja_joue || []).some(x => x.id === id)).map(c => rn(c.nom));
@@ -4228,7 +4298,8 @@ function renderCampaign() {
     : c.a_rattraper ? t("campaign.journal_at_startup")
     : c.seances.length ? t("campaign.session_n", {n: c.seances.length + 1, status: c.seances[c.seances.length - 1].ou_on_en_est || ""}) : t("campaign.first_session");
   if (next.length) $("#campaign-note").textContent += t("campaign.next_chapter_hint", {chapters: next.map(a => a.title).join(", ")});
-  $("#start").textContent = c && c.seances.length ? t("campaign.resume") : t("campaign.start_game");
+  $("#start").textContent = c && c.seances.length ? t("campaign.resume") : t("campaign.launch");
+  whatRender();
   $("#journal").hidden = !(c && c.seances.length);
   $("#journal-body").replaceChildren(...(c ? [...c.seances].reverse().map((s, i) => el("article", {},
     el("h3", { textContent: t("campaign.session_heading", {n: c.seances.length - i, date: new Date(s.date.replace(" ", "T")).toLocaleDateString(L10N.lang === "en" ? "en-GB" : "fr-FR", { day: "numeric", month: "long", year: "numeric" }), title: s.titre ? t("campaign.session_title_suffix", {title: s.titre}) : ""}) }),
@@ -5548,14 +5619,128 @@ const putSheet = (id, body, base = sheetBase[id]) => fetch("/api/characters/" + 
 /* Characters shared by account (Alex, 4 Dec 2026): on a server with accounts a character belongs to its player's account; brought
    to another of its tables it is the same sheet there, kept the same. The table's master says whose character it is. */
 const accountsUI = { me: null, members: [] };
+/* Who else plays the sound right now (Alex, 17 Dec 2026: « montrer que quelqu'un d'autre a déjà le son activé »): next to the switch,
+   « Le son joue aussi sur l'écran de Mathis »; each player decides. */
+function soundOthers(m) {
+  soundOthers.last = m = m || soundOthers.last || {};
+  const list = m.sound_others || [], one = list[0], also = device.sound ? "also_" : "";
+  const msg = !list.length ? "" : list.length > 1
+    ? tn(`sound.${also}on_many`, list.length, { who: list.map(o => o.nom || (o.ecran ? t("sound.shared_screen") : t("sound.another_screen"))).join(", ") })
+    : one.ecran ? t(`sound.${also}on_shared`) : one.nom ? t(`sound.${also}on_one`, { who: one.nom }) : t(`sound.${also}on_other`);
+  for (const id of ["sound-others", "sound-others-2"]) { const e = $("#" + id); if (e) { e.textContent = msg; e.hidden = !msg; } }
+}
 async function accountsSetup() {
   try { accountsUI.me = await (await fetch("/api/me")).json(); } catch { return; }
+  settingsParts();
   if (!accountsUI.me?.comptes || !accountsUI.me.compte || !accountsUI.me.role) return;
+  autoSeat();
   $("#bring-char").hidden = !["maitre", "joueur", "super_admin"].includes(accountsUI.me.role);
   if (["maitre", "super_admin"].includes(accountsUI.me.role)) {
     try { const r = await fetch("/api/membres"); accountsUI.members = r.ok ? await r.json() : []; } catch { accountsUI.members = []; }
   }
   ownerShow(current);
+}
+/* A signed-in screen plays its own character without ticking it (DND-2hot, decision 4): once per page, when it plays nothing here yet
+   and has exactly one character of its account at this table that no other screen holds. */
+function autoSeat() {
+  const me = accountsUI.me;
+  if (seatAsked()) return;
+  if (autoSeat.done || PROJECTOR || !me?.compte?.id || !["maitre", "joueur", "super_admin"].includes(me.role) || device.watch || device.mine().length) return;
+  const own = characters.filter(c => c.compte === me.compte.id && !device.taken.includes(c.nom));
+  if (!characters.length) return;          // the sheets are not there yet: tried again when they come
+  autoSeat.done = true;
+  if (own.length !== 1) return;
+  device.seat = [...device.seat.filter(id => !characters.some(c => c.id === id)), own[0].id].slice(-3);
+  device.save(); renderWho(); renderSeat(); adventureCards(); if (state.carte) board.tokens();
+}
+/* The home screen's links (DND-2hot): ?avec=<id> plays that character on this screen (« Rejoindre avec Numégonov »), ?fiche=<id> opens
+   its sheet, ?nouveau=1 the quick character dialog. Each is done once, then taken out of the address. */
+const intent = new URLSearchParams(location.search);
+function dropIntent(key) {
+  intent.delete(key);
+  const q = intent.toString();
+  history.replaceState(null, "", location.pathname + (q ? "?" + q : "") + location.hash);
+}
+function seatAsked() {
+  const id = intent.get("avec"), me = accountsUI.me;
+  if (!id || !characters.length || !me?.role) return false;
+  const c = characters.find(x => x.id === id);
+  dropIntent("avec");
+  autoSeat.done = true;
+  if (!c || notMine(c) || PROJECTOR) return false;
+  device.seat = [...device.seat.filter(i => !characters.some(x => x.id === i)), c.id].slice(-3); device.watch = false;
+  device.save(); renderWho(); renderSeat(); adventureCards(); if (state.carte) board.tokens();
+  return true;
+}
+function sheetAsked() {
+  const id = intent.get("fiche");
+  if (intent.get("nouveau")) {          // once the page's buttons are wired (init), the guided creation opens
+    if (!$("#quick-open").onclick) return;
+    dropIntent("nouveau"); $("#view-sheets").hidden = false; $("#quick-open").click(); return;
+  }
+  if (!id || !characters.length) return;
+  dropIntent("fiche");
+  const i = characters.findIndex(c => c.id === id);
+  $("#view-sheets").hidden = false;
+  if (i >= 0) $$("#chars button")[i]?.click();
+}
+/* « Mon perso » (DND-2hot, decision 12): in a game, one's portrait at the top left opens what one does with one's character, said plainly:
+   the sheet, the world map, « Partir de mon côté » (with why not, in a fight), who is where in this world, leaving the game, this
+   screen's settings; the master also « Se séparer » and ending the session. The world map keeps its own buttons. */
+const myMenu = {
+  master() { const me = accountsUI.me; return !me?.comptes || ["maitre", "super_admin"].includes(me.role); },
+  button() {
+    const b = $("#my-char"), mine = device.mine(), on = !!state.started && !PROJECTOR && mine.length > 0;
+    b.hidden = !on;
+    if (!on) return;
+    b.querySelector("img").src = ART + (mine[0].portrait || "tok_inconnu.jpg");
+    b.querySelector("span").textContent = mine.map(c => c.nom).join(", ");
+  },
+  open() {
+    const d = $("#my-menu"), mine = device.mine(), c = mine[0];
+    if (!c) return;
+    const fight = !!state.combat, world = !!state.monde;
+    $("#my-menu-face").src = ART + (c.portrait || "tok_inconnu.jpg");
+    $("#my-menu-name").textContent = mine.map(x => x.nom).join(", ");
+    $("#my-menu-sub").textContent = [rn(c.classe), c.niveau && t("sheet.level_label", { level: c.niveau }), state.monde?.groupe?.nom, state.jour != null && world ? t("mymenu.day", { day: Math.floor(state.jour) }) : ""].filter(Boolean).join(" · ");
+    const row = (id, title, sub, act, disabled) => {
+      const b = el("button", { type: "button", className: "my-row", id, disabled: !!disabled }, el("b", { textContent: title }), el("small", { textContent: sub }));
+      b.onclick = () => { act(); };
+      return b;
+    };
+    const close = () => d.close();
+    const rows = [
+      row("my-sheet", t("mymenu.sheet"), t("mymenu.sheet_sub"), () => { close(); $("#view-sheets").hidden = false; const i = characters.findIndex(x => x.id === c.id); if (i >= 0) $$("#chars button")[i]?.click(); }),
+      world && row("my-world", t("mymenu.world"), t("mymenu.world_sub"), () => { close(); world && window.world?.open(); }),
+      world && row("my-part", t("mymenu.part", { name: c.nom }), fight ? t("world.not_in_fight") : t("mymenu.part_sub", { name: c.nom }), () => this.partWays(c), fight),
+      world && row("my-where", t("mymenu.where"), t("mymenu.where_sub"), () => { const box = $("#my-menu-world"); box.hidden = false; window.world?.roster(box); }),
+      row("my-leave", t("mymenu.leave"), t("mymenu.leave_sub", { name: c.nom }), () => { close(); $("#leave-game").click(); }),
+      row("my-settings", t("mymenu.settings"), t("mymenu.settings_sub"), () => { close(); $("#open-settings").click(); }),
+      this.master() && world && row("my-splitup", t("world.split_up"), t("mymenu.splitup_sub"), () => { close(); window.world?.open(); setTimeout(() => $("#world-splitup")?.click(), 300); }),
+      this.master() && row("my-end", $("#end-game").textContent, t("mymenu.end_sub"), () => { close(); $("#end-game").click(); }),
+    ].filter(Boolean);
+    $("#my-menu-rows").replaceChildren(...rows);
+    $("#my-menu-world").hidden = true;
+    d.showModal();
+  },
+};
+/* « Partir de mon côté » from the menu: the character leaves here, and its own table opens with it played and the journey chosen:
+   one more tap, « Lancer » (3 in all, the study's count). A character without an account (the home wifi) is only sent away. */
+myMenu.partWays = async function (c) {
+  const r = await fetch("/api/monde/partir", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: c.id }) });
+  const body = await r.json().catch(() => ({}));
+  $("#my-menu").close();
+  if (!r.ok) return window.world?.notice({ type: "erreur", text: body.detail?.text || body.detail || t("world.failed") });
+  window.world?.untick([c.nom]);
+  if (body.url) location.assign(`${body.url}?avec=${encodeURIComponent(c.id)}&lancer=monde-ouvert`);
+  else window.world?.notice({ type: "parti", nom: c.nom, table: null });
+};
+/* Settings: the table's part (the GM's model, the world, the players' dice, the code's refereeing) for its master only (decision 11). */
+function settingsParts() { $("#table-settings").hidden = !myMenu.master(); }
+/* Another account's character: only the table's master gives it to a screen (the server refuses it too). */
+function notMine(c) {
+  const me = accountsUI.me;
+  return !!(me?.compte?.id && c.compte && c.compte !== me.compte.id && !["maitre", "super_admin"].includes(me.role));
 }
 function ownerShow(c) {
   const row = $("#owner-row"), sel = $("#sheet-owner");
@@ -5569,21 +5754,21 @@ async function bringCharacter() {
   const mine = await (await fetch("/api/mes-persos")).json().catch(() => []);
   const d = document.getElementById("bring-dialog") || document.body.appendChild(el("dialog", { id: "bring-dialog", className: "bring-dialog" }));
   const list = (Array.isArray(mine) ? mine : []).filter(forRules);
-  const close = el("button", { type: "button", textContent: "Fermer" });
+  const close = el("button", { type: "button", textContent: t("world.close") });
   close.onclick = () => d.close();
-  d.replaceChildren(el("h3", { textContent: "Amener un de mes persos" }),
-    list.length ? el("p", { className: "small", textContent: "Le même personnage sur les deux tables : ce qu'il vit sur l'une se retrouve sur l'autre." })
-                : el("p", { className: "muted", textContent: "Aucun de vos personnages n'est sur une autre de vos tables." }),
+  d.replaceChildren(el("h3", { textContent: t("bring.title") }),
+    list.length ? el("p", { className: "small", textContent: t("bring.same") })
+                : el("p", { className: "muted", textContent: t("bring.none") }),
     ...list.map(c => {
-      const b = el("button", { type: "button", className: "bring-pick" }, el("b", { textContent: c.nom }), el("small", { textContent: ` ${c.classe || ""} niveau ${c.niveau || 1}, de « ${c.table_nom} »` }));
+      const b = el("button", { type: "button", className: "bring-pick" }, el("b", { textContent: c.nom }), el("small", { textContent: t("bring.line", {classe: c.classe || "", niveau: c.niveau || 1, table: c.table_nom}) }));
       b.onclick = async () => {
         const r = await fetch("/api/characters/amener", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ table: c.table, id: c.id }) });
         const body = await r.json().catch(() => ({}));
         if (r.ok && body.ecart) {          // it keeps its level (Alex, 14 Dec 2026): say how far above the table it is, then close
-          b.querySelector("small").textContent = ` arrivé, niveau ${body.ecart.niveau} : ${body.ecart.de_plus} niveaux au-dessus des autres (niveau ${body.ecart.table}). Le MJ compte chacun à son niveau pour tailler les combats.`;
+          b.querySelector("small").textContent = t("bring.arrived", {niveau: body.ecart.niveau, plus: body.ecart.de_plus, table: body.ecart.table});
           b.disabled = true; await loadCharacters(); return;
         }
-        if (r.ok) { d.close(); await loadCharacters(); } else b.querySelector("small").textContent = " " + (body.detail || "impossible");
+        if (r.ok) { d.close(); await loadCharacters(); } else b.querySelector("small").textContent = " " + (body.detail || t("bring.failed"));
       };
       return b;
     }), close);
@@ -5593,6 +5778,7 @@ async function loadCharacters() {
   characters = (await (await fetch("/api/characters")).json()).filter(forRules).map(withSubclassSpells);
   for (const c of characters) if (c.id) sheetBase[c.id] = ownedPart(c);
   renderCharList(); renderWho(); renderState(); hello();
+  autoSeat(); sheetAsked();
 }
 /* The spells a subclass always has prepared (Fiend Patron, Life Domain, oaths...) are written only in the text of its feature, as the
    book lists them: "toujours préparés : Mains brûlantes, Injonction... ; au niveau 5 Boule de feu...". They are added here to the
@@ -5796,8 +5982,16 @@ const spend = {
 };
 /* « Ready? » (Alex, 13 Dec 2026): a game asked for on one screen waits for every player's screen; each one's own characters are already
    ticked online, and the narrator starts when all who play are ready, or when the one who asked starts without waiting. */
+/* ?pret=1 (the home screen's « Je suis prêt avec … »): this screen says it is ready as soon as « Ready? » shows, once. */
+function readyAsked(m) {
+  if (!intent.get("pret") || m.done || m.cancel || !device.mine().length) return;
+  const mine = (m.roster || []).find(r => r.id === screenId);
+  dropIntent("pret");
+  if (!mine?.pret) send({ type: "ready", on: true });
+}
 const gather = {
   show(m) {
+    readyAsked(m);          // the home screen's « Je suis prêt avec … » (DND-2hot)
     let box = $("#gather");
     if (m.done || m.cancel) { if (box) box.remove(); $("#start").disabled = false; return; }
     if (!box) { box = el("section", { id: "gather", role: "dialog" }); box.setAttribute("aria-live", "polite"); document.body.append(box); }
@@ -5849,6 +6043,7 @@ async function init() {
   fillAdventures();
   await loadCharacters();
   await loadCampaigns();
+  defaultAdventure();
   connect();
 
   $("#open-history").onclick = () => openOnly("history");
@@ -5867,6 +6062,7 @@ async function init() {
     $("#start").disabled = true;
   };
   $("#campaign").onchange = renderCampaign;
+  $("#keep-journal").onchange = () => { if (what.mode === "adventure") { $("#campaign").value = $("#keep-journal").checked ? "+" : ""; renderCampaign(); } };
   $("#text-form").onsubmit = e => { e.preventDefault(); audio.unlock(); say($("#text").value); $("#text").value = ""; };
   $("#hush").onclick = () => audio.hush();
   $("#subclass-pick").onclick = () => openSubclassPick();
@@ -5902,9 +6098,11 @@ async function init() {
   for (const id of ["sound-on", "sound-on-2"]) $("#" + id).onchange = e => {
     device.sound = e.target.checked;
     if (device.sound) { audio.unlock(); audio.resume(); } else { audio.hush(); audio.stopBeds(); audio.notice(); }
-    device.save(); renderSeat();
+    device.save(); renderSeat(); soundOthers();
   };
   $("#change-seat").onclick = () => { $("#settings").hidden = true; seatOpen = true; renderState(); };
+  $("#my-char").onclick = () => myMenu.open();
+  $("#my-menu-close").onclick = () => $("#my-menu").close();
   $("#leave-game").onclick = () => {
     const names = device.mine().map(c => c.nom);
     if (!names.length || !confirm(t("game.leave_confirm", {names: names.join(", ")}))) return;
@@ -5994,6 +6192,7 @@ async function init() {
   });
   $("#calc-apply").onclick = applyCalc;
   $("#quick-open").onclick = () => rulesOf(device) === "pf2" && window.pf2 ? pf2.create() : window.dndCreate ? dndCreate.open() : openQuick();          // both rules: a guided creation (D&D: DND-4tu)
+  sheetAsked();          // the home screen's « + Nouveau perso » or « Fiche » (DND-2hot)
   $("#look-close").onclick = () => $("#look").close();
   $("#look").onclick = e => { if (e.target === $("#look")) $("#look").close(); };
   for (const b of $$("#sheet-tabs button")) b.onclick = () => showTab(b.dataset.tab);
