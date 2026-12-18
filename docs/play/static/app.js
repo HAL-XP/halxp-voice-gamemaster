@@ -1977,7 +1977,7 @@ function rollDamage(c, attack, plain) {            // "1d8+3 tranchant", "2d6 + 
     for (const r of extra) note += L10N.proto("proto.rider_note", {feature: L10N.pn(r.nom), dice: r.des});
     if (rage) note += L10N.proto("proto.rage_note", {bonus: signed(rage)});
     if (styled) for (const [name, n] of style.notes) note += L10N.proto("proto.style_note", {style: L10N.pn(name), bonus: signed(n)});
-    return { roll: { qui: c.nom, jet, de: [...dice, ...extra.flatMap(r => diceIn(r.des))].map(m => m[1] * twice + "d" + m[2]).join("+"), resultat: sum, bonus: plus, total: sum + plus },
+    return { roll: { qui: c.nom, jet, de: [...dice, ...extra.flatMap(r => diceIn(r.des))].map(m => m[1] * twice + "d" + m[2]).join("+"), resultat: sum, bonus: plus, total: sum + plus, des: used },          // des: each die, for rules that judge them one by one
       text: L10N.proto("proto.damage_result", {head: plain ? L10N.pn(attack.nom) : L10N.proto("proto.damage_of", {weapon: L10N.pn(attack.nom), target: on}), crit: crit ? L10N.proto("proto.crit_doubled") : "", dice: used.join(L10N.proto("proto.and")), note, flat: plus ? `, ${signed(plus)}` : "", total: sum + plus, kind: kind ? " " + L10N.pn(kind) : ""}) };
   });
 }
@@ -2734,10 +2734,14 @@ const climbs = {
   },
   can(c) { return !!c && !PROJECTOR && !!state.started && !(state.combat && offTurn(c)); },
   go(name, x) { closeThingMenu(); basicsOpen = false; audio.unlock(); send({ type: "climb", nom: name, lien: x.l.i, case: x.cell }); },
+  /* The second click of a double click, or a tap again on the same spot, right after the menu opened under the finger, is not a choice
+     to leave the place (live game, 18 Dec 2026: a character went out through the great doors when its player only meant to pick it). */
+  opened: null,
+  hasty(ev) { const o = this.opened; return !!o && !!ev && performance.now() - o.t < 700 && Math.hypot(ev.clientX - o.x, ev.clientY - o.y) < 24; },
   buttons(name, only) {      // one button per way, for a menu
     return this.of(name).filter(x => !only || only(x)).map(x => {
       const b = el("button", { type: "button", role: "menuitem", className: "climb-go" }, el("b", { textContent: this.title(x.l) }), el("small", { textContent: this.detail(x.l) }));
-      b.onclick = () => this.go(name, x);
+      b.onclick = ev => { if (!this.hasty(ev)) this.go(name, x); };
       return b;
     });
   },
@@ -2766,9 +2770,7 @@ const climbs = {
     const menu = el("div", { id: "thing-menu", role: "menu", className: "climb-menu" }, el("b", { textContent: name }),
       ...this.buttons(name, x => x.cell.join(",") === cell.join(",")));
     document.body.append(menu);
-    const r = menu.getBoundingClientRect();
-    menu.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, px + 10)) + "px";
-    menu.style.top = Math.max(8, Math.min(innerHeight - r.height - 8, py + 10)) + "px";
+    placeMenu(menu, px, py);
     setTimeout(() => addEventListener("pointerdown", function away(ev) { if (!menu.contains(ev.target)) { closeThingMenu(); removeEventListener("pointerdown", away); } }), 0);
   },
 };
@@ -3151,6 +3153,7 @@ function renderSheet() {
     return;
   }
   if (c.systeme === "pf2" && window.pf2) return void pf2.sheet(card, c);          // a Pathfinder character: its own sheet (web/pf2.js)
+  if (sysUI(c)) return void sysUI(c).sheet(card, c);          // a light system of the family's: its own sheet (its screen module, /api/systems "script")
   const hp = hpAll[c.nom] || { pv: c.pv_max, max: c.pv_max }, pct = Math.max(0, Math.min(100, 100 * hp.pv / (hp.max || 1)));
   const m = c.modificateurs || {}, pb = c.maitrise || 2;
   const panes = panesFor(c), pane = panes.some(x => x[0] === sheetPane[c.nom]) ? sheetPane[c.nom] : "combat", lvl = spellLevel[c.nom] ?? "";
@@ -3454,10 +3457,17 @@ function thingMenu(name, x, y) {
     // the ladder (a drainpipe...) is a way to another map: the chosen character, within reach, takes it from here
     ...(can && climbs.can(device.mine().find(c => c.nom === who)) ? climbs.buttons(who, x => x.l.moyen !== "saut" && x.l.cases.some(q => q[0] >= o.x && q[0] < o.x + o.w && q[1] >= o.y && q[1] < o.y + o.h)) : []));
   document.body.append(menu);
+  placeMenu(menu, x, y);
+  setTimeout(() => addEventListener("pointerdown", function away(ev) { if (!menu.contains(ev.target)) { closeThingMenu(); removeEventListener("pointerdown", away); } }), 0);
+}
+/* A menu opened by a tap on the map: beside the finger, never under it (below it, else above it), so that a second tap on the same spot
+   chooses nothing; its ways out ignore such a tap anyway (climbs.hasty). */
+function placeMenu(menu, x, y) {
   const r = menu.getBoundingClientRect();
   menu.style.left = Math.max(8, Math.min(innerWidth - r.width - 8, x + 10)) + "px";
-  menu.style.top = Math.max(8, Math.min(innerHeight - r.height - 8, y + 10)) + "px";
-  setTimeout(() => addEventListener("pointerdown", function away(ev) { if (!menu.contains(ev.target)) { closeThingMenu(); removeEventListener("pointerdown", away); } }), 0);
+  const below = y + 10, above = y - 10 - r.height;
+  menu.style.top = (below + r.height <= innerHeight - 8 ? below : above >= 8 ? above : Math.max(8, innerHeight - r.height - 8)) + "px";
+  climbs.opened = { t: performance.now(), x, y };
 }
 addEventListener("keydown", e => { if (e.key === "Escape") closeThingMenu(); });
 /* A gesture on a thing is made standing next to it (Alex, 3 Dec 2026: "depuis l'entrée j'ai cliqué pour renverser la table, tout le récit
@@ -3573,7 +3583,7 @@ function micStop() {
   $(".mic-label").textContent = t("voice.hold_to_speak");
   if (mic.rec?.state === "recording") mic.rec.stop();
 }
-const MIC_QUIET = 0.06;                    // under this peak the microphone caught next to nothing
+const MIC_QUIET = 0.15;                    // under this peak the microphone caught next to nothing (18 Dec 2026: three silent takes peaked at 0.04-0.11, a voice reaches 0.5-1)
 async function micHeard(blob) {            // the words of a recording, or "" when nothing was understood
   const form = new FormData();
   form.append("audio", blob, "voix.webm");
@@ -3585,6 +3595,7 @@ async function micSend() {
   const blob = new Blob(mic.chunks, { type: mic.rec.mimeType });
   if ($("#settings").hidden) micClose();          // the sentence is recorded: the microphone is free again (the settings' meter keeps it while open)
   if (blob.size < 2000) { $("#mic-status").textContent = t("voice.too_short"); return; }
+  if (mic.peak < MIC_QUIET) { $("#mic-status").textContent = t("voice.mic_quiet"); return; }          // silence is not sent: the player is told at once
   $("#mic-status").textContent = t("voice.transcribing");
   try {
     const text = await micHeard(blob);
@@ -5569,6 +5580,11 @@ function readSheet() {
    "systeme" is D&D. While D&D is the only one playable the choice is made alone and only a line says it (?regles=choisir shows it). */
 let systems = [], allAdventures = [];
 const rulesOf = x => (x && x.systeme) || "dnd5";
+const sysUI = x => window.SYSTEM_UI?.[rulesOf(x)];          // the screen module of a light system (sheet, creation, view), loaded from /api/systems
+async function systemScripts() {          // a system that brings its own screen module: loaded once, before the characters are drawn
+  for (const x of systems) if (x.script && !document.querySelector(`script[data-system="${x.id}"]`))
+    await new Promise(done => { const e = document.createElement("script"); e.src = x.script; e.dataset.system = x.id; e.onload = e.onerror = done; document.head.append(e); });
+}
 const forRules = x => rulesOf(x) === (device.systeme || "dnd5");
 function fillAdventures() {
   const sel = $("#adventure"), keep = sel.value;
@@ -5577,9 +5593,10 @@ function fillAdventures() {
   if ([...sel.options].some(o => o.value === keep)) sel.value = keep;
 }
 function rulesStep(ask = new URLSearchParams(location.search).get("regles") === "choisir") {
-  const playable = systems.filter(x => x.jouable);
+  const playable = systems.filter(x => x.jouable), usual = playable.filter(x => !x.prive);          // a light system of the family's is never picked alone: the screen chooses it
   if (!playable.some(x => x.id === device.systeme)) {
     if (playable.length === 1 && !ask) { device.systeme = playable[0].id; }
+    else if (usual.length === 1 && !ask) { device.systeme = usual[0].id; }
     else { device.systeme = ""; ask = true; }
   }
   const now = systems.find(x => x.id === device.systeme);
@@ -5613,7 +5630,8 @@ function renderCharList() {
     const b = el("button", { type: "button", className: current?.id === c.id ? "on" : "" },
       el("img", { src: ART + (c.portrait || "tok_inconnu.jpg"), alt: "" }),
       el("strong", { textContent: c.nom }), el("small", { textContent: [rn(c.classe), c.niveau && t("sheet.level_label", {level: c.niveau}), c.joueur].filter(Boolean).join(", ") }));
-    b.onclick = () => c.systeme === "pf2" && window.pf2 ? pf2.view(c, () => { $("#sheet-form").hidden = true; $("#sheet-empty").hidden = false; }) : fillSheet(c);
+    b.onclick = () => c.systeme === "pf2" && window.pf2 ? pf2.view(c, () => { $("#sheet-form").hidden = true; $("#sheet-empty").hidden = false; })
+      : sysUI(c) ? sysUI(c).view(c, () => { $("#sheet-form").hidden = true; $("#sheet-empty").hidden = false; }) : fillSheet(c);
     return el("li", {}, b);
   }));
 }
@@ -6046,6 +6064,7 @@ async function init() {
   audio.resume();
   systems = await fetch("/api/systems").then(r => r.ok ? r.json() : []).catch(() => []);
   if (!Array.isArray(systems) || !systems.some(x => x.jouable)) systems = [{ id: "dnd5", nom: "Donjons et Dragons, 5e édition (2024)", court: "D&D 2024", jouable: true }];          // a server older than the rules choice: D&D
+  await systemScripts();
   rulesStep();
   allAdventures = await (await fetch("/api/adventures")).json();
   fillAdventures();
@@ -6078,7 +6097,8 @@ async function init() {
   $("#historique-pick").onclick = () => openOriginPick("historique");
   /* With figurines on, the whole figure answers a press, not only its base; where two overlap, the one in front (web/figs.js pick). */
   for (const type of ["pointerdown", "click", "contextmenu"]) $("#board").addEventListener(type, ev => {
-    if (!window.figs?.on || PROJECTOR || ev.target.closest("button:not(.token), input, select, a, label, #plan")) return;
+    // a thing lying under a figure (the great doors under a character, live game 18 Dec 2026) does not take the press from the figure in front of it
+    if (!window.figs?.on || PROJECTOR || ev.target.closest("button:not(.token):not(.thing), input, select, a, label, #plan")) return;
     const was = board.figPress, near = was && type !== "pointerdown" && Math.hypot(ev.clientX - was.x, ev.clientY - was.y) < 10 && performance.now() - was.t < 1500;
     const name = near ? was.name : window.figs.pick(ev.clientX, ev.clientY), el = name && board.els.get(name);          // the click goes to the figure that was pressed (a press may stir the figures)
     if (type === "pointerdown") board.figPress = name ? { name, x: ev.clientX, y: ev.clientY, t: performance.now() } : null;
@@ -6175,7 +6195,7 @@ async function init() {
     const r = await fetch(`/api/characters/${encodeURIComponent(current.id)}/joueur`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ compte: +e.target.value }) });
     if (r.ok) { current.compte = +e.target.value; await loadCharacters(); }
   };
-  $("#new-char").onclick = () => rulesOf(device) === "pf2" && window.pf2 ? pf2.create() : fillSheet({ nom: "", niveau: 1, ca: 10, pv_max: 10, vitesse: 9, maitrise: 2, ...(rulesOf(device) !== "dnd5" ? { systeme: device.systeme } : {}) });
+  $("#new-char").onclick = () => sysUI(device) ? sysUI(device).create() : rulesOf(device) === "pf2" && window.pf2 ? pf2.create() : fillSheet({ nom: "", niveau: 1, ca: 10, pv_max: 10, vitesse: 9, maitrise: 2, ...(rulesOf(device) !== "dnd5" ? { systeme: device.systeme } : {}) });
   $("#add-attack").onclick = () => $("#attacks").append(attackRow());
   $("#item-search").oninput = e => searchItems(e.target.value);
   $("#item-search").onkeydown = e => {
@@ -6199,7 +6219,7 @@ async function init() {
     else calc(true);
   });
   $("#calc-apply").onclick = applyCalc;
-  $("#quick-open").onclick = () => rulesOf(device) === "pf2" && window.pf2 ? pf2.create() : window.dndCreate ? dndCreate.open() : openQuick();          // both rules: a guided creation (D&D: DND-4tu)
+  $("#quick-open").onclick = () => sysUI(device) ? sysUI(device).create() : rulesOf(device) === "pf2" && window.pf2 ? pf2.create() : window.dndCreate ? dndCreate.open() : openQuick();          // both rules: a guided creation (D&D: DND-4tu)
   sheetAsked();          // the home screen's « + Nouveau perso » or « Fiche » (DND-2hot)
   $("#look-close").onclick = () => $("#look").close();
   $("#look").onclick = e => { if (e.target === $("#look")) $("#look").close(); };

@@ -118,7 +118,7 @@ scripted table first).
 ## Licences
 
 - Code: GNU AGPL v3 (`LICENSE`); whoever runs a changed version for others, online included, publishes its source. A commercial
-  licence is available from the maintainer.
+  licence is available from the maintainer: contact@bluehairlabs.com.
 - Original content (adventures, maps, pictures, figurines, music): CC BY-NC-SA 4.0 (`LICENSE-CONTENT.md`).
 - Rules: SRD 5.2.1, CC BY 4.0; Pathfinder rules (`data/pf2/`): ORC License, Player Core, GM Core, Monster Core (`NOTICE.md`).
   Pathfinder is a trademark of Paizo Inc.; this project is not published, endorsed, or specifically approved by Paizo Inc.

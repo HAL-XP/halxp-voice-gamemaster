@@ -11,10 +11,10 @@ It covers what was written, painted or generated for this project:
   under a stricter non-commercial licence of the model that made them; that licence applies to them).
 
 You may share and adapt it for non-commercial use, giving credit ("halxp-voice-gamemaster, https://github.com/HAL-XP/halxp-voice-gamemaster") and sharing your
-adaptations under the same licence. Commercial use needs the maintainer's written permission (open an issue: https://github.com/HAL-XP/halxp-voice-gamemaster/issues)
+adaptations under the same licence. Commercial use needs the maintainer's written permission: contact@bluehairlabs.com.
 
 The code is under the GNU AGPL v3 (`LICENSE`).
-For a commercial licence of the code or the content, contact the maintainer by opening an issue: https://github.com/HAL-XP/halxp-voice-gamemaster/issues
+For a commercial licence of the code or the content, write to contact@bluehairlabs.com.
 
 Not covered: the rules content of the SRD 5.2.1 (Creative Commons Attribution 4.0, see `NOTICE.md`), the Pathfinder rules data
 (`data/pf2/`, ORC License, see the ORC Notice in `NOTICE.md`), the code (GNU AGPL v3,

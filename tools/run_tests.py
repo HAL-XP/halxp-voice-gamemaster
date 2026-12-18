@@ -59,6 +59,8 @@ FAST = {
     "bench/pf2_rules_test.py": [],          # the rules the table keeps: degrees, multiple attack penalty, actions, conditions with a value, a Strike against the AC, Hero Points, slots and Focus Points (DND-1w1w)
     "bench/pf2_levels_test.py": [],          # every Pathfinder class from 1 to 20 through web/pf2.js applyLevel (node): ranks, boosts, feats, features, spell slots, focus (DND-1w1w)
     "bench/pf2_initiative_test.py": [],          # a Pathfinder character's first initiative counts for the whole fight; asked again: refused (DND-hep8, as D&D since DND-8dp)
+    "bench/systeme_prive_test.py": [],          # the family's own light rules system (server/prive/): dice counted by the table, tokens, the failure that worsens, gags to 3, the report at the end, kept out of the public copy
+    "bench/systeme_prive_replay_test.py": [],          # the same, played through Table.play with a scripted GM (no server, no model)
     "bench/balance_test.py": [],
     "bench/chapters_test.py": [],
     "bench/bastion_test.py": [],
@@ -94,6 +96,7 @@ FAST = {
     "bench/fog_lit_test.py": [],
     "bench/lamp_test.py": [],
     "bench/links_test.py": [],
+    "bench/door_start_test.py": [],          # off the doors at the start, a tap does not leave the place, back in with the party (DND-kj16, live game 18 Dec)
     "bench/house_doors_test.py": [],
     "bench/unpaint_test.py": [],
     "bench/loot_test.py": [],
@@ -305,6 +308,7 @@ EXCLUDED = {
     "bench/voice_cast_test.py": "real GM (model) and real voices (DND_TTS=on)",
     "tools/test_pf2_gm_e2e.py": "real GM (model) playing the Pathfinder adventure (table started with DND_PF2=1)",
     "bench/pf2_live_bench.py": "paid API (Sonnet): a short Pathfinder fight, the GM narrating the table's verdicts (DND-1w1w)",
+    "bench/systeme_prive_live_bench.py": "live GM on the paid API (Sonnet), about 0.1-0.2 USD: the tone of the family's own light game",
     "tools/test_pf2_starts_e2e.py": "real GM (model) opening each Pathfinder adventure made from a D&D one (table started with DND_PF2=1)",
     "bench/playtest.py": "a whole session against the real GM, players played by a second model",
     "bench/test_campaign.py": "the archivist (model) on a real session log",
@@ -342,7 +346,7 @@ EXCLUDED = {
 }
 
 # Fast tests that need the family's own data (books, purchased sounds): skipped when it is missing (the public copy).
-PRIVATE_DATA = {"bench/pf2_rules_text_test.py": ["runtime/pf2/raw"], "bench/rules_text_test.py": ["data/srd/srd_5.2.1.txt", "data/livres/phb2024.txt", "data/livres/textes_en.json"], "bench/creation_data_test.py": ["web/creation.json", "web/origins.json"], "bench/contracts_log_test.py": ["data/monde/terres.json", "data/adventures/monde-ouvert.md"], "bench/worlds_test.py": ["data/meta_terres.json", "data/monde/terres.json"], "bench/bastion_test.py": ["data/bastion.json"], "bench/meta_test.py": ["data/meta_terres.json", "data/monde/terres.json"], "bench/val_royal_test.py": ["data/monde/terres.json"], "bench/couronne_test.py": ["data/monde/terres.json"], "bench/fighting_style_test.py": ["web/creation.json"], "bench/split_join_test.py": ["data/bastion.json"], "bench/open_world_contracts_test.py": ["data/monde/terres.json", "data/adventures/monde-ouvert.md"]}          # bastions are the Dungeon Master's Guide's
+PRIVATE_DATA = {"bench/pf2_rules_text_test.py": ["runtime/pf2/raw"], "bench/rules_text_test.py": ["data/srd/srd_5.2.1.txt", "data/livres/phb2024.txt", "data/livres/textes_en.json"], "bench/creation_data_test.py": ["web/creation.json", "web/origins.json"], "bench/contracts_log_test.py": ["data/monde/terres.json", "data/adventures/monde-ouvert.md"], "bench/worlds_test.py": ["data/meta_terres.json", "data/monde/terres.json"], "bench/bastion_test.py": ["data/bastion.json"], "bench/meta_test.py": ["data/meta_terres.json", "data/monde/terres.json"], "bench/val_royal_test.py": ["data/monde/terres.json"], "bench/couronne_test.py": ["data/monde/terres.json"], "bench/fighting_style_test.py": ["web/creation.json"], "bench/split_join_test.py": ["data/bastion.json"], "bench/open_world_contracts_test.py": ["data/monde/terres.json", "data/adventures/monde-ouvert.md"], "bench/systeme_prive_test.py": ["server/prive/__init__.py"], "bench/systeme_prive_replay_test.py": ["server/prive/__init__.py"]}          # bastions are the Dungeon Master's Guide's
 
 
 def needs_private(test):

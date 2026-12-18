@@ -238,8 +238,9 @@ const next = params.get("suite") || (invite ? "/?invitation=" + encodeURICompone
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids.filter(k => k != null && k !== false)); return e; };
 const call = (path, method = "GET", body) => fetch(path, { method, headers: body ? { "Content-Type": "application/json" } : {}, body: body ? JSON.stringify(body) : undefined });
 const face = (src, cls) => el("img", { src: ART + (src || "tok_inconnu.jpg"), alt: "", className: cls || "" });
-const tableRules = t => (t.systeme === "pf2" ? "pf2" : (t.rules ?? t.regles) === "livres" ? "books" : (t.rules ?? t.regles) || "srd");
-const rulesName = id => (CHOICES.find(c => c.id === id) || CHOICES[0]).nom;
+const tableRules = t => (t.systeme && t.systeme !== "dnd5" ? t.systeme : (t.rules ?? t.regles) === "livres" ? "books" : (t.rules ?? t.regles) || "srd");
+const rulesName = id => ([...CHOICES, ...choices].find(c => c.id === id) || CHOICES[0]).nom;
+const rulesSystem = x => ["srd", "books"].includes(tableRules(x)) ? "dnd5" : tableRules(x);          // the rules system a table plays (D&D whatever its books)
 const remember = id => { try { localStorage.setItem("accueil.regles", id); } catch {} };
 const recalled = () => { try { return localStorage.getItem("accueil.regles") || ""; } catch { return ""; } };
 const day = d => { try { return new Date(String(d).replace(" ", "T")).toLocaleDateString(L10N.lang === "en" ? "en-GB" : "fr-FR", { weekday: "long", day: "numeric", month: "long" }); } catch { return d; } };
@@ -313,7 +314,7 @@ function heroes() {
     } else if (joinAt) acts.append(el("a", { className: "btn live act-join", href: `/t/${joinAt}/?avec=${encodeURIComponent(c.id)}`, textContent: t("home.join") }));
     if (typeof soloButton === "function") { const s = soloButton(c, card); if (s) acts.append(s); }
     if (c.maison) acts.append(el("a", { className: "btn ghost act-sheet", href: `/t/${c.maison}/?fiche=${encodeURIComponent(c.id)}`, textContent: t("home.sheet") }));
-    const free = playable.filter(x => tableRules(x) !== "pf2" ? c.systeme !== "pf2" : c.systeme === "pf2").filter(x => !c.tables.some(y => y.id === x.id));
+    const free = playable.filter(x => rulesSystem(x) === (c.systeme || "dnd5")).filter(x => !c.tables.some(y => y.id === x.id));
     if (free.length) {
       const open = el("button", { type: "button", className: "btn ghost act-bring", textContent: t("home.bring_to") });
       open.setAttribute("aria-expanded", "false");
@@ -534,8 +535,10 @@ async function start() {
   const tl = await fetch("/api/tables").then(r => r.ok ? r.json() : []).catch(() => []);
   // the books' rules: one's own right to them, or a table one plays at with them (Alex, 13 Dec 2026)
   const books = me.compte.packs.some(p => p === "books" || p === "livres") || tl.some(x => tableRules(x) === "books");
-  const pf2 = await fetch("/api/systems").then(r => r.ok ? r.json() : []).then(l => l.some(x => x.id === "pf2" && x.jouable)).catch(() => false);
-  choices = CHOICES.filter(c => (c.id !== "books" || books) && (c.id !== "pf2" || pf2));
+  const listed = await fetch("/api/systems").then(r => r.ok ? r.json() : []).catch(() => []);
+  const pf2 = Array.isArray(listed) && listed.some(x => x.id === "pf2" && x.jouable);
+  const own = (Array.isArray(listed) ? listed : []).filter(x => x.prive && x.jouable).map(x => ({ id: x.id, nom: x.nom, systeme: x.id }));          // the family's own light systems (server/prive/)
+  choices = [...CHOICES.filter(c => (c.id !== "books" || books) && (c.id !== "pf2" || pf2)), ...own];
   $("#regles").replaceChildren(...choices.map(c => new Option(c.nom, c.id)));
   const played = [...new Set(tl.map(tableRules))];
   $("#regles").value = choices.some(c => c.id === recalled()) ? recalled() : played.length === 1 && choices.some(c => c.id === played[0]) ? played[0] : books ? "books" : "srd";
@@ -555,9 +558,9 @@ async function worldChoices() {
 $("#new-table-btn").onclick = () => { const open = $("#new").hidden; $("#new").hidden = !open; $("#new-table-btn").setAttribute("aria-expanded", String(open)); if (open) $("#nom").focus(); };
 $("#new").onsubmit = async e => {
   e.preventDefault();
-  const c = CHOICES.find(x => x.id === $("#regles").value) || CHOICES[0];
+  const c = choices.find(x => x.id === $("#regles").value) || CHOICES[0];
   const r = await fetch("/api/tables", { method: "POST", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: $("#nom").value, rules: c.id === "pf2" ? "srd" : c.id, ...(c.systeme === "pf2" ? { systeme: "pf2" } : {}),
+    body: JSON.stringify({ name: $("#nom").value, rules: c.systeme !== "dnd5" ? "srd" : c.id, ...(c.systeme !== "dnd5" ? { systeme: c.systeme } : {}),
       ...($("#monde").value === "+" ? { nouveau_monde: $("#monde-nom").value } : { monde: $("#monde").value }) }) });
   const body = await r.json();
   $("#made").textContent = r.ok ? t("home.table_made", { name: body.nom }) : (body.detail || t("home.table_failed"));

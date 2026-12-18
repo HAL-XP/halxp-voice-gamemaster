@@ -19,6 +19,7 @@ from pathlib import Path
 from . import names
 
 MULTI = os.environ.get("DND_TABLES") == "multi"
+OWN_SYSTEMS: set[str] = set()          # the family's own light rules systems (server/prive/), set by server/app.py
 ID_RE = re.compile(r"^[a-z0-9][a-z0-9-]{2,50}$")
 RULES = ("srd", "books")
 current: ContextVar = ContextVar("table")          # the table a request is about
@@ -57,11 +58,11 @@ class Registry:
             raise ValueError(f"règles inconnues : {rules!r}")
         slug = re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFD", name).encode("ascii", "ignore").decode().lower()).strip("-")[:30] or "table"
         tid = f"{slug}-{secrets.token_hex(3)}"
-        if systeme not in (None, "", "dnd5", "pf2"):
+        if systeme not in (None, "", "dnd5", "pf2", *OWN_SYSTEMS):
             raise ValueError(f"système inconnu : {systeme!r}")
         # a Pathfinder table says so (Alex, 4 Dec 2026: the rules are chosen before the tables); without it, a table plays D&D
         # atelier: an account's own workshop, where its characters are made before any table (Alex, 13 Dec 2026)
-        chosen = {k: v for k, v in {"rules": rules, "engine": engine, "model": model, "effort": effort, "systeme": systeme if systeme == "pf2" else None,
+        chosen = {k: v for k, v in {"rules": rules, "engine": engine, "model": model, "effort": effort, "systeme": systeme if systeme == "pf2" or systeme in OWN_SYSTEMS else None,
                                     "atelier": atelier}.items() if v}
         with self._db() as db:
             db.execute("insert into tables (id, nom, reglages) values (?, ?, ?)", (tid, name, json.dumps(chosen, ensure_ascii=False)))

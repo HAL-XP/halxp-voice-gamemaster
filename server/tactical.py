@@ -327,7 +327,7 @@ class Board:
                     self.objects[_key(made["nom"])] = made
         for i, sheet in enumerate(self.pcs):
             name = sheet.get("nom") or f"Joueur {i + 1}"
-            x, y = self._free_near(*self._zone_cell(self.map.get("arrivee")))
+            x, y = self._inside_near(*self._zone_cell(self.map.get("arrivee")))          # inside the room, together, never on the door
             self.tokens[_key(name)] = {"nom": name, "x": x, "y": y, "img": self._pc_portrait(sheet, i), "pj": True,
                                        "lamp": 4 if self.map.get("sombre") else 0, "tient": _carried_light(sheet)}
         for who in self.residents(place):          # the innkeeper stands behind his counter when the party comes in (DND-czob: the inn was empty)
@@ -453,13 +453,14 @@ class Board:
     def _taken(self, x: int, y: int, ignore: str | None = None) -> bool:
         return any(t["x"] == x and t["y"] == y for k, t in self.tokens.items() if k != ignore and not t.get("mort"))          # one steps over a body
 
-    def _free_near(self, x: int, y: int, ignore: str | None = None, start: int = 0) -> tuple[int, int]:
-        """Nearest free, walkable cell, searching outward in rings."""
+    def _free_near(self, x: int, y: int, ignore: str | None = None, start: int = 0, avoid: set | None = None) -> tuple[int, int]:
+        """Nearest free, walkable cell, searching outward in rings; never one of `avoid` (the ways out and the squares next to them,
+        _by_exits) while another one is free."""
         cols, rows = self.map["cols"], self.map["rows"]
         x, y = max(0, min(cols - 1, int(x))), max(0, min(rows - 1, int(y)))
         for radius in range(start, max(cols, rows)):
             ring = [(x + dx, y + dy) for dx in range(-radius, radius + 1) for dy in range(-radius, radius + 1)
-                    if max(abs(dx), abs(dy)) == radius]
+                    if max(abs(dx), abs(dy)) == radius and (dx + x, dy + y) not in (avoid or ())]
             ring.sort(key=lambda c: (c[0] - x) ** 2 + (c[1] - y) ** 2)
             for cx, cy in ring:
                 if 0 <= cx < cols and 0 <= cy < rows and self._cell(cx, cy) == "." and not self._taken(cx, cy, ignore):
@@ -468,7 +469,25 @@ class Board:
                 for cx, cy in ring:
                     if 0 <= cx < cols and 0 <= cy < rows and not self._blocked(cx, cy) and not self._taken(cx, cy, ignore):
                         return cx, cy
+        if avoid:
+            return self._free_near(x, y, ignore, start)
         return x, y
+
+    def _by_exits(self, beside: bool = True) -> set[tuple[int, int]]:
+        """The squares of the map's ways out (doors, stairs, ladders: its "liens"), and those next to them. A character standing there gets
+        the way out under its finger: the party is never put there when it comes into a place (live game, 18 Dec 2026: the three
+        characters started on the great doors of a hall, and one tap sent one of them out into the courtyard)."""
+        cells = {c for link in self.links() for c in link["cells"]}
+        return {(cx + dx, cy + dy) for cx, cy in cells for dx in (-1, 0, 1) for dy in (-1, 0, 1)} if beside else cells
+
+    def _inside_near(self, x: int, y: int, ignore: str | None = None, start: int = 0) -> tuple[int, int]:
+        """Where a character is put when the party comes into a place or rejoins it: the nearest free square, away from the ways out and
+        the squares next to them; in a room too small for that, at least off the ways out themselves."""
+        for avoid in (self._by_exits(), self._by_exits(beside=False)):
+            spot = self._free_near(x, y, ignore, start, avoid)
+            if spot not in avoid:
+                return spot
+        return self._free_near(x, y, ignore, start)
 
     # ---- routes: a creature walks around walls and around its enemies, and what its walk sets off is noticed ------------
     def _foes(self, mover: dict) -> list[dict]:
@@ -560,7 +579,9 @@ class Board:
             return
         self.walks[key] = [list(c) for c in path[:path.index(end) + 1]]
 
-    def apply(self, patch: dict) -> None:
+    def apply(self, patch: dict, back: str | None = None) -> None:
+        """A GM's [CARTE]. `back`: the character whose player just said it goes back to the others (Table.play, GOING_BACK): when the GM
+        turns to the place where they stand, that character comes along (rejoin)."""
         self.walks, self.leaps = {}, set()
         place = patch.get("lieu")
         if place and (place != self.place or not self.map):
@@ -572,10 +593,14 @@ class Board:
                 self._enter(place)
         if not self.map:
             return
+        if back and place and _key(place).replace(" ", "_") == _key(self.place or "").replace(" ", "_"):
+            self.rejoin(back)
         for p in patch.get("pions") or []:
             if not isinstance(p, dict) or not p.get("nom"):
                 continue
             there = self.where(p["nom"])
+            if there and there != self.place and p.get("pres_de") and _key(p["pres_de"]) in self.tokens and self.rejoin(p["nom"]):
+                there = self.place          # the GM puts a character next to somebody of the place played: it has come back to them
             if there and there != self.place:          # a character on the other level: moved there, not made again here
                 with self._at(there):
                     self._pion(p)
@@ -1129,6 +1154,30 @@ class Board:
             self.alerts.append("le groupe est séparé : " + " ; ".join(f"`{p}` : " + ", ".join(t["nom"] for t in self._all_pcs() if self.where(t["nom"]) == p) for p in apart))
         return {"ok": True, "passed": passed, "moved": True, "place": dest, "fall": fall}
 
+    def rejoin(self, name: str) -> bool:
+        """A character standing on another place comes back to the party on the place played (its player said so, or the GM put it next to
+        one of them): its token leaves the other place and stands next to the party, never on a way out. A place nobody of the party stands
+        on any more is left, its things kept as they are (_settle). Live game, 18 Dec 2026: a character went back into the great hall,
+        the GM turned the board to the hall, and its token stayed in the courtyard."""
+        there = self.where(name)
+        if not there or there == self.place or not self.map:
+            return False
+        with self._at(there):
+            tok = self.tokens.get(_key(name))
+            if not tok or not tok["pj"]:
+                return False
+            del self.tokens[_key(name)]
+            self.walks.pop(_key(name), None)
+        friends = [t for t in self.tokens.values() if t["pj"] and not t.get("mort")]
+        x, y = self._inside_near(friends[0]["x"], friends[0]["y"], ignore=_key(name), start=1) if friends else self._inside_near(*self._zone_cell(self.map.get("arrivee")))
+        tok["x"], tok["y"] = x, y
+        tok["lamp"] = tok.get("lamp") or (4 if self.map.get("sombre") else 0)
+        self.tokens[_key(name)] = tok
+        for place in [p for p, lv in self.levels.items() if not any(t["pj"] for t in lv["tokens"].values())]:
+            self.kept[place] = self.levels.pop(place)["objects"]
+        self.alerts.append(f"{tok['nom']} revient auprès du groupe : maintenant sur le lieu `{self.place}` en [{x},{y}]")
+        return True
+
     def _all_pcs(self) -> list[dict]:
         return [t for t in self.tokens.values() if t["pj"]] + [t for lv in self.levels.values() for t in lv["tokens"].values() if t["pj"]]
 
@@ -1370,8 +1419,10 @@ class Board:
         lights = [o for o in self.objects.values() if any(e.get("lumiere") for e in self.kinds().get(o["genre"], {}).get("etats", {}).values())]
         return [sum(1 for o in lights if self._state(o).get("lumiere")), len(lights)]
 
-    def note(self) -> str:
-        """What the GM needs each turn: where everyone is and how far apart, in metres."""
+    def note(self, who: str | None = None) -> str:
+        """What the GM needs each turn: where everyone is and how far apart, in metres. The party split over two places: who is where,
+        said plainly, and where the one who speaks stands (live game, 18 Dec 2026: one character alone in the courtyard, another spoke
+        from the hall, and the GM played the first one with them)."""
         pcs = [t for t in self.tokens.values() if t["pj"]]
         others = [t for t in self.tokens.values() if not t["pj"]]
         parts = []
@@ -1397,7 +1448,23 @@ class Board:
             parts.append(exits)
         told, self.alerts = list(dict.fromkeys(self.alerts)), []
         text = (f"(carte `{self.place}` : " if self.levels else "(carte : ") + " ; ".join(parts) + ")" if parts else "(carte : aucun pion)"
-        return text + "".join(f"\n(déplacement : {a})" for a in told)
+        split = self.split_line(who)
+        return text + "".join(f"\n(déplacement : {a})" for a in told) + (f"\n({split}.)" if split else "")
+
+    def split_line(self, who: str | None = None) -> str:
+        """The party on several places at once: who stands where, and where the speaker is. Empty when the party is together."""
+        apart = {}
+        for t in self._all_pcs():
+            apart.setdefault(self.where(t["nom"]), []).append(t["nom"])
+        if len(apart) < 2:
+            return ""
+        line = ("groupe séparé : " + " ; ".join(f"`{p}` : {', '.join(n)}" for p, n in apart.items())
+                + ". Chacun n'est que là où est son pion : ne fais ni parler, ni agir, ni entendre dans une scène celui qui est sur l'autre lieu")
+        there = self.where(who) if who else None
+        if there and there != self.place:
+            line += (f". {who} parle depuis `{there}`, pas depuis `{self.place}` : joue sa réponse là-bas, avec ceux qui y sont ; pour y montrer la scène, "
+                     f"[CARTE] {{\"lieu\": \"{there}\"}} (personne ne bouge)")
+        return line
 
     # ---- what the GM reads of the maps (DND-d3p) -------------------------------------------------------------------
     # The system prompt holds only an index (a line per place) and stays the same for the whole game, so it stays cached.

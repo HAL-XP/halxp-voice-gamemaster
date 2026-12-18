@@ -38,6 +38,11 @@ from .lights import Lights, RELAY
 from .campaign import Campaigns
 from .items import Catalog
 from .monsters import Bestiary
+try:          # rules systems the family plays at home that the public copy leaves out (server/prive/): id -> module
+    from .prive import SYSTEMS as OWN_SYSTEMS
+except ImportError:
+    OWN_SYSTEMS = {}
+tables.OWN_SYSTEMS = set(OWN_SYSTEMS)
 from .tactical import Board, _key as token_key
 from .world import World
 from .meta import Meta
@@ -395,6 +400,8 @@ class Table:
         base = combat.prompt(base, {k: self.code(k) for k in combat.SLICES})          # the instructions of the slices the code holds (DND-8dp)
         if self.pf2:          # Pathfinder: the D&D prompt with its own sections laid over (server/pf2/prompt.py)
             base = pf2_prompt.merge(base, (ROOT / "prompts" / "gm_system_pf2.md").read_text(encoding="utf-8"))
+        elif self.own:          # a light system of the family's: its own sections laid over the same way
+            base = pf2_prompt.merge(base, self.own.prompt()) if pf2_prompt else base + "\n\n" + self.own.prompt()
         parts = [base]
         own = models.prompt(self.config().get("model", "opus"))          # what this model tends to get wrong at a spoken table (prompts/models/)
         if own:
@@ -410,11 +417,11 @@ class Table:
             parts.append(self.campaigns.prompt_section(self.campaign))
             named += "\n" + parts[-1]
         srd = DATA / "srd" / "monsters.md"
-        if srd.exists() and not self.pf2:
+        if srd.exists() and not self.pf2 and not self.own:
             parts.append(srd.read_text(encoding="utf-8"))
-        if self.bestiary.all:
+        if self.bestiary.all and not self.own:          # a light system has no creatures with numbers
             parts.append(self.bestiary.prompt_section())
-        if self.items.all and not self.pf2:
+        if self.items.all and not self.pf2 and not self.own:
             parts.append(self.items.prompt_section())
         audio = json.loads((DATA / "audio_cues.json").read_text(encoding="utf-8"))
         parts.append("# REPÈRES AUDIO DISPONIBLES\n\n" + "\n".join(
@@ -424,8 +431,10 @@ class Table:
             parts.append(casting)
         chars = self.party()
         parts.append(self.B.prompt_section(chars))
-        if not self.pf2:          # the D&D treasure budget; Pathfinder's comes with its own (GM Core table 10-9)
+        if not self.pf2 and not self.own:          # the D&D treasure budget; Pathfinder's comes with its own (GM Core table 10-9)
             parts.append(treasure.prompt_section(chars))
+        if self.own and hasattr(self.R, "prompt_section"):          # its characters as that game sees them
+            parts.append(self.R.prompt_section(chars))
         parts.append(self.board.prompt_section(named))
         if self.world.data:
             parts.append(self.world.prompt_section())
@@ -453,7 +462,7 @@ class Table:
         else:
             parts.append("# DISTANCES\n\nDis les distances en mètres (une case = 1,5 m), comme les notes de la carte.")
         life = WEB / "lifestyles.json"
-        if life.exists():                     # what each way of living means at the table (the players read the same cards on their sheet)
+        if life.exists() and not self.own:                     # what each way of living means at the table (the players read the same cards on their sheet)
             d = json.loads(life.read_text(encoding="utf-8"))
             parts.append("# TRAINS DE VIE\n\nChaque fiche indique le `train_de_vie` choisi par le joueur. " + d["regle"] + " Fais-le sentir en ville : où le personnage dort, "
                          "qui le reçoit, ce qu'on lui confie, ce qui peut lui arriver la nuit. Au plus un avantage ou un désavantage ponctuel à un test social quand l'apparence compte. "
@@ -525,6 +534,8 @@ class Table:
         if self.pf2:          # the rules the screens follow, and each character's first Hero Point of the session (Player Core p. 413)
             names = [s.get("nom") for s in self.party() if s.get("nom")]
             self.state.update(systeme="pf2", pf2={"pj": names, "heroisme": {n: 1 for n in names}})
+        elif self.own and hasattr(self.R, "start"):          # a light system's own keeping (tokens, gags...), shown on the screens
+            self.state.update(self.R.start(self.party()))
         if self.open_world():          # each character comes from where it was in the world, on its own day (DND-e38)
             self.migrate_positions()
             self.rule_notes += self.join_world([s.get("nom") for s in self.party() if s.get("nom")], start=True)
@@ -607,6 +618,11 @@ class Table:
         if self.held_for_choice(ask.get("qui")):          # he is choosing between two readings: no roll for him until he has (DND-8dp)
             return False
         ask["t"] = self.turn_no             # several rolls may be asked of one character at once (weapon damage, then the die of a curse)
+        if hasattr(self.R, "shape_ask"):          # a light system counts the dice itself, never the GM (server/prive/)
+            ask, notes = self.R.shape_ask(self.state, ask, raw, self.party())
+            self.rule_notes += notes
+            if ask is None:
+                return False
         if self.R.asked_by_table(self.state, ask):          # the table already asks it, with its DC: not twice
             return False
         # asked again (the same roll, or the same kind of dice asked of that character in an earlier reply: « Relance avec avantage »):
@@ -1082,7 +1098,7 @@ class Table:
     def code(self, part: str) -> bool:
         """Whether the code holds that slice in this game (combat.SLICES: "etat", "touche", "monstres", "confirmer", and out of combat
         "repos", "jets", "objets"). Never for Pathfinder: its own rules."""
-        if self.pf2:
+        if self.pf2 or self.own:
             return False
         on = getattr(self, "code_on", None)
         if on is None:          # a table that has not started a game (a test): its setting as it is now
@@ -1997,12 +2013,17 @@ class Table:
         return getattr(self, "systeme", "dnd5") == "pf2" and pf2_rules is not None
 
     @property
+    def own(self):
+        """The game plays one of the family's own light rules systems (server/prive/, its adventure says so): its module, else None."""
+        return OWN_SYSTEMS.get(getattr(self, "systeme", "dnd5"))
+
+    @property
     def R(self):
-        return pf2_rules if self.pf2 else rules
+        return self.own.rules if self.own else pf2_rules if self.pf2 else rules
 
     @property
     def B(self):
-        return pf2_balance if self.pf2 else balance
+        return self.own.balance if self.own else pf2_balance if self.pf2 else balance
 
     def war_casters(self) -> set:
         """Characters with the War Caster feat: advantage on the saves that keep Concentration."""
@@ -3117,6 +3138,8 @@ class Table:
                                            f"Ne devine pas. S'il dit clairement autre chose, écris [CONFIRME] {{\"qui\": \"{who}\", \"clos\": true}}, puis joue ce qu'il dit.")
             if who:
                 self.last_said = {**getattr(self, "last_said", {}), token_key(who): (self.turn_no, text)}
+            if hasattr(self.R, "on_words"):          # a light system hears every message (the report to the king)
+                self.rule_notes += self.R.on_words(self.state, who, text, roll, self.party())
             ruled = self.R.on_roll(self.state, who, roll) + self.R.on_cast(self.state, who or "", text, roll, self.concentration_spells())
             ruled += self.link_roll(who, roll) + self.trap_roll(who, roll) + self.sneak_roll(who, roll)
             if self.code("jets"):          # a check or a save the GM asked with a DC: judged by the table (DND-p8x)
@@ -3210,7 +3233,9 @@ class Table:
                         if beast and beast["nom"] not in self.sheets_given:
                             self.sheets_given.add(beast["nom"])
                             self.sheets_due.append(beast)
-                    self.board.apply(ev["patch"])
+                    # the player said it goes back to the others and the GM turns to their place: its token comes along (Board.rejoin)
+                    back = who if who and ev["patch"].get("lieu") and self.GOING_BACK.search(rules.fold(text)) else None
+                    self.board.apply(ev["patch"], back=back)
                     self.trap_sprung()          # a trap set off by the GM: the table resolves it, and the GM narrates the outcome right after
                     self.state["carte"] = self.board.public()
                     self.seq += 1
@@ -3253,6 +3278,13 @@ class Table:
                     await self.bastion_line(ev["patch"])
                 elif kind == "state":
                     before = {"pv": json.loads(json.dumps(self.state.get("pv") or {})), "combat": dict(self.state["combat"]) if isinstance(self.state.get("combat"), dict) else None}
+                    if hasattr(self.R, "on_patch") and isinstance(ev["patch"], dict):          # a light system's own words in [ETAT], and a re-roll it asks again
+                        notes, again = self.R.on_patch(self.state, ev["patch"], self.party())
+                        self.rule_notes += notes
+                        for raw in again:
+                            if self.take_ask(raw):
+                                self.seq += 1
+                                await self.send({"type": "state", "state": self.state, "seq": self.seq})
                     if self.code("etat"):          # hit points, conditions, slots, the order: the GM's words are intents (DND-8dp)
                         self.code_state(ev["patch"])
                     if self.code("objets") and self.code_goods(ev["patch"]):          # coins and things: intents too (DND-p8x)
@@ -3362,6 +3394,11 @@ class Table:
             if pending:
                 await asyncio.gather(*pending, return_exceptions=True)
 
+    # a player says its character goes back to the others (« je retourne lire la page », « je les rejoins », « I go back in »)
+    GOING_BACK = re.compile(r"\b(je retourne(?! (le|la|un|une|son|sa|ce|cette|mon|ma|ton|ta)\s)|je reviens|je rentre|je (les )?rejoins|je vais (les )?rejoindre|je les suis|je remonte|je redescends"
+                            r"|on (y )?retourne|on revient|on rentre|on (les )?rejoint|nous (y )?retournons|nous revenons|nous (les )?rejoignons"
+                            r"|retour (aupres|vers|dans|a la|au)|i (go|come|head|walk) back|we (go|come|head) back|i return|i rejoin|back inside)\b")
+
     # a speaker that is no one standing in the scene: a voice, a crowd, a letter read aloud, a thought
     NOT_THERE = {"voix", "echo", "foule", "choeur", "lettre", "message", "pensee", "narrateur", "tous", "assemblee", "public", "pnj", "mj", "voice", "crowd", "letter"}
 
@@ -3401,8 +3438,12 @@ class Table:
             state.append(self.code_line())
         elif self.foes:                                  # the GM's ledger of the enemies' hit points, handed back each turn
             state.append("(points de vie des ennemis, pour toi seul : " + ", ".join(f"{n} {h.get('pv')}/{h.get('max', '?')}" for n, h in self.foes.items()) + ")")
+        if hasattr(self.R, "turn_line"):          # what a light system holds (tokens, gags, troubles): this turn only
+            line = self.R.turn_line(self.state)
+            if line:
+                state.append(line)
         if self.board.active:
-            state.append(self.board.note())
+            state.append(self.board.note(who))
             weighed = self.balance_line()
             if weighed:
                 state.append(weighed)
@@ -3982,14 +4023,14 @@ async def workshop(body: dict, request: Request):
     if not tables.MULTI or not account:
         raise HTTPException(404)
     wanted = str(body.get("rules") or "srd")
-    systeme = "pf2" if wanted == "pf2" else None
+    systeme = wanted if wanted == "pf2" or wanted in OWN_SYSTEMS else None
     rules = "srd" if systeme else names.RULES.get(wanted, wanted)
     if rules not in ("srd", "books"):
         raise HTTPException(400, "règles inconnues")
     plays_books = any((registry.settings(t) or {}).get("rules") == "books" for t in people.tables_of(account))          # a player of a table with the books
     if rules == "books" and not names.has_books(account["packs"]) and not plays_books:
         raise HTTPException(403, "ces règles ne sont pas ouvertes à votre compte")
-    if systeme and not os.environ.get("DND_PF2"):
+    if systeme == "pf2" and not os.environ.get("DND_PF2"):
         raise HTTPException(400, "Pathfinder n'est pas encore ouvert sur ce serveur")
     for t in registry.list():
         if t.get("atelier") == account["id"] and t.get("rules", "srd") == rules and t.get("systeme") == systeme:
@@ -4346,7 +4387,7 @@ async def play_alone(body: dict, request: Request):
         await other.part_ways(name)
     home = next((tid for tid, f, s in found if tid == where), None) or next((tid for tid, f, s in found if tid not in workshops), None) or found[0][0]
     wid = worlds.chosen(registry.home / home) if home not in workshops else worlds.DEFAULT
-    systeme = "pf2" if system_of(sheet) == "pf2" else None
+    systeme = system_of(sheet) if system_of(sheet) == "pf2" or system_of(sheet) in OWN_SYSTEMS else None
     rules = "srd" if systeme else ((registry.settings(home) or {}).get("rules") or "srd")
     there = own_table(account, rules, systeme, wid)
     dest = registry.home / there["id"] / "characters" / f"{cid}.json"
@@ -4819,7 +4860,7 @@ async def part_ways(body: dict, request: Request):
     if not (account and tables.MULTI and SHEETS.on()) or sheet.get("compte") != account["id"]:          # the master sends it away: its player opens their table
         return {"ok": True, "nom": name}
     owner = account
-    systeme = "pf2" if system_of(sheet) == "pf2" else None
+    systeme = system_of(sheet) if system_of(sheet) == "pf2" or system_of(sheet) in OWN_SYSTEMS else None
     rules = "srd" if systeme or table.free else "books"
     there = own_table(owner, rules, systeme, table.world_id, besides=table.id)
     dest = registry.home / there["id"] / "characters" / path.name
@@ -4852,6 +4893,8 @@ async def systems():
     it is ready for the family (docs/plan_pathfinder.md)."""
     on = bool(os.environ.get("DND_PF2")) and pf2_rules is not None
     listed = [{**s, "jouable": True} if s["id"] == "pf2" and on else s for s in SYSTEMS]
+    # the family's own light systems (server/prive/): playable, never chosen by default (a screen asks for them), each with its screen module
+    listed += [{"id": m.ID, "nom": m.NOM, "court": m.COURT, "jouable": True, "prive": True, "script": m.SCRIPT} for m in OWN_SYSTEMS.values()]
     if table.id:          # a table of the server plays the rules it was made with (Alex, 4 Dec 2026): its screens are not asked again
         own = system_of(table.settings)
         listed = [{**s, "jouable": s["id"] == own} for s in listed]
